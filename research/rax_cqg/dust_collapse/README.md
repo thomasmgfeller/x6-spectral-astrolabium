@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## N23 · Zentrumsprüfung und Radius aus Radarechos
+
+Der Schwerpunkt der 19 positiven Ereignisgewichte scheidet auf beiden stationären Zweigen als statisches Kugelzentrum aus. Die Mindestwerte für den Radius überschreiten die vom Schwerpunkt zugelassenen Werte in jeder verträglichen flachen Einbettung. Mit zwei simulierten Lichtpulsen und je einem nahen und fernen Echo lässt sich der Radius bei bekannter konstanter Schrumpfrate ohne Zentrumsvorgabe bestimmen. Bei unbekannter konstanter Rate genügen in den Kontrollrechnungen drei Pulse für Radius und Rate. Ein vierter prüft die Vorhersage. In 18 Fällen mit höchstens 0,001 Fehler je Empfangsuhr blieb der relative Radiusfehler unter 4,282 %. Die physischen Echozeiten und die unabhängige positive Masseneichung fehlen. Acht physische Pilotradien und alle 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N23_Zentrumspruefung_und_Radarechos.pdf) · [Herleitung und Reproduktion](n23_zentrumspruefung_und_radarechos_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N23_Zentrumspruefung_und_Radarechos_Pruefpaket.zip)
+
 ## N23 · Einbettung und Radiusauslese der stationären Sonde
 
 Die beiden stationären Uhrlösungen aus PR 422 erlauben je eine flache Einbettung mit allen 253 Ereignispaaren. Zwei Dreiecksungleichungen schliessen ein gemeinsames Ortsgerüst aus. Bei frei wählbarem Kugelzentrum gibt es eine Familie, in der für jeden Radius R ≥ 1024 sämtliche geprüften Ereignis-, Schnitt- und Bahnsignale gleich bleiben. Bei festgelegten Ortskoordinaten und einem unabhängig vorgegebenen Zentrum mit höchstens 0,45 Modelleinheiten Fehler liegt der relative Radiusfehler in diesen Kontrollen unter 4,51 %. Ein physisch bestimmter Arealradius und die unabhängige positive Masseneichung bleiben offen. Die acht physischen Pilotradien und alle 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
