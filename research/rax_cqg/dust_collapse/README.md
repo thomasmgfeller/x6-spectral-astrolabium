@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## N23 · Einbettung und Radiusauslese der stationären Sonde
+
+Die beiden stationären Uhrlösungen aus PR 422 erlauben je eine flache Einbettung mit allen 253 Ereignispaaren. Zwei Dreiecksungleichungen schliessen ein gemeinsames Ortsgerüst aus. Bei frei wählbarem Kugelzentrum gibt es eine Familie, in der für jeden Radius R ≥ 1024 sämtliche geprüften Ereignis-, Schnitt- und Bahnsignale gleich bleiben. Bei festgelegten Ortskoordinaten und einem unabhängig vorgegebenen Zentrum mit höchstens 0,45 Modelleinheiten Fehler liegt der relative Radiusfehler in diesen Kontrollen unter 4,51 %. Ein physisch bestimmter Arealradius und die unabhängige positive Masseneichung bleiben offen. Die acht physischen Pilotradien und alle 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N23_Einbettung_und_Radiusauslese.pdf) · [Herleitung und Reproduktion](n23_einbettung_und_radiusauslese_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N23_Einbettung_und_Radiusauslese_Pruefpaket.zip)
+
 ## N23 · Eine stationäre Sonde mit zwei gekoppelten Links
 
 Bei Änderung allein am Link 22→21 schliesst eine Summe von fünf Uhrgleichungen jede reelle Kopplung für eine stationäre Sonde im frühen Fenster aus. Mit einem zweiten Term auf 22→7 am festen Zukunftskragen existiert bei denselben Zusatzkoeffizienten (100, −89/8) für jede der beiden Präparationen eine stationäre Lösung. Die neuen Uhren und die archivierten flachen Ortskoordinaten liefern bei schwerer Präparation für 23 von 231 alten Ereignispaaren eine abweichende Kausalrelation, bei leichter für 22. Eine physische Radiusauslese bleibt offen. Die acht physischen Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
