@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## N23 · Frühe Nahechos und stationäre Empfangsuhren
+
+In sechs flachen Kugelkontrollen kehren sechs gerichtete Nahechos von Ereignis 17 vor der letzten archivierten Uhrzeit zurück. Bei bekannter Schrumpfrate ⅛ und höchstens 0,00005 Fehler je Empfangsuhr liegt die Schranke für den relativen Radiusfehler auch ohne Vorgabe des Mittelpunkts unter 2,94 %. Ein siebtes Echo fällt in allen sechs Fällen in das vorhergesagte Fenster. Bei festgehaltenen Archivfeldern erzwingen die stationären Gleichungen für alle zwölf neuen Kontakt- und Empfangsereignisse Gewicht null. Ihre Uhren bleiben frei. Die acht physischen Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N23_Fruehe_Nahechos_und_Empfangsuhren.pdf) · [Herleitung und Reproduktion](n23_fruehe_nahechos_und_empfangsuhren_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N23_Fruehe_Nahechos_und_Empfangsuhren_Pruefpaket.zip)
+
 ## N23 · Zentrumsprüfung und Radius aus Radarechos
 
 Der Schwerpunkt der 19 positiven Ereignisgewichte scheidet auf beiden stationären Zweigen als statisches Kugelzentrum aus. Die Mindestwerte für den Radius überschreiten die vom Schwerpunkt zugelassenen Werte in jeder verträglichen flachen Einbettung. Mit zwei simulierten Lichtpulsen und je einem nahen und fernen Echo lässt sich der Radius bei bekannter konstanter Schrumpfrate ohne Zentrumsvorgabe bestimmen. Bei unbekannter konstanter Rate genügen in den Kontrollrechnungen drei Pulse für Radius und Rate. Ein vierter prüft die Vorhersage. In 18 Fällen mit höchstens 0,001 Fehler je Empfangsuhr blieb der relative Radiusfehler unter 4,282 %. Die physischen Echozeiten und die unabhängige positive Masseneichung fehlen. Acht physische Pilotradien und alle 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
