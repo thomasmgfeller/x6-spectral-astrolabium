@@ -1,5 +1,17 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## N23 · Angetriebene Linksonde und Grenze der Radiusauslese
+
+Auf der von 17→21 und 20→21 induzierten Ordnung genügt ein Antrieb an der neuen Uhr 22 auch bei frei einstellbaren Innenfeldern für keine der beiden Präparationen. Der zusätzliche Wirkungsterm λ w₂₁(Y₂₁−Y₂₂)² ist für alle λ ≤ 68/13 ausgeschlossen. Für grössere λ ist die Existenz offen. In der flachen Kontrolle ergeben die Radien 49/31 und 357/200 bei unterschiedlichen Zentren im ganzen gemeinsamen Uhrband dieselben acht Linkbits. Der kleinste erreichbare maximale relative Radiusfehler für dieses Paar beträgt 181/2981 (rund 6,07 %). Die acht physischen Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N23_Linkkopplung_und_Radiusgrenze.pdf) · [Herleitung und Reproduktion](n23_linkkopplung_und_radiusgrenze_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N23_Linkkopplung_Pruefpaket.zip)
+
+## N22 · Seitensignal auf Kausallinks
+
+Die ursprünglichen Kontrollkugeln mit Radien 1 und 1,785 liefern auf zwei von acht Bahnen im gemeinsamen relativen Uhrband 5/16 ≤ u ≤ 3/8 unterschiedliche Seitenbits. Bei schwerer und leichter Präparation liegen jeweils zwei bzw. vier Abtastorte aussen. Die freie leere Sonde auf den beiden unterscheidenden Bahnen scheitert in der induzierten N23-Ordnung am Zertifikat 1339.
+
+[Kurzbericht (PDF)](reports/CST_DUST_Linksonden_und_Radiusvergleich.pdf) · [Herleitung und Reproduktion](n22_linksonden_und_radiusvergleich_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N22_Linksonden_Pruefpaket.zip)
+
 ## N22 · Quantenpixel und Radiusinformation
 
 Bei festgehaltener Präparation ist die Differenz der archivierten N22-Wirkung für die Radien 1 und 1,785 exakt null. Ein an den Term 17→18 gekoppelter Zeiger unterscheidet schwere und leichte Präparation. Beim Wechsel des Radius bleibt sein Signal für jede Präparation gleich. Die physische Innen-/Außen-Verschränkung ist für schwer, leicht und Nullstaub unbestimmt. Die acht physischen Pilotradien und alle 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
