@@ -1,8 +1,14 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## N23 · Eine stationäre Sonde mit zwei gekoppelten Links
+
+Bei Änderung allein am Link 22→21 schliesst eine Summe von fünf Uhrgleichungen jede reelle Kopplung für eine stationäre Sonde im frühen Fenster aus. Mit einem zweiten Term auf 22→7 am festen Zukunftskragen existiert bei denselben Zusatzkoeffizienten (100, −89/8) für jede der beiden Präparationen eine stationäre Lösung. Die neuen Uhren und die archivierten flachen Ortskoordinaten liefern bei schwerer Präparation für 23 von 231 alten Ereignispaaren eine abweichende Kausalrelation, bei leichter für 22. Eine physische Radiusauslese bleibt offen. Die acht physischen Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N23_Stationaere_Sonde_mit_zwei_Links.pdf) · [Herleitung und Reproduktion](n23_stationaere_sonde_mit_zwei_links_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N23_Zwei_Link_Sonde_Pruefpaket.zip)
+
 ## N23 · Angetriebene Linksonde und Grenze der Radiusauslese
 
-Auf der von 17→21 und 20→21 induzierten Ordnung genügt ein Antrieb an der neuen Uhr 22 auch bei frei einstellbaren Innenfeldern für keine der beiden Präparationen. Der zusätzliche Wirkungsterm λ w₂₁(Y₂₁−Y₂₂)² ist für alle λ ≤ 68/13 ausgeschlossen. Für grössere λ ist die Existenz offen. In der flachen Kontrolle ergeben die Radien 49/31 und 357/200 bei unterschiedlichen Zentren im ganzen gemeinsamen Uhrband dieselben acht Linkbits. Der kleinste erreichbare maximale relative Radiusfehler für dieses Paar beträgt 181/2981 (rund 6,07 %). Die acht physischen Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+Auf der von 17→21 und 20→21 induzierten Ordnung genügt ein Antrieb an der neuen Uhr 22 auch bei frei einstellbaren Innenfeldern für keine der beiden Präparationen. Der zusätzliche Wirkungsterm λ w₂₁(Y₂₁−Y₂₂)² ist für alle λ ≤ 68/13 ausgeschlossen. Für grössere λ blieb die Existenz in dieser Studie offen. In der flachen Kontrolle ergeben die Radien 49/31 und 357/200 bei unterschiedlichen Zentren im ganzen gemeinsamen Uhrband dieselben acht Linkbits. Der kleinste erreichbare maximale relative Radiusfehler für dieses Paar beträgt 181/2981 (rund 6,07 %). Die acht physischen Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
 
 [Kurzbericht (PDF)](reports/CST_DUST_N23_Linkkopplung_und_Radiusgrenze.pdf) · [Herleitung und Reproduktion](n23_linkkopplung_und_radiusgrenze_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N23_Linkkopplung_Pruefpaket.zip)
 
