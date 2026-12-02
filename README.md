@@ -1,5 +1,9 @@
 # X6 Spectral Astrolabium
 
+**CST-DUST · Which event can be born next at prefix 1564?** The archived constraints admit every linear share strictly between zero and one for branch A. At the same marked prefix, A would precede two existing events and B can be born next. Direct and two-step transport agree on all 353 marked outcomes per initial carrier and parameter in a finite growth model. The physical growth law and dust surface area remain open. The eight physical pilot radii and 60 P3 checkpoints are `NOT_RUN`.
+
+[Report (PDF)](research/rax_cqg/dust_collapse/reports/CST-DUST-Praefix-1564-Geburt-und-Gewichtsbereich.pdf) · [Derivation, data and code](research/rax_cqg/dust_collapse/praefix_1564_geburt_und_gewichtsbereich_v0_1/README.md) · [Offline package (ZIP)](research/rax_cqg/dust_collapse/packages/CST-DUST-Praefix-1564-Geburt-und-Gewichtsbereich-Pruefpaket.zip)
+
 **CST-DUST · Predicting the first signal at a collapsing dust boundary.** For prescribed masses ¼, 1 and 4, the classical control predicts a 5.58%, 21.82% and 68.11% chance of receiving a signal by 7/16 of the reference time. A separately implemented numerical calculation reproduced the predictions. Direct transport and transport through an intermediate cut agree when earlier signals still in transit are retained. The physical CST transition rule and external H7 replication remain open.
 
 [H7 replication task without answers (ZIP)](research/rax_cqg/dust_collapse/packages/H7-Replikationsauftrag-ohne-Ergebnis.zip) · [Report (PDF)](research/rax_cqg/dust_collapse/reports/CST-DUST-Schritt-3-Dynamik-und-H7.pdf) · [Derivation, data and code](research/rax_cqg/dust_collapse/schritt_3_dynamik_und_h7_v0_1/README.md) · [Offline package with results (ZIP)](research/rax_cqg/dust_collapse/packages/CST-DUST-Schritt-3-Dynamik-und-H7-Pruefpaket.zip)
