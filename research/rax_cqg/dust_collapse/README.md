@@ -1,8 +1,14 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
-## Die sieben offenen N25-Anbindungen sind bei festen Randintervallen ausgeschlossen
+## Kann der Staub hinter dem schweren Empfänger weiterlaufen?
 
-Bleiben die acht Randuhren und Randgewichte in ihren archivierten Intervallen, scheitern alle 42 114 geprüften Anbindungen je Präparation auch bei ±1/128 zusätzlichem Spielraum der alten inneren Uhren. Bei ±1/1024 bleibt der Dichtewiderspruch der drei leichten Restfälle bei beliebig vielen zusätzlichen Ereignissen ausschliesslich nach dem Empfänger bestehen. Für die vier schweren Restfälle scheitern alle 48 Anbindungen eines einzelnen positiven, terminalen Nachfolgers. Ob mehrere Nachfolger gemeinsam den nötigen Ausgangsstrom tragen können, ist offen. Die acht Pilotradien und die 60 P3-Prüfpunkte stehen auf `NOT_RUN`. P3 bleibt auf `HOLD`.
+Für die vier schweren N25-Fälle aus PR #438 scheitert bei archivierten Randintervallen und ±1/1024 zusätzlichem Spielraum der inneren Uhren jede endliche Fortsetzung mit ausschliesslich positiven Orten strikt nach dem Empfänger. Schon der erste neue Ort verletzt seine Dichtegleichung oder die Uhrordnung. Auch bei Zulassung leerer Orte sind alle 600 N27-Anbindungen ausgeschlossen. Bei N28 bleiben 58 der 1 200 geprüften Anbindungen einer Kette mit einem leeren und zwei positiven Orten offen. Für diese 58 Fälle ist noch keine stationäre Lösung nachgewiesen. P3 steht auf `HOLD`, die acht Pilotradien und die 60 Prüfpunkte auf `NOT_RUN`.
+
+[Lesefassung im Browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-N27-Erster-Nachfolger.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-N27-Erster-Nachfolger.pdf) · [Herleitung, Daten und Code](n27_erster_nachfolger_v0_1/README.md) · [58 offene N28-Fälle (JSON)](n27_erster_nachfolger_v0_1/Offene_N28.json) · [Offline-Prüfpaket (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST-DUST-N27-Erster-Nachfolger-Pruefpaket.zip)
+
+## Vorprüfung aus PR #438 zu den sieben N25-Anbindungen
+
+Bleiben die acht Randuhren und Randgewichte in ihren archivierten Intervallen, scheitern alle 42 114 geprüften Anbindungen je Präparation auch bei ±1/128 zusätzlichem Spielraum der alten inneren Uhren. Bei ±1/1024 bleibt der Dichtewiderspruch der drei leichten Restfälle bei beliebig vielen zusätzlichen Ereignissen ausschliesslich nach dem Empfänger bestehen. Für die vier schweren Restfälle scheitern alle 48 Anbindungen eines einzelnen positiven, terminalen Nachfolgers. Die Frage nach mehreren Nachfolgern blieb in dieser Vorprüfung offen. Die acht Pilotradien und die 60 P3-Prüfpunkte stehen auf `NOT_RUN`. P3 bleibt auf `HOLD`.
 
 [Lesefassung im Browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-N25-Anbindungen.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-N25-Anbindungen.pdf) · [Herleitung, Daten und Code](n25_dichte_und_uhrbilanz_v0_1/README.md) · [Offline-Prüfpaket (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST-DUST-N25-Anbindungen-Pruefpaket.zip)
 
