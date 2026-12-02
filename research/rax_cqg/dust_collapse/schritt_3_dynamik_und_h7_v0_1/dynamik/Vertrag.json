@@ -1,0 +1,14 @@
+{
+  "statut": "Lokale Festlegung vor Einsicht in die separate Zielrechnung; die klassische Dynamik ist bekannt.",
+  "klassische_Praeparation": {"R0":10,"M":["1/4","1","4"],"T_end":"5 sqrt(5)/3","G":1,"c":1,"Anfangszeit":0,"M_innerhalb_u":"M u^3","Energie":0,"Zweig":"kollabierend","Anfangsmarker":0},
+  "Randmass": "Dirac auf feste Anfangsdaten; räumliches Materiemass 3 d^3X/(4 pi) in der mitbewegten Einheitskugel; Materialgrenze |X|=1; Probensender mit Rate nu M je Staubeigenzeit. Die Randstation hat feste gemeinsame Materialrichtung. Sie tritt nur in der Auslese auf.",
+  "Primaermodell": {"nu":256,"Rate":"konstant je Staubmasse und Eigenzeit","Rueckwirkung_der_Marker":false,"Zeitlich_unabhaengige_Inkremente":true},
+  "Sichtregel": "Ein lokaler Marker erzeugt eine kausal weitertragbare ideale Nachricht. Vollständiger integrierender Randempfang, falls ein Marker bis T_b im inneren kausalen Vergangenheitskegel der mitbewegten Nordpolstation liegt. Keine geometrische Abschwächung, begrenzte Detektoreffizienz oder Aufnahme vor T=0.",
+  "Ziel": {"x_b":"7/16","Primaer":"Wahrscheinlichkeit mindestens eines Randrecords bis T_b","Sekundaer":"Arealradius bei T_b","absolute_Toleranz_P":0.00000002,"absolute_Toleranz_R":0.00000002},
+  "Numerische_Gegenprobe": "Separater Bearbeiter; Zeitentwicklung per ODE und numerische Raumintegration ohne analytische Kugellinsenformel. Zielwerte erst nach lokaler SHA-256-Fixierung der eigenen Vorhersage und des Vorhersagecodes vergleichen.",
+  "Zusammensetzung": {"Teilung_x":["1/8","1/4","3/8"],"Janossy":"Ungeordnete Ereignisse n mit Faktor 1/n! oder zeitgeordnete Historien ohne Faktor; identischer Schnittzustand","Poisson_Anzahl_m":["0","1","2","5","13","32"],"Ueber_Schnitt":"alle zeitartigen Kreuzrelationen, auch vor dem Schnitt emittierte Nachrichten, im Gesamtregister behalten."},
+  "Monte_Carlo": {"Wiederholungen_je_M":4096,"Seed_je_M":[31604231,31604232,31604233],"Generator":"NumPy PCG64","Simultaner_Deskriptivtest":"zweiseitig exakt binomial, Bonferroni 0.01/3","Bedeutung":"Test des simulierten Ensembles im klassischen Kontrollmodell"},
+  "Weitere_Kontrollen": "Gemeinsame Umbenennung der Marker, Rotation von Station und Materie gemeinsam, zeitartige Ketten über Schnitte, inkonsistenter Schnitt wird verworfen. Eingebettete Historien mit latenter Materie/Geometrie als Zustand.",
+  "Alternativgesetz": "Gleiche Anfangsrate, Geometrie, Randmass und Materiepräparation. Zustandsabhängige Intensität nu M [1+(1-R/10)] als Kontrolle gegen Eindeutigkeit; keine Anpassung an den Detektor. Auch die zeitabhängige Intensität muss sich an Schnitten addieren lassen.",
+  "Reichweite": "Klassisch konditioniertes markiertes Wachstumsmodell. Physische CST-DUST-Regel, N15-Historiengewicht, acht Pilotradien und 60 P3-Prüfpunkte getrennt bewerten."
+}
