@@ -1,5 +1,9 @@
 # X6 Spectral Astrolabium
 
+**CST-DUST · Can a side path carry dust past event 21?** On each of the two archived N23 preparations, the stationary equations exclude all 42,114 tested attachments with two new positive events and a common terminal receiver. With each old clock allowed to move by an additional ±1/1024, four attachments on the heavy branch and three on the light branch remain unresolved. All require insertion before old events 9 and 10. P3 remains on hold.
+
+[Read both pages on GitHub](research/rax_cqg/dust_collapse/reports/N25-Seitliche-Anbindung/README.md) · [Report (PDF)](research/rax_cqg/dust_collapse/reports/CST-DUST-N25-Seitliche-Anbindung.pdf) · [Derivation, data and code](research/rax_cqg/dust_collapse/n25_seitliche_anbindung_v0_1/README.md) · [Offline package (ZIP)](research/rax_cqg/dust_collapse/packages/CST-DUST-N25-Seitliche-Anbindung-Pruefpaket.zip)
+
 **CST-DUST · Can dust continue past event 21?** For both stationary N23 preparations, the dust equations rule out a positive continuation through one or two new events exclusively to the future of event 21 within the tested clock ranges. The calculation covers all 36 single-event attachments and all 495 successive pairs per preparation. In separate classical collapse controls, two calibrated rows of material probes enclose the radius within ±5% in all six mass–time cases and reject the misplaced reflector. P3 remains on hold.
 
 [Report (PDF)](research/rax_cqg/dust_collapse/reports/CST-DUST-P3-Ereignis-21-Fortsetzung-und-Materialgrenze.pdf) · [Derivation, data and code](research/rax_cqg/dust_collapse/p3_ereignis_21_fortsetzung_und_materialgrenze_v0_1/README.md) · [Offline package (ZIP)](research/rax_cqg/dust_collapse/packages/CST-DUST-P3-Ereignis-21-Fortsetzung-und-Materialgrenze-Pruefpaket.zip)
