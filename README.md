@@ -1,5 +1,9 @@
 # X6 Spectral Astrolabium
 
+**CST-DUST · Can dust continue past event 21?** For both stationary N23 preparations, the dust equations rule out a positive continuation through one or two new events exclusively to the future of event 21 within the tested clock ranges. The calculation covers all 36 single-event attachments and all 495 successive pairs per preparation. In separate classical collapse controls, two calibrated rows of material probes enclose the radius within ±5% in all six mass–time cases and reject the misplaced reflector. P3 remains on hold.
+
+[Report (PDF)](research/rax_cqg/dust_collapse/reports/CST-DUST-P3-Ereignis-21-Fortsetzung-und-Materialgrenze.pdf) · [Derivation, data and code](research/rax_cqg/dust_collapse/p3_ereignis_21_fortsetzung_und_materialgrenze_v0_1/README.md) · [Offline package (ZIP)](research/rax_cqg/dust_collapse/packages/CST-DUST-P3-Ereignis-21-Fortsetzung-und-Materialgrenze-Pruefpaket.zip)
+
 **CST-DUST · Which event marks the comoving dust surface?** On N22, passage through the early measurement window depends on whether a dust path may skip empty events. On N23, event 21 is the only occupied event in the window and has no successor. Two added empty events can receive its signal while satisfying the tested dust equations. In a separate classical collapse model, radar and distances between four comoving material markers give compatible areas in six mass–time cases. The material surface on N22 and N23 is still unidentified. P3 remains on hold.
 
 [Report (PDF)](research/rax_cqg/dust_collapse/reports/CST-DUST-P3-Schritt-3-Flaeche-der-Stauboberflaeche.pdf) · [Derivation, data and code](research/rax_cqg/dust_collapse/p3_schritt_3_flaeche_der_stauboberflaeche_v0_1/README.md) · [Offline package (ZIP)](research/rax_cqg/dust_collapse/packages/CST-DUST-P3-Schritt-3-Flaeche-der-Stauboberflaeche-Pruefpaket.zip)
