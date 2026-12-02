@@ -1,5 +1,12 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Fläche und Winkelabdeckung derselben Staubschale
+
+In sphärischen Kontrollen ergeben eine kalibrierte Ereigniszählung und ein kurzer Radarpuls ein Flächenintervall. Unabhängige Winkelproben unterscheiden eine zu 64,05 % erfasste klassische Schale von einer kleineren, vollständig erfassten Schale. Im frühen N23-Modell mit ruhendem Zentrum erreichen Nachrichten aus alten Ereignissen höchstens 51,94 % der Richtungen im schweren und 51,11 % im leichten Zweig. Die acht physischen Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+- **Schalenfläche** · [Kurzbericht (PDF)](reports/CST-DUST-Schalenflaeche-aus-Zaehlungen.pdf) · [Herleitung und Code](schalenflaeche_aus_zaehlungen_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST-DUST-Schalenflaeche-aus-Zaehlungen-Pruefpaket.zip)
+- **Winkelabdeckung und N23-Reichweite** · [Kurzbericht (PDF)](reports/CST-DUST-Winkelakzeptanz-und-N23-Reichweite.pdf) · [Herleitung und Code](winkelakzeptanz_und_n23_reichweite_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST-DUST-Winkelakzeptanz-und-N23-Reichweite-Pruefpaket.zip)
+
 ## Drei frühe Echos derselben Stauboberfläche
 
 Das N23-Archiv enthält vor Ereignis 17 kein vollständiges Echo. In neun klassischen Staubkugel-Kontrollen genügen drei frühe Rückmeldungen und eine kalibrierte Stationsuhr mit 4 096 Takten je Eigenzeiteinheit für eine spätere Echozeit mit weniger als 1,072 % Fehler. Der aus dem homogenen Staubgesetz vorhergesagte Arealradius liegt innerhalb von 1,353 %. Mit der radialen 1+1-dimensionalen Kettenuhr erreichen bei der höchsten geprüften Dichte 163 von 288 Läufen beide 5-%-Ziele. Die acht physischen Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
