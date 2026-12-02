@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## N23 · Stationsuhr und erstes Materieecho
+
+Eine passive Streuregel liefert an allen 36 Empfangsmarken der sechs N35-Ordnungen einen positiven Materiebeitrag. In acht flachen N23-Kontrollen stammt der erste Rücklauf von Ereignis 18. Bei der schweren Präparation registriert die bewegte Station ihn je nach Einbettung bei Takt 98 oder 74. Wer nur die gemeinsamen Ordnungs- und Felddaten kennt, hat auf diesem Paar für die kontinuierliche erste Empfangszeit einen maximalen relativen Fehler von mehr als 14,04 %. Die acht physischen Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N23_Stationsuhr_und_Materieecho.pdf) · [Herleitung und Reproduktion](n23_stationsuhr_und_materieecho_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N23_Stationsuhr_und_Materieecho_Pruefpaket.zip)
+
 ## N23 · Frühe Nahechos und stationäre Empfangsuhren
 
 In sechs flachen Kugelkontrollen kehren sechs gerichtete Nahechos von Ereignis 17 vor der letzten archivierten Uhrzeit zurück. Bei bekannter Schrumpfrate ⅛ und höchstens 0,00005 Fehler je Empfangsuhr liegt die Schranke für den relativen Radiusfehler auch ohne Vorgabe des Mittelpunkts unter 2,94 %. Ein siebtes Echo fällt in allen sechs Fällen in das vorhergesagte Fenster. Bei festgehaltenen Archivfeldern erzwingen die stationären Gleichungen für alle zwölf neuen Kontakt- und Empfangsereignisse Gewicht null. Ihre Uhren bleiben frei. Die acht physischen Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
