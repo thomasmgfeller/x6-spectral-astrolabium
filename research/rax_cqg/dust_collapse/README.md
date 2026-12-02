@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Stationäre Präparationen und ihre Vergröberung
+
+Die 1 200 ausgeschlossenen N28-Anbindungen gehören zu einer bestimmten gemischten Kettenfamilie. Dieselbe schwere N23-Präparation erlaubt eine stationäre Fortsetzung der Staubfelder auf N28 mit fünf unvergleichbaren leeren Empfängern. Der Bericht beweist die Konstruktion und gibt an, auf welchen Lösungen das Vergessen der Empfänger definiert ist. P3 steht auf `HOLD`. Acht Pilotradien und 60 Prüfpunkte stehen auf `NOT_RUN`.
+
+[Lesefassung im Browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-Stationaritaet.html) · [PDF](reports/CST-DUST-Stationaritaet.pdf) · [Auf GitHub lesen](reports/CST-DUST-Stationaritaet.md)
+
 ## Die Uhrbilanzen schliessen die 58 verbliebenen N28-Ketten aus
 
 Bei den archivierten Randintervallen und ±1/1024 zusätzlichem Spielraum der inneren Uhren scheitern alle 1 200 geprüften N28-Anbindungen der vier schweren N25-Ausgangsfälle. Die Kette besteht aus einem leeren Ort und zwei positiven Orten, der letzte ist terminal. In jedem der 58 Restfälle verfehlt mindestens eine freie Uhrbilanz die Null um mehr als 0,00024 rohe Modelleinheiten. P3 steht auf `HOLD`. Die acht Pilotradien und die 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
