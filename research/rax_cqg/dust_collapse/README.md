@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Randempfang im klassischen Staubkollaps und H7-Replikationsauftrag
+
+Bei den vorgegebenen Massen ¼, 1 und 4 beträgt die vorhergesagte Chance auf mindestens einen Randempfang bis zum Schnitt 7/16 der Referenzzeit 5,58 %, 21,82 % und 68,11 %. Eine separat implementierte numerische Rechnung reproduziert die Vorhersagen. Der direkte und der zweistufige Transport stimmen überein, wenn frühere, noch unterwegs befindliche Nachrichten berücksichtigt werden. Die physische CST-Übergangsregel und die externe H7-Replikation sind offen. Acht physische Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[H7-Replikationsauftrag ohne Vergleichswerte (ZIP)](packages/H7-Replikationsauftrag-ohne-Ergebnis.zip) · [Kurzbericht (PDF)](reports/CST-DUST-Schritt-3-Dynamik-und-H7.pdf) · [Herleitung, Daten und Code](schritt_3_dynamik_und_h7_v0_1/README.md) · [Gesamtpaket mit Ergebnissen (ZIP)](packages/CST-DUST-Schritt-3-Dynamik-und-H7-Pruefpaket.zip)
+
 ## Dichte und Materialkanal im N23-Radiusvergleich
 
 In einem festen flachen Kontrollfenster haben die unmarkierten Ereignisordnungen für die Radien 1024 und 2048 bei allen vier geprüften Dichten dieselbe Verteilung. Meldet jede neue Probe ihre Materialseite, unterscheiden sich bei zwölf erwarteten Zusatzereignissen 94,73 % der gekoppelten Paare in mindestens einem Bit. Der Leser einer einzelnen Welt wählt in 81,76 % der unabhängigen Testfälle den richtigen Radius. Bei 128 erwarteten Zusatzereignissen trifft er 4088 von 4096 Entscheidungen richtig. Der Befund gilt für die beiden vorgegebenen Kontrollradien. Die acht physischen Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
