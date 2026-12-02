@@ -1,10 +1,16 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
-## Kann der Staub hinter dem schweren Empfänger weiterlaufen?
+## Die Uhrbilanzen schliessen die 58 verbliebenen N28-Ketten aus
 
-Für die vier schweren N25-Fälle aus PR #438 scheitert bei archivierten Randintervallen und ±1/1024 zusätzlichem Spielraum der inneren Uhren jede endliche Fortsetzung mit ausschliesslich positiven Orten strikt nach dem Empfänger. Schon der erste neue Ort verletzt seine Dichtegleichung oder die Uhrordnung. Auch bei Zulassung leerer Orte sind alle 600 N27-Anbindungen ausgeschlossen. Bei N28 bleiben 58 der 1 200 geprüften Anbindungen einer Kette mit einem leeren und zwei positiven Orten offen. Für diese 58 Fälle ist noch keine stationäre Lösung nachgewiesen. P3 steht auf `HOLD`, die acht Pilotradien und die 60 Prüfpunkte auf `NOT_RUN`.
+Bei den archivierten Randintervallen und ±1/1024 zusätzlichem Spielraum der inneren Uhren scheitern alle 1 200 geprüften N28-Anbindungen der vier schweren N25-Ausgangsfälle. Die Kette besteht aus einem leeren Ort und zwei positiven Orten, der letzte ist terminal. In jedem der 58 Restfälle verfehlt mindestens eine freie Uhrbilanz die Null um mehr als 0,00024 rohe Modelleinheiten. P3 steht auf `HOLD`. Die acht Pilotradien und die 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
 
-[Lesefassung im Browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-N27-Erster-Nachfolger.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-N27-Erster-Nachfolger.pdf) · [Herleitung, Daten und Code](n27_erster_nachfolger_v0_1/README.md) · [58 offene N28-Fälle (JSON)](n27_erster_nachfolger_v0_1/Offene_N28.json) · [Offline-Prüfpaket (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST-DUST-N27-Erster-Nachfolger-Pruefpaket.zip)
+[Lesefassung im Browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-N28-Gemeinsame-Uhrbilanz.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-N28-Gemeinsame-Uhrbilanz.pdf) · [Herleitung, Daten und Code](n28_gemeinsame_uhrbilanz_v0_1/README.md) · [58 Einzelnachweise (JSON)](n28_gemeinsame_uhrbilanz_v0_1/Ergebnisse.json) · [Offline-Prüfpaket (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST-DUST-N28-Gemeinsame-Uhrbilanz-Pruefpaket.zip)
+
+## Vorprüfung aus PR #439 zum ersten Nachfolger
+
+Für die vier schweren N25-Fälle aus PR #438 scheitert bei archivierten Randintervallen und ±1/1024 zusätzlichem Spielraum der inneren Uhren jede endliche Fortsetzung mit ausschliesslich positiven Orten strikt nach dem Empfänger. Schon der erste neue Ort verletzt seine Dichtegleichung oder die Uhrordnung. Auch bei Zulassung leerer Orte sind alle 600 N27-Anbindungen ausgeschlossen. Bei N28 blieben in der Vorprüfung 58 der 1 200 geprüften Anbindungen einer Kette mit einem leeren und zwei positiven Orten offen. P3 steht auf `HOLD`, die acht Pilotradien und die 60 Prüfpunkte auf `NOT_RUN`.
+
+[Lesefassung im Browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-N27-Erster-Nachfolger.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-N27-Erster-Nachfolger.pdf) · [Herleitung, Daten und Code](n27_erster_nachfolger_v0_1/README.md) · [58 Restfälle aus PR #439 (JSON)](n27_erster_nachfolger_v0_1/Offene_N28.json) · [Offline-Prüfpaket (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST-DUST-N27-Erster-Nachfolger-Pruefpaket.zip)
 
 ## Vorprüfung aus PR #438 zu den sieben N25-Anbindungen
 
