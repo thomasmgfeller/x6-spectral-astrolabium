@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Vier Materialmarken mit Radar vermessen
+
+Zwölf Radarumlaufzeiten begrenzen die sechs Sehnen zwischen vier mitgeführten Marken auf einer ruhenden oder gleichförmig schrumpfenden Kugelschale. Bei einer Taktbreite von 1/4096 unterscheiden alle 24 festgelegten Kontrollfälle volle Sicht von einer einzelnen idealen Kappe mit 64,05 % Flächenanteil, über die gesamte gemeinsame Messunsicherheit hinweg. Bei grobem Takt können beide Sichtmodelle dieselben Meldungen liefern. Im frühen N23-Fenster reicht die Zeit für diese Eichung bei beiden Vergleichsradien nicht aus. Die acht physischen Pilotradien und die 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST-DUST-Viermarkenregister-mit-Radarintervallen.pdf) · [Herleitung und Code](viermarkenregister_mit_radarintervallen_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST-DUST-Viermarkenregister-mit-Radarintervallen-Pruefpaket.zip)
+
 ## Vier Materialmarken auf einer teilweise sichtbaren Staubschale
 
 Vier tetraedrisch verteilte Marken unterscheiden volle Sicht von einer einzelnen idealen Kappe mit 64,05 % Flächenanteil, wenn Auslösung und Fensterschluss für jede Marke belegt sind. Im frühen N23-Fenster kann kein Ereignis die vier Meldungen einer der neun möglichen Quellgruppen sammeln. In den sechs N35-Kontrollen gibt es einen späteren Sammelort, doch die Nahkontakte liegen jeweils in einem kleinen Winkelbereich. Die acht physischen Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.

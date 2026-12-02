@@ -1,5 +1,9 @@
 # X6 Spectral Astrolabium
 
+**CST-DUST · Four material markers measured by radar.** Twelve round-trip times constrain all six chords between four markers on a static or uniformly contracting spherical shell. At a clock resolution of 1/4096, all 24 prescribed controls distinguish full coverage from a single ideal cap covering 64.05% of the shell, across the joint timing uncertainty. At coarse resolution, the two coverage models can give identical records. The early N23 archive has too little time for this calibration at either reference radius. The eight physical pilot radii and 60 P3 checkpoints are `NOT_RUN`.
+
+[Report (PDF)](research/rax_cqg/dust_collapse/reports/CST-DUST-Viermarkenregister-mit-Radarintervallen.pdf) · [Derivation and code](research/rax_cqg/dust_collapse/viermarkenregister_mit_radarintervallen_v0_1/README.md) · [Offline package (ZIP)](research/rax_cqg/dust_collapse/packages/CST-DUST-Viermarkenregister-mit-Radarintervallen-Pruefpaket.zip)
+
 **CST-DUST · Four markers on a partially observed dust shell.** Four tetrahedrally arranged markers distinguish full coverage from any single ideal cap covering 64.05% of a round shell, provided each emission and the end of its reception window are recorded. The N23 window cannot collect all four reports from any of the nine candidate groups. The six N35 controls admit a later collector, but their near echoes sample a small angular patch. The eight physical pilot radii and 60 P3 checkpoints remain `NOT_RUN`.
 
 [Report (PDF)](research/rax_cqg/dust_collapse/reports/CST-DUST-Vier-Materialmarken-und-Kappenpruefung.pdf) · [Derivation and code](research/rax_cqg/dust_collapse/vier_materialmarken_und_kappenpruefung_v0_1/README.md) · [Offline package (ZIP)](research/rax_cqg/dust_collapse/packages/CST-DUST-Vier-Materialmarken-und-Kappenpruefung-Pruefpaket.zip)
