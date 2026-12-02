@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Randantwort an Ereignis 2
+
+Die an der schweren N23-Präparation kalibrierte Randuhrregel sagt für die leichte Präparation einen Strom von 0,757196 voraus. Ihre Felder ergeben 2,172304. Bei festen schweren Randuhren und einem Viertel der vier späten Randgewichte liefert der Skalierungssatz dagegen 1,8924545211. Die Neulösung aller 26 Gleichungen bestätigt die Vorhersage auf weniger als zwei Milliardstel rohe Stromeinheiten. Nach Verschiebung der Umgebungsvorgabe bleiben alle 300 gemischten N28-Anbindungen des vierten schweren Ursprungs in den geprüften Innenzeitbereichen ausgeschlossen. P3 steht auf `HOLD`, acht Pilotradien und 60 Prüfpunkte auf `NOT_RUN`.
+
+[Lesefassung im Browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-Y2-Randantwort.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-Y2-Randantwort.pdf) · [Herleitung und Prüfcode](y2_randantwort_v0_1/README.md) · [Ergebnisregister](y2_randantwort_v0_1/Ergebnisse.json) · [Offline-Prüfpaket](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST-DUST-Y2-Randantwort-Pruefpaket.zip)
+
 ## Stationäre Präparationen und ihre Vergröberung
 
 Die 1 200 ausgeschlossenen N28-Anbindungen gehören zu einer bestimmten gemischten Kettenfamilie. Dieselbe schwere N23-Präparation erlaubt eine stationäre Fortsetzung der Staubfelder auf N28 mit fünf unvergleichbaren leeren Empfängern. Der Bericht beweist die Konstruktion und gibt an, auf welchen Lösungen das Vergessen der Empfänger definiert ist. P3 steht auf `HOLD`. Acht Pilotradien und 60 Prüfpunkte stehen auf `NOT_RUN`.

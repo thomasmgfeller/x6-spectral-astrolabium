@@ -1,5 +1,9 @@
 # X6 Spectral Astrolabium
 
+**CST-DUST · Boundary current at event 2.** On the light N23 preparation the clock-only boundary law calibrated on the heavy preparation predicts 0.757196, while the fields give 2.172304. With the heavy boundary clocks fixed and all four late boundary weights reduced to one quarter, the scaling law predicts 1.8924545211. An independent 26-equation solve agrees within two billionths in raw current units. After the boundary drive is changed, all 300 mixed N28 attachments of the fourth heavy starting configuration remain excluded within the tested interior clock ranges. P3 remains on hold.
+
+[Read in browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-Y2-Randantwort.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-Y2-Randantwort.pdf) · [Derivation and verification code](research/rax_cqg/dust_collapse/y2_randantwort_v0_1/README.md) · [Exact results](research/rax_cqg/dust_collapse/y2_randantwort_v0_1/Ergebnisse.json) · [Offline package](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST-DUST-Y2-Randantwort-Pruefpaket.zip)
+
 **CST-DUST · Stationary preparations and coarse-graining.** The 1,200 excluded N28 attachments form a specific mixed chain. The same heavy N23 preparation admits a stationary dust-field extension to N28 with five mutually incomparable empty receivers. The report gives the construction and identifies which solution maps have been proved. P3 remains on hold.
 
 [Read in browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-Stationaritaet.html) · [PDF](research/rax_cqg/dust_collapse/reports/CST-DUST-Stationaritaet.pdf) · [Read on GitHub](research/rax_cqg/dust_collapse/reports/CST-DUST-Stationaritaet.md)
