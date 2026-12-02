@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Welches Ereignis markiert die mitbewegte Stauboberfläche?
+
+Auf N22 hängt der Durchgang durch das frühe Messfenster davon ab, ob Staubpfade leere Ereignisse überspringen dürfen. Auf N23 ist Ereignis 21 das einzige positiv besetzte Ereignis im Fenster und hat keinen Nachfolger. Zwei zusätzliche leere Ereignisse erlauben einen kausalen Empfang und erfüllen die geprüften Staubfeldgleichungen. In einer separaten klassischen Kontrolle liefern Radar und die Abstände zwischen vier mitbewegten Materialmarken in allen sechs Masse-Zeit-Kombinationen vereinbare Flächen. Die Zuordnung zur äussersten Materie auf N22 und N23 bleibt offen. Acht physische Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST-DUST-P3-Schritt-3-Flaeche-der-Stauboberflaeche.pdf) · [Herleitung, Daten und Code](p3_schritt_3_flaeche_der_stauboberflaeche_v0_1/README.md) · [Offline-Prüfpaket (ZIP)](packages/CST-DUST-P3-Schritt-3-Flaeche-der-Stauboberflaeche-Pruefpaket.zip)
+
 ## Lässt sich die Masseneichung von N22 auf N23 übertragen?
 
 Einmal an der nominellen leichten N22-Präparation geeicht, liefert die Wirkungsladung für die Einheitsdosis 0,997307 auf dem N22-Referenzzweig und 0,934594 auf dem stationären N23-Zweig. Selbst der beste gemeinsame Faktor verfehlt das Zwei-Prozent-Ziel über die untersuchten Modellzustände. Zwei äussere Stationen bestimmen in einer separaten klassischen Kontrolle die Massen 1 und 4. Für dieselben CST-Präparationen fehlt eine unabhängig gemessene positive Masse. Acht physische Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
