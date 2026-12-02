@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Kann die Materie von Ereignis 21 weiterlaufen?
+
+Auf beiden stationären N23-Präparationen schliessen die Staubgleichungen innerhalb der geprüften Uhrbereiche eine positive Fortsetzung durch ein oder zwei neue Ereignisse ausschliesslich in der Zukunft von 21 aus. Geprüft wurden je Präparation alle 36 Einzelanbindungen und alle 495 aufeinanderfolgenden Paare. In separaten klassischen Kollapskontrollen grenzen zwei geeichte Reihen von Materialsonden den Radius in allen sechs Masse-Zeit-Fällen auf ±5 % ein und erkennen den falsch zugeordneten Spiegel. Acht physische Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST-DUST-P3-Ereignis-21-Fortsetzung-und-Materialgrenze.pdf) · [Herleitung, Daten und Code](p3_ereignis_21_fortsetzung_und_materialgrenze_v0_1/README.md) · [Offline-Prüfpaket (ZIP)](packages/CST-DUST-P3-Ereignis-21-Fortsetzung-und-Materialgrenze-Pruefpaket.zip)
+
 ## Welches Ereignis markiert die mitbewegte Stauboberfläche?
 
 Auf N22 hängt der Durchgang durch das frühe Messfenster davon ab, ob Staubpfade leere Ereignisse überspringen dürfen. Auf N23 ist Ereignis 21 das einzige positiv besetzte Ereignis im Fenster und hat keinen Nachfolger. Zwei zusätzliche leere Ereignisse erlauben einen kausalen Empfang und erfüllen die geprüften Staubfeldgleichungen. In einer separaten klassischen Kontrolle liefern Radar und die Abstände zwischen vier mitbewegten Materialmarken in allen sechs Masse-Zeit-Kombinationen vereinbare Flächen. Die Zuordnung zur äussersten Materie auf N22 und N23 bleibt offen. Acht physische Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
