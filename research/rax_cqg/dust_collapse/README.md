@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Kann ein seitlicher Materiepfad Ereignis 21 fortsetzen?
+
+Auf beiden archivierten N23-Präparationen scheitern je 42 114 Anbindungen mit zwei neuen positiv besetzten Orten und einem gemeinsamen terminalen Empfänger. Bei zusätzlich ±1/1024 Spielraum für jede alte Uhr bleiben vier Anbindungen auf dem schweren und drei auf dem leichten Zweig offen. Alle sieben verlangen eine Einfügung vor den alten Ereignissen 9 und 10. Die acht physischen Pilotradien und die 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Beide Berichtsseiten auf GitHub lesen](reports/N25-Seitliche-Anbindung/README.md) · [Kurzbericht (PDF)](reports/CST-DUST-N25-Seitliche-Anbindung.pdf) · [Herleitung, Daten und Code](n25_seitliche_anbindung_v0_1/README.md) · [Offline-Prüfpaket (ZIP)](packages/CST-DUST-N25-Seitliche-Anbindung-Pruefpaket.zip)
+
 ## Kann die Materie von Ereignis 21 weiterlaufen?
 
 Auf beiden stationären N23-Präparationen schliessen die Staubgleichungen innerhalb der geprüften Uhrbereiche eine positive Fortsetzung durch ein oder zwei neue Ereignisse ausschliesslich in der Zukunft von 21 aus. Geprüft wurden je Präparation alle 36 Einzelanbindungen und alle 495 aufeinanderfolgenden Paare. In separaten klassischen Kollapskontrollen grenzen zwei geeichte Reihen von Materialsonden den Radius in allen sechs Masse-Zeit-Fällen auf ±5 % ein und erkennen den falsch zugeordneten Spiegel. Acht physische Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
