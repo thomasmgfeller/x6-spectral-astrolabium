@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Lässt sich die Masseneichung von N22 auf N23 übertragen?
+
+Einmal an der nominellen leichten N22-Präparation geeicht, liefert die Wirkungsladung für die Einheitsdosis 0,997307 auf dem N22-Referenzzweig und 0,934594 auf dem stationären N23-Zweig. Selbst der beste gemeinsame Faktor verfehlt das Zwei-Prozent-Ziel über die untersuchten Modellzustände. Zwei äussere Stationen bestimmen in einer separaten klassischen Kontrolle die Massen 1 und 4. Für dieselben CST-Präparationen fehlt eine unabhängig gemessene positive Masse. Acht physische Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST-DUST-P3-Schritt-2-Unabhaengige-Masseneichung.pdf) · [Herleitung, Daten und Code](p3_schritt_2_unabhaengige_masseneichung_v0_1/README.md) · [Offline-Prüfpaket (ZIP)](packages/CST-DUST-P3-Schritt-2-Unabhaengige-Masseneichung-Pruefpaket.zip)
+
 ## Welche Geburt ist am Präfix 1564 möglich?
 
 Die archivierten Randbedingungen erlauben für den linearen Anteil des Zweigs A jeden Wert zwischen null und eins. Als nächste Geburt am markierten Präfix scheidet A aus, denn das neue Ereignis müsste vor zwei bereits vorhandenen Ereignissen liegen. B erfüllt die kausale Bedingung. In einem endlichen Wachstumsmodell stimmen direkter und zweistufiger Transport für alle 353 markierten Ausgänge je Anfangsträger und Parameterwert überein. Die physische Wachstumsregel und die Fläche der mitbewegten Stauboberfläche sind offen. Acht physische Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
