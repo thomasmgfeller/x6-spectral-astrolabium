@@ -1,5 +1,9 @@
 # X6 Spectral Astrolabium
 
+**CST-DUST · Stationary preparations and coarse-graining.** The 1,200 excluded N28 attachments form a specific mixed chain. The same heavy N23 preparation admits a stationary dust-field extension to N28 with five mutually incomparable empty receivers. The report gives the construction and identifies which solution maps have been proved. P3 remains on hold.
+
+[Read in browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-Stationaritaet.html) · [PDF](research/rax_cqg/dust_collapse/reports/CST-DUST-Stationaritaet.pdf) · [Read on GitHub](research/rax_cqg/dust_collapse/reports/CST-DUST-Stationaritaet.md)
+
 **CST-DUST · Clock balance excludes the 58 remaining N28 chains.** For the four heavy N25 starting configurations, all 1,200 tested attachments of one empty event followed by two positive events, with the last event terminal, are now excluded at the archived boundary intervals and an additional interior clock tolerance of ±1/1024. In each of the 58 previously open cases, at least one free clock has a current imbalance greater than 0.00024 in absolute value in the raw model units. P3 remains on hold.
 
 [Read in browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-N28-Gemeinsame-Uhrbilanz.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-N28-Gemeinsame-Uhrbilanz.pdf) · [Derivation, data and code](research/rax_cqg/dust_collapse/n28_gemeinsame_uhrbilanz_v0_1/README.md) · [58 case certificates (JSON)](research/rax_cqg/dust_collapse/n28_gemeinsame_uhrbilanz_v0_1/Ergebnisse.json) · [Offline package (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST-DUST-N28-Gemeinsame-Uhrbilanz-Pruefpaket.zip)
