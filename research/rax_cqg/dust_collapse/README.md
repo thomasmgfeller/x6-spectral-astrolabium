@@ -1,8 +1,14 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
-## Kann ein seitlicher Materiepfad Ereignis 21 fortsetzen?
+## Die sieben offenen N25-Anbindungen sind bei festen Randintervallen ausgeschlossen
 
-Auf beiden archivierten N23-Präparationen scheitern je 42 114 Anbindungen mit zwei neuen positiv besetzten Orten und einem gemeinsamen terminalen Empfänger. Bei zusätzlich ±1/1024 Spielraum für jede alte Uhr bleiben vier Anbindungen auf dem schweren und drei auf dem leichten Zweig offen. Alle sieben verlangen eine Einfügung vor den alten Ereignissen 9 und 10. Die acht physischen Pilotradien und die 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+Bleiben die acht Randuhren und Randgewichte in ihren archivierten Intervallen, scheitern alle 42 114 geprüften Anbindungen je Präparation auch bei ±1/128 zusätzlichem Spielraum der alten inneren Uhren. Bei ±1/1024 bleibt der Dichtewiderspruch der drei leichten Restfälle bei beliebig vielen zusätzlichen Ereignissen ausschliesslich nach dem Empfänger bestehen. Für die vier schweren Restfälle scheitern alle 48 Anbindungen eines einzelnen positiven, terminalen Nachfolgers. Ob mehrere Nachfolger gemeinsam den nötigen Ausgangsstrom tragen können, ist offen. Die acht Pilotradien und die 60 P3-Prüfpunkte stehen auf `NOT_RUN`. P3 bleibt auf `HOLD`.
+
+[Lesefassung im Browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-N25-Anbindungen.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-N25-Anbindungen.pdf) · [Herleitung, Daten und Code](n25_dichte_und_uhrbilanz_v0_1/README.md) · [Offline-Prüfpaket (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST-DUST-N25-Anbindungen-Pruefpaket.zip)
+
+## Vorprüfung aus PR #437 zum seitlichen Materiepfad an Ereignis 21
+
+Auf beiden archivierten N23-Präparationen scheitern je 42 114 Anbindungen mit zwei neuen positiv besetzten Orten und einem gemeinsamen terminalen Empfänger. Bei zusätzlich ±1/1024 Spielraum für jede alte Uhr liess die Vorprüfung vier Anbindungen auf dem schweren und drei auf dem leichten Zweig offen. Alle sieben verlangen eine Einfügung vor den alten Ereignissen 9 und 10. Die acht physischen Pilotradien und die 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
 
 [Beide Berichtsseiten auf GitHub lesen](reports/N25-Seitliche-Anbindung/README.md) · [Kurzbericht (PDF)](reports/CST-DUST-N25-Seitliche-Anbindung.pdf) · [Herleitung, Daten und Code](n25_seitliche_anbindung_v0_1/README.md) · [Offline-Prüfpaket (ZIP)](packages/CST-DUST-N25-Seitliche-Anbindung-Pruefpaket.zip)
 
