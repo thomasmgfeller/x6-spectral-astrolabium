@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Dichte und Materialkanal im N23-Radiusvergleich
+
+In einem festen flachen Kontrollfenster haben die unmarkierten Ereignisordnungen für die Radien 1024 und 2048 bei allen vier geprüften Dichten dieselbe Verteilung. Meldet jede neue Probe ihre Materialseite, unterscheiden sich bei zwölf erwarteten Zusatzereignissen 94,73 % der gekoppelten Paare in mindestens einem Bit. Der Leser einer einzelnen Welt wählt in 81,76 % der unabhängigen Testfälle den richtigen Radius. Bei 128 erwarteten Zusatzereignissen trifft er 4088 von 4096 Entscheidungen richtig. Der Befund gilt für die beiden vorgegebenen Kontrollradien. Die acht physischen Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST-DUST-Dichte-und-Materialkanal-im-Radiusvergleich.pdf) · [Herleitung, Messregister und Code](dichte_und_materialkanal_im_radiusvergleich_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST-DUST-Dichte-und-Materialkanal-im-Radiusvergleich-Pruefpaket.zip)
+
 ## Vier Materialmarken mit Radar vermessen
 
 Zwölf Radarumlaufzeiten begrenzen die sechs Sehnen zwischen vier mitgeführten Marken auf einer ruhenden oder gleichförmig schrumpfenden Kugelschale. Bei einer Taktbreite von 1/4096 unterscheiden alle 24 festgelegten Kontrollfälle volle Sicht von einer einzelnen idealen Kappe mit 64,05 % Flächenanteil, über die gesamte gemeinsame Messunsicherheit hinweg. Bei grobem Takt können beide Sichtmodelle dieselben Meldungen liefern. Im frühen N23-Fenster reicht die Zeit für diese Eichung bei beiden Vergleichsradien nicht aus. Die acht physischen Pilotradien und die 60 P3-Prüfpunkte stehen auf `NOT_RUN`.

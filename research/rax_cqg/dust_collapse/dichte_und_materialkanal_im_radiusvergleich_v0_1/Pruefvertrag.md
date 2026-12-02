@@ -1,0 +1,23 @@
+# Schritt 2 · Vorab festgelegter Paarversuch
+
+## Präparation und Datentrennung
+
+Verglichen werden die in PR #423 verwendeten Kugeln mit C_R=(0,0,−R), Radius R−c und c=(t−1/2)/8 für die Halbuhr-Radien R=1024 und 2048. Das schwere Archivbeispiel mit gleichem Seitenbit, Sondenbahn 17, bleibt fest. Für die Erweiterung werden Mittelpunkte der archivierten Zeitintervalle als numerische Modellkoordinaten benutzt. Die vorhandenen Archivbits sind beiden Lesern zugänglich. Flache Minkowski-Metrik, synchronisierte Probe und Sammelzeit sowie zuverlässige, passive Innen-/Aussenmeldung sind zusätzliche Modellannahmen.
+
+Für alle Realisationen gelten dieselbe Region 15/32 ≤ t ≤ 17/32, x²+y² ≤ 64², 0 ≤ w=−z−c ≤ 1 und homogener Poissonprozess in dt dx dy dz. Die über die Region verteilte Apparatur ist bewusst auf den Tangentialbereich beider Modellkugeln ausgelegt. Keine Anpassung des Fensters an einen einzelnen Lauf. Ein späterer Empfänger bei (t,x,y,z)=(66,0,0,0) kann alle neuen Berichte sammeln. Die Sammelzeit ist kein früher N23-Auslesetermin. Jedes Ereignis erzeugt eine gezählte Probe. Der alte Leser erhält Zahl und Ordnung, einschliesslich der Beziehungen zum festen Archiv, jedoch keine neuen Materialbits. Der erweiterte Leser erhält zu denselben Ereignissen zusätzlich deren vollständige Seitenmeldungen. Die Leser erhalten keine Einbettungskoordinaten, Zentren, Dichte, Erzeugungs-IDs, Paarpartner oder Sollwerte. Eine identische kalibrierte Versuchseinstellung je Dichtestufe darf für die zugehörigen Referenzläufe bekannt sein.
+
+## Feste Stichprobe
+
+Die vier erwarteten zusätzlichen Ereigniszahlen μ=4,12,32,128 variieren nur die Dichte ρ=μ/V. Je Stufe 2048 gekoppelte Paare auf denselben Ereignissen. Separat je Radius 512 unabhängige Referenzläufe zur Festlegung der Schwelle, 1023 zur Kalibrierung der Kandidatenmenge und 2048 zurückgehaltene Einzelläufe. Getrennte PCG64-Ströme aus SeedSequence([20261202,μ,Rolle,Welt]), Rollen 0=Paar, 1=Referenz, 2=Kalibrierung, 3=Test. Für das gekoppelte Paar Welt=0, sonst 0=klein und 1=gross. Pro Versuch N aus Poisson(μ), danach N Vierertupel unabhängiger Gleichverteilungen. Keine nachträgliche Auswahl günstiger Läufe oder Seeds.
+
+## Auslese und Grenzen
+
+Seien K die Innenbits und N die neuen Ereignisse. Je Stufe ist die Entscheidungsschwelle das arithmetische Mittel der beiden über alle Referenzereignisse gepoolten Innenanteile. Kleine Anteile stimmen für 1024, grosse für 2048. Bei Gleichstand oder N=0 lautet der erzwungene Punktentscheid 1024. Er dient nur zur bezifferten Fehlerhäufigkeit bei gleich gewichteten Hypothesen. Der alte Leser meldet stets beide Kandidaten, sein Punktentscheid ist 1024. Im Paar muss seine ganze Eingabe identisch bleiben. Die nachträgliche Auswertung einer Welt erhält pro Versuch ausschliesslich deren eigene Meldungen.
+
+Für den kleinen Radius zählt als Ungünstigkeit max(0,K/N−Schwelle), für den grossen max(0,Schwelle−K/N). Bei N=0 sind beide Scores null. Die klassenspezifische Kalibrierschwelle ist der Eintrag auf Rang ceil(0,95(m+1)) bei m=1023 aufsteigend sortierten Scores. Einschluss bei Gleichheit. Veröffentlicht werden je Welt die Fehlerhäufigkeit und die Überdeckung des wahren Radius durch die Kandidatenmenge, die richtige Einzelentscheidung und beide Kandidaten. Das Intervall ist die Hülle dieser Zweipunktmenge. Für allgemeine kontinuierliche Radien ist keine Überdeckung festgelegt.
+
+## Vorhersagen und Kontrolle
+
+Im gewählten Zylinder ist das Volumen V=256π. Mit q=x²+y² ist genau q<2(R−c)w−w² innen. Die beiden Volumina sind geschachtelt. Der über alle Proben gemittelte Innenanteil ist (R−1/3)/4096, die Differenz 1/4. Daher gilt K_unterschiedlich ∼ Poisson(μ/4). Die Paarquote mit mindestens einem anderen Bit hat Sollwert 1−exp(−μ/4). Bericht der beobachteten Anteile und zweiseitiger exakter 95-%-Binomialintervalle. Die vier Paarquoten werden zusätzlich mit Bonferroni-korrigierten exakten Tests (gemeinsames Niveau 1 %) gegen die Sollwerte geprüft. Die Punktfehler und Überdeckungen unabhängiger Testwelten werden deskriptiv mit Monte-Carlo-Intervallen ausgewiesen. Für die einzelne unbekannte Welt wird die 95-%-Paarquote nicht als Erfolgsziel übernommen.
+
+Numerische Gegenkontrollen: archivierte 161 Relationen und Seitenbits für beide Radien, Lichtweg zum Sammler, direkte Distanzformel gegen Seitenformel, beispielhafte vollständige Brute-Force-Ordnung gegen räumlich beschleunigte Suche, Umbenennung, fehlende Seitenmeldung, Identität nach Entfernen des Kanals. Der Prüfer muss aus archivierten Auslesedaten ohne Koordinaten reproduzieren können. Kein P3-Lauf, keine Masseneichung und keine Änderung an GitHub in diesem Schritt.
