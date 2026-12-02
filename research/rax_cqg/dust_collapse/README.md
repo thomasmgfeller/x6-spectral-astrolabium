@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Welche Geburt ist am Präfix 1564 möglich?
+
+Die archivierten Randbedingungen erlauben für den linearen Anteil des Zweigs A jeden Wert zwischen null und eins. Als nächste Geburt am markierten Präfix scheidet A aus, denn das neue Ereignis müsste vor zwei bereits vorhandenen Ereignissen liegen. B erfüllt die kausale Bedingung. In einem endlichen Wachstumsmodell stimmen direkter und zweistufiger Transport für alle 353 markierten Ausgänge je Anfangsträger und Parameterwert überein. Die physische Wachstumsregel und die Fläche der mitbewegten Stauboberfläche sind offen. Acht physische Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST-DUST-Praefix-1564-Geburt-und-Gewichtsbereich.pdf) · [Herleitung, Daten und Code](praefix_1564_geburt_und_gewichtsbereich_v0_1/README.md) · [Offline-Prüfpaket (ZIP)](packages/CST-DUST-Praefix-1564-Geburt-und-Gewichtsbereich-Pruefpaket.zip)
+
 ## Randempfang im klassischen Staubkollaps und H7-Replikationsauftrag
 
 Bei den vorgegebenen Massen ¼, 1 und 4 beträgt die vorhergesagte Chance auf mindestens einen Randempfang bis zum Schnitt 7/16 der Referenzzeit 5,58 %, 21,82 % und 68,11 %. Eine separat implementierte numerische Rechnung reproduziert die Vorhersagen. Der direkte und der zweistufige Transport stimmen überein, wenn frühere, noch unterwegs befindliche Nachrichten berücksichtigt werden. Die physische CST-Übergangsregel und die externe H7-Replikation sind offen. Acht physische Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
