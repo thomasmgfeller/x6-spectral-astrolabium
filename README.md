@@ -1,5 +1,9 @@
 # X6 Spectral Astrolabium
 
+**CST-DUST · Which event marks the comoving dust surface?** On N22, passage through the early measurement window depends on whether a dust path may skip empty events. On N23, event 21 is the only occupied event in the window and has no successor. Two added empty events can receive its signal while satisfying the tested dust equations. In a separate classical collapse model, radar and distances between four comoving material markers give compatible areas in six mass–time cases. The material surface on N22 and N23 is still unidentified. P3 remains on hold.
+
+[Report (PDF)](research/rax_cqg/dust_collapse/reports/CST-DUST-P3-Schritt-3-Flaeche-der-Stauboberflaeche.pdf) · [Derivation, data and code](research/rax_cqg/dust_collapse/p3_schritt_3_flaeche_der_stauboberflaeche_v0_1/README.md) · [Offline package (ZIP)](research/rax_cqg/dust_collapse/packages/CST-DUST-P3-Schritt-3-Flaeche-der-Stauboberflaeche-Pruefpaket.zip)
+
 **CST-DUST · Can the same mass calibration be used on N22 and N23?** After one calibration on the nominal light N22 preparation, the action current reads 0.997307 for a unit model dose on the N22 reference branch and 0.934594 on the stationary N23 branch. Even the best common gain for this current misses the 2% target across the tested model states. A separate classical control recovers masses 1 and 4 from two stations outside the dust. An independently measured positive mass on the same causal-set preparations is still missing. P3 remains on hold.
 
 [Report (PDF)](research/rax_cqg/dust_collapse/reports/CST-DUST-P3-Schritt-2-Unabhaengige-Masseneichung.pdf) · [Derivation, data and code](research/rax_cqg/dust_collapse/p3_schritt_2_unabhaengige_masseneichung_v0_1/README.md) · [Offline package (ZIP)](research/rax_cqg/dust_collapse/packages/CST-DUST-P3-Schritt-2-Unabhaengige-Masseneichung-Pruefpaket.zip)
