@@ -1,5 +1,9 @@
 # X6 Spectral Astrolabium
 
+**CST-DUST · Four markers on a partially observed dust shell.** Four tetrahedrally arranged markers distinguish full coverage from any single ideal cap covering 64.05% of a round shell, provided each emission and the end of its reception window are recorded. The N23 window cannot collect all four reports from any of the nine candidate groups. The six N35 controls admit a later collector, but their near echoes sample a small angular patch. The eight physical pilot radii and 60 P3 checkpoints remain `NOT_RUN`.
+
+[Report (PDF)](research/rax_cqg/dust_collapse/reports/CST-DUST-Vier-Materialmarken-und-Kappenpruefung.pdf) · [Derivation and code](research/rax_cqg/dust_collapse/vier_materialmarken_und_kappenpruefung_v0_1/README.md) · [Offline package (ZIP)](research/rax_cqg/dust_collapse/packages/CST-DUST-Vier-Materialmarken-und-Kappenpruefung-Pruefpaket.zip)
+
 **CST-DUST · Measuring the area of a partially observed dust shell.** In spherical controls, a calibrated event count and a short radial radar pulse give an area interval. With independent angular probes, the readout distinguishes a classical shell observed over 64.05% of its solid angle from a smaller shell fully observed. In the early fixed-centre N23 model, signals from old events can reach at most 51.94% of directions on the heavy branch and 51.11% on the light branch. The eight physical pilot radii and 60 P3 checkpoints are `NOT_RUN`.
 
 - **Shell area** · [report (PDF)](research/rax_cqg/dust_collapse/reports/CST-DUST-Schalenflaeche-aus-Zaehlungen.pdf) · [derivation and code](research/rax_cqg/dust_collapse/schalenflaeche_aus_zaehlungen_v0_1/README.md) · [offline package (ZIP)](research/rax_cqg/dust_collapse/packages/CST-DUST-Schalenflaeche-aus-Zaehlungen-Pruefpaket.zip)
