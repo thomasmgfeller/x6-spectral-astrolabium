@@ -1,5 +1,9 @@
 # X6 Spectral Astrolabium
 
+**CST-DUST · Can the same mass calibration be used on N22 and N23?** After one calibration on the nominal light N22 preparation, the action current reads 0.997307 for a unit model dose on the N22 reference branch and 0.934594 on the stationary N23 branch. Even the best common gain for this current misses the 2% target across the tested model states. A separate classical control recovers masses 1 and 4 from two stations outside the dust. An independently measured positive mass on the same causal-set preparations is still missing. P3 remains on hold.
+
+[Report (PDF)](research/rax_cqg/dust_collapse/reports/CST-DUST-P3-Schritt-2-Unabhaengige-Masseneichung.pdf) · [Derivation, data and code](research/rax_cqg/dust_collapse/p3_schritt_2_unabhaengige_masseneichung_v0_1/README.md) · [Offline package (ZIP)](research/rax_cqg/dust_collapse/packages/CST-DUST-P3-Schritt-2-Unabhaengige-Masseneichung-Pruefpaket.zip)
+
 **CST-DUST · Which event can be born next at prefix 1564?** The archived constraints admit every linear share strictly between zero and one for branch A. At the same marked prefix, A would precede two existing events and B can be born next. Direct and two-step transport agree on all 353 marked outcomes per initial carrier and parameter in a finite growth model. The physical growth law and dust surface area remain open. The eight physical pilot radii and 60 P3 checkpoints are `NOT_RUN`.
 
 [Report (PDF)](research/rax_cqg/dust_collapse/reports/CST-DUST-Praefix-1564-Geburt-und-Gewichtsbereich.pdf) · [Derivation, data and code](research/rax_cqg/dust_collapse/praefix_1564_geburt_und_gewichtsbereich_v0_1/README.md) · [Offline package (ZIP)](research/rax_cqg/dust_collapse/packages/CST-DUST-Praefix-1564-Geburt-und-Gewichtsbereich-Pruefpaket.zip)
