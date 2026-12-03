@@ -108,8 +108,8 @@
     "LICENSE_SCOPE.md": "fe958f097f83f676f1009a12dceaedf6d1cbd4773d2ed3b0c9b3e9958ad704a7",
     "MODULE_REGISTRY.json": "722dced0bb939a3e8eeaf50953ac9a96fd95c203f5dad4859581db777cf42e87",
     "NOTICE": "1699e29d2ca9ce0518f79446a7714fa41c2b8ce66451729eafe9657c589e760d",
-    "README.md": "ba9ce275acfbbc3430b878f75548cb6a4d4bd0d3e8e5ee11847fe5993905b288",
-    "SAGNAC_SOURCE_MANIFEST.json": "f8a4c567e2330b77983c3f09729085a9f654dee525a3dd098aac39a3160d0367",
+    "README.md": "f4defd9a89df209ae461070839918895711ffa91143c8eb1f19050b82140a9e6",
+    "SAGNAC_SOURCE_MANIFEST.json": "aaf8726de5d2cbdcc992c27bd64d1a00a335b422741ba06edbd4e39ba4575243",
     "agent/anu_qrng.py": "afbcf10c31f0c46536d713fabfe0105589014ca1e9d96ee6b974065f575ef5a0",
     "agent/dryad_fibre.py": "aad93c1fd64b665db34eb7dd1debfa87ac2215bb9df6975b7ef787431d695c39",
     "agent/epta_filter.py": "1bbf027edf75a19f700aa3130b6c262bd0f860544ab7c72af807c1a2ba641ad7",
@@ -5265,7 +5265,7 @@
     "research/rax_cqg/dust_collapse/mehrfenster_echo_radius_v0_1/gegenrechnung_ltb.py": "635d100a3863f0be9f3e9af25d895d73f33d61a2bb71b19d725b249a2ec8c258",
     "research/rax_cqg/dust_collapse/mehrfenster_echo_radius_v0_1/pruefen.py": "d0649ee98f767eefccee53d464901a1f9c975ab781cf08ec5058497fa0fe6c0d",
     "research/rax_cqg/dust_collapse/mehrfenster_echo_radius_v0_1/vorwaerts.py": "aa0e7f5a9ea76835409cfd2f408428c38960caf582cd6f6a32fb9ea7602d4a44",
-    "research/rax_cqg/dust_collapse/methods/checks/README.md": "55d62dc3775689325e6024decb37ab075012c3c52c76fb4f3f295de1f0899d45",
+    "research/rax_cqg/dust_collapse/methods/checks/README.md": "b4bbaa440de33181477822653c39c8952ffedb0f1798f7060fcd1d7c69fbf8ec",
     "research/rax_cqg/dust_collapse/methods/checks/bd_identity.py": "2e1311b897532cecb9e2609c2514a152a11897d7dd7df80365acbba56a39a4fc",
     "research/rax_cqg/dust_collapse/methods/checks/receiver_orders.py": "7f6d30a1c46f81da4947b8ef4a92879d2ed63d5a3d79e916bc9a6364b07ade01",
     "research/rax_cqg/dust_collapse/methods/checks/thinning_identity.py": "6e4afc00271965aae5fd7b3220003a67601032d32c5de9d85f2a3a69fecf24f2",
@@ -5274,6 +5274,12 @@
     "research/rax_cqg/dust_collapse/methods/checks/witness_search.json": "8e1cee01f8c2ca17ef38f10d738ab490b8881e7d2974f2d8f670948d28a48cff",
     "research/rax_cqg/dust_collapse/methods/checks/witness_search.py": "6a99819802d91bda6649166648531eb7b7236ba8e17e9d15fc1f4d25c3fdd33f",
     "research/rax_cqg/dust_collapse/methods/checks/zero_weight_lift.py": "8f47993a78a4b0a8d10b9e1a5d672062dcce86a606936cf025448a122a16e1c5",
+    "research/rax_cqg/dust_collapse/methods/collar_measurement/README.md": "977db6ad36927f1f7b3ded3350ff584d75f7b0a9bd6bba51b677d346560d5284",
+    "research/rax_cqg/dust_collapse/methods/collar_measurement/echo_records.py": "bcbc30d6c34ac0cf1a3992308746935b30cd4063ca1a06b92f138c164e868669",
+    "research/rax_cqg/dust_collapse/methods/collar_measurement/n23_future.py": "cfab1c01b974bd8acf4917130bdf41cadb0df7ad655d5ea35e50572d45ba9f80",
+    "research/rax_cqg/dust_collapse/methods/collar_measurement/nested_collars.py": "12e70535dd2c254f51cd7a97ec045cea156b6a663483ecf3618da62aa7f36f0d",
+    "research/rax_cqg/dust_collapse/methods/collar_measurement/nested_precision.py": "68b74400558686a1c56e020fb030dd38408ecec91247d7e82573439db990aa83",
+    "research/rax_cqg/dust_collapse/methods/collar_measurement/wedge_records.py": "04b8132af2556ef29addb2931eb6b03da33b818094992e8fa8a3d088a7c20790",
     "research/rax_cqg/dust_collapse/methods/dust-ball-methods.html": "cf3ffde4c0ca8775c3018611d803d7fa45ac7ba5c4c76a1f7f98afc6ae94a62d",
     "research/rax_cqg/dust_collapse/methods/dust-ball-methods.md": "71893b7207ff88af6cebd57e3be112aad8cde54d7c3de2aeef7bc3390a4d6931",
     "research/rax_cqg/dust_collapse/methods/dust-ball-methods.pdf": "5f0a66a9d7d32abeb05f83d56eaf6db6108f8d0d231563f33a76d11f1e7cae55",
@@ -23422,6 +23428,27 @@
           "sha256": "0fbb2192e5c6e9837dce313820d019061d22191942d691df1d0856ac45dca67b"
         }
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "scope": "Document the shell measurement controls for nested Poisson collars, echo records, angular coverage and the N23 causal future.",
+      "files": [
+        {
+          "path": "README.md",
+          "previous_sha256": "ba9ce275acfbbc3430b878f75548cb6a4d4bd0d3e8e5ee11847fe5993905b288",
+          "sha256": "f4defd9a89df209ae461070839918895711ffa91143c8eb1f19050b82140a9e6"
+        },
+        {
+          "path": "SAGNAC_SOURCE_MANIFEST.json",
+          "previous_sha256": "f8a4c567e2330b77983c3f09729085a9f654dee525a3dd098aac39a3160d0367",
+          "sha256": "aaf8726de5d2cbdcc992c27bd64d1a00a335b422741ba06edbd4e39ba4575243"
+        },
+        {
+          "path": "research/rax_cqg/dust_collapse/methods/checks/README.md",
+          "previous_sha256": "55d62dc3775689325e6024decb37ab075012c3c52c76fb4f3f295de1f0899d45",
+          "sha256": "b4bbaa440de33181477822653c39c8952ffedb0f1798f7060fcd1d7c69fbf8ec"
+        }
+      ]
     }
   ],
   "publication_additions": [
@@ -31168,6 +31195,18 @@
         "research/rax_cqg/dust_collapse/methods/checks/witness_search.json",
         "research/rax_cqg/dust_collapse/methods/checks/witness_search.py",
         "research/rax_cqg/dust_collapse/methods/checks/zero_weight_lift.py"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "scope": "Document the shell measurement controls for nested Poisson collars, echo records, angular coverage and the N23 causal future.",
+      "files": [
+        "research/rax_cqg/dust_collapse/methods/collar_measurement/README.md",
+        "research/rax_cqg/dust_collapse/methods/collar_measurement/echo_records.py",
+        "research/rax_cqg/dust_collapse/methods/collar_measurement/n23_future.py",
+        "research/rax_cqg/dust_collapse/methods/collar_measurement/nested_collars.py",
+        "research/rax_cqg/dust_collapse/methods/collar_measurement/nested_precision.py",
+        "research/rax_cqg/dust_collapse/methods/collar_measurement/wedge_records.py"
       ]
     }
   ]
