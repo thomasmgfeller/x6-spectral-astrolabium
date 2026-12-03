@@ -1,5 +1,9 @@
 # X6 Spectral Astrolabium
 
+**CST-DUST · Can two current readings distinguish event 21 from an empty neighbour?** In ten finite preparations, two separately addressed channels distinguish the occupied event from a causally incomparable empty site with the same model clock reading. In both flat N25 controls the same readings and all 25 material-side labels fit two shells whose areas differ by a factor of four. P3 remains on hold.
+
+[Report (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/n25_n28_seitensignal_an_ereignis_21_v0_1/CST_DUST_Seitensignal_an_Ereignis_21.html) · [Code and data](research/rax_cqg/dust_collapse/n25_n28_seitensignal_an_ereignis_21_v0_1/) · [ZIP](research/rax_cqg/dust_collapse/packages/CST_DUST_Seitensignal_an_Ereignis_21_Pruefpaket.zip)
+
 **CST-DUST · Can dust continue beyond event 21?** Two finite preparations with a prescribed future boundary admit eight certified stationary solutions. Connecting to an existing late boundary preserves the instrument links in 1,888 configurations. All are excluded on both field branches within the tested clock intervals. The other 560 connections to boundary event 7 lose a direct instrument link. P3 remains on hold.
 
 With a prescribed boundary (DE) · [Report](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/n25_n26_materielle_fortsetzung_v0_1/CST_DUST_Staubball_N25_N26.html) · [Code and data](research/rax_cqg/dust_collapse/n25_n26_materielle_fortsetzung_v0_1/) · [ZIP](research/rax_cqg/dust_collapse/packages/CST_DUST_Staubball_N25_N26_Pruefpaket.zip)
