@@ -1,5 +1,9 @@
 # X6 Spectral Astrolabium
 
+**CST-DUST · Can a receiver detect a model-clock offset?** An ideal sensor distinguishes all 30 cases across ten finite preparations when the absolute error per contact is at most 1/131072. With twice that error, each of the 20 shifted settings can produce the same reading as its synchronous control. A finite load on the side contact disturbs stationarity in all 30 cases. Calibration to physical dust proper time remains open.
+
+[Report (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/n25_n28_uhrenversuch_am_seitenort_v0_1/CST_DUST_Uhrenversuch.html) · [Code and data](research/rax_cqg/dust_collapse/n25_n28_uhrenversuch_am_seitenort_v0_1/) · [ZIP](research/rax_cqg/dust_collapse/packages/CST_DUST_Uhrenversuch_Pruefpaket.zip)
+
 **CST-DUST · Can two current readings distinguish event 21 from an empty neighbour?** In ten finite preparations, two separately addressed channels distinguish the occupied event from a causally incomparable empty site with the same model clock reading. In both flat N25 controls the same readings and all 25 material-side labels fit two shells whose areas differ by a factor of four. P3 remains on hold.
 
 [Report (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/n25_n28_seitensignal_an_ereignis_21_v0_1/CST_DUST_Seitensignal_an_Ereignis_21.html) · [Code and data](research/rax_cqg/dust_collapse/n25_n28_seitensignal_an_ereignis_21_v0_1/) · [ZIP](research/rax_cqg/dust_collapse/packages/CST_DUST_Seitensignal_an_Ereignis_21_Pruefpaket.zip)
