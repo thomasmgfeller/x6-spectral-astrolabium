@@ -4,7 +4,7 @@
 
 ## Zusammenfassung
 
-Lässt sich der äusserste Staub einer kollabierenden Kugel von einem Ereignis zum nächsten verfolgen? Wir untersuchen einen endlichen Fall dieser Frage. Auf einer kausalen Ordnung mit 23 Ereignissen trägt im gewählten Zeitfenster allein Ereignis 21 ein positives Staubgewicht. Es besitzt keinen Nachfolger. Für zwei vorgegebene Randdatensätze prüfen wir, ob zusätzliche Ereignisse als materielle Fortsetzung dienen können. Die stationären Feldgleichungen schliessen 42 114 seitliche Anbindungen je Randdatensatz und 1 200 gemischte Ketten auf vier schweren Ausgangskonfigurationen in ihren jeweiligen Uhrbereichen aus. Zugleich lässt sich derselbe schwere Feldzustand mit fünf unbesetzten Empfängern auf 28 Ereignisse erweitern. Bei gleicher Ereigniszahl gibt es damit sowohl ausgeschlossene Anbindungen als auch eine zulässige Fortsetzung der Staubfelder mit leeren Empfängern. Die physische Oberfläche des Staubballs bleibt zu bestimmen.
+Lässt sich der äusserste Staub einer kollabierenden Kugel von einem Ereignis zum nächsten verfolgen? Wir untersuchen einen endlichen Fall dieser Frage. Auf einer kausalen Ordnung mit 23 Ereignissen trägt im gewählten Zeitfenster allein Ereignis 21 ein positives Staubgewicht. Es besitzt keinen Nachfolger. Für zwei vorgegebene Randdatensätze prüfen wir, ob zusätzliche Ereignisse als materielle Fortsetzung dienen können. Die stationären Feldgleichungen schliessen 42 114 seitliche Anbindungen je Randdatensatz und 1 200 gemischte Ketten auf vier schweren Ausgangskonfigurationen in ihren jeweiligen Uhrbereichen aus. Zugleich lässt sich derselbe schwere Feldzustand mit fünf unbesetzten Empfängern auf 28 Ereignisse erweitern. Bei gleicher Ereigniszahl gibt es damit sowohl ausgeschlossene Anbindungen als auch eine zulässige Fortsetzung der Staubfelder mit leeren Empfängern. Die physische Oberfläche des Staubballs bleibt zu bestimmen. Sechs ganzzahlige Zeugen decken die 58 N28-Restfälle ab. Für die Familie mit leeren Empfängern zeigen wir, weshalb ihre Ordnungsstatistik mit einem volumengetreuen Raumzeitgrenzwert unvereinbar ist.
 
 ## Wie entsteht klassische, dynamische Raumzeit mit Materie aus diskreten Bausteinen?
 
@@ -64,11 +64,48 @@ $$
 
 Dies widerspricht den freien Uhrgleichungen. Zwei Auswertungen, über die Uhrzeilen und über die Kanten, geben für die 58 Fälle zusammen 116 rational zertifizierte Schranken. Die kleinste beträgt gerundet 0,000248646139 rohe Modelleinheiten. Sie gilt für Belegungen, welche die hergeleiteten notwendigen Nebenbedingungen des betreffenden Restfalls erfüllen. Die Zahl bewertet weder die übrigen 1 142 N28-Fälle noch die N25-Anbindungen quantitativ. Die Zeugen wurden mit numerischen Verfahren gesucht. Im Ausschlussbeweis selbst genügen die archivierten ganzen Zahlen und rationale Intervallrechnung. [Fallregister und Prüfer][cert]
 
+## Wie viele Zeugen braucht man, und was kostet die Suche?
+
+Von den $9\times58=522$ Kombinationen aus archiviertem Zeugen und Restfall erreichen 121 die publizierte Schranke auf beiden Rechenwegen. Jeder der neun deckt mindestens einen Fall ab, den die anderen acht verfehlen. Drei neue Richtungen ändern das Ergebnis. Die sechs Vektoren Z01, Z05, Z09, N00, N02 und N03 decken zusammen alle 58 Fälle ab. Ihre schwächste garantierte Schranke ist **exakt gleich** der archivierten. Sie enthalten 74 von null verschiedene ganzzahlige Faktoren gegenüber 145 im ursprünglichen Katalog. Der grösste Betrag benötigt jetzt 29 statt 20 Bits. Sechs ist eine Obergrenze für frei gewählte Zeugen. Eine globale minimale Zeugenanzahl ist unbekannt. Eine separate Suche ohne Einlesen der archivierten Vektoren lieferte für die 58 Einzelfälle 44 verschiedene ganzzahlige Zeugen. Deren schwächste rational bestätigte Schranke beträgt rund 0,0002522280. Die verbesserte Schranke gehört zu diesem fallweisen Register. [Vektoren, fallweise rationale Schranken und Nachrechnung][coverchecks]
+
+**Ein vorbereiteter Fall.** Nach der Intervallrechnung trägt jeder Summand zu einer Spalte ein rationales Intervall $[l,u]$ bei. Sein Multiplikator $z$ ist entweder $\phi_i$ oder die Differenz $\phi_i-\phi_j$. Die sichere Untergrenze lautet $\min(lz,uz)$. Für einen vorgegebenen Zeugen genügen damit linear viele rationale Rechenoperationen in der Länge der expliziten Beitragslisten. Die Bitkosten hängen auch von Zählern und Nennern ab. Zur Suche führt man je Beitrag eine Hilfsvariable $h\le lz,\ h\le uz$ ein. Man fordert in beiden Rechenwegen eine nichtnegative Summe der $h$ in jeder variablen Spalte und mindestens $t$ in der festen Randspalte. Unter $\|\phi\|_1\le1$ maximiert man $t$. Jeder Zeuge lässt die Wahl der tatsächlichen Minima für $h$ zu. Umgekehrt zertifiziert jede zulässige Lösung mit $t>0$ eine positive Schranke. Dies ist ein rationales lineares Programm. Seine Bitkomplexität ist polynomial in der Länge der vorbereiteten Eingabe. [Lineare Optimierung, Kap. 8][lp]
+
+**Wenn die Ordnung wächst.** Ergänzt man einen ausgeschlossenen Fall um maximale, paarweise unvergleichbare Empfänger mit Vergangenheit $\{i:i\preceq21\}$ und festem Gewicht null, bleiben alle alten Intervalle und Bilanzen bei unveränderter Randpräparation erhalten. Jeder zusätzliche Strom endet an einem Nullgewicht. Derselbe Zeuge gilt, mit Nullen ergänzt und bei gleicher Schranke. Die Voraussetzungen wurden für alle 58 Ausgangsfälle bei $N=100$ und $1000$ geprüft. Für materietragende Erweiterungen bleiben Vorverarbeitung und Fallzahl offen. Eine unmarkierte Antikette der Breite $w$ hat $2^w$ beschriftete Vergangenheitsideale. Sind alle Ereignisse austauschbar, gibt es für einen neuen Empfänger nur $w+1$ Typen nach der Anzahl seiner Vorgänger. Die exponentielle Untergrenze betrifft die explizite Ausgabe aller beschrifteten Fälle. Welche Symmetrien ein markierter Staubball behält, ist eine eigene Frage. [Prüfer für zusätzliche Nullgewichte][coverchecks]
+
 ## Positivkontrolle und Vergröberung
 
 Man wähle einen zertifizierten schweren oder leichten N23-Zustand. Für ein beliebiges endliches $r\geq1$ füge man $r$ paarweise unvergleichbare maximale Empfänger hinzu. Jeder hat als Vergangenheit genau Ereignis 21 und dessen strikte Vorgänger. Jeder erhält Gewicht null und die Uhr $(7Y_3+9Y_7)/16$. Kein neuer Empfänger liegt zwischen zwei alten Ereignissen. Daher behalten alle alten Intervalle ihre Schichtkoeffizienten. Jeder neue Stromterm endet an einem Nullgewicht und verschwindet. Für die einseitige Dichtebedingung jedes Empfängers gilt dieselbe positive Untergrenze wie in der Zwei-Empfänger-Konstruktion, auf dem schweren Zweig über 12,4125 und auf dem leichten über 11,1208.
 
 Bei $r=5$ erhält man einen stationären N28-Zustand. Die 161 alten strikten Relationen und zehn zusätzliche Vorgängerpaare je Empfänger ergeben 211 strikte Relationen. Auf dem Bild dieser Erweiterung $E_r$ gewinnt die Abbildung $R_r$, die die Empfänger vergisst, exakt den alten Zustand zurück. Für diese Familie lassen sich Einschränkungen in beliebiger Reihenfolge zusammensetzen. Es gibt also einen kompatiblen Zweig, auf dem die Ereigniszahl wächst und die Uhren und Gewichte aller alten Orte unverändert bleiben. Eine beliebige andere Verfeinerung kann die alten Schichten und Gleichungen ändern. Für sie muss die Abbildung zwischen Lösungen erst konstruiert werden. Ein projektives System solcher Abbildungen beschreibt kompatible Felder. Der Übergang zu einer vierdimensionalen Lorentzgeometrie erfordert darüber hinaus eigene geometrische und dynamische Kriterien. [Stationäre Präparationen, Abschnitte 3–4][stat] · [Causal-Set-Theorie im Überblick][surya]
+
+## Lemma zur Geometrie der leeren Empfänger
+
+**Aussage.** Auf den durch $E_r$ erzeugten Bildmengen ist der projektive Limes kanonisch bijektiv zur zertifizierten N23-Ausgangsmenge. Zugleich geht der Anteil vergleichbarer Ereignispaare gegen null. Bei gleichgewichteter Ziehung ohne Zurücklegen konvergiert jede Stichprobe fester Grösse in Verteilung zur Antikette.
+
+**Beweis.** Durch Vergessen der Empfänger erhält man aus jeder Stufe denselben Ausgangszustand. Dieser legt umgekehrt jede Stufe der Folge fest. Für die zugrunde liegende Ordnung gilt $N=23+r$. Zu den 161 alten strikten Paaren kommen genau zehn je Empfänger hinzu. Die neuen Empfänger sind untereinander unvergleichbar. Daher ist
+
+$$
+p_r=\frac{161+10r}{\binom{23+r}{2}}\longrightarrow0.
+$$
+
+Bei $N=100$ sind 931 von 4 950 Paaren vergleichbar (18,81 %), bei $N=1000$ sind es 9 931 von 499 500 (1,99 %). Die maximale Kettenlänge bleibt bei zwölf Ereignissen. Unter $m$ gleichförmig gezogenen Ereignissen ist die Wahrscheinlichkeit, mindestens ein altes zu treffen, höchstens $23m/N$. Alle übrigen Stichproben bilden eine Antikette. Dies ist eine Aussage über die Stichprobe. Die Gesamtordnung enthält die alte Kette auf jeder Stufe. [Rekonstruktion aus der archivierten Ordnung][coverchecks]
+
+In einem festen Lorentzschen Gebiet endlichen Volumens seien $A$ und $B$ offene Teilgebiete positiven Volumens und jeder Punkt von $A$ zeitartig vor jedem Punkt von $B$. Zwei unabhängige Volumenstichproben sind dann mit Wahrscheinlichkeit mindestens $2\,V(A)V(B)/V^2>0$ vergleichbar. Die untersuchte Familie scheidet somit für eine gleichgewichtete, volumengetreue Approximation dieses Gebiets in diesen Ordnungsstichproben aus. Stationäre Staubfelder und kompatible Projektionen allein reichen für einen solchen Grenzwert nicht aus. Die CST-Hauptvermutung betrifft die makroskopische Eindeutigkeit treuer Kontinuumsapproximationen, sofern solche existieren. Sie wird durch dieses Beispiel nicht verletzt. [Bombelli, statistischer Vergleich Lorentzscher Geometrien][bombelli] · [Surya, §3][surya]
+
+## Was die vier Schichten über die Staubuhr aussagen
+
+Ist $n$ die Zahl der Ereignisse strikt zwischen $i$ und $j$, so sind $b_n=(1,-9,16,-8,0,\ldots)$ die Schichtgewichte des unverschmierten vierdimensionalen retardierten Benincasa–Dowker-Operators $B$. Mit $a=4/(\sqrt6\,\ell^2)$ gilt auf jeder endlichen Ordnung für jede Uhr $T$
+
+$$
+2\Gamma(T)_j=B(T^2)_j-2T_j(BT)_j+T_j^2(B1)_j
+=a\sum_{i\prec j}b_{n(i,j)}(T_i-T_j)^2 .
+$$
+
+Ausmultiplizieren liefert die Identität auch an Randereignissen. Für jede konstante Uhr verschwindet die rechte Seite. Diese Herleitung ist Bestandteil der archivierten Materiewirkung. Deren Uhrskalierung $T=\Delta Y+\mathrm{const.}$ mit $a\Delta^2/2=1/19$ überführt die unmarkierte Gleichung $1+\Gamma(T)=0$ in die oben verwendete Normierung. Die markierten Paarzusätze treten gesondert hinzu. An zwei rationalen Testfeldern aus der schweren und leichten N23-Präparation stimmen alle 46 Produktwerte und 22 positiv variierten Dichtezeilen exakt mit der Implementierung überein. Die markierten Kopplungen standen dabei auf ihren Nominalwerten. [Benincasa und Dowker][bd] · [Materiewirkung, §2][matteraction] · [Uhrskalierung, §3][clockscale] · [N23-Gegenrechnung][coverchecks]
+
+**Fluktuationen und geplanter Referenztest.** Unter geeigneten Voraussetzungen an Testfeld und Raumzeit konvergiert der Poisson-Mittelwert von $B$ gegen $\Box-R/2$. In der Produktkombination fällt der Krümmungsterm weg. Auf einem einzelnen unverschmierten Sprinkling können die Fluktuationen bei zunehmender Dichte wachsen. Für den geglätteten Operator ist die physische Glättungslänge eigens festzulegen. Bei $K$ unabhängigen Sprinklings hat der Mittelwert für feste Parameter und endliche Varianz den Standardfehler $\sigma/\sqrt K$. Daraus folgt kein allgemeines Gesetz für die Streuung einer Einzelrealisierung mit der Ereigniszahl $N$. [Kontinuumsgrenze des Mittelwerts][bdmean] · [Fluktuationen und Glättung][bd]
+
+Für eine beschränkte, vorgegebene Uhr auf einem festen Poisson-Hintergrund lässt sich die Varianz bei **fester Glättungslänge** durch zufälliges Ausdünnen nach oben begrenzen. Der Anhang gibt den Beweis und eine endliche Überprüfung der Gewichte. Der geplante physikalische Referenztest verwendet eine glatte Uhr mit bekanntem lorentzschem Gradientenquadrat auf einem vierdimensionalen Minkowski-Gebiet. Für jeden Prüfpunkt werden Randbehandlung, Dichte und Glättung vorab festgelegt. Aus unabhängigen Sprinklings sind die Abweichung des Mittelwerts vom Sollwert und die Streuung der Einzelwerte getrennt zu berichten. Dieser Versuch mit der Staubuhr steht aus. [Varianzschranke und exakter Test][coverchecks] · [Vorhandener Poisson-Aufbau für Krümmung][refpilot]
 
 ## Die Rechnung reproduzieren
 
@@ -78,6 +115,8 @@ Das eigenständige N28-Prüfpaket benötigt Python ab Version 3.10 mit der Stand
 sha256sum -c SHA256SUMS
 python3 -B pruefen.py --mit-vorlauf
 ```
+
+Der frühere Methodenstand enthält die neun ursprünglichen Zeugen. Der neue Anhang enthält die drei zusätzlichen Vektoren, das Register der Sechserabdeckung, die Prüfprogramme und die Aufrufe ab der Wurzel des Repositorys. Beide Beweiswege teilen ihre Eingaben. Die Laufzeit hängt von Interpreter und Hardware ab. [Ausgangsstand][oldpaper] · [Prüfanhang dieser Überarbeitung][coverchecks]
 
 ## Wie reagiert der Rand auf die Präparation?
 
@@ -91,7 +130,7 @@ In einem weiteren Modelltest liessen sich die vier späten Randgewichte bei fest
 
 **Was die diskreten Daten entscheiden.** Wir halten die geprüften Historiengewichte sowie dieselbe positive Normform fest. Zwei algebraische Zuordnungen des Radius sind positiv, fallen monoton und stimmen bei jeder Masse im Anfangsradius sowie in den ersten beiden Zeitableitungen mit der klassischen Referenz überein. Dennoch ergibt sich zur Zielzeit bei der ersten Zuordnung $\Delta R=-505/384$, bei der zweiten $\Delta R=+95/384$. Dieser Vorzeichenwechsel beweist, dass die geprüften Struktur- und Anfangsdaten selbst die Richtung des Massenunterschieds im Radius offenlassen. Beide Zuordnungen wurden als mathematische Gegenbeispiele konstruiert. Eine Vorhersage für den Staubball erfordert eine aus der gekoppelten Dynamik begründete Radiusauslese. [Exakte Gegenbeispiele, Abschnitt 4][p3contrast]
 
-**Physischer Test.** Auf jeder der beiden unabhängig massengeeichten Präparationen muss die äusserste mitbewegte Staubschale bis zum geeichten Zeitschnitt $T^*$ identifiziert und ihre intrinsische Fläche $A$ bestimmt werden. Daraus ergibt sich der Arealradius $R_{\mathrm{ar}}=\sqrt{A/(4\pi)}$. Der Pilot vergleicht beide Massen auf den vier Dichtestufen 1, 2, 4 und 8 und verlangt ein Fehlerbudget über die zulässigen Gewichte. P3 steht auf **HOLD**. Die acht physischen Pilotradien und die 60 Prüfpunkte stehen auf **NOT_RUN**. [Zwei-Massen-Pilot][pilot] · [Masseneichung][mass] · [Fläche der Stauboberfläche][area]
+**Physischer Test.** Auf jeder der beiden unabhängig massengeeichten Präparationen muss die äusserste mitbewegte Staubschale bis zum geeichten Zeitschnitt $T^*$ identifiziert und ihre intrinsische Fläche $A$ bestimmt werden. Daraus ergibt sich der Arealradius $R_{\mathrm{ar}}=\sqrt{A/(4\pi)}$. Eine Zählvorschrift auf diskreten Ereignissen benötigt die Identifikation genau dieser materiellen Fläche, eine Kalibrierung und ein Fehlerbudget. Für kausale Horizonte existieren spezielle statistische Flächenresultate mit eigenen Voraussetzungen. Ihre Übertragbarkeit auf die mitbewegte Staubschale ist offen. [Barton et al., Horizontmoleküle][horizon] Der Pilot vergleicht beide Massen auf den vier Dichtestufen 1, 2, 4 und 8 und verlangt ein Fehlerbudget über die zulässigen Gewichte. P3 steht auf **HOLD**. Die acht physischen Pilotradien und die 60 Prüfpunkte stehen auf **NOT_RUN**. [Zwei-Massen-Pilot][pilot] · [Masseneichung][mass] · [Fläche der Stauboberfläche][area]
 
 ## Quellen und Prüfstand
 
@@ -119,3 +158,15 @@ CST-DUST, X6 Spectral Astrolabium. Methodenpapier vom 3. Dezember 2026. Redaktio
 [n23]: https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/e82b46fd1e33053133456be1708a47a1e685fcd8/research/rax_cqg/dust_collapse/n23_stationaere_sonde_mit_zwei_links_v0_1/README.md
 
 [p3contrast]: https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/9c5dcba726917f07427d002cc46b356f5948e01f/research/rax_cqg/dust_collapse/early_areal_radius_two_masses_v0_1/README.md
+
+[coverchecks]: https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/1e4de6b0a6a93cd56347ebe4b962b5009174127c/research/rax_cqg/dust_collapse/methods/checks
+[oldpaper]: https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/a787b81491b7f6b5c759d37b8d21b97c5ecf954f/research/rax_cqg/dust_collapse/methods
+[matteraction]: https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/a787b81491b7f6b5c759d37b8d21b97c5ecf954f/research/rax_cqg/dust_collapse/variation_v0_1/DERIVATION.md
+[clockscale]: https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/a787b81491b7f6b5c759d37b8d21b97c5ecf954f/research/rax_cqg/dust_collapse/synchronized_distributed_dust_v0_1/README.md
+[bd]: https://arxiv.org/abs/1001.2725
+[bdmean]: https://arxiv.org/abs/1510.04656
+[bombelli]: https://arxiv.org/abs/gr-qc/0002053
+[horizon]: https://doi.org/10.1103/PhysRevD.100.126008
+[lp]: https://www.epfl.ch/labs/disopt/wp-content/uploads/2018/09/lecture.pdf#page=95
+[poisson]: https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf
+[refpilot]: https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/a787b81491b7f6b5c759d37b8d21b97c5ecf954f/research/lorentz_bd_reference/METHODS.md

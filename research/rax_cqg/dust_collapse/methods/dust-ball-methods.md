@@ -4,7 +4,7 @@
 
 ## Abstract
 
-In two finite preparations of a causal-set dust model, the only occupied event in an early clock window has no successor. Can the order be extended so that dust continues past that event while the field equations still hold? We examine two precisely specified classes of extensions. For each of two preparations with 23 events, all 42,114 labelled attachments of a positive side event and a positive terminal receiver are excluded within the prescribed boundary and clock intervals. For four selected heavy configurations, all 1,200 tested extensions by a mixed three-event chain are also excluded. Exact current-balance certificates settle the final 58 chains. Conversely, either starting preparation admits arbitrarily many mutually incomparable empty receivers. We give the equations, the scope of each exclusion and a procedure for reproducing the certificates. Identifying and measuring the moving material surface remains the separate physical test.
+In two finite preparations of a causal-set dust model, the only occupied event in an early clock window has no successor. Can the order be extended so that dust continues past that event while the field equations still hold? We examine two precisely specified classes of extensions. For each of two preparations with 23 events, all 42,114 labelled attachments of a positive side event and a positive terminal receiver are excluded within the prescribed boundary and clock intervals. For four selected heavy configurations, all 1,200 tested extensions by a mixed three-event chain are also excluded. Exact current-balance certificates settle the final 58 chains. Conversely, either starting preparation admits arbitrarily many mutually incomparable empty receivers. We give the equations, the scope of each exclusion and a procedure for reproducing the certificates. Identifying and measuring the moving material surface remains the separate physical test. Six integer witnesses cover the 58 residual N28 cases. For the empty-receiver family we show why its order statistics preclude a volume-faithful spacetime limit of the stated kind.
 
 ## How does classical, dynamical spacetime with matter emerge from discrete events?
 
@@ -69,11 +69,48 @@ $$
 
 Stationarity requires every free $G_i$ to vanish. The checker evaluates the bound from the clock equations and from the ordered pairs, giving 116 exact rational bounds on the 58 cases. The smallest is approximately 0.000248646139 in raw current units. Its quantitative scope is the 58 residual cases under the stated side conditions. Numerical optimization helped find the witnesses. Verifying them requires only their archived integer entries and rational arithmetic. [Case register, derivation and checker][cert]
 
+## How many witnesses suffice, and how much does the search cost?
+
+Of the $9\times58=522$ archived witness–case pairs, 121 reach the published floor along both evaluation paths. Each of the nine covers at least one case missed by the other eight. Three new directions change the answer. Together, Z01, Z05, Z09, N00, N02 and N03 cover all 58 cases. Their weakest guaranteed floor is **exactly equal** to the archived floor. They use 74 nonzero integer multipliers, down from 145. The largest magnitude now occupies 29 bits, up from 20. Six is an upper bound for unrestricted witness choice. The global minimum is open. A separate search without reading the archived vectors produced 44 distinct integer witnesses across the 58 individual cases. The weakest rationally verified floor of this separate register is about 0.0002522280. [Vectors, rational case bounds and replay][coverchecks]
+
+**One prepared case.** After interval preprocessing, each contribution to a column is a rational interval $[l,u]$ multiplied by $z$, either $\phi_i$ or $\phi_i-\phi_j$. Its lower bound is $\min(lz,uz)$. Checking a supplied witness takes a linear number of rational arithmetic operations in the explicit lists of terms. Bit costs also depend on the numerators and denominators. To search for a witness, introduce a variable $h\le lz,\ h\le uz$ for each term. In each of the two evaluation paths require the sum of these variables to be nonnegative in each variable column and at least $t$ in the fixed boundary column. Maximise $t$ under $\|\phi\|_1\le1$. For any witness the actual minima are feasible choices of $h$. Conversely, every feasible solution with $t>0$ certifies a positive floor. This rational linear programme can be solved in polynomial time in the bit length of the prepared input. [Linear programming, ch. 8][lp]
+
+**As the order grows.** Append mutually incomparable maximal zero-weight receivers with past $\{i:i\preceq21\}$ to an excluded case and retain the original preparation. All old intervals and balances persist because each new current ends at zero weight. Extending the witness by zeros preserves its floor. These hypotheses were checked for all 58 cases at $N=100$ and $1000$. For extensions carrying matter the preprocessing cost and the number of cases remain open. An unmarked antichain of width $w$ has $2^w$ labelled past ideals. If every old event is interchangeable, a single new receiver has just $w+1$ types distinguished by predecessor count. The exponential output bound applies to explicit enumeration of all labelled cases. Which symmetries survive the dust preparation must be decided for that preparation. [Zero-weight extension check][coverchecks]
+
 ## A stationary extension and its restriction
 
 Start from either certified N23 state. Append any finite number $r\ge1$ of mutually incomparable maximal receivers. Each has as its past event 21 and all strict predecessors of 21. Give each weight zero and clock $(7Y_3+9Y_7)/16$. No new receiver lies between two old sites, so each old interval retains its layer coefficient. Every new current ends at a zero weight. The one-sided density derivative at each receiver exceeds 12.4125 on the heavy branch and 11.1208 on the light branch throughout the checked parameter rectangle.
 
 Five receivers thus give a stationary N28 state. Its 211 strict relations comprise the 161 old relations and ten new pairs per receiver. Write $E_r$ for this extension. On its image, forgetting the receivers defines a restriction $R_r$ with $R_rE_r=\mathrm{id}$. Removing them in stages recovers the same old fields regardless of the order of removal. This defines a compatible family of fields on growing orders. For an arbitrary refinement, old layer coefficients can change, so a field restriction needs its own proof. A four-dimensional Lorentzian limit and the Einstein–dust equations require additional geometric and dynamical arguments. [Extension and restriction proof][stat] · [Causal set theory review][surya]
+
+## Lemma on the geometry of empty receivers
+
+**Statement.** On the image sets of $E_r$, the inverse limit is canonically in bijection with the certified N23 starting set. The fraction of comparable pairs tends to zero. A uniform sample of any fixed size drawn without replacement converges in distribution to an antichain.
+
+**Proof.** Forgetting the receivers recovers the same starting state at every stage. Conversely, this state determines every stage in the sequence. The underlying order has $N=23+r$ events. Each receiver adds exactly ten pairs to the 161 old strict pairs. The new receivers are mutually incomparable. Hence
+
+$$
+p_r=\frac{161+10r}{\binom{23+r}{2}}\longrightarrow0 .
+$$
+
+At $N=100$, 931 of 4,950 pairs are comparable (18.81%). At $N=1000$, the count is 9,931 of 499,500 (1.99%). The longest chain contains twelve events at every stage. The probability of drawing any old event among $m$ uniformly sampled events is at most $23m/N$. Every remaining sample is an antichain. The full order retains its old chain at every stage. [Reconstruction from the archived order][coverchecks]
+
+In a fixed Lorentzian region of finite volume, let $A$ and $B$ be open sets of positive volume with every point of $A$ chronologically before every point of $B$. Two independent volume samples are comparable with probability at least $2\,V(A)V(B)/V^2>0$. Thus this family cannot approximate that region with uniform event sampling in these order statistics. Stationary dust fields and compatible restrictions alone do not ensure such a limit. The causal-set Hauptvermutung concerns macroscopic uniqueness when faithful continuum approximations exist. This example is compatible with that conjecture. [Bombelli on statistical Lorentzian geometry][bombelli] · [Surya, §3][surya]
+
+## What the four layers say about the dust clock
+
+Let $n$ be the number of events strictly between $i$ and $j$. The coefficients $b_n=(1,-9,16,-8,0,\ldots)$ are precisely the layer weights of the unsmeared retarded four-dimensional Benincasa–Dowker operator $B$. With $a=4/(\sqrt6\,\ell^2)$, every clock field $T$ on every finite order satisfies
+
+$$
+2\Gamma(T)_j=B(T^2)_j-2T_j(BT)_j+T_j^2(B1)_j
+=a\sum_{i\prec j}b_{n(i,j)}(T_i-T_j)^2 .
+$$
+
+Expanding the squares proves the identity, including at boundary events. The right-hand side vanishes for any constant clock. The archived matter action already contains this derivation. Its clock scale $T=\Delta Y+\mathrm{const.}$ with $a\Delta^2/2=1/19$ brings the unmarked equation $1+\Gamma(T)=0$ into the normalisation used above. Marked pair terms enter separately. On two rational test fields from the heavy and light N23 preparations, all 46 product evaluations and 22 varied positive density rows agree exactly with the implementation at nominal marked couplings. [Benincasa and Dowker][bd] · [Matter action, §2][matteraction] · [Clock scale, §3][clockscale] · [N23 replay][coverchecks]
+
+**Fluctuations and proposed reference test.** Under suitable assumptions on the field and spacetime, the Poisson mean of $B$ tends to $\Box-R/2$. The curvature term cancels in the product expression. In an individual unsmeared sprinkling fluctuations can grow with density. For the smeared operator one must specify the physical smoothing length. At fixed parameters and finite variance the standard error of the mean of $K$ independent sprinklings is $\sigma/\sqrt K$. This implies no universal law in event count $N$ for the spread of individual realisations. [Continuum limit of the mean][bdmean] · [Fluctuations and smearing][bd]
+
+For a bounded prescribed clock on a fixed Poisson background, random thinning gives a variance bound at **fixed smoothing length**. The supplement gives the proof and a finite check of the weights. The proposed physical reference test uses a smooth clock of known Lorentzian gradient norm squared in a four-dimensional Minkowski region. Boundary treatment, density and smoothing scale are fixed in advance for each evaluation. Independent sprinklings will determine the discrepancy of the mean from the target and the spread of individual values separately. This dust-clock experiment remains to be run. [Variance bound and exact check][coverchecks] · [Existing Poisson curvature experiment][refpilot]
 
 ## Reproducing the calculation
 
@@ -83,6 +120,8 @@ Download the offline N28 package pinned to the source revision and extract it. P
 sha256sum -c SHA256SUMS
 python3 -B pruefen.py --mit-vorlauf
 ```
+
+The earlier methods revision contains the nine original witnesses. The new supplement supplies the three additional vectors, the six-witness coverage register, the checkers and commands from the repository root. Both proof paths share their inputs. Runtime depends on the interpreter and hardware. [Previous methods revision][oldpaper] · [Reproducibility supplement][coverchecks]
 
 ## Boundary response and a further test
 
@@ -96,7 +135,7 @@ One further test would distinguish proportional scaling from redistribution. Fix
 
 **What the discrete data determine.** Fix the tested history weights and the same positive norm form. Two algebraic assignments of the radius are positive and decrease monotonically. For each mass, both match the classical initial radius and its first two time derivatives. At the target time, however, the first gives $\Delta R=-505/384$ and the second gives $\Delta R=+95/384$. This sign reversal proves that the tested structural and initial data leave even the sign of the radius difference undetermined. The assignments are mathematical counterexamples. A physical prediction requires a radius observable justified by the coupled dynamics. [Exact counterexamples, section 4][p3contrast]
 
-**Physical test.** On each independently mass-calibrated preparation, the outermost comoving dust shell must be identified at the calibrated proper-time cut $T^*$. Its intrinsic area $A$ gives the areal radius $R_A=\sqrt{A/(4\pi)}$. The pilot compares the two masses at four sampling-density levels, 1, 2, 4 and 8, with an error budget over the admissible weights. P3 is on **HOLD**. The eight physical pilot radii and all 60 checkpoints are **NOT_RUN**. [Two-mass pilot][pilot] · [Mass calibration][mass] · [Comoving surface and clock calibration][area]
+**Physical test.** On each independently mass-calibrated preparation, the outermost comoving dust shell must be identified at the calibrated proper-time cut $T^*$. Its intrinsic area $A$ gives the areal radius $R_A=\sqrt{A/(4\pi)}$. An event-counting estimator requires identification of this same material surface, calibration and an error budget. Statistical area results for causal horizons apply to specific structures under their own assumptions. Their applicability to the comoving dust shell is open. [Barton et al. on horizon molecules][horizon] The pilot compares the two masses at four sampling-density levels, 1, 2, 4 and 8, with an error budget over the admissible weights. P3 is on **HOLD**. The eight physical pilot radii and all 60 checkpoints are **NOT_RUN**. [Two-mass pilot][pilot] · [Mass calibration][mass] · [Comoving surface and clock calibration][area]
 
 ## Sources and verification
 
@@ -124,3 +163,15 @@ CST-DUST, X6 Spectral Astrolabium. Methods paper dated 3 December 2026. AI-assis
 [device]: https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/e82b46fd1e33053133456be1708a47a1e685fcd8/research/rax_cqg/dust_collapse/y2_randantwort_v0_1/original/modell.py
 
 [p3contrast]: https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/9c5dcba726917f07427d002cc46b356f5948e01f/research/rax_cqg/dust_collapse/early_areal_radius_two_masses_v0_1/README.md
+
+[coverchecks]: https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/1e4de6b0a6a93cd56347ebe4b962b5009174127c/research/rax_cqg/dust_collapse/methods/checks
+[oldpaper]: https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/a787b81491b7f6b5c759d37b8d21b97c5ecf954f/research/rax_cqg/dust_collapse/methods
+[matteraction]: https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/a787b81491b7f6b5c759d37b8d21b97c5ecf954f/research/rax_cqg/dust_collapse/variation_v0_1/DERIVATION.md
+[clockscale]: https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/a787b81491b7f6b5c759d37b8d21b97c5ecf954f/research/rax_cqg/dust_collapse/synchronized_distributed_dust_v0_1/README.md
+[bd]: https://arxiv.org/abs/1001.2725
+[bdmean]: https://arxiv.org/abs/1510.04656
+[bombelli]: https://arxiv.org/abs/gr-qc/0002053
+[horizon]: https://doi.org/10.1103/PhysRevD.100.126008
+[lp]: https://www.epfl.ch/labs/disopt/wp-content/uploads/2018/09/lecture.pdf#page=95
+[poisson]: https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf
+[refpilot]: https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/a787b81491b7f6b5c759d37b8d21b97c5ecf954f/research/lorentz_bd_reference/METHODS.md
