@@ -1,0 +1,51 @@
+:root{--ink:#152f37;--accent:#00675e;--muted:#3f5a60;--rule:#b8ccc9;color:var(--ink);background:#fbfcfa;font: 1rem/1.62 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0}
+nav,main{max-width:52rem;margin:auto;padding:0 clamp(1rem,4vw,2.6rem)}
+nav{display:flex;justify-content:flex-end;gap:1.2rem;align-items:center;flex-wrap:wrap;min-height:3.5rem;font-size:.96rem;font-weight:600}
+nav a:first-child{margin-right:auto}
+a{color:var(--accent);text-underline-offset:.17em;text-decoration-thickness:.075em}
+a:focus-visible{outline:.18rem solid #117166;outline-offset:.18rem}
+.skip{position:absolute;transform:translateY(-125%);background:white;padding:.4rem}.skip:focus{transform:none}
+main{padding-bottom:3rem}
+header{border-top:.32rem solid var(--accent);border-bottom:1px solid var(--rule);padding:2.2rem 0 1.4rem}
+.series,.byline,h2,figcaption,pre{font-family:system-ui,sans-serif}
+.series{color:var(--accent);font-size:.92rem;font-weight:700;letter-spacing:.07em}
+.series span,.byline span{padding:0 .3em}
+h1,h2,p{margin:0}
+h1{font:600 clamp(2.15rem,6vw,3.55rem)/1.06 Georgia,'DejaVu Serif',serif;letter-spacing:-.035em;margin:.65rem 0 .8rem}
+.subtitle{font:1.22rem/1.4 Georgia,serif;color:var(--muted);max-width:38rem}
+.byline{font-size:.92rem;color:var(--muted);margin-top:1rem}
+h2{font-size:clamp(1.35rem,3vw,1.7rem);line-height:1.22;margin:2rem 0 .7rem;letter-spacing:-.025em}
+section p,li{font-family:Georgia,'DejaVu Serif',serif;font-size:1.13rem;line-height:1.62}
+p+p,p+ul,pre,figure{margin-top:1rem}
+ul{padding-left:1.4rem}
+li+li{margin-top:.4rem}
+figure{margin:1.5rem 0;background:white;padding:.7rem .75rem;border:1px solid var(--rule);border-radius:.35rem}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:.96rem;line-height:1.42;color:var(--muted);border-top:1px solid var(--rule);padding-top:.6rem}
+pre{font-family:ui-monospace,monospace;background:#eaf1ee;padding:.85rem 1rem;border-left:.24rem solid var(--accent);overflow:auto}
+code{font-size:.94em}
+p:has(>math[display=block]){overflow-x:auto;padding:.3rem 0}
+math{font-family:'Latin Modern Math',math}
+math[display=block]{margin:.35em 0}
+@media(max-width:450px){nav{gap:.7rem}section p,li{font-size:1.04rem}nav{font-size:.88rem}header{padding-top:1.2rem}}
+@media print{
+@page{size:A4;margin:17mm 19mm 18mm}
+:root{background:white;font-size:11pt}
+nav,.skip{display:none}
+main{padding:0;max-width:none}
+header{padding:4mm 0;border-top-width:2.5pt}
+h1{font-size:27pt;max-width:95%;line-height:1.08;margin:2mm 0}
+.subtitle{font-size:12pt;max-width:none}
+.byline{margin-top:2mm;font-size:9pt}
+.series{font-size:9pt}
+h2{font-size:15pt;margin:5mm 0 2mm;break-after:avoid}
+section p,li{font-size:10.6pt;line-height:1.42;orphans:3;widows:3}
+section p+p,p+ul,pre{margin-top:2.3mm}
+figure,pre,p:has(>math[display=block]){break-inside:avoid}
+figure{margin:3.5mm auto;padding:2mm;max-width:145mm;border-radius:0}
+figcaption{font-size:8.6pt;line-height:1.3}
+a{text-decoration:none}
+pre{font-size:9pt;padding:2mm}
+}
