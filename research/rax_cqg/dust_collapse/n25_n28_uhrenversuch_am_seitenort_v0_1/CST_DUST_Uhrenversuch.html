@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CST-DUST · Uhrenversuch am leeren Seitenort</title>
+<style>
+:root{color-scheme:light;--ink:#162b38;--blue:#175c72;--line:#bed1d7}*{box-sizing:border-box}body{margin:auto;max-width:55rem;padding:2rem 1.2rem 4rem;color:var(--ink);font:1.06rem/1.58 system-ui,sans-serif;background:#fff}h1,h2{line-height:1.18}h1{font-size:clamp(1.9rem,5vw,3rem);margin:.35em 0 .48em}h2{font-size:1.4rem;margin:2rem 0 .6rem}p{margin:.65em 0}.rubrik{color:var(--blue);font-weight:650}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{text-align:left;padding:.55rem .35rem;border-bottom:1px solid var(--line)}.formel,pre{background:#edf4f5;padding:.7rem .85rem;overflow:auto}.formel{font-family:Georgia,serif}a{color:var(--blue)}.klein{font-size:.92rem}code{overflow-wrap:anywhere}@media print{body{max-width:none}h2{break-after:avoid}tr{break-inside:avoid}}
+</style></head>
+<body><main><p class="rubrik">CST-DUST · 3. Dezember 2026</p>
+<h1>Kann ein Empfänger den Versatz zweier Modelluhren erkennen?</h1>
+<p>In zehn endlichen Staubball-Präparationen wurde die Uhr des leeren Seitenortes <i>b</i> gegenüber dem besetzten Ereignis 21 früher, gleich oder später eingestellt. Bei einem Versatz von ±1/16 384 lieferten die bisherigen Staubströme in allen drei Einstellungen dieselbe Meldung. Ein zusätzlicher idealer Sensor am gemeinsamen Empfangsereignis <i>c</i> konnte alle 30 Modellfälle unterscheiden, sofern der absolute Gesamtfehler je Kontakt höchstens 1/131 072 betrug.</p>
+<table><thead><tr><th>Prüfung</th><th>Ergebnis</th></tr></thead><tbody>
+<tr><td>Digitalisierte Beispielmeldungen in verdeckter Reihenfolge</td><td>30 von 30 richtig</td></tr>
+<tr><td>Gesamte Fehlerhülle bis 1/131 072 je Kontakt</td><td>30 von 30 eindeutig</td></tr>
+<tr><td>Gesamte Fehlerhülle bis 1/65 536 je Kontakt</td><td>0 von 30 garantiert</td></tr>
+</tbody></table>
+<p>Auf der gröberen Stufe hat jeder der 20 verschobenen Fälle zulässige Fehlermeldungen mit seiner synchronen Kontrolle gemeinsam. Auch bei dieser Stufe können einzelne Messungen richtig sein. Für beliebige kontinuierliche Versätze bedeutet eine mittlere Anzeige nur, dass der Kontrast unter der festgelegten Schwelle liegt.</p>
+
+<h2>Was der zusätzliche Sensor voraussetzt</h2>
+<p>Die bereits vorhandenen direkten Verbindungen 21 → <i>c</i> und <i>b</i> → <i>c</i> haben beide den Schichtkoeffizienten eins. Am Empfangsort werden zwei getrennt adressierbare nichtnegative Testgewichte angesetzt. Der zusätzliche Wirkungsterm lautet</p>
+<p class="formel">S<sub>Gerät</sub> = λ<sub>21</sub>(Y<sub>c</sub> − Y<sub>21</sub>)² + λ<sub>b</sub>(Y<sub>c</sub> − Y<sub>b</sub>)².</p>
+<p>Beide Gewichte ruhen bei null auf ihrem unteren Anschlag. Die einseitige Ableitung nach jedem Gewicht ist positiv. Sie beschreibt die zugehörige Kontaktreaktion. Alle zusätzlichen Ableitungen nach den alten Uhren verschwinden am Anschlag. Die alten Gewichtsbedingungen bleiben erhalten. Damit sind die erweiterten Stationaritätsbedingungen für jeden der 30 Fälle erfüllt. Die Anzeige setzt voraus, dass beide Reaktionen separat, bei gleicher kalibrierter Verstärkung und ohne Auslenkung abgelesen werden können. Für eine physische Staubuhr ist ein solcher Sensor erst herzuleiten.</p>
+<p>Eine Gegenprobe hält nur das Testgewicht am <i>b</i>-Kontakt bei 2⁻²⁰ oberhalb des Anschlags fest. Dann erhält die freie Uhr am Seitenort den zusätzlichen Gradienten −2·2⁻²⁰(Y<sub>c</sub>−Y<sub>b</sub>) ≠ 0. Der präparierte Zustand verliert bei dieser dauerhaften Last in allen 30 Fällen seine Stationarität. Die Wirkungsauswertung mit festgehaltenen Feldern dient der Berechnung der Ableitung. Sie beschreibt keinen stationären Versuch mit ausgelenktem Kontakt.</p>
+
+<h2>Wie die Uhrverschiebung in die Anzeige eingeht</h2>
+<p>Die Randereignisse 3 und 7 setzen die Skala <i>s</i>=Y<sub>7</sub>−Y<sub>3</sub>. Die Modellzeit ist τ=(Y−Y<sub>3</sub>)/<i>s</i> und τ<sub>c</sub>=1. Gemessen wird die Differenz <i>B</i> der Reaktionen am Seitenkontakt und am Kontakt von Ereignis 21, jeweils normiert durch <i>s</i>². Schreibt man δ=τ<sub>b</sub>−τ<sub>21</sub>, so folgt</p>
+<p class="formel">B = (1−τ<sub>b</sub>)² − (1−τ<sub>21</sub>)² = −2(1−τ<sub>21</sub>)δ + δ².</p>
+<p>Eine frühere Seitenort-Uhr ergibt einen positiven Kontrast, eine spätere einen negativen. Bei gleicher Anzeige ist der exakte Kontrast null. Die kleinste nach unten abgesicherte Kontrastgrösse der 20 verschobenen Fälle liegt über 5,74·10⁻⁵. Die Entscheidungsschwelle von rund 2,861·10⁻⁵ wurde vorab aus dem gesamten zugelassenen Zeitfenster [15/32,17/32] bestimmt. Der Leser bekommt nur <i>B</i> als Zahl. Ortsuhren, Anfangszweig, Sollklasse und Versatz werden ihm nicht übergeben.</p>
+<p>Der Kontrast lässt sich auch in der ursprünglichen Materiewirkung wiederfinden. Die einseitige Ableitung nach dem leeren Empfangsgewicht <i>w</i><sub>c</sub> enthält beide quadrierten Uhrabstände. Ändert sich allein die Uhr von <i>b</i>, ändert sich nur ihr Eingangsterm. Die Änderung der gesamten Ableitung gegenüber der synchronen Präparation beträgt genau <i>s</i>²<i>B</i>. Diese Gegenrechnung bestätigt die Formel. Die ursprünglichen Staubstromkanäle übertragen diese Ableitung selbst nicht.</p>
+
+<h2>Fehlerprüfung und Wiederholung</h2>
+<p>Der vorab gespeicherte Prüfplan legt die drei Versätze, die zwei Fehlerstufen, das Digitalisierungsraster und die Ausleseregel fest. Die Einzelkontakte wurden auf 2⁻²² gerundet. Der absolute Fehler ist je normierter Kontaktreaktion angegeben und umfasst die Digitalisierung. In der Differenz können sich zwei entgegengesetzte Fehler addieren. Die Intervallrechnung prüft diesen ungünstigsten Fall einschliesslich der Unsicherheit der Ausgangsfelder. Für einen exakten Kontrast <i>B</i> können sowohl die verschobene als auch die synchrone Präparation dieselbe Zahl <i>B</i>/2 liefern, sobald |<i>B</i>|/4 je Kontakt als Fehler zugelassen ist.</p>
+<p>Die 30 digitalisierten Modellmeldungen wurden durch getrennte Auswertung der vollen diskreten Wirkung bei festgehaltenen Feldwerten an den Mittelpunkten der zertifizierten Ausgangsboxen erzeugt. Die Trennbarkeitsaussage gilt auf den ganzen Boxen. Ein zweites Programm klassifizierte die zufällig angeordneten Meldungen. Beim Vertauschen der Kontaktanschlüsse vertauschen sich «früher» und «später». Fehlende Werte und Werte genau auf der Schwelle ergeben «offen». Das ist eine rechnerische Verdeckung innerhalb eines synthetischen Versuchs.</p>
+<p>Das Offline-Paket enthält Basisdaten, Prüfplan, Reihenfolge, Einzelmeldungen, Leser und Ergebnisregister. Nach dem Entpacken genügt Python ab 3.10 mit der Standardbibliothek.</p>
+<pre>python3 -B wiederholen.py
+python3 -B lesen.py &lt; Messreihe.json</pre>
+<p>SHA-256-Prüfwert des vorab festgelegten Plans<br><code>8d0d1ae23cb4206bf0f574a07a560b88d9632a3d6cdb3904cded28f3dbb040cd</code></p>
+<p><b>P3 bleibt auf HOLD.</b> Die acht physischen Pilotradien und 60 Prüfpunkte stehen auf NOT_RUN. Der Versuch belegt die rechnerische Unterscheidbarkeit dreier Modelluhr-Einstellungen mit einem definierten zusätzlichen Gerät. Die physische Übertragung der Kontaktreaktion und die Kalibrierung auf Staubeigenzeit sind offen.</p>
+<p class="klein"><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/449">Ausgangspräparation, Prüfprogramme und Daten auf GitHub</a></p>
+</main></body></html>

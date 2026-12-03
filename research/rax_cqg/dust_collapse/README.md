@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Uhrenversuch am leeren Seitenort
+
+In zehn endlichen Präparationen erkennt ein idealer Sensor, ob die Seitenort-Uhr gegenüber Ereignis 21 um 1/16 384 früher, gleich oder später eingestellt ist. Bei einem absoluten Fehler bis 1/131 072 je Kontakt bleiben alle 30 Fälle eindeutig. Bei doppeltem Fehler kann jeder der 20 verschobenen Fälle dieselbe Meldung liefern wie seine synchrone Kontrolle. Eine endliche Belastung des Seitenkontakts stört in allen 30 Fällen die Stationarität. Die Kalibrierung auf physische Staubeigenzeit bleibt offen. P3 steht auf `HOLD`.
+
+[Bericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/n25_n28_uhrenversuch_am_seitenort_v0_1/CST_DUST_Uhrenversuch.html) · [Code und Daten](n25_n28_uhrenversuch_am_seitenort_v0_1/) · [ZIP](packages/CST_DUST_Uhrenversuch_Pruefpaket.zip)
+
 ## Materielles Seitensignal neben Ereignis 21
 
 In zehn endlichen Präparationen unterscheiden zwei getrennt adressierbare Stromkanäle das besetzte Ereignis 21 von einem leeren, kausal unvergleichbaren Ort mit derselben Modelluhranzeige. In beiden flachen N25-Kontrollen passen dieselben Anzeigen und alle 25 Innen-Aussen-Zuordnungen zu zwei Schalen, deren Flächen sich um den Faktor vier unterscheiden. P3 steht auf `HOLD`, die acht physischen Pilotradien und die 60 Prüfpunkte auf `NOT_RUN`.
