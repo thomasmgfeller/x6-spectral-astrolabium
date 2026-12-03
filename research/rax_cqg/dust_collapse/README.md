@@ -1,5 +1,13 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Materielle Fortsetzung über Ereignis 21
+
+Ein zusätzlicher vorgegebener Randort ermöglicht acht zertifizierte stationäre Lösungen. Beim Anschluss an vorhandene späte Randorte sind alle 1 888 Anbindungen mit erhaltenen Messlinks auf beiden Feldzweigen innerhalb der geprüften Uhrumgebung ausgeschlossen. In weiteren 560 Anbindungen an Randort 7 geht ein direkter Messlink verloren. P3 bleibt auf `HOLD`. Die acht physischen Pilotradien und alle 60 Prüfpunkte stehen auf `NOT_RUN`.
+
+Zusätzlicher Randort · [Bericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/n25_n26_materielle_fortsetzung_v0_1/CST_DUST_Staubball_N25_N26.html) · [Code und Daten](n25_n26_materielle_fortsetzung_v0_1/) · [ZIP](packages/CST_DUST_Staubball_N25_N26_Pruefpaket.zip)
+
+Vorhandener Randort · [Bericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/n24_n25_seitlicher_randanschluss_v0_1/CST_DUST_Seitlicher_Randanschluss.html) · [Code und Daten](n24_n25_seitlicher_randanschluss_v0_1/) · [ZIP](packages/CST_DUST_Seitlicher_Randanschluss_Pruefpaket.zip)
+
 ## Einstieg für Physik und Causal-Set-Theorie
 
 Das Methodenpapier führt durch das klassische Staubball-Labor, die zertifizierten Ausschlüsse und eine stationäre N28-Fortsetzung mit fünf leeren Empfängern. Es benennt die offenen Voraussetzungen für eine physikalische Radiusmessung. [Deutsch](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/methods/staubball-methoden.html) · [English](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/methods/dust-ball-methods.html) · [Quelltext und Abbildung](methods/)
