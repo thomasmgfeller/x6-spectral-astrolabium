@@ -74,9 +74,9 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 
 [Open gauge field lab (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/eichfeld/index.html) · [Research report (PDF, DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/eichfeld_u1_v0_1/X6_Eichfeld_U1_Blindtest.pdf) · [Code and 256 blind cases (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/eichfeld_u1_v0_1/X6_Eichfeld_U1_Pruefpaket.zip)
 
-## CST-DUST · Dust ball · Can the dust continue beyond event 21?
+## CST-DUST · Dust ball · How does classical, dynamical spacetime with matter emerge from discrete events?
 
-In a model with 23 events, event 21 carries dust and has no successor. Starting from the same heavy preparation, we ask which new events can be attached while all dust-field equations remain satisfied.
+A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
 
 - **One empty event followed by two carrying dust.** Four configurations with 25 events allow 300 attachments each. The field equations exclude all 1,200 tested chains within the stated clock and boundary ranges.
 - **Five empty receivers.** Five receivers can follow event 21 without any of them preceding another. This gives an explicit stationary solution with 28 events.

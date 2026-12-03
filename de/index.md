@@ -74,9 +74,9 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 
 [Eichfeld-Labor öffnen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/eichfeld/index.html) · [Forschungsbericht (PDF) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/eichfeld_u1_v0_1/X6_Eichfeld_U1_Blindtest.pdf) · [Code und 256 Blindtestfälle (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/eichfeld_u1_v0_1/X6_Eichfeld_U1_Pruefpaket.zip)
 
-## CST-DUST · Staubball · Kann der Staubpfad über Ereignis 21 hinausführen?
+## CST-DUST · Staubball · Wie entsteht klassische, dynamische Raumzeit mit Materie aus diskreten Bausteinen?
 
-In einem Modell mit 23 Ereignissen trägt Ereignis 21 Staub und hat keinen Nachfolger. An derselben schweren Präparation untersuchen wir, welche neuen Ereignisse hinzukommen können, während alle Staubfeldgleichungen erfüllt bleiben.
+Am kollabierenden Staubball wird die Frage messbar. Wie gross sind zwei anfangs gleich grosse Kugeln verschiedener Masse nach derselben Staubeigenzeit? Im Modell mit 23 Ereignissen beginnt die Untersuchung an Ereignis 21. Es trägt Staub und hat keinen Nachfolger.
 
 - **Ein leerer Ort, danach zwei staubtragende Orte.** Vier Ausgangsfälle mit 25 Ereignissen erlauben je 300 Anbindungen. In den festgelegten Uhr- und Randbereichen schliessen die Feldgleichungen alle 1 200 geprüften Ketten aus.
 - **Fünf leere Empfänger.** Fünf Empfänger können auf Ereignis 21 folgen, ohne dass einer dem anderen kausal vorausgeht. So entsteht eine explizite stationäre Lösung mit 28 Ereignissen.
