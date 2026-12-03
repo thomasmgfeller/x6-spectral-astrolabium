@@ -1,6 +1,6 @@
 # Reproducing the dust-clock and order checks
 
-[Methodenpapier auf Deutsch](../staubball-methoden.md) · [Methods paper in English](../dust-ball-methods.md)
+[Methodenpapier auf Deutsch](../staubball-methoden.md) · [Methods paper in English](../dust-ball-methods.md) · [Poisson uncertainty, echo records and shell coverage (DE)](../collar_measurement/README.md)
 
 The nine archival N28 witnesses and the original 58 cases × two rational bounds are in the [frozen input package](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/a787b81491b7f6b5c759d37b8d21b97c5ecf954f/research/rax_cqg/dust_collapse/n28_gemeinsame_uhrbilanz_v0_1). The present revision adds the three integer vectors N00, N02 and N03 and the complete case-level coverage audit. Run the following commands from the root of this checkout with Python 3.10 or newer. The exact checks use the standard library. Run Python without optimisation so that the archived assertions execute.
 
