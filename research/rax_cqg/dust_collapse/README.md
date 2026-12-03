@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Materielles Seitensignal neben Ereignis 21
+
+In zehn endlichen Präparationen unterscheiden zwei getrennt adressierbare Stromkanäle das besetzte Ereignis 21 von einem leeren, kausal unvergleichbaren Ort mit derselben Modelluhranzeige. In beiden flachen N25-Kontrollen passen dieselben Anzeigen und alle 25 Innen-Aussen-Zuordnungen zu zwei Schalen, deren Flächen sich um den Faktor vier unterscheiden. P3 steht auf `HOLD`, die acht physischen Pilotradien und die 60 Prüfpunkte auf `NOT_RUN`.
+
+[Bericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/n25_n28_seitensignal_an_ereignis_21_v0_1/CST_DUST_Seitensignal_an_Ereignis_21.html) · [Code und Daten](n25_n28_seitensignal_an_ereignis_21_v0_1/) · [ZIP](packages/CST_DUST_Seitensignal_an_Ereignis_21_Pruefpaket.zip)
+
 ## Materielle Fortsetzung über Ereignis 21
 
 Ein zusätzlicher vorgegebener Randort ermöglicht acht zertifizierte stationäre Lösungen. Beim Anschluss an vorhandene späte Randorte sind alle 1 888 Anbindungen mit erhaltenen Messlinks auf beiden Feldzweigen innerhalb der geprüften Uhrumgebung ausgeschlossen. In weiteren 560 Anbindungen an Randort 7 geht ein direkter Messlink verloren. P3 bleibt auf `HOLD`. Die acht physischen Pilotradien und alle 60 Prüfpunkte stehen auf `NOT_RUN`.
