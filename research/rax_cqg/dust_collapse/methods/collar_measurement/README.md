@@ -2,6 +2,8 @@
 
 **Methodenergänzung vom 3. Dezember 2026.** Der veröffentlichte Ein-Dicken-Versuch berücksichtigt Poisson-Rauschen, die unabhängige Eichzählung, Taktfehler, radiale Drift und die zeitliche Änderung des Radius unter den geprüften Voraussetzungen. Seine 5 % sind ein **Präzisionsziel für die Fläche**. Die 95 % bezeichnen die statistische Überdeckung der neun Referenzflächen pro Serie. Für die Kombination mehrerer Dicken braucht es ein neues Fehlerbudget. Die unten geprüften Teile liefern noch keinen Flächenwert auf einer dynamischen N23-Historie. P3 steht auf **HOLD**, acht Pilotradien und 60 Prüfpunkte auf **NOT_RUN**. [Ein-Dicken-Versuch](../../schalenflaeche_aus_zaehlungen_v0_1/README.md) · [Physischer Messvertrag](../../p3_schritt_3_flaeche_der_stauboberflaeche_v0_1/README.md)
 
+**Ausgeführter Folgeversuch.** 96 vierdimensionale Punktwolken verbinden auf derselben Historie Materialspur, Echo, Winkelmeldungen und Kragenzählung. [Ergebnisse des gemeinsamen Blindversuchs](../joint_shell_trial/README.md)
+
 ## 1. Was beim Extrapolieren mit dem Zählfehler geschieht
 
 Fest vorgegeben seien ein gemeinsames Zeitfenster der Dauer $D$, die Intensität $\rho$, vollständige Winkelerfassung und geschachtelte, unabhängig von der Punktwolke definierte Streifen der Eigendicken $h_i$. Für diese Referenzmessung sind die Dicken zeitlich konstant. Sei $N_i$ die Zahl im ganzen Streifen und $\mu_i=\rho V_i$ ihr Erwartungswert. Die relative Standardabweichung der Zählung ist $1/\sqrt{\mu_i}$. Bei kleinen Zahlen braucht man auch für null beobachtete Ereignisse ein gültiges Intervall. Das Raumzeitvolumen $V_i$ ist hier die Exposition des Prozesses.
