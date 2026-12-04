@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Vom Empfänger zur Rückwirkung
+
+Fünf Versuche führen vom 4D-Uhrtest über den Puls, das Signalfeld und die Materiewirkung bis zur Verklebung. Alle 1 089 archivierten Paarungen reproduzieren die direkte skalare Wirkungsmatrix. Bei gleichem früherem Feld unterscheiden sich die nötigen Haltekräfte im masselosen Zweig um 5/896. P3 steht auf `HOLD`, die acht Pilotradien und die 60 Prüfpunkte auf `NOT_RUN`.
+
+[Alle fünf Berichte, Daten und Offline-Pakete](staubball_empfang_und_haltekraefte_v0_1/) · [Kraftregister](staubball_empfang_und_haltekraefte_v0_1/05_verklebung/Kraftregister.json)
+
 ## Uhrenversuch am leeren Seitenort
 
 In zehn endlichen Präparationen erkennt ein idealer Sensor, ob die Seitenort-Uhr gegenüber Ereignis 21 um 1/16 384 früher, gleich oder später eingestellt ist. Bei einem absoluten Fehler bis 1/131 072 je Kontakt bleiben alle 30 Fälle eindeutig. Bei doppeltem Fehler kann jeder der 20 verschobenen Fälle dieselbe Meldung liefern wie seine synchrone Kontrolle. Eine endliche Belastung des Seitenkontakts stört in allen 30 Fällen die Stationarität. Die Kalibrierung auf physische Staubeigenzeit bleibt offen. P3 steht auf `HOLD`.
