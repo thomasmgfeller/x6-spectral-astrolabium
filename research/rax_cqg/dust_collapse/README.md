@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Wachstum ab N23 und Kontrolle an N25
+
+Die aus N26 vorhergesagte N25-Ordnung stimmt in allen 190 Relationen mit dem Archiv überein. Für jede der drei Fortsetzungen liefern die geprüften klassischen Wachstumsregeln bei Code 1, 2 und 0 dasselbe Gewicht. Eine Geburt mit genau zwei kettenförmig verbundenen Vorfahren unterscheidet die Anfangsideale dagegen im Verhältnis 1 : 2 : 3.
+
+[Wachstumsstudie und Daten](wachstum_ab_n23_und_n25_kontrolle_v0_1/) · [Offline-Prüfpaket](packages/CST_DUST_Wachstum_ab_N23_und_N25_Kontrolle_Pruefpaket.zip)
+
 ## Anfangscode und spätere Staubordnung
 
 Die ursprünglichen Ordnungen N23, N25 und N26 haben denselben Wurzelrest null. Drei vorgeschaltete Anfangsideale erzeugen drei lokal lesbare Codes. Die geprüfte Wirkung liefert keine eindeutige Zuordnung zur Fortsetzung. Bei extern festgelegter Zuordnung ergeben die neuen stationären Gleichungen ein Minimum von 10 informierten Stellplätzen und genau 33 geeignete Zehnergruppen. P3 steht auf HOLD.
