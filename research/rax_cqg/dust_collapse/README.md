@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Transfer der Randsteuerung und Messauflösung
+
+Bei einem Fehler bis 1/1024 pro normierter Messgrösse erreicht der vorab festgelegte Richtungsleser auf Serie 24 alle vier Präparationen, auf Serie 25 beide `light`-Fälle garantiert. Über den gesamten Katalog von 26 Präparationen genügt nachträglich eine Genauigkeit von 0,000493. Bei 0,000494 sind zwei Fälle mit unvereinbaren Stellbefehlen an allen 18 Stellplätzen verwechselbar. P3 steht auf `HOLD`.
+
+[Bericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/transfer_und_messaufloesung_v0_1/CST_DUST_Transfer_und_Messaufloesung.html) · [Daten und Reproduktion](transfer_und_messaufloesung_v0_1/) · [Offline-Prüfpaket](packages/CST_DUST_Transfer_und_Messaufloesung_Pruefpaket.zip)
+
 ## Randpräparation aus Staubstrom und Uhr
 
 Auf drei früheren Ordnungen erreichen Stellkräfte an besetzten Ereignissen den vorgegebenen Skalarfeldwert für beide Empfängeranschlüsse. Die Eichung auf Serie 21 trägt alle vier zurückgehaltenen Präparationen der Serie 20 bei einem normierten Ablesefehler bis 1/1024. In der Gegenrichtung gelingt am Nennwert eine von vier. P3 steht auf `HOLD`.
