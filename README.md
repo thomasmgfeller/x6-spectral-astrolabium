@@ -1,5 +1,7 @@
 # X6 Spectral Astrolabium
 
+**CST-DUST · What holds an earlier field fixed as a causal set grows?** Five reproducible studies follow the receiver from the model-clock test to scalar backreaction. In the massless control, two continuations of the same prepared field require different holding forces at the source, with an exact difference of 5/896 in the declared units. P3 remains on hold. [Reports, code and offline packages](research/rax_cqg/dust_collapse/staubball_empfang_und_haltekraefte_v0_1/)
+
 **CST-DUST · Can a receiver detect a model-clock offset?** An ideal sensor distinguishes all 30 cases across ten finite preparations when the absolute error per contact is at most 1/131072. With twice that error, each of the 20 shifted settings can produce the same reading as its synchronous control. A finite load on the side contact disturbs stationarity in all 30 cases. Calibration to physical dust proper time remains open.
 
 [Report (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/n25_n28_uhrenversuch_am_seitenort_v0_1/CST_DUST_Uhrenversuch.html) · [Code and data](research/rax_cqg/dust_collapse/n25_n28_uhrenversuch_am_seitenort_v0_1/) · [ZIP](research/rax_cqg/dust_collapse/packages/CST_DUST_Uhrenversuch_Pruefpaket.zip)
