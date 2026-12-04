@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Kausale Information für die Randsteuerung
+
+Für N23, N25 und N26 reicht bei beliebig kleinen positiven Endgewichten ein gemeinsames Zusatzbit zu den bisherigen verrauschten Messwerten nicht aus. Ein extern vorgegebener dreiwertiger Präparationswert genügt an mindestens acht der 18 alten Stellplätze, wenn Vorbereitungsquelle und Haltekraft reagieren dürfen. Darf nur die Quelle reagieren, sind neun nötig. P3 steht auf `HOLD`.
+
+[Bericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/kausale_information_randsteuerung_v0_1/CST_DUST_Kausale_Information_fuer_die_Randsteuerung.html) · [Daten und Reproduktion](kausale_information_randsteuerung_v0_1/) · [Offline-Prüfpaket](packages/CST_DUST_Kausale_Information_fuer_die_Randsteuerung_Pruefpaket.zip)
+
 ## Messgrenze bei sinkendem Endgewicht
 
 Auf 34 Präparationen bis Serie 27 erreicht der vorab festgelegte Leser den skalaren Zielwert an beiden Empfängeranschlüssen bei einem Fehler bis 0,000123314997767 pro normierter Meldung. Für beliebig kleine positive Endgewichte können N26-heavy und N23-heavy an allen 18 Stellplätzen dieselben Messwerte liefern, obwohl ihre Stellbefehle unvereinbar sind. P3 steht auf `HOLD`.
