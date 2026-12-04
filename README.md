@@ -1,5 +1,7 @@
 # X6 Spectral Astrolabium
 
+**CST-DUST · Can dust current and clocks prepare the scalar boundary?** Actuation at occupied sites reaches the same target on both receiver attachments of each finite prefix. In a retrospective transfer test, calibration on series 21 covered all four held-out series 20 preparations at a normalized readout error of 1/1024. The reverse transfer covered one of four at nominal readings. P3 remains on hold. [Report, data and replay](research/rax_cqg/dust_collapse/randpraeparation_aus_staubstrom_und_uhr_v0_1/)
+
 **CST-DUST · What holds an earlier field fixed as a causal set grows?** Five reproducible studies follow the receiver from the model-clock test to scalar backreaction. In the massless control, two continuations of the same prepared field require different holding forces at the source, with an exact difference of 5/896 in the declared units. P3 remains on hold. [Reports, code and offline packages](research/rax_cqg/dust_collapse/staubball_empfang_und_haltekraefte_v0_1/)
 
 **CST-DUST · Can a receiver detect a model-clock offset?** An ideal sensor distinguishes all 30 cases across ten finite preparations when the absolute error per contact is at most 1/131072. With twice that error, each of the 20 shifted settings can produce the same reading as its synchronous control. A finite load on the side contact disturbs stationarity in all 30 cases. Calibration to physical dust proper time remains open.

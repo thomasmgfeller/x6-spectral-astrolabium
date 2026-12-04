@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Randpräparation aus Staubstrom und Uhr
+
+Auf drei früheren Ordnungen erreichen Stellkräfte an besetzten Ereignissen den vorgegebenen Skalarfeldwert für beide Empfängeranschlüsse. Die Eichung auf Serie 21 trägt alle vier zurückgehaltenen Präparationen der Serie 20 bei einem normierten Ablesefehler bis 1/1024. In der Gegenrichtung gelingt am Nennwert eine von vier. P3 steht auf `HOLD`.
+
+[Bericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/randpraeparation_aus_staubstrom_und_uhr_v0_1/CST_DUST_Randpraeparation_aus_Staubstrom_und_Uhr.html) · [Code, Randregister und Reproduktion](randpraeparation_aus_staubstrom_und_uhr_v0_1/) · [ZIP](packages/CST_DUST_Randpraeparation_aus_Staubstrom_und_Uhr_Pruefpaket.zip)
+
 ## Vom Empfänger zur Rückwirkung
 
 Fünf Versuche führen vom 4D-Uhrtest über den Puls, das Signalfeld und die Materiewirkung bis zur Verklebung. Alle 1 089 archivierten Paarungen reproduzieren die direkte skalare Wirkungsmatrix. Bei gleichem früherem Feld unterscheiden sich die nötigen Haltekräfte im masselosen Zweig um 5/896. P3 steht auf `HOLD`, die acht Pilotradien und die 60 Prüfpunkte auf `NOT_RUN`.
