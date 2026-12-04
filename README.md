@@ -1,5 +1,7 @@
 # X6 Spectral Astrolabium
 
+**CST-DUST · Does the early code change classical growth from N23?** All three codes give identical weights to the three target orders under the tested Rideout–Sorkin growth rules. The N25 order predicted from N26 matches all 190 archived relations. [Report, exact weights and offline reproduction](research/rax_cqg/dust_collapse/wachstum_ab_n23_und_n25_kontrolle_v0_1/)
+
 **CST-DUST · Can an early order code select the later dust geometry?** Three six-event prefixes encode a value that all 18 preparation sites can read. The tested interval action leaves the continuation undetermined. An externally fixed one-to-one assignment requires ten informed sites on each extended model. [Study, data and offline reproduction](research/rax_cqg/dust_collapse/anfangscode_und_spaetere_staubordnung_v0_1/) · [Initial valence study](research/rax_cqg/dust_collapse/modulo_3_anfangsvalenz_v0_1/)
 
 **CST-DUST · How much information must reach the preparation sites?** With the existing noisy readings, one shared bit cannot distinguish the three finite geometries at arbitrarily small positive terminal weights. An externally supplied three-valued signal suffices when it informs at least eight of the 18 original sites and can affect both preparation sources and holding forces. [Report, certificates and offline replay](research/rax_cqg/dust_collapse/kausale_information_randsteuerung_v0_1/)
