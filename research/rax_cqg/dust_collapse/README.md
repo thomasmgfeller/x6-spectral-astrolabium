@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Anfangscode und spätere Staubordnung
+
+Die ursprünglichen Ordnungen N23, N25 und N26 haben denselben Wurzelrest null. Drei vorgeschaltete Anfangsideale erzeugen drei lokal lesbare Codes. Die geprüfte Wirkung liefert keine eindeutige Zuordnung zur Fortsetzung. Bei extern festgelegter Zuordnung ergeben die neuen stationären Gleichungen ein Minimum von 10 informierten Stellplätzen und genau 33 geeignete Zehnergruppen. P3 steht auf HOLD.
+
+[Anfangsvalenz und Ordnungsdaten](modulo_3_anfangsvalenz_v0_1/) · [Wirkung, Randsteuerung und Reproduktion](anfangscode_und_spaetere_staubordnung_v0_1/) · [Offline-Prüfpaket](packages/CST_DUST_Anfangscode_und_spaetere_Staubordnung_Pruefpaket.zip)
+
 ## Kausale Information für die Randsteuerung
 
 Für N23, N25 und N26 reicht bei beliebig kleinen positiven Endgewichten ein gemeinsames Zusatzbit zu den bisherigen verrauschten Messwerten nicht aus. Ein extern vorgegebener dreiwertiger Präparationswert genügt an mindestens acht der 18 alten Stellplätze, wenn Vorbereitungsquelle und Haltekraft reagieren dürfen. Darf nur die Quelle reagieren, sind neun nötig. P3 steht auf `HOLD`.
