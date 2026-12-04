@@ -1,5 +1,7 @@
 # X6 Spectral Astrolabium
 
+**CST-DUST · What happens as the terminal dust weight approaches zero?** Across 34 preparations the scalar boundary target is guaranteed at an absolute error of 0.000123314997767 per normalized reading. For arbitrarily small positive terminal weights, N26-heavy and N23-heavy can produce identical readings at all 18 sites while requiring incompatible controls. [Report, certificates and offline replay](research/rax_cqg/dust_collapse/messgrenze_bei_sinkendem_endgewicht_v0_1/)
+
 **CST-DUST · How precise must the dust-current readout be?** On the 26 finite preparations tested, the scalar boundary target is guaranteed at an absolute error of 0.000493 per normalized reading. At 0.000494 two preparations can give identical readings at all 18 sites while requiring incompatible commands. [Transfer tests, report and offline replay](research/rax_cqg/dust_collapse/transfer_und_messaufloesung_v0_1/)
 
 **CST-DUST · Can dust current and clocks prepare the scalar boundary?** Actuation at occupied sites reaches the same target on both receiver attachments of each finite prefix. In a retrospective transfer test, calibration on series 21 covered all four held-out series 20 preparations at a normalized readout error of 1/1024. The reverse transfer covered one of four at nominal readings. P3 remains on hold. [Report, data and replay](research/rax_cqg/dust_collapse/randpraeparation_aus_staubstrom_und_uhr_v0_1/)
