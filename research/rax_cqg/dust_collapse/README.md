@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Messgrenze bei sinkendem Endgewicht
+
+Auf 34 Präparationen bis Serie 27 erreicht der vorab festgelegte Leser den skalaren Zielwert an beiden Empfängeranschlüssen bei einem Fehler bis 0,000123314997767 pro normierter Meldung. Für beliebig kleine positive Endgewichte können N26-heavy und N23-heavy an allen 18 Stellplätzen dieselben Messwerte liefern, obwohl ihre Stellbefehle unvereinbar sind. P3 steht auf `HOLD`.
+
+[Bericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/messgrenze_bei_sinkendem_endgewicht_v0_1/CST_DUST_Messgrenze_bei_sinkendem_Endgewicht.html) · [Daten und Reproduktion](messgrenze_bei_sinkendem_endgewicht_v0_1/) · [Offline-Prüfpaket](packages/CST_DUST_Messgrenze_bei_sinkendem_Endgewicht_Pruefpaket.zip)
+
 ## Transfer der Randsteuerung und Messauflösung
 
 Bei einem Fehler bis 1/1024 pro normierter Messgrösse erreicht der vorab festgelegte Richtungsleser auf Serie 24 alle vier Präparationen, auf Serie 25 beide `light`-Fälle garantiert. Über den gesamten Katalog von 26 Präparationen genügt nachträglich eine Genauigkeit von 0,000493. Bei 0,000494 sind zwei Fälle mit unvereinbaren Stellbefehlen an allen 18 Stellplätzen verwechselbar. P3 steht auf `HOLD`.
