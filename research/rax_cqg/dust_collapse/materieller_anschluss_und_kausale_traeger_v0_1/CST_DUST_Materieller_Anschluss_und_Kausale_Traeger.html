@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b45">
+<meta name="description" content="Vollständiger CST-DUST-Prüfbericht: positive kausale Träger, gemeinsame materielle Präparation, bedingter kanonischer Zusatzapparat und offene physische Materialkopplung.">
+<meta name="source-readme-sha256" content="94aaa673ca49a631e92fa171ff5c92a9bfdb63aad5412d2a7b1bf4dd7cd8d764">
+<title>CST-DUST · Materieller Anschluss und kausale Träger</title>
+<style>
+:root { color-scheme: light; --ink:#193138; --muted:#52666c; --line:#d9e2e4;
+  --paper:#fff; --wash:#f1f5f5; --teal:#176d73; --navy:#173b45; --amber:#946218;
+  --red:#8e353b; --green:#276845; }
+* { box-sizing:border-box; }
+html { scroll-behavior:auto; }
+body { margin:0; background:var(--wash); color:var(--ink);
+  font:18px/1.68 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  text-rendering:optimizeLegibility; }
+.page { max-width:1120px; margin:0 auto; padding:28px 36px 44px; }
+.skip { position:absolute; left:12px; top:-100px; padding:8px 14px; background:#fff;
+  border:2px solid var(--teal); z-index:10; }
+.skip:focus { top:12px; }
+a { color:#095c76; text-decoration-thickness:1px; text-underline-offset:3px;
+  overflow-wrap:anywhere; }
+a:focus-visible { outline:3px solid #d19a31; outline-offset:4px; border-radius:2px; }
+.masthead { background:var(--navy); color:#fff; border-radius:18px 18px 0 0;
+  padding:34px 38px 28px; }
+.eyebrow { margin:0 0 12px; font-size:13px; font-weight:700; letter-spacing:.12em;
+  text-transform:uppercase; color:#b8dbde; }
+h1 { margin:0; font-size:clamp(27px,4.5vw,43px); line-height:1.19; font-weight:720;
+  letter-spacing:-.02em; max-width:24ch; }
+.edition { margin:18px 0 0; color:#d6e4e7; font-size:16px; }
+.status { display:grid; grid-template-columns:1fr 1.65fr .75fr; gap:1px;
+  background:var(--line); border:1px solid var(--line); border-top:0; }
+.status-card { margin:0; min-width:0; background:#fff; padding:17px 20px; }
+.status-label { display:block; color:var(--muted); font-size:13px; font-weight:650;
+  letter-spacing:.015em; margin-bottom:5px; }
+.status-value { display:block; font-weight:760; font-size:20px; line-height:1.3; }
+.pass { color:var(--green); } .excluded { color:var(--red); } .hold { color:var(--amber); }
+.status-code { display:block; margin-top:5px; font:12px/1.5 ui-monospace,SFMono-Regular,
+  Consolas,monospace; overflow-wrap:anywhere; color:var(--muted); }
+.condition { margin:0; padding:17px 25px; background:#fff7e8; border:1px solid var(--line);
+  border-top:0; color:#6f4b15; font-size:16px; line-height:1.6; }
+.contents { margin:0; border:1px solid var(--line); border-top:0;
+  background:#f8fbfb; padding:20px 30px; }
+.contents-title { margin:0 0 8px; font-size:14px; font-weight:750; color:var(--muted); }
+.contents ol { margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr;
+  column-gap:28px; row-gap:5px; list-style:none; }
+.contents a { display:block; padding:4px 0; font-size:15px; line-height:1.5;
+  text-decoration:none; }
+.contents a:hover { text-decoration:underline; }
+main { background:var(--paper); border:1px solid var(--line); border-top:0;
+  border-radius:0 0 18px 18px; padding:24px 38px 34px; }
+article { max-width:88ch; margin:auto; }
+.intro { font-size:19px; }
+.intro p:first-child { margin-top:0; }
+section { min-width:0; margin-top:36px; padding-top:12px; border-top:1px solid var(--line); }
+h2 { font-size:26px; line-height:1.28; margin:9px 0 18px; letter-spacing:-.015em;
+  color:var(--navy); scroll-margin-top:18px; }
+h3 { font-size:21px; line-height:1.35; margin:27px 0 12px; color:var(--navy); }
+p { margin:0 0 18px; overflow-wrap:anywhere; }
+strong { font-weight:720; }
+ul { padding-left:1.35em; margin:0 0 24px; }
+li { margin:8px 0; }
+code { font:0.86em/1.55 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  background:#eff3f4; border-radius:4px; padding:.11em .28em; overflow-wrap:anywhere; }
+pre { background:#18343c; color:#f0f7f8; padding:18px 22px; border-radius:8px;
+  overflow:auto; font-size:16px; margin:23px 0; }
+pre code { background:transparent; padding:0; border:0; color:inherit; white-space:pre; }
+.table-wrap:focus-visible { outline:3px solid #d19a31; outline-offset:4px; }
+.table-wrap { width:100%; margin:25px 0; overflow-x:auto;
+  border:1px solid var(--line); border-radius:9px; }
+table.wide { min-width:860px; }
+table { width:100%; border-collapse:collapse; font-size:15.5px; line-height:1.52; }
+thead { background:#eaf1f2; }
+th { text-align:left; color:var(--navy); font-weight:730; }
+th,td { padding:12px 14px; border-bottom:1px solid var(--line); vertical-align:top;
+  overflow-wrap:anywhere; }
+tbody tr:nth-child(even) { background:#f8fafb; }
+tbody tr:last-child td { border-bottom:0; }
+.right { text-align:right; } .center { text-align:center; }
+.sources li { margin:13px 0; }
+.sources a::after { content:attr(href); display:block; color:var(--muted);
+  font-size:13px; line-height:1.5; font-weight:400; margin:3px 0 8px;
+  overflow-wrap:anywhere; word-break:break-word; }
+.footer { text-align:center; color:var(--muted); font-size:13px; margin:20px 0 0; }
+@media(max-width:760px) {
+  body { font-size:17px; } .page { padding:10px 10px 28px; }
+  .masthead { padding:26px 23px; } main { padding:23px 22px 28px; }
+  .contents { padding:18px 22px; } .contents ol { grid-template-columns:1fr; }
+  .status { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .status-card:last-child { grid-column:1/-1; }
+  .status-card { padding:13px 17px; } .status-value { font-size:18px; }
+  h2 { font-size:24px; } .intro { font-size:18px; }
+  table { font-size:14.5px; min-width:530px; } th,td { padding:10px 11px; }
+}
+@media print {
+  @page { size:A4; margin:17mm 15mm; }
+  body { background:#fff; font-size:10.5pt; line-height:1.5; color:#14272b; }
+  .page { max-width:none; margin:0; padding:0; }
+  .masthead { background:#fff; color:#193138; padding:0 0 14pt; border-radius:0;
+    border-bottom:2pt solid #173b45; }
+  .eyebrow,.edition { color:#52666c; } h1 { font-size:25pt; max-width:none; }
+  .status { margin:10pt 0; } .status-card { padding:9pt; }
+  .status-value { font-size:13pt; } .status-label { font-size:9pt; }
+  .status-code { font-size:8pt; } .contents { display:none; }
+  main { border:0; padding:4pt 0 0; } article { max-width:none; }
+  .intro { font-size:11pt; } section { margin-top:19pt; padding-top:8pt; }
+  h2 { font-size:16pt; break-after:avoid; } h3 { break-after:avoid; }
+  p,li { orphans:3; widows:3; } .table-wrap { overflow:visible; border-radius:0;
+    margin:14pt 0; break-inside:avoid; }
+  table, table.wide { min-width:0; font-size:9pt; line-height:1.4; } th,td { padding:6pt; }
+  thead { display:table-header-group; } tr { break-inside:avoid; }
+  pre { white-space:pre-wrap; background:#eff3f4; color:#193138; font-size:10pt; }
+  .sources a::after { font-size:8pt; } .skip { display:none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#bericht">Zum vollständigen Bericht</a>
+<div class="page">
+<header class="masthead">
+<p class="eyebrow">X6 Spectral Astrolabium</p>
+<h1>CST-DUST · Materieller Anschluss und kausale Träger</h1>
+<p class="edition">Prüfbericht · 8. Dezember 2026 · Exakte endliche Modellprüfung</p>
+</header>
+<div class="status" role="group" aria-label="Algebra, Materietransfer und physikalischer P3-Status">
+<p class="status-card"><span class="status-label">Algebra und Reproduktion</span><span class="status-value pass">PASS</span><span class="status-code">Bestanden unter den benannten Modellbedingungen.</span></p>
+<p class="status-card"><span class="status-label">Physischer Materietransfer</span><span class="status-value hold">NOT_DERIVED</span><span class="status-code">Native Kontaktwirkung und Materietransfer bleiben offen.</span></p>
+<p class="status-card"><span class="status-label">Physikalischer P3-Test</span><span class="status-value hold">HOLD</span><span class="status-code">8 Pilotradien und 60 Prüfpunkte: NOT_RUN.</span></p>
+</div>
+<p class="condition">Bedingtes Anschlussergebnis: Die kanonische Apparatur ist ein ausdrücklich zusätzliches Modell. Ein gemeinsamer physischer Dreifach-Detektor ist nicht nachgewiesen.</p>
+<nav class="contents" aria-label="Inhaltsverzeichnis">
+<p class="contents-title">Inhalt</p><ol><li><a href="#1-was-dieser-anschluss-tatsachlich-untersucht">1. Was dieser Anschluss tatsächlich untersucht</a></li>
+<li><a href="#2-bereits-positive-empfangsorte">2. Bereits positive Empfangsorte</a></li>
+<li><a href="#3-ein-kausaler-lesetrigger-braucht-mehr-als-terminalitat">3. Ein kausaler Lesetrigger braucht mehr als Terminalität</a></li>
+<li><a href="#4-die-alten-stationaren-zustande-sind-keine-gemeinsame-materielle-vorgeschichte">4. Die alten stationären Zustände sind keine gemeinsame materielle Vorgeschichte</a></li>
+<li><a href="#5-vollstandige-kanonische-kontrolle-an-den-positiven-orten">5. Vollständige kanonische Kontrolle an den positiven Orten</a></li>
+<li><a href="#6-der-n23-gleichpunkt-zeigt-eine-zusatzliche-protokollabhangigkeit">6. Der N23-Gleichpunkt zeigt eine zusätzliche Protokollabhängigkeit</a></li>
+<li><a href="#7-voller-gauzustand-varianz-und-zusatzliche-speicher">7. Voller Gaußzustand, Varianz und zusätzliche Speicher</a></li>
+<li><a href="#8-was-eine-tatsachliche-materialkopplung-zusatzlich-bewirken-musste">8. Was eine tatsächliche Materialkopplung zusätzlich bewirken müsste</a></li>
+<li><a href="#9-welche-eingaben-noch-fehlen">9. Welche Eingaben noch fehlen</a></li>
+<li><a href="#10-reproduktion-dateien-und-anschluss">10. Reproduktion, Dateien und Anschluss</a></li>
+<li><a href="#primarquellen">Primärquellen</a></li></ol>
+</nav>
+<main id="bericht"><article>
+<div class="intro">
+<p><strong>8. Dezember 2026. Der Anschluss an PR #460 ist ausgeführt.</strong> Die vorhandene kanonische Apparatur funktioniert als ausdrücklich zusätzliches Modell auch an bereits positiv besetzten Ereignissen: Eine bei lokal verfügbaren Positivmarken vergangenheitslokale Auswahl der zweiten positiven Generation liefert in N25 und N26 die exakten Zeiger-Mittelwertantworten <strong>+8 und −18</strong>. In N23 gibt es nach derselben Quelle keinen strikt zukünftigen positiven Träger und damit kein entsprechendes Leseereignis.</p>
+<p>Zwei weitere Grenzen sind jetzt exakt bestimmt. Die archivierten stationären Fortsetzungen besitzen in derselben Massengruppe bereits andere alte Uhr- und Gewichtsintervalle als N23; sie liefern keine gemeinsame vollständige materielle Präparation. Außerdem legt die Halbordnung am N23-Gleichpunkt Sender=Empfänger die Reihenfolge der Geräteoperationen nicht fest: Senden vor Lesen ergibt −1, Lesen vor Senden ergibt 0. Die drei rückblickend ausgewählten Zahlen −1,+8,−18 bilden deshalb noch keinen gemeinsamen physischen Dreifach-Detektor.</p>
+<p><strong>Algebra und Reproduktion: PASS. Materielles Kontaktgesetz: durch den untersuchten Bestand nicht bestimmt. Physischer Transfer: NOT_DERIVED. P3: HOLD.</strong> Acht Pilotradien und 60 P3-Prüfpunkte bleiben NOT_RUN.</p>
+</div>
+<section aria-labelledby="1-was-dieser-anschluss-tatsachlich-untersucht">
+<h2 id="1-was-dieser-anschluss-tatsachlich-untersucht">1. Was dieser Anschluss tatsächlich untersucht</h2>
+<p>Ausgangspunkt ist der veröffentlichte Commit <code>1531a7aaf33afd6f3e1cb3c944e71942fa0bf4f3</code>. Der vorige Lauf hatte einen späteren geometrischen Punkt r_star eingeführt und dort die skalaren Antworten −1,+1,+8 gefunden. Seine positive native Einzelbesetzung bei unveränderter alter stationärer Geschichte war unter dem benannten Vertrag ausgeschlossen.</p>
+<p>Dieser neue Lauf benutzt stattdessen <strong>bereits vorhandene positive Orte</strong>. Die sechs ursprünglichen freien Geometrien N23/N25/N26 mit beiden alten Empfängeranschlüssen r11/r13 bleiben erhalten; r_star wird für die neue Geräteprüfung nicht gebraucht. Quelle ist weiterhin v21. Es wurden keine Quelle, Kopplungsstärke oder Rauschvarianz zum Treffen neuer Zielwerte optimiert.</p>
+<p>Vier Fragen wurden getrennt gerechnet: Welche positiven Orte sind erreichbar und kausal auswählbar? Welche numerischen Materialdaten sind wirklich gemeinsame Präparation? Wie verhält sich die vollständige vorhandene kanonische Apparatur dort? Welche zusätzlichen Gleichungen müsste eine materielle Verbindung zwingend enthalten?</p>
+<p>Der bereits abgeschlossene Einzelgeburts-Ausschluss wurde nicht erneut als offene Frage behandelt. Es wurde kein neues positives Staubereignis als Lösung ausgegeben. Neu angehängte skalare Spätkontrollen und rein kinematische Gegenbeispiele dienen ausschließlich ihren jeweils benannten Tests.</p>
+</section>
+<section aria-labelledby="2-bereits-positive-empfangsorte">
+<h2 id="2-bereits-positive-empfangsorte">2. Bereits positive Empfangsorte</h2>
+<p>M ist die Menge der Orte, deren archivierte Gewichtsuntergrenze in allen Zuständen derselben Ordnung strikt positiv ist. Über alle 34 Präparationen wurden 862 Gewichtsintervalle geprüft: 726 sind strikt positiv, 136 exakt null.</p>
+<p>Für s=v21 ergibt sich aus der unveränderten normalisierten Schichtvorschrift <code>A=−I+L</code>, <code>A phi=j</code>, <code>G=A⁻¹</code>:</p>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 2. Bereits positive Empfangsorte"><table><thead><tr>
+<th scope="col">Endtyp</th>
+<th scope="col">Positive Orte in der reflexiven Zukunft von s</th>
+<th scope="col">Rückblickend terminaler Ort</th>
+<th scope="col" class="right">G(r,s)</th>
+<th scope="col">Native Variationen am terminalen Ort</th>
+</tr></thead><tbody>
+<tr>
+<td>N23</td>
+<td>v21</td>
+<td>v21</td>
+<td class="right">−1</td>
+<td>Uhr und Gewicht frei</td>
+</tr>
+<tr>
+<td>N25</td>
+<td>v21,v23,v24</td>
+<td>v24</td>
+<td class="right">+8</td>
+<td>Uhr und Gewicht feste Randdaten</td>
+</tr>
+<tr>
+<td>N26</td>
+<td>v21,v23,v24,v25</td>
+<td>v25</td>
+<td class="right">−18</td>
+<td>Uhr und Gewicht feste Randdaten</td>
+</tr>
+</tbody></table></div>
+<p>Die drei kurzen Pfadsummen sind eine unabhängige Kontrolle der rationalen Inversion:</p>
+<p><code>G23(v21,v21)=−1</code></p>
+<p><code>G25(v24,v21)=−(−9+1)=+8</code></p>
+<p><code>G26(v25,v21)=−(16+1+1)=−18</code>.</p>
+<p>Die N26-Zwischenorte v23 und v24 sind unvergleichbar. Beide tragen je einen Pfad von v21 nach v25 bei. Keiner der skalaren Hilfsorte b,c,r liegt vor einem nativen Staubort; die beiden alten Empfängeranschlüsse ändern die hier betrachteten nativen Antworten nicht. Nullgewichtspunkte werden bei den Intervallzählungen nicht aus der Ordnung gelöscht.</p>
+<p>Alle positiven Empfänger wurden auch für jede späte positive Quelle geprüft: 170 Koeffizienten, davon acht strikt zukünftige und acht koinzidente Antworten; die übrigen 154 liegen außerhalb des jeweiligen Zukunftskegels und verschwinden exakt. Die 340 Vergleiche mit beiden alten freien Geometrien stimmen überein. Ein positiver Ort ist damit ein vorhandener materieller Trägerkandidat, noch kein hergeleiteter Skalarfeld-Detektor.</p>
+</section>
+<section aria-labelledby="3-ein-kausaler-lesetrigger-braucht-mehr-als-terminalitat">
+<h2 id="3-ein-kausaler-lesetrigger-braucht-mehr-als-terminalitat">3. Ein kausaler Lesetrigger braucht mehr als Terminalität</h2>
+<p>Die rückblickende Regel „wähle den letzten positiven Ort nach s“ benutzt die Abwesenheit zukünftiger Ereignisse. An v21 ist seine inklusive Vergangenheit in allen drei Endtypen isomorph, einschließlich Positivmarken, freier Uhr-/Gewichtsmarken und Senderrolle. Trotzdem ist v21 nur in N23 terminal. Eine isomorphieinvariante Entscheidung allein aus diesen Eingaben kann diese beiden Situationen nicht trennen.</p>
+<p>Das ist eine Aussage über die <strong>benannten Ordnungs- und Markierungsdaten</strong>. Numerische stationäre Uhr- oder Gewichtswerte sind nicht Teil dieses Isomorphiezeugen. Eine Regel, die solche zusätzlichen Records verwendet, braucht einen eigenen Präparationsnachweis; die archivierten Zahlen werden unten gesondert geprüft.</p>
+<p>Zwei andere Regeln lassen sich dagegen bedingt aus der verfügbaren Vergangenheit bestimmen:</p>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 3. Ein kausaler Lesetrigger braucht mehr als Terminalität"><table><thead><tr>
+<th scope="col">Auswahlregel</th>
+<th scope="col">N23</th>
+<th scope="col">N25</th>
+<th scope="col">N26</th>
+<th scope="col">Status</th>
+</tr></thead><tbody>
+<tr>
+<td>Terminaler positiver Ort einschließlich Sender</td>
+<td>v21</td>
+<td>v24</td>
+<td>v25</td>
+<td>retrospektiv, nicht vergangenheitslokal</td>
+</tr>
+<tr>
+<td>Erste positive Generation nach s</td>
+<td>kein Ort</td>
+<td>v23</td>
+<td>v23,v24</td>
+<td>vergangenheitslokal bei verfügbaren Positivmarken</td>
+</tr>
+<tr>
+<td>Zweite positive Generation nach s</td>
+<td>kein Ort</td>
+<td>v24</td>
+<td>v25</td>
+<td>unter derselben Bedingung vergangenheitslokal</td>
+</tr>
+</tbody></table></div>
+<p>Die zweite Generation besteht aus den minimalen positiven Nachfolgern x, für die bereits ein positiver Zwischenpunkt z mit <code>s≺z≺x</code> existiert. Alle dafür nötigen Relationen liegen in der Vergangenheit von x. Rein zukünftige Geburten ändern die Zugehörigkeit alter Punkte nicht, solange alte Vorgänger, Quellen- und Positivmarken erhalten bleiben.</p>
+<p>Diese Regel liefert auf den beiden vorhandenen erweiterten Ordnungen je einen eindeutigen Ort. Eindeutigkeit auf beliebigen anderen Posets wird nicht behauptet. Die erste Generation in N26 enthält ein symmetrisches Paar; eine Auswahl genau eines Partners folgt aus den geprüften Marken nicht.</p>
+<p><strong>Für N23 fehlt unter der zweiten Regel das Leseereignis.</strong> Aus seinem Ausbleiben folgt ohne einen unabhängig begründeten Abschluss oder einen anderen physischen Record kein verfügbarer N23-Entscheid. Die vollständige Dreifach-Aufgabe ist damit nicht gelöst.</p>
+</section>
+<section aria-labelledby="4-die-alten-stationaren-zustande-sind-keine-gemeinsame-materielle-vorgeschichte">
+<h2 id="4-die-alten-stationaren-zustande-sind-keine-gemeinsame-materielle-vorgeschichte">4. Die alten stationären Zustände sind keine gemeinsame materielle Vorgeschichte</h2>
+<p>Jede der 32 archivierten N25-/N26-Fortsetzungen wurde mit N23 derselben light-/heavy-Massengruppe verglichen. Die ursprüngliche Ordnung auf den 23 alten Punkten ist identisch und bildet in den Fortsetzungen ein Anfangsideal. Die Zahlenwerte erfüllen aber nicht die notwendige Bedingung einer gemeinsamen alten Materialpräparation.</p>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 4. Die alten stationären Zustände sind keine gemeinsame materielle Vorgeschichte"><table><thead><tr>
+<th scope="col">Alte Variable</th>
+<th scope="col">In jeder der 32 Vergleiche disjunkte Intervalle an den Orten</th>
+</tr></thead><tbody>
+<tr>
+<td>Rohuhr y</td>
+<td>v15,v16,v17,v18,v19,v20,v21,v22</td>
+</tr>
+<tr>
+<td>Gewicht w</td>
+<td>v4,v5,v6,v16,v18,v19,v21</td>
+</tr>
+</tbody></table></div>
+<p>Das sind <strong>480 explizite rationale Disjunktheitszertifikate</strong> innerhalb von 1.472 Koordinatenvergleichen. Insbesondere besitzt der gemeinsame geometrische Sender v21 weder dieselbe eingeschlossene Uhr noch dasselbe eingeschlossene Gewicht.</p>
+<p>Die Aussage gilt in der festgehaltenen Archiv-Normierung und Randkalibrierung. Gehaltene exakte Zeitanker sind vorhanden: heavy besitzt y2=−3 und y7=2, light unter anderem y0=−5, y1=−4 und y7=2. Eine globale affine Uhrenänderung, die die jeweiligen benannten Anker erhält, ist die Identität. Der zukünftige Randanker v7 wird dadurch nicht zu einem zusätzlichen Anfangsdatum erklärt. Beliebige endtypspezifische Umparametrisierungen oder andere Randverträge wurden nicht untersucht.</p>
+<p>Das größte alte Anfangsideal, das durch diese Intervalltests <strong>noch nicht ausgeschlossen</strong> wird, ist in beiden Massengruppen <code>{v0,v1,v2,v3}</code>. Das beweist keine gemeinsame exakte Lösung: Identische oder überlappende Einschließungsintervalle sind nur eine notwendige Kompatibilitätsbedingung. Sie zeigen weder Existenz noch eine kausale Entwicklung. Die abstrakten sieben frühen Präfix-Skalarwerte enthalten außerdem keine spezifizierten nativen T-/w-Daten.</p>
+<p>Die verschiedenen stationären Endzustände bleiben gültige Gegenstände ihrer ursprünglichen Randaufgaben. Sie werden hier nicht als Resultate desselben bereits nachgewiesenen materiellen Anfangswertproblems verwendet.</p>
+</section>
+<section aria-labelledby="5-vollstandige-kanonische-kontrolle-an-den-positiven-orten">
+<h2 id="5-vollstandige-kanonische-kontrolle-an-den-positiven-orten">5. Vollständige kanonische Kontrolle an den positiven Orten</h2>
+<p>Die vorhandenen Generatoren werden unverändert benutzt:</p>
+<p><code>H_ji=L_ji q_i p_j</code>, <code>H_A=−q_A p_s</code>, <code>H_D=q_r p_D</code>.</p>
+<p>Jeder Feldgate verändert gleichzeitig <code>q_j -&gt; q_j+L_ji q_i</code> und <code>p_i -&gt; p_i−L_ji p_j</code>. Quelle und Zeiger erhalten ebenfalls ihre vollständigen reziproken Impulsänderungen. Die 26,28 beziehungsweise 29 freien Feldpaare werden jeweils um ein Sender- und ein Zeigerpaar ergänzt.</p>
+<p>Geprüft wurden alle verschiedenen Orte der drei Auswahlregeln: zwölf Empfängerfälle auf sechs Geometrien, davon zehn strikt zukünftige und zwei am N23-Gleichpunkt. Für jeden Fall wurden Sender an/aus, Empfänger abgekoppelt, vertauschte Rollen und Lesen vor Senden geprüft. Vorzeichenwechsel und aktiver Nullmittelwert folgen aus derselben linearen Karte und werden nicht als zusätzliche unabhängige Schaltungen gezählt.</p>
+<p>Zusätzlich wurde je Empfänger ein reiner skalarer Kontrollpunkt strikt nach dem gespeicherten Empfang angehängt. Ein erst dort gesendeter Puls lässt den früher gespeicherten Zeiger unverändert. Die Kontrollpunkte bekommen keine neue positive Materiallösung zugeschrieben.</p>
+<p>Insgesamt bestehen <strong>198 vollständige symplektische Schaltungen und 198 volle Kovarianzzertifikate</strong>. Die 96 Vergleiche mit je einer alternativen linearen Erweiterung ergeben gleiche vollständige Karten; es sind keine 96 unabhängigen Ordnungen. Eine getrennte Gegenrechnung rekonstruiert 84 Q/P-Karten direkt aus den unabhängigen A/G-Matrizen und bestätigt alle zwölf gespeicherten vollständigen Zustände.</p>
+</section>
+<section aria-labelledby="6-der-n23-gleichpunkt-zeigt-eine-zusatzliche-protokollabhangigkeit">
+<h2 id="6-der-n23-gleichpunkt-zeigt-eine-zusatzliche-protokollabhangigkeit">6. Der N23-Gleichpunkt zeigt eine zusätzliche Protokollabhängigkeit</h2>
+<p>In N23 fallen die gemeinsame Quelle und der rückblickend gewählte positive Empfangsort beide auf v21. Nach den eingehenden Feldgates ergeben sich zwei vollständige, jeweils kanonische lokale Abläufe:</p>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 6. Der N23-Gleichpunkt zeigt eine zusätzliche Protokollabhängigkeit"><table><thead><tr>
+<th scope="col">Lokale Reihenfolge am gleichen Ereignis</th>
+<th scope="col" class="right">Änderung des gespeicherten Zeigermittelwerts</th>
+<th scope="col" class="right">Aktive Zeigervarianz</th>
+</tr></thead><tbody>
+<tr>
+<td>Senden, dann Lesen</td>
+<td class="right">−1</td>
+<td class="right">273703</td>
+</tr>
+<tr>
+<td>Lesen, dann Senden</td>
+<td class="right">0</td>
+<td class="right">273702</td>
+</tr>
+</tbody></table></div>
+<p>Beim zweiten Ablauf bleibt nur die Zeigerzeile gleich der Sender-aus-Kontrolle; die gesamte kanonische Karte ist nicht mit „Sender aus“ identisch. Die Feldanregung nach dem Lesen findet weiterhin statt. Auch eine Rollenvertauschung am Gleichpunkt liefert keine behauptete kausal verbotene Rückwärtsantwort.</p>
+<p>Die Halbordnung ordnet verschiedene Ereignisse, aber nicht automatisch diese zwei internen Geräteoperationen am selben Ereignis. Eine lokale Sende-/Lesevorschrift kann ausdrücklich festgelegt werden; sie ist zusätzliche Protokollinformation. Bei den zehn strikt zukünftigen Empfängerfällen ändert diese lokale Variantenwahl die Karte nicht, und die vertauschte Übertragung ist exakt null.</p>
+</section>
+<section aria-labelledby="7-voller-gauzustand-varianz-und-zusatzliche-speicher">
+<h2 id="7-voller-gauzustand-varianz-und-zusatzliche-speicher">7. Voller Gaußzustand, Varianz und zusätzliche Speicher</h2>
+<p>Für diesen neuen Versuch wurde die im alten N19-Modell vollständig beschriebene Produktpräparation ausdrücklich übernommen: Feldspeicher besitzen in beiden Quadraturen Varianz 1/2, Sender und Zeiger Positionsvarianz 1 und Impulsvarianz 1/4, alle anfänglichen Kreuzkovarianzen verschwinden, ℏ=1. Diese Festlegung steht vor dem neuen Lauf im gehashten Prüfvertrag. Sie ergänzt den älteren Q-only-Vertrag nicht rückwirkend und ist keine native Staubzustandsherleitung.</p>
+<p>Die vollständigen QQ-/PP-Blöcke sind exakt berechnet. In Verbindung mit der positiven Gramdarstellung und der invertierbaren symplektischen Karte gilt <code>Sigma_QQ Sigma_PP=I/4</code>, <code>Sigma_QP=0</code>. Der gewählte zusätzliche Gaußzustand bleibt rein; seine Kovarianz ist positiv definit und hat vollen Rang. Ihre symplektischen Eigenwerte sind 1/2. Ein unabhängiger Ressourcencheck rekonstruiert außerdem 10.580 QQ-/PP-Koeffizienten der freien Übertragung vor Sondenkopplung.</p>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 7. Voller Gaußzustand, Varianz und zusätzliche Speicher"><table class="wide"><thead><tr>
+<th scope="col">Endtyp</th>
+<th scope="col" class="right">Zusätzliche Feldpaare</th>
+<th scope="col" class="right">Gesamtpaare mit Sender und Zeiger</th>
+<th scope="col" class="right">Phasenraumdimension</th>
+<th scope="col" class="right">Terminaler Gewinn bei Senden vor Lesen</th>
+<th scope="col" class="right">Terminale aktive Varianz</th>
+<th scope="col" class="right">Standardabweichung, ungefähr</th>
+</tr></thead><tbody>
+<tr>
+<td>N23</td>
+<td class="right">26</td>
+<td class="right">28</td>
+<td class="right">56</td>
+<td class="right">−1</td>
+<td class="right">273703</td>
+<td class="right">523</td>
+</tr>
+<tr>
+<td>N25</td>
+<td class="right">28</td>
+<td class="right">30</td>
+<td class="right">60</td>
+<td class="right">+8</td>
+<td class="right">19690931/2</td>
+<td class="right">3138</td>
+</tr>
+<tr>
+<td>N26</td>
+<td class="right">29</td>
+<td class="right">31</td>
+<td class="right">62</td>
+<td class="right">−18</td>
+<td class="right">32671745/2</td>
+<td class="right">4042</td>
+</tr>
+</tbody></table></div>
+<p>Die Zahlen betreffen die hier ausgewählten Orte und die deklarierte zusätzliche Präparation. Sie sind keine physischen Messdaten und keine Optimierung gegenüber dem früheren anderen Empfangspunkt. Verschiedene Mittelwerte und ein reiner Gesamtzustand liefern bei diesen Fluktuationen noch keine qualifizierte Einzelmessung oder Endtypklassifikation.</p>
+<p>Sieben feste Skalarwerte erzeugen keine Zufallskovarianz. Selbst sieben hypothetische kanonische Paare könnten unter einer linearen Auslese höchstens Rang 14 erzeugen; die hier benutzten Feldpositionskovarianzen haben Rang 26,28,29. Das ist eine begrenzte lineare Ressourcenfeststellung, kein universelles Informationsverbot. Die identische lokale Varianzvorschrift auf unterschiedlich großen Phasenräumen ersetzt außerdem keine gemeinsame Präparation: Einbettung, Ancillas oder eine kausale Bereitstellung neuer Speicher müssen angegeben werden.</p>
+</section>
+<section aria-labelledby="8-was-eine-tatsachliche-materialkopplung-zusatzlich-bewirken-musste">
+<h2 id="8-was-eine-tatsachliche-materialkopplung-zusatzlich-bewirken-musste">8. Was eine tatsächliche Materialkopplung zusätzlich bewirken müsste</h2>
+<p>Die gezielte Bestandsprüfung berücksichtigt die native gemeinsame Wirkung, vorhandene materielle Uhrgeräte, den kanonischen Apparat und benannte benachbarte Studien. Es gibt bereits eine <strong>bedingte kotangentiale Randkonstruktion</strong> und eine <strong>passive inkohärente Teststreuintensität</strong>. Ihre angegebenen Voraussetzungen werden erhalten. Keiner dieser untersuchten Ansätze bestimmt für sich den jetzigen reziproken Kontakt am gewählten Materialort.</p>
+<p>Als notwendige algebraische Kontrolle wurde deshalb keine konkrete Funktion gewählt, sondern der allgemeine Ausdruck <code>H=g(w,T) q p_D</code> betrachtet. Unter der ausdrücklich zusätzlichen lokalen Vier-Paar-Annahme <code>(q,p),(D,p_D),(T,P_T),(w,P_w)</code> ergibt ein Impuls der Stärke lambda exakt:</p>
+<p><code>D&#x27; = D + lambda g q</code>, <code>p&#x27; = p − lambda g p_D</code></p>
+<p><code>P_T&#x27; = P_T − lambda g_T q p_D</code>, <code>P_w&#x27; = P_w − lambda g_w q p_D</code>.</p>
+<p>Die volle Karte ist symplektisch. Werden nur die beiden materiellen Impulsschübe weggelassen, bleiben acht generische nichtverschwindende Einträge im Poisson-Defekt. Bei extern gehaltenen T,w ist die kleinere Zwei-Paar-Karte weiterhin kanonisch; sie prüft dann einen anderen Variationsvertrag. Gehaltene native Randdaten benötigen eine gesonderte Reaktionsbilanz, während freie native Variablen ihre zusätzlichen Gleichungen erfüllen müssen.</p>
+<p>Ein konstantes g=1 hat in diesem isolierten Gate keine direkte T-/w-Ableitung. Indirekte materielle Reaktionen über tatsächlich verklebte vorhandene Geräte-Materie-Terme werden dadurch nicht ausgeschlossen. Die bisherige Positivmarkierung legt eine solche Verklebung jedoch nicht fest.</p>
+<p>Die Bedingung eines verschwindenden mittleren Zeigerimpulses reicht ebenfalls nicht für verschwindende Rückwirkung. Bei unabhängigen q und p_D, <code>E[p_D]=0</code> und fest ausgewertetem Materialgradienten d gilt:</p>
+<p><code>Var(Delta P) = lambda² d² (mu_q² + V_q) V_pD</code>, mit <code>d=g_T</code> oder <code>g_w</code>.</p>
+<p>Schließlich ist die Identifikation einer bestehenden Gerätekoordinate X mit dem Skalar- oder Speicherfeld keine bloße Umbenennung. Für <code>X=h(q,T,w)</code> werden die Variationsgleichungen zu <code>E&#x27;_q=E_q+h_q E_X</code>, <code>E&#x27;_T=E_T+h_T E_X</code>, <code>E&#x27;_w=E_w+h_w E_X</code>. Bereits <code>X=kappa q</code> lässt ohne weitere Reduktion eine dreidimensionale Phasenfläche mit Zweiform vom Rang zwei zurück. Impulse, Constraints, Randdaten und Zustände müssen gemeinsam transportiert werden.</p>
+<p>Die zwölf symbolischen Prüfungen liefern diese notwendigen Bedingungen. Sie wählen weder ein physisches g noch eine neue native Poissonstruktur. Die offene positive Karte wird nicht auf das isolierte Nullgewichtsatom ausgedehnt.</p>
+</section>
+<section aria-labelledby="9-welche-eingaben-noch-fehlen">
+<h2 id="9-welche-eingaben-noch-fehlen">9. Welche Eingaben noch fehlen</h2>
+<p>Das ausführbare Kopplungsregister enthält sieben konkrete Eingaben für diese Kontaktaufgabe; es behauptet keinen eindeutigen minimalen Parametersatz:</p>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 9. Welche Eingaben noch fehlen"><table><thead><tr>
+<th scope="col">Eingabe</th>
+<th scope="col">Im jetzigen Lauf geklärt oder weiter erforderlich</th>
+</tr></thead><tbody>
+<tr>
+<td>Träger und Leseereignis</td>
+<td>Positive zweite Generation in N25/N26 vorhanden; N23-Abschluss und kausale Herstellung der Marken offen</td>
+</tr>
+<tr>
+<td>Gemeinsame Variations-/Poissonstruktur</td>
+<td>Vorhandene bedingte Randkonstruktion muss auf den aktuellen Kontakt einschließlich Constraints und Strata transportiert werden</td>
+</tr>
+<tr>
+<td>Identität von Feld und Gerätekoordinate</td>
+<td>Kalibrierung, konjugierte Impulse, Reduktion und Randtransport erforderlich</td>
+</tr>
+<tr>
+<td>Wechselwirkung und Schaltung</td>
+<td>Physische Begründung, Einheiten und ein endtypunabhängiger Term beziehungsweise g fehlen</td>
+</tr>
+<tr>
+<td>Freie Gleichungen und feste Randreaktionen</td>
+<td>Notwendige reziproke Terme sind abgeleitet; native Kontaktaufgabe noch nicht geschlossen</td>
+</tr>
+<tr>
+<td>Quellen und gemeinsame Präparation</td>
+<td>J_w, j_phi und q_A bleiben getrennt; eine gemeinsame vollständige Vorgeschichte der geprüften Archivzustände ist durch Disjunktheitszertifikate ausgeschlossen</td>
+</tr>
+<tr>
+<td>Recordzustand und Ressourcen</td>
+<td>Zusätzliche mathematische Zustände vollständig geprüft; native Herkunft und qualifizierte Auslese offen</td>
+</tr>
+</tbody></table></div>
+<p>Der Status lautet <strong>UNDERDETERMINED_BY_INSPECTED_EXISTING_MODEL</strong>. Es wurde kein neuer gekoppelter Materielauf mit einer erfundenen Funktion g gestartet. Die tatsächlich ausgeführten endlichen Träger-, Präparations-, Geräte- und Identifikationsprüfungen sind davon getrennt PASS.</p>
+</section>
+<section aria-labelledby="10-reproduktion-dateien-und-anschluss">
+<h2 id="10-reproduktion-dateien-und-anschluss">10. Reproduktion, Dateien und Anschluss</h2>
+<p>Das vollständige Paket enthält die gepinnten Quellen, ausführbare Teilprüfer, vollständige kanonische Karten und Kovarianzen, exakte Disjunktheitszertifikate, das Register fehlender Modelleingaben und den Anschlussvertrag. Die Hauptprüfung benötigt Python ab 3.10 und SymPy 1.14.0. Nach Bereitstellung dieser Abhängigkeit ist der Lauf offline:</p>
+<pre><code class="language-sh">python3 -B alles_pruefen.py</code></pre>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 10. Reproduktion, Dateien und Anschluss"><table><thead><tr>
+<th scope="col">Prüfteil</th>
+<th scope="col" class="right">Umfang</th>
+<th scope="col">Ergebnis</th>
+</tr></thead><tbody>
+<tr>
+<td>Gewichtsintervalle / positive Quellen-Empfängerkoeffizienten</td>
+<td class="right">862 / 170</td>
+<td>exakt geprüft</td>
+</tr>
+<tr>
+<td>Freie Inversenkoeffizienten / kausal verbotene Nullen</td>
+<td class="right">4602 / 3060</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Vergleich stationärer Präparationen</td>
+<td class="right">1472 Koordinaten, 480 Disjunktheiten</td>
+<td>exakte Zertifikate</td>
+</tr>
+<tr>
+<td>Reziprozitäts- und Identifikationsprüfungen</td>
+<td class="right">12 symbolische Kontrollen</td>
+<td>PASS unter benannten Bedingungen</td>
+</tr>
+<tr>
+<td>Kanonische Schaltungen / volle Kovarianzzertifikate</td>
+<td class="right">198 / 198</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Alternative Reihenfolgevergleiche / echte Spätkontrollen</td>
+<td class="right">96 / 12</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Analytisch unabhängig rekonstruierte Q/P-Karten</td>
+<td class="right">84</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Unabhängiger freier Ressourcencheck</td>
+<td class="right">10580 QQ-/PP-Einträge</td>
+<td>PASS</td>
+</tr>
+</tbody></table></div>
+<p>Die Quellen- und Prüfpläne sind lokal gehasht, ohne extern beglaubigte Präregistrierung. Die Tests sind gezielte algebraische Modellprüfungen, keine empirischen Blindtests. Kostenpflichtige externe Rechenläufe wurden nicht verwendet.</p>
+<p>Der Anschlussvertrag priorisiert die noch nötige native Präparations-/Erweiterungskonsistenz, während die funktionierende bedingte Apparatur als Referenz erhalten bleibt. Eine neue Kontaktwirkung wird nicht allein nach passenden Zeigermittelwerten gewählt. Arealradius derselben materiellen Oberfläche und unabhängig transportierte Staubstrommasse bleiben eigene offene Aufgaben. <strong>P3 HOLD; acht Pilotradien und 60 Prüfpunkte NOT_RUN.</strong></p>
+</section>
+<section class="sources" aria-labelledby="primarquellen">
+<h2 id="primarquellen">Primärquellen</h2>
+<ul>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/1531a7aaf33afd6f3e1cb3c944e71942fa0bf4f3">Veröffentlichter Ausgangsstand nach PR #460</a>.</li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/1531a7aaf33afd6f3e1cb3c944e71942fa0bf4f3/research/rax_cqg/dust_collapse/gemeinsame_wirkung_und_materieller_empfaenger_v0_1">Vorherige gemeinsame Wirkungs- und Geräteprüfung</a>.</li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/1531a7aaf33afd6f3e1cb3c944e71942fa0bf4f3/research/rax_cqg/dust_collapse/gemeinsame_wirkung_und_materieller_empfaenger_v0_1/audit_geometrie/eingaben/Stationaritaetsdaten.json.gz">Ursprünglicher Stationaritätssnapshot</a>.</li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/1531a7aaf33afd6f3e1cb3c944e71942fa0bf4f3/research/rax_cqg/dust_collapse/gemeinsame_wirkung_und_materieller_empfaenger_v0_1/archiv_detektor/n19_sender_detektor_und_gespeicherte_pulsantwort_v0_1/README.md">Vorhandene kanonische Generatoren und vollständige N19-Präparation</a>.</li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/1531a7aaf33afd6f3e1cb3c944e71942fa0bf4f3/research/rax_cqg/dust_collapse/gemeinsame_wirkung_und_materieller_empfaenger_v0_1/archiv_wirkung/gemeinsamer_kandidat/action_contract.json">Native gemeinsame Wirkung und ihr Vertrag</a>.</li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/1531a7aaf33afd6f3e1cb3c944e71942fa0bf4f3/research/rax_cqg/dust_collapse/canonical_boundary_v0_1/DERIVATION.md">Vorhandene bedingte kanonische Randkonstruktion</a>.</li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/1531a7aaf33afd6f3e1cb3c944e71942fa0bf4f3/research/rax_cqg/dust_collapse/n23_stationsuhr_und_materieecho_v0_1/Herleitung.md">Vorhandene passive Materieecho-Regel</a>.</li>
+</ul>
+<p>Alle tatsächlich verwendeten Originalpfade, Dateigrößen, Git-Blob-SHA1- und SHA-256-Werte stehen in den jeweiligen Herkunftsregistern. Die neuen Ergebnisse sind vollständig im beigefügten Prüfcode reproduzierbar.</p>
+</section>
+</article></main>
+<p class="footer">CST-DUST · Materieller Anschluss und kausale Träger · 8. Dezember 2026</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,209 @@
+{
+  "execution_status": "PASS",
+  "source_commit": "1531a7aaf33afd6f3e1cb3c944e71942fa0bf4f3",
+  "code_sha256": "2c79289795b07baa95b00662c5abfb01abe61607a37e031259f24c8e1768ba3f",
+  "provenance": {
+    "direct_original_files": 14,
+    "plan_sha256": "7bc6b4c73128d6997fa229d5a5e0cce07017f5dfedd15f3f87c9ebb2b8db0161",
+    "native_action_model": "CST-DUST-KG-MIN-v0.1",
+    "existing_boundary_canonical_structure": "additional cotangent construction, not a derived physical CST phase space",
+    "existing_conditional_reduction": {
+      "classification": "second class",
+      "configuration_measure": "k(b) dc db, k=1/(8sqrt(72b^2+153)), if conditioned ambient Lebesgue is additionally chosen",
+      "constraints": "F1=F2=0, Pi1=-w_star*t_star/2, Pi2=w_star/4",
+      "equivalent_kinematic_representation": "flat dc db via multiplication by sqrt(k)",
+      "fixed_extra_data": [
+        "t_star",
+        "w_star"
+      ],
+      "remaining_local_space": "T*M",
+      "stationary_relation_in_reduced_space": "zero section Pc=Pb=0"
+    },
+    "source_search_scope": "Named joint-action/device sources and six targeted neighboring study directories; not exhaustive repository search."
+  },
+  "physical_contact_status": "UNDERDETERMINED_BY_INSPECTED_EXISTING_MODEL",
+  "mathematical_check_count": 12,
+  "checks": [
+    "full_generator_and_first_order_action_derivatives",
+    "exact_conditional_four_pair_flow_symplectic_64_entries",
+    "omitting_material_momentum_kicks_has_eight_nonzero_bracket_entries",
+    "external_parameter_or_constant_gain_two_pair_map_remains_canonical",
+    "no_load_on_all_open_device_inputs_requires_zero_gain_gradient",
+    "zero_mean_probe_momentum_does_not_remove_reaction_variance",
+    "configuration_identification_chain_rule_and_constraint_reactions",
+    "identified_stationarity_is_not_two_original_independent_equations",
+    "coordinate_equality_alone_is_presymplectic_rank_two_on_three_variables",
+    "constant_calibration_requires_transformed_conjugate_momentum",
+    "material_dependent_calibration_requires_material_momentum_terms_64_entries",
+    "passive_intensity_observable_would_need_reciprocal_generator_derivatives"
+  ],
+  "weighted_generator": {
+    "status": "CONDITIONAL_ALGEBRA_ONLY_NO_PHYSICAL_G_CHOSEN",
+    "generator": "p_D*q*g(w, T)",
+    "real_smooth_gain": "g(w,T) is unspecified on a connected open positive chart",
+    "generator_derivatives": {
+      "q": "p_D*g(w, T)",
+      "p_D": "q*g(w, T)",
+      "T": "p_D*q*Derivative(g(w, T), T)",
+      "w": "p_D*q*Derivative(g(w, T), w)"
+    },
+    "first_order_action_increment": "-lambda*p_D*q*g(w, T)",
+    "additional_canonical_assumption": [
+      [
+        "q",
+        "p"
+      ],
+      [
+        "D",
+        "p_D"
+      ],
+      [
+        "T",
+        "P_T"
+      ],
+      [
+        "w",
+        "P_w"
+      ]
+    ],
+    "finite_map": {
+      "q": "q",
+      "D": "D + lambda*q*g(w, T)",
+      "T": "T",
+      "w": "w",
+      "p": "-lambda*p_D*g(w, T) + p",
+      "p_D": "p_D",
+      "P_T": "P_T - lambda*p_D*q*Derivative(g(w, T), T)",
+      "P_w": "P_w - lambda*p_D*q*Derivative(g(w, T), w)"
+    },
+    "omitted_material_kick_bracket_defect": {
+      "D | P_T": "lambda*q*Derivative(g(w, T), T)",
+      "D | P_w": "lambda*q*Derivative(g(w, T), w)",
+      "p | P_T": "-lambda*p_D*Derivative(g(w, T), T)",
+      "p | P_w": "-lambda*p_D*Derivative(g(w, T), w)",
+      "P_T | D": "-lambda*q*Derivative(g(w, T), T)",
+      "P_T | p": "lambda*p_D*Derivative(g(w, T), T)",
+      "P_w | D": "-lambda*q*Derivative(g(w, T), w)",
+      "P_w | p": "lambda*p_D*Derivative(g(w, T), w)"
+    },
+    "no_load_for_all_open_inputs_condition": "g_T=0 and g_w=0, for lambda != 0; held native data have boundary reactions instead of free EOM.",
+    "constant_gain_scope": "No direct native T/w derivative in this isolated gate; indirect response through other already specified material-device terms is not excluded.",
+    "atom_scope": "The isolated w=0 stratum is not covered by the open cotangent chart or a globally assumed canonical P_w."
+  },
+  "reaction_fluctuation": {
+    "assumptions": [
+      "q and p_D independent",
+      "mean(p_D)=0",
+      "gain derivative evaluated at fixed material coordinates"
+    ],
+    "mean_kick": "0",
+    "variance_kick": "V_pD*g_material_derivative**2*lambda**2*(V_q + mu_q**2)",
+    "meaning": "Zero mean is not an identity of zero reaction on each state or realization."
+  },
+  "identification": {
+    "status": "CONDITIONAL_CONFIGURATION_AND_PHASE_SPACE_IDENTITIES",
+    "configuration_pullback": {
+      "q": "E_X*Derivative(h(q, T, w), q) + E_q",
+      "T": "E_T + E_X*Derivative(h(q, T, w), T)",
+      "w": "E_X*Derivative(h(q, T, w), w) + E_w"
+    },
+    "multiplier_constraint": "eta*(X-h(q,T,w))",
+    "counterexample": "S=(X-T)^2+q^2 with fixed T!=0, X=q: reduced stationary q=T/2 has original gradients (T,-T).",
+    "constant_calibration_restricted_dimension": 3,
+    "constant_calibration_restricted_two_form_rank": 2,
+    "kernel_direction_in_q_p_PX": [
+      "0",
+      "-kappa",
+      "1"
+    ],
+    "canonical_transform": [
+      "q",
+      "X - kappa*q",
+      "P_X*kappa + p",
+      "P_X"
+    ],
+    "reduction_input_missing": "A constraint/quotient or gauge/Dirac prescription plus state and boundary transport; no unique choice inferred from X=kappa*q.",
+    "material_calibration_transform": [
+      "q",
+      "X - q*kappa_material(w, T)",
+      "T",
+      "w",
+      "P_X*kappa_material(w, T) + p",
+      "P_X",
+      "P_T + P_X*q*Derivative(kappa_material(w, T), T)",
+      "P_X*q*Derivative(kappa_material(w, T), w) + P_w"
+    ]
+  },
+  "existing_alternative_routes": {
+    "cotangent_boundary": "Present as a conditional construction and second-class reduction; not a derived physical Hamiltonian or current carrier phase space.",
+    "passive_scattering": {
+      "existing_observable": "I_r=sum_{s<j<r} w_j*(G_js*G_rj)^2; incoherent test intensities at fixed kernel",
+      "existing_scope": "Explicit extra test-field rule; native dust kept source-free and apparatus backreaction omitted.",
+      "not_an_existing_action": "No generator H_I=I_r*p_D is inferred from the passive rule.",
+      "conditional_generator_derivatives": {
+        "weight_1": "p_D*z1**2",
+        "amplitude_1": "2*p_D*w1*z1",
+        "weight_2": "p_D*z2**2",
+        "amplitude_2": "2*p_D*w2*z2"
+      }
+    },
+    "native_link_devices": "Existing clock-gap/weight device actions and a positive quadratic clock-link term are documented; neither identifies its coordinate with Phi by itself."
+  },
+  "missing_model_inputs": [
+    {
+      "id": "M1_CARRIER_AND_EVENT",
+      "needed": "Positive material role, causal contact event and record persistence, including endpoint/trigger rule.",
+      "not_supplied_by": "Positive support label alone or final-poset terminal selection.",
+      "status": "REQUIRES_DECLARED_CAUSAL_CARRIER_CONTRACT"
+    },
+    {
+      "id": "M2_VARIATIONAL_OR_POISSON_STRUCTURE",
+      "needed": "Transport of a justified joint variational/Poisson structure to the current material carrier, including constraints and strata.",
+      "not_supplied_by": "Existing conditional four-predecessor cotangent construction or adding a global P_w on the isolated w=0 atom.",
+      "status": "NOT_DERIVED_FOR_CURRENT_NATIVE_CONTACT"
+    },
+    {
+      "id": "M3_FIELD_DEVICE_IDENTIFICATION",
+      "needed": "Whether q_phi is the scalar Phi or a separate memory; units/calibration, momenta, constraints, reduced brackets and boundary data.",
+      "not_supplied_by": "Renaming X, Phi and q or retaining only X=kappa*Phi.",
+      "status": "IDENTIFICATION_NOT_SELECTED"
+    },
+    {
+      "id": "M4_INTERACTION_AND_SWITCH",
+      "needed": "Physical basis, units, support and duration of the interaction, and an endtype-independent g or alternative declared term.",
+      "not_supplied_by": "Canonical admissibility of arbitrary smooth g or fitting the old gains.",
+      "status": "NO_PHYSICAL_G_SELECTED"
+    },
+    {
+      "id": "M5_COMPLETE_FREE_AND_FIXED_EQUATIONS",
+      "needed": "All reciprocal field/device and free clock/density equations; held variables carry separately recorded boundary reactions.",
+      "not_supplied_by": "Dropping g_T and g_w derivatives or reusing stationary old data after an unrecorded extra load.",
+      "status": "CONDITIONAL_NECESSARY_TERMS_DERIVED"
+    },
+    {
+      "id": "M6_SOURCES_AND_COMMON_PREPARATION",
+      "needed": "Separate J_w, j_phi and q_A roles, common matter/state preparation and source-independent choice of solution family.",
+      "not_supplied_by": "Identifying density and scalar sources or selecting a different background after learning the source/endtype.",
+      "status": "COMMON_NATIVE_PREPARATION_NOT_DERIVED"
+    },
+    {
+      "id": "M7_RECORD_COVARIANCE_AND_RESOURCES",
+      "needed": "All extra memories and their joint preparation, covariance, reciprocal momentum noise, resource budget and readout criterion.",
+      "not_supplied_by": "Vanishing mean momentum, distinct mean gains or unbudgeted squeezing/correlation.",
+      "status": "PHYSICAL_RECORD_AND_CLASSIFICATION_NOT_QUALIFIED"
+    }
+  ],
+  "source_symbols_kept_distinct": [
+    "J_w",
+    "j_phi",
+    "q_A"
+  ],
+  "new_native_coupling_selected": false,
+  "new_physical_symplectic_structure_derived": false,
+  "new_coupled_matter_run": "NOT_RUN",
+  "physical_detector": "NOT_ESTABLISHED",
+  "classification": "NOT_ESTABLISHED",
+  "P3": "HOLD",
+  "pilot_radii": "8 NOT_RUN",
+  "P3_checkpoints": "60 NOT_RUN"
+}
