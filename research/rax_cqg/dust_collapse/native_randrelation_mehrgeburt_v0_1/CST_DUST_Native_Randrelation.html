@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Exakte bedingte native Randrelation der N25-/N26-Blöcke, 32 Archivboxen und Zwei-Komponenten-Verklebungszertifikat.">
+<meta name="source-readme-sha256" content="ff18e08c9f336ac60342990ce0fd74cc5334731760b72d73395a52b90cf67691">
+<title>CST-DUST: Eindeutige native Randrelation der Mehrgeburtsblöcke</title><style>
+:root { color-scheme: light; --ink:#193138; --muted:#52666c; --line:#d9e2e4;
+  --paper:#fff; --wash:#f1f5f5; --teal:#176d73; --navy:#173b45; --amber:#946218;
+  --red:#8e353b; --green:#276845; }
+* { box-sizing:border-box; }
+html { scroll-behavior:auto; }
+body { margin:0; background:var(--wash); color:var(--ink);
+  font:18px/1.68 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  text-rendering:optimizeLegibility; }
+.page { max-width:1120px; margin:0 auto; padding:28px 36px 44px; }
+.skip { position:absolute; left:12px; top:-100px; padding:8px 14px; background:#fff;
+  border:2px solid var(--teal); z-index:10; }
+.skip:focus { top:12px; }
+a { color:#095c76; text-decoration-thickness:1px; text-underline-offset:3px;
+  overflow-wrap:anywhere; }
+a:focus-visible { outline:3px solid #d19a31; outline-offset:4px; border-radius:2px; }
+.masthead { background:var(--navy); color:#fff; border-radius:18px 18px 0 0;
+  padding:34px 38px 28px; }
+.eyebrow { margin:0 0 12px; font-size:13px; font-weight:700; letter-spacing:.12em;
+  text-transform:uppercase; color:#b8dbde; }
+h1 { margin:0; font-size:clamp(27px,4.5vw,43px); line-height:1.19; font-weight:720;
+  letter-spacing:-.02em; max-width:24ch; }
+.edition { margin:18px 0 0; color:#d6e4e7; font-size:16px; }
+.status { display:grid; grid-template-columns:1fr 1.65fr .75fr; gap:1px;
+  background:var(--line); border:1px solid var(--line); border-top:0; }
+.status-card { margin:0; min-width:0; background:#fff; padding:17px 20px; }
+.status-label { display:block; color:var(--muted); font-size:13px; font-weight:650;
+  letter-spacing:.015em; margin-bottom:5px; }
+.status-value { display:block; font-weight:760; font-size:20px; line-height:1.3; }
+.pass { color:var(--green); } .excluded { color:var(--red); } .hold { color:var(--amber); }
+.status-code { display:block; margin-top:5px; font:12px/1.5 ui-monospace,SFMono-Regular,
+  Consolas,monospace; overflow-wrap:anywhere; color:var(--muted); }
+.condition { margin:0; padding:17px 25px; background:#fff7e8; border:1px solid var(--line);
+  border-top:0; color:#6f4b15; font-size:16px; line-height:1.6; }
+.contents { margin:0; border:1px solid var(--line); border-top:0;
+  background:#f8fbfb; padding:20px 30px; }
+.contents-title { margin:0 0 8px; font-size:14px; font-weight:750; color:var(--muted); }
+.contents ol { margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr;
+  column-gap:28px; row-gap:5px; list-style:none; }
+.contents a { display:block; padding:4px 0; font-size:15px; line-height:1.5;
+  text-decoration:none; }
+.contents a:hover { text-decoration:underline; }
+main { background:var(--paper); border:1px solid var(--line); border-top:0;
+  border-radius:0 0 18px 18px; padding:24px 38px 34px; }
+article { max-width:88ch; margin:auto; }
+.intro { font-size:19px; }
+.intro p:first-child { margin-top:0; }
+section { min-width:0; margin-top:36px; padding-top:12px; border-top:1px solid var(--line); }
+h2 { font-size:26px; line-height:1.28; margin:9px 0 18px; letter-spacing:-.015em;
+  color:var(--navy); scroll-margin-top:18px; }
+h3 { font-size:21px; line-height:1.35; margin:27px 0 12px; color:var(--navy); }
+p { margin:0 0 18px; overflow-wrap:anywhere; }
+strong { font-weight:720; }
+ul { padding-left:1.35em; margin:0 0 24px; }
+li { margin:8px 0; }
+code { font:0.86em/1.55 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  background:#eff3f4; border-radius:4px; padding:.11em .28em; overflow-wrap:anywhere; }
+pre { background:#18343c; color:#f0f7f8; padding:18px 22px; border-radius:8px;
+  overflow:auto; font-size:16px; margin:23px 0; }
+pre code { background:transparent; padding:0; border:0; color:inherit; white-space:pre; }
+.table-wrap:focus-visible { outline:3px solid #d19a31; outline-offset:4px; }
+.table-wrap { width:100%; margin:25px 0; overflow-x:auto;
+  border:1px solid var(--line); border-radius:9px; }
+table.wide { min-width:860px; }
+table { width:100%; border-collapse:collapse; font-size:15.5px; line-height:1.52; }
+thead { background:#eaf1f2; }
+th { text-align:left; color:var(--navy); font-weight:730; }
+th,td { padding:12px 14px; border-bottom:1px solid var(--line); vertical-align:top;
+  overflow-wrap:anywhere; }
+tbody tr:nth-child(even) { background:#f8fafb; }
+tbody tr:last-child td { border-bottom:0; }
+.right { text-align:right; } .center { text-align:center; }
+.sources li { margin:13px 0; }
+.sources a::after { content:attr(href); display:block; color:var(--muted);
+  font-size:13px; line-height:1.5; font-weight:400; margin:3px 0 8px;
+  overflow-wrap:anywhere; word-break:break-word; }
+.footer { text-align:center; color:var(--muted); font-size:13px; margin:20px 0 0; }
+@media(max-width:760px) {
+  body { font-size:17px; } .page { padding:10px 10px 28px; }
+  .masthead { padding:26px 23px; } main { padding:23px 22px 28px; }
+  .contents { padding:18px 22px; } .contents ol { grid-template-columns:1fr; }
+  .status { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .status-card:last-child { grid-column:1/-1; }
+  .status-card { padding:13px 17px; } .status-value { font-size:18px; }
+  h2 { font-size:24px; } .intro { font-size:18px; }
+  table { font-size:14.5px; min-width:530px; } th,td { padding:10px 11px; }
+}
+@media print {
+  @page { size:A4; margin:17mm 15mm; }
+  body { background:#fff; font-size:10.5pt; line-height:1.5; color:#14272b; }
+  .page { max-width:none; margin:0; padding:0; }
+  .masthead { background:#fff; color:#193138; padding:0 0 14pt; border-radius:0;
+    border-bottom:2pt solid #173b45; }
+  .eyebrow,.edition { color:#52666c; } h1 { font-size:25pt; max-width:none; }
+  .status { margin:10pt 0; } .status-card { padding:9pt; }
+  .status-value { font-size:13pt; } .status-label { font-size:9pt; }
+  .status-code { font-size:8pt; } .contents { display:none; }
+  main { border:0; padding:4pt 0 0; } article { max-width:none; }
+  .intro { font-size:11pt; } section { margin-top:19pt; padding-top:8pt; }
+  h2 { font-size:16pt; break-after:avoid; } h3 { break-after:avoid; }
+  p,li { orphans:3; widows:3; } .table-wrap { overflow:visible; border-radius:0;
+    margin:14pt 0; break-inside:avoid; }
+  table, table.wide { min-width:0; font-size:9pt; line-height:1.4; } th,td { padding:6pt; }
+  thead { display:table-header-group; } tr { break-inside:avoid; }
+  pre { white-space:pre-wrap; background:#eff3f4; color:#193138; font-size:10pt; }
+  .sources a::after { font-size:8pt; } .skip { display:none; }
+}
+</style></head>
+<body><a class="skip" href="#bericht">Zum vollständigen Bericht</a><div class="page">
+<header class="masthead"><p class="eyebrow">X6 · CST-DUST · Endlicher Wirkungsvertrag</p>
+<h1>CST-DUST: Eindeutige native Randrelation der Mehrgeburtsblöcke</h1>
+<p class="edition">8. Dezember 2026 · Exakte Algebra und rationale Intervallzertifikate</p></header>
+<div class="status" role="group" aria-label="Bedingte Lösung, Archivprüfung und P3-Status">
+<p class="status-card"><span class="status-label">Bedingter neuer Block</span><span class="status-value pass">Eindeutig oder leer</span><span class="status-code">Vollständige Zulässigkeit und Rang geprüft.</span></p>
+<p class="status-card"><span class="status-label">Ganze alte Archiv-Uhrboxen</span><span class="status-value pass">32 / 32 zulässig</span><span class="status-code">48 neue Paare · 352 Kovektorkomponenten eingeschlossen.</span></p>
+<p class="status-card"><span class="status-label">Physischer P3-Test</span><span class="status-value hold">HOLD</span><span class="status-code">8 Pilotradien und 60 Prüfpunkte NOT_RUN.</span></p></div>
+<p class="condition">Der neue Block ist bedingt exakt gelöst. Eine gemeinsame vollständige alte Belegung kann beide Anschlüsse unter demselben alten Wirkungsvertrag nicht zugleich erfüllen. Gemeinsame kleinere Anfangsdaten sind dadurch nicht ausgeschlossen. Physischer Materietransfer und Randimpuls bleiben <strong>NOT_DERIVED</strong>.</p>
+<nav class="contents" aria-label="Inhaltsverzeichnis"><p class="contents-title">Inhalt</p><ol><li><a href="#1-welche-frage-jetzt-beantwortet-ist">1. Welche Frage jetzt beantwortet ist</a></li>
+<li><a href="#2-originalgeometrie-und-vollstandige-ordnungsdomane">2. Originalgeometrie und vollständige Ordnungsdomäne</a></li>
+<li><a href="#3-vollstandige-neue-wirkung-und-koeffizienten">3. Vollständige neue Wirkung und Koeffizienten</a></li>
+<li><a href="#4-exakte-losung-und-notwendige-sowie-hinreichende-bedingungen">4. Exakte Lösung und notwendige sowie hinreichende Bedingungen</a></li>
+<li><a href="#5-nullnenner-und-ausgeschlossene-grenzfalle">5. Nullnenner und ausgeschlossene Grenzfälle</a></li>
+<li><a href="#6-vollstandiger-rang-und-reduzierter-kritischer-wirkungswert">6. Vollständiger Rang und reduzierter kritischer Wirkungswert</a></li>
+<li><a href="#7-die-native-randantwort-und-ihre-mathematische-bedeutung">7. Die native Randantwort und ihre mathematische Bedeutung</a></li>
+<li><a href="#8-neues-zwei-komponenten-zertifikat-fur-verschiedene-fortsetzungen">8. Neues Zwei-Komponenten-Zertifikat für verschiedene Fortsetzungen</a></li>
+<li><a href="#9-alle-32-originalfalle-ohne-mittelpunktannahme">9. Alle 32 Originalfälle ohne Mittelpunktannahme</a></li>
+<li><a href="#10-unabhangige-rechnungswege-und-integrierte-reproduktion">10. Unabhängige Rechnungswege und integrierte Reproduktion</a></li>
+<li><a href="#11-herkunft-prufverlauf-und-erhaltene-grenzen">11. Herkunft, Prüfverlauf und erhaltene Grenzen</a></li>
+<li><a href="#12-bedeutung-fur-die-weitere-staubball-arbeit">12. Bedeutung für die weitere Staubball-Arbeit</a></li>
+<li><a href="#13-reproduktion-und-paketinhalt">13. Reproduktion und Paketinhalt</a></li>
+<li><a href="#primarquellen-und-herkunft">Primärquellen und Herkunft</a></li></ol></nav>
+<main id="bericht"><article><div class="intro">
+<p><strong>Der veröffentlichte Anschlussauftrag ist ausgeführt.</strong> Für die tatsächlichen N25- und N26-Erweiterungsblöcke ist die bedingte native Randrelation vollständig bestimmt: Entweder ihre exakten Zulässigkeitsbedingungen scheitern, oder es gibt genau eine positive, streng ordnungserhaltende innere Lösung. Im zulässigen offenen Bereich besitzt sie keine inneren Hesse-Singularitäten und keine konkurrierenden Zweige. Alle 32 ursprünglichen Archivfälle liegen mit ihren gesamten alten Uhrboxen in diesem Bereich.</p>
+<p><strong>Ein zusätzliches algebraisches Zertifikat begrenzt die gemeinsame Fortsetzung:</strong> N25 und N26 können nicht denselben vollständigen alten Zustand unter demselben alten Wirkungsvertrag übernehmen und zugleich alle alten freien Gleichungen erfüllen. Das gilt auch bei unterschiedlichen jeweils zulässigen positiven Terminaldaten. Zwei alte freie Uhrkomponenten genügen für den Widerspruch. Eine gemeinsame frühere Präparation auf einem kleineren Anfangsideal wird dadurch nicht ausgeschlossen.</p>
+<p>Stand: <strong>8. Dezember 2026, Europe/Zurich</strong>. Ausgangspunkt ist PR #462, Commit <code>30413d3801a31a9be891152e0d0930e408fb8317</code>; die ursprünglichen Geometriequellen bleiben auf PR #461 zurückgeführt. Untersucht wird ein endlicher deklarierter Wirkungskandidat. Physischer Materietransfer und physischer Randimpuls bleiben <strong>NOT_DERIVED</strong>. <strong>P3 bleibt HOLD; acht Pilotradien und 60 Prüfpunkte bleiben NOT_RUN.</strong></p>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu Bericht"><table><thead><tr>
+<th scope="col">Gegenstand</th>
+<th scope="col">Ergebnis</th>
+<th scope="col">Genaue Reichweite</th>
+</tr></thead><tbody>
+<tr>
+<td>Innere neue Lösung</td>
+<td>Eindeutig oder leer</td>
+<td>Notwendige und hinreichende offene Zulässigkeitsbedingungen</td>
+</tr>
+<tr>
+<td>Kritische Relation</td>
+<td>Regulär</td>
+<td>Voller Rang 2 für N25 und 4 für N26</td>
+</tr>
+<tr>
+<td>Randrelation</td>
+<td>Exakter Lagrange-Graph</td>
+<td>Elf alte Uhrargumente, gehaltene Terminalparameter</td>
+</tr>
+<tr>
+<td>Archivprüfung</td>
+<td>32 von 32 ganzen alten Uhrboxen</td>
+<td>Uniforme bedingte Existenz und Eindeutigkeit des neuen Blocks</td>
+</tr>
+<tr>
+<td>Gemeinsamer vollständiger Altzustand</td>
+<td>Ausgeschlossen für beide Anschlüsse zugleich</td>
+<td>Derselbe alte Kernel und dieselbe Skala; beliebige zulässige positive Terminaldaten</td>
+</tr>
+<tr>
+<td>Globale stationäre Verklebung eines einzelnen Anschlusses</td>
+<td>NOT_PROVED_BY_THIS_RUN</td>
+<td>Die alten freien Gleichungen bleiben zusätzlich zu lösen</td>
+</tr>
+<tr>
+<td>Physischer Kollaps und P3</td>
+<td>HOLD</td>
+<td>Keine Radius-, Massen- oder Messfreigabe</td>
+</tr>
+</tbody></table></div>
+</div>
+<section aria-labelledby="1-welche-frage-jetzt-beantwortet-ist">
+<h2 id="1-welche-frage-jetzt-beantwortet-ist">1. Welche Frage jetzt beantwortet ist</h2>
+<p>Im vorherigen Lauf war ausgeschlossen worden, eine bereits für sich stationäre vollständige N23-Geschichte unverändert positiv nach N25 oder N26 fortzusetzen. Dieser Befund wird hier nicht als neuer Lauf wiederholt. Der aktuelle Auftrag fragt nach der Antwort des neuen Blocks auf alte Randargumente, während genau seine tatsächlich freien neuen Variablen stationär gestellt werden.</p>
+<p>Die alten Uhren werden dafür bedingt als Argumente verwendet. Sie werden nicht nachträglich zu gehaltenen Variablen einer vollständigen Geschichte erklärt. Bei einer späteren Verklebung bleiben sämtliche alten freien Uhr- und Gewichtsvariationen erhalten.</p>
+<p>Die sechs alten Geräte-/Linkänderungen bleiben ausdrücklich dokumentiert. <code>pure_BD</code> und <code>archived_pairs</code> sind verschiedene vollständige alte Modelle. Ihre alten Korrekturen fallen aus der Erweiterungsdifferenz heraus, weshalb beide dieselbe neue Blockwirkung besitzen. Das identifiziert weder ihre alten stationären Lösungen noch ihre physikalische Bedeutung. Der ursprüngliche Befund <strong>FAIL_GEOMETRIC_KERNEL_IDENTIFICATION</strong> wird nicht aufgehoben.</p>
+</section>
+<section aria-labelledby="2-originalgeometrie-und-vollstandige-ordnungsdomane">
+<h2 id="2-originalgeometrie-und-vollstandige-ordnungsdomane">2. Originalgeometrie und vollständige Ordnungsdomäne</h2>
+<p>Der alte Block ist <code>O={0,…,22}</code>. In N25 ist <code>(T23,w23)</code> frei und <code>(T24,w24)</code> gehalten. In N26 sind <code>(T23,w23,T24,w24)</code> frei und <code>(T25,w25)</code> gehalten. Wir schreiben die jeweiligen gehaltenen Terminaldaten als <code>(τ,W)</code> und die Anzahl freier Zwischengeburten als <code>ν</code>: N25 hat <code>ν=1</code>, N26 hat <code>ν=2</code>.</p>
+<p>Alle Zwischengeburten besitzen dieselbe vollständige alte Vorgängermenge</p>
+<pre><code class="language-text">P = {0,1,2,3,4,5,6,15,16,17,19,20,21,22}.</code></pre>
+<p>Der nichtverschwindende alte Wirkungssupport ist</p>
+<pre><code class="language-text">K = {3,4,5,6,15,16,17,19,20,21,22}.</code></pre>
+<p>Die Orte 0, 1 und 2 bleiben Vorgänger, obwohl ihre neuen Kernelkoeffizienten null sind. Unter sämtlichen 161 alten strikten Relationen sind 4, 5, 6 und 21 die maximalen Elemente von P. Deshalb genügt für die neuen Zwischenzeiten die zusätzliche untere Schranke <code>L=max(T4,T5,T6,T21)</code>. Diese Kurzform ersetzt die Prüfung der alten Ordnung nicht.</p>
+<p>Der N25-Block enthält außerdem das Paar <code>(23,24)</code>. N26 enthält <code>(23,25)</code> und <code>(24,25)</code>. Alle drei neuen-neuen Koeffizienten sind 1. In N26 sind 23 und 24 unvergleichbar: Es wird weder eine künstliche Labelordnung noch die Bedingung <code>T23&lt;T24</code> eingeführt. Alte Uhren außerhalb K bleiben kinematische Argumente und können die alte Ordnungsdomäne einschränken. Nicht jedes alte Ereignis ist Vorgänger des neuen Blocks.</p>
+</section>
+<section aria-labelledby="3-vollstandige-neue-wirkung-und-koeffizienten">
+<h2 id="3-vollstandige-neue-wirkung-und-koeffizienten">3. Vollständige neue Wirkung und Koeffizienten</h2>
+<p>Sei <code>c_k</code> der gemeinsame Koeffizient eines alten Orts zu einer Zwischengeburt und <code>d_k</code> sein Koeffizient zum jeweiligen Terminal. Beide sind direkt aus den vollständigen Originalintervallen rekonstruiert:</p>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 3. Vollständige neue Wirkung und Koeffizienten"><table><thead><tr>
+<th scope="col" class="right">Alter Ort k</th>
+<th scope="col" class="right">c_k</th>
+<th scope="col" class="right">d_k für N25</th>
+<th scope="col" class="right">d_k für N26</th>
+</tr></thead><tbody>
+<tr>
+<td class="right">3</td>
+<td class="right">−8</td>
+<td class="right">0</td>
+<td class="right">0</td>
+</tr>
+<tr>
+<td class="right">4</td>
+<td class="right">1</td>
+<td class="right">−9</td>
+<td class="right">16</td>
+</tr>
+<tr>
+<td class="right">5</td>
+<td class="right">1</td>
+<td class="right">−9</td>
+<td class="right">16</td>
+</tr>
+<tr>
+<td class="right">6</td>
+<td class="right">1</td>
+<td class="right">−9</td>
+<td class="right">16</td>
+</tr>
+<tr>
+<td class="right">15</td>
+<td class="right">−8</td>
+<td class="right">0</td>
+<td class="right">0</td>
+</tr>
+<tr>
+<td class="right">16</td>
+<td class="right">16</td>
+<td class="right">−8</td>
+<td class="right">0</td>
+</tr>
+<tr>
+<td class="right">17</td>
+<td class="right">16</td>
+<td class="right">−8</td>
+<td class="right">0</td>
+</tr>
+<tr>
+<td class="right">19</td>
+<td class="right">−9</td>
+<td class="right">16</td>
+<td class="right">−8</td>
+</tr>
+<tr>
+<td class="right">20</td>
+<td class="right">16</td>
+<td class="right">−8</td>
+<td class="right">0</td>
+</tr>
+<tr>
+<td class="right">21</td>
+<td class="right">1</td>
+<td class="right">−9</td>
+<td class="right">16</td>
+</tr>
+<tr>
+<td class="right">22</td>
+<td class="right">−9</td>
+<td class="right">16</td>
+<td class="right">−8</td>
+</tr>
+</tbody></table></div>
+<p>Insbesondere ist <code>Σ c_k=18</code>. Mit inneren Paaren <code>(x_j,w_j)</code>, <code>j=1,…,ν</code>, setze</p>
+<pre><code class="language-text">A(x)   = Σ_(k in K) c_k (x−T_k)²,
+R_N(τ) = Σ_(k in K) d_k^(N) (τ−T_k)².
+
+ΔS_N = −(1/2) Σ_j w_j [1+(a/2) A(x_j)]
+       −(W/2) [1+(a/2)(R_N(τ)+Σ_j(τ−x_j)²)].</code></pre>
+<p>Das ist die gesamte Erweiterungswirkung einschließlich der Terminalzeile und aller neuen-neuen Paarterme. Die inneren N26-Paare sind bei festem <code>(τ,W)</code> voneinander separiert, weil zwischen ihnen keine Ordnungsrelation besteht. Sie teilen dieselben alten Argumente und dieselben gehaltenen Terminaldaten; dies macht die Terminalzeile nicht entbehrlich.</p>
+</section>
+<section aria-labelledby="4-exakte-losung-und-notwendige-sowie-hinreichende-bedingungen">
+<h2 id="4-exakte-losung-und-notwendige-sowie-hinreichende-bedingungen">4. Exakte Lösung und notwendige sowie hinreichende Bedingungen</h2>
+<p>Definiere aus den alten Uhren</p>
+<pre><code class="language-text">B = Σ c_k T_k,
+C = Σ c_k T_k²,
+D = B² − 18(C+2/a).</code></pre>
+<p>Für jedes innere Paar lauten die vollständigen stationären Gleichungen</p>
+<pre><code class="language-text">18 x² − 2 B x + C + 2/a = 0,
+w(18x−B) = W(τ−x).</code></pre>
+<p>Auf der verlangten Domäne gelten <code>a&gt;0</code>, <code>w&gt;0</code>, <code>W&gt;0</code> und <code>τ&gt;x</code>. Die rechte Seite der zweiten Gleichung ist daher strikt positiv. Vor jeder Division folgt bereits <code>18x−B&gt;0</code>. Von den beiden algebraischen Wurzeln bleibt folglich allein</p>
+<pre><code class="language-text">r = (B+sqrt(D))/18,
+w = W(τ−r)/sqrt(D).</code></pre>
+<p>Eine Lösung existiert <strong>genau dann</strong>, wenn</p>
+<pre><code class="language-text">a&gt;0, W&gt;0,
+alle 161 alten strikten Ordnungsrelationen,
+D&gt;0,
+L &lt; r &lt; τ,    L=max(T4,T5,T6,T21).</code></pre>
+<p>Diese Bedingungen sind notwendig und hinreichend. Bei ihrem Vorliegen sind alle alten Vorgänger strikt vor r, alle neuen Zwischenereignisse strikt vor dem Terminal und alle neuen Gewichte positiv. Direktes Rückeinsetzen erfüllt sämtliche neuen freien Gleichungen. Andernfalls ist die verlangte bedingte Relation über diesen Randargumenten leer.</p>
+<p>N25 besitzt damit <code>(T23,w23)=(r,w)</code>. N26 besitzt zwingend <code>T23=T24=r</code> und <code>w23=w24=w</code>. Gleiche Uhren an unvergleichbaren Ereignissen verletzen keine strikte Kausalrelation. Es handelt sich nicht um zwei konkurrierende Lösungszweige. Auch die Vertauschung der beiden gleich belegten N26-Orte erzeugt keinen weiteren Zustand in diesen Koordinaten.</p>
+<p>Die Domäne kann mehrere Zusammenhangskomponenten besitzen; die Formel bestimmt dennoch an jedem zulässigen Randargument genau eine innere Lösung. Eine Aussage über die Zusammenhangsstruktur wird nicht aus lokaler Regularität abgeleitet.</p>
+</section>
+<section aria-labelledby="5-nullnenner-und-ausgeschlossene-grenzfalle">
+<h2 id="5-nullnenner-und-ausgeschlossene-grenzfalle">5. Nullnenner und ausgeschlossene Grenzfälle</h2>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 5. Nullnenner und ausgeschlossene Grenzfälle"><table><thead><tr>
+<th scope="col">Fall</th>
+<th scope="col">Ergebnis aus den ursprünglichen Gleichungen</th>
+</tr></thead><tbody>
+<tr>
+<td>D&lt;0</td>
+<td>Keine reelle Wurzel der freien Gewichtsgleichung</td>
+</tr>
+<tr>
+<td>D=0 bei W&gt;0 und τ&gt;x</td>
+<td>Die originale Uhrableitung ist aW(τ−x)/2&gt;0; keine Lösung</td>
+</tr>
+<tr>
+<td>Untere Wurzel bei D&gt;0</td>
+<td>Der Nenner ist −sqrt(D); bei strikter Terminalordnung müsste w negativ sein</td>
+</tr>
+<tr>
+<td>r≤L oder r≥τ</td>
+<td>Mindestens eine erforderliche strikte Ordnungsrelation scheitert</td>
+</tr>
+<tr>
+<td>w=0 bei W&gt;0 und τ&gt;x</td>
+<td>Die originale Uhrgleichung kann nicht verschwinden</td>
+</tr>
+<tr>
+<td>W=0 oder a≤0</td>
+<td>Außerhalb des festgelegten positiven Vertrags</td>
+</tr>
+<tr>
+<td>Kollabierte alte Uhrrelation</td>
+<td>Außerhalb der alten strikten Ordnungsdomäne</td>
+</tr>
+</tbody></table></div>
+<p>Insbesondere wird ein Nullnenner nicht durch eine Grenzwertsubstitution als zusätzliche Lösung eingeführt. An ausgeschlossenen Grenzen können andere algebraische Strukturen auftreten. Dieser Lauf klassifiziert sie nicht als physische Vakuumzustände oder zusätzliche zulässige Präparationen.</p>
+<p>Für eine rein polynomiale Prüfung der strikten Wurzelschranken kann man ohne falsches Quadrieren verwenden: Die obere Schranke ist äquivalent zu <code>q=18τ−B&gt;0</code> und <code>D&lt;q²</code>. Für jede untere maximale Vorgängeruhr gilt mit <code>v=18T_k−B</code>: entweder <code>v≤0</code>, oder <code>v&gt;0</code> und <code>D&gt;v²</code>. In beiden Fällen bleibt <code>D&gt;0</code> vorausgesetzt.</p>
+</section>
+<section aria-labelledby="6-vollstandiger-rang-und-reduzierter-kritischer-wirkungswert">
+<h2 id="6-vollstandiger-rang-und-reduzierter-kritischer-wirkungswert">6. Vollständiger Rang und reduzierter kritischer Wirkungswert</h2>
+<p>In der Reihenfolge <code>(x,w)</code> lautet die innere Hesse-Matrix eines Paars</p>
+<pre><code class="language-text">H_xx = −a(18w+W)/2,
+H_xw = H_wx = −a(18x−B)/2,
+H_ww = 0.
+
+det H_pair = −a²(18x−B)²/4 = −a²D/4 &lt; 0.</code></pre>
+<p>Jedes Paar besitzt genau eine positive und eine negative Richtung. Die kritischen Punkte sind Sattelpunkte, keine Minima. N25 hat die Trägheit <code>(1 positiv,1 negativ)</code>. N26 hat zwei solche Blöcke, Determinante <code>a⁴D²/16&gt;0</code> und Trägheit <code>(2 positiv,2 negativ)</code>. Es bleiben keine inneren Nullrichtungen im zulässigen offenen Bereich.</p>
+<p>Die innere Hesse-Matrix ist zugleich ein nichtverschwindender maximaler Minor des vollständigen Differentials <code>d_(b,u)F</code>, wobei <code>b=T|K</code> und <code>F=partial_u ΔS</code>. Dessen Rang ist deshalb 2 für N25 beziehungsweise 4 für N26. Diese beiden Regularitätsaussagen wurden getrennt geprüft; ihre Gleichsetzung wäre im allgemeinen Fall unzulässig.</p>
+<p>Auf der eindeutigen kritischen Lösung verschwinden die Faktoren der freien inneren Gewichte. Der reduzierte kritische Wirkungswert lautet</p>
+<pre><code class="language-text">S_red,N(b;τ,W) = −W/2 − (aW/4)[R_N(τ;b)+ν(τ−r(b))²].</code></pre>
+<p>Für die Ableitung des kritischen Zweigs gilt <code>partial_(T_k) r = c_k(r−T_k)/sqrt(D)</code>. Zusammen mit der ursprünglichen Uhrgleichung liefert dies den unten angegebenen vollständigen Kovektor. Es wird nicht nur der explizite b-Anteil von <code>S_red</code> abgeleitet und die Abhängigkeit von r vergessen.</p>
+</section>
+<section aria-labelledby="7-die-native-randantwort-und-ihre-mathematische-bedeutung">
+<h2 id="7-die-native-randantwort-und-ihre-mathematische-bedeutung">7. Die native Randantwort und ihre mathematische Bedeutung</h2>
+<p>Mit der im Vertrag festgelegten Orientierung <code>p_K=−partial_b ΔS</code> ist jede der elf Komponenten</p>
+<pre><code class="language-text">p_k = −(a/2)[ν w c_k(r−T_k)+W d_k^(N)(τ−T_k)].</code></pre>
+<p>Die alte Uhrantwort außerhalb K und sämtliche Ableitungen der Erweiterung nach alten Gewichten sind null. Das ändert die alten Variationsmasken nicht: Die Nullgewichte an 15,17,20,22 bleiben feste Stratumdaten, während ihre bisher freien Uhren frei bleiben. Am gehaltenen Ort 3 wird eine Randreaktion ausgewiesen; dort wird keine neue freie Nullgleichung verlangt.</p>
+<p>Es gilt exakt <code>p=−d_b S_red</code>. Für feste zulässige <code>(a,τ,W,T_bar)</code> ist die Relation daher der glatte Graph dieser Ableitung über ihrer offenen elf-dimensionalen b-Domäne. Der Rückzug der kanonischen Einsform <code>Σ p_k db_k</code> ist <code>−dS_red</code>; ihre äußere Ableitung verschwindet. Zusammen mit der halben Dimension im 22-dimensionalen Kotangentialraum beweist dies unmittelbar die exakte Lagrange-Eigenschaft und die Einbettung. Die symmetrischen gemischten Randableitungen wurden zusätzlich algebraisch geprüft.</p>
+<p>Diese Aussage verwendet die gewöhnliche mathematische Bedeutung einer erzeugenden Familie. Sie setzt keinen physikalischen CST-Phasenraum fest und überträgt keine frühere spezielle Dirac-Reduktion. Ein Kovektor ist hier eine exakt berechnete Wirkungsantwort, noch kein gemessener Impuls, kein Quantenregister und keine präparierte Materiekopplung.</p>
+<p>Die gehaltenen Terminalreaktionen wurden ebenfalls aus der vollständigen Wirkung kontrolliert:</p>
+<pre><code class="language-text">q_τ = partial_τ S_red
+    = −(aW/2)[Σ d_k^(N)(τ−T_k)+ν(τ−r)],
+
+q_W = partial_W S_red
+    = −1/2 − (a/4)[R_N(τ)+ν(τ−r)²].</code></pre>
+<p>Dies sind Ableitungen nach den gehaltenen Parametern, keine zusätzlichen stationären Gleichungen. Dass in den Archivfällen <code>T_terminal=T7</code> gilt, ist eine Gleichheit gehaltener Werte. Eine gemeinsame Variation beider Werte würde einen gesonderten Pullback mit beiden Reaktionen verlangen und wird hier nicht durchgeführt.</p>
+</section>
+<section aria-labelledby="8-neues-zwei-komponenten-zertifikat-fur-verschiedene-fortsetzungen">
+<h2 id="8-neues-zwei-komponenten-zertifikat-fur-verschiedene-fortsetzungen">8. Neues Zwei-Komponenten-Zertifikat für verschiedene Fortsetzungen</h2>
+<p>Dieses Korollar wurde während der Auswertung aus der vollständigen Randantwort abgeleitet. Es war keine blinde Vorhersage und verwendet keine neuen Eingabedaten, passenden Terminalzahlen oder kompensierenden Kräfte.</p>
+<p>Nehmen beide Fortsetzungen denselben vollständigen alten Uhrvektor und dieselbe Skala a an, ist ihre kritische Zwischenzeit r identisch. Erlaube zunächst sogar unterschiedliche jeweils zulässige positive Terminaldaten <code>(τ25,W25)</code> und <code>(τ26,W26)</code>. Die neuen Zwischengewichte <code>w25</code> und <code>w26</code> müssen dann nicht gleich sein.</p>
+<p>Die beiden alten Orte 15 und 16 sind laut unveränderter Maske frei. Aus den vollständigen Wirkungen folgt mit <code>δp=p25−p26</code> die divisionsfreie Identität</p>
+<pre><code class="language-text">(r−T15) δp16 + 2(r−T16) δp15
+  = 4 a W25 (r−T15)(τ25−T16) &gt; 0.</code></pre>
+<p>Die Positivität folgt aus der wirklichen Ordnung <code>T15&lt;r</code>, <code>T16&lt;r&lt;τ25</code>, <code>a&gt;0</code> und <code>W25&gt;0</code>. Daher können beide Kovektorkomponenten niemals gleichzeitig übereinstimmen. Äquivalent: Gleichheit an 15 würde <code>w25=2w26</code> erzwingen; an 16 bliebe dann der strikt positive Rest <code>4aW25(τ25−T16)</code>.</p>
+<p>Bei identischen vollständigen alten Uhren <strong>und Gewichten</strong>, demselben benannten alten Kernel und derselben Skala sind die alten Ableitungen <code>partial_T15 S_O</code> und <code>partial_T16 S_O</code> für beide Fortsetzungen identisch. Die notwendigen Verklebungsbedingungen lauten jeweils <code>partial_Tk S_O=p_k</code>. Wegen des Zertifikats kann derselbe vollständige alte Zustand nicht beide Anschlussprobleme zugleich erfüllen. Dafür wird keine separate alte Stationarität vorausgesetzt.</p>
+<p>Der gleichterminale Spezialfall ist besonders einfach: Bei denselben <code>(τ,W)</code> ist auch w gleich und <code>p26_15=2p25_15&gt;0</code>. Am gehaltenen Ort 3 gibt es denselben Faktor zwei, aber dieser Ort liefert keine zusätzliche freie Verklebungsgleichung.</p>
+<p>Das Zertifikat schließt keine gemeinsamen kleineren Anfangsideale, keine unterschiedlichen alten vollständigen Lösungen oder Gewichte, keine gesonderten alten Operatorverträge und keine anders begründete physische Anfangswerttheorie aus. Es ist auch kein robuster experimenteller Endtypdetektor: Die Wirkungsantworten skalieren mit positiven Terminalgewichten und können beim Grenzübergang gegen null beliebig klein werden. Messbarkeit, Fehlerbudget und physische Präparation sind damit nicht hergestellt.</p>
+</section>
+<section aria-labelledby="9-alle-32-originalfalle-ohne-mittelpunktannahme">
+<h2 id="9-alle-32-originalfalle-ohne-mittelpunktannahme">9. Alle 32 Originalfälle ohne Mittelpunktannahme</h2>
+<p>Der Archivvergleich verwendet genau N25/N26, light/heavy und die acht Exponenten <code>m=20,…,27</code>. Es wurde kein Fall nachträglich ausgewählt oder ersetzt. Die ursprüngliche Normierung bleibt</p>
+<pre><code class="language-text">T = s y,    s=sqrt(2/(19a)),    a&gt;0,
+τ_y=2,    W=2^(−m).</code></pre>
+<p>In Rohuhrkoordinaten sind <code>B_y=Σc_k y_k</code>, <code>C_y=Σc_k y_k²</code> und <code>D_y=B_y²−18(C_y+19)</code>. Die Lösung lautet <code>r_y=(B_y+sqrt(D_y))/18</code>, <code>w=W(2−r_y)/sqrt(D_y)</code>. Es wurde kein numerischer Wert für a festgelegt. Der skalierte Kovektor ist <code>π=19s p_T</code>; diese Umrechnung enthält den Ableitungsfaktor und ist keine neue physische Kalibrierung.</p>
+<p>Der unabhängige Archivprüfer verwendet ausschließlich rationale Intervallarithmetik und nach außen eingeschlossene Quadratwurzeln auf einem dyadischen Raster mit 100 Bit. Alle 161 alten Relationen bleiben in jeder alten Uhrbox strikt. Zusätzlich sind <code>D_y&gt;0</code>, <code>r_y&gt;L_y</code> und <code>2&gt;r_y</code> für <strong>jede</strong> alte Uhrbelegung innerhalb jeder der 32 Boxen zertifiziert. Die daraus berechneten neuen Gewichte sind uniform positiv.</p>
+<p>Die folgenden Dezimalgrenzen sind exakt darstellbare, nach außen geprüfte rationale Schranken auf dem Raster <code>10^(−8)</code>. Sie sind keine gerundeten Punktwerte:</p>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 9. Alle 32 Originalfälle ohne Mittelpunktannahme"><table><thead><tr>
+<th scope="col">Originalgruppe, je acht Fälle</th>
+<th scope="col">D_y</th>
+<th scope="col">w/W</th>
+</tr></thead><tbody>
+<tr>
+<td>N25 heavy</td>
+<td>[339.67976008, 339.77064746]</td>
+<td>[0.04378252, 0.04382112]</td>
+</tr>
+<tr>
+<td>N25 light</td>
+<td>[355.63596849, 365.63285631]</td>
+<td>[0.03501595, 0.03811175]</td>
+</tr>
+<tr>
+<td>N26 heavy</td>
+<td>[339.58659478, 339.67832726]</td>
+<td>[0.04382171, 0.04385862]</td>
+</tr>
+<tr>
+<td>N26 light</td>
+<td>[350.72381407, 355.53878472]</td>
+<td>[0.03814319, 0.03974240]</td>
+</tr>
+</tbody></table></div>
+<p>Über alle 32 Fälle gilt insbesondere <code>r_y−L_y ≥ 1.03899628</code> und <code>2−r_y ≥ 0.66955864</code>. Die strikten Voraussetzungen liegen damit in diesen Rohkoordinaten deutlich innerhalb der nachgewiesenen Domäne. Eine physikalische Zeitskala oder Toleranz folgt daraus nicht.</p>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 9. Alle 32 Originalfälle ohne Mittelpunktannahme"><table><thead><tr>
+<th scope="col">Archivkontrolle</th>
+<th scope="col" class="right">Anzahl</th>
+</tr></thead><tbody>
+<tr>
+<td>Ganze alte Uhrboxen mit uniform eindeutigem neuen Zweig</td>
+<td class="right">32</td>
+</tr>
+<tr>
+<td>Neue Uhr-/Gewichtspaare</td>
+<td class="right">48</td>
+</tr>
+<tr>
+<td>Eingeschlossene Randkovektorkomponenten</td>
+<td class="right">352</td>
+</tr>
+<tr>
+<td>Vollständige Archiv-Ordnungsrelationen</td>
+<td class="right">6 320</td>
+</tr>
+<tr>
+<td>Alte Box-Ordnungsrelationen</td>
+<td class="right">5 152</td>
+</tr>
+</tbody></table></div>
+<p>Alle abgeleiteten neuen Koordinateneinschließungen überlappen die jeweiligen ursprünglichen neuen Archivintervalle. Auch die originalen neuen Gleichungsresiduen schließen null ein. <strong>Diese Überlappungen sind nur notwendige Kompatibilitätsprüfungen.</strong> Sie beweisen weder einen gemeinsamen Punkt aller Intervalle noch die alten freien Gleichungen. Das eigentliche positive Resultat ist die bedingte neue Lösung für jede alte Uhrbelegung der Box, nicht eine neue Zertifizierung der vollständigen alten und neuen stationären Geschichte.</p>
+<p>Die 32 Fälle besitzen im Allgemeinen verschiedene alte Belegungen. Ihre getrennte Zulässigkeit widerspricht deshalb dem Zwei-Komponenten-Ausschluss einer einzigen gemeinsamen vollständigen alten Belegung nicht. Ebenso darf der Faktor zwei für identische Randargumente nicht auf zwei numerisch verschiedene Archivboxen übertragen werden.</p>
+</section>
+<section aria-labelledby="10-unabhangige-rechnungswege-und-integrierte-reproduktion">
+<h2 id="10-unabhangige-rechnungswege-und-integrierte-reproduktion">10. Unabhängige Rechnungswege und integrierte Reproduktion</h2>
+<p>Die drei Prüfer teilen die gepinnten Ausgangsdaten, importieren jedoch keine benachbarte mathematische Implementierung:</p>
+<ul>
+<li><code>audit_theorie/derive_boundary.py</code> rekonstruiert alle neuen Intervallkoeffizienten und prüft vollständige Blockwirkung, Wurzeln, Rang, Randableitungen und das Zwei-Komponenten-Zertifikat symbolisch.</li>
+<li><code>audit_unabhaengig/unabhaengig_pruefen.py</code> baut beide vollständigen alten und erweiterten Wirkungsvarianten aus den Originalordnungen auf, differenziert sie und vergleicht die kritischen Gleichungen, die Kovektoren, die gehaltenen Terminalantworten und die reduzierten Identitäten. Rationale synthetische Kontrollfelder prüfen Implementierungen; sie sind keine stationären alten Präparationen.</li>
+<li><code>audit_archiv/archiv_pruefen.py</code> rekonstruiert die Ordnung nochmals eigenständig und beweist die Boxschranken mit der Python-Standardbibliothek und exakten Brüchen.</li>
+</ul>
+<p><code>alles_pruefen.py</code> verknüpft die Register, vergleicht die vollständigen Koeffizientenfamilien und Ordnungen, prüft Herkunft und Planhash, reproduziert jeden Prüfer sowie den eigenständigen HTML-Bericht und kontrolliert das vollständige Dateiinventar vor und nach dem Lauf. Ein PASS bezeichnet diese konkrete Reproduktion und den genannten mathematischen Geltungsbereich. Es ist keine externe Personalreplikation und kein experimenteller Nachweis.</p>
+</section>
+<section aria-labelledby="11-herkunft-prufverlauf-und-erhaltene-grenzen">
+<h2 id="11-herkunft-prufverlauf-und-erhaltene-grenzen">11. Herkunft, Prüfverlauf und erhaltene Grenzen</h2>
+<p>Der ursprüngliche Anschlussvertrag, die vorherige Validierung, der vollständige Geometrie-/Zustandssnapshot und die beiden maßgeblichen Vorregister sind mit ihren Originalbytes, SHA-256-Werten und Git-Blob-Identitäten übernommen. Der historische interne Herkunftscommit des Snapshots wird nicht mit dem Veröffentlichungscommit des neuen Pakets verwechselt.</p>
+<p>Der neue Prüfplan wurde nach ersten analytischen Strukturbeobachtungen, aber vor dem Aufbau des zusammengeführten Registers gehasht. Die Koeffizientensumme 18 und die Erwartung des positiven oberen Wurzelzweigs waren damals bereits bekannt und sind im Plan ausdrücklich genannt. Das verstärkte gemeinsame-Altzustand-Korollar wurde später als algebraische Konsequenz erkannt und ist als solche ausgewiesen. Es wurde keine externe Präregistrierung oder Verblindung behauptet.</p>
+<p>Das sichtbare Pluszeichen-Erratum des vorherigen Pakets wird durch korrekte neue Gleichungen berücksichtigt; die archivierten Originaldateien des vorherigen Pakets werden nicht verändert. Der alte negative Quellenidentitätsbefund und die getrennten alten Kernelverträge bleiben Bestandteil der Interpretation.</p>
+</section>
+<section aria-labelledby="12-bedeutung-fur-die-weitere-staubball-arbeit">
+<h2 id="12-bedeutung-fur-die-weitere-staubball-arbeit">12. Bedeutung für die weitere Staubball-Arbeit</h2>
+<p>Der neue Block muss nicht länger als ungelöstes inneres Randproblem behandelt werden. Seine zulässigen inneren Variablen können exakt eliminiert werden, seine Randantwort ist vollständig berechenbar und die notwendige alte Verklebung kann nun mit einer expliziten reduzierten Wirkung formuliert werden:</p>
+<pre><code class="language-text">S_eff,N(T_O,w_O;τ,W) = S_O(T_O,w_O) + S_red,N(T_K;τ,W).</code></pre>
+<p>Auf der nachgewiesenen Domäne ist die verbleibende stationäre Aufgabe damit auf die alten freien Variablen reduziert. Diese Gleichungen wurden im aktuellen Vertrag nicht neu gelöst. Die Archivvergleiche dürfen diese fehlende Aufgabe nicht ersetzen.</p>
+<p>Der Zwei-Komponenten-Befund zeigt außerdem, dass eine gemeinsame vollständige Altgeschichte durch bloßes Umstellen positiver Terminaldaten nicht hergestellt werden kann. Eine Fortsetzung ab gemeinsamen kleineren Anfangsdaten müsste unterschiedliche spätere alte Belegungen zulassen und deren Entstehung aus einem ausdrücklich festgelegten gemeinsamen Anfangs- und Randvertrag erklären. Das ist präziser als ein freies Nachstellen von Gewichten, Haltekräften oder Kontaktfunktionen.</p>
+<p>Der nächste begrenzte Anschlussauftrag steht in <code>Anschlussvertrag.md</code>. Er betrifft die reduzierte native Verklebung und ihre belegbaren Beziehungen zu den vorhandenen Archivfällen. Er ist <strong>NEXT_CONTRACT_NOT_RUN</strong>. Eine physische Wahl der gemeinsamen Anfangspräparation, eine Messung der Randkovektoren, Arealradius und unabhängige Massenkalibrierung bleiben offene Voraussetzungen für P3.</p>
+</section>
+<section aria-labelledby="13-reproduktion-und-paketinhalt">
+<h2 id="13-reproduktion-und-paketinhalt">13. Reproduktion und Paketinhalt</h2>
+<p>Das vollständige Paket enthält diesen Bericht als Markdown und eigenständiges HTML, die ausführliche Herleitung, alle drei getrennten Prüfer, ihre exakten Register, sämtliche benötigten gepinnten Eingaben, Plan, Anschlussauftrag und <code>SHA256SUMS</code>. Der Browserbericht benötigt keine Skripte, externen Schriftarten oder nachgeladenen Formelbibliotheken. Die lesbare Formelnotation funktioniert offline.</p>
+<p>Benötigt werden Python ab 3.10 und SymPy 1.14.0; ausgeführt wurde mit Python 3.12.16. Bei vorhandener Abhängigkeit benötigt die Reproduktion keinen Netzwerkzugriff:</p>
+<pre><code class="language-sh">python3 -B alles_pruefen.py</code></pre>
+<p>Der Standardaufruf schreibt keine Ergebnisdateien. Assertions dürfen nicht mit <code>-O</code> oder <code>PYTHONOPTIMIZE</code> abgeschaltet werden. Schreiboptionen der Einzelprüfer und <code>--write-summary</code> dienen ausschließlich dem dokumentierten erstmaligen Aufbau; das vollständige Paket wird danach mit unverändertem Inventar gelesen und geprüft. Der feste ZIP-Zeitstempel ist Reproduktionsmetadatum und kein Beleg einer Präregistrierung.</p>
+</section>
+<section class="sources" aria-labelledby="primarquellen-und-herkunft">
+<h2 id="primarquellen-und-herkunft">Primärquellen und Herkunft</h2>
+<ul>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/30413d3801a31a9be891152e0d0930e408fb8317/research/rax_cqg/dust_collapse/native_mehrgeburtskonsistenz_v0_1/Anschlussvertrag.md">Veröffentlichter Anschlussvertrag aus PR #462</a>.</li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/30413d3801a31a9be891152e0d0930e408fb8317/research/rax_cqg/dust_collapse/native_mehrgeburtskonsistenz_v0_1/Validierung.json">Vorheriges vollständiges Validierungsregister</a>.</li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/30413d3801a31a9be891152e0d0930e408fb8317/research/rax_cqg/dust_collapse/native_mehrgeburtskonsistenz_v0_1/audit_rand/RAND.md">Vorherige native Randherleitung</a>.</li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/30413d3801a31a9be891152e0d0930e408fb8317/research/rax_cqg/dust_collapse/native_mehrgeburtskonsistenz_v0_1/audit_variation/Variationsregister.json">Vorheriges Variationsregister mit den originalen Terminaldaten</a>.</li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/30413d3801a31a9be891152e0d0930e408fb8317/research/rax_cqg/dust_collapse/native_mehrgeburtskonsistenz_v0_1/quellen/wirkung_contract.json">Deklarierter ursprünglicher Wirkungsvertrag</a>.</li>
+<li><a href="https://doi.org/10.1007/s00208-024-02913-w">Wenyuan Li, Existence of generating families on Lagrangian cobordisms, Mathematische Annalen 390 (2024), Definition 1.1</a>. Diese Referenz klärt die mathematische Terminologie erzeugender Familien; ihr Cobordismus-Existenzsatz wird hier nicht auf das CST-Modell übertragen. Die konkrete Graph- und Rangbehauptung wird oben direkt bewiesen.</li>
+</ul>
+</section></article></main>
+<p class="footer">CST-DUST · Native Randrelation · Vollständiger Bericht ohne externe Renderressourcen</p>
+</div></body></html>
