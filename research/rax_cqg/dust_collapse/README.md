@@ -1,5 +1,13 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Gemeinsame Wirkung und späterer materieller Empfang
+
+Derselbe äussere Einheitspuls am gemeinsamen alten Ort v21 liefert am einheitlich bestimmten späteren geometrischen Punkt r* die exakten Antworten **−1, +1 und +8** für N23, N25 und N26. Das bereits vorhandene kanonische Zusatzgerät reproduziert diese Transferkoeffizienten und speichert einen Zeigerrecord einschliesslich aller Impulsrückwirkungen. Alle 4 940 Positions- und 4 940 Impulskoeffizienten stimmen mit der getrennten geometrischen Rechnung überein; 190 vollständige kanonische Schaltungen sind geprüft.
+
+Die native gemeinsame Wirkung enthält auf fester Ordnung keine direkte Staub-Skalar-Kopplung. Eine einzelne positive native Staubgeburt am neuen Empfangspunkt mit strikt zunehmender Uhr ist bei unveränderten alten stationären Uhren und Gewichten, beibehaltenen freien Gleichungen und ohne zusätzliche Kompensationskräfte ausgeschlossen. Gemeinsam neu gelöste Geschichten und der gesondert deklarierte Zusatzapparat werden dadurch nicht ausgeschlossen. Unter dessen übernommener Gaußpräparation betragen die Zeigervarianzen etwa **5,4–5,7 × 10^11**; eine verlässliche physische Endtypauslese ist damit nicht gezeigt. Algebra und Reproduktion **PASS**, physikalischer Skalar-zu-Materie-Transfer **NOT_DERIVED**, **P3 HOLD**; acht Pilotradien und 60 Prüfpunkte **NOT_RUN**.
+
+[Bericht im Browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/gemeinsame_wirkung_und_materieller_empfaenger_v0_1/CST_DUST_Gemeinsame_Wirkung_und_Materieller_Empfaenger.html) · [Daten, Code und exakte Prüfungen](gemeinsame_wirkung_und_materieller_empfaenger_v0_1/) · [Validierung](gemeinsame_wirkung_und_materieller_empfaenger_v0_1/Validierung.json) · [Anschlussvertrag](gemeinsame_wirkung_und_materieller_empfaenger_v0_1/Anschlussvertrag.md) · [Offline-Prüfpaket](packages/CST_DUST_Gemeinsame_Wirkung_und_Materieller_Empfaenger_Pruefpaket.zip)
+
 ## Retardierte Quellenantwort und gemeinsames Empfängerziel
 
 Der neue masselose Skalarversuch auf festen Ordnungen ist vollständig ausgeführt: 192/192 bekannte Einzelanschlüsse sind erreichbar, aber 0/96 gemeinsame Anschlussprobleme und 0/32 gemeinsame Sechsvariantenprobleme. Die exakte Identität `phi(r11)-phi(r13) = -25 phi6 + phi11 - phi13` für passive Empfänger schliesst die bisherigen gemeinsamen Zielwerte aus. Zusätzliche Quellen in der gemeinsamen Vergangenheit beheben diesen Widerspruch nicht. Wird ausschliesslich das Ziel an Ereignis 11 freigegeben, ist dort der Feldwert 26 statt 1 erzwungen; dies ist eine geänderte Diagnoseaufgabe.
