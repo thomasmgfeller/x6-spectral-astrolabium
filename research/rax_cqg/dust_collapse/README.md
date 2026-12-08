@@ -1,5 +1,15 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Materieller Anschluss und kausale Träger
+
+Das vorhandene kanonische Zusatzgerät ist jetzt an bereits positiv besetzten Orten geprüft. Die zweite positive Generation nach v21 liefert in N25 an v24 die Antwort **+8** und in N26 an v25 die Antwort **−18**. Diese Auswahl ist bei lokal verfügbaren Quellen- und Positivmarken vergangenheitslokal. N23 besitzt kein entsprechendes späteres Leseereignis; am Gleichpunkt v21 ergibt Senden vor Lesen −1, Lesen vor Senden dagegen 0. Das Ausbleiben eines späteren Triggers begründet ohne eigenen Abschlussrecord keinen N23-Entscheid.
+
+Bei allen 32 archivierten Fortsetzungen gegenüber N23 derselben Massengruppe sind acht alte Uhr- und sieben alte Gewichtsintervalle disjunkt: **480 exakte Zertifikate aus 1 472 Koordinatenvergleichen**. In der festen Archivkalibrierung bilden diese Zustände keine unverändert gemeinsame vollständige Vorgeschichte. Das kleinere Anfangsideal {v0,v1,v2,v3} ist durch die Boxen nicht ausgeschlossen; eine gemeinsame exakte Lösung ist damit nicht bewiesen. Die vollständige zusätzliche N19-Gaußpräparation, **198 symplektische Schaltungen und 198 Kovarianzzertifikate** sind geprüft. Eine unabhängige Gegenrechnung bestätigt 84 Q/P-Karten und zwölf vollständige Kovarianzdatensätze. Zwölf symbolische Kopplungsprüfungen bestimmen notwendige reziproke Terme, wählen aber kein physisches Kontaktgesetz.
+
+Algebra und Reproduktion **PASS**, physischer Materietransfer **NOT_DERIVED**, Kontaktmodell **UNDERDETERMINED_BY_INSPECTED_EXISTING_MODEL**. Der Anschlussvertrag plant als nächsten begrenzten Test die native Konsistenz der vorhandenen Mehrgeburtsfortsetzungen bei eingefrorener alter Geschichte; dieser Folgetest bleibt **PLANNED / NOT_RUN**. **P3 HOLD; acht Pilotradien und 60 Prüfpunkte NOT_RUN.**
+
+[Bericht im Browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/materieller_anschluss_und_kausale_traeger_v0_1/CST_DUST_Materieller_Anschluss_und_Kausale_Traeger.html) · [Daten, Code und exakte Prüfungen](materieller_anschluss_und_kausale_traeger_v0_1/) · [Validierung](materieller_anschluss_und_kausale_traeger_v0_1/Validierung.json) · [Anschlussvertrag](materieller_anschluss_und_kausale_traeger_v0_1/Anschlussvertrag.md) · [Offline-Prüfpaket](packages/CST_DUST_Materieller_Anschluss_und_Kausale_Traeger_Pruefpaket.zip)
+
 ## Gemeinsame Wirkung und späterer materieller Empfang
 
 Derselbe äussere Einheitspuls am gemeinsamen alten Ort v21 liefert am einheitlich bestimmten späteren geometrischen Punkt r* die exakten Antworten **−1, +1 und +8** für N23, N25 und N26. Das bereits vorhandene kanonische Zusatzgerät reproduziert diese Transferkoeffizienten und speichert einen Zeigerrecord einschliesslich aller Impulsrückwirkungen. Alle 4 940 Positions- und 4 940 Impulskoeffizienten stimmen mit der getrennten geometrischen Rechnung überein; 190 vollständige kanonische Schaltungen sind geprüft.
