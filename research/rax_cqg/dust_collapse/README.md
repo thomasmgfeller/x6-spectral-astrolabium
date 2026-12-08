@@ -1,5 +1,13 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Retardierte Quellenantwort und gemeinsames Empfängerziel
+
+Der neue masselose Skalarversuch auf festen Ordnungen ist vollständig ausgeführt: 192/192 bekannte Einzelanschlüsse sind erreichbar, aber 0/96 gemeinsame Anschlussprobleme und 0/32 gemeinsame Sechsvariantenprobleme. Die exakte Identität `phi(r11)-phi(r13) = -25 phi6 + phi11 - phi13` für passive Empfänger schliesst die bisherigen gemeinsamen Zielwerte aus. Zusätzliche Quellen in der gemeinsamen Vergangenheit beheben diesen Widerspruch nicht. Wird ausschliesslich das Ziel an Ereignis 11 freigegeben, ist dort der Feldwert 26 statt 1 erzwungen; dies ist eine geänderte Diagnoseaufgabe.
+
+Alle 147 264 Antwortkoeffizienten stimmen mit der unabhängigen Rechnung überein; sämtliche 97 920 kausal verbotenen Antworten sind exakt null. Die späten materiellen Ereignisse sind mit den bisherigen Empfängern unvergleichbar. Quelle, materielles Ausleseobservable und gemeinsame retardierte Vorgeschichte bleiben aus der gemeinsamen Wirkung herzuleiten. Reproduktion **PASS**, ursprüngliches gemeinsames Ziel **FAIL_BY_EXACT_CERTIFICATE**, **P3 HOLD**; acht Pilotradien und 60 Prüfpunkte **NOT_RUN**.
+
+[Bericht im Browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/retardierte_quellenantwort_v0_1/CST_DUST_Retardierte_Quellenantwort.html) · [Daten, Code und Zertifikate](retardierte_quellenantwort_v0_1/) · [Validierung](retardierte_quellenantwort_v0_1/Validierung.json) · [Anschlussvertrag](retardierte_quellenantwort_v0_1/Anschlussvertrag.md) · [Offline-Prüfpaket](packages/CST_DUST_Retardierte_Quellenantwort_Pruefpaket.zip)
+
 ## Frühe Geburt und Information an der Präparationsquelle
 
 Alle 32 möglichen Frühgeburten und ihr Anschluss an N23/N25/N26 sind geprüft. Bei fester Frühpräparation bleiben 1 088 Änderungen alter freier Staubresiduen exakt null. Alle 672 endtypbekannten Skalarprobleme sind lösbar; sämtliche 224 gemeinsamen, allein vom Frühpräfix bestimmten Befehlssätze bei unbekannter Fortsetzung sind durch exakte Nullzeugen ausgeschlossen. Ein neuer Signaturleser identifiziert den Anfangscode mit Enthaltung in 19/96 der Referenzläufe im Mittel. Die kausale und variationelle Zulässigkeit späterer Rückkopplung bleibt der nächste physikalische Prüfgegenstand. P3 steht auf HOLD.

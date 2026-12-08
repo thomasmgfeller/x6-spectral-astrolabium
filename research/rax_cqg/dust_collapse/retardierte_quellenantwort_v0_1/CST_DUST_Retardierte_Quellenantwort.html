@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b45">
+<meta name="description" content="Vollständiger CST-DUST-Prüfbericht: exakte retardierte Quellenantwort, ausgeschlossenes gemeinsames Empfängerziel und offene physikalische Anschlussaufgabe.">
+<meta name="source-readme-sha256" content="fd821cabab450ecf420cd34f06335cfd6fd8b0de3884dc591d6a35b5e0d0f1a0">
+<title>CST-DUST · Retardierte Quellenantwort und das gemeinsame Empfängerziel</title>
+<style>
+:root { color-scheme: light; --ink:#193138; --muted:#52666c; --line:#d9e2e4;
+  --paper:#fff; --wash:#f1f5f5; --teal:#176d73; --navy:#173b45; --amber:#946218;
+  --red:#8e353b; --green:#276845; }
+* { box-sizing:border-box; }
+html { scroll-behavior:auto; }
+body { margin:0; background:var(--wash); color:var(--ink);
+  font:18px/1.68 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  text-rendering:optimizeLegibility; }
+.page { max-width:1120px; margin:0 auto; padding:28px 36px 44px; }
+.skip { position:absolute; left:12px; top:-100px; padding:8px 14px; background:#fff;
+  border:2px solid var(--teal); z-index:10; }
+.skip:focus { top:12px; }
+a { color:#095c76; text-decoration-thickness:1px; text-underline-offset:3px;
+  overflow-wrap:anywhere; }
+a:focus-visible { outline:3px solid #d19a31; outline-offset:4px; border-radius:2px; }
+.masthead { background:var(--navy); color:#fff; border-radius:18px 18px 0 0;
+  padding:34px 38px 28px; }
+.eyebrow { margin:0 0 12px; font-size:13px; font-weight:700; letter-spacing:.12em;
+  text-transform:uppercase; color:#b8dbde; }
+h1 { margin:0; font-size:clamp(27px,4.5vw,43px); line-height:1.19; font-weight:720;
+  letter-spacing:-.02em; max-width:24ch; }
+.edition { margin:18px 0 0; color:#d6e4e7; font-size:16px; }
+.status { display:grid; grid-template-columns:1fr 1.65fr .75fr; gap:1px;
+  background:var(--line); border:1px solid var(--line); border-top:0; }
+.status-card { margin:0; background:#fff; padding:17px 20px; }
+.status-label { display:block; color:var(--muted); font-size:13px; font-weight:650;
+  letter-spacing:.015em; margin-bottom:5px; }
+.status-value { display:block; font-weight:760; font-size:20px; line-height:1.3; }
+.pass { color:var(--green); } .excluded { color:var(--red); } .hold { color:var(--amber); }
+.status-code { display:block; margin-top:5px; font:12px/1.5 ui-monospace,SFMono-Regular,
+  Consolas,monospace; overflow-wrap:anywhere; color:var(--muted); }
+.contents { margin:0; border:1px solid var(--line); border-top:0;
+  background:#f8fbfb; padding:20px 30px; }
+.contents-title { margin:0 0 8px; font-size:14px; font-weight:750; color:var(--muted); }
+.contents ol { margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr;
+  column-gap:28px; row-gap:5px; list-style:none; }
+.contents a { display:block; padding:4px 0; font-size:15px; line-height:1.5;
+  text-decoration:none; }
+.contents a:hover { text-decoration:underline; }
+main { background:var(--paper); border:1px solid var(--line); border-top:0;
+  border-radius:0 0 18px 18px; padding:24px 38px 34px; }
+article { max-width:88ch; margin:auto; }
+.intro { font-size:19px; }
+.intro p:first-child { margin-top:0; }
+section { margin-top:36px; padding-top:12px; border-top:1px solid var(--line); }
+h2 { font-size:26px; line-height:1.28; margin:9px 0 18px; letter-spacing:-.015em;
+  color:var(--navy); scroll-margin-top:18px; }
+h3 { font-size:21px; line-height:1.35; margin:27px 0 12px; color:var(--navy); }
+p { margin:0 0 18px; overflow-wrap:anywhere; }
+strong { font-weight:720; }
+ul { padding-left:1.35em; margin:0 0 24px; }
+li { margin:8px 0; }
+code { font:0.86em/1.55 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  background:#eff3f4; border-radius:4px; padding:.11em .28em; overflow-wrap:anywhere; }
+pre { background:#18343c; color:#f0f7f8; padding:18px 22px; border-radius:8px;
+  overflow:auto; font-size:16px; margin:23px 0; }
+pre code { background:transparent; padding:0; border:0; color:inherit; white-space:pre; }
+.table-wrap { width:100%; margin:25px 0; overflow-x:auto;
+  border:1px solid var(--line); border-radius:9px; }
+table { width:100%; border-collapse:collapse; font-size:15.5px; line-height:1.52; }
+thead { background:#eaf1f2; }
+th { text-align:left; color:var(--navy); font-weight:730; }
+th,td { padding:12px 14px; border-bottom:1px solid var(--line); vertical-align:top;
+  overflow-wrap:anywhere; }
+tbody tr:nth-child(even) { background:#f8fafb; }
+tbody tr:last-child td { border-bottom:0; }
+.right { text-align:right; } .center { text-align:center; }
+.sources li { margin:13px 0; }
+.sources a::after { content:attr(href); display:block; color:var(--muted);
+  font-size:13px; line-height:1.5; font-weight:400; margin:3px 0 8px;
+  overflow-wrap:anywhere; word-break:break-word; }
+.footer { text-align:center; color:var(--muted); font-size:13px; margin:20px 0 0; }
+@media(max-width:760px) {
+  body { font-size:17px; } .page { padding:10px 10px 28px; }
+  .masthead { padding:26px 23px; } main { padding:23px 22px 28px; }
+  .contents { padding:18px 22px; } .contents ol { grid-template-columns:1fr; }
+  .status { grid-template-columns:1fr 1fr; } .status-card:last-child { grid-column:1/-1; }
+  .status-card { padding:13px 17px; } .status-value { font-size:18px; }
+  h2 { font-size:24px; } .intro { font-size:18px; }
+  table { font-size:14.5px; min-width:530px; } th,td { padding:10px 11px; }
+}
+@media print {
+  @page { size:A4; margin:17mm 15mm; }
+  body { background:#fff; font-size:10.5pt; line-height:1.5; color:#14272b; }
+  .page { max-width:none; margin:0; padding:0; }
+  .masthead { background:#fff; color:#193138; padding:0 0 14pt; border-radius:0;
+    border-bottom:2pt solid #173b45; }
+  .eyebrow,.edition { color:#52666c; } h1 { font-size:25pt; max-width:none; }
+  .status { margin:10pt 0; } .status-card { padding:9pt; }
+  .status-value { font-size:13pt; } .status-label { font-size:9pt; }
+  .status-code { font-size:8pt; } .contents { display:none; }
+  main { border:0; padding:4pt 0 0; } article { max-width:none; }
+  .intro { font-size:11pt; } section { margin-top:19pt; padding-top:8pt; }
+  h2 { font-size:16pt; break-after:avoid; } h3 { break-after:avoid; }
+  p,li { orphans:3; widows:3; } .table-wrap { overflow:visible; border-radius:0;
+    margin:14pt 0; break-inside:avoid; }
+  table { min-width:0; font-size:9pt; line-height:1.4; } th,td { padding:6pt; }
+  thead { display:table-header-group; } tr { break-inside:avoid; }
+  pre { white-space:pre-wrap; background:#eff3f4; color:#193138; font-size:10pt; }
+  .sources a::after { font-size:8pt; } .skip { display:none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#bericht">Zum vollständigen Bericht</a>
+<div class="page">
+<header class="masthead">
+<p class="eyebrow">X6 Spectral Astrolabium</p>
+<h1>CST-DUST · Retardierte Quellenantwort und das gemeinsame Empfängerziel</h1>
+<p class="edition">Prüfbericht · 8. Dezember 2026 · Exakte endliche Modellprüfung</p>
+</header>
+<div class="status" role="group" aria-label="Reproduktion, Primärziel und physikalischer Status">
+<p class="status-card"><span class="status-label">Reproduktion der Rechnung</span><span class="status-value pass">PASS</span><span class="status-code">Die Ergebnisse sind exakt reproduziert.</span></p>
+<p class="status-card"><span class="status-label">Gemeinsames ursprüngliches Ziel</span><span class="status-value excluded">Exakt ausgeschlossen</span><span class="status-code">FAIL_BY_EXACT_CERTIFICATE</span></p>
+<p class="status-card"><span class="status-label">Physikalischer P3-Test</span><span class="status-value hold">HOLD</span><span class="status-code">Weiterhin nicht freigegeben.</span></p>
+</div>
+<nav class="contents" aria-label="Inhaltsverzeichnis">
+<p class="contents-title">Inhalt</p><ol><li><a href="#1-was-gerechnet-wurde">1. Was gerechnet wurde</a></li>
+<li><a href="#2-vollstandige-zielprufung">2. Vollständige Zielprüfung</a></li>
+<li><a href="#3-das-hindernis-ist-exakt-25">3. Das Hindernis ist exakt −25</a></li>
+<li><a href="#4-was-die-losbare-diagnose-tatsachlich-andert">4. Was die lösbare Diagnose tatsächlich ändert</a></li>
+<li><a href="#5-spatere-materie-kann-die-vorhandenen-empfanger-nicht-erreichen">5. Spätere Materie kann die vorhandenen Empfänger nicht erreichen</a></li>
+<li><a href="#6-kausalitat-verstarkung-und-variationsprufung">6. Kausalität, Verstärkung und Variationsprüfung</a></li>
+<li><a href="#7-bedeutung-fur-den-nachsten-physikalischen-schritt">7. Bedeutung für den nächsten physikalischen Schritt</a></li>
+<li><a href="#8-reproduktion-und-dateien">8. Reproduktion und Dateien</a></li>
+<li><a href="#quellen">Quellen</a></li></ol>
+</nav>
+<main id="bericht"><article>
+<div class="intro">
+<p><strong>8. Dezember 2026. Der begrenzte kausale Quellenversuch ist ausgeführt.</strong> Die Hauptrechnung und zwei getrennte Kontrollrechnungen stimmen exakt überein. Alle 192 einzelnen Empfängeranschlüsse sind unter den deklarierten Quellenbedingungen erreichbar. Für beide Anschlüsse zusammen sind alle 96 Probleme ausgeschlossen. Ein gemeinsamer früher Quellenvektor über N23, N25 und N26 scheitert für jeden der 32 Frühpräfixe. Der Widerspruch ist eine einfache Intervallidentität, keine numerische Ungenauigkeit.</p>
+<p>Die alleinige Entfernung des alten Zielwerts an Ereignis 11 macht die ausdrücklich geänderte Kontrollaufgabe lösbar. Dabei ist dort der Feldwert <strong>26 statt 1</strong> erzwungen. Dieses Ergebnis ist eine Diagnose des Hindernisses und erfüllt das ursprüngliche gemeinsame Ziel nicht.</p>
+</div>
+<section aria-labelledby="1-was-gerechnet-wurde">
+<h2 id="1-was-gerechnet-wurde">1. Was gerechnet wurde</h2>
+<p>Ausgangspunkt ist der öffentliche Repository-Stand <code>f21852e86061e8a99d7fb1a7cc7f1483be3824a6</code> (Merge PR #458). Der unveränderte Datensnapshot enthält die Ordnungen N23, N25 und N26, die beiden skalaren Hilfsorte b,c sowie je einen Empfängeranschluss an 11 beziehungsweise 13. N23/N25/N26 zählt ausschließlich die Staubereignisse. Mit dem vorgeschalteten Siebenerpräfix, b,c und Empfänger umfassen die neuen vollständigen Skalarordnungen 33, 35 beziehungsweise 36 Ereignisse.</p>
+<p>Alle 32 möglichen frühen Geburten aus den drei sechselementigen Anfangsidealen werden erneut vollständig aufgezählt. Der Anfangsbereich ist ein Ideal, keine Antikette. Seine sieben Feldwerte sind null. Alle übrigen Skalarfelder sind Entwicklungsvariablen, auch frühere skalare Randorte. Die Quellen sind an den 18 archivierten, materiell positiv markierten alten Orten zulässig. Die Empfänger und alle anderen entwickelten Orte sind quellenfrei.</p>
+<p>Das neue Testgesetz ist der normalisierte masselose 4D-BD-Operator A mit Diagonale −1. Für y≺x hängt A_xy von der Zahl n offener Intervallpunkte ab: die vier Koeffizienten sind 1,−9,16,−8, danach null. Es gilt Aφ=j. Der dimensionsbehaftete Operator wäre B=4/(√6 ℓ²) A und die zugehörige Quelle j=(√6 ℓ²/4)J. Diese Skala wird nicht nach Endtyp angepasst. Die sieben früheren Parameter des symmetrischen Operators wurden nicht als ungeprüfte Massenparameter übernommen.</p>
+<p>Die unmittelbare Staub-Skalar-Kopplung bleibt null. Die 34 archivierten Staubzustände liefern Materialmarken; sie werden nicht neu gelöst. Die Rechnung ist somit eine neue skalare Anfangswert-/Kontrollaufgabe auf festen Ordnungen. Sie ist keine bereits hergeleitete gekoppelte Staubdynamik und kein Nachweis vierdimensionaler Kontinuumsgeometrie.</p>
+</section>
+<section aria-labelledby="2-vollstandige-zielprufung">
+<h2 id="2-vollstandige-zielprufung">2. Vollständige Zielprüfung</h2>
+<p>Die beibehaltenen Zielwerte sind</p>
+<p>φ6 = φ11 = φ13 = φ22 = φb = φc = φr = 1.</p>
+<p>Die Quellen dürfen signiert sein; ein Amplitudenbudget wird nicht vorausgesetzt. Ein gemeinsamer früher Befehl darf den bekannten Frühpräfix verwenden, jedoch weder die spätere Endtypbezeichnung noch den späteren Empfängeranschluss. Für die gemeinsame Prüfung muss deshalb derselbe Vektor der 18 Quellen in allen sechs Varianten eingesetzt werden.</p>
+<div class="table-wrap" role="group" aria-label="Tabelle zu 2. Vollständige Zielprüfung"><table><thead><tr>
+<th scope="col">Kontrollaufgabe</th>
+<th scope="col" class="right">Zahl der Fälle</th>
+<th scope="col" class="right">Lösbare Fälle</th>
+<th scope="col">Rang des Zielsystems / augmentierter Rang</th>
+</tr></thead><tbody>
+<tr>
+<td>Ein bekannter Anschluss je Frühpräfix und Endtyp</td>
+<td class="right">192</td>
+<td class="right">192</td>
+<td>7 / 7</td>
+</tr>
+<tr>
+<td>Beide Anschlüsse gemeinsam, je Frühpräfix und Endtyp</td>
+<td class="right">96</td>
+<td class="right">0</td>
+<td>7 / 8</td>
+</tr>
+<tr>
+<td>Alle sechs Varianten gemeinsam, je Frühpräfix</td>
+<td class="right">32</td>
+<td class="right">0</td>
+<td>7 / 8</td>
+</tr>
+<tr>
+<td>Diagnose: nur das Ziel φ11=1 entfällt, alle sechs gemeinsam</td>
+<td class="right">32</td>
+<td class="right">32</td>
+<td>7 / 7</td>
+</tr>
+</tbody></table></div>
+<p>Die 192 Feldprobleme besitzen sechs verschiedene freie Antwortmatrizen; alle 32 vorgeschalteten Nullpräfixe lassen diese alten Matrizen unverändert. Die Fallzahlen sind keine unabhängigen empirischen Stichproben. Exakte Quellen- und Feldzeugen beziehungsweise rationale linke Nullzeugen stehen im Ergebnisregister. Die Hauptrechnung nutzt Vorwärtseinsetzung und SymPy für die Steuerungsränge. Die unabhängige Rechnung rekonstruiert die Ordnung durch Graphsuche und verwendet Fraction-Gauss-Jordan-Elimination ohne Import des Hauptlösers. Ein dritter Audit beginnt unmittelbar beim archivierten Rohsnapshot.</p>
+</section>
+<section aria-labelledby="3-das-hindernis-ist-exakt-25">
+<h2 id="3-das-hindernis-ist-exakt-25">3. Das Hindernis ist exakt −25</h2>
+<p>Die Empfängeranschlüsse heißen r11 und r13; sie sind zwei alternative maximale Erweiterungen derselben Vergangenheit. Ihre retardierten Vorgängerzeilen unterscheiden sich auf jeder der drei Ordnungen ausschließlich so:</p>
+<div class="table-wrap" role="group" aria-label="Tabelle zu 3. Das Hindernis ist exakt −25"><table><thead><tr>
+<th scope="col">Feld in der gemeinsamen Vergangenheit</th>
+<th scope="col" class="right">Zeile r11 minus Zeile r13</th>
+</tr></thead><tbody>
+<tr>
+<td>φ6</td>
+<td class="right">−25</td>
+</tr>
+<tr>
+<td>φ11</td>
+<td class="right">+1</td>
+</tr>
+<tr>
+<td>φ13</td>
+<td class="right">−1</td>
+</tr>
+<tr>
+<td>Alle anderen gemeinsamen Felder</td>
+<td class="right">0</td>
+</tr>
+</tbody></table></div>
+<p>Die Diagonale ist bei beiden Empfängern gleich −1. Aus ihren Gleichungen folgt daher</p>
+<p>φ(r11) − φ(r13) = −25 φ6 + φ11 − φ13 − j(r11) + j(r13).</p>
+<p>Für passive Empfänger sind beide letzten Quellterme null. Die alten Zielwerte φ6=φ11=φ13=1 erzwingen eine Empfängerdifferenz −25. Zwei Empfängerwerte von je 1 verlangen dagegen die Differenz null. Das ist unvereinbar.</p>
+<p>Dieser Beweis benötigt keine Beschränkung auf genau 18 gemeinsame frühere Quellen. Auch zusätzliche Quellen in der gemeinsamen Vergangenheit können ihn nicht aufheben, solange die festgelegten drei alten Zielwerte, das retardierte Feldgesetz und die Passivität beider Empfänger gelten. Bei einem als bekannt angenommenen Anschluss dürfen verschiedene Quellenpräparationen verwendet werden; genau das ist in der gemeinsamen Aufgabe ausgeschlossen.</p>
+<div class="table-wrap" role="group" aria-label="Tabelle zu 3. Das Hindernis ist exakt −25"><table><thead><tr>
+<th scope="col">Quellenpräparation, die den genannten Anschluss trifft</th>
+<th scope="col" class="right">Feld am Anschluss r11</th>
+<th scope="col" class="right">Feld am Anschluss r13</th>
+</tr></thead><tbody>
+<tr>
+<td>Strenger Einzelversuch für r11</td>
+<td class="right">1</td>
+<td class="right">26</td>
+</tr>
+<tr>
+<td>Strenger Einzelversuch für r13</td>
+<td class="right">−24</td>
+<td class="right">1</td>
+</tr>
+</tbody></table></div>
+<p>Diese Tabelle wurde durch Einsetzen der berechneten Quellen in beide vollständigen Gleichungen geprüft. Für jede gemeinsame Präparation, die die alten drei Feldziele erfüllt, beträgt der größere der beiden absoluten Empfängerfehler gegenüber Ziel 1 mindestens 25/2=12,5 normierte Feldeinheiten. Diese Untergrenze ist keine kleine Rundungs- oder Rauschfrage.</p>
+<p>Der Unterschied zum alten stationären Vertrag ist sichtbar: Im symmetrischen Intervall-Laplace-Operator trugen die beiden Empfänger unterschiedliche Diagonalsummen 7 beziehungsweise 32. Im neuen BD-Testoperator ist die Diagonale fest −1. Daher lassen sich dieselben numerischen Sollwerte nicht unverändert als identische physikalische Aufgabe zwischen den beiden Modellen übertragen. Der alte 224-Fälle-Ausschluss bleibt unter seinen eigenen Voraussetzungen bestehen; die jetzigen 32 gemeinsamen Prüfungen betreffen ein neues, nur masseloses Testgesetz.</p>
+</section>
+<section aria-labelledby="4-was-die-losbare-diagnose-tatsachlich-andert">
+<h2 id="4-was-die-losbare-diagnose-tatsachlich-andert">4. Was die lösbare Diagnose tatsächlich ändert</h2>
+<p>Wird ausschließlich φ11=1 freigegeben, während φ6=φ13=1 und beide passiven Empfängerwerte gleich 1 bleiben sollen, fordert dieselbe Identität zwingend φ11=26. Die Rechnung findet einen gemeinsamen Quellenvektor für sämtliche drei Endtypen und beide Anschlüsse. Das Zielsystem hat Rang 7 bei 18 Quellenvariablen, also elf freie Quellenparameter.</p>
+<p>Ein exakter, nicht auf minimale Amplitude optimierter Zeuge ist:</p>
+<div class="table-wrap" role="group" aria-label="Tabelle zu 4. Was die lösbare Diagnose tatsächlich ändert"><table><thead><tr>
+<th scope="col">Quelle</th>
+<th scope="col" class="right">Normierter Wert j</th>
+</tr></thead><tbody>
+<tr>
+<td>v1</td>
+<td class="right">−1</td>
+</tr>
+<tr>
+<td>v2</td>
+<td class="right">−103/69</td>
+</tr>
+<tr>
+<td>v3</td>
+<td class="right">−125797/1472</td>
+</tr>
+<tr>
+<td>v4</td>
+<td class="right">105905/736</td>
+</tr>
+<tr>
+<td>v6</td>
+<td class="right">315823/4416</td>
+</tr>
+<tr>
+<td>v11</td>
+<td class="right">672581/552</td>
+</tr>
+<tr>
+<td>v13</td>
+<td class="right">−14501/23</td>
+</tr>
+<tr>
+<td>Alle anderen zugelassenen Orte</td>
+<td class="right">0</td>
+</tr>
+</tbody></table></div>
+<p>Dieser Zeuge ist eine algebraische Präparation. Er ist keine aus Staubdichte abgeleitete Quelle und keine Aussage über realisierbare Stellleistung. Schon die gespeicherte Antwortzeile φ22=−j1 erzwingt in dieser Normierungs- und Zielkonvention j1=−1. Eine auf j≥0 beschränkte Quelle könnte selbst das Ziel φ22=1 nicht erreichen. Das ist kein allgemeiner Ausschluss positiver Staubmasse; Vorzeichen und Bedeutung einer physikalischen Materiekopplung sind noch festzulegen.</p>
+</section>
+<section aria-labelledby="5-spatere-materie-kann-die-vorhandenen-empfanger-nicht-erreichen">
+<h2 id="5-spatere-materie-kann-die-vorhandenen-empfanger-nicht-erreichen">5. Spätere Materie kann die vorhandenen Empfänger nicht erreichen</h2>
+<div class="table-wrap" role="group" aria-label="Tabelle zu 5. Spätere Materie kann die vorhandenen Empfänger nicht erreichen"><table><thead><tr>
+<th scope="col">Hintergrund</th>
+<th scope="col">Spät hinzugefügte materielle Ereignisse</th>
+<th scope="col">Beziehung zu beiden Empfängeranschlüssen</th>
+</tr></thead><tbody>
+<tr>
+<td>N23</td>
+<td>keine</td>
+<td>keine späte Materialstelle verfügbar</td>
+</tr>
+<tr>
+<td>N25</td>
+<td>v23,v24</td>
+<td>jeweils unvergleichbar mit dem Empfänger</td>
+</tr>
+<tr>
+<td>N26</td>
+<td>v23,v24,v25</td>
+<td>jeweils unvergleichbar mit dem Empfänger</td>
+</tr>
+</tbody></table></div>
+<p>Alle genannten späten Materiestellen haben in den zugehörigen Archivzuständen strikt positive untere Gewichtsschranken. Für ihre Antworten am Empfänger gilt trotzdem exakt (A⁻¹)rs=0. Der Audit prüft zehn geometrisch verschiedene Koeffizienten beziehungsweise 160 solche Koeffizienten bei Mitführung aller archivierten Fortsetzungszustände. Eine größere Quellenamplitude an diesen Orten verändert diese Nullantwort nicht.</p>
+<p>Die beiden skalaren Hilfsorte b,c liegen in der Empfängervergangenheit. Für sie existieren im Staubarchiv jedoch keine Uhr-/Dichtewerte. Ihr Status ist fehlender Materialrecord, nicht bestätigte Materie und auch nicht ein nachgewiesenes Gewicht null.</p>
+<p>Bei festem Anschluss ist die komplette Antwort des Empfängers auf die 18 alten Quellen für N23, N25 und N26 identisch. Dieser Empfänger kann die späteren Staubfortsetzungen in dem geprüften retardierten Versuch nicht unterscheiden. Für eine Auslese dieser Fortsetzungen braucht es einen materiell begründeten Empfänger in ihrer kausalen Zukunft.</p>
+</section>
+<section aria-labelledby="6-kausalitat-verstarkung-und-variationsprufung">
+<h2 id="6-kausalitat-verstarkung-und-variationsprufung">6. Kausalität, Verstärkung und Variationsprüfung</h2>
+<p>Alle 5 312 freien Einheitsquellen wurden vorwärts gelöst. Hauptrechnung und unabhängige Inversion stimmen in allen 147 264 freien Antwortmatrixeinträgen exakt überein. Sämtliche 97 920 Einträge außerhalb der jeweiligen kausalen Zukunft sind exakt null, einschließlich unvergleichbarer Ereignisse. Alle 192 Probleme wurden unabhängig nach Umbenennung und geänderter Speicherreihenfolge erneut assembliert und invertiert. Die gemeinsamen Stammdaten bleiben bei Zukunftserweiterung gleich.</p>
+<p>Der frühere N19-Referenzversuch wird unter seinem eigenen Vertrag mit zwei festen Kragen reproduziert: alle 121 Antwortkoeffizienten auf den elf freien Orten stimmen mit dem Archiv überein. Die Sender-Empfänger-Antwort ist −1 vorwärts und 0 rückwärts. Diese Referenz hat andere Randdaten als der jetzige Siebener-Anfangsidealversuch; die Verträge werden nicht gleichgesetzt.</p>
+<p>Kausalität garantiert hier keine kleine Verstärkung. Für die vollständige freie Inverse gilt max|Gxy|=106 815 und ||G||∞=221 772. Beschränkt man die Quelle auf die 18 zugelassenen Stellen, beträgt die maximale Zeilensumme 123 002. Der größte einzelne Betrag ist die Antwort −106 815 an v10 auf eine normierte Einheitseinspeisung an v1. Das sind endliche algebraische Sensitivitätsgrößen. Sie belegen weder eine physikalische Instabilität noch gravitativen Kollaps. Vorzeichen und Amplitudengrenzen einer realen Quelle wurden nicht hergeleitet.</p>
+<p>Die separate symbolische Variationsprüfung besteht 13 exakte Kontrollen. Für festgehaltene Anfangsdaten f liefert</p>
+<p>S_resp = aᵀ W (A_FF r + A_FI f − j)</p>
+<p>bei Variation nach a exakt die festgelegte retardierte Gleichung. Die Variation nach r enthält den adjungierten Operator im Hilfsfeldsektor. Das bloß verdoppelte naive Einfeldfunktional liefert dagegen im Negativtest weiterhin Zukunftsterme. Weitere Kontrollen zeigen, dass eine vom aktuellen Feld abhängige Quelle Eindeutigkeit verlieren kann und dass S_resp(r,0)=0 keine eigenständige Geometrierückwirkung oder nichttriviale Geburtsphase erzeugt. Ein mikroskopisches Schwinger-Keldysh-Modell wird nicht behauptet.</p>
+<p>Ein separater Wachstums-Negativtest bestätigt außerdem: Die positive vergangenheitsabhängige Modulation z^m mit anschließender Eltern-Normierung gibt für zwei natürliche Geburtsfolgen desselben Endposets bei z=2 die Gewichte 2/21 und 2/27. Sie wahrt die geforderte Historienkovarianz also nicht automatisch. Im Quellenversuch werden keine Geburtswahrscheinlichkeiten geändert.</p>
+</section>
+<section aria-labelledby="7-bedeutung-fur-den-nachsten-physikalischen-schritt">
+<h2 id="7-bedeutung-fur-den-nachsten-physikalischen-schritt">7. Bedeutung für den nächsten physikalischen Schritt</h2>
+<p>Die Kontrolle beantwortet jetzt zwei offene Fragen eindeutig. Der retardierte Operator ist auf diesen Ordnungen kausal auswertbar. Die unveränderte Übernahme des alten gemeinsamen Empfängerziels ist jedoch unvereinbar mit ihm. Außerdem können die vorhandenen späten Materiestellen keine Rückkopplung zu den vorhandenen Empfängern erzeugen.</p>
+<p>Der nächste physikalische Anschluss muss daher Quelle, Empfänger und zulässige Anfangsdaten aus einer deklarierten gemeinsamen Wirkung begründen. Eine materielle Auslese ist als eigenes Observable festzulegen; das bloße Übertragen des Zahlenwerts 1 zwischen verschiedenen Feldgesetzen genügt nicht. Falls die neue Auslese die späte Staubfortsetzung erkennen soll, muss ihr materielles Empfangsereignis nach dieser Fortsetzung liegen. Alle zusätzlichen freien Uhr-, Dichte- und Gerätegleichungen müssen mitgeführt werden. Der neue Anschlussvertrag beschreibt diese Gates, ohne eine freie physikalische Kopplung zu erfinden.</p>
+<p>Die gespeicherten alten Staubwerte dürfen dabei nicht heimlich als Endtypinformation verwendet werden: In allen 32 archivierten Fortsetzungszuständen sind bereits die Gewichtsintervalle an sieben alten Orten von denen des entsprechenden N23-Massenzweigs disjunkt. Sie sind stationär nachgelöste Präparationen, keine nachgewiesene gemeinsame retardierte Vorgeschichte. Der jetzige Lauf benutzt ausschließlich ihre positive Materialstütze als Metadatum.</p>
+<p><strong>P3 bleibt HOLD. Acht Pilotradien und 60 P3-Prüfpunkte bleiben NOT_RUN.</strong> Ein gekoppelter Staub-/Feld-/Geometrielauf, eine physische Radiusmessung und eine neue Wachstumsdynamik sind durch diese Kontrollrechnung nicht ausgeführt.</p>
+</section>
+<section aria-labelledby="8-reproduktion-und-dateien">
+<h2 id="8-reproduktion-und-dateien">8. Reproduktion und Dateien</h2>
+<p>Geprüft mit Python 3.12.16 und SymPy 1.14.0. Der ausführbare Code benötigt Python ab 3.10 und SymPy 1.14.0; sämtliche Eingaben sind im Paket enthalten. Nach Bereitstellung dieser Abhängigkeit ist kein Netzwerkzugriff erforderlich.</p>
+<pre><code class="language-sh">python3 -B alles_pruefen.py</code></pre>
+<p>Der Prüfer kontrolliert die Dateihashes, wiederholt den Hauptlauf, rekonstruiert die unabhängige Rechnung, wiederholt den Steuerungs- und Variationsaudit und gleicht die Register exakt ab. <code>PASS</code> bezeichnet eine korrekte Reproduktion einschließlich der bestätigten Unmöglichkeit. Der primäre gemeinsame Zielvertrag hat weiterhin den getrennten Status <code>FAIL_BY_EXACT_CERTIFICATE</code>.</p>
+<div class="table-wrap" role="group" aria-label="Tabelle zu 8. Reproduktion und Dateien"><table><thead><tr>
+<th scope="col">Datei</th>
+<th scope="col">Inhalt</th>
+</tr></thead><tbody>
+<tr>
+<td>Pruefvertrag.md und VORAB.sha256</td>
+<td>Lokal fixierter Vertrag nach archivischer und algebraischer Voranalyse</td>
+</tr>
+<tr>
+<td>Ergebnisse.json</td>
+<td>Hauptlauf, Matrizen, Quellen-/Feldzeugen und Nullzeugen</td>
+</tr>
+<tr>
+<td>Unabhaengige_Ergebnisse.json und Abgleich.json</td>
+<td>Getrennte Inversion, Kontrollränge und exakter Vergleich</td>
+</tr>
+<tr>
+<td>Steuerungspruefung.json und STEUERUNG.md</td>
+<td>Intervallidentität, Materialstütze, Erreichbarkeit, Wachstums-Negativtest</td>
+</tr>
+<tr>
+<td>Variationsregister.json und VARIATION.md</td>
+<td>13 symbolische Variationskontrollen und deren Grenzen</td>
+</tr>
+<tr>
+<td>Herkunft.json und archiv/</td>
+<td>Gepinnte Herkunft, neun originale Dateien, ausgewählte Archivdaten</td>
+</tr>
+<tr>
+<td>Anschlussvertrag.md</td>
+<td>Nächste physikalische Aufgabe und notwendige Gates</td>
+</tr>
+<tr>
+<td>Validierung.json und SHA256SUMS</td>
+<td>Gesamtergebnis und abschließende Integrität</td>
+</tr>
+</tbody></table></div>
+<p>Die lokale Planfixierung ist kein extern beglaubigter Zeitstempel. Die Empfänger-Inkompatibilität war vor der vollständigen Rechnung algebraisch erkennbar. Der Lauf ist eine gezielte exakte Modellprüfung, kein empirischer Blindtest. Alle Rechnungen wurden ohne kostenpflichtige externe Rechenläufe durchgeführt.</p>
+</section>
+<section class="sources" aria-labelledby="quellen">
+<h2 id="quellen">Quellen</h2>
+<ul>
+<li>Projektbasis: <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/458">PR #458</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/f21852e86061e8a99d7fb1a7cc7f1483be3824a6">geprüfter Commit</a>.</li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/f21852e86061e8a99d7fb1a7cc7f1483be3824a6/research/rax_cqg/dust_collapse/fruehe_geburt_und_quellinformation_v0_1">Frühe Geburt und Quelleninformation</a>.</li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/f21852e86061e8a99d7fb1a7cc7f1483be3824a6/research/rax_cqg/dust_collapse/n19_sendepuls_und_kausale_empfangsantwort_v0_1">N19-Pulsreferenz</a>.</li>
+<li>Dowker und Glaser, <a href="https://arxiv.org/abs/1305.2588">Causal set d&#x27;Alembertians for various dimensions</a>.</li>
+<li>Dable-Heath, Fewster, Rejzner und Woods, <a href="https://arxiv.org/abs/1908.01973">Algebraic Classical and Quantum Field Theory on Causal Sets</a>.</li>
+<li>Belenchia, Benincasa und Dowker, <a href="https://arxiv.org/abs/1510.04656">The Continuum Limit of a 4-dimensional Causal Set Scalar d&#x27;Alembertian</a>.</li>
+<li>Galley, <a href="https://arxiv.org/abs/1210.2745">The classical mechanics of non-conservative systems</a>.</li>
+<li>Crossley, Glorioso und Liu, <a href="https://arxiv.org/abs/1511.03646">Effective field theory of dissipative fluids</a>.</li>
+<li>Rideout und Sorkin, <a href="https://arxiv.org/abs/gr-qc/9904062">Classical sequential growth dynamics for causal sets</a>.</li>
+</ul>
+</section>
+</article></main>
+<p class="footer">CST-DUST · Retardierte Quellenantwort · 8. Dezember 2026</p>
+</div>
+</body>
+</html>
