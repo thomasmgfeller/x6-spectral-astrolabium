@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## Frühe Geburt und Information an der Präparationsquelle
+
+Alle 32 möglichen Frühgeburten und ihr Anschluss an N23/N25/N26 sind geprüft. Bei fester Frühpräparation bleiben 1 088 Änderungen alter freier Staubresiduen exakt null. Alle 672 endtypbekannten Skalarprobleme sind lösbar; sämtliche 224 gemeinsamen, allein vom Frühpräfix bestimmten Befehlssätze bei unbekannter Fortsetzung sind durch exakte Nullzeugen ausgeschlossen. Ein neuer Signaturleser identifiziert den Anfangscode mit Enthaltung in 19/96 der Referenzläufe im Mittel. Die kausale und variationelle Zulässigkeit späterer Rückkopplung bleibt der nächste physikalische Prüfgegenstand. P3 steht auf HOLD.
+
+[Bericht, Daten und Reproduktion](fruehe_geburt_und_quellinformation_v0_1/) · [Anschlussvertrag](fruehe_geburt_und_quellinformation_v0_1/Anschlussvertrag.md) · [Offline-Prüfpaket](packages/CST_DUST_Fruehe_Geburt_und_Quellinformation_Pruefpaket.zip)
+
 ## Wachstum ab N23 und Kontrolle an N25
 
 Die aus N26 vorhergesagte N25-Ordnung stimmt in allen 190 Relationen mit dem Archiv überein. Für jede der drei Fortsetzungen liefern die geprüften klassischen Wachstumsregeln bei Code 1, 2 und 0 dasselbe Gewicht. Eine Geburt mit genau zwei kettenförmig verbundenen Vorfahren unterscheidet die Anfangsideale dagegen im Verhältnis 1 : 2 : 3.
