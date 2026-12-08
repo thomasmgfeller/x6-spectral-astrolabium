@@ -1,0 +1,1443 @@
+{
+  "arithmetic": "exact integers and rational numbers",
+  "audit_execution": "PASS",
+  "csg_covariance_negative_control": {
+    "check": "PASS_EXPECTED_COUNTEREXAMPLE",
+    "conclusion": "Positive intrinsic past-dependent weighting and normalization do not suffice for discrete general covariance.",
+    "final_order": "a precedes b; c incomparable with both",
+    "p0": "transitive percolation p=1/2",
+    "reference": "Rideout-Sorkin, Phys.Rev.D61(2000)024002; arXiv:gr-qc/9904062; example independently derived.",
+    "rule": "normalize p0(C,P)*z^maximal_precursor_count in each parent",
+    "trials": [
+      {
+        "covariant": true,
+        "history_a_b_c": "1/8",
+        "history_a_c_b": "1/8",
+        "z": "1"
+      },
+      {
+        "covariant": false,
+        "history_a_b_c": "2/21",
+        "history_a_c_b": "2/27",
+        "z": "2"
+      }
+    ]
+  },
+  "geometries": [
+    {
+      "attachment": 11,
+      "background_n": 23,
+      "causal_support": "PASS",
+      "incomparable_with_receiver": [],
+      "inverse_identity_both_sides": "PASS",
+      "late_archived_matter_sites": [],
+      "receiver": 25,
+      "receiver_green_entries_from_late_matter": {},
+      "receiver_green_entries_from_scalar_helpers": {
+        "23": 8,
+        "24": -1
+      },
+      "scalar_helper_matter_metadata": "NOT_PRESENT",
+      "scalar_helper_sites": [
+        23,
+        24
+      ]
+    },
+    {
+      "attachment": 13,
+      "background_n": 23,
+      "causal_support": "PASS",
+      "incomparable_with_receiver": [],
+      "inverse_identity_both_sides": "PASS",
+      "late_archived_matter_sites": [],
+      "receiver": 25,
+      "receiver_green_entries_from_late_matter": {},
+      "receiver_green_entries_from_scalar_helpers": {
+        "23": 8,
+        "24": -1
+      },
+      "scalar_helper_matter_metadata": "NOT_PRESENT",
+      "scalar_helper_sites": [
+        23,
+        24
+      ]
+    },
+    {
+      "attachment": 11,
+      "background_n": 25,
+      "causal_support": "PASS",
+      "incomparable_with_receiver": [
+        23,
+        24
+      ],
+      "inverse_identity_both_sides": "PASS",
+      "late_archived_matter_sites": [
+        23,
+        24
+      ],
+      "receiver": 27,
+      "receiver_green_entries_from_late_matter": {
+        "23": 0,
+        "24": 0
+      },
+      "receiver_green_entries_from_scalar_helpers": {
+        "25": 8,
+        "26": -1
+      },
+      "scalar_helper_matter_metadata": "NOT_PRESENT",
+      "scalar_helper_sites": [
+        25,
+        26
+      ]
+    },
+    {
+      "attachment": 13,
+      "background_n": 25,
+      "causal_support": "PASS",
+      "incomparable_with_receiver": [
+        23,
+        24
+      ],
+      "inverse_identity_both_sides": "PASS",
+      "late_archived_matter_sites": [
+        23,
+        24
+      ],
+      "receiver": 27,
+      "receiver_green_entries_from_late_matter": {
+        "23": 0,
+        "24": 0
+      },
+      "receiver_green_entries_from_scalar_helpers": {
+        "25": 8,
+        "26": -1
+      },
+      "scalar_helper_matter_metadata": "NOT_PRESENT",
+      "scalar_helper_sites": [
+        25,
+        26
+      ]
+    },
+    {
+      "attachment": 11,
+      "background_n": 26,
+      "causal_support": "PASS",
+      "incomparable_with_receiver": [
+        23,
+        24,
+        25
+      ],
+      "inverse_identity_both_sides": "PASS",
+      "late_archived_matter_sites": [
+        23,
+        24,
+        25
+      ],
+      "receiver": 28,
+      "receiver_green_entries_from_late_matter": {
+        "23": 0,
+        "24": 0,
+        "25": 0
+      },
+      "receiver_green_entries_from_scalar_helpers": {
+        "26": 8,
+        "27": -1
+      },
+      "scalar_helper_matter_metadata": "NOT_PRESENT",
+      "scalar_helper_sites": [
+        26,
+        27
+      ]
+    },
+    {
+      "attachment": 13,
+      "background_n": 26,
+      "causal_support": "PASS",
+      "incomparable_with_receiver": [
+        23,
+        24,
+        25
+      ],
+      "inverse_identity_both_sides": "PASS",
+      "late_archived_matter_sites": [
+        23,
+        24,
+        25
+      ],
+      "receiver": 28,
+      "receiver_green_entries_from_late_matter": {
+        "23": 0,
+        "24": 0,
+        "25": 0
+      },
+      "receiver_green_entries_from_scalar_helpers": {
+        "26": 8,
+        "27": -1
+      },
+      "scalar_helper_matter_metadata": "NOT_PRESENT",
+      "scalar_helper_sites": [
+        26,
+        27
+      ]
+    }
+  ],
+  "independent_of_main_solver": true,
+  "input_sha256": "d81a72a11e5f4cd64af65c9dbf2fde795a2499925ad997ac89fc7c9ec52fbc9f",
+  "late_material_actuation_of_existing_receivers": "FAIL_CAUSAL_REACHABILITY",
+  "late_matter_metadata": {
+    "continuation_state_count": 32,
+    "distinct_geometry_source_receiver_zero_entries": 10,
+    "state_source_receiver_zero_entries": 160,
+    "states": [
+      {
+        "positive_late_sites": [
+          23,
+          24
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0
+          }
+        },
+        "state": "N25_heavy_20",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0
+          }
+        },
+        "state": "N25_heavy_21",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0
+          }
+        },
+        "state": "N25_heavy_22",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0
+          }
+        },
+        "state": "N25_heavy_23",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0
+          }
+        },
+        "state": "N25_heavy_24",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0
+          }
+        },
+        "state": "N25_heavy_25",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0
+          }
+        },
+        "state": "N25_heavy_26",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0
+          }
+        },
+        "state": "N25_heavy_27",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0
+          }
+        },
+        "state": "N25_light_20",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0
+          }
+        },
+        "state": "N25_light_21",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0
+          }
+        },
+        "state": "N25_light_22",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0
+          }
+        },
+        "state": "N25_light_23",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0
+          }
+        },
+        "state": "N25_light_24",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0
+          }
+        },
+        "state": "N25_light_25",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0
+          }
+        },
+        "state": "N25_light_26",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0
+          }
+        },
+        "state": "N25_light_27",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24,
+          25
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          }
+        },
+        "state": "N26_heavy_20",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24,
+          25
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          }
+        },
+        "state": "N26_heavy_21",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24,
+          25
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          }
+        },
+        "state": "N26_heavy_22",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24,
+          25
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          }
+        },
+        "state": "N26_heavy_23",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24,
+          25
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          }
+        },
+        "state": "N26_heavy_24",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24,
+          25
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          }
+        },
+        "state": "N26_heavy_25",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24,
+          25
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          }
+        },
+        "state": "N26_heavy_26",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24,
+          25
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          }
+        },
+        "state": "N26_heavy_27",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24,
+          25
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          }
+        },
+        "state": "N26_light_20",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24,
+          25
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          }
+        },
+        "state": "N26_light_21",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24,
+          25
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          }
+        },
+        "state": "N26_light_22",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24,
+          25
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          }
+        },
+        "state": "N26_light_23",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24,
+          25
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          }
+        },
+        "state": "N26_light_24",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24,
+          25
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          }
+        },
+        "state": "N26_light_25",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24,
+          25
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          }
+        },
+        "state": "N26_light_26",
+        "strictly_positive_interval_lower_bounds": true
+      },
+      {
+        "positive_late_sites": [
+          23,
+          24,
+          25
+        ],
+        "receiver_responses_from_late_sources": {
+          "11": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          },
+          "13": {
+            "23": 0,
+            "24": 0,
+            "25": 0
+          }
+        },
+        "state": "N26_light_27",
+        "strictly_positive_interval_lower_bounds": true
+      }
+    ]
+  },
+  "named_model_matches_raw_archive": true,
+  "named_model_sha256": "ebce0531bbfd58f0cec2d41a79c40bf2d2e3a182505a8c4f6d4b23016c6bfb29",
+  "old_source_materiality": {
+    "all_18_sources_have_strictly_positive_lower_weight_bound_in_all_34_states": true,
+    "archived_state_count": 34,
+    "physical_source_strengths_derived_from_dust_action": false,
+    "source_site_count": 18,
+    "source_sites": [
+      "v1",
+      "v2",
+      "v3",
+      "v4",
+      "v5",
+      "v6",
+      "v7",
+      "v8",
+      "v9",
+      "v10",
+      "v11",
+      "v12",
+      "v13",
+      "v14",
+      "v16",
+      "v18",
+      "v19",
+      "v21"
+    ]
+  },
+  "operator": "A=-I+layers(1,-9,16,-8); ordinary counting measure; A*phi=j",
+  "physical_checkpoints": {
+    "P3": "HOLD",
+    "P3_checkpoints": "NOT_RUN",
+    "pilot_radii": "NOT_RUN"
+  },
+  "prefix_extension_scope": "The solution identity and unreachable-source certificates survive the specified ordinal past prefix with fixed zero fields and unchanged induced base order; this audit does not claim to enumerate the 32 prefixes.",
+  "receiver_certificates": [
+    {
+      "background_n": 23,
+      "common_past_operator": "IDENTICAL",
+      "equal_receiver_targets_possible_with_same_common_past": false,
+      "exact_identity": "phi_r11-phi_r13 = -25*phi_6+phi_11-phi_13-j_r11+j_r13",
+      "fixed_old_fields": {
+        "11": 1,
+        "13": 1,
+        "6": 1
+      },
+      "fixed_receiver_sources": {
+        "11": 0,
+        "13": 0
+      },
+      "forced_receiver_difference": -25,
+      "receiver_row_11_minus_13": {
+        "11": 1,
+        "13": -1,
+        "6": -25
+      },
+      "required_receiver_difference": 0,
+      "scope": "Any identical source/history on the common past, independently of source-site count."
+    },
+    {
+      "background_n": 25,
+      "common_past_operator": "IDENTICAL",
+      "equal_receiver_targets_possible_with_same_common_past": false,
+      "exact_identity": "phi_r11-phi_r13 = -25*phi_6+phi_11-phi_13-j_r11+j_r13",
+      "fixed_old_fields": {
+        "11": 1,
+        "13": 1,
+        "6": 1
+      },
+      "fixed_receiver_sources": {
+        "11": 0,
+        "13": 0
+      },
+      "forced_receiver_difference": -25,
+      "receiver_row_11_minus_13": {
+        "11": 1,
+        "13": -1,
+        "6": -25
+      },
+      "required_receiver_difference": 0,
+      "scope": "Any identical source/history on the common past, independently of source-site count."
+    },
+    {
+      "background_n": 26,
+      "common_past_operator": "IDENTICAL",
+      "equal_receiver_targets_possible_with_same_common_past": false,
+      "exact_identity": "phi_r11-phi_r13 = -25*phi_6+phi_11-phi_13-j_r11+j_r13",
+      "fixed_old_fields": {
+        "11": 1,
+        "13": 1,
+        "6": 1
+      },
+      "fixed_receiver_sources": {
+        "11": 0,
+        "13": 0
+      },
+      "forced_receiver_difference": -25,
+      "receiver_row_11_minus_13": {
+        "11": 1,
+        "13": -1,
+        "6": -25
+      },
+      "required_receiver_difference": 0,
+      "scope": "Any identical source/history on the common past, independently of source-site count."
+    }
+  ],
+  "scalar_helper_material_source_status": "HOLD_MISSING_MATERIAL_RECORD",
+  "schema": "retarded_control_independent_audit_v1",
+  "scope": "Fixed scalar probe geometries; archived dust is positivity metadata, not an evolved solution.",
+  "stationary_archive_warning": {
+    "numeric_archived_density_used_for_commands": false,
+    "old_density_values_are_not_a_shared_retarded_history": true,
+    "positivity_marker_agrees_on_old_sites": true,
+    "states": [
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N25_heavy_20"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N25_heavy_21"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N25_heavy_22"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N25_heavy_23"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N25_heavy_24"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N25_heavy_25"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N25_heavy_26"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N25_heavy_27"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N25_light_20"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N25_light_21"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N25_light_22"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N25_light_23"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N25_light_24"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N25_light_25"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N25_light_26"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N25_light_27"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N26_heavy_20"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N26_heavy_21"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N26_heavy_22"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N26_heavy_23"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N26_heavy_24"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N26_heavy_25"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N26_heavy_26"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N26_heavy_27"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N26_light_20"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N26_light_21"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N26_light_22"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N26_light_23"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N26_light_24"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N26_light_25"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N26_light_26"
+      },
+      {
+        "old_density_intervals_disjoint_from_N23_same_mass": [
+          4,
+          5,
+          6,
+          16,
+          18,
+          19,
+          21
+        ],
+        "state": "N26_light_27"
+      }
+    ]
+  },
+  "strict_equal_receiver_target_contract": "FAIL_BY_EXACT_IDENTITY",
+  "target_diagnostics": {
+    "remove_only_phi_v11_target": {
+      "common_source": {
+        "augmented_rank": 7,
+        "free_parameters_if_solvable": 11,
+        "interpretation": "Diagnostic only; original target phi_v11=1 has been removed.",
+        "one_source_vector": {
+          "v1": "-1",
+          "v10": "0",
+          "v11": "672581/552",
+          "v12": "0",
+          "v13": "-14501/23",
+          "v14": "0",
+          "v16": "0",
+          "v18": "0",
+          "v19": "0",
+          "v2": "-103/69",
+          "v21": "0",
+          "v3": "-125797/1472",
+          "v4": "105905/736",
+          "v5": "0",
+          "v6": "315823/4416",
+          "v7": "0",
+          "v8": "0",
+          "v9": "0"
+        },
+        "rank": 7,
+        "released_phi_v11_all_six_geometries": [
+          "26",
+          "26",
+          "26",
+          "26",
+          "26",
+          "26"
+        ],
+        "solvable": true,
+        "source_bounds_or_sign_constraints": "NOT_IMPOSED; signed scalar test source"
+      },
+      "individual_geometries": [
+        {
+          "attachment": 11,
+          "background_n": 23,
+          "rank": 6,
+          "solvable": true
+        },
+        {
+          "attachment": 13,
+          "background_n": 23,
+          "rank": 6,
+          "solvable": true
+        },
+        {
+          "attachment": 11,
+          "background_n": 25,
+          "rank": 6,
+          "solvable": true
+        },
+        {
+          "attachment": 13,
+          "background_n": 25,
+          "rank": 6,
+          "solvable": true
+        },
+        {
+          "attachment": 11,
+          "background_n": 26,
+          "rank": 6,
+          "solvable": true
+        },
+        {
+          "attachment": 13,
+          "background_n": 26,
+          "rank": 6,
+          "solvable": true
+        }
+      ]
+    },
+    "strict": {
+      "common_source": {
+        "augmented_rank": 8,
+        "free_parameters_if_solvable": null,
+        "rank": 7,
+        "solvable": false
+      },
+      "individual_geometries": [
+        {
+          "attachment": 11,
+          "background_n": 23,
+          "rank": 7,
+          "solvable": true
+        },
+        {
+          "attachment": 13,
+          "background_n": 23,
+          "rank": 7,
+          "solvable": true
+        },
+        {
+          "attachment": 11,
+          "background_n": 25,
+          "rank": 7,
+          "solvable": true
+        },
+        {
+          "attachment": 13,
+          "background_n": 25,
+          "rank": 7,
+          "solvable": true
+        },
+        {
+          "attachment": 11,
+          "background_n": 26,
+          "rank": 7,
+          "solvable": true
+        },
+        {
+          "attachment": 13,
+          "background_n": 26,
+          "rank": 7,
+          "solvable": true
+        }
+      ]
+    }
+  }
+}
