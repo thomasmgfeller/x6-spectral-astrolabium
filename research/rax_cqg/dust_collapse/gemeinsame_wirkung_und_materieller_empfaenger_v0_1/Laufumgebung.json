@@ -1,0 +1,24 @@
+{
+  "study_date": "2026-12-08",
+  "user_timezone": "Europe/Zurich",
+  "python_tested": "3.12.16",
+  "implementation": "CPython",
+  "sympy_tested": "1.14.0",
+  "python_required": ">=3.10",
+  "dependencies_file": "requirements.txt",
+  "run": [
+    "python3",
+    "-B",
+    "alles_pruefen.py"
+  ],
+  "optimization_allowed": false,
+  "network_required_for_replay": false,
+  "external_paid_computation": "NONE",
+  "execution_scope": "Finite local symbolic, rational and canonical model checks; no P3 simulation.",
+  "build_order": [
+    "python3 -B build_report.py",
+    "python3 -B alles_pruefen.py --write-summary",
+    "python3 -B paket_bauen.py"
+  ],
+  "package_time_meaning": "Deterministic ZIP metadata, not scientific preregistration."
+}

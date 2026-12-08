@@ -1,0 +1,149 @@
+{
+  "status": "PASS",
+  "scope": "Existing apparatus audit; no new physical coupling",
+  "provenance": {
+    "commit": "6989647968c1ba7aa244e3f6a40b1adf58f6e8c6",
+    "original_files_verified": 30
+  },
+  "canonical_scalar_apparatus": {
+    "baseline_position_covariance": {
+      "11": {
+        "det_twice_covariance": 1,
+        "rank": 11
+      },
+      "15": {
+        "det_twice_covariance": 1,
+        "rank": 15
+      }
+    },
+    "developed_field_pairs": 15,
+    "direct_record_row": {
+      "15": -8,
+      "16": 1,
+      "17": 1,
+      "18": 1,
+      "A": -1,
+      "D": 1
+    },
+    "direct_source_transfer": "-1",
+    "force_transfer_by_lambda": {
+      "0": "0",
+      "1": "-1",
+      "1/2": "-1/2",
+      "2": "-2"
+    },
+    "identity_A_G_both_sides_entries": 450,
+    "independent_checks": {
+      "archived_inner_entries": 121,
+      "causality_and_storage": "PASS",
+      "cdf_values": 24,
+      "checked_not_in_causal_future": 141,
+      "endpoint_minor": "1/4",
+      "field_transfer_entries": 225,
+      "no_material_marker": "NO_READOUT",
+      "receiver_chain_sum": {
+        "15": -8,
+        "16": 1,
+        "17": 1,
+        "18": 1
+      },
+      "relabel_checks": 171
+    },
+    "native_dust_derivation": "NOT_ESTABLISHED",
+    "operator": "A=-I+L; L uses open interval coefficients 1,-9,16,-8",
+    "past_four_pairs_covariance_rank_bound": 8,
+    "receiver": 18,
+    "reference_registers_matched": [
+      "Ergebnisse.json",
+      "Feldkraft.json",
+      "Gegenrechnung.json"
+    ],
+    "source": 16,
+    "total_canonical_pairs": 17,
+    "transfer_identity": "G=A^-1=-F; F=(I-L)^-1"
+  },
+  "material_clock_apparatus": {
+    "action": {
+      "exact_partial_derivatives": 176,
+      "exact_reductions": 4
+    },
+    "coarse_error_each": "3/10000000000",
+    "coupling_off_same_receiver_and_stored_observations": true,
+    "direct_link_variant_checks": 12,
+    "known_density_source_arms": [
+      "-1/1000000",
+      "0",
+      "1/1000000"
+    ],
+    "overloaded_null_classified_as": [
+      "1/1000000",
+      "-1/1000000"
+    ],
+    "reference_register_matched": "Kontrollen.json",
+    "scalar_source_is_density_source": false,
+    "single_channel_overload": "1/100000000000",
+    "unit_gain_no_compensation_sender_D": [
+      "-325352333375440463168229685775519/50000000000000000000000000000000",
+      "-130136844438340545813799928657259/20000000000000000000000000000000"
+    ]
+  },
+  "full_device_variation_and_null_transfer": {
+    "device_action": "sum kappa*w*(DeltaX-g*DeltaY)^2 + delta*w*DeltaY^2 - 2*(pu*Zu+ph*Zh+pt*B)",
+    "record_solutions": {
+      "A": "g*(s - u) + pu/(kappa*wz)",
+      "Xu": "g*(t - u) + pu*(1/wz + 1/wr)/kappa",
+      "Xh": "g*(-h + t) + ph/(kappa*wr)",
+      "Zu": "g*(t - u) + pu*(1/wz + 1/wr + 1/wk)/kappa",
+      "Zh": "g*(-h + t) + ph*(1/wr + 1/wk)/kappa",
+      "B": "k - t + pt/(kappa*wk)"
+    },
+    "six_free_device_equations": {
+      "A": "-2*kappa*(-A*wr - A*wz + Xu*wr + g*s*wr + g*s*wz - g*t*wr - g*u*wz)",
+      "Xu": "2*kappa*(-A*wr + Xu*wk + Xu*wr - Zu*wk + g*s*wr - g*t*wr)",
+      "Xh": "-2*kappa*(-Xh*wk - Xh*wr + Zh*wk - g*h*wr + g*t*wr)",
+      "Zu": "-2*(Xu*kappa*wk - Zu*kappa*wk + pu)",
+      "Zh": "-2*(Xh*kappa*wk - Zh*kappa*wk + ph)",
+      "B": "2*(B*kappa*wk - k*kappa*wk + kappa*t*wk - pt)"
+    },
+    "density_equation_increments": {
+      "wz": "(delta*kappa*s**2*wz**2 - 2*delta*kappa*s*u*wz**2 + delta*kappa*u**2*wz**2 + pu**2)/(kappa*wz**2)",
+      "wr": "(delta*h**2*kappa*wr**2 - 2*delta*h*kappa*t*wr**2 + delta*kappa*s**2*wr**2 - 2*delta*kappa*s*t*wr**2 + 2*delta*kappa*t**2*wr**2 + ph**2 + pu**2)/(kappa*wr**2)",
+      "wk": "(delta*k**2*kappa*wk**2 - 2*delta*k*kappa*t*wk**2 + delta*kappa*t**2*wk**2 + ph**2 + pt**2 + pu**2)/(kappa*wk**2)"
+    },
+    "clock_equation_increments_G_minus_half_gradient": {
+      "u": "delta*s*wz - delta*u*wz - g*pu",
+      "s": "-delta*(s*wr + s*wz - t*wr - u*wz)",
+      "h": "-delta*h*wr + delta*t*wr - g*ph",
+      "t": "delta*h*wr + delta*k*wk + delta*s*wr - delta*t*wk - 2*delta*t*wr + g*ph + g*pu - pt",
+      "k": "-delta*k*wk + delta*t*wk + pt"
+    },
+    "eliminated_device_action": "(delta*h**2*kappa*wk*wr**2*wz - 2*delta*h*kappa*t*wk*wr**2*wz + delta*k**2*kappa*wk**2*wr*wz - 2*delta*k*kappa*t*wk**2*wr*wz + delta*kappa*s**2*wk*wr**2*wz + delta*kappa*s**2*wk*wr*wz**2 - 2*delta*kappa*s*t*wk*wr**2*wz - 2*delta*kappa*s*u*wk*wr*wz**2 + delta*kappa*t**2*wk**2*wr*wz + 2*delta*kappa*t**2*wk*wr**2*wz + delta*kappa*u**2*wk*wr*wz**2 + 2*g*h*kappa*ph*wk*wr*wz - 2*g*kappa*ph*t*wk*wr*wz - 2*g*kappa*pu*t*wk*wr*wz + 2*g*kappa*pu*u*wk*wr*wz - 2*k*kappa*pt*wk*wr*wz + 2*kappa*pt*t*wk*wr*wz - ph**2*wk*wz - ph**2*wr*wz - pt**2*wr*wz - pu**2*wk*wr - pu**2*wk*wz - pu**2*wr*wz)/(kappa*wk*wr*wz)",
+    "original_boundary_status": {
+      "w7": "fixed, so its nonzero derivative was not an old free equation",
+      "Y7": "fixed normalization clock in the reconstructed device family",
+      "terminal_momenta": "specified source-independent boundary loads"
+    },
+    "checks": {
+      "device_equations": 6,
+      "explicit_density_derivatives": 3,
+      "eliminated_action_identity": 1,
+      "all_clock_weight_envelope_derivatives": 8,
+      "unloaded_backreaction_zero": 8,
+      "mixed_scalar_device_derivatives_zero": 14,
+      "record_scalar_source_derivatives_zero": 6,
+      "three_scalar_arms_same_material_record": true
+    },
+    "null_transfer_scope": "Fixed matter/device preparation and fixed geometry; same matter solution branch; zero matter-scalar coupling. Changing an independent dust source is a different experiment.",
+    "empty_site_density_obstruction": {
+      "D15": "8*u**2 + 94*u + 284",
+      "D15_completed_square": "8*(u+47/8)^2+63/8",
+      "D17": "(h + 5)**2 + 19",
+      "both_strictly_positive": true
+    },
+    "missing_hypothesis": "A specified matter-scalar interaction/generator with all reciprocal field, clock, weight, and apparatus equations, together with one source-independent material initial preparation."
+  },
+  "physical_scalar_to_native_matter_transfer": "NOT_DERIVED",
+  "P3": "HOLD",
+  "P3_checkpoints": "60 NOT_RUN",
+  "pilot_radii": "8 NOT_RUN"
+}
