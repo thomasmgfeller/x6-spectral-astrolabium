@@ -1,5 +1,7 @@
 # X6 Spectral Astrolabium
 
+**CST-DUST · Can an early birth inform the preparation source?** All 32 early birth outcomes preserve the old free dust equations under the declared fixed preparation. All 672 scalar controls with a known continuation are feasible; all 224 sets of commands determined solely from the early prefix fail when the continuation is unknown. A restricted signature reader identifies the initial code with abstention in 19/96 of the reference runs. [Report, exact certificates and offline reproduction](research/rax_cqg/dust_collapse/fruehe_geburt_und_quellinformation_v0_1/)
+
 **CST-DUST · Does the early code change classical growth from N23?** All three codes give identical weights to the three target orders under the tested Rideout–Sorkin growth rules. The N25 order predicted from N26 matches all 190 archived relations. [Report, exact weights and offline reproduction](research/rax_cqg/dust_collapse/wachstum_ab_n23_und_n25_kontrolle_v0_1/)
 
 **CST-DUST · Can an early order code select the later dust geometry?** Three six-event prefixes encode a value that all 18 preparation sites can read. The tested interval action leaves the continuation undetermined. An externally fixed one-to-one assignment requires ten informed sites on each extended model. [Study, data and offline reproduction](research/rax_cqg/dust_collapse/anfangscode_und_spaetere_staubordnung_v0_1/) · [Initial valence study](research/rax_cqg/dust_collapse/modulo_3_anfangsvalenz_v0_1/)
