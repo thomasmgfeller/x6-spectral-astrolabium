@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Vollständige reduzierte native Verklebung: 26 freie Gleichungen, 64 geprüfte Fälle, 32 reine BD-Ausschlüsse und 32 uniforme Archivzertifikate.">
+<meta name="source-readme-sha256" content="db9dd2416174fccc7333c4be34944d0c4da5d10e5854ce325a15895471f5d74f">
+<title>CST-DUST: Reduzierte native Verklebung</title><style>
+:root { color-scheme: light; --ink:#193138; --muted:#52666c; --line:#d9e2e4;
+  --paper:#fff; --wash:#f1f5f5; --teal:#176d73; --navy:#173b45; --amber:#946218;
+  --red:#8e353b; --green:#276845; }
+* { box-sizing:border-box; }
+html { scroll-behavior:auto; }
+body { margin:0; background:var(--wash); color:var(--ink);
+  font:18px/1.68 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  text-rendering:optimizeLegibility; }
+.page { max-width:1120px; margin:0 auto; padding:28px 36px 44px; }
+.skip { position:absolute; left:12px; top:-100px; padding:8px 14px; background:#fff;
+  border:2px solid var(--teal); z-index:10; }
+.skip:focus { top:12px; }
+a { color:#095c76; text-decoration-thickness:1px; text-underline-offset:3px;
+  overflow-wrap:anywhere; }
+a:focus-visible { outline:3px solid #d19a31; outline-offset:4px; border-radius:2px; }
+.masthead { background:var(--navy); color:#fff; border-radius:18px 18px 0 0;
+  padding:34px 38px 28px; }
+.eyebrow { margin:0 0 12px; font-size:13px; font-weight:700; letter-spacing:.12em;
+  text-transform:uppercase; color:#b8dbde; }
+h1 { margin:0; font-size:clamp(27px,4.5vw,43px); line-height:1.19; font-weight:720;
+  letter-spacing:-.02em; max-width:24ch; }
+.edition { margin:18px 0 0; color:#d6e4e7; font-size:16px; }
+.status { display:grid; grid-template-columns:1fr 1.65fr .75fr; gap:1px;
+  background:var(--line); border:1px solid var(--line); border-top:0; }
+.status-card { margin:0; min-width:0; background:#fff; padding:17px 20px; }
+.status-label { display:block; color:var(--muted); font-size:13px; font-weight:650;
+  letter-spacing:.015em; margin-bottom:5px; }
+.status-value { display:block; font-weight:760; font-size:20px; line-height:1.3; }
+.pass { color:var(--green); } .excluded { color:var(--red); } .hold { color:var(--amber); }
+.status-code { display:block; margin-top:5px; font:12px/1.5 ui-monospace,SFMono-Regular,
+  Consolas,monospace; overflow-wrap:anywhere; color:var(--muted); }
+.condition { margin:0; padding:17px 25px; background:#fff7e8; border:1px solid var(--line);
+  border-top:0; color:#6f4b15; font-size:16px; line-height:1.6; }
+.contents { margin:0; border:1px solid var(--line); border-top:0;
+  background:#f8fbfb; padding:20px 30px; }
+.contents-title { margin:0 0 8px; font-size:14px; font-weight:750; color:var(--muted); }
+.contents ol { margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr;
+  column-gap:28px; row-gap:5px; list-style:none; }
+.contents a { display:block; padding:4px 0; font-size:15px; line-height:1.5;
+  text-decoration:none; }
+.contents a:hover { text-decoration:underline; }
+main { background:var(--paper); border:1px solid var(--line); border-top:0;
+  border-radius:0 0 18px 18px; padding:24px 38px 34px; }
+article { max-width:88ch; margin:auto; }
+.intro { font-size:19px; }
+.intro p:first-child { margin-top:0; }
+section { min-width:0; margin-top:36px; padding-top:12px; border-top:1px solid var(--line); }
+h2 { font-size:26px; line-height:1.28; margin:9px 0 18px; letter-spacing:-.015em;
+  color:var(--navy); scroll-margin-top:18px; }
+h3 { font-size:21px; line-height:1.35; margin:27px 0 12px; color:var(--navy); }
+p { margin:0 0 18px; overflow-wrap:anywhere; }
+strong { font-weight:720; }
+ul { padding-left:1.35em; margin:0 0 24px; }
+li { margin:8px 0; }
+code { font:0.86em/1.55 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  background:#eff3f4; border-radius:4px; padding:.11em .28em; overflow-wrap:anywhere; }
+pre { background:#18343c; color:#f0f7f8; padding:18px 22px; border-radius:8px;
+  overflow:auto; font-size:16px; margin:23px 0; }
+pre code { background:transparent; padding:0; border:0; color:inherit; white-space:pre; }
+.table-wrap:focus-visible { outline:3px solid #d19a31; outline-offset:4px; }
+.table-wrap { width:100%; margin:25px 0; overflow-x:auto;
+  border:1px solid var(--line); border-radius:9px; }
+table.wide { min-width:860px; }
+table { width:100%; border-collapse:collapse; font-size:15.5px; line-height:1.52; }
+thead { background:#eaf1f2; }
+th { text-align:left; color:var(--navy); font-weight:730; }
+th,td { padding:12px 14px; border-bottom:1px solid var(--line); vertical-align:top;
+  overflow-wrap:anywhere; }
+tbody tr:nth-child(even) { background:#f8fafb; }
+tbody tr:last-child td { border-bottom:0; }
+.right { text-align:right; } .center { text-align:center; }
+.sources li { margin:13px 0; }
+.sources a::after { content:attr(href); display:block; color:var(--muted);
+  font-size:13px; line-height:1.5; font-weight:400; margin:3px 0 8px;
+  overflow-wrap:anywhere; word-break:break-word; }
+.footer { text-align:center; color:var(--muted); font-size:13px; margin:20px 0 0; }
+@media(max-width:760px) {
+  body { font-size:17px; } .page { padding:10px 10px 28px; }
+  .masthead { padding:26px 23px; } main { padding:23px 22px 28px; }
+  .contents { padding:18px 22px; } .contents ol { grid-template-columns:1fr; }
+  .status { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .status-card:last-child { grid-column:1/-1; }
+  .status-card { padding:13px 17px; } .status-value { font-size:18px; }
+  h2 { font-size:24px; } .intro { font-size:18px; }
+  table { font-size:14.5px; min-width:530px; } th,td { padding:10px 11px; }
+}
+@media print {
+  @page { size:A4; margin:17mm 15mm; }
+  body { background:#fff; font-size:10.5pt; line-height:1.5; color:#14272b; }
+  .page { max-width:none; margin:0; padding:0; }
+  .masthead { background:#fff; color:#193138; padding:0 0 14pt; border-radius:0;
+    border-bottom:2pt solid #173b45; }
+  .eyebrow,.edition { color:#52666c; } h1 { font-size:25pt; max-width:none; }
+  .status { margin:10pt 0; } .status-card { padding:9pt; }
+  .status-value { font-size:13pt; } .status-label { font-size:9pt; }
+  .status-code { font-size:8pt; } .contents { display:none; }
+  main { border:0; padding:4pt 0 0; } article { max-width:none; }
+  .intro { font-size:11pt; } section { margin-top:19pt; padding-top:8pt; }
+  h2 { font-size:16pt; break-after:avoid; } h3 { break-after:avoid; }
+  p,li { orphans:3; widows:3; } .table-wrap { overflow:visible; border-radius:0;
+    margin:14pt 0; break-inside:avoid; }
+  table, table.wide { min-width:0; font-size:9pt; line-height:1.4; } th,td { padding:6pt; }
+  thead { display:table-header-group; } tr { break-inside:avoid; }
+  pre { white-space:pre-wrap; background:#eff3f4; color:#193138; font-size:10pt; }
+  .sources a::after { font-size:8pt; } .skip { display:none; }
+}
+</style></head>
+<body><a class="skip" href="#bericht">Zum vollständigen Bericht</a><div class="page">
+<header class="masthead"><p class="eyebrow">X6 · CST-DUST · Vollständige stationäre Gleichungen</p>
+<h1>CST-DUST: Reduzierte native Verklebung</h1>
+<p class="edition">8. Dezember 2026 · Exakte Algebra und rationale Intervallzertifikate</p></header>
+<div class="status" role="group" aria-label="Reiner Kern, Archivmodell und physikalischer Status">
+<p class="status-card"><span class="status-label">Reiner geometrischer BD-Kern</span><span class="status-value excluded">32 / 32 ausgeschlossen</span><span class="status-code">Striktes Gegenzeugnis auf den gesamten untersuchten Boxen.</span></p>
+<p class="status-card"><span class="status-label">Dokumentierter modifizierter Paarkern</span><span class="status-value pass">32 / 32 uniform zertifiziert</span><span class="status-code">Reduzierte Existenz für alle gehaltenen Parameter. In 9 Fällen Eindeutigkeit auf der ganzen alten Projektionsbox.</span></p>
+<p class="status-card"><span class="status-label">Physikalischer P3-Test</span><span class="status-value hold">HOLD</span><span class="status-code">8 Pilotradien und 60 Prüfpunkte NOT_RUN.</span></p></div>
+<p class="condition">Die Zertifikate gelten für die ausdrücklich benannte Wirkungsfassung. Eine physikalische Auswahl des modifizierten Kerns, gemeinsame vollständige Anfangsdaten und physikalische Randimpulse sind damit nicht hergeleitet. Bei 23 Fällen bleibt die reduzierte Eindeutigkeit auf das kompatible Urbild der ursprünglichen Vollbox begrenzt.</p>
+<nav class="contents" aria-label="Inhaltsverzeichnis"><p class="contents-title">Inhalt</p><ol><li><a href="#1-ergebnisubersicht">1. Ergebnisübersicht</a></li>
+<li><a href="#2-quellen-arbeitsplan-und-endlicher-umfang">2. Quellen, Arbeitsplan und endlicher Umfang</a></li>
+<li><a href="#3-vollstandige-wirkung-und-alte-kernvarianten">3. Vollständige Wirkung und alte Kernvarianten</a></li>
+<li><a href="#4-freie-variablen-gehaltene-werte-und-neue-elimination">4. Freie Variablen, gehaltene Werte und neue Elimination</a></li>
+<li><a href="#5-samtliche-26-reduzierten-gleichungen">5. Sämtliche 26 reduzierten Gleichungen</a></li>
+<li><a href="#6-vollstandige-jacobi-matrix-und-tatsachliches-schur-komplement">6. Vollständige Jacobi-Matrix und tatsächliches Schur-Komplement</a></li>
+<li><a href="#7-strikter-ausschluss-aller-32-reinen-bd-archivboxen">7. Strikter Ausschluss aller 32 reinen BD-Archivboxen</a></li>
+<li><a href="#8-herkunft-und-tatsachliche-reproduktion-der-32-vollzertifikate">8. Herkunft und tatsächliche Reproduktion der 32 Vollzertifikate</a></li>
+<li><a href="#9-warum-die-zertifikate-uniform-uber-gehaltene-intervalle-gelten">9. Warum die Zertifikate uniform über gehaltene Intervalle gelten</a></li>
+<li><a href="#10-reduzierte-existenz-eindeutigkeitsbereiche-und-regularitat">10. Reduzierte Existenz, Eindeutigkeitsbereiche und Regularität</a></li>
+<li><a href="#11-welche-gehaltenen-randwerte-sind-tatsachlich-festgelegt">11. Welche gehaltenen Randwerte sind tatsächlich festgelegt?</a></li>
+<li><a href="#12-gemeinsamer-randkragen-und-kausale-anfangsdaten">12. Gemeinsamer Randkragen und kausale Anfangsdaten</a></li>
+<li><a href="#13-reproduktion-unabhangige-prufungen-und-dateien">13. Reproduktion, unabhängige Prüfungen und Dateien</a></li>
+<li><a href="#14-wissenschaftlicher-stand-und-begrenzter-anschluss">14. Wissenschaftlicher Stand und begrenzter Anschluss</a></li></ol></nav>
+<main id="bericht"><article><div class="intro">
+<p><strong>Der begrenzte Anschlussauftrag ist ausgeführt.</strong> Für N25 und N26 sind unter beiden alten Kernvarianten alle 26 verbleibenden freien Gleichungen und ihre vollständigen 26×26-Jacobi-Matrizen hergeleitet. Die 32 ursprünglichen Archivboxen sind unter beiden Kernen geprüft, insgesamt 64 Fälle.</p>
+<p><strong>Die beiden Wirkungsverträge führen zu unterschiedlichen Ergebnissen:</strong> Alle 32 Archivboxen sind für den reinen geometrischen BD-Kern ausgeschlossen. Für den dokumentierten modifizierten Paarkern bestehen alle 32 ursprünglichen vollständigen Existenz- und Eindeutigkeitszertifikate, uniform über die gehaltenen Randparameterintervalle. Ihre Übertragung auf die reduzierte Aufgabe ist genau abgegrenzt. Bei neun Fällen lässt sich die reduzierte Eindeutigkeit zusätzlich auf der gesamten aktuellen alten Projektionsbox nachweisen.</p>
+<p>Diese Bilanz begründet keine physikalische Auswahl des modifizierten Kerns. <strong>P3 bleibt HOLD; acht Pilotradien und 60 Prüfpunkte bleiben NOT_RUN.</strong></p>
+</div>
+<section aria-labelledby="1-ergebnisubersicht">
+<h2 id="1-ergebnisubersicht">1. Ergebnisübersicht</h2>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 1. Ergebnisübersicht"><table><thead><tr>
+<th scope="col">Gegenstand</th>
+<th scope="col">Ergebnis</th>
+<th scope="col">Geltungsbereich</th>
+</tr></thead><tbody>
+<tr>
+<td>Reduzierte freie Gleichungen</td>
+<td>104 exakte Gleichungen</td>
+<td>26 je N25/N26 und alter Kernfassung</td>
+</tr>
+<tr>
+<td>Vollständige reduzierte Jacobi-Matrizen</td>
+<td>2.704 symbolische Einträge geprüft</td>
+<td>Vier Matrizen mit je 26×26 Einträgen; Schur-Komplement und Kettenregel</td>
+</tr>
+<tr>
+<td>Reiner geometrischer Kern <code>pure_BD</code></td>
+<td>32 von 32 Archivboxen ausgeschlossen</td>
+<td>Striktes Gegenzeugnis in der freien Gewichtszeile w21; keine Aussage über andere Boxen</td>
+</tr>
+<tr>
+<td>Modifizierter Kern <code>archived_pairs</code></td>
+<td>32 vollständige uniforme Zertifikate reproduziert</td>
+<td>Für jedes gehaltene Parameter-Tupel genau eine Lösung in der jeweiligen ursprünglichen Vollbox</td>
+</tr>
+<tr>
+<td>Reduzierte Existenz</td>
+<td>32 von 32 Fällen zertifiziert</td>
+<td>Projektion der vollständigen Lösung auf die jeweilige aktuelle alte Archivbox</td>
+</tr>
+<tr>
+<td>Reduzierte Eindeutigkeit auf der ganzen aktuellen alten Projektion</td>
+<td>9 Fälle zertifiziert</td>
+<td>Zusätzlich bestätigte Einschließung des eliminierten neuen Blocks in die ursprüngliche neue Vollbox</td>
+</tr>
+<tr>
+<td>Übrige reduzierte Eindeutigkeitsbereiche</td>
+<td>23 kompatible Bereiche</td>
+<td>Eindeutigkeit bei Hebung in die ursprüngliche Vollbox; keine nachgewiesene Mehrdeutigkeit außerhalb dieses Bereichs</td>
+</tr>
+<tr>
+<td>Reduzierte Regularität</td>
+<td>Alle 32 zertifizierten Lösungen regulär</td>
+<td>Bei neun Fällen sogar die ganze aktuelle alte Projektionsbox, jeweils mit ihren gehaltenen Parametern</td>
+</tr>
+<tr>
+<td>Gemeinsamer alter Randkragen</td>
+<td>Je 16 Fälle teilen exakt dieselben gehaltenen Intervalle</td>
+<td>Getrennt für heavy und light; frühe und späte Randdaten</td>
+</tr>
+<tr>
+<td>Physikalische Anfangspräparation und Randimpuls</td>
+<td>Nicht hergeleitet</td>
+<td>Die mathematischen Randwertsätze ersetzen keinen physikalischen Anfangswertvertrag</td>
+</tr>
+</tbody></table></div>
+<p>Die reinen BD-Ausschlüsse und die positiven Zertifikate des modifizierten Kerns werden getrennt geführt. Null enthaltende Residuenintervalle allein werden weiterhin nicht als Existenzbeweis gewertet.</p>
+</section>
+<section aria-labelledby="2-quellen-arbeitsplan-und-endlicher-umfang">
+<h2 id="2-quellen-arbeitsplan-und-endlicher-umfang">2. Quellen, Arbeitsplan und endlicher Umfang</h2>
+<p>Ausgangsstand ist <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/463">PR #463</a>, Commit <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/5edbfaad828886c1a181a6f34ce89f82b4d56d83">5edbfaad828886c1a181a6f34ce89f82b4d56d83</a>. Der vorherige <a href="quellen/Anschlussvertrag_vorher.md">Anschlussvertrag</a> und die benötigten Eingaben sind unverändert kopiert. Die Quellenregister enthalten vollständige Repository-Pfade, Bytezahlen, SHA-256- und Git-Blob-Prüfsummen.</p>
+<p>Der <a href="Pruefplan.md">Prüfplan</a> entstand nach der ersten parallelen Quellensichtung. Sein Zeitpunkt ist ausdrücklich dokumentiert; es wird keine blinde oder externe Präregistrierung behauptet. Drei Rollen bearbeiten die vollständige symbolische Reduktion, die rationale Fallprüfung und die Herkunft der Randwerte sowie früheren Zertifikate. Die neuen wissenschaftlichen Implementierungen importieren einander nicht. Eine gesonderte Integration vergleicht ihre Register und prüft die zusätzliche Bildinklusion.</p>
+<p>Untersucht werden ausschließlich N25/N26, heavy/light und die ursprünglichen Exponenten m=20,...,27 unter <code>pure_BD</code> und <code>archived_pairs</code>. Die Terminaldaten bleiben <code>τ=2</code> in Rohkoordinaten und <code>W=2^(−m)</code>. Es gibt keine neue Nullstellensuche, keine neuen Zentren, keine neuen Terminalzahlen und keine Unterteilung oder Erweiterung der Archivboxen. Die fünf bereits archivierten Bildschnitte in neun Fällen werden exakt reproduziert; sie sind keine in diesem Lauf neu gewählten Verfeinerungen.</p>
+</section>
+<section aria-labelledby="3-vollstandige-wirkung-und-alte-kernvarianten">
+<h2 id="3-vollstandige-wirkung-und-alte-kernvarianten">3. Vollständige Wirkung und alte Kernvarianten</h2>
+<p>Für die native Skala a&gt;0 setzen wir <code>T=s·y</code> mit <code>s²=2/(19a)</code>. Die einheitlich skalierte Wirkung lautet:</p>
+<pre><code class="language-text">Q = −38 S(s·y,w)
+  = 19 Σ_j w_j + Σ_(i≺j) κ_ij w_j (y_j−y_i)².</code></pre>
+<p>Konstante, von den variierten Staubvariablen unabhängige Beiträge beeinflussen die hier untersuchten Gleichungen nicht. Die vollständigen Paarbeiträge einschließlich der gehaltenen Randwerte bleiben erhalten. Insbesondere wird eine alte Uhrgleichung nicht weggelassen, weil ihr eigenes Gewicht null ist.</p>
+<p>Der geometrische 4D-BD-Kern verwendet für offene Intervalle mit 0,1,2,3 inneren Ereignissen die Koeffizienten <code>1,−9,16,−8</code>, danach null. Der archivierte Paarkern enthält zusätzlich genau sechs alte Änderungen:</p>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 3. Vollständige Wirkung und alte Kernvarianten"><table><thead><tr>
+<th scope="col">Altes Paar</th>
+<th scope="col" class="right"><code>pure_BD</code></th>
+<th scope="col" class="right"><code>archived_pairs</code></th>
+</tr></thead><tbody>
+<tr>
+<td>15→16</td>
+<td class="right">1</td>
+<td class="right">1−10^(−11)</td>
+</tr>
+<tr>
+<td>16→18</td>
+<td class="right">1</td>
+<td class="right">1−10^(−11)</td>
+</tr>
+<tr>
+<td>17→18</td>
+<td class="right">1</td>
+<td class="right">1−10^(−11)</td>
+</tr>
+<tr>
+<td>18→7</td>
+<td class="right">1</td>
+<td class="right">1−10^(−11)</td>
+</tr>
+<tr>
+<td>22→7</td>
+<td class="right">1</td>
+<td class="right">−81/8</td>
+</tr>
+<tr>
+<td>22→21</td>
+<td class="right">1</td>
+<td class="right">101</td>
+</tr>
+</tbody></table></div>
+<p>Mit der Menge D_dev der ersten vier Paare ergibt sich die vollständige alte Wirkungsdifferenz:</p>
+<pre><code class="language-text">Q_O,archived − Q_O,pure
+  = −10^(−11) Σ_(i,j)∈D_dev w_j (y_j−y_i)²
+    +100 w21 (y21−y22)² − (89/8) w7 (y7−y22)².</code></pre>
+<p>Die neuen Erweiterungsbeiträge stimmen für beide Varianten überein. Das identifiziert weder ihre alten freien Gleichungen noch ihre stationären Lösungen. Der frühere Befund <code>FAIL_GEOMETRIC_KERNEL_IDENTIFICATION</code> bleibt erhalten.</p>
+</section>
+<section aria-labelledby="4-freie-variablen-gehaltene-werte-und-neue-elimination">
+<h2 id="4-freie-variablen-gehaltene-werte-und-neue-elimination">4. Freie Variablen, gehaltene Werte und neue Elimination</h2>
+<p>Der verbleibende freie Vektor ist fest angeordnet:</p>
+<pre><code class="language-text">z = (y4,y5,y6,y11,y12,y13,y14,y15,y16,y17,y18,y19,y20,y21,y22,
+     w4,w5,w6,w11,w12,w13,w14,w16,w18,w19,w21).</code></pre>
+<p>Das sind 15 alte Uhren und elf alte Gewichte. Die Nullgewichte an 15,17,20,22 bleiben feste Stratumdaten; ihre Uhren bleiben frei. Alte gehaltene Uhren liegen an 0,1,2,3,7,8,9,10. Alle 161 alten strikten Ordnungsrelationen bleiben Bestandteil der zulässigen Domäne.</p>
+<p>N25 besitzt ein freies neues Uhr-Gewicht-Paar, N26 zwei. Die beiden inneren N26-Ereignisse sind unvergleichbar. Sie werden vor der Variation nicht zu einer einzigen Variablen zusammengezogen. Ihre Gleichheit folgt erst aus der eindeutigen bedingten Lösung.</p>
+<p>Für die aus der Originalordnung bestimmten neuen Koeffizienten c_i und terminalen Koeffizienten d_i gilt mit ν=1 beziehungsweise ν=2:</p>
+<pre><code class="language-text">B = Σ_i c_i y_i,       C = Σ_i c_i y_i²,       Σ_i c_i = 18,
+D = B² − 18(C+19),     g = √D,
+r = (B+g)/18,         u = W(τ−r)/g,
+R_N(τ) = Σ_i d_i(τ−y_i)².</code></pre>
+<p>Zulässig sind ausschließlich die bereits bewiesenen Bedingungen <code>a&gt;0</code>, <code>W&gt;0</code>, die alte strikte Ordnung, <code>D&gt;0</code> und <code>L&lt;r&lt;τ</code>, mit <code>L=max(y4,y5,y6,y21)</code>. Alle aktuellen Archivboxen erfüllen diese Bedingungen uniform. Die ursprüngliche vollständige innere Lösung ist <code>(r,u)</code> beziehungsweise zweimal <code>(r,u)</code>.</p>
+<p>Die reduzierte vollständige Wirkung lautet:</p>
+<pre><code class="language-text">Q_eff,N,v = Q_O,v + W [19 + R_N(τ) + ν(τ−r)²].</code></pre>
+<p>Die Parameter τ und y7 sind getrennte gehaltene Plätze. Ihr gleicher Archivwert 2 begründet keine gemeinsame freie Variation.</p>
+</section>
+<section aria-labelledby="5-samtliche-26-reduzierten-gleichungen">
+<h2 id="5-samtliche-26-reduzierten-gleichungen">5. Sämtliche 26 reduzierten Gleichungen</h2>
+<p>Wir verwenden <code>F=∇_z Q_eff</code>. Für jede freie alte Uhr i gilt:</p>
+<pre><code class="language-text">F_yi = 2 [ w_i Σ_(h≺i) κ_hi(y_i−y_h)
+           − Σ_(i≺j) κ_ij w_j(y_j−y_i)
+           + νu c_i(y_i−r) + Wd_i(y_i−τ) ].</code></pre>
+<p>Für jedes freie alte Gewicht j gilt unverändert:</p>
+<pre><code class="language-text">F_wj = 19 + Σ_(i≺j) κ_ij(y_j−y_i)².</code></pre>
+<p>Die Summen in den alten Beiträgen laufen über O={0,...,22}. Die neue reduzierte Wirkung hängt von keinem alten Gewicht ab. Deshalb kann die Elimination keine alte freie Gewichtsgleichung verändern oder reparieren.</p>
+<p>Das <a href="audit_theorie/Theorieregister.json">Theorieregister</a> enthält alle 104 Einzelgleichungen der vier Familien ausgeschrieben. Die <a href="audit_theorie/HERLEITUNG.md">Herleitung</a> und der ausführbare Prüfer vergleichen sie mit den vollständigen ursprünglichen Wirkungen; es handelt sich nicht nur um eine nachträglich angesetzte reduzierte Formel.</p>
+</section>
+<section aria-labelledby="6-vollstandige-jacobi-matrix-und-tatsachliches-schur-komplement">
+<h2 id="6-vollstandige-jacobi-matrix-und-tatsachliches-schur-komplement">6. Vollständige Jacobi-Matrix und tatsächliches Schur-Komplement</h2>
+<p>Die vollständige reduzierte Matrix hat die Blöcke <code>J_yy=M+H</code>, <code>J_yw=N</code>, <code>J_wy=Nᵀ</code>, <code>J_ww=0</code>. M und N stammen aus der vollständigen alten Wirkung. Die Eliminationskorrektur H betrifft ausschließlich den Uhr-Uhr-Block.</p>
+<p>Mit <code>q_i=c_i(r−y_i)</code> lautet sie:</p>
+<pre><code class="language-text">H_ij = 2(Wd_i+νu c_i) δ_ij
+       − (2νu/g)(c_i q_j+c_j q_i)
+       + [2ν(W+18u)/g²] q_i q_j.</code></pre>
+<p>Die letzten beiden Terme sind wesentlich. Die bloße Übernahme des alten Hauptblocks oder das Konstantsetzen der eliminierten Größen r,u liefert nicht die vollständige Jacobi-Matrix. Unabhängig ergibt sich dieselbe Korrektur als <code>2νW[r_i r_j−(τ−r)r_ij]+2Wd_i δ_ij</code>.</p>
+<p>Für jedes tatsächliche neue Paar besitzt der innere Hesse-Block der skalierten Wirkung die Einträge:</p>
+<pre><code class="language-text">C_pair = 2 [[18u+W, g], [g, 0]],        det(C_pair)=−4D.</code></pre>
+<p>Bei N26 wird der vollständige Vier-Variablen-Block <code>diag(C_pair,C_pair)</code> verwendet; seine Determinante ist <code>16D²</code>. Auf der zulässigen Domäne sind beide Blöcke invertierbar. Die vollständige Reduktion erfüllt eintragsweise:</p>
+<pre><code class="language-text">J_reduced = H_old,old − H_old,new · H_new,new^(−1) · H_new,old.</code></pre>
+<p>Die ursprünglichen Zertifizierer ordnen die Residuen anders an: erst die Dichtezeilen, dann den negativen halben Uhrgradienten. In der hier verwendeten Normierung gilt <code>R_original=(F_w,−F_y/2)</code>. Zeilenumordnung, Vorzeichen, Skalierung und die volle Variablenpermutation sind im Theorieaudit ausdrücklich geprüft.</p>
+<p>Für native Koordinaten und <code>L_s=diag(s I15,I11)</code> gilt:</p>
+<pre><code class="language-text">∇S_eff = −L_s^(−T) F/38,
+Hess(S_eff) = −L_s^(−T) J L_s^(−1)/38.</code></pre>
+<p>Die skalierten Restwerte sind somit keine gemessenen Kräfte. Ihre Nullstellen und die überprüften Rangbedingungen entsprechen exakt denen des nativen Problems.</p>
+</section>
+<section aria-labelledby="7-strikter-ausschluss-aller-32-reinen-bd-archivboxen">
+<h2 id="7-strikter-ausschluss-aller-32-reinen-bd-archivboxen">7. Strikter Ausschluss aller 32 reinen BD-Archivboxen</h2>
+<p>Das gemeinsame Gegenzeugnis ist die freie Gewichtszeile w21. Nur ein eingehender Koeffizient dieser Zeile unterscheidet die beiden alten Kerne: κ22,21=1 beziehungsweise 101. Daher gilt exakt:</p>
+<pre><code class="language-text">F_w21,pure − F_w21,archived = −100 (y21−y22)².</code></pre>
+<p>Da 22≺21, ist der Unterschied auf der strikten Ordnungsdomäne negativ. Eine stationäre alte Uhrbelegung des archivierten Modells kann daher nicht zugleich dieselbe Gewichtszeile des reinen Modells erfüllen. Daraus folgt kein genereller Ausschluss anderer reiner BD-Lösungen mit anderen alten Uhren.</p>
+<p>Die direkte rationale Intervallauswertung über allen 32 ganzen alten Archivboxen ergibt die folgende zusätzliche, quantitative Ausschlussbilanz. Die Dezimalzahlen sind exakte nach außen gewählte rationale Schranken auf dem Gitter 10^(−8):</p>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 7. Strikter Ausschluss aller 32 reinen BD-Archivboxen"><table><thead><tr>
+<th scope="col">Boxfamilie</th>
+<th scope="col">Äußere Einschließung von F_w21,pure</th>
+</tr></thead><tbody>
+<tr>
+<td>N25 heavy</td>
+<td>[−0.83574281, −0.83370837]</td>
+</tr>
+<tr>
+<td>N25 light</td>
+<td>[−0.73319998, −0.66489095]</td>
+</tr>
+<tr>
+<td>N26 heavy</td>
+<td>[−0.83783563, −0.83577462]</td>
+</tr>
+<tr>
+<td>N26 light</td>
+<td>[−0.78208689, −0.73402975]</td>
+</tr>
+</tbody></table></div>
+<p>Über alle Fälle gilt:</p>
+<pre><code class="language-text">−0.83783563 ≤ F_w21,pure ≤ −0.66489095 &lt; 0.</code></pre>
+<p>Der Abstand von null ist mindestens <code>13297819/20000000 = 0.66489095</code>. Dieses Zeugnis ist unabhängig von der neuen Elimination und wurde zusätzlich unmittelbar aus den alten Originalkoeffizienten nachgerechnet. Auch die Uhrzeilen y21,y22 schließen in allen reinen BD-Fällen null aus. Neun Fälle zeigen weitere nullfreie Komponenten; alle Einzelintervalle bleiben im <a href="audit_intervalle/Intervallregister.json">Intervallregister</a> erhalten.</p>
+<p>Die Ausschlüsse gelten einschließlich der gehaltenen Parameterintervalle über den gesamten benannten Archivboxen. Sie berechtigen weder zur Auswahl des anderen Kerns als physikalisch richtig noch zu einem Nichtexistenzsatz außerhalb dieser Boxen.</p>
+</section>
+<section aria-labelledby="8-herkunft-und-tatsachliche-reproduktion-der-32-vollzertifikate">
+<h2 id="8-herkunft-und-tatsachliche-reproduktion-der-32-vollzertifikate">8. Herkunft und tatsächliche Reproduktion der 32 Vollzertifikate</h2>
+<p>Die 32 positiven Resultate für <code>archived_pairs</code> folgen aus vollständigen Kontraktionszertifikaten. Die ursprünglichen gespeicherten Zentren werden unverändert verwendet; es wird kein neuer Nullstellenvorschlag erzeugt. Die eindeutige Zuordnung lautet:</p>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 8. Herkunft und tatsächliche Reproduktion der 32 Vollzertifikate"><table><thead><tr>
+<th scope="col">Ursprüngliche Quellgruppe</th>
+<th scope="col" class="right">Fälle</th>
+<th scope="col">Im aktuellen Snapshot enthaltene Box</th>
+</tr></thead><tbody>
+<tr>
+<td>Native Fälle m=20,21</td>
+<td class="right">8</td>
+<td>Ursprüngliche vollständige Kontraktionsbox</td>
+</tr>
+<tr>
+<td>Neue Präparationen m=22,23</td>
+<td class="right">8</td>
+<td>Ursprüngliche vollständige Kontraktionsbox</td>
+</tr>
+<tr>
+<td>Folgepräparationen m=24,25, ohne N26 heavy 25</td>
+<td class="right">7</td>
+<td>Ursprüngliche vollständige Kontraktionsbox</td>
+</tr>
+<tr>
+<td>Grenzregister m=26,27 plus N26 heavy 25</td>
+<td class="right">9</td>
+<td>Fünf bereits archivierte sichere Bildschnitte der ursprünglichen Box</td>
+</tr>
+</tbody></table></div>
+<p><code>N26_heavy_25</code> wird durch einen späteren engeren Grenzregistereintrag überschrieben. Zentrum und ursprüngliches Zertifikat bleiben dabei gleich. Das Herkunftsaudit reproduziert diese Überschreibung, alle fünf historischen Schritte der neun betroffenen Fälle und sämtliche 32 kanonischen Zustandsprüfsummen. Kein Fall wird doppelt gezählt.</p>
+<p>Die ursprünglichen vollen Variablenzahlen sind 28 für N25 und 30 für N26. Die anfänglichen Radien betragen 10^(−7) für freie Uhren und 10^(−10) für freie Gewichte. Alle nicht zum Nullstratum gehörenden Gewichte sind auf den ursprünglichen Vollboxen strikt positiv; sämtliche Ordnungsabstände sind dort strikt positiv.</p>
+</section>
+<section aria-labelledby="9-warum-die-zertifikate-uniform-uber-gehaltene-intervalle-gelten">
+<h2 id="9-warum-die-zertifikate-uniform-uber-gehaltene-intervalle-gelten">9. Warum die Zertifikate uniform über gehaltene Intervalle gelten</h2>
+<p>Sei X die ursprüngliche vollständige freie Box mit Zentrum z0 und positiven Radien ρ, P das kartesische Produkt der gehaltenen Parameterintervalle. Der ursprüngliche Prüfer verwendet die ganzen Intervalle sowohl in <code>R(z0,P)</code> als auch in <code>J_R(X,P)</code>. Die Mittelpunktwahl dient lediglich zur Erzeugung eines rationalen Vorkonditionierers A; sie ersetzt keine gehaltene Randpräparation.</p>
+<p>Für die feste Abbildung <code>G_p(z)=z−A R(z,p)</code> werden zeilenweise exakt eingeschlossen:</p>
+<pre><code class="language-text">q_i = Σ_j sup |(I−A J_R(X,P))_ij| · ρ_j/ρ_i,
+b_i = q_i + sup |(A R(z0,P))_i|/ρ_i.</code></pre>
+<p>Die Bedingungen <code>max_i q_i&lt;1</code> und <code>max_i b_i&lt;1</code> machen G_p für jedes p∈P zu einer Kontraktion und einer strikten Selbstabbildung der ursprünglichen Box. Die erste Bedingung ist die radiusgewichtete Unendlichkeitsnorm <code>||Dρ^(−1)(I−A J_R)Dρ||∞&lt;1</code>, nicht die ungewichtete Norm.</p>
+<p>Sie erzwingt außerdem die Invertierbarkeit von A und J_R: Ein nichttrivialer Nullvektor würde der Normschranke widersprechen. Die Fixpunkte von G_p sind deshalb genau die Nullstellen von R. Für jedes feste Parameter-Tupel ergibt sich genau eine vollständige freie stationäre Lösung in X.</p>
+<p>Über alle 32 Fälle wurden folgende rationale obere Schranken reproduziert:</p>
+<pre><code class="language-text">q_max ≤ 0.007420014988593859 &lt; 1,
+b_max ≤ 0.045820289989903262 &lt; 1.</code></pre>
+<p>Die ursprünglichen auf 14 Dezimalstellen ausgegebenen Schranken stimmen ebenfalls exakt mit dem Replay überein. Bei den neun engeren Fällen behalten die fünf bereits archivierten Bildschnitte jede ursprüngliche Nullstelle induktiv bei. Die nach außen gerundeten historischen Radien sind vollständig nachgerechnet.</p>
+<p>Damit gilt für <code>archived_pairs</code>: Für jedes p in seiner unveränderten gehaltenen Parameterbox existiert eine vollständige Lösung aller ursprünglich freien Gleichungen in der jeweils aktuellen Archivbox. Die sechs abweichenden alten Koeffizienten verhindern die Übertragung dieser Zertifikate auf <code>pure_BD</code>.</p>
+</section>
+<section aria-labelledby="10-reduzierte-existenz-eindeutigkeitsbereiche-und-regularitat">
+<h2 id="10-reduzierte-existenz-eindeutigkeitsbereiche-und-regularitat">10. Reduzierte Existenz, Eindeutigkeitsbereiche und Regularität</h2>
+<p>Die vollständige Lösung projiziert sich auf eine reduzierte Lösung in der aktuellen alten Archivbox. Umgekehrt hebt die eindeutige bedingte neue Lösung jede zulässige reduzierte Nullstelle eindeutig zum vollständigen System. Der unmittelbare Eindeutigkeitsbereich ist jedoch an die ursprüngliche Vollbox gebunden:</p>
+<pre><code class="language-text">U_red(p) = { z_old in X_old :
+             der Zweig ist zulässig und u_star(z_old,p) liegt in X_new }.</code></pre>
+<p>Hier bezeichnet u_star den ganzen eliminierten neuen Uhr-Gewicht-Block. Die vollständige Eindeutigkeit in X gilt unmittelbar für dieses kompatible Urbild. Eine Koordinatenüberlappung allein beweist nicht, dass jede alte Belegung in die ursprüngliche neue Box gehoben wird.</p>
+<p>Das Integrationsaudit vergleicht deshalb die bereits berechneten äußeren Einschließungen von r,u mit den ursprünglichen neuen Boxen. Zusätzlich rekonstruiert es diese Boxen aus Zentren und Radien und prüft die Einbettung der aktuellen alten Boxen sowie die Identität ihrer gehaltenen Parameter.</p>
+<p><strong>Genau neun Fälle bestehen diese zusätzliche uniforme Bildinklusion:</strong> N25 heavy/light mit m=26,27; N26 heavy/light mit m=26,27; zusätzlich N26 heavy mit m=25. Damit gibt es für jedes gehaltene Parameter-Tupel genau eine reduzierte Lösung auf der gesamten jeweiligen aktuellen alten Projektionsbox.</p>
+<p>Die übrigen 23 äußeren Einschließungen liefern diesen stärkeren Nachweis nicht. Das beweist weder zusätzliche Lösungen noch Nichteindeutigkeit. Für sie bleiben uniforme reduzierte Existenz und Eindeutigkeit auf dem kompatiblen Urbild erhalten.</p>
+<p>Aus der gewichteten Vollzertifikatsschranke folgt die Nichtsingularität des vollständigen Jacobians. Zusammen mit den invertierbaren Koordinaten- und Zeilentransformationen und dem tatsächlich invertierbaren inneren Block folgt über das Schur-Komplement die Nichtsingularität des reduzierten Jacobians auf kompatiblen zulässigen Hebungen. Das umfasst alle 32 zertifizierten reduzierten Lösungen. Bei den neun Fällen mit vollständiger Bildinklusion gilt die Regularität sogar auf der ganzen aktuellen alten Projektionsbox mit ihren gehaltenen Parametern.</p>
+<p>Globale Eindeutigkeit wird dabei aus der Vollbox-Eindeutigkeit und der Hebung gefolgert. Punktweise Jacobi-Invertierbarkeit allein wäre dafür nicht ausreichend.</p>
+</section>
+<section aria-labelledby="11-welche-gehaltenen-randwerte-sind-tatsachlich-festgelegt">
+<h2 id="11-welche-gehaltenen-randwerte-sind-tatsachlich-festgelegt">11. Welche gehaltenen Randwerte sind tatsächlich festgelegt?</h2>
+<p>Pro Fall gibt es 22 gehaltene Koordinaten: acht alte Uhren, zwölf alte Gewichte und zwei neue Terminalkoordinaten. Das <a href="audit_herkunft/Randparameterregister.json">Randparameterregister</a> enthält jeden rationalen Endpunkt und seine historische Herkunft.</p>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 11. Welche gehaltenen Randwerte sind tatsächlich festgelegt?"><table><thead><tr>
+<th scope="col">Familie</th>
+<th scope="col">Exakte alte Uhrwerte im aktuellen Archivvertrag</th>
+<th scope="col">Nicht einelementige gehaltene Uhrintervalle</th>
+<th scope="col">Nicht einelementige gehaltene Gewichtsintervalle</th>
+</tr></thead><tbody>
+<tr>
+<td>heavy</td>
+<td>y2=−3, y7=2</td>
+<td>y0,y1,y3,y8,y9,y10</td>
+<td>w7,w8,w9</td>
+</tr>
+<tr>
+<td>light</td>
+<td>y0=−5, y1=−4, y2=−3073/1024, y7=2</td>
+<td>y3,y8,y9,y10</td>
+<td>w7,w8,w9</td>
+</tr>
+</tbody></table></div>
+<p>Die übrigen gehaltenen Gewichte sind exakte Singletons. Dazu gehören w0,...,w3=1/8, das jeweilige w10 und die festen Nullgewichte an 15,17,20,22. Die Terminalwerte sind exakt 2 und 2^(−m). Heavy besitzt neun, light sieben nicht einelementige gehaltene Parameterintervalle.</p>
+<p>Die heavy-Uhren y0,y1 sind Einschließungen früher gelöster QB-Koordinaten. Für sie ist kein exakter Punkt durch das Archiv festgelegt; insbesondere dürfen sie nicht durch die nahegelegenen Werte −5,−4 ersetzt werden. Andere gehaltene Intervalle umschließen historisch ausdrücklich gewählte rationale Werte. Diese frühere dokumentierte Punktwahl wurde zur Herkunftsbestimmung rekonstruiert. In den aktuellen Zertifikaten bleiben trotzdem die vollständigen Intervalle erhalten.</p>
+<p>Die Herkunftskategorie, die mathematische Rolle als Parameterbox und eine physikalische Präparation sind drei verschiedene Aussagen. Der uniforme Beweis funktioniert ohne eine neue physikalische Punktwahl. Eine solche physikalische Begründung wird durch ihn nicht nachgeliefert.</p>
+</section>
+<section aria-labelledby="12-gemeinsamer-randkragen-und-kausale-anfangsdaten">
+<h2 id="12-gemeinsamer-randkragen-und-kausale-anfangsdaten">12. Gemeinsamer Randkragen und kausale Anfangsdaten</h2>
+<p>Innerhalb jeder Familie ist der gehaltene alte Randkragen über alle 16 Fälle exakt identisch: beide Geometrien und sämtliche acht Terminalgewichte. Deshalb gelten die Existenzsätze gleichzeitig: Für jedes feste gemeinsame Parameter-Tupel gibt es alle 16 jeweiligen stationären Lösungen. Ihre freien alten Uhren und Gewichte dürfen sich unterscheiden.</p>
+<p>Das widerspricht nicht dem vorherigen Zwei-Komponenten-Zertifikat. Dieses schließt eine identische vollständige alte Belegung für N25 und N26 unter demselben alten Kernel und derselben Skala aus. Es schließt unterschiedliche alte Lösungen bei gleichen gehaltenen Randwerten nicht aus.</p>
+<p>Der frühe gehaltene Teil <code>{0,1,2,3}</code> ist ein Anfangsideal. Der vollständige gehaltene Uhrkragen <code>{0,1,2,3,7,8,9,10}</code> ist keines: Bereits das freie Ereignis 4 ist Vorgänger jedes gehaltenen späten Ereignisses 7,8,9,10. Der bewiesene gemeinsame Vertrag enthält folglich frühe und späte Randdaten.</p>
+<p>Der neue Befund ist damit ein stationärer Randwertsatz für den angegebenen endlichen Wirkungsvertrag. Er beweist weder eine ausschließlich aus früheren Daten bestimmte retardierte Entwicklung noch eine gemeinsame vollständige physikalische Anfangspräparation. Auch die begriffliche Vollständigkeit der frühen Anfangsdaten darf nicht ohne weitere Herleitung angenommen werden.</p>
+</section>
+<section aria-labelledby="13-reproduktion-unabhangige-prufungen-und-dateien">
+<h2 id="13-reproduktion-unabhangige-prufungen-und-dateien">13. Reproduktion, unabhängige Prüfungen und Dateien</h2>
+<p>Das vollständige Paket enthält alle benötigten Quellkopien, drei wissenschaftliche Prüfer, eine gesonderte Integrationsprüfung, die Register, Herleitungen und diesen eigenständigen HTML-Bericht. Bei installiertem gepinntem SymPy ist für die Reproduktion keine Netzwerkverbindung erforderlich.</p>
+<pre><code class="language-sh">python3 -m pip install -r requirements.txt
+python3 -B alles_pruefen.py</code></pre>
+<p>Der gewöhnliche Aufruf ist lesend, verlangt aktive Assertions und prüft die vollständige Dateimitgliedschaft sowie alle SHA-256-Einträge vor und nach dem Lauf. Nur ausdrücklich benannte Erzeugungsoptionen schreiben Register. Das ursprüngliche Eingabeformat und die Python-Abhängigkeiten sind festgehalten.</p>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 13. Reproduktion, unabhängige Prüfungen und Dateien"><table><thead><tr>
+<th scope="col">Prüfung</th>
+<th scope="col" class="right">Umfang</th>
+</tr></thead><tbody>
+<tr>
+<td>Vollständige reduzierte Einzelgleichungen</td>
+<td class="right">104</td>
+</tr>
+<tr>
+<td>Symbolische Jacobi-, Kettenregel- und Schur-Einträge je Vergleich</td>
+<td class="right">2.704</td>
+</tr>
+<tr>
+<td>Ursprüngliche Dichte- und negative Halbflusszeilen</td>
+<td class="right">116</td>
+</tr>
+<tr>
+<td>Vollständige ursprüngliche Hesse-Blockeinträge</td>
+<td class="right">3.056</td>
+</tr>
+<tr>
+<td>Rationale Gradientenintervalle</td>
+<td class="right">1.664</td>
+</tr>
+<tr>
+<td>Rationale vollständige Jacobi-Intervalle</td>
+<td class="right">43.264</td>
+</tr>
+<tr>
+<td>Reproduzierte ursprüngliche Vollzertifikate</td>
+<td class="right">32</td>
+</tr>
+<tr>
+<td>Reproduzierte historische Bildschnitte</td>
+<td class="right">45</td>
+</tr>
+<tr>
+<td>Zusätzliche neue Komponenten-Einschließungsvergleiche</td>
+<td class="right">96</td>
+</tr>
+<tr>
+<td>Alte freie Koordinaten gegen ursprüngliche Boxen</td>
+<td class="right">832</td>
+</tr>
+<tr>
+<td>Gehaltene Parameteridentitäten</td>
+<td class="right">640</td>
+</tr>
+</tbody></table></div>
+<p>Die Intervallrechnung verwendet exakte Brüche während der Operationen, nach außen eingeschlossene Quadratwurzeln mit 100 Binärstellen und abschließende äußere Ausgabegrenzen mit 96 Binärstellen. Die kurzen Berichtszahlen werden nochmals nach außen auf ein Dezimalgitter gelegt. Es werden keine Gleitkommawerte als Einschließungsbeweis verwendet.</p>
+<p>Die separate Theorie- und Intervallprüfung kontrollieren verschiedene Herleitungen der Eliminationskorrektur. Der Herkunftsprüfer verwendet die gepinnten ursprünglichen Residuen und rekonstruiert ihre endlichen Zertifikatsungleichungen. Die Übereinstimmung dieser Residuen mit dem vollständigen Wirkungsgradienten wird ausdrücklich vom Theorieprüfer kontrolliert. Der zusätzliche Bildinklusionsschluss ist unabhängig gegengelesen und nachgerechnet.</p>
+<p>Die internen <a href="Integrationsnotizen.md">Integrationsnotizen</a> dokumentieren die vorgenommenen Präzisierungen und Grenzen. Die <a href="Validierung.json">Validierung</a> enthält die endgültige maschinenlesbare Gesamtbilanz. Die 28 Herkunftsquellen, sieben direkten Vorstudienquellen und eine ausschließlich zur Darstellung verwendete Rendererquelle sind gesondert gepinnt; Quellen können dabei in mehreren Rollen bytegleich auftreten.</p>
+</section>
+<section aria-labelledby="14-wissenschaftlicher-stand-und-begrenzter-anschluss">
+<h2 id="14-wissenschaftlicher-stand-und-begrenzter-anschluss">14. Wissenschaftlicher Stand und begrenzter Anschluss</h2>
+<p>Der vereinbarte Lauf endet mit dieser vollständigen Gleichungs-, Parameter- und Zertifikatsbilanz. Die reine BD-Fassung wurde nicht durch den erfolgreichen modifizierten Kern ersetzt. Die gegebenen Archivboxen wurden nicht verändert, um ein gewünschtes Ergebnis zu erzielen. Die physikalische Bedeutung der sechs alten Änderungen muss gesondert begründet werden.</p>
+<p>Der nächste <a href="Anschlussvertrag.md">Anschlussvertrag</a> betrifft die mathematischen Randkovektoren der vollständig stationären Lösungen und die Frage, ob N25 und N26 bei gleichem gehaltenem Randkragen auch dieselben frühen konjugierten Randdaten besitzen. Die vier festen Nullgewichte bleiben dabei Stratumdaten. Der Folgeauftrag ist <strong>NEXT_CONTRACT_NOT_RUN</strong> und enthält ein endliches Rechenbudget; er wählt keine neue physikalische Präparation.</p>
+<p><strong>P3 HOLD; acht Pilotradien und 60 Prüfpunkte NOT_RUN. Physikalischer Randimpuls und Materietransfer NOT_DERIVED; gemeinsame vollständige physikalische Anfangspräparation NOT_PROVED.</strong></p>
+</section></article></main>
+<p class="footer">CST-DUST · Reduzierte native Verklebung · Vollständiger Bericht ohne externe Renderressourcen. Die verlinkten lokalen Herleitungen, Register und Prüfer sind im vollständigen Prüfpaket enthalten.</p>
+</div></body></html>
