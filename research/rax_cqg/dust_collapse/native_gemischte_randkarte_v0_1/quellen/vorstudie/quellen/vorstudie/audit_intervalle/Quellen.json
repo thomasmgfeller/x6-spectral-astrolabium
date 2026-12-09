@@ -1,0 +1,524 @@
+{
+  "implementation_sha256": "08d694af1a467b2db2564347fcf9873523aee32e122c635a0a165772c9fd2792",
+  "new_code": "full Hessian assembly, residual-Hessian row map, nine fixed Neumann RHS actions, outward integer-grid products, fixed 24-term determinant",
+  "pinned_code_reuse": [
+    "quellen/vorstudie/audit_herkunft/source/native/pruefen.py: original residuals and Jacobians",
+    "quellen/vorstudie/audit_herkunft/source/native/quellen/brueche.py: rational interval arithmetic"
+  ],
+  "plan_sha256": "318099ba239af992ecaca7f957e287261664759b90bc923dcfb66081fcf4f257",
+  "source_commit": "c33e9d85711ee13654dcc49cbf4957b2d3f1df43",
+  "source_manifest_sha256": "4b59c079abb3384dad53c4485e487d8375314320b23501e73c3bb78d5c84a7eb",
+  "source_relative_to_package": "quellen/vorstudie",
+  "verified_files": [
+    {
+      "bytes": 5989,
+      "path": "Anschlussvertrag.md",
+      "sha256": "9d30a81ce240324fcc1e0f8cd90cc6bb918b725191e0d3a31c8fc83189d46010"
+    },
+    {
+      "bytes": 32903,
+      "path": "CST_DUST_Fruehe_Randkovektoren.html",
+      "sha256": "d427e3c7cac1e13aa188b7fc6bbb48093b9da6d251e8fdc0f12e45436d23f759"
+    },
+    {
+      "bytes": 11824,
+      "path": "Integrationsregister.json",
+      "sha256": "83658b509ea32c8d738e28c595d4ffc447da11de4daf7d153533648f1bbcf731"
+    },
+    {
+      "bytes": 11358,
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "bytes": 719,
+      "path": "Laufumgebung.json",
+      "sha256": "a97ff68dfff0aacf0d747459204314df00519bfcfbcac95c35bd1ea3a3c8c3cb"
+    },
+    {
+      "bytes": 191,
+      "path": "NOTICE",
+      "sha256": "1699e29d2ca9ce0518f79446a7714fa41c2b8ce66451729eafe9657c589e760d"
+    },
+    {
+      "bytes": 79,
+      "path": "PLAN.sha256",
+      "sha256": "be9ed24b9634740916564dc2eb27e06fffbc826d23ec8d8307ac43f7502aa747"
+    },
+    {
+      "bytes": 4623,
+      "path": "Pruefplan.md",
+      "sha256": "86e3c3afe07eaa1a0a4fdd6ee232d29771fc96dd137c3cb28bfe101e4b1d44be"
+    },
+    {
+      "bytes": 27011,
+      "path": "Quellen.json",
+      "sha256": "921a8da1e2ddab9a0174da8327a40758407e7cde518511bfd53ac893412ca7f5"
+    },
+    {
+      "bytes": 584,
+      "path": "Quellen_Reproduktion.json",
+      "sha256": "f3a4dfa8fe3350d97130fa0b62a6a885b6c3adcd410fc9c60f1aba79b820a5ff"
+    },
+    {
+      "bytes": 18682,
+      "path": "README.md",
+      "sha256": "af0ea1290ea3a345a3f073cdcfd5e40fab1762a66397fe5783415d182b5c3d62"
+    },
+    {
+      "bytes": 15818,
+      "path": "Validierung.json",
+      "sha256": "5271d8643c062b1082f7a944a247889ce49b516c9af6b2456a3eee5cacbb2e26"
+    },
+    {
+      "bytes": 7642,
+      "path": "alles_pruefen.py",
+      "sha256": "11fd00b1bb0c01eeae578be0eda264cd41a2976f603a18192718389683b43d18"
+    },
+    {
+      "bytes": 11315,
+      "path": "audit_intervalle/INTERVALLE.md",
+      "sha256": "f2a6789bfae53aebcb6fab81231d8337cb212bfb0c1d248efd5ff3fb41f5649a"
+    },
+    {
+      "bytes": 3702259,
+      "path": "audit_intervalle/Intervallregister.json",
+      "sha256": "98ef196904243e75241da02bb99cae7059c6f8e7be7858b8b96fe8b2e7b02b5e"
+    },
+    {
+      "bytes": 12323,
+      "path": "audit_intervalle/Quellen.json",
+      "sha256": "682d74acb7f147349e79266051b6783ec623ae16d15b12f37788412f6a00e62f"
+    },
+    {
+      "bytes": 1653,
+      "path": "audit_intervalle/SUMMARY.json",
+      "sha256": "406c0af68026e3a14e19bf72e2625be219db87b001182615a1100a32733df370"
+    },
+    {
+      "bytes": 23895,
+      "path": "audit_intervalle/intervall_pruefen.py",
+      "sha256": "8a816d25dd96b9c513abad79ac2108c0710810530f1868ab2dbf335a89d0d315"
+    },
+    {
+      "bytes": 13273,
+      "path": "audit_theorie/HERLEITUNG.md",
+      "sha256": "f2ffefa29609e715926323d104c540a88934caab5f320a2f2949065d89062fa1"
+    },
+    {
+      "bytes": 734,
+      "path": "audit_theorie/Quellen.json",
+      "sha256": "5e91ebfd6d2c33df20e28d42be15db779062f9e5a8a6cf8d9e027a860096b2f4"
+    },
+    {
+      "bytes": 226036,
+      "path": "audit_theorie/Theorieregister.json",
+      "sha256": "17fcc6c1a8b0a7fbd45d6ded04a196835a21a8cb1a4b06ed1d1e219318819a67"
+    },
+    {
+      "bytes": 21247,
+      "path": "audit_theorie/theorie_pruefen.py",
+      "sha256": "f5615fd885f37f4629a9093328a8e7009bb1b9bb4cd8dd2da0d638f5a7054c33"
+    },
+    {
+      "bytes": 8354,
+      "path": "audit_unabhaengig/AUDIT.md",
+      "sha256": "e2f14f578887a51260011506e0c2290573d12123af481834cc04074780c7acf3"
+    },
+    {
+      "bytes": 609,
+      "path": "audit_unabhaengig/Quellen.json",
+      "sha256": "6776f955d0f8ed3d399297b78a93c7c7ab12153cb08467ac259a1a5f445ab6c3"
+    },
+    {
+      "bytes": 1541,
+      "path": "audit_unabhaengig/SUMMARY.json",
+      "sha256": "7b4f6a8d096294eb37c76181c40af334e76d5b98670243a8f9ed355f5958f71f"
+    },
+    {
+      "bytes": 1529087,
+      "path": "audit_unabhaengig/Unabhaengiges_Register.json",
+      "sha256": "5a16971f4e1ae4d682c2d5e56a447a7f0fdce717cfa29c96ec7a212ade09890b"
+    },
+    {
+      "bytes": 25192,
+      "path": "audit_unabhaengig/unabhaengig_pruefen.py",
+      "sha256": "8b314bcf7ad56b1358a918347b17176817cc17d105be93ae94769ac9a0fbfbc9"
+    },
+    {
+      "bytes": 7256,
+      "path": "bericht_bauen.py",
+      "sha256": "74768a728e76377e11a1c4b3f7f1f28d7a2413589e4a104ad6ba55767157c090"
+    },
+    {
+      "bytes": 11433,
+      "path": "integration_pruefen.py",
+      "sha256": "08d5add51913511737d2edb110036faa6fc89a642a5fdd960825a99f481080d8"
+    },
+    {
+      "bytes": 2359,
+      "path": "paket_bauen.py",
+      "sha256": "8a1e6df1b104b7af89da2e3b51c3f0046044ab91ce881251bfde304cc13fb326"
+    },
+    {
+      "bytes": 8447,
+      "path": "quellen/Anschlussvertrag_vorher.md",
+      "sha256": "8d9add9ab7efe7595332e9a1ce98b280bba677b107d3646ed84ddbfd9768c4bf"
+    },
+    {
+      "bytes": 8447,
+      "path": "quellen/vorstudie/Anschlussvertrag.md",
+      "sha256": "8d9add9ab7efe7595332e9a1ce98b280bba677b107d3646ed84ddbfd9768c4bf"
+    },
+    {
+      "bytes": 637,
+      "path": "quellen/vorstudie/Bericht_Herkunft.json",
+      "sha256": "fabad3784f0f8180885ef52fe77a82a7c303acf43a8c2da4e50c97eb870cfcee"
+    },
+    {
+      "bytes": 42336,
+      "path": "quellen/vorstudie/CST_DUST_Reduzierte_Native_Verklebung.html",
+      "sha256": "a20ae07e0e5ab7abe6cb138ad3a371df1adc4528e6e660f31b78f5c3ffece9b2"
+    },
+    {
+      "bytes": 13533,
+      "path": "quellen/vorstudie/INTEGRATION.md",
+      "sha256": "e229dd96c57f841321fbecf30c4155996400661d921a7b7685693b49290e4c83"
+    },
+    {
+      "bytes": 5378,
+      "path": "quellen/vorstudie/Integrationsnotizen.md",
+      "sha256": "a05b9c1cc351843baa41ad22e77310f0ede90e4ec2d74a706741dadfc78f3390"
+    },
+    {
+      "bytes": 249518,
+      "path": "quellen/vorstudie/Integrationsregister.json",
+      "sha256": "9b2a8ca52fd61fac3a0d0e52e4b55f71588b8ce5cb84e5ff5c173997525f48d5"
+    },
+    {
+      "bytes": 11358,
+      "path": "quellen/vorstudie/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "bytes": 1043,
+      "path": "quellen/vorstudie/Laufumgebung.json",
+      "sha256": "c6c81fe6e08da757a54cef0535a4135a3d40aab9589ef6f62f53f02a1e9b5eb5"
+    },
+    {
+      "bytes": 191,
+      "path": "quellen/vorstudie/NOTICE",
+      "sha256": "1699e29d2ca9ce0518f79446a7714fa41c2b8ce66451729eafe9657c589e760d"
+    },
+    {
+      "bytes": 79,
+      "path": "quellen/vorstudie/PLAN.sha256",
+      "sha256": "9fab0cfc66f57b407b7222b859d1a64170eec13da446e86ed02663cf54d90014"
+    },
+    {
+      "bytes": 5308,
+      "path": "quellen/vorstudie/Pruefplan.md",
+      "sha256": "107f366c92b349386db1b9de871e071709bbaacfcfe2f7a986c9d2476d508bd8"
+    },
+    {
+      "bytes": 2802,
+      "path": "quellen/vorstudie/Quellen.json",
+      "sha256": "4510f3893cf95f5754b7c0150fc02e62dafd87d2f4925c3a8fb3de94526c6256"
+    },
+    {
+      "bytes": 25081,
+      "path": "quellen/vorstudie/README.md",
+      "sha256": "db9dd2416174fccc7333c4be34944d0c4da5d10e5854ce325a15895471f5d74f"
+    },
+    {
+      "bytes": 6813,
+      "path": "quellen/vorstudie/SHA256SUMS",
+      "sha256": "c92b86049ae89b09da38226fbfba48e2244413af366274cb5ece9caa3ba42731"
+    },
+    {
+      "bytes": 6857,
+      "path": "quellen/vorstudie/Validierung.json",
+      "sha256": "8d8596353c3c43c8bb3c65a1611bff80fc4da19021d2dabd8d2fa2ec70981a36"
+    },
+    {
+      "bytes": 19439,
+      "path": "quellen/vorstudie/alles_pruefen.py",
+      "sha256": "507a34be638e358e1143363e0d05ef85ae9e1dcb9091293e1aa68a12e51c25ca"
+    },
+    {
+      "bytes": 16792,
+      "path": "quellen/vorstudie/audit_herkunft/HERKUNFT.md",
+      "sha256": "ca61330031d7c3063b8ea10e18e3946ae8c8cfda4f0633c5680397fc99766e99"
+    },
+    {
+      "bytes": 9721,
+      "path": "quellen/vorstudie/audit_herkunft/Quellen.json",
+      "sha256": "fb231ff41fcf2c150f584525ff25facacff57066c0e2ae71ee2db4b26c226a37"
+    },
+    {
+      "bytes": 34486,
+      "path": "quellen/vorstudie/audit_herkunft/Randparameterregister.json",
+      "sha256": "febaa5d7ccab165baec5a6bf9042d5185e461d03d789469dcd01be4e754e0678"
+    },
+    {
+      "bytes": 1304,
+      "path": "quellen/vorstudie/audit_herkunft/SUMMARY.json",
+      "sha256": "5a0b38895e7401b9ce4f998f2ef3d68dc85cd1ea856fa985afed38fc9cfe32cd"
+    },
+    {
+      "bytes": 1621183,
+      "path": "quellen/vorstudie/audit_herkunft/Zertifikatsregister.json",
+      "sha256": "cb8cb4a56999f28982ce1b84a3993a542c4df9119c644362151b6e21e57f4edc"
+    },
+    {
+      "bytes": 26337,
+      "path": "quellen/vorstudie/audit_herkunft/herkunft_pruefen.py",
+      "sha256": "fcf6bbf550438ec58911f438e88551870b0deee980c6113fccc10568645c3622"
+    },
+    {
+      "bytes": 30628,
+      "path": "quellen/vorstudie/audit_herkunft/source/Stationaritaetsdaten.json.gz",
+      "sha256": "d81a72a11e5f4cd64af65c9dbf2fde795a2499925ad997ac89fc7c9ec52fbc9f"
+    },
+    {
+      "bytes": 8686,
+      "path": "quellen/vorstudie/audit_herkunft/source/export/ankopplung_pruefen.py",
+      "sha256": "93efbc7e717a25bca5a72a01dbbc85b48f7e0d0ef47ce74f3d4c48e2dbf8a18c"
+    },
+    {
+      "bytes": 3547,
+      "path": "quellen/vorstudie/audit_herkunft/source/export/basislauf.py",
+      "sha256": "fba9e7bcb4430032b6ec82bcd81320c783c75a0e0b9925257ca080c10b32370b"
+    },
+    {
+      "bytes": 8312,
+      "path": "quellen/vorstudie/audit_herkunft/source/export/pruefen_kausal.py",
+      "sha256": "f15992de249b330647cec6e83fd1ab2f2afaa85dc869c33b1f752b33ae043633"
+    },
+    {
+      "bytes": 187798,
+      "path": "quellen/vorstudie/audit_herkunft/source/grenze/Grenzregister.json.gz",
+      "sha256": "bb5b2b80e142ea6155e61a7d67a787066d08e50136607fa3fb68b8d1b1799ea4"
+    },
+    {
+      "bytes": 3325,
+      "path": "quellen/vorstudie/audit_herkunft/source/grenze/einschliessen.py",
+      "sha256": "2fe293a3c4de0f7363417c19438e635f1b1a190aec7e7a5ecf6825b022ecb98f"
+    },
+    {
+      "bytes": 12296,
+      "path": "quellen/vorstudie/audit_herkunft/source/grenze/pruefen_grenze.py",
+      "sha256": "8d89674b1dd40cfbd3b08e3200650c8845c1eeee60e7505c32954d87a0a13be0"
+    },
+    {
+      "bytes": 198647,
+      "path": "quellen/vorstudie/audit_herkunft/source/n22/Ergebnisse.json",
+      "sha256": "4968b26a32bcc58f396e133a54673a2b163ffa180980e7d5bbc5b4346a925309"
+    },
+    {
+      "bytes": 11811,
+      "path": "quellen/vorstudie/audit_herkunft/source/n22/Startwerte.json",
+      "sha256": "6115c728438b81219eb0ddaaa1f6ed017ae6258f62ba6ac1511174704d8de9fd"
+    },
+    {
+      "bytes": 27385,
+      "path": "quellen/vorstudie/audit_herkunft/source/n22/Vergleichspaar.json",
+      "sha256": "c75c0c97c1b536d0140d77b4f01d8bfa0a2aab487a1b05a2b58f2ebf23159c2f"
+    },
+    {
+      "bytes": 1042,
+      "path": "quellen/vorstudie/audit_herkunft/source/n22/anfangsbasis.py",
+      "sha256": "1d9d46090a10cebdc8277b8fee1ffb914e2b91050e96600d27e6f7945035f9d7"
+    },
+    {
+      "bytes": 493110,
+      "path": "quellen/vorstudie/audit_herkunft/source/n22/fruehe_randwerte.json",
+      "sha256": "20bbafed8991691fc890e6381a143dd7c9fe79c78b76bdc611db238b447b4637"
+    },
+    {
+      "bytes": 2940,
+      "path": "quellen/vorstudie/audit_herkunft/source/n22/pilotfelder.py",
+      "sha256": "16bb80a18ec5920a991122c485780e0ee94d1db596462cb018ad967d374ff6c5"
+    },
+    {
+      "bytes": 7132,
+      "path": "quellen/vorstudie/audit_herkunft/source/n22/pruefen.py",
+      "sha256": "42101f28c70da57d6deaceb34b7c5062808dbf44d53218f045cdc48f1352b9db"
+    },
+    {
+      "bytes": 5344,
+      "path": "quellen/vorstudie/audit_herkunft/source/n22/stationaer.py",
+      "sha256": "a5a2394896f421b53403709facb634c97ecf71549899222703619a980c708eda"
+    },
+    {
+      "bytes": 2242,
+      "path": "quellen/vorstudie/audit_herkunft/source/n22/versuch.py",
+      "sha256": "14dc1cdf73ab912e26c849e27825e4b5fe4cc41bb7610613ae3b8a4e388143ca"
+    },
+    {
+      "bytes": 119623,
+      "path": "quellen/vorstudie/audit_herkunft/source/native/Ergebnisse.json",
+      "sha256": "c9548b7a00bff4fb7a5c86369a701428067e8e9995008c8c178c0458e63fdda1"
+    },
+    {
+      "bytes": 14167,
+      "path": "quellen/vorstudie/audit_herkunft/source/native/pruefen.py",
+      "sha256": "81d9b4bd439ee848f7d3352b7c3fb0f517c93dc3396d3ecae0c73f49a1aa6d40"
+    },
+    {
+      "bytes": 27385,
+      "path": "quellen/vorstudie/audit_herkunft/source/native/quellen/N22.json",
+      "sha256": "c75c0c97c1b536d0140d77b4f01d8bfa0a2aab487a1b05a2b58f2ebf23159c2f"
+    },
+    {
+      "bytes": 54807,
+      "path": "quellen/vorstudie/audit_herkunft/source/native/quellen/N23.json",
+      "sha256": "9a93196f40b528369cdbdb6498c3058d2570a7330949d0f137a48e97b39820ea"
+    },
+    {
+      "bytes": 1945,
+      "path": "quellen/vorstudie/audit_herkunft/source/native/quellen/brueche.py",
+      "sha256": "9ee47edc4ae2bb7379a1638f2fef8c5bd90c4eb5d40f2a9a2f8ce049b2f12cb9"
+    },
+    {
+      "bytes": 2457,
+      "path": "quellen/vorstudie/audit_herkunft/source/native/quellen/modell.py",
+      "sha256": "6f741f10372277a2dca48b23673f30c9f497edd7d877f0cb054f37870546a0fc"
+    },
+    {
+      "bytes": 3115,
+      "path": "quellen/vorstudie/audit_herkunft/source/native/startpunkte.json",
+      "sha256": "5fe97055ada8ce3a5ccd982b06389041efbabaf4df866d4e1ff60fcf50e16f03"
+    },
+    {
+      "bytes": 3341,
+      "path": "quellen/vorstudie/audit_herkunft/source/native/startpunkte_gabel.json",
+      "sha256": "25f4417791bc5e101d4fcdcd68fc839b906ea6aef0da6180014e6f1da6b553d3"
+    },
+    {
+      "bytes": 19769,
+      "path": "quellen/vorstudie/audit_herkunft/source/transfer/Folgepraeparationen.json.gz",
+      "sha256": "75fca3b99c32b67b9c840b7f1134fee91cd557821ef4e90ebf559d8bbd0fda06"
+    },
+    {
+      "bytes": 18915,
+      "path": "quellen/vorstudie/audit_herkunft/source/transfer/Neue_Praeparationen.json.gz",
+      "sha256": "ce1b0565bda4c496291df69246e0cbe9444d10a8ab1720b3c34788830cff26d5"
+    },
+    {
+      "bytes": 5328,
+      "path": "quellen/vorstudie/audit_herkunft/source/transfer/folgetest.py",
+      "sha256": "4f48d235c3d4bf555b1ea3c8f7967fa28d1f8283c900748cca1dbf6c13cc7bee"
+    },
+    {
+      "bytes": 3977,
+      "path": "quellen/vorstudie/audit_herkunft/source/transfer/generieren.py",
+      "sha256": "bba729c5f9ebf2883fb93ea0ad92d9566f87163ff52cec0d4c0fbada6fa1c113"
+    },
+    {
+      "bytes": 11299,
+      "path": "quellen/vorstudie/audit_intervalle/INTERVALLE.md",
+      "sha256": "bcdef5cd6c36398e8f5d52f13dbb13dd7c332fb3cc0433994eb6d8c1c1725bd0"
+    },
+    {
+      "bytes": 4657864,
+      "path": "quellen/vorstudie/audit_intervalle/Intervallregister.json",
+      "sha256": "0cd281ec125e5a1c837b6d76ecaed84b170c74d32964b9b79e2338b768fe2b7c"
+    },
+    {
+      "bytes": 48468,
+      "path": "quellen/vorstudie/audit_intervalle/SUMMARY.json",
+      "sha256": "5bd606b588f85d58549255c3b488a8c321f27d87bdcd14957a39e3b2f63085b8"
+    },
+    {
+      "bytes": 18404,
+      "path": "quellen/vorstudie/audit_intervalle/intervall_pruefen.py",
+      "sha256": "2c341fbffc710f804a930cd919d539ce9c3aea7327b4d156e80bb9a86b921d53"
+    },
+    {
+      "bytes": 18524,
+      "path": "quellen/vorstudie/audit_theorie/HERLEITUNG.md",
+      "sha256": "64efa1bd28965ae3e27444fe4ecdb2696a812328162c7122b5916bcba16c27fb"
+    },
+    {
+      "bytes": 155822,
+      "path": "quellen/vorstudie/audit_theorie/Theorieregister.json",
+      "sha256": "d4065e3aed17a686404aef885f00366927e3e9f2e23cf34eb34bf7092a0d1e66"
+    },
+    {
+      "bytes": 21871,
+      "path": "quellen/vorstudie/audit_theorie/theorie_pruefen.py",
+      "sha256": "53f883639b622435cfaa8035bf9a74ab03c001ccadff902c61dc8e308c045c9d"
+    },
+    {
+      "bytes": 25589,
+      "path": "quellen/vorstudie/bericht_basis.py",
+      "sha256": "1390622b6d12c4cde9a717e03cd5c581fafcb179b7583e96de286594d1f5c845"
+    },
+    {
+      "bytes": 10809,
+      "path": "quellen/vorstudie/bericht_bauen.py",
+      "sha256": "74ff095bcbde3af9fc1cbdf3d5fec35cf0780aa258967bcc8ff179f62c081f76"
+    },
+    {
+      "bytes": 33019,
+      "path": "quellen/vorstudie/integration_pruefen.py",
+      "sha256": "94de368d8358c60aec985b1424ee0e4e2160039fd1a2d7d4ebfb02ef095fff89"
+    },
+    {
+      "bytes": 8976,
+      "path": "quellen/vorstudie/paket_bauen.py",
+      "sha256": "3c4c5d9a9bcc8b760662f11ddc15d5345162b79d697d140a2b58a271abd12d34"
+    },
+    {
+      "bytes": 4765,
+      "path": "quellen/vorstudie/quellen/Anschlussvertrag_vorher.md",
+      "sha256": "0056c142db43cdcc7c062e098436254c5ee8314c26785a45dafa40ad4531767c"
+    },
+    {
+      "bytes": 468907,
+      "path": "quellen/vorstudie/quellen/Randrelation_Archivregister.json",
+      "sha256": "6de54faf61ed3f40f95c66013528ed09ce4ba9f849db21bc1560524ad3274d00"
+    },
+    {
+      "bytes": 16837,
+      "path": "quellen/vorstudie/quellen/Randrelation_Archivsummary.json",
+      "sha256": "5ba0e56dd177ec79d4513eb69c2b48c0d5c258096324d699bb0560735ecd1a73"
+    },
+    {
+      "bytes": 25027,
+      "path": "quellen/vorstudie/quellen/Randrelation_README.md",
+      "sha256": "ff18e08c9f336ac60342990ce0fd74cc5334731760b72d73395a52b90cf67691"
+    },
+    {
+      "bytes": 8391,
+      "path": "quellen/vorstudie/quellen/Randrelation_Theorie.json",
+      "sha256": "824ac5b092499958ba8b557d0edc302ee7c35e439b672bfd7ad50a7d9300cbb6"
+    },
+    {
+      "bytes": 30628,
+      "path": "quellen/vorstudie/quellen/Stationaritaetsdaten.json.gz",
+      "sha256": "d81a72a11e5f4cd64af65c9dbf2fde795a2499925ad997ac89fc7c9ec52fbc9f"
+    },
+    {
+      "bytes": 3385,
+      "path": "quellen/vorstudie/quellen/Validierung_vorher.json",
+      "sha256": "e50802563ca3425c8f1d0a1f0566a3bf1fe4a941ce831fc3eede1c33f4d6ad0a"
+    },
+    {
+      "bytes": 28,
+      "path": "quellen/vorstudie/requirements.txt",
+      "sha256": "47fd19021144e071cc43b6e265aafada0056abe89724ad95bd6e3a8e37995b94"
+    },
+    {
+      "bytes": 28,
+      "path": "requirements.txt",
+      "sha256": "47fd19021144e071cc43b6e265aafada0056abe89724ad95bd6e3a8e37995b94"
+    },
+    {
+      "bytes": 11042,
+      "path": "SHA256SUMS",
+      "sha256": "4b59c079abb3384dad53c4485e487d8375314320b23501e73c3bb78d5c84a7eb"
+    }
+  ]
+}
