@@ -1,0 +1,296 @@
+#!/usr/bin/env python3
+"""Build a bounded Pages projection without modifying research source files."""
+import argparse
+import hashlib
+import html
+from html.parser import HTMLParser
+import json
+import posixpath
+from pathlib import Path, PurePosixPath
+import re
+import stat
+import subprocess
+from urllib.parse import quote, unquote, urljoin, urlsplit, urlunsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+REPOSITORY = 'thomasmgfeller/x6-spectral-astrolabium'
+PROJECT_PATH = '/x6-spectral-astrolabium/'
+SITE_HOST = 'thomasmgfeller.github.io'
+MAX_BYTES = 250_000_000
+WEB_SUFFIXES = {
+    '.html', '.htm', '.css', '.js', '.mjs', '.svg', '.png', '.jpg', '.jpeg',
+    '.gif', '.webp', '.ico', '.woff', '.woff2', '.ttf', '.otf', '.pdf',
+    '.docx', '.mp4', '.webm', '.ogg', '.mp3', '.wav', '.wasm', '.webmanifest',
+}
+WEB_DIRECTORIES = {'app', 'assets', 'de', 'guide', 'modules', 'wiki'}
+ROOT_FILES = {
+    '.nojekyll', 'CNAME', 'index.html', 'index.md', 'llms.txt', 'sitemap.xml',
+    'hub-index.json', 'MODULE_REGISTRY.json', 'LICENSE', 'NOTICE',
+}
+# These two applications construct some data URLs dynamically. Keep the complete
+# app/ tree above and these external payloads; do not depend on JS string parsing.
+RUNTIME_FILES = {
+    'research/sed_filter_prediction/v1/results.json',
+    'research/epta_filter_v1/reference.json',
+    'research/rax_cqg/dust_collapse/smoothed/full.csv',
+    'research/rax_cqg/dust_collapse/smoothed/full_scores.csv',
+}
+BINARY_DOWNLOADS = {'.zip', '.gz', '.tgz', '.tar', '.7z', '.npz', '.npy', '.bin'}
+LITERAL = re.compile(r'''(["'`])([^"'`\r\n]+)\1''')
+CSS_URL = re.compile(r'''url\(\s*(["']?)([^)"']+)\1\s*\)''', re.I)
+ATTRIBUTE = re.compile(r'''([^\s/=>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?''', re.S)
+
+
+class BuildError(ValueError):
+    pass
+
+
+def href_span(start_tag):
+    """Tokenize complete attributes, never matching href text inside a value."""
+    begin = re.match(r'<\s*[^\s/>]+', start_tag).end()
+    matches = [m for m in ATTRIBUTE.finditer(start_tag, begin) if m.group(1).lower() == 'href']
+    if len(matches) != 1:
+        raise BuildError('Expected exactly one navigational href')
+    match = matches[0]
+    for group in (2, 3):
+        if match.group(group) is not None:
+            return match.span(group)
+    raise BuildError('Navigational href must be quoted')
+
+
+def local_path(value, source, base=None):
+    """Resolve project URLs only; leave other sites and backend endpoints alone."""
+    value = html.unescape(value)
+    if base is not None:
+        document_url = f'https://{SITE_HOST}{PROJECT_PATH}{source}'
+        value = urljoin(urljoin(document_url, html.unescape(base)), value)
+    u = urlsplit(value)
+    if not u.path:
+        return None
+    if u.scheme or u.netloc:
+        if u.scheme not in {'http', 'https'} or u.netloc != SITE_HOST:
+            return None
+        if not u.path.startswith(PROJECT_PATH):
+            return None
+        path = unquote(u.path[len(PROJECT_PATH):])
+    elif u.path.startswith('/'):
+        if not u.path.startswith(PROJECT_PATH):
+            return None
+        path = unquote(u.path[len(PROJECT_PATH):])
+    else:
+        path = posixpath.join(posixpath.dirname(source), unquote(u.path))
+    path = posixpath.normpath(path)
+    if path == '..' or path.startswith('../') or path.startswith('/') or '\x00' in path:
+        raise BuildError(f'Unsafe local URL in {source}: {value}')
+    return '' if path == '.' else path
+
+
+class Page(HTMLParser):
+    """Keep original markup and record only navigational href replacement spans."""
+    def __init__(self, text):
+        super().__init__(convert_charrefs=False)
+        self.offsets = [0] + [m.end() for m in re.finditer('\n', text)]
+        self.links = []
+        self.resources = []
+        self.scripts = []
+        self.in_script = False
+        self.base = None
+        self.feed(text)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'base' and self.base is None and attrs.get('href'):
+            self.base = attrs['href']
+        if tag == 'script':
+            self.in_script = True
+        if tag in {'a', 'area'} and attrs.get('href'):
+            value_start, value_end = href_span(self.get_starttag_text())
+            line, col = self.getpos()
+            start = self.offsets[line - 1] + col
+            self.links.append((start + value_start, start + value_end, attrs['href']))
+        if tag in {'script', 'img', 'iframe', 'audio', 'video', 'source', 'embed', 'input'}:
+            if attrs.get('src'):
+                self.resources.append(attrs['src'])
+        if tag == 'video' and attrs.get('poster'):
+            self.resources.append(attrs['poster'])
+        if tag == 'object' and attrs.get('data'):
+            self.resources.append(attrs['data'])
+        if tag == 'link' and set(attrs.get('rel', '').split()) & {
+                'stylesheet', 'icon', 'preload', 'modulepreload', 'manifest'}:
+            if attrs.get('href'):
+                self.resources.append(attrs['href'])
+        if attrs.get('srcset'):
+            if 'data:' in attrs['srcset']:
+                raise BuildError('Inline srcset data needs an explicit parser rule')
+            self.resources.extend(item.strip().split()[0] for item in attrs['srcset'].split(',') if item.strip())
+        if attrs.get('style'):
+            self.resources.extend(m.group(2).strip() for m in CSS_URL.finditer(attrs['style']))
+
+    handle_startendtag = handle_starttag
+
+    def handle_endtag(self, tag):
+        if tag == 'script':
+            self.in_script = False
+
+    def handle_data(self, data):
+        if self.in_script:
+            self.scripts.append(data)
+
+
+def tracked_files(root):
+    entries = subprocess.check_output(['git', 'ls-files', '--stage', '-z'], cwd=root)
+    paths = set()
+    for row in entries.split(b'\0'):
+        if not row:
+            continue
+        metadata, raw_path = row.split(b'\t', 1)
+        mode, _oid, stage = metadata.decode().split()
+        name = raw_path.decode('utf-8')
+        if mode not in {'100644', '100755'} or stage != '0':
+            raise BuildError(f'Only regular tracked files are supported: {name} ({mode})')
+        path = PurePosixPath(name)
+        if path.is_absolute() or '..' in path.parts:
+            raise BuildError(f'Unsafe tracked path: {name}')
+        current = root
+        for part in path.parts:
+            current = current / part
+            if current.is_symlink():
+                raise BuildError(f'Symlink in tracked path: {name}')
+        if not stat.S_ISREG(current.stat().st_mode):
+            raise BuildError(f'Missing regular tracked file: {name}')
+        paths.add(name)
+    return paths
+
+
+def repository_url(path, revision, directory=False, query='', fragment=''):
+    kind = 'tree' if directory else ('raw' if PurePosixPath(path).suffix.lower() in BINARY_DOWNLOADS else 'blob')
+    url = f'https://github.com/{REPOSITORY}/{kind}/{revision}/{quote(path, safe="/")}'
+    return urlunsplit((*urlsplit(url)[:3], query, fragment))
+
+
+def build(root, output, revision, max_bytes=MAX_BYTES, runtime_files=RUNTIME_FILES):
+    if Path(output).is_symlink():
+        raise BuildError('Output must be a new directory, not a symlink')
+    root, output = Path(root).resolve(), Path(output).resolve()
+    if output == root or output.is_relative_to(root) or output.exists():
+        raise BuildError('Output must be a new directory outside the repository')
+    if not re.fullmatch(r'[0-9a-f]{40}', revision) or max_bytes <= 0:
+        raise BuildError('Expected a full commit SHA and a positive byte budget')
+    tracked = tracked_files(root)
+    missing = set(runtime_files) - tracked
+    if missing:
+        raise BuildError('Missing declared runtime files: ' + ', '.join(sorted(missing)))
+    directories = {str(p) for name in tracked for p in PurePosixPath(name).parents if str(p) != '.'}
+    selected = {name for name in tracked if (
+        PurePosixPath(name).suffix.lower() in WEB_SUFFIXES
+        or PurePosixPath(name).parts[0] in WEB_DIRECTORIES
+        or name in ROOT_FILES or name in runtime_files)}
+    selected = {p for p in selected if not any(part.startswith('.') for part in PurePosixPath(p).parts) or p == '.nojekyll'}
+    source_bytes, pages = {}, {}
+    pending = list(sorted(selected))
+    while pending:
+        name = pending.pop()
+        data = (root / name).read_bytes()
+        source_bytes[name] = data
+        suffix = PurePosixPath(name).suffix.lower()
+        required, scripts, base = [], [], None
+        if suffix in {'.html', '.htm'}:
+            page = Page(data.decode('utf-8'))
+            pages[name] = page
+            base = page.base
+            required.extend(page.resources)
+            scripts.extend(page.scripts)
+        elif suffix in {'.js', '.mjs'}:
+            scripts.append(data.decode('utf-8'))
+        elif suffix == '.css':
+            required.extend(m.group(2).strip() for m in CSS_URL.finditer(data.decode('utf-8')))
+        # Include existing literal module/data dependencies as a supplement to the
+        # explicit dynamic-runtime inventory. Export filenames are not resources.
+        for script in scripts:
+            for match in LITERAL.finditer(script):
+                value = match.group(2)
+                if '${' in value or '<' in value or len(value) > 1000:
+                    continue
+                try:
+                    target = local_path(value, name, base)
+                except ValueError:
+                    continue  # A JS string need not be a URL (e.g. an export label).
+                if target in tracked:
+                    required.append(value)
+        for value in required:
+            target = local_path(value, name, base)
+            if target is None:
+                continue
+            if target not in tracked:
+                raise BuildError(f'Missing runtime resource: {name} -> {value}')
+            if target not in selected:
+                selected.add(target)
+                pending.append(target)
+    rendered, rewritten, preexisting_missing = {}, [], []
+    for name in sorted(selected):
+        data = source_bytes[name]
+        if name in pages:
+            text = data.decode('utf-8')
+            for start, end, value in reversed(pages[name].links):
+                target = local_path(value, name, pages[name].base)
+                if target is None:
+                    continue
+                if target in selected or posixpath.join(target, 'index.html') in selected:
+                    continue
+                if target not in tracked and target not in directories:
+                    preexisting_missing.append({'source': name, 'href': value})
+                    continue
+                u = urlsplit(html.unescape(value))
+                url = repository_url(target, revision, target in directories, u.query, u.fragment)
+                text = text[:start] + html.escape(url, quote=True) + text[end:]
+                rewritten.append({'source': name, 'href': value, 'url': url})
+            data = text.encode('utf-8')
+        rendered[name] = data
+    content_bytes = sum(len(data) for data in rendered.values())
+    report = {
+        'schema': 'x6.pages-build/1', 'source_commit': revision,
+        'files': len(rendered) + 1, 'html_pages': len(pages),
+        'content_bytes': content_bytes, 'tar_upper_estimate_bytes': 0,
+        'maximum_bytes': max_bytes, 'rewritten_navigation_links': len(rewritten),
+        'preexisting_unresolved_navigation_links': sorted(preexisting_missing, key=lambda x: (x['source'], x['href'])),
+        'runtime_files': sorted(runtime_files),
+        'source_files_modified': False,
+    }
+    output_directories = {str(p) for name in rendered for p in PurePosixPath(name).parents if str(p) != '.'}
+    # Bound TAR/PAX headers for every file AND directory. Include the actual
+    # serialized build record; its historical-link list has no fixed size.
+    for _ in range(8):
+        record = (json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + '\n').encode()
+        estimate = content_bytes + len(record) + (len(rendered) + len(output_directories) + 2) * 8192 + 10240
+        if estimate == report['tar_upper_estimate_bytes']:
+            break
+        report['tar_upper_estimate_bytes'] = estimate
+    else:
+        raise BuildError('Unable to stabilize build-record size')
+    if estimate > max_bytes:
+        raise BuildError(f'Pages size gate: {estimate} estimated bytes > {max_bytes}')
+    rendered['site-build.json'] = record
+    output.mkdir(parents=True)
+    for name, data in rendered.items():
+        target = output / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    for name, data in source_bytes.items():
+        if hashlib.sha256((root / name).read_bytes()).digest() != hashlib.sha256(data).digest():
+            raise BuildError(f'Source changed during build: {name}')
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--max-bytes', type=int, default=MAX_BYTES)
+    args = parser.parse_args()
+    revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    report = build(ROOT, args.output, revision, args.max_bytes)
+    print(json.dumps({k: v for k, v in report.items() if k != 'preexisting_unresolved_navigation_links'}, sort_keys=True))
+    print('Pre-existing unresolved navigation links:', len(report['preexisting_unresolved_navigation_links']))
+
+
+if __name__ == '__main__':
+    main()

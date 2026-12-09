@@ -1,0 +1,54 @@
+# Website publication
+
+The public GitHub Pages site is built from `main` by `.github/workflows/pages.yml`.
+In **Settings → Pages → Build and deployment**, its source must be **GitHub Actions**.
+The workflow validates and builds pull requests, but only deploys `main`.
+
+The old branch/root publication included the entire research archive. Its
+1,213,728,887-byte Pages artifact exceeded GitHub's 1 GB published-site limit and
+deployment timed out. The repository and the frozen scientific packages remain
+complete. `tools/build_pages.py` creates a separate, smaller web projection.
+
+## What is published
+
+- All tracked HTML, CSS, JavaScript/modules, images, fonts, PDFs, Word documents
+  and supported media keep their existing website paths.
+- The complete `app/`, `assets/`, `de/`, `guide/`, `modules/` and `wiki/` trees,
+  root web indices and licence notices are included.
+- Four declared research CSV/JSON files support the Staubball, SED and EPTA
+  applications. Literal script and passive HTML/CSS dependencies are also copied.
+  When adding dynamic data loading, update `RUNTIME_FILES` and test that app.
+- Navigational links to omitted source files, large archives and directory
+  listings lead to the same files on GitHub, pinned to the deployed commit.
+  Binary archive links use GitHub's raw download endpoint. Only href values in
+  the generated web copies are changed; repository reports, source data,
+  execution records and their checksums are not rewritten.
+
+The build accepts only regular tracked files, refuses symlinks and submodules,
+and requires a fresh output directory outside the repository. It verifies that
+copied source bytes did not change during the build. A conservative **250 MB**
+gate includes a TAR-header allowance. Oversized builds fail before deployment.
+`site-build.json` identifies the deployed source commit, size and runtime files.
+
+The build record also lists already-missing historical navigation targets. It
+does not invent source URLs for files absent from the repository. Missing
+passive runtime resources fail the build. Hub, wiki and browser tests cover the
+current visitor routes; this packaging check is not a new scientific validation.
+
+## Reproduce locally
+
+Use a complete checkout and choose an output path that does not exist:
+
+```sh
+python3 -m unittest discover -s tests/pages -v
+python3 tools/build_pages.py --output /tmp/x6-pages-preview
+X6_HUB_SITE_ROOT=/tmp/x6-pages-preview node tools/check_hub_browser.cjs /tmp/x6-pages-browser
+```
+
+The browser check requires Playwright and its Chromium installation, as in the
+existing Research Hub workflow. It serves the staged website at the same
+`/x6-spectral-astrolabium/` prefix as production while reading reference fixtures
+from the original checkout.
+
+Official references: [Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
+and [custom Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
