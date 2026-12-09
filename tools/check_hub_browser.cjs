@@ -6,6 +6,7 @@ const path = require('node:path');
 const http = require('node:http');
 const {chromium} = require('playwright');
 const root = path.resolve(__dirname, '..');
+const siteRoot = process.env.X6_HUB_SITE_ROOT ? path.resolve(process.env.X6_HUB_SITE_ROOT) : root;
 const prefix = '/x6-spectral-astrolabium/';
 const mime = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.mjs':'application/javascript; charset=utf-8','.json':'application/json','.xml':'application/xml','.md':'text/plain; charset=utf-8','.txt':'text/plain; charset=utf-8'};
 async function main() {
@@ -15,8 +16,8 @@ async function main() {
   const server = http.createServer((req,res) => {
     const url = new URL(req.url, 'http://localhost');
     if (!url.pathname.startsWith(prefix)) { res.writeHead(404).end(); return; }
-    let file = path.resolve(root, decodeURIComponent(url.pathname.slice(prefix.length)) || 'index.html');
-    if (!file.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
+    let file = path.resolve(siteRoot, decodeURIComponent(url.pathname.slice(prefix.length)) || 'index.html');
+    if (!file.startsWith(siteRoot + path.sep)) { res.writeHead(403).end(); return; }
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
     if (!fs.existsSync(file)) { res.writeHead(404).end(); return; }
     res.setHeader('Content-Type', mime[path.extname(file)] || 'application/octet-stream');
@@ -41,6 +42,28 @@ async function main() {
     await page.waitForURL(url=>url.hash==='#main');
     assert.equal(new URL(page.url()).hash,'#main');
     checks.push('English entry has three routes and a keyboard-accessible skip link');
+    for (const lang of ['', 'de/']) {
+      await page.goto(base + lang);
+      const current = page.locator('article[aria-labelledby="dust-current-title"]');
+      assert.equal(await current.locator('time').getAttribute('datetime'), '2026-12-09');
+      assert.match(await current.innerText(), /32/);
+      assert.match(await current.innerText(), /OPEN/);
+      assert.match(await current.innerText(), /P3 HOLD/);
+      await current.locator('a').first().click();
+      assert.match(await page.locator('h1').innerText(), /Vollständiger C-Rang/);
+      assert.equal(await page.locator('#faelle tbody tr').count(), 32);
+    }
+    checks.push('Both homepages show the current C-rank scope and open the full 32-case report');
+    await page.goto(base + 'app/signal-lab.html');
+    await page.locator('#sl-run').click();
+    await page.waitForFunction(() => !document.getElementById('sl-export-json').disabled);
+    assert.ok(await page.locator('#sl-comparison tbody tr').count() > 0);
+    await page.goto(base + 'app/proper-time.html');
+    await page.locator('#seed').fill('20261209');
+    await page.locator('#run').click();
+    assert.match(await page.locator('#count').innerText(), /\d/);
+    assert.equal(await page.locator('#error').isVisible(), false);
+    checks.push('Signal Lab computes an exportable result and Eigenzeit Lab computes a fresh seeded experiment');
     for (const lang of ['', 'de/']) {
       await page.goto(base + lang);
       const sample = page.locator('.photonics-sample');
@@ -178,7 +201,7 @@ async function main() {
     checks.push('The NQK dossier retains missing-evidence limits and offers no invented execution command');
     const wiki=JSON.parse(fs.readFileSync(path.join(root,'docs/wiki/content.json')));
     const wikiUrls=wiki.articles.flatMap(a=>['de','en'].map(lang=>`wiki/${lang}/${a.id}.html`));
-    for (const url of ['', 'de/', 'app/causal-stability/', 'modules/', 'modules/lorentz-n6-residuals.html', 'wiki/', ...wikiUrls]) {
+    for (const url of ['', 'de/', 'app/causal-stability/', 'modules/', 'modules/lorentz-n6-residuals.html', 'wiki/', 'research/rax_cqg/dust_collapse/native_c_rang_y4gleichy5_v0_1/CST_DUST_Vollstaendiger_C_Rang.html', ...wikiUrls]) {
       await page.setViewportSize({width:360,height:800});
       await page.goto(base+url);
       const overflow = await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,elements:Array.from(document.querySelectorAll('main *')).filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(e=>({tag:e.tagName,cls:e.className,text:e.textContent.slice(0,90)}))}));

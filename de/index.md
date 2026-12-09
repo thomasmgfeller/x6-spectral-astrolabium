@@ -78,10 +78,25 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 
 Am kollabierenden Staubball wird die Frage messbar. Wie gross sind zwei anfangs gleich grosse Kugeln verschiedener Masse nach derselben Staubeigenzeit? Im Modell mit 23 Ereignissen beginnt die Untersuchung an Ereignis 21. Es trägt Staub und hat keinen Nachfolger.
 
+### Vollständiger C-Rang unter y4 = y5
+
+Aktueller Stand · 9. Dezember 2026
+
+Die vollständigen C-Matrizen für N25 und N26 behalten nach Einsetzen der bewiesenen Relation y4 = y5 den generischen Rang 6. Die exakten stationären Ränge bleiben in allen 32 Archivfällen OPEN: Sämtliche festen Zeugenintervalle enthalten null.
+
+**P3 HOLD · Acht Pilotradien und 60 Prüfpunkte NOT_RUN.**
+
+- [Aktuellen Bericht lesen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/native_c_rang_y4gleichy5_v0_1/CST_DUST_Vollstaendiger_C_Rang.html)
+- [Studie, Quellen und Prüfungen auf GitHub →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/native_c_rang_y4gleichy5_v0_1/)
+- [Publikationsvermerk und Verifikation →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/reports/CST_DUST_Vollstaendiger_C_Rang_Publikation.md)
+- [Original-Reproduktionspaket auf GitHub →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/packages/CST_DUST_Vollstaendiger_C_Rang_Reproduktion.zip)
+
+### Frühere stationäre Befunde
+
 - **Ein leerer Ort, danach zwei staubtragende Orte.** Vier Ausgangsfälle mit 25 Ereignissen erlauben je 300 Anbindungen. In den festgelegten Uhr- und Randbereichen schliessen die Feldgleichungen alle 1 200 geprüften Ketten aus.
 - **Fünf leere Empfänger.** Fünf Empfänger können auf Ereignis 21 folgen, ohne dass einer dem anderen kausal vorausgeht. So entsteht eine explizite stationäre Lösung mit 28 Ereignissen.
 
-[Methodenpapier lesen](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/methods/staubball-methoden.html) · [Herleitung und Zertifikate auf GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/e82b46fd1e33053133456be1708a47a1e685fcd8/research/rax_cqg/dust_collapse/reports/CST-DUST-Stationaritaet.md)
+[Früheres Methodenpapier](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/methods/staubball-methoden.html) · [Frühere Herleitung und Zertifikate auf GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/e82b46fd1e33053133456be1708a47a1e685fcd8/research/rax_cqg/dust_collapse/reports/CST-DUST-Stationaritaet.md)
 
 Der physikalische Radiustest P3 steht auf HOLD. Für die acht Pilotradien und 60 Prüfpunkte fehlen die unabhängige Masseneichung und die Flächenmessung derselben mitbewegten Stauboberfläche.
 
