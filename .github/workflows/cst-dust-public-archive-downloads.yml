@@ -1,0 +1,30 @@
+name: Verify CST-DUST public archive downloads
+on:
+  push:
+    branches: [verify/cst-dust-publication-20261210]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  github:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Download eleven public GitHub assets and check the frozen manifest
+        env:
+          STUDIES: research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1
+          RELEASE: https://github.com/thomasmgfeller/x6-spectral-astrolabium/releases/download/cst-dust-2026-12-10-research-series-v0.1
+        run: |
+          set -eu
+          mkdir "$RUNNER_TEMP/originals"
+          jq -r '.assets[].original_archive_filename' "$STUDIES/ARTIFACTS.json" | while read -r name; do
+            curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/originals/$name" "$RELEASE/$name"
+          done
+          python3 "$STUDIES/audit_original_archives.py" "$RUNNER_TEMP/originals" --output "$RUNNER_TEMP/github-downloads.json"
+          cat "$RUNNER_TEMP/github-downloads.json"
