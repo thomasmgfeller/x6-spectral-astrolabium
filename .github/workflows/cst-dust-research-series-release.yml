@@ -1,0 +1,83 @@
+name: CST-DUST compact research release
+
+on:
+  pull_request:
+    paths:
+      - 'research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1/**'
+      - '.github/workflows/cst-dust-research-series-release.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1/**'
+      - '.github/workflows/cst-dust-research-series-release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  STUDY_DIR: research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1
+  BUNDLE_NAME: CST_DUST_Research_Series_Compact_v0_1.zip
+  RELEASE_TAG: cst-dust-2026-12-10-research-series-v0.1
+
+jobs:
+  audit:
+    name: Compact source & evidence audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1
+          sparse-checkout-cone-mode: false
+      - name: Verify the 11 SHA-256-pinned reports and deterministic bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$STUDY_DIR/package_compact.py" --output "$RUNNER_TEMP/$BUNDLE_NAME" --sha256-file "$RUNNER_TEMP/$BUNDLE_NAME.sha256"
+          ( cd "$RUNNER_TEMP" && sha256sum --check "$BUNDLE_NAME.sha256" )
+      - name: Preserve verified compact PR bundle
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cst-dust-compact-evidence
+          path: |
+            ${{ runner.temp }}/CST_DUST_Research_Series_Compact_v0_1.zip
+            ${{ runner.temp }}/CST_DUST_Research_Series_Compact_v0_1.zip.sha256
+          retention-days: 7
+
+  publish:
+    name: Publish compact GitHub release
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1
+          sparse-checkout-cone-mode: false
+      - name: Recheck the original report hashes and build compact assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$STUDY_DIR/package_compact.py" --output "$RUNNER_TEMP/$BUNDLE_NAME" --sha256-file "$RUNNER_TEMP/$BUNDLE_NAME.sha256"
+          ( cd "$RUNNER_TEMP" && sha256sum --check "$BUNDLE_NAME.sha256" )
+      - name: Create immutable tagged research release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Release tag exists; refusing to overwrite or repackage it."
+            exit 0
+          fi
+          gh release create "$RELEASE_TAG" "$RUNNER_TEMP/$BUNDLE_NAME" "$RUNNER_TEMP/$BUNDLE_NAME.sha256" \
+            --title "CST-DUST N25/N26 · elf Studien · Forschungsserie v0.1" \
+            --notes-file "$STUDY_DIR/RELEASE_NOTES.md" --target "$GITHUB_SHA"
