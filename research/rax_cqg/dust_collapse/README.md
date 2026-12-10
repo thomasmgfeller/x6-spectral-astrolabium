@@ -1,5 +1,7 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+**P3-Lichtpulsversuch · 10. Dezember 2026.** Bei Emission zur Bordzeit 1/4 bleibt der Empfänger in Eichung und Transfer bis Bordzeit 1 ohne Signal. Frühere Kontrollpulse kommen an. [Prüfbericht, Messprotokoll und Reproduktionspaket](p3_lichtpulsversuch_v0_1/README.md)
+
 **Native P3-Massenreferenz · 10. Dezember 2026.** Die geprüfte Geometrieauslese liefert bei zwei getrennten positiven Massenintervallen dieselbe Impulsantwort. [Prüfbericht und Reproduktionspaket](p3_native_massenreferenz_v0_1/README.md)
 
 **P3-Referenzhistorie · 10. Dezember 2026.** Staubladung und Gravitationsmasse lassen sich am selben klassischen Modellzustand getrennt auslesen. Der zurückgehaltene Massentransfer besteht das ±2-%-Kriterium. [Prüfbericht, Testhistorie und Reproduktionspaket](p3_gemeinsame_massenhistorie_v0_1/README.md)
