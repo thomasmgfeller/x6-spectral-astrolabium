@@ -4,7 +4,7 @@
 
 **Der gewählte Minor verschwindet genau dann, wenn y₅ = y₆ gilt.** Für jede der 32 unveränderten Archivboxen lässt sich sein Vorzeichen auf eine einzige Koordinatendifferenz zurückführen. Welche Werte dieser Differenz die stationären Gleichungen zulassen, bleibt offen.
 
-[Bericht zu den 32 Fällen](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/native_zeugenfaktoren_v0_1/CST_DUST_Fuenf_Zeugenfaktoren.html) · [Studie](../native_zeugenfaktoren_v0_1/README.md) · [Beweis](../native_zeugenfaktoren_v0_1/theorie/Ergebnis.md) · [Ergebnisse](../native_zeugenfaktoren_v0_1/Ergebnisse.json) · [Original-ZIP](../packages/CST_DUST_Fuenf_Zeugenfaktoren_Reproduktion.zip) · [Validierung](CST_DUST_Fuenf_Zeugenfaktoren_Validierung.json)
+[Bericht zu den 32 Fällen](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/native_zeugenfaktoren_v0_1/CST_DUST_Fuenf_Zeugenfaktoren.html) · [Studie](../native_zeugenfaktoren_v0_1/README.md) · [Beweis](../native_zeugenfaktoren_v0_1/theorie/Ergebnis.md) · [Ergebnisse](../native_zeugenfaktoren_v0_1/Ergebnisse.json) · [Original-ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST_DUST_Fuenf_Zeugenfaktoren_Reproduktion.zip) · [Validierung](CST_DUST_Fuenf_Zeugenfaktoren_Validierung.json)
 
 ## Was die Faktorisierung zeigt
 
@@ -30,6 +30,16 @@ Auf den kartesischen Boxen nimmt die Differenz beide Vorzeichen an. Die station�
 Die Studie beruht auf [dfcd2b57](https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/dfcd2b57a24c84988b57c99839eb8de4f42dab60). Von den 639 entpackten Dateien entsprechen 572 der Vorgängerstudie und eine ihrem gesonderten Validierungsbeleg. Alle 573 stimmen byteweise mit dieser Revision überein. Der Wert `publication_at_assembly` in der Validierung dokumentiert den Zeitpunkt der Paketerstellung vor der Veröffentlichung.
 
 Die beiden Rechenwege verwenden dieselben versiegelten Faktorvorschläge. Der [symbolische Vergleich](../native_zeugenfaktoren_v0_1/Arbeit/Vergleich_symbol.json) erfasst 276 Koeffizienten einschliesslich aller 96 Endkoeffizienten. Der Intervallvergleich umfasst 160 Faktorbewertungen pro Rechenweg und 3 200 Intervallfelder mit 6 400 Endpunkten ohne Abweichung. Die beiden protokollierten Abschlussläufe am Original und an der ZIP-Entpackung sowie die erneute Prüfung für diese Veröffentlichung stimmen in allen 14 Schritten überein. Die Prüfung wiederholt die Rückexpansionen und Intervallrechnungen. Sie übernimmt die versiegelten Faktorvorschläge und die Nachweise der Vorgängerstudien. Eine externe Replikation steht aus.
+
+### Originalarchiv
+
+Der [Direktdownload](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST_DUST_Fuenf_Zeugenfaktoren_Reproduktion.zip) liefert das vollständige Original-ZIP mit 14 084 924 Bytes. Im Git-Repository liegen die unveränderten Bytes als [Teil 1](../packages/CST_DUST_Fuenf_Zeugenfaktoren_Reproduktion.zip.001) und [Teil 2](../packages/CST_DUST_Fuenf_Zeugenfaktoren_Reproduktion.zip.002). GitHub Pages setzt sie in dieser Reihenfolge zusammen und prüft vor der Auslieferung die unten angegebene SHA-256-Summe. Wer das Repository lokal nutzt, kann die Datei im Ordner `packages` selbst herstellen.
+
+```bash
+z=CST_DUST_Fuenf_Zeugenfaktoren_Reproduktion.zip
+cat "$z.001" "$z.002" > "$z"
+sha256sum "$z"
+```
 
 ### Reproduktion mit Python 3.12
 
