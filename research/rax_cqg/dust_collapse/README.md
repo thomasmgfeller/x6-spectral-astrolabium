@@ -1,5 +1,7 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+**P3-Zweipunktauslese · 10. Dezember 2026.** Zwei Radiusanzeigen trennen Eichung und Transfer auf der veröffentlichten LTB-Referenzhistorie. Das Transferverhältnis zur zweiten Station liegt im ±2-%-Band. Die native CST-Masseneichung bleibt offen. [Prüfbericht und Reproduktionspaket](p3_fallpaar_zweipunktauslese_v0_1/README.md)
+
 **P3-Lichtpuls-Blindpilot v0.2 · 10. Dezember 2026.** Im klassischen LTB-Modell lagen alle 32 verblindeten Transfers im ±2-%-Band. Der grösste relative Fehler betrug 0,853 %. [Prüfbericht, Messprotokoll und Reproduktionspaket](p3_lichtpuls_blindpilot_v0_2/README.md)
 
 **P3-Lichtpulsversuch · 10. Dezember 2026.** Bei Emission zur Bordzeit 1/4 bleibt der Empfänger in Eichung und Transfer bis Bordzeit 1 ohne Signal. Frühere Kontrollpulse kommen an. [Prüfbericht, Messprotokoll und Reproduktionspaket](p3_lichtpulsversuch_v0_1/README.md)
