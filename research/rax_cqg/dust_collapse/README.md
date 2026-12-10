@@ -1,5 +1,7 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+**Neue Anschlussstudien · 10. Dezember 2026.** Vier Prüfungen zu positivem Transport, geometrischer Linkdauer und dem unabhängigen Zeitvergleich an Quelle, Ereignis 12 und Senke. [Berichte und Reproduktionspakete](n25_n26_weltlinien_und_referenzuhren_v0_1/README.md)
+
 ## Fünf Faktoren der Rangzeugen für N25 und N26
 
 **In allen 32 Archivboxen bestimmt allein die Differenz `y5−y6` das Vorzeichen des gewählten 6×6-Minors.** Die übrigen Faktoren ergeben mit dem Vorfaktor einen strikt positiven Multiplikator. Gilt an einem stationären Punkt `y5≠y6`, hat C dort Rang sechs. Bei `y5=y6` verschwindet der gewählte Minor. Andere Minoren könnten weiterhin Rang sechs belegen.
