@@ -1,5 +1,7 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+**P3-Referenzhistorie · 10. Dezember 2026.** Staubladung und Gravitationsmasse lassen sich am selben klassischen Modellzustand getrennt auslesen. Der zurückgehaltene Massentransfer besteht das ±2-%-Kriterium. [Prüfbericht, Testhistorie und Reproduktionspaket](p3_gemeinsame_massenhistorie_v0_1/README.md)
+
 **Neue Anschlussstudien · 10. Dezember 2026.** Vier Prüfungen zu positivem Transport, geometrischer Linkdauer und dem unabhängigen Zeitvergleich an Quelle, Ereignis 12 und Senke. Eine fünfte Studie prüft die Masseneichung auf N25 und vergleicht beide Uhren auf einer neuen Modellhistorie. [Berichte und Reproduktionspakete](n25_n26_weltlinien_und_referenzuhren_v0_1/README.md)
 
 ## Fünf Faktoren der Rangzeugen für N25 und N26
