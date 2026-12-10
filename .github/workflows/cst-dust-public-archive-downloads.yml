@@ -28,3 +28,28 @@ jobs:
           done
           python3 "$STUDIES/audit_original_archives.py" "$RUNNER_TEMP/originals" --output "$RUNNER_TEMP/github-downloads.json"
           cat "$RUNNER_TEMP/github-downloads.json"
+  zenodo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Download eleven public Zenodo files and check the frozen manifest
+        env:
+          STUDIES: research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1
+          RECORD: https://zenodo.org/api/records/25063022
+        run: |
+          set -eu
+          mkdir "$RUNNER_TEMP/originals"
+          curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/zenodo-record.json" "$RECORD"
+          jq -e '(.files | length) == 11 and .doi == "10.5281/zenodo.25063022" and (.metadata.related_identifiers | any(.identifier == "10.5281/zenodo.25061313" and (.relation | ascii_downcase) == "issupplementto"))' "$RUNNER_TEMP/zenodo-record.json"
+          jq -r '.assets[].original_archive_filename' "$STUDIES/ARTIFACTS.json" | while read -r name; do
+            url=$(jq -er --arg name "$name" '.files[] | select(.key == $name) | .links.self' "$RUNNER_TEMP/zenodo-record.json")
+            curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/originals/$name" "$url"
+          done
+          python3 "$STUDIES/audit_original_archives.py" "$RUNNER_TEMP/originals" --output "$RUNNER_TEMP/zenodo-downloads.json"
+          cat "$RUNNER_TEMP/zenodo-downloads.json"
