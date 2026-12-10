@@ -7,4 +7,4 @@
 5. **Wirkungsstrom:** Der abgeleitete konservierte Uhr-Verschiebungsstrom ist vorzeichenbehaftet und auf beliebigen kausal vergleichbaren Paaren definiert; er darf nicht als positiver physikalischer Massestrom ausgegeben werden.
 6. **No-go:** Der Ausschluss betrifft die nichtnegative Umverteilung **unter unveränderten, signierten Schnittladungen**, nicht andere diskrete Staubwirkungen oder unabhängig kalibrierte positive Trägermodelle.
 7. **P3:** Weder `M_phys` noch `A_phys` sind für den gekoppelten CST-Pilot physikalisch bestimmt; 8 Radien / 60 Checkpoints nicht ausgeführt. Die Freigabe bleibt HOLD.
-8. **Archivstand:** Vollständige binäre Reproduktionsarchive bleiben bis zu einem separaten Release-Anhang als `PENDING_UPLOAD` ausgewiesen. Kein Anspruch auf DOI für diese Einzeldateien oder auf eine bereits erfolgte Zenodo-Übernahme.
+8. **Archivstand:** Alle elf ZIP-Reproduktionsarchive sind als GitHub-Release-Anhänge öffentlich verfügbar und auf Dateigrösse und SHA-256 geprüft. Der separate Zenodo-Datensatz für diese Dateien befindet sich im Entwurf. [Abnahmebericht](PUBLIC_DOWNLOADS.json)

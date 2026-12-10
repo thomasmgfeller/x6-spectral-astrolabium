@@ -1,6 +1,6 @@
 # Originalarchiv-Abnahme (separates Publikationsgate)
 
-Das kompakte GitHub Release `cst-dust-2026-12-10-research-series-v0.1` umfasst **nicht** die elf Original-Reproduktionsarchive. Ihre unveränderten Bytefolgen sind in `ARTIFACTS.json` durch Dateinamen, Grösse und SHA-256 gebunden. Fehlende Dateien sind **MISSING**, abweichende Bytes **MISMATCH**; kein Repacking und kein Ersatz der Originalarchive durch die HTML-Berichte.
+Das kompakte Berichtspaket und die elf separaten Original-Reproduktionsarchive sind im [GitHub-Release](https://github.com/thomasmgfeller/x6-spectral-astrolabium/releases/tag/cst-dust-2026-12-10-research-series-v0.1) verfügbar. Das [Manifest](ARTIFACTS.json) gibt für jede Datei den erwarteten Namen, die Bytezahl und die SHA-256-Prüfsumme an. Der [Abnahmebericht](PUBLIC_DOWNLOADS.json) dokumentiert den vollständigen Abruf aller elf GitHub-Downloads.
 
 ## Lokale Originale prüfen
 

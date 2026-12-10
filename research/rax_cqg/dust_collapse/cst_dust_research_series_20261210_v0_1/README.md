@@ -24,10 +24,10 @@
 
 - `ARTIFACTS.json` dokumentiert für jeden Bericht SHA-256 und Git-Blob-ID sowie den Namen, die ursprüngliche Bytezahl und SHA-256 seines **separat aufbewahrten** ZIP-Reproduktionsarchivs.
 - Der **HTML-Bericht ist exakt aus dem zugehörigen Original-ZIP kopiert** und durch identische Git-Blob-SHA verifiziert. Sein Inhalt wurde wissenschaftlich nicht nachträglich ergänzt.
-- Die elf Original-ZIPs sind **noch keine GitHub-Release-Anhänge** und werden durch dieses Quellenregister **nicht** öffentlich zum Download bereitgestellt. Sie sind von diesen neuen Commit-Dateien zu unterscheiden. Die SHA-256-Werte dienen der späteren Prüfung der binär unveränderten Originale.
-- Bis zur öffentlichen Bereitstellung der Original-ZIPs ist die vollständige unabhängige Reproduktion auf GitHub allein **nicht vollständig verfügbar**. Keine Behauptung einer externen Peer-Review.
+- Alle elf Original-Reproduktionsarchive stehen im [GitHub-Release](https://github.com/thomasmgfeller/x6-spectral-astrolabium/releases/tag/cst-dust-2026-12-10-research-series-v0.1) einzeln zum Download. Der [Abnahmebericht](PUBLIC_DOWNLOADS.json) dokumentiert die öffentlichen Abrufe, Bytezahlen und SHA-256-Prüfsummen.
+- Zenodo archiviert den [Softwarestand zum Release-Tag](https://doi.org/10.5281/zenodo.25061313). Für die elf Original-ZIPs ist ein separater Datensatz in Vorbereitung.
 - Zentrale Vorstudie: [Fünf Rangzeugen](../native_zeugenfaktoren_v0_1/README.md), zusammengeführt per [PR 476](https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/476).
-- Interpretationsgrenzen und Folgegates: [LIMITATIONS.md](LIMITATIONS.md). Archivveröffentlichungsplan: [RELEASE_NOTES.md](RELEASE_NOTES.md).
+- Interpretationsgrenzen und Folgegates: [LIMITATIONS.md](LIMITATIONS.md). Archivierungsstand: [RELEASE_NOTES.md](RELEASE_NOTES.md).
 
 ## Website und Lizenz
 
