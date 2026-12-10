@@ -1348,7 +1348,7 @@
     "research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1/LIMITATIONS.md": "b6a56848102436be1df7973ce86eca6c63819622d9da6e3372d4c0ae89c7903c",
     "research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1/README.md": "3fd83682d5861d1501decd453ed6d2ea4229575ec9d4ba6c9a3683a92761f0d4",
     "research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1/RELEASE_NOTES.md": "6a8e124e0d11ab5eef0f7c6040fa495e2e41322a8f3ec987c23e8f55262983c7",
-    "research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1/index.html": "18aeeca4e366be6f3c88d881d5b38e3a835c170b8f03937995e82054257bd043",
+    "research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1/index.html": "4424909d5e8aac59bdec562b605d506bf799c73ba9107d590e4b974e6ccd9f7e",
     "research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1/studies/01_dichtetest/index.html": "e971a107c20f32b385b51c8f1d5b193a288ac958a1c9a5884274c067ce1001da",
     "research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1/studies/01_dichtetest/README.md": "3efea12b5d8bb5fd8aeeb000dfe1e7b26f0ec679acbc91cdce8d492ba1896584",
     "research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1/studies/02_c_rang/index.html": "4ac0bf18c066ab16c41463d5ef52a4b2c223c74c9223736fc74684c92853ac00",
@@ -1374,7 +1374,9 @@
     "research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1/studies/11_positiver_strom_no_go/index.html": "4a38cc4152700e0b4c073b1734876213e9311e6ece71ca29633be42ca44d9aa9",
     "research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1/studies/11_positiver_strom_no_go/README.md": "ce5c8e63f9a233b61c57c4f697acf0dbb33066c92e8f048563f9e5da90858bfc",
     "research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1/studies/11_positiver_strom_no_go/MATHEMATIK.md": "08bc1d8c4e8bc064d0489f96f39b1c64efe111054c3daedd9380ac6c523abdd1",
-    "research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1/studies/11_positiver_strom_no_go/ANSCHLUSSVERTRAG.md": "5b8b4b2ed88ac4351bad26d0be70cd79fefd9ee441f0fc4391d19114c81437de"
+    "research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1/studies/11_positiver_strom_no_go/ANSCHLUSSVERTRAG.md": "5b8b4b2ed88ac4351bad26d0be70cd79fefd9ee441f0fc4391d19114c81437de",
+    "research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1/package_compact.py": "b9c30ac9904ccc1ddcb6e7a42a84e6f8617dd7bdb409155041e773615ce0ac5f",
+    ".github/workflows/cst-dust-research-series-release.yml": "3e5e4aac711e4ef391a28ae60900132ea97589a7849c467825f69f382e9b92ea"
   },
   "non_historical_documentation_additions": [
     {
@@ -2841,6 +2843,15 @@
         "research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1/studies/11_positiver_strom_no_go/README.md",
         "research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1/studies/11_positiver_strom_no_go/MATHEMATIK.md",
         "research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1/studies/11_positiver_strom_no_go/ANSCHLUSSVERTRAG.md"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "component": "CST-DUST compact research-series release and website v0.1",
+      "scope": "Attach the release overview link to the study landing page; introduce deterministic SHA-256-verified compact ZIP packaging and a GitHub Actions workflow. Exactly eleven 14–35 MB source ZIPs remain PENDING_UPLOAD outside Git. No historical source digest updated.",
+      "paths": [
+        "research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1/package_compact.py",
+        ".github/workflows/cst-dust-research-series-release.yml"
       ]
     }
   ],
@@ -4722,6 +4733,17 @@
           "path": "LICENSE_SOURCE_MANIFEST.json",
           "previous_sha256": "f54f2fe902019bff760a80f511114d055fb4e24f7f1a19ec649423f30bd1224e",
           "sha256": "7da2cc9322b8eb514f92f4437ca848dc33f261ec852faf2df923003b35680530"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "scope": "Update only the newly created CST-DUST research-series HTML landing page to link its compact GitHub Release; retain all previously archived source digests.",
+      "files": [
+        {
+          "path": "research/rax_cqg/dust_collapse/cst_dust_research_series_20261210_v0_1/index.html",
+          "previous_sha256": "18aeeca4e366be6f3c88d881d5b38e3a835c170b8f03937995e82054257bd043",
+          "sha256": "4424909d5e8aac59bdec562b605d506bf799c73ba9107d590e4b974e6ccd9f7e"
         }
       ]
     }
