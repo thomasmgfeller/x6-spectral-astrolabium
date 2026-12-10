@@ -36,6 +36,11 @@ RUNTIME_FILES = {
     'research/rax_cqg/dust_collapse/smoothed/full_scores.csv',
 }
 BINARY_DOWNLOADS = {'.zip', '.gz', '.tgz', '.tar', '.7z', '.npz', '.npy', '.bin'}
+# Only these downloads are assembled on Pages. Parts stay in the repository.
+SPLIT_DOWNLOADS = {
+    'research/rax_cqg/dust_collapse/packages/CST_DUST_Fuenf_Zeugenfaktoren_Reproduktion.zip':
+        (2, 'eedbf1e1818c48a805ec0b060c713ee71b8d81d20167927c7a43e12702044032'),
+}
 LITERAL = re.compile(r'''(["'`])([^"'`\r\n]+)\1''')
 CSS_URL = re.compile(r'''url\(\s*(["']?)([^)"']+)\1\s*\)''', re.I)
 ATTRIBUTE = re.compile(r'''([^\s/=>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?''', re.S)
@@ -168,7 +173,8 @@ def repository_url(path, revision, directory=False, query='', fragment=''):
     return urlunsplit((*urlsplit(url)[:3], query, fragment))
 
 
-def build(root, output, revision, max_bytes=MAX_BYTES, runtime_files=RUNTIME_FILES):
+def build(root, output, revision, max_bytes=MAX_BYTES, runtime_files=RUNTIME_FILES,
+          split_downloads=SPLIT_DOWNLOADS):
     if Path(output).is_symlink():
         raise BuildError('Output must be a new directory, not a symlink')
     root, output = Path(root).resolve(), Path(output).resolve()
@@ -227,6 +233,19 @@ def build(root, output, revision, max_bytes=MAX_BYTES, runtime_files=RUNTIME_FIL
                 selected.add(target)
                 pending.append(target)
     rendered, rewritten, preexisting_missing = {}, [], []
+    verified_downloads = {}
+    for name, (count, digest) in split_downloads.items():
+        parts = [f'{name}.{i:03d}' for i in range(1, count + 1)]
+        if (count < 2 or name in tracked or name in directories or not name.endswith('.zip')
+                or not set(parts).issubset(tracked)):
+            raise BuildError(f'Missing parts or conflicting download: {name}')
+        for part in parts:
+            source_bytes[part] = (root / part).read_bytes()
+        data = b''.join(source_bytes[part] for part in parts)
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise BuildError(f'Download SHA-256 mismatch: {name}')
+        rendered[name] = data
+        verified_downloads[name] = digest
     for name in sorted(selected):
         data = source_bytes[name]
         if name in pages:
@@ -235,7 +254,7 @@ def build(root, output, revision, max_bytes=MAX_BYTES, runtime_files=RUNTIME_FIL
                 target = local_path(value, name, pages[name].base)
                 if target is None:
                     continue
-                if target in selected or posixpath.join(target, 'index.html') in selected:
+                if target in selected or target in verified_downloads or posixpath.join(target, 'index.html') in selected:
                     continue
                 if target not in tracked and target not in directories:
                     preexisting_missing.append({'source': name, 'href': value})
@@ -254,6 +273,7 @@ def build(root, output, revision, max_bytes=MAX_BYTES, runtime_files=RUNTIME_FIL
         'maximum_bytes': max_bytes, 'rewritten_navigation_links': len(rewritten),
         'preexisting_unresolved_navigation_links': sorted(preexisting_missing, key=lambda x: (x['source'], x['href'])),
         'runtime_files': sorted(runtime_files),
+        'download_sha256': verified_downloads,
         'source_files_modified': False,
     }
     output_directories = {str(p) for name in rendered for p in PurePosixPath(name).parents if str(p) != '.'}

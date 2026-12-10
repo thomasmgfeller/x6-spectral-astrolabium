@@ -61,7 +61,37 @@ class BuildPagesTests(unittest.TestCase):
 
     def build(self, **kwargs):
         kwargs.setdefault("runtime_files", set())
+        kwargs.setdefault("split_downloads", {})
         return pages.build(self.root, self.output, REVISION, **kwargs)
+
+    def test_split_archive_is_verified_before_publication(self):
+        name = "packages/study.zip"
+        source = f'<a href="{name}">ZIP</a>'
+        self.write("index.html", source)
+        original = b"PK\x03\x04data\x00\xff"
+        digest = hashlib.sha256(original).hexdigest()
+        downloads = {name: (2, digest)}
+        self.write(name + ".001", original[:4])
+        self.stage()
+        with self.assertRaisesRegex(pages.BuildError, "Missing parts"):
+            self.build(split_downloads=downloads)
+        self.write(name + ".002", b"wrong")
+        self.stage()
+        with self.assertRaisesRegex(pages.BuildError, "SHA-256 mismatch"):
+            self.build(split_downloads=downloads)
+        self.assertFalse(self.output.exists())
+        self.write(name + ".002", original[4:])
+        self.stage()
+        before = self.inventory()
+        report = self.build(split_downloads=downloads)
+        self.assertEqual(self.inventory(), before)
+        self.assertEqual((self.output / name).read_bytes(), original)
+        self.assertFalse((self.output / (name + ".001")).exists())
+        self.assertFalse((self.output / (name + ".002")).exists())
+        self.assertEqual((self.output / "index.html").read_text(), source)
+        self.assertEqual(report["preexisting_unresolved_navigation_links"], [])
+        self.assertEqual(report["content_bytes"], len(source.encode()) + len(original))
+        self.assertEqual(report["download_sha256"], {name: digest})
 
     def inventory(self):
         paths = self.git("ls-files", "-z").decode("utf-8").split("\0")

@@ -1,0 +1,133 @@
+{
+  "P3": "HOLD",
+  "P3_checkpoints": "60 NOT_RUN",
+  "additional_B_K_comparisons": 0,
+  "audit_scope": "Read-only comparison and logical audit of stored first-run records; no new scientific construction, interval evaluation, or replay.",
+  "compared_case_count": 32,
+  "compared_polynomial_coefficient_cells": 146,
+  "date": "2026-12-10",
+  "empty_E_records_per_implementation": 32,
+  "endpoint_occurrences_per_implementation": 1920,
+  "execution_status": "PASS",
+  "families": {
+    "N25": {
+      "B_terms": 4,
+      "E_terms": 0,
+      "division_contributions": 8,
+      "fixed_comparisons": {
+        "B_equals_K": false,
+        "B_equals_negative_K": false
+      },
+      "identity_checks": 10,
+      "independent_monitor": {
+        "dictionary_observations": 204,
+        "limit_monomials": 200000,
+        "limit_seconds": 240,
+        "maximum_explicit_dictionary_monomials": 21,
+        "monomial_contributions": 182,
+        "per_order_wall_limit_pass": true,
+        "scope": "Each explicit polynomial dictionary after every monomial contribution; no process-memory bound."
+      },
+      "shared_coefficient_cells": 70
+    },
+    "N26": {
+      "B_terms": 4,
+      "E_terms": 0,
+      "division_contributions": 8,
+      "fixed_comparisons": {
+        "B_equals_K": false,
+        "B_equals_negative_K": false
+      },
+      "identity_checks": 10,
+      "independent_monitor": {
+        "dictionary_observations": 220,
+        "limit_monomials": 200000,
+        "limit_seconds": 240,
+        "maximum_explicit_dictionary_monomials": 23,
+        "monomial_contributions": 198,
+        "per_order_wall_limit_pass": true,
+        "scope": "Each explicit polynomial dictionary after every monomial contribution; no process-memory bound."
+      },
+      "shared_coefficient_cells": 76
+    }
+  },
+  "final_original_and_zip_replays": "PENDING_ROOT_EXECUTION",
+  "first_processes": {
+    "Haupt_Intervall_Prozess.json": {
+      "elapsed_seconds": 0.49100651599997036,
+      "execution_status": "PASS",
+      "exit_code": 0,
+      "sha256": "492624c68a3e4bb3274a26f7f1bee699a43c8954a195e1a5a384030cef8656c2"
+    },
+    "Haupt_Symbol_Prozess.json": {
+      "elapsed_seconds": 0.43916626400005043,
+      "execution_status": "PASS",
+      "exit_code": 0,
+      "sha256": "bcc2789ebe8f2f062c75a53acfc7bc4bc21711628652df48fb2d1946cebd9b64"
+    },
+    "Integration_Prozess.json": {
+      "elapsed_seconds": 0.2646918809999761,
+      "execution_status": "PASS",
+      "exit_code": 0,
+      "sha256": "d94253f240ed25d0b547190bfb4eca2325a5336c5a68b85f1cf9e2993a0b7492"
+    },
+    "Symbolvergleich_Prozess.json": {
+      "elapsed_seconds": 0.269741200999988,
+      "execution_status": "PASS",
+      "exit_code": 0,
+      "sha256": "349430fe946277e5384ae5e02c5a6a101054fd0b21ee1587942920a620ff7cdb"
+    },
+    "Unabhaengig_Intervall_Prozess.json": {
+      "elapsed_seconds": 0.605472579000093,
+      "execution_status": "PASS",
+      "exit_code": 0,
+      "sha256": "77f8656f32df28c0b25474c5b57d639a6248e51efd8a940a636350944086bbfd"
+    },
+    "Unabhaengig_Symbol_Prozess.json": {
+      "elapsed_seconds": 0.5792512919999808,
+      "execution_status": "PASS",
+      "exit_code": 0,
+      "sha256": "0d1f4b14a56fc4e1b1e604626036d6e331bbc67f770102282bbab9a48e2d4825"
+    }
+  },
+  "fixed_comparisons_only": [
+    "B_equals_K",
+    "B_equals_negative_K"
+  ],
+  "identically_zero_E_families": 2,
+  "independent_identity_coefficient_cells_checked": 74,
+  "interval_field_occurrences_per_implementation": 960,
+  "limitations": [
+    "Finite stationary archived_pairs model; no physical initial-value dynamics or physical degree-of-freedom count.",
+    "Independent internal implementation is not external replication or a formally verified proof assistant.",
+    "Internal seals establish recorded chronology, not external preregistration.",
+    "The 200000-monomial limit concerns individual explicit polynomial dictionaries, not process-wide memory."
+  ],
+  "new_C_rank_computations": 0,
+  "new_scientific_interval_evaluations": 0,
+  "new_scientific_polynomial_constructions": 0,
+  "no_inherited_K_shortcut_used": true,
+  "pilot_radii": "8 NOT_RUN",
+  "plan_sha256": "a05ab32c811f310fac0b977a96d0d63db380a9342d9143c0175a98f5fc818c3a",
+  "polynomial_interval_records_per_implementation": 64,
+  "positive_B_intervals": 32,
+  "power_steps_per_implementation": 128,
+  "schema": "native_weight_difference_independent_post_audit_v0_1",
+  "scientific_replays_performed_by_this_audit": 0,
+  "seal_hashes": {
+    "Intervall_Erstversiegelung.json": "3923a49212318a42a6695ee844681d29a1d6a91a5fc59d0989a436e81f8fce1e",
+    "Planversiegelung.json": "a05ab32c811f310fac0b977a96d0d63db380a9342d9143c0175a98f5fc818c3a",
+    "Symbol_Erstversiegelung.json": "e9ccb6179dc59f1677d2aa744a45ab2fd2aca589ae79512cfc7e34f63b62b50a",
+    "Symbolversiegelung.json": "c11f5a4603bb106c227a1e3e295c34aa674a1c817e6055981f9cdd8571bf2b1c"
+  },
+  "seal_phase_order_verified": true,
+  "sealed_bytes_mtimes_modes_unchanged": true,
+  "shared_interval_case_payloads_identical": true,
+  "shared_symbolic_family_payloads_identical": true,
+  "source_files_inherited": 493,
+  "stationary_C_ranks_still_open": 32,
+  "stationary_weight_equalities": 32,
+  "term_records_per_implementation": 128,
+  "unique_sealed_files_verified": 555,
+  "verified_seal_count": 4
+}

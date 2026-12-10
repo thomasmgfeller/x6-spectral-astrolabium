@@ -24,6 +24,12 @@ complete. `tools/build_pages.py` creates a separate, smaller web projection.
   the generated web copies are changed; repository reports, source data,
   execution records and their checksums are not rewritten.
 
+The five-factor CST-DUST study has a single ZIP download on Pages. Its two
+tracked parts end in `.zip.001` and `.zip.002`. The build joins only archives
+listed in `SPLIT_DOWNLOADS`, checks each complete SHA-256 digest before writing,
+counts the result against the same size limit and records the digest in
+`site-build.json` under `download_sha256`. The individual parts stay on GitHub.
+
 The build accepts only regular tracked files, refuses symlinks and submodules,
 and requires a fresh output directory outside the repository. It verifies that
 copied source bytes did not change during the build. A conservative **250 MB**
