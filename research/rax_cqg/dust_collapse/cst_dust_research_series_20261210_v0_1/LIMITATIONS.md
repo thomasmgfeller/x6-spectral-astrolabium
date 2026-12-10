@@ -1,0 +1,10 @@
+# Wissenschaftliche Geltungsgrenzen
+
+1. **Geprüfte Modellklasse:** Zwei endliche kausale Ordnungen N25/N26, insgesamt 32 archivierte stationäre Boxen; festgehaltene frühe Argumente; Aussagen aus exakten Intervallzertifikaten bzw. algebraischen Identitäten. Keine Aussage über alle kausalen Mengen oder den Kontinuumsgrenzwert.
+2. **Rang und Invertierung:** Lokal für die **Modellkoordinaten** `y7,y8,y9,y10,w5,w6`. Die später intrinsisch selektierte Mittelwertkoordinate `(w4+w5)/2` erfordert ein eigenes physikalisches Zustands- und Fehlerverständnis; die Originalstudie setzt für die Rangprüfung die bewiesene stationäre Gleichheit `w4=w5` voraus.
+3. **Endliche Störungen:** `2^-33` gilt innerhalb speziell gewählter und nachträglich vereinheitlichter Prüfboxen; kein geräteunabhängiges Messversprechen, keine globalen Existenzsätze. Der Vergrösserungsfaktor wurde mit Blick auf den kritischsten Fall gewählt und ist kein verblindeter Prognosetest.
+4. **Ordnungsinvarianz:** Intrinsische Ereignisrollen garantieren **keine** eigenständige Messbarkeit der skalaren Staub-/Uhrdekoration; zur physischen Bedeutung müssen Anfangspräparation, Dynamik, Schnittoperation und Messkopplung hergeleitet werden.
+5. **Wirkungsstrom:** Der abgeleitete konservierte Uhr-Verschiebungsstrom ist vorzeichenbehaftet und auf beliebigen kausal vergleichbaren Paaren definiert; er darf nicht als positiver physikalischer Massestrom ausgegeben werden.
+6. **No-go:** Der Ausschluss betrifft die nichtnegative Umverteilung **unter unveränderten, signierten Schnittladungen**, nicht andere diskrete Staubwirkungen oder unabhängig kalibrierte positive Trägermodelle.
+7. **P3:** Weder `M_phys` noch `A_phys` sind für den gekoppelten CST-Pilot physikalisch bestimmt; 8 Radien / 60 Checkpoints nicht ausgeführt. Die Freigabe bleibt HOLD.
+8. **Archivstand:** Vollständige binäre Reproduktionsarchive bleiben bis zu einem separaten Release-Anhang als `PENDING_UPLOAD` ausgewiesen. Kein Anspruch auf DOI für diese Einzeldateien oder auf eine bereits erfolgte Zenodo-Übernahme.
