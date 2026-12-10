@@ -22,7 +22,8 @@ def build(output: Path, sha_file: Path) -> dict:
     studies = manifest["assets"]
     assert len(studies) == manifest["counts"]["studies"] == 11
     assert manifest["physical_status"]["p3"] == "HOLD"
-    assert manifest["counts"]["source_archives_publicly_attached"] == 0
+    attached = sum(s["original_archive_publication_status"] == "PUBLIC_DOWNLOAD_VERIFIED" for s in studies)
+    assert attached == manifest["counts"]["source_archives_publicly_attached"]
     assert len({x["slug"] for x in studies}) == 11
 
     for study in studies:
@@ -33,7 +34,7 @@ def build(output: Path, sha_file: Path) -> dict:
         assert digest(report.read_bytes()) == study["report_sha256"], rel
         assert re.fullmatch("[0-9a-f]{64}", study["original_archive_sha256"])
         assert study["original_archive_size_bytes"] > 0
-        assert study["original_archive_publication_status"] == "PENDING_UPLOAD"
+        assert study["original_archive_publication_status"] in {"PENDING_UPLOAD", "PUBLIC_DOWNLOAD_VERIFIED"}
         assert not (ROOT / study["original_archive_filename"]).exists()
 
     source = sorted(p for p in ROOT.rglob("*") if p.is_file() and "__pycache__" not in p.parts)
@@ -67,7 +68,7 @@ def build(output: Path, sha_file: Path) -> dict:
         for rel, expected in files.items():
             assert digest(incoming.read(f"{PREFIX}/{rel}")) == expected
 
-    result = {"status": "PASS", "source_studies": 11, "packed_source_files": len(files), "archive_size_bytes": output.stat().st_size, "archive_sha256": digest(output.read_bytes()), "original_archive_assets_pending": 11}
+    result = {"status": "PASS", "source_studies": 11, "packed_source_files": len(files), "archive_size_bytes": output.stat().st_size, "archive_sha256": digest(output.read_bytes()), "original_archive_assets_pending": len(studies) - attached}
     sha_file.write_text(f'{result["archive_sha256"]}  {output.name}\n', encoding="ascii")
     return result
 

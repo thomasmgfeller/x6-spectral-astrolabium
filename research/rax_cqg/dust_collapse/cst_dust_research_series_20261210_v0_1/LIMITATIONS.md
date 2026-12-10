@@ -7,4 +7,4 @@
 5. **Wirkungsstrom:** Der abgeleitete konservierte Uhr-Verschiebungsstrom ist vorzeichenbehaftet und auf beliebigen kausal vergleichbaren Paaren definiert; er darf nicht als positiver physikalischer Massestrom ausgegeben werden.
 6. **No-go:** Der Ausschluss betrifft die nichtnegative Umverteilung **unter unveränderten, signierten Schnittladungen**, nicht andere diskrete Staubwirkungen oder unabhängig kalibrierte positive Trägermodelle.
 7. **P3:** Weder `M_phys` noch `A_phys` sind für den gekoppelten CST-Pilot physikalisch bestimmt; 8 Radien / 60 Checkpoints nicht ausgeführt. Die Freigabe bleibt HOLD.
-8. **Archivstand:** Vollständige binäre Reproduktionsarchive bleiben bis zu einem separaten Release-Anhang als `PENDING_UPLOAD` ausgewiesen. Kein Anspruch auf DOI für diese Einzeldateien oder auf eine bereits erfolgte Zenodo-Übernahme.
+8. **Archivstand:** Elf Original-ZIPs sind mit öffentlich geprüften Downloadbytes bei [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/releases/tag/cst-dust-2026-12-10-research-series-v0.1) und [Zenodo](https://doi.org/10.5281/zenodo.25063022) hinterlegt. Diese Prüfung betrifft Dateiintegrität und Verfügbarkeit.
