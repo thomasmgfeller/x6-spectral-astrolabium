@@ -1,6 +1,6 @@
 # Originalarchiv-Abnahme (separates Publikationsgate)
 
-Das kompakte Berichtspaket und die elf separaten Original-Reproduktionsarchive sind im [GitHub-Release](https://github.com/thomasmgfeller/x6-spectral-astrolabium/releases/tag/cst-dust-2026-12-10-research-series-v0.1) verfügbar. Das [Manifest](ARTIFACTS.json) gibt für jede Datei den erwarteten Namen, die Bytezahl und die SHA-256-Prüfsumme an. Der [Abnahmebericht](PUBLIC_DOWNLOADS.json) dokumentiert den vollständigen Abruf aller elf GitHub-Downloads.
+Das kompakte Berichtspaket und die elf separaten Original-Reproduktionsarchive sind im [GitHub-Release](https://github.com/thomasmgfeller/x6-spectral-astrolabium/releases/tag/cst-dust-2026-12-10-research-series-v0.1) verfügbar. Das [Manifest](ARTIFACTS.json) gibt für jede Datei den erwarteten Namen, die Bytezahl und die SHA-256-Prüfsumme an. Der [Downloadnachweis](PUBLIC_DOWNLOADS.json) dokumentiert die Prüfung beider öffentlichen Quellen.
 
 ## Lokale Originale prüfen
 
