@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CST-DUST 2.4.4. Ein interner Transferversuch mit 160 stationären Zuständen, 32 Grenzfällen und einer getrennten Kontrolle der Zeitreferenz.">
+<title>Welche Uhr erreicht Ereignis 21? · X6 · CST-DUST 2.4.4</title>
+<style>
+:root{color-scheme:light;--ink:#122d3b;--muted:#465f69;--paper:#f6f6f0;--white:#fff;--line:#cbd8d6;--sea:#00675f;--amber:#8a5407;--warm:#fff1d5;--red:#9b3029}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.04rem/1.58 system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:break-word}
+main,header>div,footer>div{width:min(100% - 2.25rem,53rem);margin:auto}
+header{background:#102e3d;color:#f4fbfa;padding:1.7rem 0 2.4rem}
+.top,.line{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.top,.tag,small{font-size:.82rem;letter-spacing:.04em}
+.top{color:#cfe4e6;border-bottom:1px solid #52707c;padding-bottom:1.15rem}
+.top b,.tag{font-weight:750;letter-spacing:.115em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,serif;line-height:1.12;font-weight:500;text-wrap:balance}
+h1{font-size:clamp(2.22rem,6.2vw,3.9rem);max-width:14em;margin:.65em 0 .35em}
+header p{max-width:40em;color:#e2f1f1;font-size:1.13rem}
+h2{font-size:clamp(1.65rem,4vw,2.28rem);margin:.35rem 0 1rem}
+h3{font-size:1.07rem;line-height:1.4;margin:1.2rem 0 .4rem}
+p+p{margin-top:.85rem}
+.tag,a{color:var(--sea)}
+a{text-underline-offset:.18em}
+section{padding:1.7rem 0;border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;font-size:.9rem;padding:1rem 0 0}
+nav a{font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.5rem 0 1rem}
+.kpi{background:white;border-top:3px solid var(--sea);padding:.75rem 1rem;font-weight:600;line-height:1.2}
+.kpi strong{display:block;font-size:clamp(2rem,5vw,3.1rem);font-weight:650;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--sea)}
+.kpi span{display:block;font-size:.92rem;margin:.35rem 0}
+.open{border-color:var(--amber)}.open strong{color:var(--amber)}
+.bar{height:.62rem;display:flex;background:#e5bf79;margin-top:.45rem}.bar div{width:80%;background:var(--sea)}
+.note,figcaption,caption,footer{font-size:.93rem;color:var(--muted)}
+figure{margin:1rem 0}
+figcaption{margin-top:.5rem}
+table{background:var(--white);border-collapse:collapse;width:100%;font-size:.94rem;font-variant-numeric:tabular-nums;line-height:1.45;margin:1.1rem 0 .7rem}
+caption{text-align:left;margin-bottom:.4rem}
+th,td{padding:.72rem .65rem;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+thead th{background:#dfece9;font-weight:650}
+tbody th{font-weight:500}
+tfoot{font-weight:750;background:#edf4f1}
+.warn,.finding{padding:1rem 1.12rem;border-left:4px solid var(--amber);background:var(--warm);margin:1.15rem 0 0}
+.finding{border-color:var(--sea);background:#e3efeb}
+.warn b{color:#784406}
+.formula{background:#112f40;color:#f5fafb;display:flex;gap:.65rem 1.25rem;flex-wrap:wrap;justify-content:space-around;padding:1rem;font:1.16rem/1.4 Georgia,serif;margin:.95rem 0}
+.formula span{white-space:nowrap}
+details{background:white;margin:.78rem 0;padding:.95rem 1rem;border:1px solid var(--line)}
+summary{color:var(--sea);font-weight:680;cursor:pointer}
+details[open] summary{margin-bottom:.75rem}
+summary:focus-visible,a:focus-visible{outline:3px solid #db922c;outline-offset:3px}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.paths article{padding:1rem;background:white;border-top:3px solid #31667c}
+.paths h3{margin:0 0 .6rem}
+.route{font-weight:700;color:var(--sea);font-variant-numeric:tabular-nums;letter-spacing:.025em}
+.bad{color:var(--red);font-weight:700}
+footer{padding:1.3rem 0 2.8rem}
+footer p{margin:.5rem 0}
+@media(max-width:38rem){body{font-size:1rem}table{font-size:.84rem}td,th{padding:.56rem .32rem}.paths{grid-template-columns:1fr}.grid{gap:.32rem}.kpi{padding:.6rem}.kpi span{font-size:.84rem}.top{font-size:.75rem}.formula{font-size:1.09rem}th:first-child{hyphens:auto}main,header>div,footer>div{width:calc(100% - 1.6rem)}}
+@media(max-width:23rem){td,th{padding:.45rem .2rem}table{font-size:.78rem}.kpi{padding:.5rem .35rem}.kpi span{font-size:.77rem}}
+@media print{header,body,.formula{background:#fff;color:#122d3b}header p,.top{color:#122d3b}nav{display:none}header,section{padding:.8rem 0}h1{font-size:2.2rem}h2{font-size:1.55rem}body{font-size:10pt}table,details,figure,.paths,.warn,.finding{break-inside:avoid}h2,h3{break-after:avoid}.bar{display:none}details>*{display:block!important}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="top"><b>X6 · CST-DUST</b><span>Etappe 2.4.4 · 11. Dezember 2026</span></div>
+<h1>Welche Uhr erreicht Ereignis 21?</h1>
+<p>Ein früher Zeitplan kann die Lage im Messfenster klären. Ist er dem falschen Versuch zugeordnet, führen dieselben lokalen Anzeigen zu einer falschen Entscheidung. Ein späterer Vergleich kann den Widerspruch aufdecken.</p>
+</div></header>
+<main>
+<nav aria-label="Inhalt"><a href="#versuch">Versuch</a><a href="#paar">Fallpaar</a><a href="#wege">Übertragung</a><a href="#kontrolle">Gegenprobe</a><a href="#stand">P3</a></nav>
+<section id="versuch">
+<div class="tag">01 · Interner Transferversuch</div>
+<h2>128 von 160 Fällen entschieden</h2>
+<div class="grid" aria-label="Bilanz der drei Zeitbedingungen">
+<div class="kpi"><strong>128</strong><span>richtig</span></div>
+<div class="kpi"><strong>0</strong><span>falsch</span></div>
+<div class="kpi open"><strong>32</strong><span>offen</span></div>
+</div>
+<figure><div class="bar" aria-hidden="true"><div></div></div><figcaption>80 % entschieden und 20 % offen. Alle 160 geplanten Zustände sind im Nenner enthalten. Sie stammen aus 32 miteinander verknüpften Fallgruppen.</figcaption></figure>
+<p>Ereignis 21 soll erkennen, ob seine Uhr in einem vorgegebenen Zeitfenster liegt und ob sein Vorgänger 19 früh genug war. Die beiden Uhren, die das Fenster definieren, liegen ausserhalb seiner kausalen Vergangenheit. Deshalb erhielt der Leser versuchsweise zwei früh festgelegte Sollzeiten.</p>
+<table>
+<caption>Entscheidung mit korrekt zugeordnetem Zeitplan</caption>
+<thead><tr><th scope="col">Stichprobe</th><th scope="col">Richtig</th><th scope="col">Falsch</th><th scope="col">Offen</th></tr></thead>
+<tbody>
+<tr><th scope="row">Zwei Lösungen je Randbelegung</th><td>64</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Paare mit gleichen lokalen Uhren</th><td>64</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Nahe der oberen Grenze</th><td>0</td><td>0</td><td>32</td></tr>
+</tbody><tfoot><tr><th scope="row">Gesamt</th><td>128</td><td>0</td><td>32</td></tr></tfoot>
+</table>
+<p>Die Feldrechnung kann die 32 grenznahen Zustände trennen. 21 liegen innen und 11 aussen. Für die simulierte Messung ist ihr Abstand zur Grenze kleiner als die garantierte Genauigkeit. Der Leser lässt diese Fälle offen.</p>
+<div class="warn"><b>Die Zuordnung ist die kritische Voraussetzung.</b> Beim absichtlichen Vertauschen der Pläne innerhalb der 32 Paare waren <span class="bad">64 von 64 Entscheidungen falsch</span>. Eine fehlende, verspätete oder als unkalibriert markierte Referenz führte dagegen in allen 480 Kontrollmeldungen zur Enthaltung.</div>
+<details><summary>Welche Bedingungen wurden einzeln geprüft?</summary>
+<table><thead><tr><th scope="col">Bedingung</th><th scope="col">Erfüllt</th><th scope="col">Verletzt</th><th scope="col">Offen im Test</th></tr></thead>
+<tbody><tr><th scope="row">Untere Grenze</th><td>160</td><td>0</td><td>0</td></tr><tr><th scope="row">Obere Grenze</th><td>85</td><td>75</td><td>32</td></tr><tr><th scope="row">Vorgänger 19 früh genug</th><td>130</td><td>30</td><td>0</td></tr></tbody></table>
+<p>Die ersten beiden Zahlenspalten zeigen die geprüfte Feldlösung. Keine stationäre Lösung lag unter der unteren Grenze. Ergänzend wurden zwölf künstliche Anzeigen an beiden Grenzen getestet.</p>
+<p>Das Vorzeichen der Seitenbilanz war mit acht lokalen Anzeigen und bekannter Kopplung in allen 160 Fällen korrekt, je 80 pro Richtung. Daraus folgt keine Entscheidung über das Zeitfenster.</p>
+</details>
+</section>
+<section id="paar">
+<div class="tag">02 · Ein Fallpaar aus N25</div>
+<h2>Gleiche Anzeige, anderes Urteil</h2>
+<p>Die Anzeige an Ort 21 beträgt in beiden Varianten rund <b>0,2030645735</b>. Auch die übrigen lokalen Uhren sind exakt gleich. Durch eine Änderung an Ort 3 verschiebt sich die obere Grenze B.</p>
+<div class="formula"><span>L = (17 y₃ + 15 y₇) / 32</span><span>B = (15 y₃ + 17 y₇) / 32</span></div>
+<table>
+<caption>Leichte Familie, m = 20 · gerundete Rohzeiten bei y₇ = 2</caption>
+<thead><tr><th scope="col">Variante</th><th scope="col">Uhr 3</th><th scope="col">Grenze B</th><th scope="col">Lage</th></tr></thead>
+<tbody><tr><th scope="row">Minus</th><td>−1,8337064</td><td>0,2029501</td><td>zu spät</td></tr><tr><th scope="row">Plus</th><td>−1,8332181</td><td>0,2031790</td><td>innen</td></tr></tbody>
+</table>
+<p>In beiden Varianten beträgt der Abstand zur oberen Grenze etwa 0,00011444. Der falsche Zeitplan macht die gesamte Eingabe des Lesers identisch mit derjenigen der Gegenvariante. An den Anzeigen allein lässt sich die Verwechslung daher nicht erkennen.</p>
+<details><summary>Helfen zusätzlich die lokalen Gewichte?</summary>
+<p>In der Paarrechnung dürfen die lokalen Gewichte variieren. Eine separate mathematische Prüfung an allen 32 bereits bekannten Fensterschnitten geht weiter. Dort lassen sich sämtliche lokalen Uhren und Gewichte, die Ordnung und die Kopplung festhalten, während B die Anzeige 21 überquert.</p>
+<p>Dazu müssen weitere Randdaten variieren dürfen, darunter das Endgewicht und die gemeinsame Uhr an 7 und am Endort. Zwei Rechenwege bestätigen eine positive Ableitung der Grenze nach der Uhr 3 zwischen 0,13356 und 0,46873. Für eine unabhängig fest vorgegebene Enduhr oder ein festes Endgewicht bleibt diese Frage offen.</p>
+</details>
+</section>
+<section id="wege">
+<div class="tag">03 · Kausale Verfügbarkeit</div>
+<h2>Wann kommt die Information an?</h2>
+<div class="paths">
+<article><h3>Früh an Ort 21</h3><p class="route">2 → 15 → 16 → 19 → 21</p><p>Ort 2 kann beide Sollzeiten vorgeben. Der einzige direkte Pfad über unmittelbare Ordnungsbeziehungen führt durch Ort 15 mit Gewicht null. Dort muss eine zusätzliche Speicherfunktion angenommen werden.</p></article>
+<article><h3>Später am Endort T</h3><p class="route">3 → 4 → 23 → T<br>19 → 21 → 23 → T</p><p>Alle Orte auf diesen Wegen haben positives Gewicht. Der Endort kann später vier Anzeigen vergleichen, sofern seine eigene Uhr der Uhr 7 entspricht. Diese Gleichheit ist im Modell vorgegeben.</p></article>
+</div>
+<p>Ort 7 und Ereignis 21 haben in den beiden untersuchten Ordnungen keinen gemeinsamen Nachfolger. Ein späterer Vergleich kann die ursprüngliche Entscheidung an 21 daher nicht rechtzeitig korrigieren.</p>
+<details><summary>Welche Messannahmen gelten?</summary>
+<p>Die frühe Vorgabe darf je Sollzeit um höchstens 2⁻¹⁸ Takte abweichen. Die erste und zweite Zeitmarke legen Nullpunkt und Takt fest. Ein dritter Prüfimpuls ist in allen 160 Versuchen mit der Kalibrierung vereinbar.</p>
+<p>Pro Anzeige sind einschliesslich Rundung bis zu zwei Zählschritte Fehler zugelassen. Innerhalb einer Messung gilt ein gemeinsamer affiner Takt ohne zusätzliche Drift. Pro Verbindung werden höchstens 2⁻¹⁰ Rohzeiteinheiten für die Weitergabe angenommen. Auf den frühen Wegen beträgt der kleinste geprüfte Abstand mehr als 0,05852.</p>
+<p>Die stationären Lösungen erfüllen diese zeitlichen Abstände. Die tatsächliche Übertragung, die Stabilität einer unabhängigen Uhr und die Speicherung an einem Ort ohne Gewicht wurden nicht physisch nachgewiesen.</p>
+</details>
+</section>
+<section id="kontrolle">
+<div class="tag">04 · Nachträgliche Gegenprobe</div>
+<h2>Zwei Orte prüfen verschiedene Bedingungen</h2>
+<p>Der spätere Vergleich aus vier Zählerständen widerspricht allen 64 vertauschten Meldungen. Bei den korrekt zugeordneten Meldungen gibt es keinen Widerspruch. Die Rechnung verwendet dieselben Fälle wie der erste Test.</p>
+<p>Für das vollständige Trägerkriterium muss zudem ausgeschlossen sein, dass ein zu 21 kausal unvergleichbares Ereignis im Fenster liegt. Ort 7 kann die dazu erforderlichen Anzeigen über positiv gewichtete Orte erhalten. In 31 Fällen liegt Ereignis 18 im Fenster.</p>
+<table><caption>Nur extern zusammengeführte Teilurteile</caption>
+<thead><tr><th scope="col">Ort 7</th><th scope="col">Endort T</th><th scope="col">Fälle</th></tr></thead>
+<tbody>
+<tr><th scope="row">Kein Ausschluss</th><td>Im Fenster</td><td>64</td></tr>
+<tr><th scope="row">Kein Ausschluss</th><td>Ausgeschlossen</td><td>33</td></tr>
+<tr><th scope="row">Ausschluss durch 18</th><td>Ausgeschlossen</td><td>31</td></tr>
+<tr><th scope="row">Kein Ausschluss</th><td>Offen</td><td>32</td></tr>
+</tbody></table>
+<p>Alle 31 Fälle mit Ereignis 18 waren am Endort bereits ausgeschlossen. In dieser Stichprobe entscheidet der zusätzliche Bericht daher keinen weiteren Fall. Die Zusammenführung findet ausserhalb des untersuchten Netzes statt.</p>
+<details><summary>Wie wurden die Ergebnisse abgesichert?</summary>
+<p>Der Plan, die Erzeugung und die Leseregel wurden vor den neuen Rechnungen mit SHA-256 festgehalten. Ein getrenntes Programm verarbeitete 864 gemischte Meldungen ohne Fallnamen oder Referenzentscheidungen. Die Vorhersagen wurden vor dem Abgleich gespeichert. Die Erzeugung kannte die Zielbedingungen.</p>
+<p>Die Trennung gilt intern. Es gab keine externe Verwahrung. Die 160 stationären Zustände wurden mit rationalen Schranken geprüft. Die Auswertung aus vier Zählerständen und die Aufteilung auf zwei Endorte entstanden nach dem Abgleich. Alle Daten und die Programme zur Wiederholung sind im zugehörigen Prüfpaket enthalten.</p>
+</details>
+</section>
+<section id="stand">
+<div class="tag">05 · Forschungsstand</div>
+<h2>Die unabhängige Uhr bleibt offen</h2>
+<p>Die Rechnung zeigt, welche Zusatzinformation ausreichen würde. Noch fehlt ein physisch begründeter Weg, diese Information rechtzeitig und verlässlich dem richtigen Versuch zuzuordnen. Auch die dynamische Auswahl einer stationären Lösung bleibt offen.</p>
+<div class="finding"><b>P3 bleibt auf HOLD.</b> Die acht Pilotradien und 60 Prüfpunkte stehen weiterhin auf <span lang="en">NOT_RUN</span>.</div>
+<h3>Nächster Versuch für Etappe 2.4.5</h3>
+<p>Die Enduhr und die Uhr 7 unabhängig variieren. Zuerst den reinen Anzeigefehler bei gleicher Lösung prüfen, dann für geänderte Randwerte die Felder neu berechnen. So lässt sich unterscheiden, ob sich die Messung oder die stationäre Lösung selbst verändert.</p>
+</section>
+</main>
+<footer><div><p>X6 Spectral Astrolabium · CST-DUST · N25 und N26</p>
+<p>Die <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/1da5def0450230dcd12f4b500a6f3471e66bded3/research/rax_cqg/dust_collapse/p3_zweigauswahl_v0_1/">veröffentlichte Vorstudie 2.4.3</a> enthält das Ausgangsmodell und die ursprünglichen Fensterschnitte.</p></div></footer>
+</body></html>
