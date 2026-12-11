@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CST-DUST · Das Signal von Ereignis 7 und der Staubstrom</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#142f40;background:#f6f5f0;font:17px/1.59 system-ui,sans-serif;--sea:#00675e;--red:#983e16;--line:#c9d4d5}
+header,main,footer{max-width:900px;margin:auto;padding-inline:30px}header{padding-top:42px}footer{padding-block:26px 65px}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.025em;line-height:1.14;text-wrap:balance;margin:.42em 0}
+h1{font-size:clamp(2.25rem,5.8vw,3.55rem)}h2{font-size:clamp(1.65rem,4.1vw,2.25rem)}h3{margin:1.4em 0 .4em;font-size:1.12em}
+p{margin:.85em 0}nav{display:flex;gap:8px 20px;flex-wrap:wrap;margin:22px 0 29px;font-size:.94em}a{color:var(--sea);text-underline-offset:.18em}
+section,footer{border-top:1px solid var(--line)}section{padding-block:26px}
+.label{font-weight:730;font-size:.8rem;text-transform:uppercase;letter-spacing:.095em;color:var(--sea)}.lead{font-size:1.19rem}
+.note,details,figure,.formula,.trial{background:white;border:1px solid var(--line);margin:1em 0;padding:17px 21px;border-radius:9px}
+.note{border-left:5px solid var(--sea);background:#e5f1ec}.note.warning{border-left-color:var(--red);background:#f8eee5}
+.formula{font:1.15em/1.6 Georgia,serif;overflow-wrap:anywhere;background:#edf2f3}
+summary{font-weight:680;cursor:pointer;color:var(--sea)}svg{display:block;margin:0 auto 12px;max-width:685px;width:100%}
+table{width:100%;border-collapse:collapse;margin:1em 0;line-height:1.42;font-size:.94em}
+table,input,output{font-variant-numeric:tabular-nums}td,th{padding:10px 7px;border-bottom:1px solid #d2dad8;text-align:right;vertical-align:middle}td:first-child,th:first-child{padding-left:0;text-align:left}td:last-child,th:last-child{padding-right:0}th{color:var(--sea)}
+.em{background:#e1f0e9;font-weight:680}.em td:first-child{padding-left:6px}
+small,footer,figcaption,.sub{font-size:.9em;color:#445e69}code{font-size:.91em;overflow-wrap:anywhere}
+.pickers{display:flex;gap:9px;flex-wrap:wrap;margin-block:10px 16px}button{font:inherit;border:1px solid var(--sea);color:var(--sea);background:white;border-radius:5px;padding:8px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--sea);color:white}.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+input{width:100%;font-size:1.07rem;padding:10px 5px 10px 9px;color:inherit;border:1px solid #8a9da3;border-radius:5px;background:#fafbf9}label{font-size:.9em;font-weight:630;min-width:0}
+output{display:block;background:#edf3f2;padding:12px 14px;border-radius:6px;font-weight:680;margin-top:17px}
+@media(max-width:600px){body{font-size:16px}header,main,footer{padding-inline:16px}header{padding-top:23px}section{padding-block:19px}table{font-size:.84em;overflow-wrap:anywhere;hyphens:auto}td,th{padding:8px 4px}.note,details,figure,.formula,.trial{padding:13px 12px}.lead{font-size:1.09rem}.resulttable{font-size:.82em}button{font-size:.92rem;padding-inline:10px}label{font-size:.8rem}}
+@media print{body{background:white;font-size:10.5pt}header,main,footer{padding:0}nav,.trial{display:none}tr,.note,figure,.formula{break-inside:avoid}h2,h3{break-after:avoid}details>*{display:block}}
+.scroll{overflow-x:auto}.scroll table{min-width:650px}.trial h3{margin:0}.trial input{width:min(100%,18rem);display:block;margin-top:7px}
+@media print{.scroll{overflow:visible}.scroll table{min-width:0;font-size:9pt}}
+</style></head>
+<body>
+<header>
+<div class="label">CST-DUST &nbsp; / &nbsp; P3 · N25 und N26 &nbsp; / &nbsp; 11. Dezember 2026</div>
+<h1>Kommt das Signal von Ereignis 7 rechtzeitig an?</h1>
+<p class="lead">Eine einzige Ja-Nein-Meldung würde im N25-Modell zwischen zwei Zeitzuordnungen unterscheiden. Der Empfänger prüft <strong>839 Takte nach dem Startsignal</strong>, ob der Lichtpuls von Ereignis 7 schon angekommen ist.</p>
+<figure>
+<svg viewBox="0 0 660 215" role="img" aria-label="Empfang auf der Hauptkarte nach 821,30 Takten. Prüfzeitraum 830 bis 848. Eine affine Rohuhr verlangt mehr als 884,48 Takte.">
+<g font-family="system-ui,sans-serif" font-size="17.5" fill="#183747">
+<rect x="148" width="106.2" y="50" height="91" rx="5" fill="#d4ebe3"/>
+<text x="30" y="25" font-weight="650">Hauptkarte</text><text x="30" y="47">821,30</text>
+<text x="202" y="72" text-anchor="middle" font-weight="650" fill="#00584d">839 ± 9</text>
+<text x="623" y="25" text-anchor="end" font-weight="650">Affine Rohuhr ab 7</text>
+<text x="623" y="47" text-anchor="end">frühestens 884,48</text>
+<path d="M30 104 H620" stroke="#56707b" stroke-width="2"/>
+<path d="M96.65 55 V104" stroke="#00675e" stroke-width="2"/><circle cx="96.65" cy="104" r="7" fill="#00675e"/>
+<path d="M201.1 79V132" stroke="#00675e" stroke-width="4"/>
+<path d="M469.5 63V132" stroke="#a74a1e" stroke-width="2.5"/>
+<path d="M469.5 104H620" stroke="#a74a1e" stroke-width="8"/>
+<path d="M30 98v12 M148 98v12 M266 98v12 M384 98v12 M502 98v12 M620 98v12" stroke="#173746"/>
+<g text-anchor="middle" font-size="16"><text x="30" y="164">810</text><text x="148" y="164">830</text><text x="266" y="164">850</text><text x="384" y="164">870</text><text x="502" y="164">890</text><text x="620" y="164">910</text></g>
+<text x="325" y="201" text-anchor="middle">Takte seit Empfang des Startpulses</text></g>
+</svg>
+<figcaption>Die Zeitreserve von neun Takten gilt für den Prüfzeitpunkt am festgelegten Ort. Die orange Markierung zeigt eine notwendige Untergrenze. Die 16 konkret konstruierten späten Karten liefern rund 902 bis 927 Takte.</figcaption>
+</figure>
+<div class="note warning"><strong>Messstatus.</strong> Die bisherigen Empfangsprotokolle enthalten keine unabhängige Anzeige bei Ereignis 7. Die 821,30 Takte sind eine Vorhersage der früheren Modellkarte. Der neue Empfänger ist rechnerisch konstruiert und nach Kenntnis der Daten gewählt. P3 bleibt auf HOLD.</div>
+<nav><a href="#signal">Zeitvergleich</a><a href="#einbau">Einbau</a><a href="#lesen">Uhrwerte</a><a href="#rand">Staubstrom</a><a href="#werte">Einzelfälle</a><a href="#beleg">Nachrechnung</a></nav>
+</header>
+<main>
+<section id="signal"><div class="label">01 &nbsp; / &nbsp; Eine Empfangsuhr</div>
+<h2>Die Entfernung fällt aus der Messung heraus</h2>
+<p>Auf N25 ruhen die Trägerereignisse 0, 7, 8, 9 und 10 am selben Ort. Die bisherige Modellreihe umfasst 0, 12 und 10. Nur dem Fall N25_light_20 war sie im Archiv ausdrücklich zugeordnet. Die Übertragung auf die übrigen Präparationen verwendet dieselbe Geometrie als Annahme. Die spätere Modellrechnung ergänzt 2 und 4. Die native Rohuhr hat bei 7 den vorgegebenen Wert 2. Auch die Uhr am seitlichen Ende wird im Erzeuger auf diesen Wert gesetzt. Diese Gleichheit liefert keine zweite Messung.</p>
+<p>Die Station ruht drei Längeneinheiten in positiver x-Richtung. Sie empfängt zuerst den Puls aus 0 und prüft nach 839 eigenen Takten, ob der eindeutig markierte Puls von 7 schon da ist. Beide Pulse legen denselben Weg zurück. Ein gemeinsamer Zeitversatz fällt weg. Vorausgesetzt werden direkte Ausbreitung im flachen Modell, eine unabhängig geeichte Rate von 512 Takten je L, eine ruhende Station, unverzögerte Aussendung und eine zuverlässige Registrierung.</p>
+<table><thead><tr><th>N25-Zeitzuordnung</th><th>Erwarteter Empfang</th><th>Puls bis zur Prüfung?</th></tr></thead><tbody>
+<tr class="em"><td>Hauptkarte</td><td>821,30</td><td>Ja</td></tr>
+<tr><td>Affine Rohuhr von 7 bis R</td><td>über 884,48</td><td>Nein</td></tr>
+<tr><td>16 verschobene Karten</td><td>901,92 bis 927,37</td><td>Nein</td></tr>
+</tbody></table>
+<p>Ein rechtzeitiges Signal schliesst die lokale affine Zuordnung in allen 16 N25-Fällen unter diesen Voraussetzungen aus. Ein fehlendes Signal würde mit den späten Karten übereinstimmen. Ein Pulsverlust, eine Verzögerung oder eine andere Bewegung müsste zuerst ausgeschlossen werden.</p>
+<details><summary>Woher kommt die Grenze von 884,48 Takten?</summary>
+<p>R ist der in <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/493">PR #493</a> ergänzte Punkt 32 auf dem Träger. R ist mit 26 kausal unvergleichbar. Die archivierten Zentralanzeigen begrenzen die Trägerzeiten mit t₁₀ ≥ 1 023 und t<sub>R</sub> ≤ 1 483. Für die untersuchte affine Umrechnung gilt im Abschnitt von 7 bis R</p>
+<div class="formula">ρ = (y₁₀−y₇)/(y<sub>R</sub>−y₇) = (t₁₀−t₇)/(t<sub>R</sub>−t₇).<br>t₇ ≥ (1 023 − 1 483ρ)/(1−ρ).</div>
+<p>Mit der grössten nativen Obergrenze ρ &lt; 0,231427 liegt die schwächste Untergrenze bei mehr als 884,48 Takten. <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/494">PR #494</a> verschob die Ereignisse 7, 8 und 9, ohne die bisherigen 528 Paarbeziehungen oder die vorhandenen Signalzeiten zu verändern. Genau diese Gegenkarten werden hier geprüft.</p>
+</details>
+</section>
+<section id="einbau"><div class="label">02 &nbsp; / &nbsp; Rückwirkung des Empfängers</div>
+<h2>Warum ein Hilfsereignis nötig ist</h2>
+<p>Für eine rein externe Lichtmessung genügt die Empfangsuhr. Für die Aufnahme des Empfängers G in die diskrete Ordnung prüfen wir zusätzlich die bisher verwendete Dichtegleichung. Auf der Hauptkarte und den späten N25-Karten hat G allein bei der gewählten Position keine zulässige künftige Rohuhr. Mit einem gemeinsamen Hilfsereignis H lässt sich die Gleichung für beide Ausgänge erfüllen.</p>
+<div class="formula">H = (17/8, 3/4, 3/8, 0)<br>G = (3 + 839/512, 3, 0, 0)</div>
+<p>Die Komponenten sind Zeit und drei Raumkoordinaten in Einheiten L mit Lichtgeschwindigkeit eins. H und G erhalten Gewicht null. H liegt vor G. Beide liegen vor keinem der alten Punkte. Damit bleiben alle alten Paarbeziehungen, Schichtkoeffizienten und Feldgleichungen erhalten. Ein gemeinsames H ist für die geprüften zwei N25-Ausgänge an diesem Ort minimal.</p>
+<table><thead><tr><th>Von 7, 8, 9 schon in der Vergangenheit von G</th><th>Zulässige N25-Fälle</th></tr></thead><tbody>
+<tr><td>Keines</td><td>16 / 16</td></tr>
+<tr><td>Nur 7</td><td>0 / 16</td></tr>
+<tr><td>7 und 8</td><td>16 / 16</td></tr>
+<tr><td>7, 8 und 9</td><td>0 / 16</td></tr></tbody></table>
+<p>Die Tabelle hält den übrigen Vorgängersatz fest. Nur die Fälle mit keinem oder zwei Ereignissen stammen aus den geprüften Karten. Die übrigen Zeilen sind algebraische Kontrollen.</p>
+<details><summary>Rechenregel und zusätzliche Annahme</summary>
+<p>Für jeden neuen Punkt j zählen wir die Ereignisse hᵢⱼ strikt zwischen i und j. Dann prüfen wir</p>
+<div class="formula">Dⱼ(T) = 19 + ∑<sub>i ≺ j</sub> c(hᵢⱼ)(T − yᵢ)² = 0,<br>c(0…3) = (1, −9, 16, −8), &nbsp; c(h ≥ 4) = 0.</div>
+<p>Gesucht ist eine Uhr T grösser als alle Vorgängeruhren. Nach Verschieben um die letzte Vorgängeruhr bestimmen Vorzeichen und Monotonie die Existenz einer Lösung. Alle zulässigen Wurzeln sind in diesem Bereich eindeutig. Eine zweite Rechnung prüft die Vorzeichen in der ursprünglichen Differenzform.</p>
+<p>Die Dichtezeile entsteht ursprünglich durch Variation des Gewichts. Bei einem fest auf null gesetzten Gewicht ist die Zeile eine Zusatzbedingung. Lässt man sie weg, können die neuen Rohuhren frei bleiben. Der externe Lichtvergleich benötigt diese Zusatzbedingung nicht.</p>
+</details>
+<h3>Übertragung auf N26</h3>
+<p>Die erste Einstellung bei Abstand 2 L und 857 Takten funktioniert bei N25, scheitert jedoch in allen 16 N26-Fällen. Auf N26 erreicht das Signal aus dem Sondenereignis 26 diese Station nach 848,8516 Takten, jenes aus 9 nach 849,7375. Für alle 16 Fälle gemeinsam bleibt in der untersuchten Umgebung weniger als ein Takt dazwischen.</p>
+<table><thead><tr><th>Abstand</th><th>Prüfung nach</th><th>N25 früh und spät</th><th>N26</th></tr></thead><tbody>
+<tr><td>2 L</td><td>835 Takten</td><td>16 + 16</td><td>2 / 16</td></tr>
+<tr><td>2 L</td><td>849 Takten</td><td>16 + 16</td><td>16 / 16</td></tr>
+<tr><td>2 L</td><td>857 Takten</td><td>16 + 16</td><td>0 / 16</td></tr>
+<tr class="em"><td>3 L</td><td>839 ± 9 Takten</td><td>16 + 16</td><td>16 / 16</td></tr>
+</tbody></table>
+<p>Bei 3 L liegt die untere Grenze für die gemeinsame Ordnung bei 829,0035 Takten durch Ereignis 8 auf N25, die obere bei 848,1780 durch Ereignis 9 auf N26. Der Bereich von 830 bis 848 liegt vollständig dazwischen. Eine Reserve von zehn Takten um 839 würde die Ordnung ändern. Die ±9 beziehen sich allein auf den Zeitpunkt bei festgelegter Geometrie.</p>
+<p class="sub">Auf N26 liegen 7, 8 und 9 räumlich versetzt. Dort wird der Einbau des Empfängers geprüft. Die N25-Schlussfolgerung zur Trägerzeit gilt nur auf der dafür festgelegten Trägergeraden.</p>
+</section>
+<section id="lesen"><div class="label">03 &nbsp; / &nbsp; Lokale Rohuhren</div>
+<h2>Drei Zahlen unterscheiden die Modellfälle</h2>
+<p>Die Ereignisse 22, H und G sind kausal geordnet und haben Gewicht null. Wenn ihre Uhren zugänglich sind, kann G zwei frühere Werte mit der eigenen Anzeige vergleichen. Bei gemeinsamer positiver affiner Umrechnung der drei Uhren bleibt dieser Quotient unverändert.</p>
+<div class="formula">r = (y<sub>G</sub> − y<sub>H</sub>) / (y<sub>H</sub> − y₂₂)</div>
+<table><thead><tr><th>Ordnung</th><th>Präparation</th><th>r, nach aussen gerundet</th></tr></thead><tbody>
+<tr><td>N25 früh</td><td>heavy</td><td>0,65297 bis 0,65322</td></tr>
+<tr><td>N25 spät</td><td>heavy</td><td>0,65888 bis 0,66310</td></tr>
+<tr><td>N25 früh</td><td>light</td><td>0,70367 bis 0,70754</td></tr>
+<tr><td>N25 spät</td><td>light</td><td>1,03691 bis 1,20562</td></tr>
+<tr><td>N26 Kontrolle</td><td>heavy</td><td>0,25298 bis 0,25300</td></tr>
+<tr><td>N26 Kontrolle</td><td>light</td><td>0,29616 bis 0,29805</td></tr>
+</tbody></table>
+<p>Der Abstand zwischen den nächsten zwei Klassen liegt über 0,00567. Selbst wenn r um höchstens 1/512 in beide Richtungen abweicht, bleiben die sechs Klassen getrennt. Das Fehlerbudget gilt für den fertigen Quotienten. Einzelne Rohuhrfehler müssen separat übertragen werden.</p>
+<div class="trial"><h3>Quotienten prüfen</h3>
+<p class="sub">Die Schaltflächen setzen Beispielwerte aus den sechs berechneten Bereichen ein. Die Eingabe akzeptiert einen Dezimalpunkt oder ein Komma.</p>
+<div class="pickers"><button>Früh · heavy</button><button>Spät · heavy</button><button>Früh · light</button><button>Spät · light</button><button>N26 · heavy</button><button>N26 · light</button></div>
+<label>Uhrquotient r<input id="ratio" inputmode="decimal" value="0,7037"></label>
+<output aria-live="polite" id="answer">N25 · früh · light</output></div>
+<p>Auch die 48 berechneten Intervalle für die einzelnen Zustände und Zeitkarten überlappen sich nicht. Der geringste Abstand beträgt jedoch nur etwa 0,0000001082. Bei dem oben gewählten Fehlerbudget kann man daher keine eindeutige Identifikation aller Einzelzustände erwarten. Die sechs Bereiche wurden aus denselben Daten bestimmt, an denen sie geprüft wurden. Die Namen light und heavy bezeichnen Präparationen, keine unabhängig gemessenen Massen.</p>
+</section>
+<section id="rand"><div class="label">04 &nbsp; / &nbsp; Material und Messgerät</div>
+<h2>Der Empfänger darf das Transportziel nicht bestimmen</h2>
+<p>Die bisherige Transportregel wählt unter allen maximalen Ereignissen dasjenige mit den meisten Vorgängern. Auf N26 wechselt dieses Ziel von 10 zum neuen Empfänger G. Am Empfänger kommt jedoch nach der nativen Stromgleichung genau null Ladung an. Ein positiver Strom, der diese Bilanz erhält, kann dort nicht enden.</p>
+<div class="scroll"><table><thead><tr><th>Ordnung</th><th>Ziel</th><th>Vorgänger</th><th>Wege ab 0</th><th>Längste Wege</th><th>Links je längstem Weg</th></tr></thead><tbody>
+<tr><td>N25 mit 25 oder 29 Punkten</td><td>10</td><td>21</td><td>13</td><td>2</td><td>11</td></tr>
+<tr><td>N25 mit 33 oder 35 Punkten</td><td>R = 32</td><td>31</td><td>53</td><td>6</td><td>13</td></tr>
+<tr><td>N26 mit 26 oder 30 Punkten</td><td>10</td><td>21</td><td>13</td><td>2</td><td>11</td></tr>
+<tr class="em"><td>N26 mit 32 Punkten</td><td>G = 31</td><td>28</td><td>44</td><td>2</td><td>10</td></tr>
+<tr><td>Nur Punkte mit positivem Gewicht, beide Modelle</td><td>10</td><td>17</td><td>8</td><td>2</td><td>11</td></tr>
+</tbody></table></div>
+<p>Die Wege verlaufen über direkte Nachbarn der jeweiligen Ordnung. Bei gleicher Dauer aller Verbindungen sind die längsten Wege optimal. Die letzte Zeile verwendet eine zusätzliche Regel. Wir beschränken die Ordnung zuerst auf die Ereignisse mit positivem Gewicht und bestimmen die direkten Nachbarn neu. Das Hinzufügen passiver Punkte lässt diese Ordnung unverändert. Ob diese Auswahl dem physikalischen Staub entspricht, ist offen.</p>
+<h3>Was lässt sich schon aus der ursprünglichen Präparation ableiten?</h3>
+<p>Die archivierten Zustände liefern einen vorzeichenbehafteten Strom j und seine Bilanz b. Wir betrachten die Transportrichtung −j. Die erste Randgruppe umfasst 0 bis 3, die späte Gruppe 7 bis 10. T bezeichnet das seitliche Ende der ursprünglichen Ordnung, auf N25 die Nummer 24 und auf N26 die Nummer 25.</p>
+<div class="formula">jᵢⱼ = cᵢⱼ wⱼ (yⱼ − yᵢ) &nbsp; für i ≺ j<br>bᵢ = ∑<sub>j ≻ i</sub> jᵢⱼ − ∑<sub>k ≺ i</sub> jₖᵢ<br>Q = −∑<sub>i = 0…3</sub> bᵢ &nbsp; &nbsp; B = ∑<sub>i = 7…10</sub> bᵢ &nbsp; &nbsp; S = b<sub>T</sub></div>
+<p>Bei stationären inneren Uhren gilt Q = B + S. Alle 32 archivierten Intervalle sind mit der inneren Bilanz und dieser Gleichung vereinbar. Die Bilanz an G verschwindet, weil alle dort endenden Terme den Faktor w<sub>G</sub> = 0 tragen und G keine Nachfolger hat.</p>
+<p>Ein nichtnegativer Vorwärtsstrom, der jede einzelne Randbilanz erhält, scheitert in beiden Modellen bereits an den ersten drei Schnitten. Wir schwächen die Forderung ab und erhalten nur die Gesamtquelle Q, die Hauptsenke B und die separate Seitensenke S. Innerhalb der beiden Gruppen darf sich die Ladung neu verteilen.</p>
+<table><thead><tr><th>Modell</th><th>Seitlicher Anteil S/Q in %</th><th>Aufteilung möglich</th></tr></thead><tbody>
+<tr><td>N25</td><td>+0,000410 bis +0,822835</td><td>16 / 16</td></tr>
+<tr><td>N26</td><td>−1,328937 bis −0,000645</td><td>0 / 16</td></tr></tbody></table>
+<p>Auf N25 kann die Quelle in 3 liegen. Der Anteil B gelangt über 4, 11, 12 und 14 nach 7, der Anteil S über 4 und 23 nach 24. Beide Wege funktionieren auch über 5 anstelle von 4. Die Aufteilung ist damit realisierbar, der Weg bleibt mehrdeutig.</p>
+<p>Auf N26 ist S negativ, obwohl T ein Endpunkt der ursprünglichen Ordnung ist. Bei festem Q erfordert die nächste nichtnegative Aufteilung S′ = 0 und B′ = Q. Dazu müsste man je nach Zustand rund 0,000645 bis 1,329 Prozent von Q umverteilen. Das ist eine Untergrenze für die Änderung dieser Aufteilung. Daraus folgt keine Aussage über negative physikalische Masse.</p>
+<details><summary>Warum das Vorzeichen auf allen 32 Zuständen feststeht</summary>
+<p>Setze dᵢ = y<sub>T</sub> − yᵢ, A = d₄ + d₅ + d₆ + d₂₁ und U = d₁₉ + d₂₂. Für w<sub>T</sub> = 2<sup>−m</sup> &gt; 0 liefert die letzte Spalte der Schichtkoeffizienten</p>
+<div class="formula">N25 &nbsp; S/w<sub>T</sub> = 9A + 8(d₁₆ + d₁₇ + d₂₀) − 16U − d₂₃<br>N26 &nbsp; S/w<sub>T</sub> = −16A + 8U − d₂₃ − d₂₄.</div>
+<p>Bei den vier Beiträgen in A wächst die Zahl der Zwischenereignisse von eins auf zwei. Dadurch wechselt der Koeffizient in der Bilanz von +9 auf −16. Die archivierten Intervalle ergeben A &gt; 10, 0 &lt; U &lt; 6, d₁₆, d₁₇, d₂₀ jeweils grösser als 2 sowie 0 &lt; d₂₃ &lt; 1 und auf N26 zusätzlich 0 &lt; d₂₄ &lt; 1. Damit gilt auf N25 bereits S/w<sub>T</sub> &gt; 41 und auf N26 S/w<sub>T</sub> &lt; −112.</p>
+<p>Direktes Summieren an der letzten Schnittfläche liefert dieselbe Einschliessung wie die Auswertung der Schichten. Der Vorzeichenwechsel folgt aus diesen Ordnungen und den vorliegenden Uhrschranken. Eine allgemeine Aussage für grössere Ordnungen lässt sich daraus nicht gewinnen.</p>
+</details>
+</section>
+<section id="werte"><div class="label">05 &nbsp; / &nbsp; Alle Präparationen</div>
+<h2>Uhrquotient und seitlicher Anteil</h2>
+<p>Die Zahl neben der Präparation ist der Exponent m im Gewicht des seitlichen Endes. Jede Zeile kombiniert zwei Zeitzuordnungen auf N25 und die Kontrollkarte auf N26. Die Zeitverschiebung ändert den ursprünglichen N25-Strom nicht.</p>
+<div class="scroll" tabindex="0" aria-label="Einzelwerte, seitlich verschiebbar"><table class="resulttable"><thead><tr><th>Fall</th><th>r N25 früh</th><th>r N25 spät</th><th>r N26</th><th>S/Q N25 %</th><th>S/Q N26 %</th></tr></thead><tbody><tr><td>light 20</td><td>0,7036704</td><td>1,2056165</td><td>0,2961656</td><td>0,822834</td><td>−1,328937</td></tr><tr><td>light 21</td><td>0,7053185</td><td>1,1048585</td><td>0,2968359</td><td>0,414251</td><td>−0,658878</td></tr><tr><td>light 22</td><td>0,7063996</td><td>1,0684289</td><td>0,2973694</td><td>0,207738</td><td>−0,328020</td></tr><tr><td>light 23</td><td>0,7069777</td><td>1,0517906</td><td>0,2976970</td><td>0,104016</td><td>−0,163652</td></tr><tr><td>light 24</td><td>0,7072748</td><td>1,0437783</td><td>0,2978779</td><td>0,052044</td><td>−0,081736</td></tr><tr><td>light 25</td><td>0,7074253</td><td>1,0398409</td><td>0,2979730</td><td>0,026031</td><td>−0,040845</td></tr><tr><td>light 26</td><td>0,7075010</td><td>1,0378886</td><td>0,2980218</td><td>0,013018</td><td>−0,020417</td></tr><tr><td>light 27</td><td>0,7075389</td><td>1,0369164</td><td>0,2980464</td><td>0,006509</td><td>−0,010207</td></tr><tr><td>heavy 20</td><td>0,6529710</td><td>0,6630922</td><td>0,2529959</td><td>0,052453</td><td>−0,082675</td></tr><tr><td>heavy 21</td><td>0,6530950</td><td>0,6609724</td><td>0,2529881</td><td>0,026234</td><td>−0,041318</td></tr><tr><td>heavy 22</td><td>0,6531571</td><td>0,6599134</td><td>0,2529844</td><td>0,013118</td><td>−0,020655</td></tr><tr><td>heavy 23</td><td>0,6531882</td><td>0,6593841</td><td>0,2529826</td><td>0,006559</td><td>−0,010326</td></tr><tr><td>heavy 24</td><td>0,6532038</td><td>0,6591195</td><td>0,2529817</td><td>0,003280</td><td>−0,005163</td></tr><tr><td>heavy 25</td><td>0,6532116</td><td>0,6589872</td><td>0,2529813</td><td>0,001640</td><td>−0,002582</td></tr><tr><td>heavy 26</td><td>0,6532155</td><td>0,6589210</td><td>0,2529811</td><td>0,000820</td><td>−0,001291</td></tr><tr><td>heavy 27</td><td>0,6532174</td><td>0,6588880</td><td>0,2529809</td><td>0,000410</td><td>−0,000646</td></tr></tbody></table></div>
+<p class="sub">Angezeigt wird jeweils die abgerundete Untergrenze, auch bei negativen Werten. Die Dateien Empfaenger.json und Strom.json enthalten beide Intervallgrenzen als Brüche. Auf schmalen Bildschirmen lässt sich die Tabelle seitlich verschieben.</p>
+</section>
+<section id="beleg"><div class="label">06 &nbsp; / &nbsp; Prüfstatus und Reproduktion</div>
+<h2>Was noch gemessen werden muss</h2>
+<p>Für die nächste Prüfung muss ein unabhängig geführtes Empfangsprotokoll die Pulse 0 und 7 derselben N25-Historie zuordnen. Vorab sind Stationslage, Taktrate, Prüfzeitpunkt und eine Kontrolle gegen Signalverlust festzulegen. Für die Materialseite braucht es eine unabhängig begründete Wahl der Quelle und des Endpunkts sowie eine Erklärung für die seitliche Bilanz auf N26.</p>
+<div class="note warning"><strong>P3 bleibt auf HOLD.</strong> Die unabhängige Zeitablesung bei 7, die physikalische Masseneichung und die Fläche derselben mitbewegten Staubschale fehlen. Acht Pilotradien und 60 P3-Prüfpunkte bleiben auf NOT_RUN.</div>
+<p>Der Ausgangsstand ist im <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/4ddaac9de8fdd71363debeed7fdf4bcd46163f58/research/rax_cqg/dust_collapse/p3_transport_und_traegerzeit_v0_1">Projektarchiv zu PR #494</a> festgehalten. Das Reproduktionspaket enthält diese Ausgangsdaten. Die neuen Berechnungen verwenden rationale Intervallgrenzen. Die geprüften Eingaben sind die archivierten Lösungen der ursprünglichen Gleichungen.</p>
+<table><thead><tr><th>Zweitprüfung</th><th>Umfang</th></tr></thead><tbody>
+<tr><td>Ordnungen mit ganzzahligen Koordinaten nach Skalierung</td><td>18</td></tr>
+<tr><td>Dichtegleichungen einschliesslich Gegenproben</td><td>176</td></tr>
+<tr><td>Gemeinsam umgerechnete Uhrtripel</td><td>384</td></tr>
+<tr><td>Flusskonstruktionen an Intervallmitten, mit angepasster Aufteilung auf N26</td><td>64</td></tr>
+</tbody></table>
+<p>Das Paket entpacken und mit Python ab 3.10 im Paketordner <code>python3 -B verify.py</code> ausführen. Dieser Aufruf prüft die SHA-256-Summen und erzeugt alle fünf JSON-Dateien zum bytegenauen Vergleich im Arbeitsspeicher. <code>python3 -B leser.py &lt; Beispiel.json</code> prüft eine synthetische Eingabe.</p>
+</section></main>
+<footer>CST-DUST · P3 · Modellprüfung auf endlichen Ordnungen · 11. Dezember 2026</footer>
+<script>
+'use strict';
+const groups={"N25_heavy_frueh": ["0.65297", "0.65322"], "N25_heavy_spaet": ["0.65888", "0.66310"], "N25_light_frueh": ["0.70367", "0.70754"], "N25_light_spaet": ["1.03691", "1.20562"], "N26_heavy_Kontrolle": ["0.25298", "0.25300"], "N26_light_Kontrolle": ["0.29616", "0.29805"]};
+const names=['N25_heavy_frueh','N25_heavy_spaet','N25_light_frueh','N25_light_spaet','N26_heavy_Kontrolle','N26_light_Kontrolle'];
+const pretty=['N25 · früh · heavy','N25 · spät · heavy','N25 · früh · light','N25 · spät · light','N26 · Kontrolle · heavy','N26 · Kontrolle · light'];
+const ratio=document.getElementById('ratio'),answer=document.getElementById('answer'),buttons=document.querySelectorAll('.pickers button');
+function evaluate(){
+ const raw=ratio.value.trim().replace(',','.');
+ const valid=/^\d{1,6}(\.\d{1,30})?$/.test(raw);
+ let found=-1;
+ if(valid){
+  const [whole,part='']=raw.split('.'), n=BigInt(whole+part), d=10n**BigInt(part.length);
+  found=names.findIndex(k=>{
+    const [lo,hi]=groups[k].map(s=>BigInt(s.replace('.','')));
+    return (lo*512n-100000n)*d<=51200000n*n && (hi*512n+100000n)*d>=51200000n*n;
+  });
+ }
+ buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(found===i)));
+ answer.textContent=!valid?'Bitte eine nichtnegative Dezimalzahl mit bis zu 30 Nachkommastellen eingeben.':
+   found<0?'Mit ±1/512 passt der Wert zu keiner der sechs Klassen.':'Vereinbar mit '+pretty[found]+' bei ±1/512 im Quotienten.';
+}
+buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+ const [a,b]=groups[names[i]].map(Number);
+ ratio.value=((a+b)/2).toFixed(6).replace('.',',');
+ evaluate();
+}));
+ratio.addEventListener('input',evaluate);
+evaluate();
+</script></body></html>
