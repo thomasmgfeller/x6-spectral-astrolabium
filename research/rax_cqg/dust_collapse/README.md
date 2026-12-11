@@ -1,5 +1,7 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+**P3 · Kausalprüfung auf N25 und N26 · 11. Dezember 2026.** 496 Einzelentfernungen grenzen den Vorzeichenwechsel der Seitenbilanz ein. Bei festgehaltenen Feldern scheitern alle 32 gezielten N26-Varianten an der lokalen Bilanz bei Ereignis 21. Die zusätzliche Taktprüfung betrifft die Robustheit der klassischen Massenauslese. P3 bleibt auf HOLD. [Bericht, Forschungsplan und Prüfpaket](p3_kausalpruefung_v0_1/README.md)
+
 **P3 · Ereignis 7 und die Strombilanz auf N25 und N26 · 11. Dezember 2026.** Eine Empfangsprüfung nach 839 ± 9 Takten könnte die beiden N25-Zeitzuordnungen unterscheiden. Die unabhängige Messung steht aus. Mit zusammengefassten Randgruppen und separater Seitensenke ist ein nichtnegativer Vorwärtsstrom in 16 von 16 N25-Fällen und in keinem der 16 N26-Fälle möglich. [Prüfbericht, Uhrvergleich und Reproduktionspaket](p3_ereignis_7_und_strombilanz_v0_1/README.md)
 
 **P3 · Staubtransport und Trägerzeit auf N25 · 11. Dezember 2026.** Bei gemeinsamer Eigenzeiteichung scheidet der Sondenweg über 22, 27 und 28 in allen 16 Modellfällen als optimaler Staubtransport aus. Eine passive Sonde bleibt möglich. Eine unabhängige Ablesung bei Ereignis 7 steht aus. [Prüfbericht mit Empfangsrechner und Reproduktionspaket](p3_transport_und_traegerzeit_v0_1/README.md)
