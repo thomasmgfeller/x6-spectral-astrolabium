@@ -6,6 +6,18 @@ In 224 der 320 Prüffälle ergeben dieselbe kausale Ordnung, dieselben Randwerte
 
 [Bericht mit allen 320 Prüffällen lesen](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_lokale_uhren_und_kopplung_v0_1/X6_Uhren_und_Kopplung.html) · [Tabelle der Einzelfälle](X6_Kopplungsraster.csv) · [Beweis für λ = 0](ausschluss.md) · [Prüfpaket](X6_Uhren_und_Kopplung_Pruefpaket.zip) · [SHA-256-Prüfsummen](SHA256SUMS)
 
+## Zitieren und nachprüfen
+
+Thomas Gfeller (2026). *Local Clock Observables and Non-Uniqueness of Stationary Solutions in Finite Causal-Set Dust Models — A Reproducible Study of N25 and N26*. X6 Spectral Astrolabium, CST-DUST 2.4.1 und 2.4.2. Zenodo. [10.5281/zenodo.25094604](https://doi.org/10.5281/zenodo.25094604).
+
+[Release mit sieben Einzeldateien](https://github.com/thomasmgfeller/x6-spectral-astrolabium/releases/tag/cst-dust-2026-12-11-local-clocks-v0.1) · [Prüfpaket, 2,4 MB](https://github.com/thomasmgfeller/x6-spectral-astrolabium/releases/download/cst-dust-2026-12-11-local-clocks-v0.1/X6_Uhren_und_Kopplung_Pruefpaket.zip) · [Englische Zusammenfassung](RELEASE_NOTES.md) · [Zitationsdatei mit DOI](CITATION.cff) · [Downloadnachweis](PUBLIC_DOWNLOAD.json)
+
+Die DOI bezeichnet den vollständigen Softwarestand. Die Studie liegt darin unter `research/rax_cqg/dust_collapse/p3_lokale_uhren_und_kopplung_v0_1/`. Der Download von Zenodo enthält das gleiche Prüfpaket wie der GitHub-Release. Der [Downloadtest](https://github.com/thomasmgfeller/x6-spectral-astrolabium/actions/runs/48808708271/job/150066533525) prüft die Grösse und die MD5-Prüfsumme des Gesamtarchivs sowie acht Dateien anhand ihrer SHA-256-Werte. Für die Wiederholung im [veröffentlichten Studienordner](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/cst-dust-2026-12-11-local-clocks-v0.1/research/rax_cqg/dust_collapse/p3_lokale_uhren_und_kopplung_v0_1/) mit Python 3.12 wird eine Internetverbindung benötigt.
+
+```sh
+python3 -B check_zenodo.py --record 25094604
+```
+
 ## Was acht Uhren erkennen
 
 Eine lokale Regel identifiziert den Beobachtungspunkt aus seiner kausalen Vergangenheit. Bei bekannter Kopplung stimmt das aus acht Uhren ermittelte Vorzeichen der Seitenbilanz in allen 480 gefundenen zulässigen Lösungen mit der vollständigen Rechnung überein. Die Regel lässt offen, welche Lösung zum Messzeitpunkt gehört. Wie die Uhrwerte zum Beobachter gelangen, ist physikalisch noch zu begründen.
