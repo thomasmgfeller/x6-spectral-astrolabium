@@ -74,19 +74,25 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 
 [Eichfeld-Labor öffnen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/eichfeld/index.html) · [Forschungsbericht (PDF) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/eichfeld_u1_v0_1/X6_Eichfeld_U1_Blindtest.pdf) · [Code und 256 Blindtestfälle (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/eichfeld_u1_v0_1/X6_Eichfeld_U1_Pruefpaket.zip)
 
-## CST-DUST · Staubball · Wie entsteht klassische, dynamische Raumzeit mit Materie aus diskreten Bausteinen?
+## CST-DUST · Staubball · Wie lässt sich der Radius eines Staubballs aus Kausaldaten bestimmen?
 
-Am kollabierenden Staubball wird die Frage messbar. Wie gross sind zwei anfangs gleich grosse Kugeln verschiedener Masse nach derselben Staubeigenzeit? Im Modell mit 23 Ereignissen beginnt die Untersuchung an Ereignis 21. Es trägt Staub und hat keinen Nachfolger.
+Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
+
+**Wissenschaftlicher Gesamtbericht · 11. Dezember 2026**
+
+P3 bleibt auf HOLD. Die acht frühen Radiuswerte sind Teil der 60 noch nicht ausgeführten Prüfpunkte. Der Gesamtbericht verbindet 43 Einträge und zeigt, welche Voraussetzungen fehlen.
+
+[P3-Gesamtbericht lesen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_forschungsstand_v0_1/) · [Inventar und Abhängigkeiten](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_forschungsstand_v0_1/index.html#inventar)
 
 ### Vollständiger C-Rang unter y4 = y5
 
-Aktueller Stand · 9. Dezember 2026
+Mathematischer Teilbefund · 9. Dezember 2026
 
 Die vollständigen C-Matrizen für N25 und N26 behalten nach Einsetzen der bewiesenen Relation y4 = y5 den generischen Rang 6. Die exakten stationären Ränge bleiben in allen 32 Archivfällen OPEN: Sämtliche festen Zeugenintervalle enthalten null.
 
 **P3 HOLD · Acht Pilotradien und 60 Prüfpunkte NOT_RUN.**
 
-- [Aktuellen Bericht lesen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/native_c_rang_y4gleichy5_v0_1/CST_DUST_Vollstaendiger_C_Rang.html)
+- [Bericht zum C-Rang lesen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/native_c_rang_y4gleichy5_v0_1/CST_DUST_Vollstaendiger_C_Rang.html)
 - [Studie, Quellen und Prüfungen auf GitHub →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/native_c_rang_y4gleichy5_v0_1/)
 - [Publikationsvermerk und Verifikation →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/reports/CST_DUST_Vollstaendiger_C_Rang_Publikation.md)
 - [Original-Reproduktionspaket auf GitHub →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/packages/CST_DUST_Vollstaendiger_C_Rang_Reproduktion.zip)
@@ -98,7 +104,7 @@ Die vollständigen C-Matrizen für N25 und N26 behalten nach Einsetzen der bewie
 
 [Früheres Methodenpapier](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/methods/staubball-methoden.html) · [Frühere Herleitung und Zertifikate auf GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/e82b46fd1e33053133456be1708a47a1e685fcd8/research/rax_cqg/dust_collapse/reports/CST-DUST-Stationaritaet.md)
 
-Der physikalische Radiustest P3 steht auf HOLD. Für die acht Pilotradien und 60 Prüfpunkte fehlen die unabhängige Masseneichung und die Flächenmessung derselben mitbewegten Stauboberfläche.
+P3 bleibt auf HOLD. Die acht frühen Radiuswerte sind Teil der 60 noch nicht ausgeführten Prüfpunkte. Der Gesamtbericht verbindet 43 Einträge und zeigt, welche Voraussetzungen fehlen.
 
 Vergleiche im interaktiven Labor lokale und geglättete Massenschätzungen für zwölf Kausalordnungen am festen Messschnitt eines klassischen Referenzkollapses.
 
