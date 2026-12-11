@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CST-DUST · Wie lässt sich die Sondenbewegung prüfen?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#152e3e;font:17px/1.58 system-ui,sans-serif;--teal:#006b62;--rust:#9c4318;--rule:#c5d3d4}
+main,header,footer{max-width:900px;margin:auto;padding:0 28px}header{padding-top:38px}main{padding-bottom:18px}
+h1,h2{font-family:Georgia,serif;line-height:1.12;letter-spacing:-.022em;text-wrap:balance}h1{font-size:clamp(2.05rem,5.4vw,3.45rem);margin:.38em 0}h2{font-size:clamp(1.55rem,4vw,2.18rem);margin:.4em 0 .7em}h3{font-size:1.1rem;margin-top:1.65em}p{margin:.85em 0}section,footer{border-top:1px solid var(--rule);padding-block:25px}footer{font-size:.91rem;padding-bottom:60px}a{color:#005e63;text-underline-offset:.17em}
+.k{font-size:.81rem;text-transform:uppercase;color:var(--teal);font-weight:750;letter-spacing:.09em}.lead{font-size:1.19rem;max-width:46em}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin:1.3em 0 1.5em;font-size:.92rem}
+.note,figure,.eq,details{margin:1.1em 0;background:white;padding:16px 20px;border:1px solid #d4dddc;border-radius:8px}
+.note{border-left:5px solid var(--teal);background:#e8f3f0}.note p:first-child,details p:first-child{margin-top:0}.note p:last-child,details p:last-child{margin-bottom:0}
+.eq{font:1.12em/1.6 Georgia,serif;background:#edf2f3;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--teal);font-weight:690}table{font-size:.94em;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:1.1em 0}td,th{border-bottom:1px solid #d2dcdc;padding:10px 8px;text-align:right;vertical-align:top}
+td:first-child,th:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}th{color:var(--teal);line-height:1.25}figcaption,.sub{color:#465e69;font-size:.9em}svg{width:100%;display:block;max-width:670px;margin:0 auto .6em}code{font-size:.92em;overflow-wrap:anywhere}
+.ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}input{accent-color:var(--teal);height:32px;min-width:120px;flex:1}button{background:#fff;color:var(--teal);border:1px solid var(--teal);border-radius:6px;font-size:1rem;min-height:40px;padding:6px 10px}output{font-weight:650}li{padding-bottom:.45rem}
+@media(max-width:580px){body{font-size:16px}main,header,footer{padding-inline:17px}header{padding-top:26px}table{font-size:.85em;overflow-wrap:anywhere;hyphens:auto}td,th{padding:9px 4px}.note,figure,.eq,details{padding:13px 12px}.lead{font-size:1.08rem}section{padding-block:19px}ol,ul{padding-left:1.3em}}
+@media print{body{background:white;font-size:10.5pt}nav,.ctrl,#calc,button{display:none}main,header,footer{padding:0}figure,table,.eq,.note{break-inside:avoid}h2,h3{break-after:avoid}details{break-inside:auto}details>*{display:block}}
+</style>
+<header>
+<div class="k">CST-DUST &nbsp; / &nbsp; P3 &nbsp; · &nbsp; 11. Dezember 2026</div>
+<h1>Muss die Sonde ab Ereignis 22 beschleunigen?</h1>
+<p class="lead">Auf der veröffentlichten N25-Geometrie kann eine beschleunigte Bahn die Uhrzeiten erklären. Die diskreten Gleichungen wählen diese Bahn aber nicht aus. Mit derselben Kausalordnung und denselben drei Referenzanzeigen sind auch andere Geometrien möglich, in denen die Sonde gleichförmig fliegt.</p>
+<nav><a href="#test">Zwei zusätzliche Anzeigen</a><a href="#karten">Gegenbeispiele</a><a href="#bahn">Beschleunigung</a><a href="#ordnung">Diskrete Dynamik</a><a href="#audit">Nachrechnung</a></nav>
+</header>
+<main>
+<section id="test">
+<div class="k">01 &nbsp; Entscheidbarer Test für N25</div>
+<h2>Die Trägeruhr bei 2 und 4 ablesen</h2>
+<p>Die Sonde startet bei Ereignis 22, passiert den mittleren Kontakt 27 und endet bei 28. Der Anteil <i>u</i> gibt an, welcher Teil ihrer gesamten Eigenzeit bis 27 vergeht. Die native Rohuhr setzt dafür in allen 16 N25-Fällen höchstens <strong>33,1343 %</strong> an. Dafür wird eine konstante Umrechnung von Uhrdifferenzen in Eigenzeiten vorausgesetzt.</p>
+<p>Die getrennte Referenzuhr läuft auf einer geraden Bahn. Von ihr liegen im früheren Laborlauf drei Modellanzeigen vor, nämlich 0, 561 und 1024 Takte bei den Ereignissen 0, 12 und 10. Für 2 und 4 lassen sich aus der früheren Karte <strong>246 und 515 Takte</strong> berechnen. Diese beiden Werte sind Vorhersagen. Eine unabhängige Aufzeichnung steht aus.</p>
+<figure>
+<svg viewBox="0 0 580 181" role="img" aria-labelledby="plot">
+<title id="plot">Vergrösserter Ausschnitt des Zeitanteils. Die Obergrenze der Rohuhr liegt bei 33,1343 Prozent, die untere Grenze aus den erwarteten Trägertakten bei 34,4473 Prozent.</title>
+<g fill="#152e3e" font-family="system-ui,sans-serif" font-size="17">
+<text x="28" y="26" fill="#9c4318" font-weight="bold">Rohuhr ≤ 33,1343 %</text>
+<path d="M28 49 H256.3" stroke="#b95525" stroke-width="13"/><path d="M256.3 36 v77" stroke="#9c4318" stroke-width="2" stroke-dasharray="3 3"/>
+<path d="M396.8 93 H563" stroke="#00756a" stroke-width="13"/><path d="M396.8 36 v77" stroke="#006b62" stroke-width="2" stroke-dasharray="3 3"/>
+<text x="562" y="77" text-anchor="end" fill="#006b62" font-weight="bold">u &gt; 34,4473 %</text>
+<path d="M262 60 H390 M262 56v8 M390 56v8" stroke="#506776" stroke-width="1.6"/>
+<text x="326" y="49" text-anchor="middle">1,31 Pp.</text>
+<path d="M28 124 H563 M28 124v6 M135 124v6 M242 124v6 M349 124v6 M456 124v6 M563 124v6" fill="none" stroke="#59727c"/>
+<g text-anchor="middle"><text x="28" y="151">31</text><text x="135" y="151">32</text><text x="242" y="151">33</text><text x="349" y="151">34</text><text x="456" y="151">35</text><text x="563" y="151">36</text><text x="296" y="177">Eigenzeitanteil in %</text></g></g>
+</svg>
+<figcaption>Ausschnitt der Grenzwerte für die erwarteten Anzeigen 246, 515 und 1024. Der Abstand beträgt mehr als 1,31 Prozentpunkte. Die farbigen Bereiche zeigen notwendige Bedingungen.</figcaption>
+</figure>
+<div class="note"><strong>Messregel.</strong> Zeigt die Trägeruhr bei 2 genau 246 und bei 10 genau 1024 Takte, reichen bei 4 bereits <strong>505 Takte oder mehr</strong>, um alle 16 nativen Anteile unter den folgenden Voraussetzungen auszuschliessen. Ein kleinerer Wert lässt die Frage mit dieser Schranke offen.</div>
+<p>Die Aussage gilt in einer flachen Raumzeit für eine inertiale Trägeruhr, eine gleichförmige Sonde und ein Ende der Sondenmessung spätestens zur Trägerzeit von 10. Der Zeitvergleich erfolgt im Ruhesystem der Trägeruhr. Alle drei Anzeigen haben eine Rundungsunsicherheit von höchstens einem halben Takt.</p>
+<details open><summary>Warum die Schranke für alle passenden Raumrichtungen gilt</summary>
+<p>Seien <i>t₂, t₄, T</i> die Trägerzeiten bei 2, 4 und 10. Die Trägeruhr ruht im räumlichen Ursprung. <i>V, A, B</i> bezeichnen die Ereignisse 22, 27 und 28. Für den Abstand des jeweiligen Ereignisses vom Ursprung schreiben wir <i>r</i>.</p>
+<ol>
+<li>V ist raumartig zu 2 und liegt in der zeitartigen Vergangenheit von 10. Somit ist <i>tᵥ − t₂ &lt; rᵥ &lt; T − tᵥ</i>. Daraus folgt <i>tᵥ &lt; (T + t₂)/2</i>.</li>
+<li>A liegt in der Zukunft von 4 und ist raumartig zu 10. Damit gilt <i>T − tₐ &lt; rₐ &lt; tₐ − t₄</i>, also <i>tₐ &gt; (T + t₄)/2</i>.</li>
+<li>Bei konstanter Geschwindigkeit kürzt sich der Lorentzfaktor im Zeitanteil heraus. Setzt man die grösste erlaubte Endzeit T und dann den spätesten Start ein, erhält man die kleinste untere Schranke.</li>
+</ol>
+<div class="eq">u = (tₐ − tᵥ)/(tᵦ − tᵥ) &gt; (t₄ − t₂)/(T − t₂)</div>
+<p>Für die drei Zählstände <i>j, l, m</i> bei 2, 4 und 10 sinkt die rechte Seite, wenn die Start- und Endzeit grösser oder die mittlere Zeit kleiner wird. Mit den drei halben Taktzellen ergibt sich <strong>u &gt; (l − j − 1)/(m − j)</strong>. Für die erwarteten Werte folgt 268/778 = 134/389. Selbst die vorsichtige Kombination 247, 514, 1024 liefert noch 38/111, also mehr als 34,23 %. Sie schliesst eine mögliche gemeinsame affine Verschiebung der Trägeruhr innerhalb der alten Endzellen ein.</p>
+<p>Die frühere Schranke von 70 % nutzt zusätzlich die alten Positionen von 22, 15 und 5. Sie gilt dort auch ohne Endzeitgrenze. Die neue Rechnung kommt mit weniger geometrischen Daten aus und benötigt das Messfenster.</p>
+</details>
+<div class="note" id="calc"><label for="t4"><b>Probe mit veränderter Anzeige bei 4</b></label>
+<div class="ctrl"><span>480</span><input id="t4" type="range" min="480" max="530" step="1" value="515"><span>530</span><button id="reset" type="button">Zurücksetzen</button></div>
+<output id="result" for="t4" aria-live="polite"></output>
+<p class="sub">Hier bleiben die Anzeigen bei 2 und 10 fest auf 246 und 1024. Die untere Grenze ist auf vier Nachkommastellen abgerundet.</p></div>
+</section>
+<section id="karten"><div class="k">02 &nbsp; Kontrolle der Geometrie</div>
+<h2>Dieselben drei Eichpunkte lassen mehrere Bahnen zu</h2>
+<p>Beide neuen Karten behalten die vollständige erweiterte N25-Ordnung, die gerade Trägerbahn, die Punkte 0, 12 und 10 sowie das Zeitfenster bis 2 L bei. Andere Koordinaten dürfen sich ändern. Karte B übernimmt zusätzlich den ursprünglichen Punkt 7. In beiden Karten können die zwei Sonden ab 15 und 22 gleichförmig alle vier Zeitdifferenzen erfüllen.</p>
+<table><thead><tr><th>Karte</th><th>Takt bei 2</th><th>bei 4</th><th>bei 7</th><th>Abstand D in L</th></tr></thead>
+<tbody><tr><td>Frühere Karte</td><td>246</td><td>515</td><td>821</td><td>1,3485–<wbr>1,3513</td></tr>
+<tr><td>A</td><td>373</td><td>450</td><td>924</td><td>1,1148–<wbr>1,1468</td></tr>
+<tr><td>B</td><td>343</td><td>360</td><td>821</td><td>0,7590–<wbr>0,7725</td></tr></tbody></table>
+<p class="sub">Nominale Zählstände bei 512 Takten pro L. D ist der invariante raumartige Abstand zwischen den mittleren Kontakten 25 und 27. Die Bereiche enthalten die frühere gemeinsame Skalenunsicherheit. Die erste Zeile berücksichtigt zusätzlich das simulierte Zeitraster der sieben Empfangsstationen. Alle Intervallgrenzen sind nach aussen gerundet.</p>
+<p>Bei 7 ergeben die alten Eichzellen für die frühere Karte 821 oder 822 Takte, für A dagegen 924 oder 925. Karte B zeigt die Grenze dieser Gegenprobe. Auch eine perfekte Bestätigung des Zeitpunkts 7 würde die Möglichkeit einer gleichförmigen Bahn offenlassen.</p>
+<p><strong>Welche Daten bleiben gleich?</strong> Die Ordnung und die Rohuhrintervalle bleiben erhalten. Die Karten reproduzieren die drei alten Uhrenanzeigen. Die simulierten Lichtsignale der vier neuen Kontakte und die übrigen alten Koordinaten gehören jeweils zur gewählten Geometrie. Die neuen Karten sind nachträglich angepasste Gegenbeispiele. Sie ersetzen keine unabhängig gemessenen Positionen.</p>
+<details><summary>Konstruktion beider Karten und Prüfung aller 406 Paare</summary>
+<p>Für jede Sonde sei Δy die Differenz zwischen Ende und Start der Rohuhr. Ein gemeinsamer Faktor κ legt die Eigenzeit κΔy fest. Bei festem räumlichem Verschiebungsvektor Δx setzen wir die Zeitdifferenz der Endpunkte auf √(|Δx|² + (κΔy)²). Den mittleren Kontakt wählen wir als affinen Punkt mit dem nativen Anteil u. Damit erhalten beide Abschnitte exakt dieselbe Umrechnung ihrer jeweiligen Rohuhrdifferenz.</p>
+<p>Für alle 16 archivierten N25-Boxen funktioniert auf A jeder Faktor 0 &lt; κ ≤ 1/64 und auf B jeder Faktor 0 &lt; κ ≤ 1/128. Je Karte sind die alten Punkte und die räumlichen Endpositionen für sämtliche Fälle fest. Die Kontaktzeiten und die Zwischenpunkte hängen von den Uhrwerten ab. Ein gemeinsames Beispiel ist κ = 1/128 L je Rohuhreinheit. Die Zeitursprünge der beiden Sonden bleiben frei.</p>
+<p>Die drei Paare jeder Sondenlinie sind für jeden positiven Faktor konstruktiv zeitartig. Für die übrigen 400 Paare werden alle Koordinaten mit rationalen Intervallen eingeschlossen. Jedes Intervallquadrat und jede nötige Zeitorientierung erhält das vorgegebene Vorzeichen. Das gilt über den ganzen Faktorbereich. Der Grenzfall κ = 0 ist ausgeschlossen.</p>
+<p>Der frühere Hilfspunkt C = 0,3 X₂₂ + 0,7 X₁₅ lag zeitartig vor Ereignis 5. Das Quadrat des Intervalls zu 5 wechselt von rund +0,000329 L² auf −0,031618 L² in A und −0,013752 L² in B. Die Voraussetzung des früheren 70-%-Beweises ist damit in beiden Gegenbeispielen verletzt.</p>
+</details></section>
+<section id="bahn"><div class="k">03 &nbsp; Feste Kontakte aus PR 490</div>
+<h2>Wie stark müsste die Sonde beschleunigen?</h2>
+<p>Zurück auf der veröffentlichten Hauptkarte bleiben alle Kontaktpunkte fest. Im früheren Laborfall <code>N25_light_20</code> hat die gerade Bahn ab 22 bis zum mittleren Kontakt eine Eigenzeit H von rund 0,68382 L, danach G von 0,02421 L. Der erste Abschnitt nimmt 96,5803 % der Gesamtdauer ein. Um den nativen Anteil zu treffen, darf die Sonde bis zum mittleren Kontakt auf der nominalen Karte höchstens 0,01200 L Eigenzeit sammeln.</p>
+<p>Jede dafür geeignete Bahn mit einer in der Eigenzeit absolut stetigen Vierergeschwindigkeit braucht bei diesem Fall eine <strong>Spitzen-Eigenbeschleunigung über 1&#8239;103,61 L⁻¹</strong>. Die Untergrenze schliesst das Zeitraster von 2⁻²⁴ L und die Unsicherheit des gemeinsamen Massstabs ein. Sie gilt für beliebige räumliche Bewegungsrichtungen.</p>
+<table><thead><tr><th>Je 8 Zustandsboxen</th><th>Kleinste Untergrenze in L⁻¹</th><th>Fall</th></tr></thead>
+<tbody><tr><td>N25 light</td><td>&gt; 1&#8239;103,61</td><td>20</td></tr><tr><td>N25 heavy</td><td>&gt; 1&#8239;674,02</td><td>20</td></tr><tr><td>N26 light</td><td>&gt; 66,85</td><td>27</td></tr><tr><td>N26 heavy</td><td>&gt; 99,62</td><td>27</td></tr></tbody></table>
+<p class="sub">Pro Gruppe ist die niedrigste zertifizierte Schranke angegeben. N26 dient als Modelltransfer. Es gibt zwei Hauptkarten für 32 Zustandsboxen. Nur <code>N25_light_20</code> war der früheren Laborgeometrie direkt zugeordnet. Wir rechnen mit c = 1. Eine Umrechnung von L in Meter oder Sekunden liegt nicht vor.</p>
+<details><summary>Herleitung einer richtungsunabhängigen Untergrenze</summary>
+<p>Im flachen Modell mit Signatur (+,−,−,−) sei U die normierte zukunftsgerichtete Vierergeschwindigkeit, S die erste Eigenzeit und α eine obere Schranke für den Betrag der Eigenbeschleunigung fast überall. Für festes s hat γ(t) = U(s) · U(t) mindestens den Wert 1. Der zu U(t) orthogonale Anteil von U(s) hat räumliche Länge √(γ²−1). Weil U′(t) orthogonal zu U(t) steht, gilt |γ′| ≤ α√(γ²−1).</p>
+<p>Integration auf den Abschnitten mit γ &gt; 1 und Stetigkeit bei γ = 1 geben γ(t) ≤ cosh(α|t−s|). Das Quadrat des geraden Eigenzeitabstands ist das Doppelintegral von γ über das Quadrat [0,S]². Damit folgt</p>
+<div class="eq">H² ≤ 2(cosh(αS) − 1)/α²<br>H ≤ 2 sinh(αS/2)/α.</div>
+<p>Bei α = 0 gilt der stetige Grenzwert H ≤ S. Auf dem zweiten Abschnitt kann die Eigenzeit höchstens G betragen, weil im Ruhesystem seiner Endpunkte jeder bewegte Weg weniger Eigenzeit sammelt. Für den gewünschten Anteil u ist somit S ≤ T₁ = uG/(1−u). Die obere Schranke für H wächst mit S und α. Für H &gt; T₁ bestimmt die eindeutige positive Lösung z der folgenden Gleichung eine notwendige Untergrenze.</p>
+<div class="eq">sinh(z)/z = H/T₁ &nbsp; &nbsp; ⇒ &nbsp; &nbsp; α ≥ 2z/T₁</div>
+<p>Die konservative Rechnung setzt H unten, G und u oben an und teilt die so gewonnene Schranke durch den grössten gemeinsamen Skalenfaktor 1025/1024. Die kleinste tatsächlich erreichbare Spitze unter allen Anschlussbedingungen bleibt offen.</p>
+</details>
+<h3>Eine Bahn, die den Anteil genau trifft</h3>
+<p>Im gemeinsamen Ruhesystem der drei geradlinig angeordneten Kontakte lassen wir die Sonde zuerst hinausfliegen und anschliessend zum selben Ort zurückkehren. Die Geschwindigkeit bleibt stetig. Nach dem mittleren Kontakt ruht die Sonde für die Dauer G.</p>
+<figure>
+<svg viewBox="0 0 560 200" role="img" aria-labelledby="rap">
+<title id="rap">Die Rapidität steigt von null auf z, fällt über null auf minus z, steigt wieder auf null und bleibt dort.</title>
+<g font-family="system-ui,sans-serif" fill="#152e3e" font-size="16">
+<path stroke="#9aadb3" fill="none" d="M43 19 V165 M43 92 H542"/><path d="M43 30 H400 M43 154 H400 M132 30 V154 M221 30 V154 M310 30 V154 M399 30 V154" fill="none" stroke="#c1cfd0" stroke-dasharray="4 5"/>
+<path d="M43 92 L132 30 L310 154 L399 92 H537" fill="none" stroke="#006b62" stroke-width="4.5" stroke-linejoin="round"/>
+<g fill="#006b62"><circle cx="43" cy="92" r="5"/><circle cx="132" cy="30" r="5"/><circle cx="221" cy="92" r="5"/><circle cx="310" cy="154" r="5"/><circle cx="399" cy="92" r="5"/></g>
+<text x="20" y="35">z</text><text x="19" y="98">0</text><text x="6" y="159">−z</text><text x="435" y="77">Ruhe</text>
+<g text-anchor="middle"><text x="43" y="186">0</text><text x="132" y="186">S/4</text><text x="221" y="186">S/2</text><text x="310" y="186">3S/4</text><text x="399" y="186">S</text></g></g></svg>
+<figcaption>Rapidität η über der Eigenzeit im ersten Abschnitt. Die Geschwindigkeit ist tanh(η). Der anschliessende Ruheabschnitt ist verkürzt dargestellt. Der Verlauf ist eine rechnerische Konstruktion.</figcaption>
+</figure>
+<p>Setze S = T₁. Die Rapidität durchläuft in vier gleich langen Abschnitten linear die Werte 0, z, 0, −z, 0. Das Integral von sinh(η) verschwindet. Das Integral von cosh(η) ist S sinh(z)/z = H. Damit erreicht die Sonde exakt den mittleren Kontakt. Der Betrag der Eigenbeschleunigung ist stückweise 4z/S. Die Richtungswechsel der Beschleunigung erfolgen idealisiert ohne Übergangszeit.</p>
+<p>Für den nominalen Fall <code>N25_light_20</code> beträgt die Untergrenze rund 1&#8239;104,72 L⁻¹. Die konstruierte Bahn kommt mit rund 2&#8239;209,43 L⁻¹ aus. Dieser Vergleich bezieht sich nur auf den Zeitanteil der Reihe 22.</p>
+<p><strong>Gemeinsamer Takt für beide Sonden.</strong> In einer weiteren Kontrolle setzen wir für jeden der vier Abschnitte S = Δy/128. Bei allen 32 Boxen ist diese Zeit positiv und kürzer als die zugehörige gerade Eigenzeit. Daher funktioniert derselbe Hin- und Rückweg mit jeweils neuem z für alle vier Abschnitte. Für den primären Fall erreicht die Spitze dabei rund 3&#8239;123,87 L⁻¹. Der Faktor 1/128 ist eine freie Wahl, die auch in beiden alternativen Geometrien funktioniert. Die Beschleunigungsprofile werden aus den Zielzeiten berechnet. Sie liefern keine unabhängige Vorhersage.</p>
+</section>
+<section id="ordnung"><div class="k">04 &nbsp; Native Gleichungen</div>
+<h2>Kann die diskrete Dynamik die Bahn auswählen?</h2>
+<p>Der archivierte Zustand enthält Ordnung, Koeffizienten, Zweig, Gewichte und Uhren. Die Gleichungen des Uhrstroms verwenden Beiträge der Form ±cᵢⱼ wⱼ(yⱼ−yᵢ). Zwischen 22 und dem mittleren Kontakt liegt kein weiteres Ereignis. Eine Änderung der kontinuierlichen Bahn bei unveränderten Ereignisdaten berührt keinen dieser Terme. Damit bleiben sowohl die Beschleunigung als auch die Annahme gleichförmiger Bewegung unbegründet.</p>
+<p>Auch die separat untersuchte positive Weltlinienwirkung legt die Sondenbahn nicht fest. Zwischen Quelle 0 und Ziel 10 liegen 13 mögliche Pfade über direkte Ordnungsbeziehungen. Die beiden längsten haben je elf Schritte und umgehen 22. Die neuen Kontakte liegen ausserhalb dieses Intervalls. Das gilt für N25 und N26 vor und nach den Ergänzungen.</p>
+<h3>Was passiert mit zusätzlichen Bahnpunkten?</h3>
+<p>Die folgenden Versuche behalten die Ordnung unter allen vorhandenen Ereignissen bei. Alle neuen Punkte liegen strikt zwischen 22 und A. Auf vergleichbaren neuen Schritten wächst die Rohuhr strikt. Die alten Feldwerte bleiben in ihren archivierten Intervallen. Für neu entstehende Paare gilt der bisherige Schichtkern ohne Geräteänderung.</p>
+<div class="eq">Dⱼ = 19 + ∑<sub>i ≺ j</sub> c(hᵢⱼ)(yⱼ − yᵢ)²<br>c(0), c(1), c(2), c(3) = 1, −9, 16, −8<br>c(h) = 0 für h ≥ 4</div>
+<p>Der Index h zählt alle strikt dazwischenliegenden Ereignisse. Im ursprünglichen Variationssystem gilt die Dichtegleichung Dⱼ = 0 für freie Gewichte. Für die auf null festgesetzten Sondengewichte ist sie eine zusätzliche Bedingung des Anschlussversuchs aus PR 489. Die Unterscheidung ist für die folgenden Ausschlüsse wesentlich.</p>
+<table><thead><tr><th>Versuch</th><th>Geprüfte Fälle</th><th>Zulässig</th></tr></thead><tbody>
+<tr><td>Erster neuer Punkt mit D = 0, alte Uhr A fest</td><td>192</td><td>0</td></tr>
+<tr><td>Kette mit D = 0, Kontaktzeiten neu lösbar</td><td>640</td><td>0</td></tr>
+<tr><td>Kette mit freien Zwischenzeiten und festen Kontaktgleichungen</td><td>5&#8239;792</td><td>0</td></tr>
+</tbody></table>
+<details><summary>Vollständigkeit der drei Ausschlüsse</summary>
+<p><b>Erster Punkt.</b> Jede nichtleere endliche Einfügung besitzt einen minimalen neuen Punkt X. Seine alte Vergangenheit ist eine nach unten abgeschlossene Teilmenge der Vergangenheit von A und enthält 22. Es gibt sechs solche Mengen. Zum Grundbestand {0, 1, 17, 20, 22} kommen wahlweise ∅, {2}, {2, 3}, {2, 3, 4}, {2, 3, 5} oder {2, 3, 4, 5} hinzu.</p>
+<p>In dieser Reihenfolge sind die quadratischen Koeffizienten für Dₓ die Zahlen −26, 0, −33, −9, −9 und −7. Bei den ersten drei gibt es keine positive Nullstelle. Bei den nächsten zwei liegt die einzige positive Nullstelle zwischen 7,5 und 8,5. Die bisherige Uhr A liegt unter 2. Im letzten Fall ist das Polynom für X identisch mit dem bisherigen für A, einschliesslich derselben alten Variablen. Seine einzige positive Nullstelle ist daher genau die alte Uhr A. Keine Möglichkeit liegt strikt davor. Das erfasst auch verzweigte Einfügungen unter der genannten festen Bedingung.</p>
+<p><b>Kontaktzeiten neu lösen.</b> Für eine Kette betrachten wir die ersten beiden Punkte nach 22. Der zweite kann A selbst sein. Ihre alten Vergangenheiten sind ineinander enthalten. Von 20 geordneten Paaren scheitern 15 bereits am ersten Punkt. Für die übrigen fünf setzen wir die zweite Uhr gleich der ersten plus s. Alle drei Koeffizienten des zweiten Polynoms haben nach dieser Verschiebung dasselbe strikte Vorzeichen. Eine Lösung mit s &gt; 0 ist ausgeschlossen. Die Aussage setzt die zusätzliche Gleichung an jedem neuen Punkt und an A voraus.</p>
+<p><b>Freie Zwischenzeiten.</b> Ohne D = 0 an den eingefügten Punkten bleiben die alten Uhrwerte und beide Dichtegleichungen an A und B fest. Für jede Kette mit mindestens vier neuen Punkten genügen die letzten vier. Alle früheren neuen Beiträge haben Schichtindex mindestens vier. Ein alter Vorgänger eines früheren Punkts liegt auch vor den letzten vier. Sein entsprechender Beitrag verschwindet ebenfalls. So bleiben für Ketten der Länge 1, 2, 3 und mindestens 4 genau 6, 20, 50 und 105 Klassen pro Box.</p>
+<p>Für jedes Kontaktziel j fallen die Quadrate (yⱼ−Yᵢ)² entlang der Kette monoton. Der lineare Beitrag dieser Quadrate erreicht seine Extremwerte im abgeschlossenen Bereich bei Folgen aus oberen und anschliessend unteren Grenzwerten. In jeder Klasse liegt mindestens eine der beiden Dichtezeilen um mehr als 8,54 vom Wert null entfernt. Eine zweite Rechnung verwendet die Differenz zu den alten Zeilen und partielle Summation.</p>
+<p>Die Versuche schliessen weder beliebige Neupräparationen noch gleichzeitig veränderte Randbedingungen, zusätzliche Ereignisse ausserhalb der Lücke oder allgemeine Verzweigungen mit neu gelösten Kontaktuhren aus.</p>
+</details></section>
+<section id="audit">
+<div class="k">05 &nbsp; Entscheidung und Reproduktion</div>
+<h2>Was noch unabhängig zu messen ist</h2>
+<p><strong>P3 bleibt auf HOLD.</strong> Für einen entscheidenden Versuch müssen die Uhrenwerte bei 2 und 4 auf einer gemeinsam präparierten Historie ohne Verwendung der Rohuhrprognose erhoben werden. Hinzu kommen die Kontrolle des Zeitfensters und eine unabhängig begründete Sondenbewegung. Eine Messung des Abstands D auf derselben Historie könnte die hier konstruierten Karten unterscheiden. Acht Pilotradien und 60 P3-Prüfpunkte bleiben auf <code>NOT_RUN</code>.</p>
+<p>Die Rechnungen sind nachträgliche Tests mit bekannten Uhrintervallen. Sie verwenden zwei archivierte Hauptgeometrien und zwei neu konstruierte N25-Familien. Die mathematischen Gegenbeispiele beschreiben flache Kontrollmodelle. Eine reale Beschleunigung, ein physikalischer Längenstandard oder ein Kollapsnachweis lassen sich daraus nicht ableiten.</p>
+<p>Im entpackten Prüfverzeichnis erzeugt <code>python3 -B verify.py</code> mit Python ab 3.10 die numerischen Ergebnisse erneut und vergleicht die Dateien bytegenau. Sämtliche Beweisschranken arbeiten mit ganzen Zahlen oder rationalen Intervallen. Für sinh(z)/z werden eine positivgliedrige Reihe mit Restschranke und eine zweite Auswertung mit exakten Brüchen verwendet. Die optionale numerische Suche dient nur zur Konstruktion der Karten.</p>
+</section>
+</main>
+<footer>Ausgangsdaten und Gleichungen im <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/0b1db6d898a71fcb4da3e01f2287848fe909138d/research/rax_cqg/dust_collapse/p3_zeitstandard_und_laenge_v0_1">archivierten GitHub-Stand</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/490">PR 490</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/489">PR 489</a>. Der Begleitordner enthält das vollständige frühere Prüfarchiv.</footer>
+<script>
+const ctrl=document.getElementById('t4');
+function show(){
+ const v=Number(ctrl.value),p=Math.floor((v-247)*1000000/778)/10000;
+ document.getElementById('result').textContent=v+' Takte ergeben eine Untergrenze von '+p.toLocaleString('de-CH',{minimumFractionDigits:4,maximumFractionDigits:4}).replace('.',',')+' %. '+(v>=505?'Alle 16 Anteile sind damit ausgeschlossen.':'Diese Schranke allein schliesst nicht alle Anteile aus.');
+}
+ctrl.addEventListener('input',show);document.getElementById('reset').onclick=()=>{ctrl.value=515;show()};show();
+window.addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+</script></html>
