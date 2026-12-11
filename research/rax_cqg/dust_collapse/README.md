@@ -1,5 +1,7 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+**P3 · Lokale Uhren und Kopplung · 11. Dezember 2026.** In 224 der 320 Prüffälle ergeben dieselbe kausale Ordnung, dieselben Randwerte und dieselbe Kopplung mindestens zwei zulässige stationäre Lösungen. Beide liefern dasselbe Vorzeichen der Seitenbilanz. Von den beiden gefundenen Lösungen liegt jeweils eine im bisherigen Uhrfenster. P3 bleibt auf HOLD. [Bericht, Einzelfälle, Beweis und Prüfpaket](p3_lokale_uhren_und_kopplung_v0_1/README.md)
+
 **P3 · Kausalprüfung auf N25 und N26 · 11. Dezember 2026.** 496 Einzelentfernungen grenzen den Vorzeichenwechsel der Seitenbilanz ein. Bei festgehaltenen Feldern scheitern alle 32 gezielten N26-Varianten an der lokalen Bilanz bei Ereignis 21. Die zusätzliche Taktprüfung betrifft die Robustheit der klassischen Massenauslese. P3 bleibt auf HOLD. [Bericht, Forschungsplan und Prüfpaket](p3_kausalpruefung_v0_1/README.md)
 
 **P3 · Ereignis 7 und die Strombilanz auf N25 und N26 · 11. Dezember 2026.** Eine Empfangsprüfung nach 839 ± 9 Takten könnte die beiden N25-Zeitzuordnungen unterscheiden. Die unabhängige Messung steht aus. Mit zusammengefassten Randgruppen und separater Seitensenke ist ein nichtnegativer Vorwärtsstrom in 16 von 16 N25-Fällen und in keinem der 16 N26-Fälle möglich. [Prüfbericht, Uhrvergleich und Reproduktionspaket](p3_ereignis_7_und_strombilanz_v0_1/README.md)
