@@ -1,5 +1,7 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+**P3 · Sondenbeschleunigung und Trägeruhr · 11. Dezember 2026.** Die native Dynamik legt die Bewegung ab Ereignis 22 nicht eindeutig fest. Zwei alternative Geometrien erlauben gleichförmige Sondenbahnen bei denselben drei Referenzanzeigen. Zusätzliche Ablesungen bei 2 und 4 könnten die Vorhersagen im geprüften Zeitfenster unterscheiden. [Interaktiver Prüfbericht und Reproduktionspaket](p3_sondenbeschleunigung_v0_1/README.md)
+
 **P3 · Zeitstandard und geometrische Länge · 11. Dezember 2026.** Ab Ereignis 22 erfordert eine gleichförmige Sondenbahn auf der früheren N25-Modellgeometrie mehr als 70 % der Gesamteigenzeit bis zum mittleren Kontakt. Die native Rohuhr sagt höchstens 33,14 % voraus. Die Längenmessung auf derselben erweiterten Karte beruht auf simulierten Lichtsignalen. [Prüfbericht und Reproduktionspaket](p3_zeitstandard_und_laenge_v0_1/README.md)
 
 **P3 · Ungleiche Takte · 11. Dezember 2026.** In allen 32 Archivboxen auf N25 und N26 lassen sich zwei Messreihen mit ungleichen Rohuhrschritten konstruieren. Ihre relativen Zwischenzeiten trennen die archivierten Zweige. Die physikalische Eichung bleibt offen. [Prüfbericht und Reproduktionspaket](p3_ungleiche_takte_v0_1/README.md)
