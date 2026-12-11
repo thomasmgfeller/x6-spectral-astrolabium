@@ -1,5 +1,7 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+**P3 · Drei Lichtsignale und die Fortsetzung der Trägeruhr · 11. Dezember 2026.** Eine simulierte Empfangsuhr genügt, um bei gleichförmiger Bewegung alle 16 nativen N25-Vorhersagen ohne vorgegebene Endzeit auszuschliessen. Beschleunigte Gegenbahnen bleiben möglich. Die diskrete Fortsetzung mit drei Hilfsereignissen lässt die Eichung der Trägeruhr offen. [Prüfbericht mit Empfangsrechner und Reproduktionspaket](p3_empfang_und_traegerfortsetzung_v0_1/README.md)
+
 **P3 · Trägeruhr bei 2 und 4 · 11. Dezember 2026.** Zwei simulierte Empfänger ergeben 246 und 515 Takte. Bei gleichförmiger Sondenbewegung im geprüften Zeitfenster scheiden alle 16 nativen N25-Vorhersagen aus. Eine Gegenprobe zeigt die Bedeutung des Endzeitpunkts. Unabhängige physikalische Ablesungen stehen aus. [Prüfbericht mit Taktrechner und Reproduktionspaket](p3_traegeruhr_2_und_4_v0_1/README.md)
 
 **P3 · Sondenbeschleunigung und Trägeruhr · 11. Dezember 2026.** Die native Dynamik legt die Bewegung ab Ereignis 22 nicht eindeutig fest. Zwei alternative Geometrien erlauben gleichförmige Sondenbahnen bei denselben drei Referenzanzeigen. Zusätzliche Ablesungen bei 2 und 4 könnten die Vorhersagen im geprüften Zeitfenster unterscheiden. [Interaktiver Prüfbericht und Reproduktionspaket](p3_sondenbeschleunigung_v0_1/README.md)
