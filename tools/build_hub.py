@@ -120,6 +120,23 @@ def home(path, data, content, lang):
     dust = t['dust_collapse']
     dust_app = 'app/staubball/index.html?lang=' + lang
     dust_path = 'research/rax_cqg/dust_collapse/'
+    inventory = dust.get('inventory')
+    dust_label = dust['label']
+    inventory_links = inventory_md = ''
+    if inventory:
+        report = dust_path + inventory['path']
+        target = report + '#inventar'
+        dust_label += ' · ' + inventory['label'] + ' · ' + inventory['date']
+        inventory_links = (
+            link(rel(path, report), inventory['report'], **{'class': 'button'})
+            + link(rel(path, target), inventory['details'], **{'class': 'feature-link'})
+        )
+        inventory_md = (
+            '**' + inventory['title'] + ' · ' + inventory['date'] + '**\n\n'
+            + dust['scope'] + '\n\n'
+            + '[' + inventory['report'] + '](' + canonical(report) + ') · '
+            + '[' + inventory['details_md'] + '](' + BASE + target + ')\n\n'
+        )
     dust_current = dust['current']
     dust_current_path = dust_path + 'native_c_rang_y4gleichy5_v0_1/'
     dust_current_report = dust_current_path + 'CST_DUST_Vollstaendiger_C_Rang.html'
@@ -183,9 +200,10 @@ def home(path, data, content, lang):
     )
     body += (
         '<section class="research-feature dust-feature" id="cst-dust-collapse" aria-labelledby="dust-collapse-title">'
-        '<div><p class="eyebrow">' + E(dust['label']) + '</p><h2 id="dust-collapse-title">' + E(dust['title'])
+        '<div><p class="eyebrow">' + E(dust_label) + '</p><h2 id="dust-collapse-title">' + E(dust['title'])
         + '</h2><p class="feature-intro">' + E(dust['text']) + '</p><div class="feature-links">'
-        + link(rel(path, dust_methods), dust['paper'], **{'class': 'button'})
+        + inventory_links
+        + link(rel(path, dust_methods), dust['paper'], **{'class': 'feature-link' if inventory else 'button'})
         + link(dust_proof, dust['proof'], **{'class': 'feature-link'}) + '</div>'
         + '<p class="feature-status">' + E(dust['scope']) + '</p></div>'
         + '<div><article class="dust-cases" aria-labelledby="dust-current-title">'
@@ -273,6 +291,7 @@ def home(path, data, content, lang):
            + '[' + gauge['report'] + '](' + BASE + gauge_report + ') · '
            + '[' + gauge['archive'] + '](' + BASE + gauge_archive + ')\n')
     md += ('\n## ' + dust['label'] + ' · ' + dust['title'] + '\n\n' + dust['text'] + '\n\n'
+           + inventory_md
            + '### ' + dust_current['title'] + '\n\n' + dust_current['date'] + '\n\n'
            + dust_current['text'] + '\n\n**' + dust_current['status'] + '**\n\n'
            + ''.join('- [' + label + '](' + (BASE + dust_current_report if i == 0 else url) + ')\n'
