@@ -1,5 +1,7 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+**P3 · Zeitstandard und geometrische Länge · 11. Dezember 2026.** Ab Ereignis 22 erfordert eine gleichförmige Sondenbahn auf der früheren N25-Modellgeometrie mehr als 70 % der Gesamteigenzeit bis zum mittleren Kontakt. Die native Rohuhr sagt höchstens 33,14 % voraus. Die Längenmessung auf derselben erweiterten Karte beruht auf simulierten Lichtsignalen. [Prüfbericht und Reproduktionspaket](p3_zeitstandard_und_laenge_v0_1/README.md)
+
 **P3 · Ungleiche Takte · 11. Dezember 2026.** In allen 32 Archivboxen auf N25 und N26 lassen sich zwei Messreihen mit ungleichen Rohuhrschritten konstruieren. Ihre relativen Zwischenzeiten trennen die archivierten Zweige. Die physikalische Eichung bleibt offen. [Prüfbericht und Reproduktionspaket](p3_ungleiche_takte_v0_1/README.md)
 
 **P3-Zweipunktauslese · 10. Dezember 2026.** Zwei Radiusanzeigen trennen Eichung und Transfer auf der veröffentlichten LTB-Referenzhistorie. Das Transferverhältnis zur zweiten Station liegt im ±2-%-Band. Die native CST-Masseneichung bleibt offen. [Prüfbericht und Reproduktionspaket](p3_fallpaar_zweipunktauslese_v0_1/README.md)
