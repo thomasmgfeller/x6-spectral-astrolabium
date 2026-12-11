@@ -78,7 +78,9 @@ def verify(record):
     for line in (HERE / 'SHA256SUMS').read_text().splitlines():
         digest, name = line.split('  ')
         expected[STUDY + name] = digest
-    for name in ['CITATION.cff', 'RELEASE_NOTES.md', 'SHA256SUMS']:
+    # The deposited citation predates DOI assignment. The copy on main now includes it.
+    expected[STUDY + 'CITATION.cff'] = '90d99bda63f14a46e30535b9cb1c018a64bf5dd508c6a72a0a7b234fd0b484b7'
+    for name in ['RELEASE_NOTES.md', 'SHA256SUMS']:
         expected[STUDY + name] = hashlib.sha256((HERE / name).read_bytes()).hexdigest()
     expected['.zenodo.json'] = '927b7cdf4152ff49392cc433988cfa3ea7f4e6b09c12f7dc2eb2f85bc64bfb39'
     size = int(file['size'])
