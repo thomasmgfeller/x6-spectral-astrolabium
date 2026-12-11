@@ -1,5 +1,7 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+**P3 · Zweigauswahl auf N25 und N26 · 11. Dezember 2026.** In 32 konstruierten Paaren mit gleicher Kopplung und identischen lokalen Uhranzeigen wechselt die Fensterlage bei veränderten Randdaten. Die 224 Archivpaare lassen sich bei veränderlicher Kopplung auf 32 stetigen Kurven verbinden. Die physikalische Zweigauswahl bleibt offen. P3 bleibt auf HOLD. [Bericht und Fallauswahl](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_zweigauswahl_v0_1/X6_Zweigauswahl.html) · [Nachweis, Tabellen und Prüfpaket](p3_zweigauswahl_v0_1/README.md)
+
 **P3 · Lokale Uhren und Kopplung · 11. Dezember 2026.** In 224 der 320 Prüffälle ergeben dieselbe kausale Ordnung, dieselben Randwerte und dieselbe Kopplung mindestens zwei zulässige stationäre Lösungen. Beide liefern dasselbe Vorzeichen der Seitenbilanz. Von den beiden gefundenen Lösungen liegt jeweils eine im bisherigen Uhrfenster. P3 bleibt auf HOLD. [Bericht, Einzelfälle, Beweis und Prüfpaket](p3_lokale_uhren_und_kopplung_v0_1/README.md)
 
 **P3 · Kausalprüfung auf N25 und N26 · 11. Dezember 2026.** 496 Einzelentfernungen grenzen den Vorzeichenwechsel der Seitenbilanz ein. Bei festgehaltenen Feldern scheitern alle 32 gezielten N26-Varianten an der lokalen Bilanz bei Ereignis 21. Die zusätzliche Taktprüfung betrifft die Robustheit der klassischen Massenauslese. P3 bleibt auf HOLD. [Bericht, Forschungsplan und Prüfpaket](p3_kausalpruefung_v0_1/README.md)
