@@ -1,5 +1,7 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+**P3 · Ungleiche Takte · 11. Dezember 2026.** In allen 32 Archivboxen auf N25 und N26 lassen sich zwei Messreihen mit ungleichen Rohuhrschritten konstruieren. Ihre relativen Zwischenzeiten trennen die archivierten Zweige. Die physikalische Eichung bleibt offen. [Prüfbericht und Reproduktionspaket](p3_ungleiche_takte_v0_1/README.md)
+
 **P3-Zweipunktauslese · 10. Dezember 2026.** Zwei Radiusanzeigen trennen Eichung und Transfer auf der veröffentlichten LTB-Referenzhistorie. Das Transferverhältnis zur zweiten Station liegt im ±2-%-Band. Die native CST-Masseneichung bleibt offen. [Prüfbericht und Reproduktionspaket](p3_fallpaar_zweipunktauslese_v0_1/README.md)
 
 **P3-Lichtpuls-Blindpilot v0.2 · 10. Dezember 2026.** Im klassischen LTB-Modell lagen alle 32 verblindeten Transfers im ±2-%-Band. Der grösste relative Fehler betrug 0,853 %. [Prüfbericht, Messprotokoll und Reproduktionspaket](p3_lichtpuls_blindpilot_v0_2/README.md)
