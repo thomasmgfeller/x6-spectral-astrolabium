@@ -1,0 +1,6 @@
+# Etappe 2.10 · Woher kommt die gemeinsame Skala?
+
+1. Einen unabhängigen Herkunftsnachweis formulieren. Welche vor dem Empfang verfügbare Information grenzt die zulässigen Zweige gegen die 32 historischen Gegenpaare und weitere Realisierungen ab? Ohne eine solche Information die Kandidatenklasse erweitern. Die 13 scheinbar eindeutigen Treffer bei unberechtigter Klassenannahme müssen als Negativkontrolle erhalten bleiben.
+2. Die gemeinsame affine Skala auf positiven Trägern prüfen. Den gedanklichen Weg 0→1→2→16→19→21 in seine tatsächlich implementierten Übertragungen zerlegen. Eine neue Kante oder ein aktives Register samt Energie und Fehlertoleranz nur als explizit verändertes Modell untersuchen. Den Ausgang 2→3 isoliert lassen.
+3. Die Toleranz je Ablesung und die Ratenunsicherheit getrennt variieren. Zuerst das feste Gegenpaar bei N25_heavy_24 reproduzieren. Die gemeinsame Anzeige bei exakter Skala zeigt, dass bessere Synchronisierung allein die Unentscheidbarkeit bei zwei Takten Fehler nicht beseitigt.
+4. Vor jeder neuen Stichprobe festlegen, welche ergänzende lokale Information unabhängig von späteren Randwerten sein muss. Den Leser bei fehlender Abdeckung weiterhin offenlassen. Eine Erweiterung darf die vier eigenständigen P3-Nachweise nicht ersetzen.
