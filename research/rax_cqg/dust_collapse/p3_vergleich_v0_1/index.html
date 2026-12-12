@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CST-DUST 2.8 · Was weiss Ereignis 21?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:49rem;padding:clamp(1rem,5vw,3rem);background:#f4f6f4;color:#132e3d;font:1.05rem/1.58 system-ui,sans-serif}
+h1,h2{font-family:Georgia,serif;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
+h1{font-size:clamp(2rem,5vw,3rem);margin:1.25rem 0}
+h2{margin-top:2rem}
+a,small{color:#00665e;text-underline-offset:.2rem}
+a:focus-visible{outline:3px solid #bc5e21;outline-offset:4px}
+.open{display:inline-block;padding:.75rem 1rem;background:#125851;color:#fff;text-decoration:none;border-radius:6px;font-weight:650}
+li{margin:.65rem 0}aside{border-left:4px solid #00695e;background:#e5efed;padding:1rem}
+code{overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:clamp(.82rem,3.7vw,1rem);font-variant-numeric:tabular-nums}
+th,td{padding:.5rem .3rem;text-align:right;border-bottom:1px solid #afc5c3}
+th:first-child{text-align:left;padding-left:0;hyphens:auto}
+</style>
+</head>
+<body><main>
+<small>X6 Spectral Astrolabium · CST-DUST 2.8 · 12. Dezember 2026</small>
+<h1>Was verraten die Uhren bei 19 und 22?</h1>
+<p>Liegt Ereignis 21 im Zeitfenster, das die Uhren bei 3 und 7 festlegen? Wenn die mitgeteilte Einstellung falsch sein kann, trennt die Anzeige von 19 genau 21 der 43 bisher mehrdeutigen Paare. Auch mit der Anzeige von 22 bleiben 22 Paare, bei denen dieselben Daten zwei gegensätzliche Urteile zulassen.</p>
+<p><a class="open" href="X6_Vergleich.html">Fälle und Kurven im Prüfbericht untersuchen</a></p>
+<p><a href="X6_Vergleich_Pruefpaket.zip" download>Vollständiges Prüfpaket herunterladen</a> · ZIP, 15,63 MB</p>
+<h2>Wie zuverlässig ist der bisherige Katalog?</h2>
+<p>Auf 192 neuen Einstellungen liefert der bisherige Katalog mit beiden Zusatzanzeigen 45 richtige Antworten und eine falsche. Bei 58 Anfragen passen beide Urteile, bei 88 passt kein Eintrag. Ein einzelner Treffer im Katalog kann also bei neuen Einstellungen irreführen.</p>
+<table>
+<caption>Paare mit verschiedenem Fensterurteil und gemeinsam möglicher Anzeige</caption>
+<thead><tr><th scope="col">Empfang bei 21</th><th scope="col">Bisherige Paare</th><th scope="col">Neue Paare</th></tr></thead>
+<tbody>
+<tr><th scope="row">21 allein</th><td>43</td><td>40</td></tr>
+<tr><th scope="row">Mit 19</th><td>22</td><td>23</td></tr>
+<tr><th scope="row">Mit 22</th><td>43</td><td>38</td></tr>
+<tr><th scope="row">Mit beiden</th><td>22</td><td>23</td></tr>
+</tbody></table>
+<p>Verglichen werden je 96 Paare. Davon liegen bei 66 bisherigen und 54 neuen Paaren die beiden Ereignisse auf verschiedenen Seiten der Fenstergrenze. Die Uhren haben pro Lösung eine gemeinsame affine Eichung. Jede Ablesung darf um zwei Zählschritte abweichen. Bei 22 wird ein passives Register mit Gewicht null vorausgesetzt.</p>
+<h2>Was ändert eine feinere Auflösung?</h2>
+<p>Im festen Katalog von 730 Lösungen trennen 19 und 21 bei 128-fach feinerer Zählung alle Paare mit gegensätzlichem Urteil. Auf einer nachträglich geprüften stetigen Familie bleibt nahe der Fenstergrenze bei jeder endlichen Auflösung eine Mehrdeutigkeit, sofern dasselbe Einstellwort in beiden Fällen möglich ist.</p>
+<h2>Warum endeten 70 Lösungswege vorzeitig?</h2>
+<p>Bei κ = 2²¹ erreicht der Fortsetzungsparameter auf allen 70 untersuchten Startkomponenten ein Maximum unter dem Zielwert 1. Andere Komponenten bleiben offen. Die Umkehr des Rechenparameters beschreibt keinen physikalischen Rückprall.</p>
+<aside><strong>P3 bleibt auf HOLD.</strong> Die acht Pilotradien und 60 Prüfpunkte bleiben offen. Es fehlen die unabhängige Massenreferenz, die Materialmarken, der Materietransport und die geometrische Fläche auf derselben Historie.</aside>
+<h2>Nachweise und Daten</h2>
+<ul>
+<li><a href="Plan.md">Prüfplan</a> · <a href="Raster.json">Neue Einstellungen</a> · <a href="Nachweis.md">Mathematischer Nachweis</a></li>
+<li><a href="Ergebnis.json">Ergebnisse</a> · <a href="Paare.csv">Paarvergleich</a> · <a href="Lesertest.csv">Einzelentscheidungen</a> · <a href="Polygon.json">Gegenprüfung des Empfangs</a></li>
+<li><a href="Ordnung.json">Ordnungen</a> · <a href="Eichung.csv">Zeitquotienten</a> · <a href="Schichten.csv">Gewichtete Schichten</a></li>
+<li><a href="Faltpunkte.csv">70 Umkehrpunkte</a> · <a href="Gegenrechnung.csv">Zweite Schrankenrechnung</a></li>
+<li><a href="Zusatzplan.md">Nachanalyse</a> · <a href="Aufloesung.csv">Elf Zählauflösungen</a> · <a href="Kontinuierlich.json">Stetiger Steller</a></li>
+<li><a href="README.md">Anleitung</a> · <a href="Volltest.txt">Volltest</a> · <a href="SHA256SUMS">SHA-256 der Quelldateien</a> · <a href="Anschluss.md">Ausblick auf Etappe 2.9</a></li>
+</ul>
+<p>Nach dem Entpacken im Ordner <code>X6_Vergleich</code> mit Python 3.12 ausführen.</p>
+<p><code>python3 -B verify.py --full</code></p>
+<p>SHA-256 der vollständigen ZIP-Datei<br><code>ad24ff51c00b0fbf8611ad83edeae28fbf37b6323eeea06b8b8260891908f367</code></p>
+<p><a href="../p3_randbindung_v0_1/index.html">Vorstudie 2.7</a> · <a href="../README.md">Forschungsübersicht</a></p>
+</main></body></html>
