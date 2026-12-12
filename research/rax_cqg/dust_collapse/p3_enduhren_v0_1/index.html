@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CST-DUST 2.4.5 · Enduhren auf N25 und N26</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:48rem;padding:clamp(1rem,5vw,3rem);background:#f4f6f4;color:#132e3d;font:1.05rem/1.58 system-ui,sans-serif}
+h1,h2{font-family:Georgia,serif;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
+h1{font-size:clamp(2rem,5vw,3rem);margin:1.25rem 0}
+h2{margin-top:2rem}
+a,small{color:#00665e;text-underline-offset:.2rem}
+a:focus-visible{outline:3px solid #bc5e21;outline-offset:4px}
+.open{display:inline-block;padding:.75rem 1rem;background:#125851;color:#fff;text-decoration:none;border-radius:6px;font-weight:650}
+li{margin:.65rem 0}aside{border-left:4px solid #00695e;background:#e5efed;padding:1rem}
+code{overflow-wrap:anywhere}
+</style>
+</head>
+<body><main>
+<small>X6 Spectral Astrolabium · CST-DUST 2.4.5 · 12. Dezember 2026</small>
+<h1>Zwei Zeitmarken verbinden die Endberichte</h1>
+<p>Die Beobachter an 7 und T können ihre Berichte anhand der Ereignisse 3 und 19 nachträglich vergleichen. Unter den geprüften Annahmen entfällt damit die Gleichsetzung der beiden Enduhren. In 1 894 Messreihen ergab der externe Vergleich 1 648 richtige Entscheidungen, 246 Enthaltungen und keine Fehlentscheidung. Die Messreihen teilen sich 1 254 Feldbelegungen.</p>
+<p><a class="open" href="X6_Enduhren.html">Interaktiven Prüfbericht öffnen</a></p>
+<p><a href="X6_Enduhren_Pruefpaket.zip">Vollständiges Reproduktionspaket herunterladen</a> · ZIP, 7,93 MB</p>
+<h2>Wie reagieren die stationären Lösungen?</h2>
+<p>Für 1 094 von 1 280 geänderten Randwerten liegen geprüfte Lösungen vor. In den übrigen 186 Fällen liegt die angeforderte Erhöhung der Uhr 7 oberhalb des Maximums auf dem untersuchten Lösungsbogen. Andere Lösungskomponenten bleiben möglich.</p>
+<p>Beim nachträglich gewählten Schritt 1/32 768 führen alle 192 geprüften Bögen zu je zwei Lösungen. In allen 384 Lösungen liegt die Anzeige von 21 über der oberen Fenstergrenze.</p>
+<aside><strong>P3 bleibt auf HOLD.</strong> Der externe Vergleich liefert keine rechtzeitige Information an 21. Die physische Übertragung der Zeitmarken und die unabhängige Zuordnung zur Materie bleiben offen.</aside>
+<h2>Daten und Reproduktion</h2>
+<ul>
+<li><a href="Nachweis.md">Mathematischer Nachweis</a> · <a href="Plan.md">Prüfplan</a> · <a href="Zusatzplan.md">Plan der Nachanalyse</a></li>
+<li><a href="Vergleich.csv">Messreihen</a> · <a href="Kontrollen.csv">Negativkontrollen</a> · <a href="Ergebnis.json">Hauptergebnis</a></li>
+<li><a href="Historien.csv">Historienregister</a> · <a href="Auftraege.csv">Lösungsaufträge</a></li>
+<li><a href="Bogengrenzen.csv">Umkehrstellen</a> · <a href="Schnittpunkte.csv">Schnittpunkte</a> · <a href="Bereich.csv">Intervallschranken</a> · <a href="Zusatzergebnis.json">Zusatzergebnis</a></li>
+<li><a href="README.md">Anleitung</a> · <a href="Volltest.txt">Volltest</a> · <a href="SHA256SUMS">SHA-256</a> · <a href="Anschluss.md">Nächster Versuch</a></li>
+</ul>
+<p>Nach dem Entpacken im Verzeichnis <code>X6_Enduhren</code> mit Python 3.12 ausführen.</p>
+<p><code>python3 -B verify.py --full</code></p>
+<p><a href="../p3_zeitreferenz_v0_1/index.html">Vorstudie 2.4.4</a> · <a href="../README.md">Forschungsübersicht</a></p>
+</main></body></html>
