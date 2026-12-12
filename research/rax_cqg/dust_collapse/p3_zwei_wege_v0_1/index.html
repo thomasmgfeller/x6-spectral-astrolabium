@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CST-DUST 2.6 · Zwei Wege zu Ereignis 21 auf N25 und N26</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:49rem;padding:clamp(1rem,5vw,3rem);background:#f4f6f4;color:#132e3d;font:1.05rem/1.58 system-ui,sans-serif}
+h1,h2{font-family:Georgia,serif;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
+h1{font-size:clamp(2rem,5vw,3rem);margin:1.25rem 0}
+h2{margin-top:2rem}
+a,small{color:#00665e;text-underline-offset:.2rem}
+a:focus-visible{outline:3px solid #bc5e21;outline-offset:4px}
+.open{display:inline-block;padding:.75rem 1rem;background:#125851;color:#fff;text-decoration:none;border-radius:6px;font-weight:650}
+li{margin:.65rem 0}aside{border-left:4px solid #00695e;background:#e5efed;padding:1rem}
+code{overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:clamp(.82rem,3.7vw,1rem);font-variant-numeric:tabular-nums}
+th,td{padding:.5rem .3rem;text-align:right;border-bottom:1px solid #afc5c3}
+th:first-child{text-align:left;padding-left:0;hyphens:auto}
+</style>
+</head>
+<body><main>
+<small>X6 Spectral Astrolabium · CST-DUST 2.6 · 12. Dezember 2026</small>
+<h1>Zwei Wege zu Ereignis 21</h1>
+<p>Kann Ereignis 21 erkennen, dass eine Zeitvorgabe vertauscht wurde? In den Modellen N25 und N26 entscheidet darüber, wann die Vorgabe feststeht und wo der Fehler auftritt.</p>
+<p><a class="open" href="X6_Zwei_Wege.html">320 Paare im Prüfbericht vergleichen</a></p>
+<p><a href="X6_Zwei_Wege_Pruefpaket.zip">Reproduktionspaket herunterladen</a> · ZIP, 12,20 MB</p>
+<h2>Wo hilft die zweite Meldung?</h2>
+<p>Kennt Ereignis 1 die Vorgabe, kann es eine Kopie über 2, 15, 16 und 19 schicken und die andere über 22. Bei einer Abweichung kann der Empfänger die Entscheidung offenlassen. Aus dem Widerspruch allein kann er nicht ableiten, welcher Weg die richtige Vorgabe geliefert hat.</p>
+<p>In 48 950 simulierten Störfällen an jeweils einer Zwischenstation enthielt sich der Empfänger jedes Mal. Bei einer gemeinsamen Vertauschung an der Quelle stimmten dagegen beide Meldungen überein. Vertraute der Empfänger ihnen, urteilte er in allen 64 Varianten der 32 Gegenpaare falsch.</p>
+<h2>Welches Urteil wird geprüft?</h2>
+<p>Der frühe Leser prüft, ob die eigene Uhr bei 21 innerhalb des Zeitfensters liegt. Der spätere externe Vergleich berücksichtigt weitere Bedingungen. Er steht bei der frühen Entscheidung noch nicht zur Verfügung.</p>
+<table>
+<caption>1 894 abhängige Hauptmessungen im Modell</caption>
+<thead><tr><th scope="col">Verfahren</th><th scope="col">Richtig</th><th scope="col">Offen</th><th scope="col">Falsch</th></tr></thead>
+<tbody>
+<tr><th scope="row">Nur Eichung und grober Zeitbereich</th><td>1 030</td><td>864</td><td>0</td></tr>
+<tr><th scope="row">Früher Vergleich über beide Wege</th><td>1 606</td><td>288</td><td>0</td></tr>
+<tr><th scope="row">Externer Vollvergleich</th><td>1 648</td><td>246</td><td>0</td></tr>
+</tbody></table>
+<p>Die 288 Paare mit gleichem Rand umfassen 576 dieser Messungen. Die 32 Gegenpaare mit identischen lokalen Uhren und Gewichten kommen als eigene Gruppe hinzu. Für 186 weitere Aufträge fehlt eine bestätigte Feldlösung.</p>
+<aside><strong>P3 bleibt auf HOLD.</strong> Die Rechnung setzt passive Speicher an 15 und 22 voraus. Für die Uhr 7 wurde die Fehlerschranke von 2⁻¹⁸ auf 2⁻¹³ erweitert. Die physische Bindung der frühen Vorgabe an den Rand bleibt offen.</aside>
+<h2>Nachweise und Messdaten</h2>
+<ul>
+<li><a href="Plan.md">Prüfplan</a> · <a href="Nachweis.md">Mathematischer Nachweis</a> · <a href="Ergebnis.json">Ergebnisse</a></li>
+<li><a href="Auswertung.csv">Messreihen</a> · <a href="Historien.csv">Historien</a> · <a href="Paarvergleich.csv">Paarvergleich</a> · <a href="Kontrollen.csv">Kontrollen</a></li>
+<li><a href="Graphen.json">Wege und Knotenschnitte</a> · <a href="Fristen.csv">Fristen</a> · <a href="Stationen.csv">Störungen</a> · <a href="Spaetwahl.csv">Späte Wahl</a></li>
+<li><a href="Zusatzplan.md">Plan der Nachanalyse</a> · <a href="Nachanalyse.json">Nachanalyse</a> · <a href="Bitvergleich.csv">Ein-Bit-Vergleich</a> · <a href="Mischfaelle.csv">Widersprüche</a> · <a href="Wechsel.csv">Geänderte Urteile</a></li>
+<li><a href="README.md">Anleitung</a> · <a href="Volltest.txt">Volltest</a> · <a href="SHA256SUMS">SHA-256</a> · <a href="Anschluss.md">Vorschlag für Etappe 2.7</a></li>
+</ul>
+<p>Nach dem Entpacken im Verzeichnis <code>X6_Zwei_Wege</code> mit Python 3.12 ausführen.</p>
+<p><code>python3 -B verify.py --full</code></p>
+<p><a href="../p3_zeitkanal_v0_1/index.html">Vorstudie 2.5</a> · <a href="../README.md">Forschungsübersicht</a></p>
+</main></body></html>
