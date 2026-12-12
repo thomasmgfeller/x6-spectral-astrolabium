@@ -38,6 +38,8 @@ RUNTIME_FILES = {
 BINARY_DOWNLOADS = {'.zip', '.gz', '.tgz', '.tar', '.7z', '.npz', '.npy', '.bin'}
 # Only these downloads are assembled on Pages. Parts stay in the repository.
 SPLIT_DOWNLOADS = {
+    'research/rax_cqg/dust_collapse/p3_randbindung_v0_1/X6_Randbindung_Pruefpaket.zip':
+        (2, 'cdbef31fcc283f9f5bfa4238ed2d2c0bbd6072bb6caed9179d422f6b49c19e55'),
     'research/rax_cqg/dust_collapse/packages/CST_DUST_Fuenf_Zeugenfaktoren_Reproduktion.zip':
         (2, 'eedbf1e1818c48a805ec0b060c713ee71b8d81d20167927c7a43e12702044032'),
 }
