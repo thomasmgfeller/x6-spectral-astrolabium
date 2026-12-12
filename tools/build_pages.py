@@ -38,6 +38,8 @@ RUNTIME_FILES = {
 BINARY_DOWNLOADS = {'.zip', '.gz', '.tgz', '.tar', '.7z', '.npz', '.npy', '.bin'}
 # Only these downloads are assembled on Pages. Parts stay in the repository.
 SPLIT_DOWNLOADS = {
+    'research/rax_cqg/dust_collapse/p3_gewichte_v0_1/X6_Gewichte_Pruefpaket.zip':
+        (4, 'b68e26e5c8f3ece9e541cfb23a9da14393dcdcae3d1f606088c22953e0bdacff'),
     'research/rax_cqg/dust_collapse/p3_herkunft_v0_1/X6_Herkunft_Pruefpaket.zip':
         (4, '6ec4043cd2c4b242ec74a63caffc6f4767ecc254cc1915956fb4d879b0f9fc53'),
     'research/rax_cqg/dust_collapse/p3_entscheidung_v0_1/X6_Entscheidung_Pruefpaket.zip':

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CST-DUST 2.11 · Wann sind die Gewichte verfügbar?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:49rem;padding:clamp(1rem,5vw,3rem);background:#f4f6f4;color:#132e3d;font:1.05rem/1.58 system-ui,sans-serif}
+h1,h2{font-family:Georgia,serif;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
+h1{font-size:clamp(2rem,5vw,3rem);margin:1.25rem 0}
+h2{margin-top:2rem}
+a,small{color:#00665e;text-underline-offset:.2rem}
+a:focus-visible{outline:3px solid #bc5e21;outline-offset:4px}
+.open{display:inline-block;padding:.75rem 1rem;background:#125851;color:#fff;text-decoration:none;border-radius:6px;font-weight:650}
+li{margin:.65rem 0}aside{border-left:4px solid #00695e;background:#e5efed;padding:1rem}
+code{overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:clamp(.82rem,3.7vw,1rem);font-variant-numeric:tabular-nums}
+th,td{padding:.5rem .3rem;text-align:right;border-bottom:1px solid #afc5c3}
+th:first-child{text-align:left;padding-left:0;hyphens:auto}
+</style>
+</head>
+<body><main>
+<small>X6 Spectral Astrolabium · CST-DUST 2.11 · 12. Dezember 2026</small>
+<h1>Wann sind die Gewichte verfügbar?</h1>
+<p>Kann ein Beobachter bei Ereignis 21 die Gewichte von 19 und 21 bereits ablesen? Die Rechnung zeigt, dass beide Werte vom späteren Randwert abhängen. Dieser Befund begrenzt, was sich aus den gemeinsamen Anfangsdaten vorhersagen lässt.</p>
+<p><a class="open" href="X6_Gewichte.html">Messfehler im Prüfbericht variieren</a></p>
+<p><a href="X6_Gewichte_Pruefpaket.zip" download>Prüfpaket herunterladen</a> · ZIP, 17,25 MB · <a href="X6_Gewichte.ipynb">Notebook auf GitHub</a></p>
+<h2>Wie genau müssten die Anzeigen sein?</h2>
+<p>Unter der angenommenen gemeinsamen Eichung lassen sich bei einem Fehler von höchstens 3,5 · 10⁻¹³ je Messwert alle 2’272 Archivzeilen von allen 32 stetigen Zweigen trennen. Das sind 72’704 Vergleiche. Bei 10⁻¹² lassen bereits zwei Archivzeilen eine gemeinsame Anzeige mit einem Zweig zu.</p>
+<p>In allen 640 Kontrollvergleichen änderten sich beide stationären Gewichte, als allein der spätere Endwert ausgetauscht wurde. Diese Abhängigkeit in der Randwertrechnung belegt keinen Informationsfluss in die Vergangenheit.</p>
+<aside><strong>Die frühe Ablesbarkeit bleibt offen.</strong> Die untersuchten Anfangsdaten allein begründen die benötigte Genauigkeit nicht. P3 bleibt auf HOLD. Acht Pilotradien und 60 Prüfpunkte stehen auf NOT_RUN.</aside>
+<h2>Was ergab der Versuch auf Google Colab?</h2>
+<table><caption>Je ein CPU-Lauf, gesamte Rechenzeit einschliesslich Etappe 2.10</caption>
+<thead><tr><th scope="col">Umgebung</th><th scope="col">Python</th><th scope="col">Dauer</th></tr></thead>
+<tbody><tr><th scope="row">Lokal</th><td>3.12.16</td><td>63,17 s</td></tr>
+<tr><th scope="row">Colab, kostenlos</th><td>3.13.18</td><td>153,84 s</td></tr></tbody></table>
+<p>Die Prüfsummen aller acht Ergebnisdateien stimmen überein. Der Colab-Lauf dauerte hier 2,44-mal so lange. Das Laufpaar erlaubt keine allgemeine Aussage zur Geschwindigkeit. Start und Download sind ausgenommen.</p>
+<p>Das Colab-Protokoll wurde aus der sichtbaren Ausgabe der letzten Zelle übertragen. Alle 14 SHA-256-Werte und die separate Archivprüfsumme wurden lokal abgeglichen. Beide Läufe verwenden dieselben Quellen.</p>
+<h2>Nachweise und Daten</h2>
+<ul>
+<li><a href="Plan.md">Prüfplan</a> und <a href="Nachweis.md">mathematischer Nachweis</a></li>
+<li><a href="Ergebnis.json">Ergebnisse</a>, <a href="Klassen.csv">Klassen</a> und <a href="Endwert.csv">640 Endwertvergleiche</a></li>
+<li><a href="Kontrolle.json">Gegenrechnung</a>, <a href="Notebook_lokal.txt">lokales Protokoll</a> und <a href="Vergleich211.json">Colab-Protokoll</a></li>
+<li><a href="README.md">Anleitung</a> und <a href="SHA256SUMS">Prüfsummen der Quelldateien</a></li>
+</ul>
+<p>Der vollständige ZIP-Download mit Prüfprogrammen und Vorarchiv hat den folgenden SHA-256-Wert.</p>
+<code>b68e26e5c8f3ece9e541cfb23a9da14393dcdcae3d1f606088c22953e0bdacff</code>
+<p><a href="../p3_herkunft_v0_1/index.html">Zur Vorstudie 2.10 · Was weiss die Uhr vor dem Empfang?</a></p>
+</main></body></html>
