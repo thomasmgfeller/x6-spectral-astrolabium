@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CST-DUST · Die Interferenz bei fünf Elementen</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:49rem;padding:clamp(1rem,5vw,3rem);background:#f4f6f4;color:#132e3d;font:1.05rem/1.58 system-ui,sans-serif}
+h1,h2{font-family:Georgia,serif;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
+h1{font-size:clamp(2rem,5vw,3rem);margin:1.25rem 0}
+h2{margin-top:2rem}
+a,small{color:#00665e;text-underline-offset:.2rem}
+a:focus-visible{outline:3px solid #bc5e21;outline-offset:4px}
+.open{display:inline-block;padding:.75rem 1rem;background:#125851;color:#fff;text-decoration:none;border-radius:6px;font-weight:650}
+li{margin:.65rem 0}aside{border-left:4px solid #00695e;background:#e5efed;padding:1rem}
+code{overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:clamp(.82rem,3.7vw,1rem);font-variant-numeric:tabular-nums}
+th,td{padding:.5rem .3rem;text-align:right;border-bottom:1px solid #afc5c3}
+th:first-child{text-align:left;padding-left:0;hyphens:auto}
+</style>
+</head>
+<body><main>
+<small>X6 Spectral Astrolabium · CST-DUST · #259 · 12. Dezember 2026</small>
+<h1>Bei fünf Elementen kehrt sich die Rangfolge um</h1>
+<p>Welche Kopplung liefert im Modell die höhere Sichtbarkeit? Bei vier Elementen liegt π/18 vorn, bei fünf π/9. Die Materiephase vergrössert den Abstand bei fünf Elementen von 0,06159 auf 0,15436 Prozentpunkte.</p>
+<p><a class="open" href="X6_N5_Klein.html">Die beiden Kopplungen im Bericht vergleichen</a></p>
+<table><caption>Sichtbarkeit in Prozent bei h = μ = ¼ · Konfiguration «Klein»</caption>
+<thead><tr><th scope="col">Elemente</th><th scope="col">g = π/18</th><th scope="col">g = π/9</th></tr></thead>
+<tbody><tr><th scope="row">4</th><td>1,79885</td><td>1,01567</td></tr>
+<tr><th scope="row">5</th><td>0,19991</td><td>0,35427</td></tr></tbody></table>
+<h2>Wer rechnet die vier Abschnitte unabhängig nach?</h2>
+<p>Unser eigener Lauf auf einer kostenlosen Colab-CPU reproduzierte alle vier Abschnitte mit 241’920 Integrationspunkten und 357 Ordnungen exakt. Mit Kontrollen und Zeitstichprobe dauerte dieser Versuch 130,219 Sekunden. Andere Laufzeiten können abweichen.</p>
+<p><a class="open" href="https://colab.research.google.com/github/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/community_n5_v0_1/X6_N5_Klein_Replikation.ipynb">Notebook in Google Colab öffnen</a></p>
+<p>Bitte zuerst die <a href="REPLIKATION_KLEIN.md">Anleitung für Prüfpersonen</a> lesen und die Mitwirkung im <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/issues/259">Aufruf #259</a> abstimmen. Für das Projekt gilt ein Budget von CHF 0. Das Notebook verwendet ausschliesslich seine eingebetteten Daten.</p>
+<aside><strong>Externe Bestätigung offen.</strong> Die drei weiteren Konfigurationen stehen aus. Aus der Rangfolge folgt keine physikalische Umkehr des Staubkollapses. P3 bleibt auf HOLD.</aside>
+<h2>Ergebnisse und Programme</h2>
+<ul>
+<li><a href="X6_N5_Klein_Pruefpaket.zip">Vollständiges lokales Prüfpaket</a> · ZIP, 404 kB</li>
+<li><a href="X6_N5_Klein_Colab.zip">Colab-Nachrechnung</a> · ZIP, 385 kB · <a href="Colab_Protokoll.json">Protokoll</a></li>
+<li><a href="Hypothese.md">Prüffrage</a> · <a href="Sichtbarkeit.csv">Fehlergrenzen</a> · <a href="Ordnungen.csv">357 Ordnungen</a></li>
+<li><a href="README.md">Methoden und Herkunft</a> · <a href="X6_N5_Klein_Replikation.ipynb">Quelltext des Notebooks</a> · <a href="SHA256SUMS">SHA-256</a></li>
+</ul>
+<p>Das Colab-Archiv wurde aus den angezeigten Laufdaten und den übereinstimmenden Rechenergebnissen rekonstruiert. Seine Prüfsumme stimmt mit der in Colab angezeigten überein.</p>
+</main></body></html>
