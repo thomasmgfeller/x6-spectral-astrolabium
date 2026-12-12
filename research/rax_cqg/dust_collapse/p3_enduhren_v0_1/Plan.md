@@ -1,0 +1,21 @@
+# X6 · Prüfplan für Etappe 2.4.5 · 12. Dezember 2026
+
+Ausgangspunkt ist der Anschlussversuch des Prüfpakets 2.4.4 (SHA-256 b5ebeb2da1cc90fda0ce4058fdd0c28182bfbf71e59fda489d2f749ad5d88d9c). Interne Festlegung vor Berechnung der neuen Eingriffe. Die Archivwerte, Grenzfälle und Modellgleichungen sind bekannt. Keine externe Präregistrierung.
+
+## Versuchseinheit
+
+Alle 32 Konfigurationen mit A, B, zero, minus, plus, insgesamt 160 Ausgangszustände. A/B sind verschiedene Startlösungen desselben Randproblems. Auch die Varianten sind abhängig. Kein Nachziehen. Keine neue unabhängige Stichprobe. Jede Einheit hat eine eigene Versuchskennung vor dem Lösungslauf. Die Kennung gilt für die Messung, sie wählt keinen Zweig. Für die vorbereitende Kennung an 2 und Übermittlung an 7 und T sind ausschliesslich positive unmittelbare Wege vorgesehen. Ein Weg nach 21 über 15 bleibt gesonderte Zusatzannahme.
+
+1. Feste Felder. Nur den Messwert für T vor Digitalisierung um 0, ±2⁻¹⁴ oder ±2⁻¹² verschieben. 800 Messreihen. Hier ist die Verschiebung eine Störung der Anzeige.
+2. Geänderte Randdaten. T allein um ±2⁻¹⁴ oder ±2⁻¹² verschieben, 7 allein um ±2⁻¹², beide gemeinsam um ±2⁻¹². 1280 Lösungsaufträge. Ordnung, Kopplung und alle übrigen gehaltenen Werte fest. Bei den Paarvarianten die Unsicherheit der vier Randgewichte mitführen. Newtonstart jeweils vom zugehörigen Archivzustand. Kontraktion in der Umgebung der neuen Lösung, strikte Ordnung, Gewichte, vier Geräteabstände und Abstand 15–18. Status je Auftrag, keine Behauptung über global eindeutige oder dynamisch ausgewählte Zweige. Separater Vergleich der Feldänderung von y21 und der Änderung des wahren Urteils gegen die Ausgangslösung.
+3. Drei Auswertungen. Am Endort T die naive Gleichsetzung als Negativkontrolle, die abgesicherte Ersatzmessung mit vorgegebenem |Δ| ≤ 2⁻¹² und extern der Abgleich über die tatsächlich beiden zugänglichen Marken 3 und 19. Der Abgleich darf yT ausschliesslich zur Diagnose verwenden. Das Vollurteil schliesst unvergleichbare Ereignisse und Nachläufer ein. Unterscheide das Teilurteil über 21, 19 und die beiden Schwellen vom Vollurteil. Vergleiche auch die unabhängige Normierung beider Berichte über 0 und 1. Bestimme die Richtung des relativen Enduhrversatzes, falls null ausgeschlossen ist. Getrennt die frühe Planmeldung an 21 unter den Zusatzannahmen von 2.4.4 prüfen. Der Plan für 7 erhält die vorgegebene Randänderung an 7, niemals eine Anzeigestörung an T.
+
+## Messvertrag
+
+Getrennte affine Geräte mit je eigenem Nullpunkt, ganzzahliger Rate zwischen 2²⁷ und 2²⁸ pro Rohzeiteinheit, eigenen Jitterwerten von −1 bis +1, Rundung zur nächsten ganzen Zahl und zusätzlichem Restfehler bis 1/4 Schritt je Marke. Im Leser gilt die konservative Gesamtschranke ±2 Zählschritte. Keine weitere Drift. Die Marken gehören zu denselben Ereignissen. Nachrichten enthalten modellierte Zeitstempel des Ursprungsereignisses, die Übermittlung darf sie nicht verändern. Kontrollmarke 2 mit vorab bekanntem Abstand von 0. Die gleiche Einheit y1−y0=1 wird nur für die konventionelle Eichung benötigt. Laufzeit je Link höchstens 2⁻¹⁰, Abstände strikt grösser. Sollzeiten an 21 wie zuvor ±2⁻¹⁸. Kein Rückkanal. Die Anzeigen desselben Ausgangszustands behalten im Vergleich ihre jeweiligen Geräteparameter.
+
+## Negativkontrollen und Zählung
+
+An den 160 Ausgangszuständen ohne Störung fehlender, verspäteter und unkalibrierter Bericht, T ohne Versatzschranke, falsche Kennung über verschiedene Präparationen, vertauschte Zeitpläne innerhalb der 64 Paarvarianten mit und ohne korrekte Identitätskontrolle. Zusätzlich bei verborgener Verschiebung der Marke 7 um ±2⁻²⁰ die Folgen einer verletzten Fehlerannahme prüfen. Getrennte Ausweisung in allen Fällen. Ein verborgenes Überschreiben der Kennung ist nicht durch Gleichheit der Kennungen ausgeschlossen.
+
+Vergleich gegen das unabhängig mit y7 berechnete Intervallurteil. Ein sicherer Fehler im Geltungsbereich widerlegt die beanspruchte Zuverlässigkeit. Enthaltung bei Überlappung, sicheres Veto genügt. Fehler, richtige Meldungen, offene Meldungen und nicht gelöste Fälle separat ausweisen. Der Leser sieht nur Messzeilen, keine Modellfelder oder Referenzurteile. Keine Zulassung zu P3, kein Test der physikalischen Existenz der Messgeräte.
