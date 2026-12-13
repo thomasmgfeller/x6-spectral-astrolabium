@@ -137,6 +137,10 @@ def home(path, data, content, lang):
             + '[' + inventory['report'] + '](' + canonical(report) + ') · '
             + '[' + inventory['details_md'] + '](' + BASE + target + ')\n\n'
         )
+    clock = dust['clock']
+    clock_base = dust_path + 'p3_uhr_21_v0_1/'
+    clock_links = [(clock_base + 'colab/index.html', clock['report']),
+                   (clock_base + 'index.html', clock['studies'])]
     dust_current = dust['current']
     dust_current_path = dust_path + 'native_c_rang_y4gleichy5_v0_1/'
     dust_current_report = dust_current_path + 'CST_DUST_Vollstaendiger_C_Rang.html'
@@ -206,14 +210,23 @@ def home(path, data, content, lang):
         + link(rel(path, dust_methods), dust['paper'], **{'class': 'feature-link' if inventory else 'button'})
         + link(dust_proof, dust['proof'], **{'class': 'feature-link'}) + '</div>'
         + '<p class="feature-status">' + E(dust['scope']) + '</p></div>'
-        + '<div><article class="dust-cases" aria-labelledby="dust-current-title">'
+        + '<div><article class="dust-cases" aria-labelledby="dust-clock-title">'
+        + '<p><time datetime="2026-12-13">' + E(clock['date']) + '</time></p>'
+        + '<h3 id="dust-clock-title">' + E(clock['title']) + '</h3>'
+        + p(clock['text']) + '<p><strong>' + E(clock['status']) + '</strong></p>'
+        + '<div class="feature-links">'
+        + ''.join(link(rel(path, target), label, **({'class': 'button'} if i == 0 else {}))
+                  for i, (target, label) in enumerate(clock_links))
+        + '</div></article><details class="dust-archive dust-rank-archive"><summary>'
+        + E(clock['archive']) + '</summary>'
+        + '<article class="dust-cases" aria-labelledby="dust-current-title">'
         + '<p><time datetime="2026-12-09">' + E(dust_current['date']) + '</time></p>'
         + '<h3 id="dust-current-title">' + E(dust_current['title']) + '</h3>'
         + p(dust_current['text']) + '<p><strong>' + E(dust_current['status']) + '</strong></p>'
         + '<div class="feature-links">'
         + ''.join(link(url, label, **({'class': 'button'} if i == 0 else {}))
                   for i, (url, label) in enumerate(dust_current_links))
-        + '</div></article><details class="dust-archive"><summary>' + E(dust['earlier']) + '</summary>'
+        + '</div></article></details><details class="dust-archive"><summary>' + E(dust['earlier']) + '</summary>'
         + '<figure class="dust-cases"><div class="dust-case"><span class="dust-order" aria-hidden="true">'
         + '<i></i><span>→</span><i class="occupied"></i><span>→</span><i class="occupied"></i></span>'
         + '<h3>' + E(dust['chain']) + '</h3>' + p(dust['chain_result']) + '</div>'
@@ -292,6 +305,9 @@ def home(path, data, content, lang):
            + '[' + gauge['archive'] + '](' + BASE + gauge_archive + ')\n')
     md += ('\n## ' + dust['label'] + ' · ' + dust['title'] + '\n\n' + dust['text'] + '\n\n'
            + inventory_md
+           + '### ' + clock['title'] + '\n\n' + clock['date'] + '\n\n'
+           + clock['text'] + '\n\n**' + clock['status'] + '**\n\n'
+           + ''.join('- [' + label + '](' + BASE + target + ')\n' for target, label in clock_links) + '\n'
            + '### ' + dust_current['title'] + '\n\n' + dust_current['date'] + '\n\n'
            + dust_current['text'] + '\n\n**' + dust_current['status'] + '**\n\n'
            + ''.join('- [' + label + '](' + (BASE + dust_current_report if i == 0 else url) + ')\n'

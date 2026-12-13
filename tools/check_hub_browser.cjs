@@ -44,6 +44,23 @@ async function main() {
     checks.push('English entry has three routes and a keyboard-accessible skip link');
     for (const lang of ['', 'de/']) {
       await page.goto(base + lang);
+      const clock = page.locator('article[aria-labelledby="dust-clock-title"]');
+      assert.equal(await clock.locator('time').getAttribute('datetime'), '2026-12-13');
+      assert.match(await clock.innerText(), /59/);
+      assert.match(await clock.innerText(), /P3 HOLD/);
+      await clock.locator('a').first().click();
+      assert.match(await page.locator('h1').innerText(), /Ereignis 21/);
+      assert.equal(await page.locator('details#referenz').getAttribute('open'), null);
+      assert.equal(await page.locator('a[download]').count(), 6);
+      for (const href of await page.locator('a[download]').evaluateAll(nodes => nodes.map(a => a.href))) {
+        const response = await page.request.get(href);
+        assert.equal(response.status(), 200, href);
+        assert.ok((await response.body()).length > 0, href);
+      }
+      await page.getByRole('link', {name: 'Prüfbericht lesen'}).click();
+      assert.match(await page.locator('h1').innerText(), /Uhr bei 21/);
+      await page.goto(base + lang);
+      await page.locator('details.dust-rank-archive > summary').click();
       const current = page.locator('article[aria-labelledby="dust-current-title"]');
       assert.equal(await current.locator('time').getAttribute('datetime'), '2026-12-09');
       assert.match(await current.innerText(), /32/);
@@ -53,7 +70,7 @@ async function main() {
       assert.match(await page.locator('h1').innerText(), /Vollständiger C-Rang/);
       assert.equal(await page.locator('#faelle tbody tr').count(), 32);
     }
-    checks.push('Both homepages show the current C-rank scope and open the full 32-case report');
+    checks.push('Both homepages open the clock report, all six downloads and the archived 32-case C-rank report');
     await page.goto(base + 'app/signal-lab.html');
     await page.locator('#sl-run').click();
     await page.waitForFunction(() => !document.getElementById('sl-export-json').disabled);
@@ -201,7 +218,7 @@ async function main() {
     checks.push('The NQK dossier retains missing-evidence limits and offers no invented execution command');
     const wiki=JSON.parse(fs.readFileSync(path.join(root,'docs/wiki/content.json')));
     const wikiUrls=wiki.articles.flatMap(a=>['de','en'].map(lang=>`wiki/${lang}/${a.id}.html`));
-    for (const url of ['', 'de/', 'app/causal-stability/', 'modules/', 'modules/lorentz-n6-residuals.html', 'wiki/', 'research/rax_cqg/dust_collapse/native_c_rang_y4gleichy5_v0_1/CST_DUST_Vollstaendiger_C_Rang.html', ...wikiUrls]) {
+    for (const url of ['', 'de/', 'app/causal-stability/', 'research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/colab/index.html', 'modules/', 'modules/lorentz-n6-residuals.html', 'wiki/', 'research/rax_cqg/dust_collapse/native_c_rang_y4gleichy5_v0_1/CST_DUST_Vollstaendiger_C_Rang.html', ...wikiUrls]) {
       await page.setViewportSize({width:360,height:800});
       await page.goto(base+url);
       const overflow = await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,elements:Array.from(document.querySelectorAll('main *')).filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(e=>({tag:e.tagName,cls:e.className,text:e.textContent.slice(0,90)}))}));

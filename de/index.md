@@ -84,13 +84,24 @@ P3 bleibt auf HOLD. Die acht frühen Radiuswerte sind Teil der 60 noch nicht aus
 
 [P3-Gesamtbericht lesen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_forschungsstand_v0_1/) · [Inventar und Abhängigkeiten](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_forschungsstand_v0_1/index.html#inventar)
 
+### Die lokale Uhr bei Ereignis 21
+
+Colab-Nachrechnung · 13. Dezember 2026
+
+Auf Google Colab stimmen alle 59 Ergebnisdateien der vier Studien bytegenau mit dem Archiv überein. Die Vorwärtsrechnung braucht weiterhin vier kalibrierte Zeitmarken und die Wahl einer Wurzel.
+
+**P3 HOLD · Die unabhängige Drittprüfung steht aus.**
+
+- [Prüfbericht und Downloads →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/colab/index.html)
+- [Die vier Studien →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/index.html)
+
 ### Vollständiger C-Rang unter y4 = y5
 
 Mathematischer Teilbefund · 9. Dezember 2026
 
 Die vollständigen C-Matrizen für N25 und N26 behalten nach Einsetzen der bewiesenen Relation y4 = y5 den generischen Rang 6. Die exakten stationären Ränge bleiben in allen 32 Archivfällen OPEN: Sämtliche festen Zeugenintervalle enthalten null.
 
-**P3 HOLD · Acht Pilotradien und 60 Prüfpunkte NOT_RUN.**
+**P3 HOLD · 60 Prüfpunkte einschliesslich der acht Pilotradien NOT_RUN.**
 
 - [Bericht zum C-Rang lesen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/native_c_rang_y4gleichy5_v0_1/CST_DUST_Vollstaendiger_C_Rang.html)
 - [Studie, Quellen und Prüfungen auf GitHub →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/native_c_rang_y4gleichy5_v0_1/)

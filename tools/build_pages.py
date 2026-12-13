@@ -30,6 +30,13 @@ ROOT_FILES = {
 # These two applications construct some data URLs dynamically. Keep the complete
 # app/ tree above and these external payloads; do not depend on JS string parsing.
 RUNTIME_FILES = {
+    # Clock at event 21, archived run and separate review packages.
+    'research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/colab/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/colab/X6_Uhr_21_20261213T164502576770Z.json',
+    'research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/colab/X6_Uhr_21_Colab.ipynb',
+    'research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/colab/X6_Uhr_21_Colab_Nachweis.zip',
+    'research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/colab/X6_Uhr_21_Drittpruefung.zip',
+    'research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/colab/X6_Uhr_21_Referenz.zip',
     # Chapter I 1.2 and Chapter II section 5, exact public downloads only.
     'research/rax_cqg/dust_collapse/kapitel_i_v1_2/colab/X6_Colab_v1_2.ipynb',
     'research/rax_cqg/dust_collapse/kapitel_i_v1_2/colab/X6_Lauf_20261213T100351387155Z.json',
