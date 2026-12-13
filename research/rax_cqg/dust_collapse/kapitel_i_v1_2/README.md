@@ -8,7 +8,7 @@ Kapitel I führt die §§ 1–4 zusammen. Lemma 1 erklärt, wann eine Einschrän
 
 Kapitel II beginnt auf Seite 9 mit dem Link 20 → 18. Die Änderung der vollen Ordnung erhält die Projektion auf positive Ereignisse. Bei festgehaltenen Feldern ändert sich die stationäre Gleichungszeile am Ziel um −(y₁₈ − y₂₀)². Die numerische Gegenprobe umfasst 256 archivierte Bereiche. Eine erste Neulösung verletzt drei Zeitvergleiche. Eine physikalisch zulässige Alternative und eine Erklärung der 66/96-Mehrdeutigkeit bleiben offen.
 
-**Status** · Interne Nachrechnung bestanden. Externe Replikation ausstehend. P3 bleibt auf HOLD.
+**Status** · Die interne Nachrechnung und die Reproduktion auf Google Colab sind bestanden. [Prüfbericht zum Colab-Lauf](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/kapitel_i_v1_2/colab/X6_Colab_Pruefbericht_v1_2.html) · [Drittprüfung ohne Musterergebnisse](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/kapitel_i_v1_2/colab/X6_Drittpruefung_v1_2.zip) · [Notebook und Nachweise](colab/README.md). Externe Replikation ausstehend. P3 bleibt auf HOLD.
 
 ![Links der ursprüngliche und rechts der veränderte Hassegraph im relevanten Ausschnitt](Quellen/null.svg)
 

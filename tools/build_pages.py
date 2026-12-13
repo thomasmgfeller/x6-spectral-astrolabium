@@ -30,6 +30,10 @@ ROOT_FILES = {
 # These two applications construct some data URLs dynamically. Keep the complete
 # app/ tree above and these external payloads; do not depend on JS string parsing.
 RUNTIME_FILES = {
+    # Chapter I 1.2 and Chapter II section 5, exact public downloads only.
+    'research/rax_cqg/dust_collapse/kapitel_i_v1_2/colab/X6_Colab_v1_2.ipynb',
+    'research/rax_cqg/dust_collapse/kapitel_i_v1_2/colab/X6_Lauf_20261213T100351387155Z.json',
+    'research/rax_cqg/dust_collapse/kapitel_i_v1_2/colab/X6_Drittpruefung_v1_2.zip',
     'research/sed_filter_prediction/v1/results.json',
     'research/epta_filter_v1/reference.json',
     'research/rax_cqg/dust_collapse/smoothed/full.csv',
