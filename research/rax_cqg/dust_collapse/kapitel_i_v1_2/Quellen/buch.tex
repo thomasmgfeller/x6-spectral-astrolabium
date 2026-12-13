@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,graphicx,xcolor,booktabs,hyperref}
+\setmainfont{Liberation Serif}
+\setsansfont{Lato}
+\setmathfont{Latin Modern Math}
+\definecolor{body}{HTML}{17333E}
+\definecolor{green}{HTML}{006754}
+\definecolor{brick}{HTML}{933C13}
+\definecolor{tint}{HTML}{EAF5F1}
+\definecolor{warning}{HTML}{FBF1E4}
+\definecolor{line}{HTML}{BFD7D2}
+\hypersetup{pdfauthor={Thomas Gfeller},pdftitle={Relationale Kausalstrukturen | Kapitel I, Fassung 1.2 und Beginn von Kapitel II},colorlinks=true,linkcolor=green,urlcolor=green}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\setlength{\parskip}{5.8pt}
+\emergencystretch=1.5em
+\hyphenpenalty=10000\exhyphenpenalty=200
+\newcommand{\block}[4]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}
+{\sffamily\bfseries\color{#2}#3}\enspace #4\end{minipage}}\par\endgroup}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\fontsize{10}{12}\selectfont\color{green}#1}\par}
+\newcommand{\head}[1]{{\sffamily\bfseries\color{green}#1}\hspace{.55em}}
+\newcommand{\subh}[1]{\par\vspace{2.5pt}{\fontsize{14.2}{16}\selectfont\sffamily\bfseries #1}\par}
+\newcommand{\para}[2]{\par\head{#1}#2\par}
+\newcommand{\prooftext}[1]{\par{\itshape Beweis.}\enspace #1\unskip\nobreak\hfill\enspace{\color{green}$\mdlgwhtsquare$}\par}
+\newcommand{\tit}[1]{{\fontsize{25}{28}\selectfont\color{body}#1}\par\vspace{1pt}}
+\newcommand{\myfig}[3]{\par\begingroup\centering\includegraphics[width=#2\linewidth]{#1.pdf}\par\endgroup\par\vspace{-1.5pt}{\sffamily\fontsize{9.4}{12.1}\selectfont\color{body!88} #3\par}}
+\newcommand{\entry}[3]{\par{\sffamily\fontsize{10}{12}\selectfont\textbf{\hyperlink{#1}{#2}}\hfill #3\par}}
+\begin{document}
+\color{body}
+\fontsize{12.6}{16.2}\selectfont\setlength{\parskip}{8pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}\raggedright\setlength{\parskip}{8pt}
+\hypertarget{titel}{}\tagline{X6   /   SPECTRAL ASTROLABIUM}
+{\fontsize{35}{39}\selectfont Relationale Kausalstrukturen\par}
+{\sffamily\small Thomas Gfeller · 13. Dezember 2026\par}\vspace{3pt}
+\subh{Kapitel I · Fassung 1.2}
+Was lässt sich aus einer kausalen Ordnung ablesen? Eine Uhr, die Schritte längster Ketten zählt, ist durch die Ordnung und ihre Marken festgelegt. Zwei Beobachter können solche Uhren ineinander umrechnen. Ob ein Empfänger den Faktor bestimmen kann, hängt davon ab, welche Daten ihn erreichen.\par
+\subh{Kapitel II · Auftakt}
+Ein einziges gelöschtes Paar genügt, um die Grenze dieser Beschreibung sichtbar zu machen. Die Kettenuhren bleiben gleich. In der stationären Wirkung des Staubballmodells ändert sich jedoch eine Gleichung an einem Ereignis mit positivem Gewicht.\par
+\myfig{null}{1}{Der Eingriff in die volle Ordnung. Die orange markierten Ereignisse 20 und 22 haben Gewicht null. Pfeile zeigen Hasse-Links von links nach rechts. Die gestrichene Verbindung entfällt.}
+\subh{Inhalt}
+\entry{karte}{Forschungsmodell}{NQK, Ordnung und CST-DUST\hspace{10pt}\makebox[1.5em][r]{\textbf{02}}}
+\entry{s1}{Kapitel I · §§ 1–2}{Kausalmengen, Träger und Informationswege\hspace{10pt}\makebox[1.5em][r]{\textbf{03}}}
+\entry{s3}{Kapitel I · §§ 3–4}{Kettenuhr, Vergleich und Auswertung\hspace{10pt}\makebox[1.5em][r]{\textbf{05}}}
+\entry{s5}{Kapitel II · § 5}{Das Nullknoten-Gegenbeispiel und sein Nachweis\hspace{10pt}\makebox[1.5em][r]{\textbf{09}}}
+\entry{ausblick}{Ausblick und Quellen}{Quantenprozesse, Volumen und Reproduktion\hspace{10pt}\makebox[1.5em][r]{\textbf{13}}}
+\typeout{PAGEDATA titel \the\pagetotal / \the\pagegoal}
+\clearpage
+\fontsize{11.8}{15}\selectfont\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}\raggedright\setlength{\parskip}{4pt}
+\hypertarget{karte}{}\tagline{KAPITEL I   /   ORIENTIERUNG}
+\myfig{map}{0.91}{Abbildung 1. Der Rückpfeil bezeichnet die Prüfung der Modellannahmen am Staubball. Die Ausgangsordnung von Kapitel I wird vorausgesetzt. Ihre Herleitung aus einem Quantenprozess bleibt offen.}
+\typeout{PAGEDATA karte \the\pagetotal / \the\pagegoal}
+\clearpage
+\fontsize{12.0}{15.9}\selectfont\setlength{\parskip}{7pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}\raggedright\setlength{\parskip}{7pt}
+\hypertarget{s1}{}\tagline{KAPITEL I   /   § 1}
+\tit{Kausalmengen und ihre Träger}
+\para{Definition 1 · Kausalmenge}{Eine Kausalmenge ist ein Paar $(C,\prec)$ aus einer nichtleeren Menge und einer irreflexiven, transitiven Relation. Wir setzen $p\preceq q$ genau dann, wenn $p=q$ oder $p\prec q$. Jedes abgeschlossene Intervall $[p,q]=\{z\in C\mid p\preceq z\preceq q\}$ sei endlich. Diese Eigenschaft heisst lokale Endlichkeit.}
+Wären $p\prec q$ und $q\prec p$ zugleich erfüllt, so ergäbe die Transitivität $p\prec p$. Die Relation ist also asymmetrisch. Zwei verschiedene Ereignisse heissen unvergleichbar, wenn keine der beiden Richtungen gilt. Wir schreiben dann $p\parallel q$.\par
+\[ \color{green} I(p,q)=\{z\in C\mid p\prec z\prec q\}. \]
+Ferner seien $I^+(p)=\{z\mid p\prec z\}$ und $J^+(p)=I^+(p)\cup\{p\}$. Die Vergangenheiten $I^-(p)$ und $J^-(p)$ entstehen durch Umkehrung der Relation.\par
+\para{Definition 2 · Gewichtete Kausalmenge}{Wir ergänzen die Ordnung um eine Funktion $w\colon C\to\mathbb R_{\geq 0}$. Ihr positiver Träger $P=C_+$ sei nicht leer.}
+\[ \color{green} P=\{x\in C\mid w(x)>0\},\qquad C_0=C\setminus P. \]
+Elemente von $P$ heissen effektive Ereignisse, Elemente von $C_0$ Nullknoten. Die Marke $w$ und der Indikator $\mathbf 1_P$ sind zu unterscheiden. Die Marke kann positive Ereignisse nach ihrem Gewicht unterscheiden. Der Indikator erfasst nur die Zugehörigkeit.\par
+\para{Definition 3 · Kette}{Eine Kette ist eine endliche Folge $x_0\prec\cdots\prec x_n$ der Länge $n$. Die Länge zählt Schritte. Die Kette heisst effektiv, wenn jedes Glied in $P$ liegt. Eine einelementige Kette hat Länge null.}
+\para{Definition 4 · Effektive Ordnung}{Für $p,q\in P$ gelte $p\prec_{\mathrm{eff}}q$ genau dann, wenn eine effektive Kette mit mindestens einem Schritt von $p$ nach $q$ führt. Aufeinanderfolgende Glieder dürfen beliebige strikt vergleichbare Ereignisse sein.}
+\block{tint}{green}{Proposition 1 · Einschränkung}{Schreibe $R$ für die effektive Ordnung. Dann gilt $R=\{(p,q)\in P\times P\mid p\prec q\}$. Damit ist $(P,R)$ eine lokal endliche Kausalmenge und $I_{\mathrm{eff}}(p,q)=I(p,q)\cap P$.}
+\prooftext{Aus einer aufsteigenden Folge mit mindestens einem Schritt folgt $p\prec q$ durch Transitivität. Umgekehrt genügt für positive Endpunkte die Kette $(p,q)$. Alle Intervalle der Einschränkung sind Teilmengen der ursprünglichen Intervalle. Die übrigen Eigenschaften vererben sich.}
+\para{Folgerung}{Zwei Gewichtsfunktionen mit gleichem positivem Träger auf derselben Ordnung liefern dasselbe $R$. Jede Grösse, die nur von dieser Ordnung und festen Ereignismarken abhängt, ist daher unter solchen Gewichtsänderungen invariant.}
+\typeout{PAGEDATA s1 \the\pagetotal / \the\pagegoal}
+\clearpage
+\fontsize{11.85}{15.6}\selectfont\setlength{\parskip}{6.5pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}\raggedright\setlength{\parskip}{6.5pt}
+\hypertarget{s2}{}\tagline{KAPITEL I   /   § 2}
+\tit{Links und Informationswege}
+\para{Konvention}{Für eine strikte Ordnung auf $Q$ bezeichne $H(Q)$ die Menge ihrer Überdeckungen. Es gilt $p\to q$ genau dann, wenn $p$ vor $q$ liegt und das offene Intervall in $Q$ leer ist. Wir schreiben $H(C)[P]=H(C)\cap(P\times P)$. Die transitive Hülle $\operatorname{TC}(G)$ eines gerichteten Graphen $G$ umfasst seine durch endliche Wege positiver Länge erreichbaren Paare.}
+\block{tint}{green}{Lemma 1 · Kantenkonvention}{Es gilt $H(C)[P]\subseteq H(P)\subseteq R$ und $\operatorname{TC}(H(P))=R$. Längste Ketten in $P$ haben dieselbe Schrittzahl wie längste Wege zwischen denselben Endpunkten in $H(P)$. Ferner gilt}
+\[ \color{green} \operatorname{TC}(H(C)[P])=R\quad\Longleftrightarrow\quad H(C)[P]=H(P). \]
+\prooftext{Eine Überdeckung von $C$ bleibt zwischen positiven Endpunkten eine Überdeckung. Für $p\,R\,q$ gibt es im endlichen Intervall eine längste Kette. Zwischen zwei aufeinanderfolgende Glieder liesse sich jeder innere Punkt aus $P$ einfügen. Wegen der maximalen Länge gibt es keinen solchen Punkt. Die Kette ist also ein Hasse-Weg. Umgekehrt ist jeder solche Weg eine Kette. Soll ein Paar aus $H(P)$ über $H(C)[P]$ erreichbar sein, so kann der Weg keinen inneren Punkt haben. Das Paar selbst muss deshalb zu $H(C)[P]$ gehören. Die Rückrichtung folgt aus der Hüllengleichheit für $H(P)$.}
+\para{Beispiel}{In der Dreierkette $p\prec z\prec q$ mit Gewichten $(1,0,1)$ ist $p\to q$ ein Link von $H(P)$. Beim Löschen von $z$ aus $H(C)$ bleiben zwei isolierte Punkte.}
+\block{tint}{green}{Axiom I · Informationstransfer}{Jede Übertragung eines Berichts von einem Ereignis $s$ zu einem anderen Ereignis $T$ im Grundmodell verläuft längs einer effektiven Kette. Für das betrachtete Gerät seien die direkten Übertragungsschritte durch $G\subseteq R$ festgelegt. Jeder benutzte Schritt muss in $G$ liegen. Ein Nullknoten dient weder als Speicher noch als Relais einer solchen Übertragung.}
+Das Axiom ist eine notwendige Wegbedingung. Ein Gerät darf beispielsweise $G=H(C)[P]$ verwenden. Die Wahl $G=H(P)$ lässt andere direkte Schritte zu. Ein passives Register auf einem Nullknoten erfordert eine ausdrückliche Erweiterung des Grundmodells. Ein Nullknoten ist kein Endpunkt eines Links in $H(P)$. Das Verbot, ihn als Relais zu verwenden, schliesst eine neue Überdeckung zwischen zwei positiven Punkten nicht aus.\par
+\block{warning}{brick}{$\mathbb Z$ · Tournant dangereux}{Ein Link in $H(P)$ beweist keine Zustellung. Umgekehrt erzwingt die gleiche gewichtete Ordnung keine identischen Nachrichten. Ein Sender kann auf demselben zulässigen Weg einmal 0 und einmal 1 übertragen. Beide Vorgänge erfüllen Axiom I. Wer Ununterscheidbarkeit folgern will, muss die zugelassenen Zustände und Beobachtungen weiter einschränken.}
+\typeout{PAGEDATA s2 \the\pagetotal / \the\pagegoal}
+\clearpage
+\fontsize{11.75}{15.6}\selectfont\setlength{\parskip}{6.5pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}\raggedright\setlength{\parskip}{6.5pt}
+\hypertarget{s3}{}\tagline{KAPITEL I   /   § 3}
+\tit{Die relationale Kettenuhr}
+Von hier bis zum Ende des Kapitels beziehen sich Vergleiche, Intervalle und Zukünfte auf $P$, sofern nichts anderes vermerkt ist. Wir schreiben kurz $\prec$ für $\prec_{\mathrm{eff}}$ und $L$ für $L_{\mathrm{eff}}$.\par
+\para{Definition 5 · Beobachter}{Ein Beobachter $\mathcal O=(o_0,\ldots,o_m)$ ist eine nichtleere effektive Kette. In Ordnungsvergleichen bezeichnet $O=o_m$ sein Endereignis. Ein anderer Weg zu demselben Ende ändert die folgende Uhr bei gleichen Marken nicht.}
+\para{Definition 6 · Eichbasis und Länge}{Ein Paar $(a,b)$ heisst zulässige Eichbasis für $\mathcal O$, wenn $a\prec b\prec O$. Für $p\prec q$ sei $L(p,q)$ die grösste Schrittzahl einer Kette von $p$ nach $q$. Man setze $L(p,p)=0$. Für unvergleichbare Punkte bleibt $L$ undefiniert.}
+\para{Lemma 2 · Verkettung}{Für $p\preceq q\preceq r$ gilt $L(p,r)\geq L(p,q)+L(q,r)$. Gleichheit gilt genau dann, wenn eine längste Kette von $p$ nach $r$ durch $q$ verläuft.}
+\prooftext{Die Verkettung zweier längster Teilketten zählt den Treffpunkt nur einmal und addiert die Schrittzahlen. Bei Gleichheit erreicht sie das Maximum. Umgekehrt müssen beide Teile einer längsten Kette durch $q$ bereits längstmöglich sein, da sonst ein Teil ersetzt werden könnte.}
+\block{tint}{green}{Definition 7 · Normierte Uhr}{Seien $a\prec b\prec O$ und $x\in[b,O]$. Mit $N(x)=L(a,x)-L(a,b)$ und $D_O=L(a,O)-L(a,b)$ setzen wir}
+\[ \color{green} \widehat u_{\mathcal O;a,b}(x)=\frac{N(x)}{D_O}. \]
+\para{Proposition 2 · Normierung}{Die Uhr hat die Werte 0 bei $b$ und 1 bei $O$. Auf vergleichbaren Punkten des Intervalls ist sie streng wachsend. Für jeden inneren Punkt gilt $0<\widehat u(x)<1$.}
+\prooftext{Lemma 2 liefert $D_O\geq L(b,O)>0$ und für $x\prec y$ im Intervall die Ungleichung $N(y)-N(x)\geq L(x,y)>0$. Einsetzen der beiden Endpunkte ergibt die Behauptung.}
+\para{Eichung}{Ein gemeinsamer formaler Ersatz $L\mapsto\alpha L+\beta$ mit $\alpha>0$ multipliziert beide Differenzen mit $\alpha$. Der Quotient bleibt gleich. Eine Verschiebung mit $\beta\neq0$ ist keine neue Schrittzählung mit $L(p,p)=0$.}
+\block{warning}{brick}{Warum der Nenner geändert wurde}{Die Wege $a\to b\to x\to O$ und $a\to p\to q\to r\to x$ erzeugen ohne weitere Kanten $L(a,x)=4$, $L(a,b)=1$, $L(b,O)=2$ und $L(a,O)=5$. Der alte Quotient mit Nenner $L(b,O)$ ergibt $3/2$, Definition 7 ergibt $3/4$. Die Nenner sind nach Lemma 2 genau dann gleich, wenn eine längste Kette von $a$ nach $O$ durch $b$ verläuft. Definition 7 übernimmt die Korrektur 7$'$ der Fassung 1.1.}
+\typeout{PAGEDATA s3 \the\pagetotal / \the\pagegoal}
+\clearpage
+\fontsize{11.9}{15.7}\selectfont\setlength{\parskip}{6.8pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}\raggedright\setlength{\parskip}{6.8pt}
+\hypertarget{s4}{}\tagline{KAPITEL I   /   § 4.1}
+\tit{Vergleich zweier Uhren}
+\para{Definition 8 · Gemeinsamer Vergleich}{Zwei Beobachter mit Enden $O_1,O_2$ verwenden dieselbe Eichbasis $(a,b)$ und Schrittzählung. Ihr gemeinsamer innerer Bereich sei $U=I(b,O_1)\cap I(b,O_2)$. Schreibe $\widehat u_i$ für die zugehörigen Uhren und $D_i=D_{O_i}$.}
+\block{tint}{green}{Satz 1a · Umrechnung}{Ist $U\neq\varnothing$, so gibt es genau ein $k_{12}>0$ mit $\widehat u_2(x)=k_{12}\widehat u_1(x)$ für alle $x\in U$. Es gilt}
+\[ \color{green} k_{12}=\frac{D_1}{D_2}=\frac{L(a,O_1)-L(a,b)}{L(a,O_2)-L(a,b)}. \]
+\prooftext{Die beiden Zähler stimmen überein und sind nach Proposition 2 im Innern positiv. Division ergibt den Faktor. An einem beliebigen $x\in U$ erzwingt der positive Wert von $\widehat u_1(x)$ die Eindeutigkeit.}
+\para{Folgerung}{Bei drei gleich geeichten Uhren gilt $k_{12}k_{23}=k_{13}$, soweit die Faktoren definiert sind. Bei leerem $U$ bleibt das Verhältnis der Nenner definiert, doch die Gleichung auf $U$ legt dann keinen Faktor eindeutig fest.}
+\subh{Wo können die Berichte zusammentreffen?}
+Die Berichte seien an ihren jeweiligen Endereignissen fertig. Bei erlaubter sofortiger lokaler Nutzung des eigenen Berichts sei $F_0=J^+(O_1)\cap J^+(O_2)$. Soll der Empfang strikt nach beiden Endereignissen erfolgen, sei $F_1=I^+(O_1)\cap I^+(O_2)$.\par
+\block{tint}{green}{Satz 1b · Gemeinsamer Empfangsort}{Ein Vergleichsereignis $T$ für beide abgeschlossenen Berichte liegt unter Axiom I im jeweils gewählten $F_i$. Ist $F_i$ nicht leer, so besitzt die Menge mindestens ein minimales Element.}
+\prooftext{Die Ortsbedingung folgt aus Axiom I und der gewählten Regel für lokale Nutzung. Sei $t_0\in F_i$. Dann ist $F_i\cap J^-(t_0)$ eine nichtleere Teilmenge des endlichen Intervalls $[O_1,t_0]$. Ein minimales Element dieser Teilmenge ist minimal in $F_i$, da jeder kleinere Kandidat ebenfalls in der Teilmenge läge.}
+\para{Horizontkorollar}{Ist $F_i$ leer, können die beiden Berichte im betrachteten Modellbereich unter dieser Konvention nirgends zusammengeführt werden. Das betrifft die Zustellung. Auf der Gabel $a\prec b\prec x$ mit zwei maximalen Nachfolgern $O_1,O_2$ gilt trotzdem $\widehat u_1(x)=\widehat u_2(x)=1/2$.}
+Ein minimales Element muss nicht das einzige sein. Ein erreichbarer Empfangsort kann auch später liegen. Auf $a\prec b\prec x\prec O_1\prec O_2$ ohne weitere Ereignisse gilt $F_0=\{O_2\}$ und $F_1=\varnothing$. Aus einem endlichen Ausschnitt allein folgt kein globaler Horizont.\par
+\typeout{PAGEDATA s4 \the\pagetotal / \the\pagegoal}
+\clearpage
+\fontsize{11.55}{14.7}\selectfont\setlength{\parskip}{5.4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}\raggedright\setlength{\parskip}{5.4pt}
+\hypertarget{s4c}{}\tagline{KAPITEL I   /   § 4.2}
+\tit{Was der Empfänger wissen muss}
+\para{Definition 9 · Empfangsprotokoll}{Sei $\mathcal H$ eine nichtleere Menge zugelassener Historien. Für jede Historie $h$ sei $\mathcal R_T(h)$ die nichtleere Menge der bei $T$ bis zur festgelegten Frist möglichen Empfangsprotokolle. Das Modell erfasst auch Fehler und gegebenenfalls das Ausbleiben einer Meldung. Sei $q\colon\mathcal H\to Y$ die Zielgrösse.}
+\block{tint}{green}{Satz 1c · Eindeutige Auswertung}{Auf der Vereinigung aller Protokollmengen existiert genau dann eine eindeutig bestimmte Funktion $f$ mit $f(r)=q(h)$ für jedes $r\in\mathcal R_T(h)$ und jedes $h$, wenn für alle $h,h'\in\mathcal H$ gilt}
+\[ \color{green} \mathcal R_T(h)\cap\mathcal R_T(h')\neq\varnothing\quad\Longrightarrow\quad q(h)=q(h'). \]
+\prooftext{Ein gemeinsames Protokoll kann nur einen Ausgabewert erhalten. Umgekehrt ordne man jedem erreichbaren Protokoll den gemeinsamen Zielwert aller damit verträglichen Historien zu. Die Bedingung sichert Wohldefiniertheit. Die Forderung an $f$ erzwingt diesen Wert.}
+\para{Konstruktion}{Erhält $T$ die vollständigen markierten Ordnungen $[a,O_i]$ derselben Historie, ordne er jedes dieser endlichen Intervalle so an, dass alle Vorgänger zuerst erscheinen. Setze $\ell(a)=0$ und für $v\neq a$}
+\[ \color{green} \ell(v)=1+\max\{\ell(z)\mid a\preceq z\prec v\}. \]
+Jede Kette von $a$ nach $v\neq a$ hat einen vorletzten Punkt. Jede längste Kette zu einem solchen Punkt lässt sich um $v$ verlängern. Induktion liefert $\ell(v)=L(a,v)$ und damit $D_i$. Für den Faktor allein genügen auch die beiden verlässlich übermittelten Nenner. Das Kriterium ist für jedes Ziel gesondert zu prüfen und garantiert für unendliche Klassen kein berechenbares Verfahren.\par
+\myfig{sieben}{1}{Abbildung 2. Zwei Historien mit Einheitsgewichten. In der zweiten gilt zusätzlich $x\prec z$. Zwei frühere Links werden dadurch zu mittelbaren Vergleichen.}
+\para{Gegenbeispiel}{Die Mengen $J^-(O_1)=\{a,b,x,z,O_1\}$, $J^-(O_2)=\{a,b,x,O_2\}$ und $J^-(T)$, hier die ganze Menge, stimmen jeweils überein. In $H_0$ ist $(D_1,D_2)=(2,2)$, in $H_1$ ist es $(3,2)$. Der Faktor wechselt von $1$ auf $3/2$. Für $O_i\preceq T$ liefert Transitivität zwar $J^-(O_i)\cap J^-(T)=J^-(O_i)$. Aus den Mengen allein kann $T$ die innere Ordnung nicht rekonstruieren.}
+\typeout{PAGEDATA s4c \the\pagetotal / \the\pagegoal}
+\clearpage
+\fontsize{11.2}{14.4}\selectfont\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}\raggedright\setlength{\parskip}{5pt}
+\hypertarget{s4x}{}\tagline{KAPITEL I   /   § 4.3}
+\tit{Die Probe am Staubball}
+\para{Anwendung 1 · Erreichbarkeit}{Die 32 untersuchten Hintergründe von CST-DUST besitzen zwei markierte Ordnungen, N25 und N26. Ihre Nullmenge ist $C_0=\{15,17,20,22\}$. Die Nummern bezeichnen Ereignisse und geben keine Zeitreihenfolge vor.}
+\myfig{wege}{0.76}{Abbildung 3. Relevante Wege und Teilstücke von 1 nach 21. Die beiden Wege in A enthalten Nullknoten. Ihre Nutzung als Relais würde das Grundmodell erweitern.}
+Für beide Ordnungen gilt $H(P)\setminus H(C)[P]=\{(2,16)\}$. Ohne diesen Link fehlen in der transitiven Hülle von $H(C)[P]$ genau die zwölf Paare aus $\{0,1,2\}\times\{16,18,19,21\}$. In $P$ hat die längste Kette von 1 nach 21 vier Schritte. Ob die neue Überdeckung einen realen Übertragungsschritt erlaubt, regelt das Gerät.\par
+\para{Anwendung 2 · Fensterurteil}{Die Modellzeiten $y_i$ sind von der Kettenuhr zu unterscheiden. Für $y_3<y_7$ sei $W=1$, wenn die folgende Bedingung gilt, und sonst $W=0$.}
+\[ \color{green} 17y_3+15y_7\ \leq\ 32y_{21}\ \leq\ 15y_3+17y_7. \]
+In 66 von 96 Paaren wechselt $W$ trotz gleicher markierter positiver Ordnung. Die Werte $w_{19}$ und $w_{21}$ unterscheiden sich in allen 96 Paaren. Bei 32 gesonderten historischen Gegenpaaren stimmen hingegen sämtliche lokalen Zeiten und Gewichte auf der abgeschlossenen Vergangenheit von 21 in der vollen Ordnung überein. Das Urteil wechselt jeweils.\par
+\block{warning}{brick}{$\mathbb Z$ · Grenze der Rekonstruktion}{Sind beide historischen Fortsetzungen zugelassen, scheitert nach Satz 1c jede stets richtige Entscheidung allein aus diesen lokalen Daten. Bei mehreren verträglichen Zielwerten ist «offen» die sichere Antwort. Eine zusätzliche Meldung verlangt einen nachgewiesenen Ursprung und einen rechtzeitigen Weg.}
+Damit ist die Kinematik abgeschlossen. Die nächste Frage betrifft die Gleichungen selbst. Welche Daten benötigen sie, wenn alle Beobachter dieselben Kettenuhren behalten?\par
+\typeout{PAGEDATA s4x \the\pagetotal / \the\pagegoal}
+\clearpage
+\fontsize{12}{15.8}\selectfont\setlength{\parskip}{6.4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}\raggedright\setlength{\parskip}{6.4pt}
+\hypertarget{s5}{}\tagline{KAPITEL II   /   § 5.1   /   DYNAMIK}
+\tit{Der Link, den die Uhr nicht sieht}
+Wir entfernen den Link $20\to18$. Das Quellereignis hat Gewicht null, sein Ziel hat positives Gewicht. Alle Kettenuhren aus Kapitel I behalten ihre Werte. Dennoch ändert sich die Bedingung für ein stationäres Gewicht am Ziel. Der Grund liegt darin, dass das Gewicht im Modell am Ziel des Terms steht.\par
+\myfig{null}{1}{Abbildung 4. Ausschnitt der vollen Hassegraphen von N25 und N26 vor und nach der Variation. Der Vergleich $20\prec 7$ bleibt über 22 erhalten.}
+\para{Definition 10 · Vergleichsbereich}{Sei $E$ die volle strikte Ordnung eines dieser Hintergründe. Mit $H_E=H(C)$ bilden wir die Modellvariante}
+\[ \color{green} E'=\operatorname{TC}\bigl(H_E\setminus\{(20,18)\}\bigr). \]
+Die Beschränkung auf den positiven Träger einschliesslich der dortigen Modellzeiten und Gewichte sei\par
+\[ \color{green} \Pi(E,y,w)=\bigl(P,E\cap(P\times P),y|_P,w|_P\bigr). \]
+Die Rollen der markierten positiven Ereignisse bleiben fest. Wir vergleichen die Gleichungsfunktionen auf zeitgeordneten Testfeldern mit $w_{20}=0$, $w_{18}>0$ und gleicher Randvorgabe. Stationarität wird für den Funktionsvergleich nicht verlangt. Die Variante $E'$ erweitert den archivierten Fallkatalog.\par
+\para{Lemma 3 · Unveränderte Projektion}{Für beide Hintergründe ist $E'=E\setminus\{(20,18)\}$. Somit gilt $\Pi(E',y,w)=\Pi(E,y,w)$. Auch die geordnete Vergangenheit von 21 und die beiden Hasse-Wege von 1 nach 21 in der vollen Ordnung bleiben erhalten.}
+\prooftext{Die strikten Vorgänger von 20 bestehen allein aus 0. Die strikten Nachfolger von 18 sind 7, 8, 9 und 10. Für 0 bleibt der Weg über 17 nach 18 erhalten. Von 20 aus sind 7 und alle weiteren Nachfolger über 22 erreichbar. Damit fällt genau das angegebene Paar fort. Wegen $20\notin P$ verschwindet es unter $\Pi$ ohnehin. Da $18$ weder 21 noch ein Vorgänger von 21 ist, bleiben die Vergleiche innerhalb von $J^-_E(21)$ gleich. Die Vergangenheit ist nach unten abgeschlossen. Sie enthält daher alle Zwischenpunkte ihrer Vergleiche.}
+Die Alternative $E'$ ist eine gezielte Änderung der mathematischen Eingabe. Ob ein physikalisches Präparationsverfahren beide Ordnungen erzeugen kann, bleibt zu prüfen.\par
+\typeout{PAGEDATA s5 \the\pagetotal / \the\pagegoal}
+\clearpage
+\fontsize{11.65}{15.2}\selectfont\setlength{\parskip}{6.2pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}\raggedright\setlength{\parskip}{6.2pt}
+\hypertarget{s5b}{}\tagline{KAPITEL II   /   § 5.2}
+\tit{Die stationäre Gleichung am Ziel}
+\para{Definition 11 · Wirkung im Prüfmodell}{Für $B\in\{E,E'\}$ sei $m_{ij}(B)$ die Anzahl der Elemente des offenen Intervalls von $i$ nach $j$ in der vollen Ordnung $B$. Für Paare in $B$ sei $c_{ij}(B)=b_{m_{ij}(B)}+d_{ij}$, ausserhalb von $B$ sei $c_{ij}(B)=0$. Wir verwenden die Schichten der X6-Rechnung [2].}
+\[ \color{green} (b_0,b_1,b_2,b_3)=(1,-9,16,-8),\qquad b_m=0\quad(m\geq4). \]
+Der Zusatz $d_{ij}$ beträgt $-10^{-11}$ auf $(15,16),(16,18),(17,18),(18,7)$, ferner $d_{22,21}=\lambda$ und $d_{22,7}=-89/8$. Sonst ist er null. Der fallabhängige Wert $\lambda$ bleibt beim Vergleich gleich. Die Wirkung lautet\par
+\[ \color{green} S_B(y,w)=\frac12\sum_j w_j\left[19+\sum_i c_{ij}(B)(y_j-y_i)^2\right]+S_{\mathrm{Rand}}(y). \]
+Bei festem Rand kann $S_{\mathrm{Rand}}=0$ gesetzt werden. Bei der zusätzlichen Bindung aus [2] ist $S_{\mathrm{Rand}}=\frac{\kappa}{2}[(y_3-y_0-a_*)^2+(y_7-y_0-b_*)^2]$. Die Sollwerte $a_*,b_*$ sind keine Ereignismarken. In beiden Fällen ist die Randfunktion unabhängig von $w_{18}$.\par
+\block{tint}{green}{Satz 2 · Das Nullknoten-Gegenbeispiel}{Sei $F_{18}(B)=2\,\partial S_B/\partial w_{18}$ bei festen übrigen Feldern und festem Träger. Für die Testfelder aus § 5.1 gilt}
+\[ \color{green} F_{18}(E')-F_{18}(E)=-(y_{18}-y_{20})^2<0. \]
+Folglich gibt es auf diesem Vergleichsbereich keine Funktion $f$ mit $F_{18}=f\circ\Pi$. Auch die Wirkung selbst ist auf dem Bereich mit frei variierbarem positivem $w_{18}$ keine Funktion von $\Pi$ allein.\par
+\prooftext{Die einzige entfallende Beziehung mit Ziel 18 ist der entfernte Link. Dessen Koeffizient fällt von 1 auf 0. Kein Intervall eines anderen Paares mit Ziel 18 ändert seinen Koeffizienten. Nur 0 liegt strikt vor 20. Zwischen 0 und 18 liegen auch nach dem Entfernen noch die fünf Ereignisse 1, 2, 15, 16 und 17. Der Koeffizient bleibt null. Differenzieren nach dem Zielgewicht liefert die Formel. Die ursprüngliche Ordnung verlangt $y_{18}>y_{20}$. Wegen Lemma 3 erhielte eine Funktion der Projektion für beide Eingaben denselben Wert. Wären auch die Wirkungswerte für alle gemeinsamen Testfelder identisch, wären ihre Ableitungen nach dem freien $w_{18}$ gleich. Das widerspricht der Formel.}
+\block{warning}{brick}{Geltungsbereich}{Der Satz betrifft die vorgegebene Wirkung vor der Lösung ihrer Gleichungen. Er schliesst eine Theorie mit eliminierten Variablen oder zusätzlichen effektiven Parametern nicht aus.}
+\typeout{PAGEDATA s5b \the\pagetotal / \the\pagegoal}
+\clearpage
+\fontsize{11.8}{15.2}\selectfont\setlength{\parskip}{6pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}\raggedright\setlength{\parskip}{6pt}
+\hypertarget{s5c}{}\tagline{KAPITEL II   /   § 5.3}
+\tit{Wie gross ist der Informationsverlust?}
+\para{Korollar 2.1 · Fehleruntergrenze}{Für jede reelle Schätzung $g$ aus der positiven Projektion ist $z=g(\Pi(E,y,w))$ bei beiden Eingaben derselbe Wert. Daher gilt}
+\[ \color{green} \max\left\{|z-F_{18}(E)|,|z-F_{18}(E')|\right\}\geq \frac{(y_{18}-y_{20})^2}{2}. \]
+\prooftext{Die Dreiecksungleichung beschränkt den Betrag der Differenz beider Zielwerte durch die Summe der beiden Fehler. Satz 2 gibt den Betrag vor. Das Maximum ist mindestens halb so gross. Für das einzelne Wertepaar erreicht sein Mittelpunkt diese Schranke. Dass dieser Mittelpunkt allein aus der Projektion berechenbar ist, folgt daraus nicht.}
+\subh{Kontrolle aller geänderten Terme}
+Für die Ziele 7, 8 und 9 entfällt 18 als innerer Punkt des jeweiligen Intervalls ab 20. Für das Ziel 10 und alle betroffenen Paare mit Quelle 0 bleiben die Intervallgrössen oberhalb der letzten nichtverschwindenden Schicht. Alle Änderungen der Koeffizienten sind damit erfasst.\par
+\par\begingroup\sffamily\fontsize{10.6}{13.6}\selectfont\renewcommand{\arraystretch}{1.26}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrrr@{}}\toprule
+\textbf{Paar} & \textbf{Innere Punkte vorher / nachher} & \textbf{$c(E)$} & \textbf{$c(E')$} & \textbf{Differenz}\\\midrule
+$(20,7)$ & 2 / 1 & 16 & $-9$ & $-25$\\
+$(20,8)$ & 3 / 2 & $-8$ & 16 & $+24$\\
+$(20,9)$ & 4 / 3 & 0 & $-8$ & $-8$\\
+$(20,18)$ & 0 / Paar entfällt & 1 & 0 & $-1$\\
+\bottomrule\end{tabular*}\par\endgroup
+\para{Gegenprobe bei fester Ordnung}{Auf derselben Ordnung $E$ ersetze man ausschliesslich $y_{20}$ durch $y_{20}-\eta$ mit $\eta=1/1024$. Für die hier geprüften Bereiche bleibt die Zeitordnung erhalten. Die Projektion bleibt gleich und die linke Seite der Gewichtsbedingung wächst um}
+\[ \color{green} 2\eta(y_{18}-y_{20})+\eta^2>0. \]
+Das folgt durch Ausmultiplizieren des einzigen veränderten Summanden mit Ziel 18. Auch bei bekanntem Graphen kann die ausgelassene Zeitmarke relevant sein. Die Variation wird als Test der Gleichungsfunktion vorgenommen. Bei festgesetzter Zeitmarke stellt sie keine erlaubte Variation der Präparation dar.\par
+\block{warning}{brick}{Zwei verschiedene Fragen}{Die Uhr hängt nur von der induzierten Ordnung und den gewählten Ereignismarken ab. Die Wirkungsfunktion benutzt auch Zeitmarken und Intervallgrössen ausserhalb des Trägers. Die Verfügbarkeit einer solchen Marke als Messwert folgt aus keinem der beiden Befunde.}
+\typeout{PAGEDATA s5c \the\pagetotal / \the\pagegoal}
+\clearpage
+\fontsize{12}{15.8}\selectfont\setlength{\parskip}{7pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}\raggedright\setlength{\parskip}{7pt}
+\hypertarget{s5d}{}\tagline{KAPITEL II   /   § 5.4}
+\tit{Nachrechnung an N25 und N26}
+Wir setzen die archivierten Felder von 32 Hintergründen in die beiden ursprünglichen Ordnungen und ihre jeweiligen Varianten ein. Ein Bereich ist ein kartesisches Produkt eingeschlossener Werteintervalle. Der Datensatz enthält 192 Bereiche aus 96 Paaren der Etappe 2.7 sowie 64 Bereiche aus 32 historischen Gegenpaaren der Etappe 2.5. Die 256 Bereiche sind abhängige Modellfälle [1, 2].\par
+\para{Verfahren}{Für ein Feldzentrum $v_i$ mit Radius $h_i$ setze man $d=v_j-v_i$ und $r=h_i+h_j$. Ist $d>r$, so liegt $(y_j-y_i)^2$ zwischen $(d-r)^2$ und $(d+r)^2$. Für jeden Summanden werden die Extremwerte mit Vorzeichen und gegebenenfalls Gewichtsintervall berechnet. Alle Rechnungen erfolgen mit rationalen Grenzen.}
+\par\begingroup\sffamily\fontsize{10.6}{13.6}\selectfont\renewcommand{\arraystretch}{1.26}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}\toprule
+\textbf{Prüfgrösse} & \textbf{Einschluss oder Aussage in allen 256 Bereichen}\\\midrule
+$y_{18}-y_{20}$ & grösser als $0{,}032351$\\
+$F_{18}(E)$ & Auswertungsintervall enthält null\\
+$F_{18}(E')$ & zwischen $-0{,}002376$ und $-0{,}001046$\\
+$S_{E'}-S_E$ & zwischen $-0{,}038665$ und $-0{,}002428$\\
+\bottomrule\end{tabular*}\par\endgroup
+\block{tint}{green}{Folgerung aus Korollar 2.1}{Für jedes der verglichenen Felder überschreitet der grössere der beiden absoluten Fehler $0{,}0005232936005$. Diese Grenze gilt für die Gleichungszeile in der gewählten Normierung. Sie ist keine Messunsicherheit der Uhr und keine Fehlerwahrscheinlichkeit für $W$.}
+Ein Intervall, das null enthält, beweist allein keine Nullstelle. Die negative obere Grenze von $F_{18}(E')$ schliesst dagegen in jedem der alten Bereiche eine Lösung der geänderten Gleichung aus. Das lässt Lösungen ausserhalb der Bereiche offen.\par
+\subh{Erneutes Lösen bei festen Randwerten}
+Für Zusatzfeld 0 des Hintergrunds N25 heavy 20 wurden bei $\kappa=2^{21}$ die Sollwerte $a_*=77821/24576$ und $b_*=7$ beibehalten. Eine rationale Kontraktionsprüfung schliesst einen stationären Punkt der geänderten Gleichungen lokal ein. Im gesamten neuen Bereich werden drei erforderliche Zeitvergleiche verletzt, nämlich $y_{19}<y_{21}$, $y_{20}<y_{21}$ und $y_{20}<y_{22}$.\par
+\block{warning}{brick}{Entscheidung}{Der gefundene Punkt ist unzulässig. Daher liegt kein gültiges neues Vergleichspaar für das Fensterurteil vor. Eine andere zulässige Lösung ist damit weder nachgewiesen noch ausgeschlossen. Die Frage nach der Auswahl physikalischer Zweige bleibt offen.}
+\typeout{PAGEDATA s5d \the\pagetotal / \the\pagegoal}
+\clearpage
+\fontsize{11.6}{15}\selectfont\setlength{\parskip}{5.8pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}\raggedright\setlength{\parskip}{5.8pt}
+\hypertarget{ausblick}{}\tagline{KAPITEL II   /   AUSBLICK}
+\tit{Von der Wirkung zur Vorhersage}
+Die Wirkung legt stationäre Bedingungen fest. Eine Vorhersage für 21 braucht zusätzlich einen zulässigen Bereich von Präparationen, eine Regel für die Auswahl oder Gewichtung der Lösungen sowie die Bestimmung der rechtzeitig empfangenen Daten. Erst auf dieser Klasse lässt sich Satz 1c auf $W$ anwenden. Die 640 Änderungen einer späteren Randzeit in [3] verändern beide geprüften stationären Gewichte. Das allein belegt keinen rückwärts gerichteten Signaltransfer.\par
+\subh{Quantenprozesse und die NQK}
+Zwei entgegengesetzte Einflussrichtungen und eine gemeinsame Präparation können denselben Endzustand liefern. Ein Beispiel benutzt $|\psi\rangle=(\sqrt 3|0\rangle+|1\rangle)/2$. Im ersten Prozess startet A in $|\psi\rangle$ und B in $|0\rangle$. Zwischen den lokalen Eingriffen an A und B liegt ein kontrolliertes NICHT von A nach B. Der zweite Prozess vertauscht die Rollen. Der dritte präpariert beide Systeme gemeinsam, danach wirken sie getrennt. In allen drei Referenzläufen ohne Eingriff ist der Endzustand\par
+\[ \color{green} |\Phi\rangle=\frac{\sqrt 3|00\rangle+|11\rangle}{2}. \]
+Setzt man an der Eingriffsstelle A den Eingang wahlweise auf $|1\rangle$ oder $|0\rangle$, sei $\Delta_{AB}$ die Differenz der Wahrscheinlichkeiten für das Ergebnis 1 am Ausgang B. Die umgekehrte Grösse wird analog definiert. Das Gatter überträgt den Basiswert auf das anfangs leere Ziel. Ein späterer oder getrennter lokaler Reset ändert die andere Randverteilung nicht. So folgen die Antwortpaare $(1,0)$, $(0,1)$ und $(0,0)$.\par
+Die Gatterfolge ist hier vorgegeben. Eine NQK-Herleitung müsste Ereignisse, Eingriffsmöglichkeiten, Gewichte und Einflussrichtung unabhängig von den zu prüfenden Antworten begründen [4].\par
+\subh{Volumen und Axiom II}
+Für ein festes Gebiet mit Vierervolumen $V$ sei $N$ Poisson-verteilt mit Mittel $\rho V$. Seien die Marken untereinander unabhängig und identisch verteilt, als Familie unabhängig von der Punktkonfiguration, mit Mittel 1 und endlichem zweitem Moment $m_2$. Für $\widehat V=\rho^{-1}\sum_{i=1}^N w_i$ liefert Konditionieren auf $N$ die Werte $\mathbb E\widehat V=V$ und $\operatorname{Var}(\widehat V)=m_2V/\rho$. Die X6-Gewichte erfüllen diese Voraussetzungen nicht automatisch.\par
+Für kleine kausal konvexe Diamanten in einer glatten vierdimensionalen Raumzeit gilt bei Signatur $(-+++)$ und der Konvention $\mathrm{Ric}=3H^2g$ in de Sitter die Referenzformel [5]\par
+\[ \color{green} V_g=\frac{\pi\tau^4}{24}\left[1+\frac{-R_g+6\,\mathrm{Ric}(u,u)}{180}\tau^2+o(\tau^2)\right]. \]
+Hier sind $\tau$ die Eigenzeit der eindeutig maximierenden Geodäte in einer konvexen Normalumgebung, $u$ ihr zeitartiger Einheitstangent am Mittelpunkt und $R_g$ die dortige Skalarkrümmung. Die dimensionslose Kettenuhr benötigt eine eigene Eichung. Der diskrete Grenznachweis bleibt offen.\par
+\typeout{PAGEDATA ausblick \the\pagetotal / \the\pagegoal}
+\clearpage
+\fontsize{11.8}{15.6}\selectfont\setlength{\parskip}{7pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}\raggedright\setlength{\parskip}{7pt}
+\hypertarget{quellen}{}\tagline{ANHANG   /   NACHWEIS UND LESESCHLÜSSEL}
+\tit{Prüfstand und Quellen}
+\subh{Was diese Fassung festlegt}
+Die §§ 1–4 bilden die geschlossene Fassung 1.2 von Kapitel I. Die Definitionen 1–6 führen die Grundbegriffe zusammen. Definition 7 übernimmt die Differenznormierung der früheren Definition 7$'$. Die Definitionen 8 und 9 legen den gemeinsamen Bereich und die Empfangsdaten fest. Die Sätze 1a–c unterscheiden Umrechnung, Empfangsort und Auswertbarkeit.\par
+Axiom I formuliert die Wegbeschränkung als Bedingung an Geräte auf dem positiven Träger. Es schliesst eine dynamische Rolle eines Nullknotens in einer Wirkung auf der gesamten Ordnung nicht aus. Mit § 5 beginnt Kapitel II. Der eingangs bewiesene Satz ist eine Aussage über das angegebene endliche X6-Modell.\par
+\subh{Rechenweg}
+Das begleitende Paket enthält die Daten, die Originalarchive und die neuen Kontrollen. Der Aufruf python3 -B verify.py prüft im entpackten Verzeichnis die SHA-256-Liste und wiederholt die Auswertungen mit der Python-Standardbibliothek. Die angegebenen Intervalle sind nach aussen gerundet. Die Nachrechnung ist intern. Eine externe Replikation steht aus. P3 bleibt auf HOLD.\par
+\para{Zusatzkontrolle}{Für Mengen mit einem bis fünf Ereignissen wurden alle strikten Ordnungen mit aufsteigenden Indizes als linearer Erweiterung und alle nichtleeren Träger durchlaufen. Bei 11'723 Kombinationen unterscheiden sich die beiden Hüllen in 1'088 Fällen. Lemma 1 besteht alle Kontrollen. Auf N25 und N26 wurden 2'553 zulässige Vierer, 5'402 Paare und 11'427 Tripel von Beobachterenden bei jeweils gemeinsamen Marken geprüft. Die endlichen Tests ergänzen die Beweise.}
+\subh{Literatur und Projektdaten}
+{\sffamily\bfseries\fontsize{10.6}{13}\selectfont\href{https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/ad6e5a61dac80797ecfd155e1df33997d680c764/research/rax_cqg/dust_collapse/kapitel_i_v1_1}{[1] X6 · Relationale Kausalstrukturen, Fassung 1.1}}\\[-1pt]Prüfbericht, Archiv und Eingabedaten. Stand ad6e5a6 vom 13. Dezember 2026.\par
+{\sffamily\bfseries\fontsize{10.6}{13}\selectfont\href{https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/9a4d892403ee1a9ade87b88f5b936883b19cb193/research/rax_cqg/dust_collapse/p3_randbindung_v0_1/Nachweis.md}{[2] X6 · Randbindung und Zeitfenster, Etappe 2.7}}\\[-1pt]Modellwirkung, Randreaktion und rationaler Einschluss. Das Archiv umfasst die historischen Paare der Etappe 2.5.\par
+{\sffamily\bfseries\fontsize{10.6}{13}\selectfont\href{https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ad6e5a61dac80797ecfd155e1df33997d680c764/research/rax_cqg/dust_collapse/p3_gewichte_v0_1/Nachweis.md}{[3] X6 · Wann sind die Gewichte verfügbar?, Etappe 2.11}}\\[-1pt]Endwertkontrollen auf denselben Hintergründen.\par
+{\sffamily\bfseries\fontsize{10.6}{13}\selectfont\href{https://arxiv.org/abs/1906.10726}{[4] J. Barrett, R. Lorenz und O. Oreshkov · Quantum Causal Models}}\\[-1pt]arXiv 1906.10726. Begriffe des kausalen Einflusses und der Signalübertragung. Die drei Schaltungen sind ein eigenes Rechenbeispiel.\par
+{\sffamily\bfseries\fontsize{10.6}{13}\selectfont\href{https://arxiv.org/abs/hep-th/0703098}{[5] G. W. Gibbons und S. N. Solodukhin · The Geometry of Small Causal Diamonds}}\\[-1pt]arXiv hep-th/0703098, Gleichungen (21)–(23), (36) und § 7. Kontinuumsreferenz für den Ausblick.\par
+\typeout{PAGEDATA quellen \the\pagetotal / \the\pagegoal}
+\end{document}
