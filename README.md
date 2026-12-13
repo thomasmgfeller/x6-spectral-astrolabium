@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## CST-DUST · The local clock at event 21
+
+**13 December 2026.** On a free Google Colab CPU, the four studies reproduced all 59 output files byte for byte. The forward calculation requires four calibrated time values and a choice of root. All 4,608 residual intervals for the omitted equations exclude zero. The origin of the clock remains open. **P3 HOLD.** Independent replication is pending.
+
+[Report and downloads (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/colab/) · [Four studies (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/) · [Verification and independent review](research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/colab/README.md)
+
 ## CST-DUST · Five factors of the N25 and N26 rank witnesses
 
 **The sign of each selected 6×6 minor is exactly the sign of `y5−y6` on all 32 archived boxes.** Factoring the two 48-term polynomials leaves a strictly positive multiplier of this difference. At any stationary point with `y5≠y6`, the minor certifies rank six. If `y5=y6`, this minor vanishes and the full matrix may still have rank six. All 32 stationary ranks remain open.

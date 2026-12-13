@@ -78,15 +78,26 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 
 A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
 
+### The local clock at event 21
+
+Colab run · 13 December 2026
+
+All 59 output files from the four studies on Google Colab match the archived files byte for byte. Forward calculation still requires four calibrated time values and a choice of root.
+
+**P3 HOLD · Independent replication is pending.**
+
+- [Report and downloads (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/colab/index.html)
+- [Four studies (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/index.html)
+
 ### Complete C-matrix rank under y4 = y5
 
-Current result · 9 December 2026
+C-matrix rank · 9 December 2026
 
 The complete C matrices for N25 and N26 retain generic rank 6 after imposing the proved relation y4 = y5. The exact stationary ranks remain OPEN in all 32 archived cases: every fixed witness interval contains zero.
 
-**P3 HOLD · Eight pilot radii and 60 checkpoints NOT_RUN.**
+**P3 HOLD · 60 checkpoints including eight pilot radii NOT_RUN.**
 
-- [Read the current report (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/native_c_rang_y4gleichy5_v0_1/CST_DUST_Vollstaendiger_C_Rang.html)
+- [Read the C-rank report (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/native_c_rang_y4gleichy5_v0_1/CST_DUST_Vollstaendiger_C_Rang.html)
 - [Study, sources and checks on GitHub →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/native_c_rang_y4gleichy5_v0_1/)
 - [Publication note and verification (DE) →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/reports/CST_DUST_Vollstaendiger_C_Rang_Publikation.md)
 - [Original reproduction ZIP on GitHub →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/packages/CST_DUST_Vollstaendiger_C_Rang_Reproduktion.zip)
@@ -98,7 +109,7 @@ The complete C matrices for N25 and N26 retain generic rank 6 after imposing the
 
 [Earlier methods paper](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/methods/dust-ball-methods.html) · [Earlier derivation and certificates on GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/e82b46fd1e33053133456be1708a47a1e685fcd8/research/rax_cqg/dust_collapse/reports/CST-DUST-Stationaritaet.md)
 
-The physical radius test (P3) is on hold. The eight pilot radii and 60 checkpoints await an independent mass calibration and a measurement of the same moving dust surface.
+The physical radius test (P3) is on hold. All 60 checkpoints, including the eight pilot radii, await an independent mass calibration and a measurement of the same moving dust surface.
 
 In the interactive lab, compare local and smoothed mass estimates from twelve causal orders at a fixed cut of a classical reference collapse.
 
