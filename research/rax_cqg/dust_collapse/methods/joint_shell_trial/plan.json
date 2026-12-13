@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "seed": 4461203,
+  "replicates_per_geometry_and_intensity": 24,
+  "conformal_window": 0.125,
+  "collar_comoving_width": 0.015625,
+  "ticks_per_proper_time": 274877906944,
+  "log_rate_bound": 0.04,
+  "geometries": [[8.0, 0.01171875], [11.0, 0.017578125]],
+  "sprinkling_intensities": [4500, 19000],
+  "modes": ["full", "wedge", "open_full", "open_band", "lost_echo", "broken_track", "buried_station", "misdeclared_band"],
+  "primary": "Per independent full history report coverage of the held-out outer area by the two-sided 95% count interval plus deterministic errors, and whether the whole interval lies within 5% of the held-out area. Report both per geometry and intensity.",
+  "mask_test": "A released interval counts as a false release on any masked history, even if its precision is poor. Score prespecified full-or-lune and arbitrary protocols separately. Score a deliberately false protocol declaration as a stress test.",
+  "sampling": "Independent point histories across cells and replicates. Modes use paired views of each history. Calibrated density, noiseless material and geometric tags, common comoving spherical boundary and fixed angular masks are preparation assumptions. Area reader receives no coordinates, true areas, mask orientation, cosmological parameters or simulation seed.",
+  "physical_P3": "No physical P3 inference from a reference metric or instrumented sprinkling."
+}

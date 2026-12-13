@@ -1,0 +1,125 @@
+{
+  "P3": "HOLD",
+  "P3_checkpoints": "60 NOT_RUN",
+  "archive_terminal_data_scope": {
+    "clock": "T_terminal=T7=2*sqrt(2/(19*a))",
+    "next_contract_family": "Symbolic conditional parametrization; archive comparisons use only the original subfamily.",
+    "variation": "Equality of held data; no new identification of free variations or common boundary pullback.",
+    "verified_cases": 32,
+    "weight": "2**(-m), m=20,...,27; both geometries and both archived preparations"
+  },
+  "audit_register_sha256": {
+    "boundary": "ef0b107f0b3e3706e8f6e0193659383e1c20a5d4e5c6cd1b09e47a295b8e2929",
+    "order": "0e62a40b14d9239f211ec3d488b516750e066ed147fe2b631f40891ca252ce9d",
+    "rational": "b8decfc0caabacd0283532ea02c2ae0b05403fc4385efd754241f995f6897de1",
+    "variation": "6f0ab28f5d72b1a6f06ddbfa2a6559afa3b1745dee7f320d0ab909fb430af186"
+  },
+  "counts": {
+    "control_cases_in_two_variants": 12,
+    "distinct_modified_old_pairs": 6,
+    "exact_synthetic_control_fields": 6,
+    "extension_geometries": 2,
+    "full_actions_in_two_variants": 6,
+    "full_checks_per_normalization_bridge_type": 148,
+    "kernel_mismatch_entries": 18,
+    "new_distinct_derivative_rows": 10,
+    "new_row_checks_in_two_variants": 20,
+    "old_distinct_derivative_rows": 92,
+    "old_free_clock_rows": 30,
+    "old_free_weight_rows": 22,
+    "old_held_clock_rows": 16,
+    "old_held_weight_rows": 24,
+    "old_row_checks_in_two_variants": 184,
+    "source_ordered_pair_comparisons": 1830,
+    "symbolic_vs_exact_central_derivatives": 612,
+    "symbolic_vs_exact_full_and_delta_action_values": 36,
+    "symbolic_vs_exact_new_null_ambient_weight_derivatives": 30
+  },
+  "execution_status": "PASS",
+  "extension_actions_equal_between_variants": true,
+  "independent_implementations": {
+    "boundary": "Original Gamma/action functions loaded through restricted local AST extraction; no sibling imports.",
+    "cross_runner": "Reads result data; rational polynomial AST parser, symbolic equality and all 612 pointwise links.",
+    "order": "Standard-library sparse polynomials and complete interval reconstruction.",
+    "rational": "Standard-library Fraction full Gamma actions and exact central differences; no sibling imports.",
+    "variation": "Independent full symbolic Gamma and pair actions; no original module execution."
+  },
+  "loaded_held_old_clocks": {
+    "N25": [
+      3
+    ],
+    "N26": [
+      3
+    ]
+  },
+  "next_contract": "NEXT_CONTRACT_NOT_RUN",
+  "next_contract_sha256": "aa59d985e0c12d0230911e75b3f9989d8f46f566ec9f0d11087ce39157727b50",
+  "old_clock_action_support": {
+    "N25": [
+      3,
+      4,
+      5,
+      6,
+      15,
+      16,
+      17,
+      19,
+      20,
+      21,
+      22
+    ],
+    "N26": [
+      3,
+      4,
+      5,
+      6,
+      15,
+      16,
+      17,
+      19,
+      20,
+      21,
+      22
+    ]
+  },
+  "old_correction_equal_in_three_orders": true,
+  "old_stationarity_assumption": "Separately for each complete kernel; never transferred between variants.",
+  "original_failure_sha256": "e0cec7e5509c0782f1cc6e41b46ab4522c0940bfc776f5fd266d8f9e87b29cc8",
+  "physical_boundary_impulse": "NOT_DERIVED",
+  "physical_material_transfer": "NOT_DERIVED",
+  "pilot_radii": "8 NOT_RUN",
+  "plan_addendum_sha256": "4046553037524930120435a8eeac4b1350eb73f3575d7fab9c1d70ea66cc2554",
+  "plan_sha256": "46725d5c790eea029d9d3b91144810a08fb29f2369691ee3e723c160bf3901a7",
+  "post_freeze_provenance_manifest_sha256": "c84a6f4cb60666ad295116c0f6d439184c00bee83dff26f732058fe5ef2b767b",
+  "post_freeze_provenance_scope": "Five original files read for declared DEVICE and link modifications; not executed or added to audit inputs.",
+  "report_html_sha256": "f86e4c9c367487e87a36cddfe6176ade57554e8b2248cf50939c0e21450e198e",
+  "report_readme_sha256": "c3b6c26569ac7c2c20a09d81d2c0a0a1ab26ec7fadd556892ea9fc6b3da0c496",
+  "runner_sha256": "58d8051a5493a34d54283a3ed24aad28758fec3985c442dfbf771ac165c9200b",
+  "schema_version": "native_multi_birth_v0_1",
+  "scope": "Exact conditional finite-model exclusion. Synthetic controls are not stationary solutions; no global initial-value or physical collapse claim.",
+  "shared_exact_initial_preparation": "NOT_PROVED",
+  "source_byte_and_git_blob_checks": {
+    "Quellen.json": 11,
+    "herkunft/Quellen.json": 5
+  },
+  "source_commit": "e02a0df9b43ae70808d640923b0e4f65336d8b6c",
+  "source_identity_scope": "18 exact deviations on 6 inherited old pairs; original negative finding retained.",
+  "source_identity_status": "FAIL_GEOMETRIC_KERNEL_IDENTIFICATION",
+  "source_manifest_sha256": "236f73840cf18a1f80c468ed9ad2a78dde04fb678cd1e68862377a8e930fd084",
+  "sympy_version": "1.14.0",
+  "v15_extension_loads": {
+    "N25": "-4*a*w23*(T23-T15)",
+    "N26": "-4*a*(w23*(T23-T15)+w24*(T24-T15))"
+  },
+  "v15_old_kernel_difference": "-a*w16*(T16-T15)/(2*10^11)",
+  "verdicts": {
+    "N23_to_N25": {
+      "archived_pairs": "EXCLUDED_UNDER_FROZEN_OLD_STATIONARY_HISTORY_CONTRACT",
+      "pure_BD": "EXCLUDED_UNDER_FROZEN_OLD_STATIONARY_HISTORY_CONTRACT"
+    },
+    "N23_to_N26": {
+      "archived_pairs": "EXCLUDED_UNDER_FROZEN_OLD_STATIONARY_HISTORY_CONTRACT",
+      "pure_BD": "EXCLUDED_UNDER_FROZEN_OLD_STATIONARY_HISTORY_CONTRACT"
+    }
+  }
+}

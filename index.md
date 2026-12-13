@@ -74,11 +74,44 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 
 [Open gauge field lab (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/eichfeld/index.html) · [Research report (PDF, DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/eichfeld_u1_v0_1/X6_Eichfeld_U1_Blindtest.pdf) · [Code and 256 blind cases (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/eichfeld_u1_v0_1/X6_Eichfeld_U1_Pruefpaket.zip)
 
-## How accurately does a causal set measure the mass of a collapsing dust ball?
+## CST-DUST · Dust ball · How does classical, dynamical spacetime with matter emerge from discrete events?
 
-Explore classical collapse and compare the local and smoothed mass estimates on the same twelve causal orders. At an input density of 1.2 million, one smoothed estimate fell within 10% of the known mass.
+A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
 
-The twelve pairs share a fixed cut in the periodic reference cube. The two open pilots at six million have a separate protocol.
+### The local clock at event 21
+
+Colab run · 13 December 2026
+
+All 59 output files from the four studies on Google Colab match the archived files byte for byte. Forward calculation still requires four calibrated time values and a choice of root.
+
+**P3 HOLD · Independent replication is pending.**
+
+- [Report and downloads (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/colab/index.html)
+- [Four studies (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/index.html)
+
+### Complete C-matrix rank under y4 = y5
+
+C-matrix rank · 9 December 2026
+
+The complete C matrices for N25 and N26 retain generic rank 6 after imposing the proved relation y4 = y5. The exact stationary ranks remain OPEN in all 32 archived cases: every fixed witness interval contains zero.
+
+**P3 HOLD · 60 checkpoints including eight pilot radii NOT_RUN.**
+
+- [Read the C-rank report (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/native_c_rang_y4gleichy5_v0_1/CST_DUST_Vollstaendiger_C_Rang.html)
+- [Study, sources and checks on GitHub →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/native_c_rang_y4gleichy5_v0_1/)
+- [Publication note and verification (DE) →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/reports/CST_DUST_Vollstaendiger_C_Rang_Publikation.md)
+- [Original reproduction ZIP on GitHub →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/packages/CST_DUST_Vollstaendiger_C_Rang_Reproduktion.zip)
+
+### Earlier stationary results
+
+- **One empty event followed by two carrying dust.** Four configurations with 25 events allow 300 attachments each. The field equations exclude all 1,200 tested chains within the stated clock and boundary ranges.
+- **Five empty receivers.** Five receivers can follow event 21 without any of them preceding another. This gives an explicit stationary solution with 28 events.
+
+[Earlier methods paper](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/methods/dust-ball-methods.html) · [Earlier derivation and certificates on GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/e82b46fd1e33053133456be1708a47a1e685fcd8/research/rax_cqg/dust_collapse/reports/CST-DUST-Stationaritaet.md)
+
+The physical radius test (P3) is on hold. All 60 checkpoints, including the eight pilot radii, await an independent mass calibration and a measurement of the same moving dust surface.
+
+In the interactive lab, compare local and smoothed mass estimates from twelve causal orders at a fixed cut of a classical reference collapse.
 
 [Open the dust ball lab →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/staubball/index.html?lang=en) · [Research guide and evidence (DE/EN) →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/README.md) · [Finite dust coupling – report (PDF, DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST_Staubkopplung_Endliche_Summe.pdf) · [Finite dust coupling – code and results (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST_Staubkopplung_Endliche_Summe_Pruefpaket.zip) · [Conserved dust mass – report (PDF, DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST_Staubtransport_Massenfluss.pdf) · [Conserved dust mass – code and results (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST_Staubtransport_Massenfluss_Pruefpaket.zip) · [Dust path phases – report (PDF, DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST_Staubtransport_Wegphasen.pdf) · [Dust path phases – code and results (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST_Staubtransport_Wegphasen_Pruefpaket.zip) · [Dust endpoint records – report (PDF, DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/Kausalordnung_Endzustaende_Pruefbericht.pdf) · [Dust endpoint records – data and certificates (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/Kausalordnung_Endzustaende_Reproduktionspaket.zip) · [Recursive path subdivision – report (PDF, DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/Kausalordnung_Rekursive_Wegteilung.pdf) · [Recursive path subdivision – data and certificate (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/Kausalordnung_Rekursive_Wegteilung_Pruefpaket.zip) · [Order-selected waypoint – report (PDF, DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/Kausalordnung_Wegpunkt_Pruefbericht.pdf) · [Order-selected waypoint – code and raw data (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/Kausalordnung_Wegpunkt_Reproduktionspaket.zip) · [4D path subdivision – report (PDF, DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST_Wegphasen_4D_Verfeinerung.pdf) · [4D path subdivision – code and results (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST_Wegphasen_4D_Verfeinerung_Pruefpaket.zip) · [Dust collapse and quantum dynamics (PDF, DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST_Staubkollaps_Quantendynamik_Herleitung.pdf) · [Smoothed mass current (PDF, DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST_Staubkollaps_Geglaetteter_Massestrom.pdf) · [Code and paired measurements (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST_Staubkollaps_Geglaetteter_Massestrom_Pruefpaket.zip)
 

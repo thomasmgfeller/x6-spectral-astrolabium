@@ -1,5 +1,973 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+**Google Colab · Uhr bei Ereignis 21 · 13. Dezember 2026.** Alle 59 Ergebnisdateien der vier Studien stimmen bytegenau mit dem Archiv überein. Eine unabhängige Nachrechnung steht aus. [Prüfbericht und Downloads](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/colab/) · [Prüfanleitung und getrennte Drittprüfung](p3_uhr_21_v0_1/colab/README.md)
+
+**Von den Nullknoten zur lokalen Uhr bei Ereignis 21 · 13. Dezember 2026.** Vier Untersuchungen verfolgen den Weg von der Kopplungsmatrix über die Präparation von y₃ bis zum Empfang bei 21. Die Vorwärtsrechnung benötigt vier festgehaltene Zeitmarken und eine vorgegebene Wurzelwahl. Alle 4’608 geprüften Restwerte der ausgelassenen Gleichungen schliessen null aus. P3 bleibt auf HOLD. [Übersicht und Downloads](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/) · [Retardierte Uhr](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/X6_Retardierte_Uhr_21.html) · [Reproduktion und Prüfsummen](p3_uhr_21_v0_1/README.md)
+
+**Kapitel I 1.2 und Kapitel II § 5 · Nachrechnung auf Google Colab.** Die Prüfausgaben stimmen plattformübergreifend überein. Die unabhängige Prüfung steht aus. [Beide Prüfwege](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/kapitel_i_v1_2/colab/) · [Drittprüfung ohne Musterergebnisse](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/kapitel_i_v1_2/colab/X6_Drittpruefung_v1_2.zip) · [Colab-Prüfbericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/kapitel_i_v1_2/colab/X6_Colab_Pruefbericht_v1_2.html) · [Nachweise](kapitel_i_v1_2/colab/README.md)
+
+**Relationale Kausalstrukturen · Kapitel I, Fassung 1.2 und Auftakt von Kapitel II · 13. Dezember 2026.** Kapitel I schliesst die §§ 1–4 mit der Kantenkonvention und den Vergleichssätzen ab. § 5 zeigt, wie der Link 20 → 18 trotz gleicher positiver Ordnung eine stationäre Gleichung verändert. Die Nachrechnung umfasst 256 Bereiche. P3 bleibt auf HOLD. [Kapitel I](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/kapitel_i_v1_2/) · [Kapitel II](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/kapitel_i_v1_2/#s5) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/kapitel_i_v1_2/X6_Relationale_Kausalstrukturen_v1_2.pdf) · [Grafiken](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/kapitel_i_v1_2/#material) · [Prüfbericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/kapitel_i_v1_2/X6_Pruefbericht_v1_2.html) · [Reproduktionspaket](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/kapitel_i_v1_2/X6_Kapitel_I_II_Pruefpaket_v1_2.zip) · [Quellen und Prüfsummen](kapitel_i_v1_2/README.md)
+
+**Kapitel I · Relationale Kausalstrukturen · Fassung 1.1 · 13. Dezember 2026.** Der Umrechnungsfaktor zweier Kettenuhren und seine Messbarkeit werden getrennt geprüft. In 66 von 96 Paaren wechselt das Fensterurteil trotz gleicher positiver Ordnung. Die Gewichte bei 19 und 21 unterscheiden sich in allen 96 Paaren. P3 bleibt auf HOLD. [Kapitel lesen](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/kapitel_i_v1_1/) · [Grafik](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/kapitel_i_v1_1/X6_Kausalordnung.svg) · [Prüfbericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/kapitel_i_v1_1/X6_Kapitel_I_Pruefung_v1_1.html) · [Reproduktionspaket](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/kapitel_i_v1_1/X6_Kapitel_I_Pruefpaket_v1_1.zip) · [Daten und Prüfsummen](kapitel_i_v1_1/README.md)
+
+**CST-DUST · Fünf Elemente · Aufruf #259 · 12. Dezember 2026.** Bei h = μ = ¼ kehrt sich die Rangfolge der Sichtbarkeit für π/18 und π/9 zwischen vier und fünf Elementen um. Unser eigener Colab-Lauf reproduzierte alle vier Abschnitte exakt. Die unabhängige Nachrechnung steht aus. P3 bleibt auf HOLD. [Studienübersicht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/community_n5_v0_1/) · [Prüfbericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/community_n5_v0_1/X6_N5_Klein.html) · [In Colab öffnen](https://colab.research.google.com/github/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/community_n5_v0_1/X6_N5_Klein_Replikation.ipynb) · [Nachrechnung und Koordination](community_n5_v0_1/REPLIKATION_KLEIN.md)
+
+**P3 · Wann sind die Gewichte verfügbar? · Etappe 2.11 · 12. Dezember 2026.** Bei einem angenommenen Ablesefehler von höchstens 3,5 · 10⁻¹³ je Wert gelingen alle 72’704 Trennungen. In allen 640 Kontrollen ändern sich beide stationären Gewichte mit dem späteren Endwert. Die frühe Ablesbarkeit bleibt offen. Lokale CPU und Colab liefern übereinstimmende Prüfsummen für alle acht Ergebnisdateien. P3 bleibt auf HOLD. [Interaktiver Prüfbericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_gewichte_v0_1/X6_Gewichte.html) · [Studienübersicht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_gewichte_v0_1/) · [Notebook, Nachweise und Prüfpaket](p3_gewichte_v0_1/README.md)
+
+**P3 · Was weiss die Uhr vor dem Empfang? · Etappe 2.10 · 12. Dezember 2026.** Bei 2³⁷ beantwortet der erweiterte Leser unter den Modellannahmen 927 von 928 gerundeten Anfragen richtig. Eine Anfrage und alle 32 separat geprüften historischen Gegenpaare bleiben offen. Ein unabhängiger Herkunftsnachweis und die gemeinsame Eichung fehlen. P3 bleibt auf HOLD. [Interaktiver Prüfbericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_herkunft_v0_1/X6_Herkunft.html) · [Studienübersicht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_herkunft_v0_1/) · [Nachweis, Daten und Prüfpaket](p3_herkunft_v0_1/README.md)
+
+**P3 · Wann darf die Uhr entscheiden? · Etappe 2.9 · 12. Dezember 2026.** Auf den 32 geprüften stetigen Lösungszweigen liefern die Anzeigen von 21 und 19 bei 2³⁷ für 671 von 672 gerundeten Anfragen das richtige Fensterurteil. Eine Anfrage bleibt nachweislich mehrdeutig. Die gemeinsame Eichung und die Zugehörigkeit zur geprüften Klasse sind operativ offen. P3 bleibt auf HOLD. [Interaktiver Prüfbericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_entscheidung_v0_1/X6_Entscheidung.html) · [Studienübersicht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_entscheidung_v0_1/) · [Nachweis, Daten und Prüfpaket](p3_entscheidung_v0_1/README.md)
+
+**P3 · Rechenprobe auf der CPU · 12. Dezember 2026.** Der exakte Uhrenvergleich aus Etappe 2.8 wurde mit zusätzlicher Kontrolle der Treffer im lokalen Test 12,1-mal schneller. Alle 12’508 Entscheidungen und Zeugen stimmen überein. Separate Kontrollen betreffen flache Kausalmengen bis 10’000 Ereignisse sowie drei klassische Staubbälle. P3 bleibt auf HOLD. [Prüfbericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_rechenprobe_v0_1/X6_Rechenprobe.html) · [Notebook, Daten und Reproduktionspaket](p3_rechenprobe_v0_1/README.md)
+
+**P3 · Uhrenvergleich bei Ereignis 21 · Etappe 2.8 · 12. Dezember 2026.** Die Anzeige von 19 trennt 21 der 43 bisher mehrdeutigen Paare. Auch mit der Meldung von 22 bleiben 22 Paare offen. Im festen Katalog von 730 Lösungen trennen 19 und 21 bei 128-fach feinerer Zählung alle Fälle mit verschiedenem Fensterurteil. Auf einer stetigen Familie bleibt bei möglicher Fehlmeldung ein mehrdeutiger Grenzbereich. Für alle 70 offenen Startkomponenten bei κ = 2²¹ ist ein Umkehrpunkt vor dem Ziel nachgewiesen. P3 bleibt auf HOLD. [Interaktiver Prüfbericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_vergleich_v0_1/X6_Vergleich.html) · [Studienübersicht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_vergleich_v0_1/) · [Nachweis, Daten und Reproduktionspaket](p3_vergleich_v0_1/README.md)
+
+**P3 · Randbindung und Zeitfenster bei Ereignis 21 · Etappe 2.7 · 12. Dezember 2026.** Bei einer zusätzlichen Modellkopplung von κ = 2²¹ halten 538 nachgewiesene Endlösungen beide Zeitgrenzen ein. Für 70 weitere Ziele ist nur ein Teil des Lösungswegs gesichert. Drei Paare desselben Hintergrunds liefern trotz entgegengesetzter Fensterurteile dieselbe gerundete Anzeige. Wenn Meldung und wirksame Einstellung auseinanderlaufen, kann der frühe Leser diese Fälle nicht sicher unterscheiden. P3 bleibt auf HOLD. [Interaktiver Prüfbericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_randbindung_v0_1/X6_Randbindung.html) · [Studienübersicht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_randbindung_v0_1/) · [Nachweis, Daten und Reproduktionspaket](p3_randbindung_v0_1/README.md)
+
+**P3 · Zwei Wege zu Ereignis 21 · Etappe 2.6 · 12. Dezember 2026.** Die zweite Meldung deckte bei früh festgelegter Vorgabe alle 48 950 einzeln simulierten Störungen auf. Der Empfänger enthielt sich jeweils. Bei einer gemeinsamen Vertauschung an der Quelle waren dagegen alle 64 gerichteten Fälle der 32 Gegenpaare vom ungestörten Gegenfall ununterscheidbar. Die Speicher an 15 und 22 sind Modellannahmen. P3 bleibt auf HOLD. [Interaktiver Prüfbericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_zwei_wege_v0_1/X6_Zwei_Wege.html) · [Studienübersicht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_zwei_wege_v0_1/) · [Nachweis, Daten und Reproduktionspaket](p3_zwei_wege_v0_1/README.md)
+
+**P3 · Zeitkanal zu Ereignis 21 · Etappe 2.5 · 12. Dezember 2026.** Mit einem angenommenen Speicher an 15 und getrennt abgelesenen Kontrollpulsen ergaben sich in 1 894 abhängigen Messreihen 1 609 richtige und 285 offene frühe Urteile. Bei gemeinsamer Vertauschung von Vorgabe und Kontrollpulsen waren alle 64 frühen Urteile im Störversuch falsch. 32 neue Gegenpaare zeigen die Grenze der lokalen Uhren und Gewichte. P3 bleibt auf HOLD. [Prüfbericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_zeitkanal_v0_1/X6_Zeitkanal.html) · [Nachweis, Daten und Reproduktionspaket](p3_zeitkanal_v0_1/README.md)
+
+**P3 · Enduhren auf N25 und N26 · Etappe 2.4.5 · 12. Dezember 2026.** Der externe Vergleich über die Zeitmarken 3 und 19 ergab in 1 894 abhängigen Messreihen 1 648 richtige und 246 offene Urteile. Unter den Modellannahmen gab es keine falsche Entscheidung. Die physische Übertragung an Ereignis 21 bleibt offen. P3 bleibt auf HOLD. [Prüfbericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_enduhren_v0_1/X6_Enduhren.html) · [Nachweis, Daten und Reproduktionspaket](p3_enduhren_v0_1/README.md)
+
+**P3 · Wissenschaftliche Konsolidierung · 11. Dezember 2026.** P3 bleibt auf HOLD. Die acht frühen Radiuswerte sind Teil der 60 noch nicht ausgeführten Prüfpunkte. Der Gesamtbericht verbindet 43 Einträge und zeigt, welche Voraussetzungen fehlen. Der neue Vergleich zeigt in 64 Fallpaaren dasselbe Stromvorzeichen bei unterschiedlichem Fensterurteil. [Gesamtbericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_forschungsstand_v0_1/) · [Inventar und Abhängigkeiten](p3_forschungsstand_v0_1/README.md)
+
+**P3 · Zeitreferenz auf N25 und N26 · Etappe 2.4.4 · 11. Dezember 2026.** Mit einer früh übermittelten Zeitvorgabe wurden 128 von 160 Modellzuständen richtig beurteilt. 32 blieben offen. Alle 64 absichtlich vertauschten Vorgaben führten zu Fehlentscheidungen, die erst eine spätere Kontrolle erkannte. Eine unabhängige physische Zeitreferenz bleibt offen. P3 bleibt auf HOLD. [Bericht und Fallpaar](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_zeitreferenz_v0_1/X6_Zeitreferenz.html) · [Nachweis, Einzelmeldungen und Prüfpaket](p3_zeitreferenz_v0_1/README.md)
+
+**P3 · Zweigauswahl auf N25 und N26 · 11. Dezember 2026.** In 32 konstruierten Paaren mit gleicher Kopplung und identischen lokalen Uhranzeigen wechselt die Fensterlage bei veränderten Randdaten. Die 224 Archivpaare lassen sich bei veränderlicher Kopplung auf 32 stetigen Kurven verbinden. Die physikalische Zweigauswahl bleibt offen. P3 bleibt auf HOLD. [Bericht und Fallauswahl](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_zweigauswahl_v0_1/X6_Zweigauswahl.html) · [Nachweis, Tabellen und Prüfpaket](p3_zweigauswahl_v0_1/README.md)
+
+**P3 · Lokale Uhren und Kopplung · 11. Dezember 2026.** In 224 der 320 Prüffälle ergeben dieselbe kausale Ordnung, dieselben Randwerte und dieselbe Kopplung mindestens zwei zulässige stationäre Lösungen. Beide liefern dasselbe Vorzeichen der Seitenbilanz. Von den beiden gefundenen Lösungen liegt jeweils eine im bisherigen Uhrfenster. P3 bleibt auf HOLD. [Bericht, Einzelfälle, Beweis und Prüfpaket](p3_lokale_uhren_und_kopplung_v0_1/README.md)
+
+**P3 · Kausalprüfung auf N25 und N26 · 11. Dezember 2026.** 496 Einzelentfernungen grenzen den Vorzeichenwechsel der Seitenbilanz ein. Bei festgehaltenen Feldern scheitern alle 32 gezielten N26-Varianten an der lokalen Bilanz bei Ereignis 21. Die zusätzliche Taktprüfung betrifft die Robustheit der klassischen Massenauslese. P3 bleibt auf HOLD. [Bericht, Forschungsplan und Prüfpaket](p3_kausalpruefung_v0_1/README.md)
+
+**P3 · Ereignis 7 und die Strombilanz auf N25 und N26 · 11. Dezember 2026.** Eine Empfangsprüfung nach 839 ± 9 Takten könnte die beiden N25-Zeitzuordnungen unterscheiden. Die unabhängige Messung steht aus. Mit zusammengefassten Randgruppen und separater Seitensenke ist ein nichtnegativer Vorwärtsstrom in 16 von 16 N25-Fällen und in keinem der 16 N26-Fälle möglich. [Prüfbericht, Uhrvergleich und Reproduktionspaket](p3_ereignis_7_und_strombilanz_v0_1/README.md)
+
+**P3 · Staubtransport und Trägerzeit auf N25 · 11. Dezember 2026.** Bei gemeinsamer Eigenzeiteichung scheidet der Sondenweg über 22, 27 und 28 in allen 16 Modellfällen als optimaler Staubtransport aus. Eine passive Sonde bleibt möglich. Eine unabhängige Ablesung bei Ereignis 7 steht aus. [Prüfbericht mit Empfangsrechner und Reproduktionspaket](p3_transport_und_traegerzeit_v0_1/README.md)
+
+**P3 · Drei Lichtsignale und die Fortsetzung der Trägeruhr · 11. Dezember 2026.** Eine simulierte Empfangsuhr genügt, um bei gleichförmiger Bewegung alle 16 nativen N25-Vorhersagen ohne vorgegebene Endzeit auszuschliessen. Beschleunigte Gegenbahnen bleiben möglich. Die diskrete Fortsetzung mit drei Hilfsereignissen lässt die Eichung der Trägeruhr offen. [Prüfbericht mit Empfangsrechner und Reproduktionspaket](p3_empfang_und_traegerfortsetzung_v0_1/README.md)
+
+**P3 · Trägeruhr bei 2 und 4 · 11. Dezember 2026.** Zwei simulierte Empfänger ergeben 246 und 515 Takte. Bei gleichförmiger Sondenbewegung im geprüften Zeitfenster scheiden alle 16 nativen N25-Vorhersagen aus. Eine Gegenprobe zeigt die Bedeutung des Endzeitpunkts. Unabhängige physikalische Ablesungen stehen aus. [Prüfbericht mit Taktrechner und Reproduktionspaket](p3_traegeruhr_2_und_4_v0_1/README.md)
+
+**P3 · Sondenbeschleunigung und Trägeruhr · 11. Dezember 2026.** Die native Dynamik legt die Bewegung ab Ereignis 22 nicht eindeutig fest. Zwei alternative Geometrien erlauben gleichförmige Sondenbahnen bei denselben drei Referenzanzeigen. Zusätzliche Ablesungen bei 2 und 4 könnten die Vorhersagen im geprüften Zeitfenster unterscheiden. [Interaktiver Prüfbericht und Reproduktionspaket](p3_sondenbeschleunigung_v0_1/README.md)
+
+**P3 · Zeitstandard und geometrische Länge · 11. Dezember 2026.** Ab Ereignis 22 erfordert eine gleichförmige Sondenbahn auf der früheren N25-Modellgeometrie mehr als 70 % der Gesamteigenzeit bis zum mittleren Kontakt. Die native Rohuhr sagt höchstens 33,14 % voraus. Die Längenmessung auf derselben erweiterten Karte beruht auf simulierten Lichtsignalen. [Prüfbericht und Reproduktionspaket](p3_zeitstandard_und_laenge_v0_1/README.md)
+
+**P3 · Ungleiche Takte · 11. Dezember 2026.** In allen 32 Archivboxen auf N25 und N26 lassen sich zwei Messreihen mit ungleichen Rohuhrschritten konstruieren. Ihre relativen Zwischenzeiten trennen die archivierten Zweige. Die physikalische Eichung bleibt offen. [Prüfbericht und Reproduktionspaket](p3_ungleiche_takte_v0_1/README.md)
+
+**P3-Zweipunktauslese · 10. Dezember 2026.** Zwei Radiusanzeigen trennen Eichung und Transfer auf der veröffentlichten LTB-Referenzhistorie. Das Transferverhältnis zur zweiten Station liegt im ±2-%-Band. Die native CST-Masseneichung bleibt offen. [Prüfbericht und Reproduktionspaket](p3_fallpaar_zweipunktauslese_v0_1/README.md)
+
+**P3-Lichtpuls-Blindpilot v0.2 · 10. Dezember 2026.** Im klassischen LTB-Modell lagen alle 32 verblindeten Transfers im ±2-%-Band. Der grösste relative Fehler betrug 0,853 %. [Prüfbericht, Messprotokoll und Reproduktionspaket](p3_lichtpuls_blindpilot_v0_2/README.md)
+
+**P3-Lichtpulsversuch · 10. Dezember 2026.** Bei Emission zur Bordzeit 1/4 bleibt der Empfänger in Eichung und Transfer bis Bordzeit 1 ohne Signal. Frühere Kontrollpulse kommen an. [Prüfbericht, Messprotokoll und Reproduktionspaket](p3_lichtpulsversuch_v0_1/README.md)
+
+**Native P3-Massenreferenz · 10. Dezember 2026.** Die geprüfte Geometrieauslese liefert bei zwei getrennten positiven Massenintervallen dieselbe Impulsantwort. [Prüfbericht und Reproduktionspaket](p3_native_massenreferenz_v0_1/README.md)
+
+**P3-Referenzhistorie · 10. Dezember 2026.** Staubladung und Gravitationsmasse lassen sich am selben klassischen Modellzustand getrennt auslesen. Der zurückgehaltene Massentransfer besteht das ±2-%-Kriterium. [Prüfbericht, Testhistorie und Reproduktionspaket](p3_gemeinsame_massenhistorie_v0_1/README.md)
+
+**Neue Anschlussstudien · 10. Dezember 2026.** Vier Prüfungen zu positivem Transport, geometrischer Linkdauer und dem unabhängigen Zeitvergleich an Quelle, Ereignis 12 und Senke. Eine fünfte Studie prüft die Masseneichung auf N25 und vergleicht beide Uhren auf einer neuen Modellhistorie. [Berichte und Reproduktionspakete](n25_n26_weltlinien_und_referenzuhren_v0_1/README.md)
+
+## Fünf Faktoren der Rangzeugen für N25 und N26
+
+**In allen 32 Archivboxen bestimmt allein die Differenz `y5−y6` das Vorzeichen des gewählten 6×6-Minors.** Die übrigen Faktoren ergeben mit dem Vorfaktor einen strikt positiven Multiplikator. Gilt an einem stationären Punkt `y5≠y6`, hat C dort Rang sechs. Bei `y5=y6` verschwindet der gewählte Minor. Andere Minoren könnten weiterhin Rang sechs belegen.
+
+Beide exakten Rückexpansionen bestätigen sämtliche 96 Endkoeffizienten. Die Intervallrechnungen stimmen an allen 6 400 Endpunkten überein. Die engeren Produktintervalle enthalten in allen 32 Fällen null. **Alle 32 stationären Ränge bleiben offen.** Die nächste Prüfung betrifft `density_w5 − density_w6` und steht auf `NEXT_CONTRACT_NOT_RUN`. P3 bleibt auf `HOLD`, die acht Pilotradien und 60 Prüfpunkte auf `NOT_RUN`.
+
+[Öffentlicher Bericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/native_zeugenfaktoren_v0_1/CST_DUST_Fuenf_Zeugenfaktoren.html) · [Studie](native_zeugenfaktoren_v0_1/README.md) · [Beweis](native_zeugenfaktoren_v0_1/theorie/Ergebnis.md) · [Ergebnisse](native_zeugenfaktoren_v0_1/Ergebnisse.json) · [Original-ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST_DUST_Fuenf_Zeugenfaktoren_Reproduktion.zip) · [Validierung](reports/CST_DUST_Fuenf_Zeugenfaktoren_Validierung.json) · [Publikationsvermerk und Prüfsummen](reports/CST_DUST_Fuenf_Zeugenfaktoren_Publikation.md) · [Nächster Prüfauftrag](native_zeugenfaktoren_v0_1/Anschlussvertrag.md)
+
+## Vorangehende Studie zur stationären Gewichtsgleichheit w4=w5 in allen 32 Archivfällen
+
+Der feste Fluss-/Gewichtsauftrag ist auf den ursprünglichen Gleichungszeilen `flow_y4` und `flow_y5` abgeschlossen. Nach der bereits bewiesenen stationären Einschränkung `y4=y5` liefert die exakte monische Division `T_N=B_N(w4-w5)+E_N`, mit `B_25=B_26=-8 y0+16 y1-9 y2+y3` und **E identisch null**. Alle **32 B-Einschliessungen auf den unveränderten Archivboxen sind strikt positiv**. Daher gilt **w4=w5 auf jeder zugehörigen stationären Lösungsmenge**; keine Box wird verändert. Die beiden vorgeschriebenen Vergleiche `B=K` und `B=-K` fallen für beide Ordnungen negativ aus.
+
+Zwei unabhängige exakte Implementierungen stimmen in **146 Polynomkoeffizientenzellen**, **20 Identitätsprüfungen**, **64 B/E-Bewertungen je Implementierung**, **128 Termdatensätzen / 128 Potenzschritten** und **960 Intervallfeld-Vorkommen / 1 920 Endpunkten** ohne Abweichung überein. **536 Dateien** waren vor der Ausführung versiegelt; vier Phasensiegel binden den Ablauf, und alle **sechs tatsächlichen wissenschaftlichen Erst- und Vergleichsprozesse bestehen**. Alle **498 übernommenen Quelldateien** bleiben unverändert.
+
+Zwei tatsächliche abschliessende lesende Replays bestehen jeweils **12/12 Stufen** einschliesslich der vollständigen geerbten C-Rangstudienkette: **300,863178171 Sekunden im Original**, **300,339768132 Sekunden aus einer frischen Extraktion der endgültigen ZIP-Datei**. Alle **572 Paketdateien** bleiben je Lauf in Mitgliedschaft, Bytes, Änderungszeiten und Modi erhalten. Beide endgültigen Pakete sowie ihre vollständigen Standardausgaben sind byteidentisch. Historische Replay- und Publikationsvorbehalte beschreiben ihren Erstellungszeitpunkt; der separate tatsächliche Validierungsnachweis belegt die abgeschlossenen Endläufe.
+
+Ein rein lesender Stützenaudit findet weder `w4` noch `w5` in irgendeiner der **396 ursprünglichen C-Zellen**. Ihre Gleichsetzung allein verändert C somit nicht. **Es wurde kein neuer C-Ranglauf ausgeführt; alle 32 genauen stationären C-Ränge bleiben OPEN.** Daraus folgt keine Zählung physikalischer oder eichreduzierter Freiheitsgrade. Die oben verlinkte Studie schliesst die Untersuchung der Faktoren beider 48-Term-Zeugen ab. **P3 HOLD; acht Pilotradien und 60 Prüfpunkte NOT_RUN.** Physikalischer Randimpuls, Materietransfer und retardierte Dynamik bleiben **NOT_DERIVED**, gemeinsame vollständige physikalische Anfangspräparation und gemeinsame N25-/N26-Bildüberlappung **NOT_PROVED**.
+
+[Öffentlicher HTML-Bericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/native_gewichtsdifferenz_v0_1/CST_DUST_Stationaere_Gewichtsdifferenz.html) · [Studie und Quellen](native_gewichtsdifferenz_v0_1/) · [Vollständiges Ergebnis](native_gewichtsdifferenz_v0_1/README.md) · [Eigenständige HTML-Datei](native_gewichtsdifferenz_v0_1/CST_DUST_Stationaere_Gewichtsdifferenz.html) · [Tatsächliche abschliessende Laufbelege](reports/CST_DUST_Stationaere_Gewichtsdifferenz_Validierung.json) · [Original-Reproduktionspaket](packages/CST_DUST_Stationaere_Gewichtsdifferenz_Reproduktion.zip) · [Publikationsvermerk und Hashes](reports/CST_DUST_Stationaere_Gewichtsdifferenz_Publikation.md) · [Ursprünglicher Prüfauftrag zu den Zeugenfaktoren](native_gewichtsdifferenz_v0_1/Anschlussvertrag.md)
+
+## Vorangehende vollständige C-Rangstudie unter y4=y5: generisch sechs, stationär 32 Fälle offen
+
+Der feste Gesamt-C-Auftrag ist abgeschlossen: Nach der alleinigen Einschränkung `y4=y5` haben beide vollständigen Matrizen **Rang 6 über dem rationalen Funktionenkörper**. Erfasst sind sämtliche **396 ursprünglichen C-Zellen**, N25 mit 32×6 und N26 mit 34×6 Einträgen, in der Spaltenfolge `q=(w7,w8,w9,w10,tau,W)`. Die Substitution erfolgt im ursprünglichen, bereits differenzierten C. Gleiche Gewichte `w4=w5` wurden in jener Studie weder vorausgesetzt noch bewiesen.
+
+Die festgelegte Elimination bindet genau einen **48-Term-Zeugen je Ordnung**. Alle **32 Zeugenintervalle auf den unveränderten Archivboxen enthalten null strikt**. Deshalb bleiben **alle 32 exakten stationären C-Ränge OPEN**: Weder stationärer Rang 6 noch ein stationärer Rangabfall ist zertifiziert. Der Oberrang 6 verschärft die ohnehin aus sechs Spalten folgende Schranke nicht. Die Rangübertragung auf `D_q u` setzt weiterhin dieselbe geerbte M-Regularität und stationäre Existenz voraus.
+
+Zwei unabhängige exakte Implementierungen stimmen in **920 Eliminationsidentitäten**, **27 635 gespeicherten Polynomkoeffizientenzellen**, **32 Zeugenbewertungen je Implementierung**, **1 536 Termdatensätzen**, **9 216 Potenzschritten** und **32 288 Intervallfeld-Vorkommen / 64 576 Endpunkten** ohne Abweichung überein. Vier Phasensiegel binden den Ablauf; **461 Dateien** wurden vor der Ausführung versiegelt, alle **sechs tatsächlichen Erstprozesse bestehen**.
+
+Zwei reale abschliessende lesende Replays bestehen jeweils **12/12 Stufen** einschliesslich der übernommenen Dichtestudienkette: **146,327378352 Sekunden im Original**, **146,302882414 Sekunden aus einer frischen Extraktion der endgültigen ZIP-Datei**. Alle **493 Paketdateien**, darunter **428 unveränderte Quellen**, bleiben je Lauf in Mitgliedschaft, Bytes, Änderungszeiten und Modi erhalten; die vollständigen Ausgaben sind byteidentisch. Historische Replay- und Publikationsvorbehalte beschreiben ihren Erstellungszeitpunkt; der separate tatsächliche Validierungsnachweis belegt die abgeschlossenen Endläufe.
+
+Dieser feste Fluss-/Gewichtsanschluss ist nun in der [Studie zur stationären Gewichtsdifferenz](native_gewichtsdifferenz_v0_1/README.md) abgeschlossen: Strikt positives B und identisch verschwindendes E beweisen `w4=w5` auf allen 32 geerbten stationären Lösungsmengen. Alle 32 genauen stationären C-Ränge bleiben OPEN; der ursprüngliche Vertrag und die historische Studie bleiben unverändert. **P3 HOLD; acht Pilotradien und 60 Prüfpunkte NOT_RUN.** Physikalischer Randimpuls, Materietransfer und retardierte Dynamik bleiben **NOT_DERIVED**, gemeinsame vollständige physikalische Anfangspräparation und gemeinsame N25-/N26-Bildüberlappung **NOT_PROVED**.
+
+[Studie und Quellen](native_c_rang_y4gleichy5_v0_1/) · [Vollständiges Ergebnis](native_c_rang_y4gleichy5_v0_1/README.md) · [Eigenständiger HTML-Bericht](native_c_rang_y4gleichy5_v0_1/CST_DUST_Vollstaendiger_C_Rang.html) · [Tatsächliche abschliessende Laufbelege](reports/CST_DUST_Vollstaendiger_C_Rang_Validierung.json) · [Original-Reproduktionspaket](packages/CST_DUST_Vollstaendiger_C_Rang_Reproduktion.zip) · [Publikationsvermerk und Hashes](reports/CST_DUST_Vollstaendiger_C_Rang_Publikation.md) · [Ursprünglicher Fluss-/Gewichtsvertrag](native_c_rang_y4gleichy5_v0_1/Anschlussvertrag.md)
+
+## Vorangehende Dichtestudie: stationär y4=y5 in allen 32 Fällen
+
+Der feste Anschlussauftrag zu `density_w4` und `density_w5` ist auf den ursprünglichen G-Zeilen 0/1 in N25 und N26 ausgeführt. Die exakte monische Division liefert `Hrho_N=K_N delta45+E_N`, mit `K_25=K_26=16 y0-32 y1+18 y2-2 y3` und **E identisch null**. K ist auf allen **32 unveränderten Archivboxen** zertifiziert strikt negativ. Daher gilt **delta45=0 auf jeder zugehörigen stationären Lösungsmenge**; der bisher festgehaltene Minor verschwindet dort.
+
+Aus der übernommenen stationären Flow-Identität folgt auf denselben Lösungsmengen logisch auch **altes R=0**, ohne neue R-Bewertung oder Faktorisierung. Das alte R-Polynom und seine Boxintervalle bleiben unverändert. Ein verschwindender fester Minor beweist keinen Rangabfall der vollständigen Matrix: **Alle 32 Gesamtrangstatus bleiben OPEN.** Eine Gleichheit `w4=w5` wurde nicht untersucht. Die Aussagen gelten für die vorhandenen endlichen Stationaritätsprobleme mit ihren übernommenen Daten und Zertifikaten.
+
+Die unabhängigen exakten Implementierungen stimmen in **86 Polynomkoeffizientenzellen**, **64 K/E-Bewertungen je Implementierung**, **128 Monomdatensätzen / 128 Potenzschritten** sowie **960 Intervallfeld-Vorkommen mit 1 920 Endpunkten** ohne Abweichung überein. Getrennt davon sind **94 Identitätszell-Vorkommen** geprüft. Vor der Ausführung wurden **395 Dateien** versiegelt; vier Phasensiegel und sechs tatsächliche Erstprozesse bestehen. Zwei abschliessende reale **Zwölf-Stufen-Replays** bestehen in **141,830285873 Sekunden im Original** und **142,364015320 Sekunden aus einer frisch entpackten ZIP-Kopie**. Alle **423 Paketdateien**, darunter **369 unveränderte Quelldateien**, bleiben in Mitgliedschaft, Bytes, Änderungszeiten und Modi unverändert; die vollständigen Replay-Ausgaben sind byteidentisch.
+
+Dieser feste Anschlussauftrag zur **vollständigen ursprünglichen C-Matrix unter der bewiesenen stationären Relation y4=y5** ist nun in der [Gesamt-C-Rangstudie](native_c_rang_y4gleichy5_v0_1/README.md) abgeschlossen: Der eingeschränkte generische Rang beträgt in beiden Ordnungen 6; alle 32 exakten stationären Ränge bleiben OPEN. Der ursprüngliche Dichtestudienvertrag bleibt unverändert erhalten. **P3 HOLD; acht Pilotradien und 60 Prüfpunkte NOT_RUN.** Physikalischer Randimpuls, Materietransfer und retardierte Dynamik bleiben **NOT_DERIVED**, gemeinsame vollständige physikalische Anfangspräparation und gemeinsame N25-/N26-Bildüberlappung **NOT_PROVED**. Historische Replay- und Publikationsvorbehalte bleiben erhalten; der separate tatsächliche Validierungsnachweis belegt die abgeschlossenen Gesamtläufe.
+
+[Studie und vollständiges Ergebnis](native_dichtegleichungen_delta45_v0_1/README.md) · [Eigenständiger HTML-Bericht](native_dichtegleichungen_delta45_v0_1/CST_DUST_Dichtegleichungen_und_Stationaere_Gleichheit.html) · [Tatsächliche abschliessende Laufbelege](reports/CST_DUST_Dichtegleichungen_und_Stationaere_Gleichheit_Validierung.json) · [Interne historische Referenz](native_dichtegleichungen_delta45_v0_1/Validierung.json) · [Ursprünglicher Gesamt-C-Vertrag](native_dichtegleichungen_delta45_v0_1/Anschlussvertrag.md) · [Original-Reproduktionspaket](packages/CST_DUST_Dichtegleichungen_und_Stationaere_Gleichheit_Reproduktion.zip) · [Publikationsnotiz und Hashes](reports/CST_DUST_Dichtegleichungen_und_Stationaere_Gleichheit_Publikation.md)
+
+## Vorangehender Flow-Test: exakte Identität, damals 32 unentschiedene Fälle
+
+Der feste Anschlussauftrag für `delta45=y4-y5` ist ausgeführt. Die ursprünglichen Gleichungen `flow_y4` und `flow_y5` liefern für N25 und N26 exakt `H_N=A_N delta45+R_N`. Auf allen **32 unveränderten Archivboxen** ist die zertifizierte A-Einschliessung strikt positiv. Die Restpolynome enthalten jeweils **acht nichtverschwindende Terme**; sämtliche gespeicherten R-Intervalle enthalten null strikt im Innern. In diesem früheren Flow-Einzeltest bewies keine der registrierten Regeln `delta45=0` oder `delta45!=0` auf der stationären Lösungsmenge: Sein ursprüngliches Ergebnis lautete **32 UNDECIDED, Rangstatus 32 OPEN**.
+
+Die getrennten exakten Implementierungen stimmen in **194 Koeffizientenzellen**, **64 A/R-Polynomintervallbewertungen je Implementierung**, **464 Monomdatensätzen** sowie **4 336 Intervallfeld-Vorkommen mit 8 672 Endpunktvorkommen** vollständig überein; es gibt **keine Abweichung**. Die neuen A/R-Intervalle sind Einschliessungen, keine behaupteten exakten Ganzboxbilder. Ein formal nichtverschwindender Rest muss auf der stationären Lösungsmenge nicht ungleich null sein. Auch ein verschwindender einzelner Minor würde keinen Gesamtrangabfall beweisen.
+
+Zwei tatsächlich ausgeführte abschliessende lesende Replays bestehen jeweils alle **zwölf Stufen** einschliesslich der unveränderten Vorstudien: **143,454270733 Sekunden im Original und 143,412052294 Sekunden aus einer frisch entpackten ZIP-Kopie**. Alle **369 Paketdateien**, darunter **310 unveränderte Quelldateien**, bleiben je Lauf in Mitgliedschaft, Bytes, Änderungszeiten und Modi erhalten. Die separate tatsächliche Validierung belegt diese abgeschlossenen Läufe; historische Publikations- und Replay-Vorbehalte innerhalb des versiegelten Pakets werden nicht umgeschrieben.
+
+Dieser feste Anschlussauftrag zu den ursprünglichen Gleichungszeilen `density_w4` und `density_w5` ist nun in der [Dichtegleichungsstudie](native_dichtegleichungen_delta45_v0_1/README.md) abgeschlossen: Strikt negatives K und identisch verschwindendes E beweisen stationär delta45=0 in allen 32 Fällen; der feste Minor verschwindet bei weiterhin offenem Gesamtrang. Der ursprüngliche Vertrag und die früheren UNDECIDED-Records des Flow-Einzeltests bleiben unverändert. **P3 HOLD; acht Pilotradien und 60 Prüfpunkte NOT_RUN.** Physikalischer Randimpuls, Materietransfer und retardierte Dynamik bleiben **NOT_DERIVED**, gemeinsame vollständige physikalische Anfangspräparation und gemeinsame N25-/N26-Bildüberlappung **NOT_PROVED**. Die Publikation erweitert die versiegelte wissenschaftliche Rechnung nicht.
+
+[Studie und vollständiges Ergebnis](native_delta45_stationaer_v0_1/README.md) · [Eigenständiger HTML-Bericht](native_delta45_stationaer_v0_1/CST_DUST_Stationaere_Differenzgleichung.html) · [Tatsächliche abschliessende Laufbelege](reports/CST_DUST_Stationaere_Differenzgleichung_Validierung.json) · [Ursprünglicher fester Dichtegleichungsvertrag](native_delta45_stationaer_v0_1/Anschlussvertrag.md) · [Original-Reproduktionspaket](packages/CST_DUST_Stationaere_Differenzgleichung_Reproduktion.zip) · [Publikationsnotiz und Hashes](reports/CST_DUST_Stationaere_Differenzgleichung_Publikation.md)
+
+## Feste Faktorzeugen: exakte Ganzboxwertebereiche, stationär weiterhin 32 Fälle offen
+
+Der veröffentlichte Faktorvertrag ist für dieselben beiden Zeugen und dieselben 32 Archivboxen ausgeführt. Die kanonische exakte Faktorisierung liefert `D_N=gamma_N W(y12-y9)(y11-y8)(y6-y7)(y4-y5)(y10-y14)` mit `gamma_25=-331776` und `gamma_26=-1048576`. Die getrennte rationale Polynommultiplikation reproduziert sämtliche **64 ursprünglichen Koeffizientenzellen**. Haupt- und Gegenrechnung stimmen in allen **192 Faktorintervallen, 352 Monomintervallen und 32 Endintervallen** exakt überein; auch die vollständigen aufgezeichneten Zwischenintervalle sind verglichen.
+
+In jeder der 32 Boxen enthält genau **f4=y4-y5** die Null, während die übrigen fünf Faktoren jeweils nullfrei sind. Alle neuen Produktintervalle liegen strikt innerhalb der bisherigen expandierten Intervalle. Ihr Breitenverhältnis zu den alten Intervallen liegt ungefähr zwischen **0,0839539692 und 0,3288250450**; die exakten rationalen Werte stehen im Bericht und Nachaudit. Die alten Intervalle bleiben unverändert und werden nicht mit den neuen geschnitten.
+
+Paarweise disjunkte affine Faktorstützen und die injektive Zuordnung auf die ursprünglichen Zustandsvariablen beweisen nachträglich: Die neuen Produktintervalle sind die **exakten Wertebereiche der festen Zeugen auf den vollständigen kartesischen Boxen**. Jede dieser Boxen enthält daher tatsächlich eine Zeugen-Nullstelle; auf der Box gilt `D_N(x)=0` genau dann, wenn `y4(x)=y5(x)`. Daraus folgt weder eine stationäre Nullstelle noch ein Rangabfall der gesamten Matrix. **Alle 32 stationären Zeugen- und Rangversuche bleiben OPEN.** Die zuvor bewiesene Regularität der gemischten Karten bleibt erhalten.
+
+Die beiden tatsächlichen abschliessenden Vollläufe bestehen jeweils alle **zwölf Prüfstufen** einschliesslich der unveränderten Vorstudien: **142,776829 Sekunden im Original und 142,938081 Sekunden aus der frisch entpackten ZIP-Kopie**. Alle **310 Dateien**, darunter **252 unveränderte Quelldateien**, bleiben je Lauf in Bytes, Dateimenge und Änderungszeiten unverändert. Die Rohprotokolle und Schlussresultate beider Läufe sind identisch. Der tatsächliche Auslieferungsnachweis bleibt von der deterministischen internen Prüfreferenz getrennt.
+
+Der damals festgelegte Anschlussauftrag zur stationären Differenzgleichung für `delta45=y4-y5` ist jetzt in der [Studie zur stationären Differenzgleichung](native_delta45_stationaer_v0_1/README.md) abgeschlossen: Alle 32 A-Einschliessungen sind positiv, alle Restintervalle enthalten null strikt, und sämtliche Entscheidungen bleiben UNDECIDED bei Rangstatus OPEN. Der ursprüngliche Vertrag bleibt unverändert archiviert. Keine neuen Wurzeln, Parameterpunkte, Teilboxen oder alternativen Minoren wurden für die Faktorstudie gewählt. **P3 HOLD; acht Pilotradien und 60 Prüfpunkte NOT_RUN.** Physikalischer Randimpuls, Materietransfer und retardierte Dynamik bleiben **NOT_DERIVED**, gemeinsame vollständige physikalische Anfangspräparation und gemeinsame N25-/N26-Bildüberlappung **NOT_PROVED**.
+
+[Studie und vollständiges Ergebnis](native_faktorzeugen_v0_1/README.md) · [Eigenständiger HTML-Bericht](native_faktorzeugen_v0_1/CST_DUST_Faktorzeugen.html) · [Tatsächliche Laufbelege](reports/CST_DUST_Faktorzeugen_Validierung.json) · [Deterministische Prüfreferenz](native_faktorzeugen_v0_1/Validierung.json) · [Ursprünglicher fester delta45-Vertrag](native_faktorzeugen_v0_1/Anschlussvertrag.md) · [Original-Reproduktionspaket](packages/CST_DUST_Faktorzeugen_Reproduktion.zip) · [Publikationsnotiz](reports/CST_DUST_Faktorzeugen_Publikation.md)
+
+## Sechsargument-Abhängigkeit: generischer Rang sechs, stationär 32 Fälle offen
+
+Der veröffentlichte Sechsargument-Vertrag ist ausgeführt. Bei festem frühen mathematischen Paket wurde `q=(w7,w8,w9,w10,tau,W)` partiell aus der bestehenden gemischten Relation abgeleitet: `C=G_q`, `M=G_u`, `D_q u=-M^(-1) C`. Die übernommene Regularität von M gilt an den vorhandenen stationären Ausgangszuständen. Alle **396 Einträge** der 32×6- beziehungsweise 34×6-Blöcke stimmen mit einer unabhängigen Rekonstruktion aus den ursprünglichen Wirkungskanten überein; enthalten sind **100 nichtverschwindende Zellen und 182 rationale Koeffiziententerme**.
+
+Die feste exakte Pivotregel liefert für beide Ordnungen **generischen Rang sechs**. Die ausgewählten Originalminoren sind direkt nachgerechnet; jeder Zeuge besitzt Grad sechs und 32 Terme. Anschliessend wurden dieselben versiegelten Zeugen auf genau den 32 unveränderten letzten Archivboxen bewertet. **Alle 32 Intervalle enthalten null und bleiben OPEN.** Stationärer Rang sechs ist damit nicht zertifiziert; die damalige Studie bewies weder einen Rangabfall noch die Ursache der Null enthaltenden Einschliessungen. Die bisherige Regularität der gemischten Karten bleibt gültig.
+
+Haupt- und Gegenrechnung stimmen in allen **1.024 Monomintervallen und 32 Endintervallen** exakt überein. Der getrennte Theorieaudit bestätigt zusätzlich 396 Ableitungsvergleiche und sechs Matrixidentitäten. Die beiden tatsächlichen vollständigen Replays der endgültigen Paketfassung bestehen jeweils alle **13 Stufen** einschliesslich der Vorstudien: **148.069499 Sekunden im Original und 146.978648 Sekunden aus der frisch entpackten ZIP-Kopie**. Alle **252 Dateien**, darunter **197 unveränderte Quellen**, bleiben jeweils in Bytes, Dateimenge und Änderungszeiten unverändert. Der tatsächliche Auslieferungsnachweis ist von der internen deterministischen Prüfreferenz getrennt.
+
+Die sechs späten beziehungsweise terminalen Argumente bleiben Eingaben des 18-Argumente-Vertrags; ihre stationäre Unentbehrlichkeit oder Redundanz ist durch diesen Test nicht entschieden. Keine neuen Wurzeln, Parameterpunkte, Teilboxen, alternativen Minoren, Bildschnitte oder numerischen Skalen. Der damalige Faktorauftrag ist jetzt in der [Faktorzeugen-Studie](native_faktorzeugen_v0_1/README.md) ausgeführt: In allen 32 Boxen ist allein `y4-y5` nullhaltig, und die Produktintervalle geben die exakten Ganzboxwertebereiche wieder; stationärer Rang bleibt OPEN. Der historische Vertrag bleibt unverändert erhalten. Auch ein exakt verschwindender fester Zeuge würde noch keinen Rangabfall der gesamten Matrix beweisen. **P3 HOLD; acht Pilotradien und 60 Prüfpunkte NOT_RUN.** Physikalischer Randimpuls, Materietransfer und retardierte Dynamik bleiben **NOT_DERIVED**, gemeinsame vollständige physikalische Anfangspräparation und gemeinsame N25-/N26-Bildüberlappung **NOT_PROVED**.
+
+[Studie und vollständiges Ergebnis](native_sechsargument_abhaengigkeit_v0_1/README.md) · [Eigenständiger HTML-Bericht](native_sechsargument_abhaengigkeit_v0_1/CST_DUST_Sechsargument_Abhaengigkeit.html) · [Tatsächliche Laufbelege](reports/CST_DUST_Sechsargument_Abhaengigkeit_Validierung.json) · [Deterministische Prüfreferenz](native_sechsargument_abhaengigkeit_v0_1/Validierung.json) · [Ursprünglicher fester Faktorvertrag](native_sechsargument_abhaengigkeit_v0_1/Anschlussvertrag.md) · [Original-Prüfpaket](packages/CST_DUST_Sechsargument_Abhaengigkeit_Pruefpaket.zip) · [Publikationsnotiz](reports/CST_DUST_Sechsargument_Abhaengigkeit_Publikation.md)
+
+## Gemischte mathematische Randkarten für N25 und N26
+
+Der veröffentlichte symbolische Anschlussvertrag ist ausgeführt. Die vollständigen Systeme besitzen **32 Gleichungen und Unbekannte für N25 beziehungsweise 34 für N26**. Alle **2.180 Jacobi-Einträge nach den Unbekannten** und **1.188 Ableitungen nach den 18 Eingaben** stimmen exakt mit den tatsächlichen ursprünglichen Hesse-Blöcken überein. Die ursprüngliche Residuenordnung bleibt erhalten: `F=L Q_z`, `J=L H_zz`; der frühe mathematische Uhrkovektor ist `p_I=Q_e/38`.
+
+Die exakte Schur-Faktorisierung `det(G_u)=det(J) det(B)` verbindet die vorhandenen Innen- und Randantwortzertifikate. Dadurch ist der gemischte Jacobian an **allen 32 benannten stationären Archivfällen regulär**. Vier frühe mathematische Uhrkovektoren können lokal die vier späten Uhrvorgaben ersetzen. Die späten Uhren werden Ausgaben einer impliziten lokalen Karte; neue numerische Lösungen oder neue endliche Fortsetzungsumgebungen werden nicht berechnet.
+
+Eine Hauptrechnung mit SymPy und eine getrennte Implementierung mit eigener rationaler Polynomarithmetik stimmen vollständig überein: **7.406 Polynomzellen in 30 Matrixregistern**, einschliesslich **5.535 rationaler Koeffiziententerme**. Die getrennte Theorieprüfung bestätigt 22 nichtkommutative Blockidentitäten. Beide tatsächlichen vollständigen Replays bestehen jeweils alle acht Stufen einschliesslich der Vorstudien: **125.636424 Sekunden im Original und 125.844705 Sekunden aus der frisch entpackten ZIP-Kopie**. Sämtliche **197 Dateien** bleiben jeweils in Bytes, Dateimenge und Änderungszeiten unverändert. Die interne Prüfreferenz ist vom tatsächlichen Auslieferungsnachweis ausdrücklich getrennt.
+
+Die Karte behält **18 Argumente: acht frühe Koordinaten, vier frühe Uhrkovektoren, vier späte Gewichte und zwei Terminaldaten**. Die frühen Gewichtskovektoren sind bereits Polynome der frühen Uhren. Die sechs späten beziehungsweise terminalen Argumente bleiben im jetzigen Vertrag als Eingaben vorgegeben; ihre tatsächliche Unentbehrlichkeit oder unabhängige Wirkung ist noch nicht entschieden. Der damalige begrenzte Rangtest ist jetzt in der [Sechsargument-Studie](native_sechsargument_abhaengigkeit_v0_1/README.md) ausgeführt: generischer Rang sechs bei beiden formalen Blöcken, aber alle 32 vorgeschriebenen stationären Zeugenversuche OPEN. Der historische Vertrag bleibt unverändert erhalten.
+
+Die Aussagen betreffen weiterhin das stationäre modifizierte `archived_pairs`-Modell. Eine globale Umkehrung, gemeinsame N25-/N26-Kovektorbildgebiete und gemeinsame vollständige physikalische Anfangspräparation sind nicht bewiesen. Physikalischer Randimpuls, Materietransfer und retardierte Dynamik bleiben **NOT_DERIVED**. **P3 HOLD; acht Pilotradien und 60 Prüfpunkte NOT_RUN.**
+
+[Studie und vollständiges Ergebnis](native_gemischte_randkarte_v0_1/README.md) · [Eigenständiger HTML-Bericht](native_gemischte_randkarte_v0_1/CST_DUST_Gemischte_Randkarte.html) · [Tatsächliche Laufbelege](reports/CST_DUST_Gemischte_Randkarte_Validierung.json) · [Deterministische Prüfreferenz](native_gemischte_randkarte_v0_1/Validierung.json) · [Ursprünglicher Sechs-Argumente-Vertrag](native_gemischte_randkarte_v0_1/Anschlussvertrag.md) · [Original-Prüfpaket](packages/CST_DUST_Gemischte_Randkarte_Pruefpaket.zip) · [Publikationsnotiz](reports/CST_DUST_Gemischte_Randkarte_Publikation.md)
+
+## Feste Blocknorm: alle 32 ausgewählten Randantwortblöcke zertifiziert
+
+Der veröffentlichte Acht-Fälle-Vertrag ist ausgeführt: **Alle acht bisher offenen 4×4-Blöcke sind uniform invertierbar.** Zusammen mit den 24 früheren Leibniz-Zertifikaten besitzt der 4×10-Zielblock in **allen 32 benannten stationären Archivfällen Rang vier**. Der grösste exakte Normwert liegt unter **0.480659441851 < 1**. Keine ursprünglichen Antwortintervalle, Parameterbereiche oder historischen Entscheidungen werden geändert.
+
+Die Hauptrechnung verwendet exakte rationale direkte Intervallprodukte; eine getrennte interne Implementierung prüft über Mittelpunkt und Intervallradien. **816 primäre rationale Skalare**, sämtliche acht Blockhashes, Entscheidungen und Vorzeichen stimmen exakt überein. Es gibt genau acht Diagnosefälle, acht Mittelpunktinversen und acht Normtests; keine neuen Nullstellen, Parameterpunkte, Bildschnitte, anderen Minoren oder numerischen Skalen.
+
+Bei **N26/light sind die beiden neuen Fälle m=20,21 negativ**, während die sechs bisherigen Fälle m=22,...,27 positiv bleiben. Ohne einen zusätzlich nachgewiesenen gemeinsamen stetigen stationären Zweig folgt daraus keine Zwischengewichtssingularität. Die gesamte Bilanz umfasst 18 negative und 14 positive Minoren. Die Normierung auf native Uhren erhält Rang, Vorzeichen und den Normtest bei derselben positiven Skala.
+
+Die vollständigen lesenden Replays des versiegelten Studienordners und einer frisch aus dem Original-ZIP entpackten Kopie bestanden in **123.061155 beziehungsweise 119.291082 Sekunden**. Jeweils sieben Stufen einschliesslich der vollständigen Vorstudie bestanden; alle **164 Dateien** blieben in Bytes, Mitgliedschaft und Änderungszeiten unverändert. Die interne Validierungsdatei ist eine deterministische Prüfreferenz; die tatsächlichen Laufbelege stehen im separat verlinkten Auslieferungsnachweis.
+
+Die Aussage betrifft weiterhin das stationäre modifizierte `archived_pairs`-Modell und erweitert keine einelementigen Parameterbereiche. **P3 HOLD; acht Pilotradien und 60 Prüfpunkte NOT_RUN.** Physikalischer Randimpuls, Materietransfer und retardierte Dynamik bleiben **NOT_DERIVED**, gemeinsame vollständige physikalische Anfangspräparation **NOT_PROVED**. Der damalige symbolische Anschluss ist jetzt in der [Studie der gemischten Randkarten](native_gemischte_randkarte_v0_1/README.md) mit 32/34 Gleichungen und Unbekannten ausgeführt. Vier späte Gewichte und zwei Terminaldaten bleiben im neuen Kartenvertrag Eingaben. Der ursprüngliche Anschlussvertrag bleibt im historischen Paket unverändert.
+
+[Studie und vollständiges Ergebnis](native_randantwort_blocknorm_v0_1/README.md) · [Eigenständiger HTML-Bericht](native_randantwort_blocknorm_v0_1/CST_DUST_Randantwort_Blocknorm.html) · [Tatsächliche Laufbelege](reports/CST_DUST_Randantwort_Blocknorm_Validierung.json) · [Deterministische Prüfreferenz](native_randantwort_blocknorm_v0_1/Validierung.json) · [Ursprünglicher gemischter Randkarten-Vertrag](native_randantwort_blocknorm_v0_1/Anschlussvertrag.md) · [Original-Prüfpaket](packages/CST_DUST_Randantwort_Blocknorm_Pruefpaket.zip) · [Publikationsnotiz](reports/CST_DUST_Randantwort_Blocknorm_Publikation.md)
+
+## Mathematische Randantwort: ursprünglicher Determinantentest
+
+Der vereinbarte Randantwortvertrag ist ausgeführt. Der 4×10-Block der vier frühen mathematischen Uhrkovektoren gegenüber zehn späteren beziehungsweise terminalen Randargumenten besitzt in **24 von 32 Archivfällen uniform Rang vier**. Für N25/N26 und beide Archivfamilien sind jeweils die sechs Fälle m=22,...,27 zertifiziert. Die acht Fälle m=20,21 bleiben **im ursprünglichen Determinantentest OPEN**: Das Determinantenintervall enthält null; ein Rangdefekt oder ein singulärer Parameterpunkt ist damit nicht bewiesen. Die 32 ursprünglichen vollständigen Existenz- und Eindeutigkeitszertifikate bleiben gültig.
+
+Der vollständige stationäre Schur-Operator ist symmetrisch. Im untersuchten frühen/späten Block verschwindet der direkte Hesse-Term exakt; die Antwort entsteht durch die stationäre Anpassung der freien inneren Uhren und Gewichte. Der vorab feste 4×4-Minor ist in den zertifizierten heavy-Fällen negativ und in den light-Fällen positiv. Ausschliesslich über diese 24 Fälle gilt in der Roh-Normierung die konservative gemeinsame Schranke **|det B| ≥ 0.000000000000030051530785**. In nativen Uhrkoordinaten wird die Determinante durch s⁸ geteilt; eine numerische physikalische Skala wurde nicht gewählt.
+
+Zwei getrennte interne Implementierungen stimmen in allen **1.280 Antwortintervallen**, **32 Determinantenentscheidungen** und den zugehörigen Restschranken exakt überein. Die Rechnung verwendet neun festgelegte Neumann-Terme, die ursprünglichen Zertifikatsdaten und ein festes äusseres Rundungsgitter 2^(−256). Alle **160 bereits vorhandenen Bildschritte** wurden reproduziert; **keine neuen Bildschnitte** wurden ausgeführt. Ein vollständiger lesender Gesamtlauf aus dem frisch entpackten Original-ZIP bestand in **218,097 Sekunden**; alle 136 Dateien blieben unverändert.
+
+Die Aussagen betreffen weiterhin die endlichen stationären `archived_pairs`-Archivfälle bei W=2^(−m), m=20,...,27. Die sechs alten Kerneländerungen bleiben Modellannahmen; frühere `pure_BD`-Ausschlüsse bleiben bestehen. Formale lokale Ableitungen erweitern die zertifizierten einelementigen Parameterbereiche nicht. Physikalischer Randimpuls, Materietransfer und retardierte Dynamik sind **NOT_DERIVED**, eine gemeinsame vollständige physikalische Anfangspräparation ist **NOT_PROVED**. **P3 HOLD; acht Pilotradien und 60 Prüfpunkte NOT_RUN.**
+
+Der damals vorbereitete Anschluss ist jetzt in der [festen Blocknormstudie](native_randantwort_blocknorm_v0_1/README.md) ausgeführt: Alle acht offenen Blöcke besitzen neue uniforme Rang-vier-Zertifikate. Die vereinigte Bilanz beträgt 32 zertifizierte Fälle. Der ursprüngliche Determinantentest und sein damaliger Anschlussvertrag bleiben im historischen Paket unverändert.
+
+[Studie und vollständiges Ergebnis](native_randantwort_v0_1/README.md) · [Eigenständiger HTML-Bericht](native_randantwort_v0_1/CST_DUST_Mathematische_Randantwort.html) · [Validierung](native_randantwort_v0_1/Validierung.json) · [Ursprünglicher Blocknorm-Vertrag](native_randantwort_v0_1/Anschlussvertrag.md) · [Original-Prüfpaket](packages/CST_DUST_Mathematische_Randantwort_Pruefpaket.zip) · [Publikationsprüfung](reports/CST_DUST_Mathematische_Randantwort_Publikation.md)
+
+## Frühe mathematische Randkovektoren
+
+Der vereinbarte Anschlussauftrag ist ausgeführt. Bei demselben gehaltenen Randparameter-Tupel, demselben Terminalgewicht und derselben positiven Skala besitzen **alle 16 N25/N26-Paare verschiedene frühe Uhrkovektoren**. Jede der vier Komponentendifferenzen ist für jedes Paar uniform von null getrennt: **64 von 64 Vergleichen**. Für N26 minus N25 lautet die Vorzeichenfolge durchgehend **(−,+,−,+)**. Die vier frühen Gewichtskovektoren sind dagegen bei gleichen frühen Uhren **exakt gleich**, als Polynome vor jeder Intervallauswertung.
+
+Alle **32 ursprünglichen Vollzertifikate** sind mit unveränderten Zentren, rationalen Vorkonditionierern und gehaltenen Parameterboxen reproduziert. Genau fünf wurzelerhaltende Bildschnitte je Fall ergeben **160 Schritte**, davon **115 neu erlaubt** und **45 historische Schritte exakt reproduziert**. Zwei getrennte Intervallimplementierungen stimmen in allen **576 Randkomponenten**, **64 Differenzen** und sämtlichen Schrittfolgen exakt überein. Der kleinste zertifizierte absolute Komponentenabstand beträgt mindestens **0.000000054604921204** in der Normierung `p_y=∂Q/38`; er tritt bei light, m=27, Komponente y3 auf. Die native Uhrkovektordifferenz ist durch dieselbe positive Skala s zu teilen; es wurde kein physikalischer Impuls gemessen und keine Skala numerisch gewählt.
+
+Die Aussage betrifft ausschliesslich die benannten stationären `archived_pairs`-Boxen und die acht diskreten Gewichte `W=2^(−m)` mit m=20,...,27. Gleiche frühe Koordinaten gewährleisten hier keine Gleichheit des um die mathematischen konjugierten Daten ergänzten frühen Randdatensatzes. Der gehaltene Kragen enthält weiterhin frühe und späte Daten; eine retardierte Anfangswerttheorie und die physikalische Auswahl des modifizierten Kerns sind damit nicht hergeleitet. Physischer Materietransfer und Randimpuls bleiben **NOT_DERIVED; P3 HOLD; acht Pilotradien und 60 Prüfpunkte NOT_RUN**. Der damalige Randantwortvertrag ist jetzt in der [Studie der mathematischen Randantwort](native_randantwort_v0_1/README.md) ausgeführt: 24 uniforme Rang-vier-Zertifikate und acht offene Fälle. Der ursprüngliche Vertrag bleibt im historischen Studienpaket erhalten.
+
+[Bericht im Browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/native_fruehe_randkovektoren_v0_1/CST_DUST_Fruehe_Randkovektoren.html) · [Studie, Daten, Code und exakte Prüfungen](native_fruehe_randkovektoren_v0_1/README.md) · [Validierung](native_fruehe_randkovektoren_v0_1/Validierung.json) · [Ursprünglicher Randantwortvertrag](native_fruehe_randkovektoren_v0_1/Anschlussvertrag.md) · [Original-Prüfpaket](packages/CST_DUST_Fruehe_Randkovektoren_Pruefpaket.zip) · [Publikationsprüfung](reports/CST_DUST_Fruehe_Randkovektoren_Publikation.md)
+
+## Vollständige reduzierte native Verklebung
+
+Der reduzierte Anschlussauftrag ist ausgeführt. Für N25/N26 und beide alten Kernelvarianten sind alle **26 verbleibenden freien Gleichungen** sowie ihre vollständigen **26×26-Jacobi-Matrizen** hergeleitet: 104 Gleichungen, 2.704 symbolische Jacobi-Einträge und **64 getrennte Intervallfälle**. Sämtliche **32 benannten Archivboxen des reinen geometrischen BD-Kerns sind ausgeschlossen**. Die freie Gewichtszeile w21 erfüllt auf allen untersuchten Boxen die strikte äussere Einschliessung `−0.83783563 ≤ F_w21,pure ≤ −0.66489095 < 0`. Daraus folgt kein Ausschluss anderer Lösungen ausserhalb dieser Boxen.
+
+Für den dokumentierten modifizierten Paarkern `archived_pairs` bestehen alle **32 ursprünglichen vollständigen Existenz- und Eindeutigkeitszertifikate**, jeweils uniform über die ganzen gehaltenen Parameterboxen. Ihre Projektion liefert reduzierte Existenz in allen 32 Fällen. Bei **neun Fällen** ist zusätzlich die Eindeutigkeit und Regularität auf der **gesamten aktuellen alten Projektionsbox** gesichert. Bei den übrigen **23 Fällen** bleibt der kompatible Hebungsbereich der ursprünglichen Vollbox massgeblich; fehlende umfassende Bildinklusion beweist keine Mehrdeutigkeit. Die Prüfung umfasst **1.664 Gradientenintervalle**, **43.264 Jacobi-Intervalle** und die Reproduktion der 45 bereits archivierten Bildschnitte.
+
+Je 16 Fälle teilen denselben gehaltenen alten Randkragen, getrennt für heavy und light. Dieser umfasst frühe und späte Daten; eine retardierte Anfangswertaufgabe und eine gemeinsame vollständige physikalische Anfangspräparation sind damit nicht hergeleitet. Die positiven Zertifikate wählen den modifizierten Kern nicht als physikalisch richtig aus. **FAIL_GEOMETRIC_KERNEL_IDENTIFICATION** bleibt erhalten. Physischer Materietransfer und Randimpuls **NOT_DERIVED; P3 HOLD; acht Pilotradien und 60 Prüfpunkte NOT_RUN.** Der damalige Anschlussauftrag zu den frühen mathematischen Randkovektoren ist jetzt in der [Studie der frühen Randkovektoren](native_fruehe_randkovektoren_v0_1/README.md) ausgeführt: Alle 16 gepaarten Uhrkovektoren sind uniform getrennt, während die vier frühen Gewichtsidentitäten exakt erhalten bleiben.
+
+[Bericht im Browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/native_reduzierte_verklebung_v0_1/CST_DUST_Reduzierte_Native_Verklebung.html) · [Studie, Daten, Code und exakte Prüfungen](native_reduzierte_verklebung_v0_1/README.md) · [Validierung](native_reduzierte_verklebung_v0_1/Validierung.json) · [Ursprünglicher Kovektorvertrag](native_reduzierte_verklebung_v0_1/Anschlussvertrag.md) · [Original-Prüfpaket](packages/CST_DUST_Reduzierte_Native_Verklebung_Pruefpaket.zip) · [Publikationsprüfung](reports/CST_DUST_Reduzierte_Native_Verklebung_Publikation.md)
+
+## Eindeutige native Randrelation der Mehrgeburtsblöcke
+
+Der Anschlussauftrag zur bedingten nativen Randrelation ist ausgeführt. Die tatsächlich freien neuen Variablen von N25 und N26 besitzen auf einer exakt bestimmten offenen Domäne genau eine positive, streng ordnungserhaltende Lösung; ausserhalb gibt es unter diesem Vertrag keine zulässige Lösung. Alle **32 vollständigen alten Uhrboxen** liegen in dieser Domäne. Die inneren Hesse-Blöcke sind invertierbar; die vollständigen Ränge betragen 2 beziehungsweise 4. Die reduzierte Wirkung erzeugt einen **elfdimensionalen glatten, eingebetteten exakten Lagrange-Graphen**. Eine physikalische Bedeutung seines Kovektors als Randimpuls ist damit nicht hergeleitet.
+
+Ein exaktes Zwei-Komponenten-Zertifikat an den freien alten Uhren 15 und 16 schliesst aus, dass beide vollständigen stationären Anschlüsse dieselben vollständigen alten Uhren und Gewichte bei demselben alten Kernel und derselben Skala verwenden. Das gilt auch bei verschiedenen jeweils zulässigen positiven Terminaldaten und setzt keine separate Stationarität der alten Belegung voraus. Eine gemeinsame kleinere Anfangspräparation bleibt offen. Die uniforme bedingte Lösung des neuen Blocks und komponentenweise Archivüberlappungen beweisen noch keine vollständige stationäre Verklebung eines einzelnen Anschlusses.
+
+Drei getrennte wissenschaftliche Prüfer reproduzieren die Theorie, **128 unabhängige Ableitungsidentitäten**, **48 neue Uhr-Gewicht-Paare** und **352 eingeschlossene Randkovektorkomponenten**. Die alten Kernelvarianten bleiben getrennt; **FAIL_GEOMETRIC_KERNEL_IDENTIFICATION** wird nicht aufgehoben. Physischer Materietransfer und Randimpuls bleiben **NOT_DERIVED**. **P3 HOLD; acht Pilotradien und 60 Prüfpunkte NOT_RUN.** Der damalige Anschlussauftrag zur reduzierten alten Aufgabe mit **26 freien Variablen** und **64 getrennten Fällen** ist jetzt in der [vollständigen reduzierten Verklebungsstudie](native_reduzierte_verklebung_v0_1/README.md) ausgeführt; die Ergebnisse der beiden alten Kernelverträge bleiben getrennt.
+
+[Bericht im Browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/native_randrelation_mehrgeburt_v0_1/CST_DUST_Native_Randrelation.html) · [Studie, Daten, Code und exakte Prüfungen](native_randrelation_mehrgeburt_v0_1/README.md) · [Validierung](native_randrelation_mehrgeburt_v0_1/Validierung.json) · [Ursprünglicher Anschlussvertrag](native_randrelation_mehrgeburt_v0_1/Anschlussvertrag.md) · [Original-Prüfpaket](packages/CST_DUST_Native_Randrelation_Pruefpaket.zip) · [Publikationsprüfung](reports/CST_DUST_Native_Randrelation_Publikation.md)
+
+## Native Mehrgeburtskonsistenz
+
+Die vollständigen Erweiterungswirkungen N23→N25 und N23→N26 sind geprüft. Bleiben die alten stationären Werte und sämtliche alten freien Gleichungen erhalten, während neue Gewichte strikt positiv und die Uhren streng ordnungserhaltend sind, entsteht an der weiterhin freien alten Uhr v15 eine strikt negative Zusatzableitung. Die unveränderte alte stationäre Geschichte ist unter genau diesem Vertrag ausgeschlossen. Gemeinsam neu gelöste Geschichten und andere ausdrücklich begründete Randverträge werden dadurch nicht ausgeschlossen.
+
+Der archivierte Paargewichtskern enthält sechs deklarierte alte Geräte-/Linkänderungen gegenüber dem reinen geometrischen BD-Kernel. Beide vollständigen Varianten wurden getrennt aufgebaut. Ihre Erweiterungsdifferenzen stimmen überein; ihre alten stationären Belegungen dürfen deshalb trotzdem nicht gleichgesetzt werden. Alle unabhängigen Rechnungswege und **612 Ableitungsvergleiche** sind reproduziert. Quellenidentifikation **FAIL_GEOMETRIC_KERNEL_IDENTIFICATION**, Algebra und Reproduktion **PASS**, physischer Materietransfer und Randimpuls **NOT_DERIVED**. **P3 HOLD; acht Pilotradien und 60 Prüfpunkte NOT_RUN.** Der damalige Anschlussauftrag zur bedingten nativen Randrelation ist jetzt in der [Studie zur eindeutigen nativen Randrelation](native_randrelation_mehrgeburt_v0_1/README.md) ausgeführt.
+
+[Bericht im Browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/native_mehrgeburtskonsistenz_v0_1/CST_DUST_Native_Mehrgeburtskonsistenz.html) · [Daten, Code und exakte Prüfungen](native_mehrgeburtskonsistenz_v0_1/) · [Validierung](native_mehrgeburtskonsistenz_v0_1/Validierung.json) · [Ursprünglicher Anschlussvertrag](native_mehrgeburtskonsistenz_v0_1/Anschlussvertrag.md) · [Original-Prüfpaket](packages/CST_DUST_Native_Mehrgeburtskonsistenz_Pruefpaket.zip) · [Publikationsprüfung und Formelerratum](reports/CST_DUST_Native_Mehrgeburtskonsistenz_Publikation.md)
+
+**Erratum zum unveränderten Originalpaket:** In `audit_ordnung/ORDNUNG.md` §4 fehlt zwischen den beiden N26-Geburtsbeiträgen ein Pluszeichen. Hauptbericht, Code und Ergebnisregister enthalten bereits die korrekte Summe; der verlinkte Publikationshinweis gibt sie ausdrücklich wieder.
+
+## Materieller Anschluss und kausale Träger
+
+Das vorhandene kanonische Zusatzgerät ist jetzt an bereits positiv besetzten Orten geprüft. Die zweite positive Generation nach v21 liefert in N25 an v24 die Antwort **+8** und in N26 an v25 die Antwort **−18**. Diese Auswahl ist bei lokal verfügbaren Quellen- und Positivmarken vergangenheitslokal. N23 besitzt kein entsprechendes späteres Leseereignis; am Gleichpunkt v21 ergibt Senden vor Lesen −1, Lesen vor Senden dagegen 0. Das Ausbleiben eines späteren Triggers begründet ohne eigenen Abschlussrecord keinen N23-Entscheid.
+
+Bei allen 32 archivierten Fortsetzungen gegenüber N23 derselben Massengruppe sind acht alte Uhr- und sieben alte Gewichtsintervalle disjunkt: **480 exakte Zertifikate aus 1 472 Koordinatenvergleichen**. In der festen Archivkalibrierung bilden diese Zustände keine unverändert gemeinsame vollständige Vorgeschichte. Das kleinere Anfangsideal {v0,v1,v2,v3} ist durch die Boxen nicht ausgeschlossen; eine gemeinsame exakte Lösung ist damit nicht bewiesen. Die vollständige zusätzliche N19-Gaußpräparation, **198 symplektische Schaltungen und 198 Kovarianzzertifikate** sind geprüft. Eine unabhängige Gegenrechnung bestätigt 84 Q/P-Karten und zwölf vollständige Kovarianzdatensätze. Zwölf symbolische Kopplungsprüfungen bestimmen notwendige reziproke Terme, wählen aber kein physisches Kontaktgesetz.
+
+Algebra und Reproduktion **PASS**, physischer Materietransfer **NOT_DERIVED**, Kontaktmodell **UNDERDETERMINED_BY_INSPECTED_EXISTING_MODEL**. Der damalige Anschlussvertrag plante den begrenzten nativen Konsistenztest der vorhandenen Mehrgeburtsfortsetzungen bei eingefrorener alter Geschichte. Dieser Folgetest ist jetzt in der [Studie zur nativen Mehrgeburtskonsistenz](native_mehrgeburtskonsistenz_v0_1/) ausgeführt; sein Ausschlussurteil gilt unter den dort genau benannten Bedingungen. **P3 HOLD; acht Pilotradien und 60 Prüfpunkte NOT_RUN.**
+
+[Bericht im Browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/materieller_anschluss_und_kausale_traeger_v0_1/CST_DUST_Materieller_Anschluss_und_Kausale_Traeger.html) · [Daten, Code und exakte Prüfungen](materieller_anschluss_und_kausale_traeger_v0_1/) · [Validierung](materieller_anschluss_und_kausale_traeger_v0_1/Validierung.json) · [Anschlussvertrag](materieller_anschluss_und_kausale_traeger_v0_1/Anschlussvertrag.md) · [Offline-Prüfpaket](packages/CST_DUST_Materieller_Anschluss_und_Kausale_Traeger_Pruefpaket.zip)
+
+## Gemeinsame Wirkung und späterer materieller Empfang
+
+Derselbe äussere Einheitspuls am gemeinsamen alten Ort v21 liefert am einheitlich bestimmten späteren geometrischen Punkt r* die exakten Antworten **−1, +1 und +8** für N23, N25 und N26. Das bereits vorhandene kanonische Zusatzgerät reproduziert diese Transferkoeffizienten und speichert einen Zeigerrecord einschliesslich aller Impulsrückwirkungen. Alle 4 940 Positions- und 4 940 Impulskoeffizienten stimmen mit der getrennten geometrischen Rechnung überein; 190 vollständige kanonische Schaltungen sind geprüft.
+
+Die native gemeinsame Wirkung enthält auf fester Ordnung keine direkte Staub-Skalar-Kopplung. Eine einzelne positive native Staubgeburt am neuen Empfangspunkt mit strikt zunehmender Uhr ist bei unveränderten alten stationären Uhren und Gewichten, beibehaltenen freien Gleichungen und ohne zusätzliche Kompensationskräfte ausgeschlossen. Gemeinsam neu gelöste Geschichten und der gesondert deklarierte Zusatzapparat werden dadurch nicht ausgeschlossen. Unter dessen übernommener Gaußpräparation betragen die Zeigervarianzen etwa **5,4–5,7 × 10^11**; eine verlässliche physische Endtypauslese ist damit nicht gezeigt. Algebra und Reproduktion **PASS**, physikalischer Skalar-zu-Materie-Transfer **NOT_DERIVED**, **P3 HOLD**; acht Pilotradien und 60 Prüfpunkte **NOT_RUN**.
+
+[Bericht im Browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/gemeinsame_wirkung_und_materieller_empfaenger_v0_1/CST_DUST_Gemeinsame_Wirkung_und_Materieller_Empfaenger.html) · [Daten, Code und exakte Prüfungen](gemeinsame_wirkung_und_materieller_empfaenger_v0_1/) · [Validierung](gemeinsame_wirkung_und_materieller_empfaenger_v0_1/Validierung.json) · [Anschlussvertrag](gemeinsame_wirkung_und_materieller_empfaenger_v0_1/Anschlussvertrag.md) · [Offline-Prüfpaket](packages/CST_DUST_Gemeinsame_Wirkung_und_Materieller_Empfaenger_Pruefpaket.zip)
+
+## Retardierte Quellenantwort und gemeinsames Empfängerziel
+
+Der neue masselose Skalarversuch auf festen Ordnungen ist vollständig ausgeführt: 192/192 bekannte Einzelanschlüsse sind erreichbar, aber 0/96 gemeinsame Anschlussprobleme und 0/32 gemeinsame Sechsvariantenprobleme. Die exakte Identität `phi(r11)-phi(r13) = -25 phi6 + phi11 - phi13` für passive Empfänger schliesst die bisherigen gemeinsamen Zielwerte aus. Zusätzliche Quellen in der gemeinsamen Vergangenheit beheben diesen Widerspruch nicht. Wird ausschliesslich das Ziel an Ereignis 11 freigegeben, ist dort der Feldwert 26 statt 1 erzwungen; dies ist eine geänderte Diagnoseaufgabe.
+
+Alle 147 264 Antwortkoeffizienten stimmen mit der unabhängigen Rechnung überein; sämtliche 97 920 kausal verbotenen Antworten sind exakt null. Die späten materiellen Ereignisse sind mit den bisherigen Empfängern unvergleichbar. Quelle, materielles Ausleseobservable und gemeinsame retardierte Vorgeschichte bleiben aus der gemeinsamen Wirkung herzuleiten. Reproduktion **PASS**, ursprüngliches gemeinsames Ziel **FAIL_BY_EXACT_CERTIFICATE**, **P3 HOLD**; acht Pilotradien und 60 Prüfpunkte **NOT_RUN**.
+
+[Bericht im Browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/retardierte_quellenantwort_v0_1/CST_DUST_Retardierte_Quellenantwort.html) · [Daten, Code und Zertifikate](retardierte_quellenantwort_v0_1/) · [Validierung](retardierte_quellenantwort_v0_1/Validierung.json) · [Anschlussvertrag](retardierte_quellenantwort_v0_1/Anschlussvertrag.md) · [Offline-Prüfpaket](packages/CST_DUST_Retardierte_Quellenantwort_Pruefpaket.zip)
+
+## Frühe Geburt und Information an der Präparationsquelle
+
+Alle 32 möglichen Frühgeburten und ihr Anschluss an N23/N25/N26 sind geprüft. Bei fester Frühpräparation bleiben 1 088 Änderungen alter freier Staubresiduen exakt null. Alle 672 endtypbekannten Skalarprobleme sind lösbar; sämtliche 224 gemeinsamen, allein vom Frühpräfix bestimmten Befehlssätze bei unbekannter Fortsetzung sind durch exakte Nullzeugen ausgeschlossen. Ein neuer Signaturleser identifiziert den Anfangscode mit Enthaltung in 19/96 der Referenzläufe im Mittel. Die kausale und variationelle Zulässigkeit späterer Rückkopplung bleibt der nächste physikalische Prüfgegenstand. P3 steht auf HOLD.
+
+[Bericht, Daten und Reproduktion](fruehe_geburt_und_quellinformation_v0_1/) · [Anschlussvertrag](fruehe_geburt_und_quellinformation_v0_1/Anschlussvertrag.md) · [Offline-Prüfpaket](packages/CST_DUST_Fruehe_Geburt_und_Quellinformation_Pruefpaket.zip)
+
+## Wachstum ab N23 und Kontrolle an N25
+
+Die aus N26 vorhergesagte N25-Ordnung stimmt in allen 190 Relationen mit dem Archiv überein. Für jede der drei Fortsetzungen liefern die geprüften klassischen Wachstumsregeln bei Code 1, 2 und 0 dasselbe Gewicht. Eine Geburt mit genau zwei kettenförmig verbundenen Vorfahren unterscheidet die Anfangsideale dagegen im Verhältnis 1 : 2 : 3.
+
+[Wachstumsstudie und Daten](wachstum_ab_n23_und_n25_kontrolle_v0_1/) · [Offline-Prüfpaket](packages/CST_DUST_Wachstum_ab_N23_und_N25_Kontrolle_Pruefpaket.zip)
+
+## Anfangscode und spätere Staubordnung
+
+Die ursprünglichen Ordnungen N23, N25 und N26 haben denselben Wurzelrest null. Drei vorgeschaltete Anfangsideale erzeugen drei lokal lesbare Codes. Die geprüfte Wirkung liefert keine eindeutige Zuordnung zur Fortsetzung. Bei extern festgelegter Zuordnung ergeben die neuen stationären Gleichungen ein Minimum von 10 informierten Stellplätzen und genau 33 geeignete Zehnergruppen. P3 steht auf HOLD.
+
+[Anfangsvalenz und Ordnungsdaten](modulo_3_anfangsvalenz_v0_1/) · [Wirkung, Randsteuerung und Reproduktion](anfangscode_und_spaetere_staubordnung_v0_1/) · [Offline-Prüfpaket](packages/CST_DUST_Anfangscode_und_spaetere_Staubordnung_Pruefpaket.zip)
+
+## Kausale Information für die Randsteuerung
+
+Für N23, N25 und N26 reicht bei beliebig kleinen positiven Endgewichten ein gemeinsames Zusatzbit zu den bisherigen verrauschten Messwerten nicht aus. Ein extern vorgegebener dreiwertiger Präparationswert genügt an mindestens acht der 18 alten Stellplätze, wenn Vorbereitungsquelle und Haltekraft reagieren dürfen. Darf nur die Quelle reagieren, sind neun nötig. P3 steht auf `HOLD`.
+
+[Bericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/kausale_information_randsteuerung_v0_1/CST_DUST_Kausale_Information_fuer_die_Randsteuerung.html) · [Daten und Reproduktion](kausale_information_randsteuerung_v0_1/) · [Offline-Prüfpaket](packages/CST_DUST_Kausale_Information_fuer_die_Randsteuerung_Pruefpaket.zip)
+
+## Messgrenze bei sinkendem Endgewicht
+
+Auf 34 Präparationen bis Serie 27 erreicht der vorab festgelegte Leser den skalaren Zielwert an beiden Empfängeranschlüssen bei einem Fehler bis 0,000123314997767 pro normierter Meldung. Für beliebig kleine positive Endgewichte können N26-heavy und N23-heavy an allen 18 Stellplätzen dieselben Messwerte liefern, obwohl ihre Stellbefehle unvereinbar sind. P3 steht auf `HOLD`.
+
+[Bericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/messgrenze_bei_sinkendem_endgewicht_v0_1/CST_DUST_Messgrenze_bei_sinkendem_Endgewicht.html) · [Daten und Reproduktion](messgrenze_bei_sinkendem_endgewicht_v0_1/) · [Offline-Prüfpaket](packages/CST_DUST_Messgrenze_bei_sinkendem_Endgewicht_Pruefpaket.zip)
+
+## Transfer der Randsteuerung und Messauflösung
+
+Bei einem Fehler bis 1/1024 pro normierter Messgrösse erreicht der vorab festgelegte Richtungsleser auf Serie 24 alle vier Präparationen, auf Serie 25 beide `light`-Fälle garantiert. Über den gesamten Katalog von 26 Präparationen genügt nachträglich eine Genauigkeit von 0,000493. Bei 0,000494 sind zwei Fälle mit unvereinbaren Stellbefehlen an allen 18 Stellplätzen verwechselbar. P3 steht auf `HOLD`.
+
+[Bericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/transfer_und_messaufloesung_v0_1/CST_DUST_Transfer_und_Messaufloesung.html) · [Daten und Reproduktion](transfer_und_messaufloesung_v0_1/) · [Offline-Prüfpaket](packages/CST_DUST_Transfer_und_Messaufloesung_Pruefpaket.zip)
+
+## Randpräparation aus Staubstrom und Uhr
+
+Auf drei früheren Ordnungen erreichen Stellkräfte an besetzten Ereignissen den vorgegebenen Skalarfeldwert für beide Empfängeranschlüsse. Die Eichung auf Serie 21 trägt alle vier zurückgehaltenen Präparationen der Serie 20 bei einem normierten Ablesefehler bis 1/1024. In der Gegenrichtung gelingt am Nennwert eine von vier. P3 steht auf `HOLD`.
+
+[Bericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/randpraeparation_aus_staubstrom_und_uhr_v0_1/CST_DUST_Randpraeparation_aus_Staubstrom_und_Uhr.html) · [Code, Randregister und Reproduktion](randpraeparation_aus_staubstrom_und_uhr_v0_1/) · [ZIP](packages/CST_DUST_Randpraeparation_aus_Staubstrom_und_Uhr_Pruefpaket.zip)
+
+## Vom Empfänger zur Rückwirkung
+
+Fünf Versuche führen vom 4D-Uhrtest über den Puls, das Signalfeld und die Materiewirkung bis zur Verklebung. Alle 1 089 archivierten Paarungen reproduzieren die direkte skalare Wirkungsmatrix. Bei gleichem früherem Feld unterscheiden sich die nötigen Haltekräfte im masselosen Zweig um 5/896. P3 steht auf `HOLD`, die acht Pilotradien und die 60 Prüfpunkte auf `NOT_RUN`.
+
+[Alle fünf Berichte, Daten und Offline-Pakete](staubball_empfang_und_haltekraefte_v0_1/) · [Kraftregister](staubball_empfang_und_haltekraefte_v0_1/05_verklebung/Kraftregister.json)
+
+## Uhrenversuch am leeren Seitenort
+
+In zehn endlichen Präparationen erkennt ein idealer Sensor, ob die Seitenort-Uhr gegenüber Ereignis 21 um 1/16 384 früher, gleich oder später eingestellt ist. Bei einem absoluten Fehler bis 1/131 072 je Kontakt bleiben alle 30 Fälle eindeutig. Bei doppeltem Fehler kann jeder der 20 verschobenen Fälle dieselbe Meldung liefern wie seine synchrone Kontrolle. Eine endliche Belastung des Seitenkontakts stört in allen 30 Fällen die Stationarität. Die Kalibrierung auf physische Staubeigenzeit bleibt offen. P3 steht auf `HOLD`.
+
+[Bericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/n25_n28_uhrenversuch_am_seitenort_v0_1/CST_DUST_Uhrenversuch.html) · [Code und Daten](n25_n28_uhrenversuch_am_seitenort_v0_1/) · [ZIP](packages/CST_DUST_Uhrenversuch_Pruefpaket.zip)
+
+## Materielles Seitensignal neben Ereignis 21
+
+In zehn endlichen Präparationen unterscheiden zwei getrennt adressierbare Stromkanäle das besetzte Ereignis 21 von einem leeren, kausal unvergleichbaren Ort mit derselben Modelluhranzeige. In beiden flachen N25-Kontrollen passen dieselben Anzeigen und alle 25 Innen-Aussen-Zuordnungen zu zwei Schalen, deren Flächen sich um den Faktor vier unterscheiden. P3 steht auf `HOLD`, die acht physischen Pilotradien und die 60 Prüfpunkte auf `NOT_RUN`.
+
+[Bericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/n25_n28_seitensignal_an_ereignis_21_v0_1/CST_DUST_Seitensignal_an_Ereignis_21.html) · [Code und Daten](n25_n28_seitensignal_an_ereignis_21_v0_1/) · [ZIP](packages/CST_DUST_Seitensignal_an_Ereignis_21_Pruefpaket.zip)
+
+## Materielle Fortsetzung über Ereignis 21
+
+Ein zusätzlicher vorgegebener Randort ermöglicht acht zertifizierte stationäre Lösungen. Beim Anschluss an vorhandene späte Randorte sind alle 1 888 Anbindungen mit erhaltenen Messlinks auf beiden Feldzweigen innerhalb der geprüften Uhrumgebung ausgeschlossen. In weiteren 560 Anbindungen an Randort 7 geht ein direkter Messlink verloren. P3 bleibt auf `HOLD`. Die acht physischen Pilotradien und alle 60 Prüfpunkte stehen auf `NOT_RUN`.
+
+Zusätzlicher Randort · [Bericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/n25_n26_materielle_fortsetzung_v0_1/CST_DUST_Staubball_N25_N26.html) · [Code und Daten](n25_n26_materielle_fortsetzung_v0_1/) · [ZIP](packages/CST_DUST_Staubball_N25_N26_Pruefpaket.zip)
+
+Vorhandener Randort · [Bericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/n24_n25_seitlicher_randanschluss_v0_1/CST_DUST_Seitlicher_Randanschluss.html) · [Code und Daten](n24_n25_seitlicher_randanschluss_v0_1/) · [ZIP](packages/CST_DUST_Seitlicher_Randanschluss_Pruefpaket.zip)
+
+## Einstieg für Physik und Causal-Set-Theorie
+
+Das Methodenpapier führt durch das klassische Staubball-Labor, die zertifizierten Ausschlüsse und eine stationäre N28-Fortsetzung mit fünf leeren Empfängern. Es benennt die offenen Voraussetzungen für eine physikalische Radiusmessung. [Deutsch](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/methods/staubball-methoden.html) · [English](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/methods/dust-ball-methods.html) · [Quelltext und Abbildung](methods/)
+
+## Randantwort an Ereignis 2
+
+Die an der schweren N23-Präparation kalibrierte Randuhrregel sagt für die leichte Präparation einen Strom von 0,757196 voraus. Ihre Felder ergeben 2,172304. Bei festen schweren Randuhren und einem Viertel der vier späten Randgewichte liefert der Skalierungssatz dagegen 1,8924545211. Die Neulösung aller 26 Gleichungen bestätigt die Vorhersage auf weniger als zwei Milliardstel rohe Stromeinheiten. Nach Verschiebung der Umgebungsvorgabe bleiben alle 300 gemischten N28-Anbindungen des vierten schweren Ursprungs in den geprüften Innenzeitbereichen ausgeschlossen. P3 steht auf `HOLD`, acht Pilotradien und 60 Prüfpunkte auf `NOT_RUN`.
+
+[Lesefassung im Browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-Y2-Randantwort.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-Y2-Randantwort.pdf) · [Herleitung und Prüfcode](y2_randantwort_v0_1/README.md) · [Ergebnisregister](y2_randantwort_v0_1/Ergebnisse.json) · [Offline-Prüfpaket](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST-DUST-Y2-Randantwort-Pruefpaket.zip)
+
+## Stationäre Präparationen und ihre Vergröberung
+
+Die 1 200 ausgeschlossenen N28-Anbindungen gehören zu einer bestimmten gemischten Kettenfamilie. Dieselbe schwere N23-Präparation erlaubt eine stationäre Fortsetzung der Staubfelder auf N28 mit fünf unvergleichbaren leeren Empfängern. Der Bericht beweist die Konstruktion und gibt an, auf welchen Lösungen das Vergessen der Empfänger definiert ist. P3 steht auf `HOLD`. Acht Pilotradien und 60 Prüfpunkte stehen auf `NOT_RUN`.
+
+[Lesefassung im Browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-Stationaritaet.html) · [PDF](reports/CST-DUST-Stationaritaet.pdf) · [Auf GitHub lesen](reports/CST-DUST-Stationaritaet.md)
+
+## Die Uhrbilanzen schliessen die 58 verbliebenen N28-Ketten aus
+
+Bei den archivierten Randintervallen und ±1/1024 zusätzlichem Spielraum der inneren Uhren scheitern alle 1 200 geprüften N28-Anbindungen der vier schweren N25-Ausgangsfälle. Die Kette besteht aus einem leeren Ort und zwei positiven Orten, der letzte ist terminal. In jedem der 58 Restfälle verfehlt mindestens eine freie Uhrbilanz die Null um mehr als 0,00024 rohe Modelleinheiten. P3 steht auf `HOLD`. Die acht Pilotradien und die 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Lesefassung im Browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-N28-Gemeinsame-Uhrbilanz.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-N28-Gemeinsame-Uhrbilanz.pdf) · [Herleitung, Daten und Code](n28_gemeinsame_uhrbilanz_v0_1/README.md) · [58 Einzelnachweise (JSON)](n28_gemeinsame_uhrbilanz_v0_1/Ergebnisse.json) · [Offline-Prüfpaket (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST-DUST-N28-Gemeinsame-Uhrbilanz-Pruefpaket.zip)
+
+## Vorprüfung aus PR #439 zum ersten Nachfolger
+
+Für die vier schweren N25-Fälle aus PR #438 scheitert bei archivierten Randintervallen und ±1/1024 zusätzlichem Spielraum der inneren Uhren jede endliche Fortsetzung mit ausschliesslich positiven Orten strikt nach dem Empfänger. Schon der erste neue Ort verletzt seine Dichtegleichung oder die Uhrordnung. Auch bei Zulassung leerer Orte sind alle 600 N27-Anbindungen ausgeschlossen. Bei N28 blieben in der Vorprüfung 58 der 1 200 geprüften Anbindungen einer Kette mit einem leeren und zwei positiven Orten offen. P3 steht auf `HOLD`, die acht Pilotradien und die 60 Prüfpunkte auf `NOT_RUN`.
+
+[Lesefassung im Browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-N27-Erster-Nachfolger.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-N27-Erster-Nachfolger.pdf) · [Herleitung, Daten und Code](n27_erster_nachfolger_v0_1/README.md) · [58 Restfälle aus PR #439 (JSON)](n27_erster_nachfolger_v0_1/Offene_N28.json) · [Offline-Prüfpaket (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST-DUST-N27-Erster-Nachfolger-Pruefpaket.zip)
+
+## Vorprüfung aus PR #438 zu den sieben N25-Anbindungen
+
+Bleiben die acht Randuhren und Randgewichte in ihren archivierten Intervallen, scheitern alle 42 114 geprüften Anbindungen je Präparation auch bei ±1/128 zusätzlichem Spielraum der alten inneren Uhren. Bei ±1/1024 bleibt der Dichtewiderspruch der drei leichten Restfälle bei beliebig vielen zusätzlichen Ereignissen ausschliesslich nach dem Empfänger bestehen. Für die vier schweren Restfälle scheitern alle 48 Anbindungen eines einzelnen positiven, terminalen Nachfolgers. Die Frage nach mehreren Nachfolgern blieb in dieser Vorprüfung offen. Die acht Pilotradien und die 60 P3-Prüfpunkte stehen auf `NOT_RUN`. P3 bleibt auf `HOLD`.
+
+[Lesefassung im Browser](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-N25-Anbindungen.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST-DUST-N25-Anbindungen.pdf) · [Herleitung, Daten und Code](n25_dichte_und_uhrbilanz_v0_1/README.md) · [Offline-Prüfpaket (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST-DUST-N25-Anbindungen-Pruefpaket.zip)
+
+## Vorprüfung aus PR #437 zum seitlichen Materiepfad an Ereignis 21
+
+Auf beiden archivierten N23-Präparationen scheitern je 42 114 Anbindungen mit zwei neuen positiv besetzten Orten und einem gemeinsamen terminalen Empfänger. Bei zusätzlich ±1/1024 Spielraum für jede alte Uhr liess die Vorprüfung vier Anbindungen auf dem schweren und drei auf dem leichten Zweig offen. Alle sieben verlangen eine Einfügung vor den alten Ereignissen 9 und 10. Die acht physischen Pilotradien und die 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Beide Berichtsseiten auf GitHub lesen](reports/N25-Seitliche-Anbindung/README.md) · [Kurzbericht (PDF)](reports/CST-DUST-N25-Seitliche-Anbindung.pdf) · [Herleitung, Daten und Code](n25_seitliche_anbindung_v0_1/README.md) · [Offline-Prüfpaket (ZIP)](packages/CST-DUST-N25-Seitliche-Anbindung-Pruefpaket.zip)
+
+## Kann die Materie von Ereignis 21 weiterlaufen?
+
+Auf beiden stationären N23-Präparationen schliessen die Staubgleichungen innerhalb der geprüften Uhrbereiche eine positive Fortsetzung durch ein oder zwei neue Ereignisse ausschliesslich in der Zukunft von 21 aus. Geprüft wurden je Präparation alle 36 Einzelanbindungen und alle 495 aufeinanderfolgenden Paare. In separaten klassischen Kollapskontrollen grenzen zwei geeichte Reihen von Materialsonden den Radius in allen sechs Masse-Zeit-Fällen auf ±5 % ein und erkennen den falsch zugeordneten Spiegel. Acht physische Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST-DUST-P3-Ereignis-21-Fortsetzung-und-Materialgrenze.pdf) · [Herleitung, Daten und Code](p3_ereignis_21_fortsetzung_und_materialgrenze_v0_1/README.md) · [Offline-Prüfpaket (ZIP)](packages/CST-DUST-P3-Ereignis-21-Fortsetzung-und-Materialgrenze-Pruefpaket.zip)
+
+## Welches Ereignis markiert die mitbewegte Stauboberfläche?
+
+Auf N22 hängt der Durchgang durch das frühe Messfenster davon ab, ob Staubpfade leere Ereignisse überspringen dürfen. Auf N23 ist Ereignis 21 das einzige positiv besetzte Ereignis im Fenster und hat keinen Nachfolger. Zwei zusätzliche leere Ereignisse erlauben einen kausalen Empfang und erfüllen die geprüften Staubfeldgleichungen. In einer separaten klassischen Kontrolle liefern Radar und die Abstände zwischen vier mitbewegten Materialmarken in allen sechs Masse-Zeit-Kombinationen vereinbare Flächen. Die Zuordnung zur äussersten Materie auf N22 und N23 bleibt offen. Acht physische Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST-DUST-P3-Schritt-3-Flaeche-der-Stauboberflaeche.pdf) · [Herleitung, Daten und Code](p3_schritt_3_flaeche_der_stauboberflaeche_v0_1/README.md) · [Offline-Prüfpaket (ZIP)](packages/CST-DUST-P3-Schritt-3-Flaeche-der-Stauboberflaeche-Pruefpaket.zip)
+
+## Lässt sich die Masseneichung von N22 auf N23 übertragen?
+
+Einmal an der nominellen leichten N22-Präparation geeicht, liefert die Wirkungsladung für die Einheitsdosis 0,997307 auf dem N22-Referenzzweig und 0,934594 auf dem stationären N23-Zweig. Selbst der beste gemeinsame Faktor verfehlt das Zwei-Prozent-Ziel über die untersuchten Modellzustände. Zwei äussere Stationen bestimmen in einer separaten klassischen Kontrolle die Massen 1 und 4. Für dieselben CST-Präparationen fehlt eine unabhängig gemessene positive Masse. Acht physische Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST-DUST-P3-Schritt-2-Unabhaengige-Masseneichung.pdf) · [Herleitung, Daten und Code](p3_schritt_2_unabhaengige_masseneichung_v0_1/README.md) · [Offline-Prüfpaket (ZIP)](packages/CST-DUST-P3-Schritt-2-Unabhaengige-Masseneichung-Pruefpaket.zip)
+
+## Welche Geburt ist am Präfix 1564 möglich?
+
+Die archivierten Randbedingungen erlauben für den linearen Anteil des Zweigs A jeden Wert zwischen null und eins. Als nächste Geburt am markierten Präfix scheidet A aus, denn das neue Ereignis müsste vor zwei bereits vorhandenen Ereignissen liegen. B erfüllt die kausale Bedingung. In einem endlichen Wachstumsmodell stimmen direkter und zweistufiger Transport für alle 353 markierten Ausgänge je Anfangsträger und Parameterwert überein. Die physische Wachstumsregel und die Fläche der mitbewegten Stauboberfläche sind offen. Acht physische Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST-DUST-Praefix-1564-Geburt-und-Gewichtsbereich.pdf) · [Herleitung, Daten und Code](praefix_1564_geburt_und_gewichtsbereich_v0_1/README.md) · [Offline-Prüfpaket (ZIP)](packages/CST-DUST-Praefix-1564-Geburt-und-Gewichtsbereich-Pruefpaket.zip)
+
+## Randempfang im klassischen Staubkollaps und H7-Replikationsauftrag
+
+Bei den vorgegebenen Massen ¼, 1 und 4 beträgt die vorhergesagte Chance auf mindestens einen Randempfang bis zum Schnitt 7/16 der Referenzzeit 5,58 %, 21,82 % und 68,11 %. Eine separat implementierte numerische Rechnung reproduziert die Vorhersagen. Der direkte und der zweistufige Transport stimmen überein, wenn frühere, noch unterwegs befindliche Nachrichten berücksichtigt werden. Die physische CST-Übergangsregel und die externe H7-Replikation sind offen. Acht physische Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[H7-Replikationsauftrag ohne Vergleichswerte (ZIP)](packages/H7-Replikationsauftrag-ohne-Ergebnis.zip) · [Kurzbericht (PDF)](reports/CST-DUST-Schritt-3-Dynamik-und-H7.pdf) · [Herleitung, Daten und Code](schritt_3_dynamik_und_h7_v0_1/README.md) · [Gesamtpaket mit Ergebnissen (ZIP)](packages/CST-DUST-Schritt-3-Dynamik-und-H7-Pruefpaket.zip)
+
+## Dichte und Materialkanal im N23-Radiusvergleich
+
+In einem festen flachen Kontrollfenster haben die unmarkierten Ereignisordnungen für die Radien 1024 und 2048 bei allen vier geprüften Dichten dieselbe Verteilung. Meldet jede neue Probe ihre Materialseite, unterscheiden sich bei zwölf erwarteten Zusatzereignissen 94,73 % der gekoppelten Paare in mindestens einem Bit. Der Leser einer einzelnen Welt wählt in 81,76 % der unabhängigen Testfälle den richtigen Radius. Bei 128 erwarteten Zusatzereignissen trifft er 4088 von 4096 Entscheidungen richtig. Der Befund gilt für die beiden vorgegebenen Kontrollradien. Die acht physischen Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST-DUST-Dichte-und-Materialkanal-im-Radiusvergleich.pdf) · [Herleitung, Messregister und Code](dichte_und_materialkanal_im_radiusvergleich_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST-DUST-Dichte-und-Materialkanal-im-Radiusvergleich-Pruefpaket.zip)
+
+## Vier Materialmarken mit Radar vermessen
+
+Zwölf Radarumlaufzeiten begrenzen die sechs Sehnen zwischen vier mitgeführten Marken auf einer ruhenden oder gleichförmig schrumpfenden Kugelschale. Bei einer Taktbreite von 1/4096 unterscheiden alle 24 festgelegten Kontrollfälle volle Sicht von einer einzelnen idealen Kappe mit 64,05 % Flächenanteil, über die gesamte gemeinsame Messunsicherheit hinweg. Bei grobem Takt können beide Sichtmodelle dieselben Meldungen liefern. Im frühen N23-Fenster reicht die Zeit für diese Eichung bei beiden Vergleichsradien nicht aus. Die acht physischen Pilotradien und die 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST-DUST-Viermarkenregister-mit-Radarintervallen.pdf) · [Herleitung und Code](viermarkenregister_mit_radarintervallen_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST-DUST-Viermarkenregister-mit-Radarintervallen-Pruefpaket.zip)
+
+## Vier Materialmarken auf einer teilweise sichtbaren Staubschale
+
+Vier tetraedrisch verteilte Marken unterscheiden volle Sicht von einer einzelnen idealen Kappe mit 64,05 % Flächenanteil, wenn Auslösung und Fensterschluss für jede Marke belegt sind. Im frühen N23-Fenster kann kein Ereignis die vier Meldungen einer der neun möglichen Quellgruppen sammeln. In den sechs N35-Kontrollen gibt es einen späteren Sammelort, doch die Nahkontakte liegen jeweils in einem kleinen Winkelbereich. Die acht physischen Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST-DUST-Vier-Materialmarken-und-Kappenpruefung.pdf) · [Herleitung und Code](vier_materialmarken_und_kappenpruefung_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST-DUST-Vier-Materialmarken-und-Kappenpruefung-Pruefpaket.zip)
+
+## Fläche und Winkelabdeckung derselben Staubschale
+
+In sphärischen Kontrollen ergeben eine kalibrierte Ereigniszählung und ein kurzer Radarpuls ein Flächenintervall. Unabhängige Winkelproben unterscheiden eine zu 64,05 % erfasste klassische Schale von einer kleineren, vollständig erfassten Schale. Im frühen N23-Modell mit ruhendem Zentrum erreichen Nachrichten aus alten Ereignissen höchstens 51,94 % der Richtungen im schweren und 51,11 % im leichten Zweig. Die acht physischen Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+- **Schalenfläche** · [Kurzbericht (PDF)](reports/CST-DUST-Schalenflaeche-aus-Zaehlungen.pdf) · [Herleitung und Code](schalenflaeche_aus_zaehlungen_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST-DUST-Schalenflaeche-aus-Zaehlungen-Pruefpaket.zip)
+- **Winkelabdeckung und N23-Reichweite** · [Kurzbericht (PDF)](reports/CST-DUST-Winkelakzeptanz-und-N23-Reichweite.pdf) · [Herleitung und Code](winkelakzeptanz_und_n23_reichweite_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST-DUST-Winkelakzeptanz-und-N23-Reichweite-Pruefpaket.zip)
+
+## Drei frühe Echos derselben Stauboberfläche
+
+Das N23-Archiv enthält vor Ereignis 17 kein vollständiges Echo. In neun klassischen Staubkugel-Kontrollen genügen drei frühe Rückmeldungen und eine kalibrierte Stationsuhr mit 4 096 Takten je Eigenzeiteinheit für eine spätere Echozeit mit weniger als 1,072 % Fehler. Der aus dem homogenen Staubgesetz vorhergesagte Arealradius liegt innerhalb von 1,353 %. Mit der radialen 1+1-dimensionalen Kettenuhr erreichen bei der höchsten geprüften Dichte 163 von 288 Läufen beide 5-%-Ziele. Die acht physischen Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/N23-Fruehe-Schalenechos-und-Kettenuhr.pdf) · [Herleitung und Reproduktion](n23_fruehe_schalenechos_und_kettenuhr_v0_1/README.md) · [Prüfpaket (ZIP)](packages/N23-Schalenechos-Vorlauf-Pruefpaket.zip)
+
+## N23 · Stationsuhr und erstes Materieecho
+
+Eine passive Streuregel liefert an allen 36 Empfangsmarken der sechs N35-Ordnungen einen positiven Materiebeitrag. In acht flachen N23-Kontrollen stammt der erste Rücklauf von Ereignis 18. Bei der schweren Präparation registriert die bewegte Station ihn je nach Einbettung bei Takt 98 oder 74. Wer nur die gemeinsamen Ordnungs- und Felddaten kennt, hat auf diesem Paar für die kontinuierliche erste Empfangszeit einen maximalen relativen Fehler von mehr als 14,04 %. Die acht physischen Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N23_Stationsuhr_und_Materieecho.pdf) · [Herleitung und Reproduktion](n23_stationsuhr_und_materieecho_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N23_Stationsuhr_und_Materieecho_Pruefpaket.zip)
+
+## N23 · Frühe Nahechos und stationäre Empfangsuhren
+
+In sechs flachen Kugelkontrollen kehren sechs gerichtete Nahechos von Ereignis 17 vor der letzten archivierten Uhrzeit zurück. Bei bekannter Schrumpfrate ⅛ und höchstens 0,00005 Fehler je Empfangsuhr liegt die Schranke für den relativen Radiusfehler auch ohne Vorgabe des Mittelpunkts unter 2,94 %. Ein siebtes Echo fällt in allen sechs Fällen in das vorhergesagte Fenster. Bei festgehaltenen Archivfeldern erzwingen die stationären Gleichungen für alle zwölf neuen Kontakt- und Empfangsereignisse Gewicht null. Ihre Uhren bleiben frei. Die acht physischen Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N23_Fruehe_Nahechos_und_Empfangsuhren.pdf) · [Herleitung und Reproduktion](n23_fruehe_nahechos_und_empfangsuhren_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N23_Fruehe_Nahechos_und_Empfangsuhren_Pruefpaket.zip)
+
+## N23 · Zentrumsprüfung und Radius aus Radarechos
+
+Der Schwerpunkt der 19 positiven Ereignisgewichte scheidet auf beiden stationären Zweigen als statisches Kugelzentrum aus. Die Mindestwerte für den Radius überschreiten die vom Schwerpunkt zugelassenen Werte in jeder verträglichen flachen Einbettung. Mit zwei simulierten Lichtpulsen und je einem nahen und fernen Echo lässt sich der Radius bei bekannter konstanter Schrumpfrate ohne Zentrumsvorgabe bestimmen. Bei unbekannter konstanter Rate genügen in den Kontrollrechnungen drei Pulse für Radius und Rate. Ein vierter prüft die Vorhersage. In 18 Fällen mit höchstens 0,001 Fehler je Empfangsuhr blieb der relative Radiusfehler unter 4,282 %. Die physischen Echozeiten und die unabhängige positive Masseneichung fehlen. Acht physische Pilotradien und alle 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N23_Zentrumspruefung_und_Radarechos.pdf) · [Herleitung und Reproduktion](n23_zentrumspruefung_und_radarechos_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N23_Zentrumspruefung_und_Radarechos_Pruefpaket.zip)
+
+## N23 · Einbettung und Radiusauslese der stationären Sonde
+
+Die beiden stationären Uhrlösungen aus PR 422 erlauben je eine flache Einbettung mit allen 253 Ereignispaaren. Zwei Dreiecksungleichungen schliessen ein gemeinsames Ortsgerüst aus. Bei frei wählbarem Kugelzentrum gibt es eine Familie, in der für jeden Radius R ≥ 1024 sämtliche geprüften Ereignis-, Schnitt- und Bahnsignale gleich bleiben. Bei festgelegten Ortskoordinaten und einem unabhängig vorgegebenen Zentrum mit höchstens 0,45 Modelleinheiten Fehler liegt der relative Radiusfehler in diesen Kontrollen unter 4,51 %. Ein physisch bestimmter Arealradius und die unabhängige positive Masseneichung bleiben offen. Die acht physischen Pilotradien und alle 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N23_Einbettung_und_Radiusauslese.pdf) · [Herleitung und Reproduktion](n23_einbettung_und_radiusauslese_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N23_Einbettung_und_Radiusauslese_Pruefpaket.zip)
+
+## N23 · Eine stationäre Sonde mit zwei gekoppelten Links
+
+Bei Änderung allein am Link 22→21 schliesst eine Summe von fünf Uhrgleichungen jede reelle Kopplung für eine stationäre Sonde im frühen Fenster aus. Mit einem zweiten Term auf 22→7 am festen Zukunftskragen existiert bei denselben Zusatzkoeffizienten (100, −89/8) für jede der beiden Präparationen eine stationäre Lösung. Die neuen Uhren und die archivierten flachen Ortskoordinaten liefern bei schwerer Präparation für 23 von 231 alten Ereignispaaren eine abweichende Kausalrelation, bei leichter für 22. Eine physische Radiusauslese bleibt offen. Die acht physischen Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N23_Stationaere_Sonde_mit_zwei_Links.pdf) · [Herleitung und Reproduktion](n23_stationaere_sonde_mit_zwei_links_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N23_Zwei_Link_Sonde_Pruefpaket.zip)
+
+## N23 · Angetriebene Linksonde und Grenze der Radiusauslese
+
+Auf der von 17→21 und 20→21 induzierten Ordnung genügt ein Antrieb an der neuen Uhr 22 auch bei frei einstellbaren Innenfeldern für keine der beiden Präparationen. Der zusätzliche Wirkungsterm λ w₂₁(Y₂₁−Y₂₂)² ist für alle λ ≤ 68/13 ausgeschlossen. Für grössere λ blieb die Existenz in dieser Studie offen. In der flachen Kontrolle ergeben die Radien 49/31 und 357/200 bei unterschiedlichen Zentren im ganzen gemeinsamen Uhrband dieselben acht Linkbits. Der kleinste erreichbare maximale relative Radiusfehler für dieses Paar beträgt 181/2981 (rund 6,07 %). Die acht physischen Pilotradien und 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N23_Linkkopplung_und_Radiusgrenze.pdf) · [Herleitung und Reproduktion](n23_linkkopplung_und_radiusgrenze_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N23_Linkkopplung_Pruefpaket.zip)
+
+## N22 · Seitensignal auf Kausallinks
+
+Die ursprünglichen Kontrollkugeln mit Radien 1 und 1,785 liefern auf zwei von acht Bahnen im gemeinsamen relativen Uhrband 5/16 ≤ u ≤ 3/8 unterschiedliche Seitenbits. Bei schwerer und leichter Präparation liegen jeweils zwei bzw. vier Abtastorte aussen. Die freie leere Sonde auf den beiden unterscheidenden Bahnen scheitert in der induzierten N23-Ordnung am Zertifikat 1339.
+
+[Kurzbericht (PDF)](reports/CST_DUST_Linksonden_und_Radiusvergleich.pdf) · [Herleitung und Reproduktion](n22_linksonden_und_radiusvergleich_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N22_Linksonden_Pruefpaket.zip)
+
+## N22 · Quantenpixel und Radiusinformation
+
+Bei festgehaltener Präparation ist die Differenz der archivierten N22-Wirkung für die Radien 1 und 1,785 exakt null. Ein an den Term 17→18 gekoppelter Zeiger unterscheidet schwere und leichte Präparation. Beim Wechsel des Radius bleibt sein Signal für jede Präparation gleich. Die physische Innen-/Außen-Verschränkung ist für schwer, leicht und Nullstaub unbestimmt. Die acht physischen Pilotradien und alle 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Prüfbericht (PDF)](reports/CST_DUST_Quantenpixel_und_Radiusinformation.pdf) · [Python-Prototyp und Reproduktion](n22_quantenpixel_und_radiusinformation_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_Quantenpixel_N22_Pruefpaket.zip)
+
+## N22–N24 · Sondengeometrie und Vakuumkontrolle
+
+Am Halbschnitt schliessen die Feldgleichungen alle 1 514 Kombinationen aus Ordnung und Präparation für die drei untersuchten Sonden mit genau einem neuen positiven Nachfolger aus. Auf derselben N22-Grundordnung besitzt das Staubfeld bei eigens leer präpariertem Rand einen exakten Nullpunkt. Ein Gegenpaar mit Radien 1 und 1,785 liefert auf allen drei Bahnen im gesamten Fenster dieselbe Materieseite. Die Messung mit sechs Richtungen besteht den flachen synthetischen Kontrollversuch. Die acht physischen Pilotradien und alle 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Forschungsbericht (PDF)](reports/CST_DUST_Sondengeometrie_und_Vakuumkontrolle.pdf) · [Prüfcode und Nachweise](n22_n24_sondengeometrie_und_vakuumkontrolle_v0_1/README.md) · [Alle 1 514 Fälle (TSV)](n22_n24_sondengeometrie_und_vakuumkontrolle_v0_1/positive_probe_next/Fallregister.tsv) · [Prüfpaket (ZIP)](packages/CST_DUST_Sondengeometrie_und_Vakuumkontrolle_Pruefpaket.zip)
+
+Die vorangehende Prüfung der Flächen- und Masseneichung zählt die Kreuzungslinks und Kettenprofile der schweren und leichten N22-Präparation nach. [Prüfbericht (PDF)](reports/CST_DUST_Pruefung_Flaechen_und_Masseneichung.pdf) · [Kontrollrechnung](n22_pruefung_flaechen_und_masseneichung_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N22_Flaeche_und_Masse_Pruefpaket.zip)
+
+## N25 · Erweiterte Vergangenheit des Zukunftsankers
+
+Ein oder zwei zusätzliche Vorgänger aus der alten N22-Ordnung reichen für einen stationären Kontakt der Sonde 22 mit Materieereignis 18 oder 19 im frühen Fenster nicht aus. Alle 748 Fälle mit einem zusätzlichen Vorgänger des Ankers 24 und alle 3 366 Fälle mit zwei solchen Vorgängern sind ausgeschlossen. Die 4 114 rationalen Zertifikate erfassen jeweils beide Randpräparationen. Für drei zusätzliche Vorgänger sind 10 272 Fälle je Präparation gezählt, ihre Feldgleichungen sind offen. Die acht physischen Pilotradien und 60 P3-Prüfpunkte stehen auf NOT_RUN.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N25_Erweiterte_Vergangenheit_des_Zukunftsankers.pdf) · [Ein Zusatzvorgänger (TSV)](n25_erweiterte_vergangenheit_des_zukunftsankers_v0_1/Fallregister_Stufe1.tsv) · [Zwei Zusatzvorgänger (TSV)](n25_erweiterte_vergangenheit_des_zukunftsankers_v0_1/Fallregister_Stufe2.tsv) · [Beweis und Offline-Reproduktion](n25_erweiterte_vergangenheit_des_zukunftsankers_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N25_Erweiterte_Vergangenheit_des_Zukunftsankers_Pruefpaket.zip)
+
+## N24/N25 · Zukunftsanker für terminale leere Sonden
+
+Für die terminale leere N23-Sonde scheitert ein einzelner positiver Nachfolger in allen 23 356 Anbindungen an der Uhrgleichung. Bei zwei Nachfolgern schliessen die gekoppelten Gleichungen auch die 175 Ordnungen aus, in denen die alte Vergangenheit des letzten Ankers nur das Partnerereignis 18 oder 19 und dessen Vorgänger enthält. Der Ausschluss gilt bei schwerer und leichter Randpräparation. Die anschliessende N25-Studie prüft die 748 Fälle je Präparation mit einem weiteren alten Vorfahren. Die acht physischen Pilotradien und alle 60 P3-Prüfpunkte stehen auf NOT_RUN.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N24_N25_Zukunftsanker.pdf) · [N24-Register](n24_n25_zukunftsanker_terminaler_sonden_v0_1/N24_Register.tsv) · [N25-Register](n24_n25_zukunftsanker_terminaler_sonden_v0_1/N25_Register.tsv) · [Beweis und Offline-Reproduktion](n24_n25_zukunftsanker_terminaler_sonden_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N24_N25_Zukunftsanker_Pruefpaket.zip)
+
+## N23 · Alle Anbindungen einer freien leeren Sonde
+
+Für die schwere und die leichte Randpräparation sind alle 2 657 Ein-Ereignis-Erweiterungen der N22-Grundordnung geprüft. In keiner bildet die neue leere Sonde 22 mit einem positiven Ereignis im frühen Fenster ein kausal unvergleichbares Paar mit gemeinsamem positivem Vergangenheits- und Zukunftsanker. Bei 279 terminalen Anbindungen je Präparation liegen Sonde und Materie gemeinsam im Fenster. Bei nichtleerer Zukunft bleibt die Existenz der Sonde im Fenster in 15 Anbindungen je Präparation offen. Die 60 physischen P3-Prüfpunkte stehen auf NOT_RUN.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N23_Alle_Anbindungen_der_leeren_Sonde.pdf) · [Gesamtregister (TSV)](n23_alle_anbindungen_der_leeren_sonde_v0_1/Gesamtregister.tsv) · [Beweis und Offline-Reproduktion](n23_alle_anbindungen_der_leeren_sonde_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N23_Alle_Anbindungen_der_leeren_Sonde_Pruefpaket.zip)
+
+## N23 · Abstand der Materie zum frühen Messfenster
+
+In allen 25 ausgewählten Ordnungen und beiden Randpräparationen ist ein gleichzeitiger Treffer der leeren Sonde 22 und eines positiven Ereignisses im frühen Fenster ausgeschlossen. Der Nachweis umfasst alle stationären Zweige des geprüften Sektors. Liegt die Sonde im Fenster, beträgt der Abstand jedes positiven Ereignisses zum Fenster mindestens 1/1280 der normierten Uhr. Acht physische Pilotradien und alle 60 P3-Prüfpunkte stehen weiterhin auf NOT_RUN.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N23_Abstand_zum_fruehen_Messfenster.pdf) · [Fallregister (TSV)](n23_abstand_zum_fruehen_messfenster_v0_1/Fallregister.tsv) · [Beweis und Offline-Reproduktion](n23_abstand_zum_fruehen_messfenster_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N23_Abstand_zum_fruehen_Messfenster_Pruefpaket.zip)
+
+## N23 · Gekoppelte Innenfelder und freie leere Sonde
+
+Für die schwere und die leichte Präparation erlauben fünf der 25 in PR 413 ausgewählten Ordnungen eine stationäre leere Sonde im frühen Fenster. Für die übrigen 20 liegt ein Ausschlussbeweis vor. Auf den nachgewiesenen Zweigen enthält das Fenster nur die leeren Ereignisse 17, 20 und 22. Die acht physischen Pilotradien und alle 60 P3-Prüfpunkte bleiben offen.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N23_Gekoppelte_Innenfelder_und_leere_Sonde.pdf) · [Fallregister (TSV)](n23_gekoppelte_innenfelder_und_leere_sonde_v0_1/Fallregister.tsv) · [Stationäre Feldintervalle (JSON)](n23_gekoppelte_innenfelder_und_leere_sonde_v0_1/Stationaere_Feldboxen.json) · [Offline-Reproduktion](n23_gekoppelte_innenfelder_und_leere_sonde_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N23_Gekoppelte_Innenfelder_und_leere_Sonde_Pruefpaket.zip)
+
+## N22 · Äussere Materiegrenze und N23-Sonden
+
+Zwei kontrahierende Kugeln mit Radien 1 und 2 sind in der flachen Kontrolle mit denselben 22 Ereignissen vereinbar. Drei Messbahnen unterscheiden die Kugelgrenzen. Für beide Präparationen schliessen die diskreten Feldgleichungen auf diesen Bahnen ein freies Ereignis im frühen Fenster aus. Die acht physischen Pilotradien und die 60 P3-Prüfpunkte bleiben offen.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N22_Aeussere_Materiegrenze_und_N23_Sonden.pdf) · [Sondenregister (TSV)](n22_aeussere_materiegrenze_und_n23_sonden_v0_1/Sondenregister.tsv) · [N23-Feldgleichungen (JSON)](n22_aeussere_materiegrenze_und_n23_sonden_v0_1/Sonden_auf_N23.json) · [Offline-Reproduktion](n22_aeussere_materiegrenze_und_n23_sonden_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N22_Aeussere_Materiegrenze_und_N23_Sonden_Pruefpaket.zip)
+
+## N22 · Anfangsladung und Zwei-Massen-Vergleich
+
+Bei festen späten Randfeldern schliesst die Dichtegleichung an Ereignis 13 auf der geprüften Ordnung eine Verringerung der Referenzladung um den Faktor 16 aus. Nach Teilung der vier späten Gewichte durch 16 liegen beide Modellmassen in vier von sechs Fällen innerhalb von 2 % um 1/4. In zwei dieser Fälle bleiben im frühen Messfenster Kontakte zwischen besetzten und leeren Ereignissen erhalten. Die physische Masseneichung und alle acht Pilotradien bleiben offen.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N22_Anfangsladung_und_Zwei_Massen_Transfer.pdf) · [Vergleichspaar (JSON)](n22_anfangsladung_zwei_massen_transfer_v0_1/Vergleichspaar.json) · [Transferregister (TSV)](n22_anfangsladung_zwei_massen_transfer_v0_1/Transferregister.tsv) · [Offline-Reproduktion](n22_anfangsladung_zwei_massen_transfer_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N22_Anfangsladung_und_Zwei_Massen_Transfer_Pruefpaket.zip)
+
+## N22 · Früher Radiuspilot und Massentransport
+
+Bei halber Referenzzeit trennt die klassische Schalenmessung beide Massen innerhalb der 5-%-Toleranz. Auf den 81 N22-Fällen erfasst die geprüfte Verweildauerregel höchstens 28,207 % der Modellmasse mit positiven Ereignissen auf beiden Seiten des Schnitts. Alle acht physischen Radiuswerte des Piloten stehen auf NOT_RUN.
+
+[Kurzbericht (PDF)](reports/CST_DUST_Frueher_Radiuspilot_Massentransport_auf_N22.pdf) · [Fallregister (TSV)](n22_frueher_radiuspilot_massentransport_v0_1/Fallregister.tsv) · [Offline-Reproduktion](n22_frueher_radiuspilot_massentransport_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_Frueher_Radiuspilot_Massentransport_auf_N22_Pruefpaket.zip)
+
+## N22 · Gemeinsame späte Randimpulse
+
+Bei gleichem Sendervorlauf und vier gleichen frühen Randimpulsen unterscheidet Uhr 21 alle drei Quellen für jedes der sechs Paare vorgegebener später Impulse. Stimmen drei späte Impulse überein, ist im zertifizierten Gebiet auch die Quelle dieselbe.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N22_Gemeinsame_spaete_Randimpulse.pdf) · [Fallregister (TSV)](n22_gemeinsame_spaete_randimpulse_v0_1/Fallregister.tsv) · [Offline-Reproduktion](n22_gemeinsame_spaete_randimpulse_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N22_Gemeinsame_spaete_Randimpulse_Pruefpaket.zip)
+
+## N22 · Gemeinsame Zukunftsrandwerte
+
+Bei gleichem Sendervorlauf und denselben vier frühen Randimpulsen lässt sich jedes der 21 Randwertpaare für alle drei Quellen auf die Werte der Nullquelle festlegen. Im zertifizierten Gebiet unterscheiden sich zwei verschiedene Quellen in mindestens fünf der sieben Zukunftsrandwerte. Zwischen benachbarten Quellen verschiebt sich mindestens eine der drei Zukunftsuhren um mehr als 4,276 · 10⁻⁶ lokale Uhreinheiten.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N22_Gemeinsame_Zukunftsrandwerte.pdf) · [Paarregister (TSV)](n22_gemeinsame_zukunftsrandwerte_v0_1/Paarregister.tsv) · [Dreierregister (TSV)](n22_gemeinsame_zukunftsrandwerte_v0_1/Dreierregister.tsv) · [Offline-Reproduktion](n22_gemeinsame_zukunftsrandwerte_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N22_Gemeinsame_Zukunftsrandwerte_Pruefpaket.zip)
+
+## N22 · Gleicher Sendervorlauf und gleiche frühe Randimpulse
+
+Auf der Anbindung 216141/229383/0/+ unterscheidet Uhr 21 die drei Quellenwerte auch bei exakt gleichen Uhren und Staubgewichten aller vier Sendervorgänger und gleichen frühen Randimpulsen G₀ bis G₃. Die stationären Lösungen bestimmen für jede Quelle zwei Zukunftsuhren und drei Zukunftsgewichte mit. Ob die Quelle bei unabhängig festgelegten Zukunftsranddaten umgeschaltet werden kann, bleibt offen.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N22_Gleicher_Sendervorlauf_und_Randimpulse.pdf) · [Versuchsregister (TSV)](n22_gleicher_sendervorlauf_und_randimpulse_v0_1/Versuchsregister.tsv) · [Offline-Reproduktion](n22_gleicher_sendervorlauf_und_randimpulse_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N22_Gleicher_Sendervorlauf_und_Randimpulse_Pruefpaket.zip)
+
+## N22 · Quellenauslese am gemeinsamen Nachfolger
+
+Auf der Anbindung 216141/229383/0/+ unterscheidet Uhr 21 bei drei verschwindenden Nachimpulsen die drei stationären Quellenpräparationen für jede Drift zwischen −10⁻⁶ und +10⁻⁶. Die drei materiellen Vorgänger des Senders stimmen in Uhr und Gewicht überein. Die leere Uhr 15 im Sendervorlauf unterscheidet die Präparationen ebenfalls. Ein Sendeversuch mit identischem vollständigem Vorlauf bleibt offen.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N22_Quellenauslese_am_gemeinsamen_Nachfolger.pdf) · [Driftregister (TSV)](n22_quellenauslese_am_gemeinsamen_nachfolger_v0_1/Driftregister.tsv) · [Offline-Reproduktion](n22_quellenauslese_am_gemeinsamen_nachfolger_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N22_Quellenauslese_am_gemeinsamen_Nachfolger_Pruefpaket.zip)
+
+## N22 · Randpräparation und Schranken für das stationäre Uhrenfenster
+
+Die gemeinsam präparierten Randuhren schliessen den letzten offenen Fall bei der Halbbreite 27/1024. Bei 55/2048 sind alle 1 342 Fälle mit gemeinsamem Nachfolger auf den drei Referenzordnungen neu geprüft und ausgeschlossen. Für das Infimum der benötigten Halbbreite gilt 0,02685546875 ≤ h* ≤ 0,02687714. Die obere Schranke folgt aus einer zertifizierten stationären Lösung. Der physische Arealradius bleibt offen. Die 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N22_Randpraeparation_und_Fensterschranke.pdf) · [Fallregister (TSV)](n22_randpraeparation_und_fensterschranke_v0_1/Fallregister_55_2048.tsv) · [Offline-Reproduktion](n22_randpraeparation_und_fensterschranke_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N22_Randpraeparation_und_Fensterschranke_Pruefpaket.zip)
+
+## N22 · Gemeinsamer Nachfolger und Messfenster
+
+Für die drei N21-Referenzordnungen wurden alle 671 Anbindungen mit Ereignis 21 in der gemeinsamen Zukunft der Messpunkte geprüft. Bei beiden Gewichtsvorgaben ist im ursprünglichen Fenster [31/64, 33/64] ein stationäres Messpaar ausgeschlossen. In einer zertifizierten Lösung der Referenz 216141 liegt Uhr 20 im Fenster und Uhr 19 knapp darüber. Bei der erweiterten Halbbreite 27/1024 blieb in dieser ersten Prüfung einer der 1 342 Fälle offen. Der physische Arealradius ist offen. Die 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N22_Gemeinsamer_Nachfolger_und_Messfenster.pdf) · [Fallregister (TSV)](n22_gemeinsamer_nachfolger_und_messfenster_v0_1/Fallregister.tsv) · [Fenstervergleich](n22_gemeinsamer_nachfolger_und_messfenster_v0_1/Fenstervergleich.tsv) · [Offline-Reproduktion](n22_gemeinsamer_nachfolger_und_messfenster_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N22_Gemeinsamer_Nachfolger_und_Messfenster_Pruefpaket.zip)
+
+## N22 · Eigenständige Anbindung von Ereignis 21
+
+Bei drei N21-Referenzordnungen mit bekannter stationärer Lösung ihrer seriellen Erweiterung darf Ereignis 21 eigene Vorgänger und Nachfolger unter den alten Ereignissen haben. Für alle 482 zusätzlichen Anbindungen ist bei leerem und bei positivem Gewicht ausgeschlossen, dass beide Messuhren im Fenster [31/64, 33/64] stationär sind. Das sind 964 neue Fälle. Der physische Arealradius bleibt offen. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N22_Eigenstaendige_Anbindung.pdf) · [Fallregister (TSV)](n22_eigenstaendige_anbindung_v0_1/Fallregister.tsv) · [Offline-Reproduktion](n22_eigenstaendige_anbindung_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_N22_Eigenstaendige_Anbindung_Pruefpaket.zip)
+
+## N22 · Abschluss der seriellen Messfamilie
+
+In allen 1 624 568 Kombinationen aus Anbindung, Lage und Gewicht ist ein stationäres Messpaar im gemeinsamen Fenster [31/64, 33/64] ausgeschlossen. Die Aussage gilt für die feste N19-Basis, die beiden seriellen Anbindungen und die geprüfte Randfamilie. Der physische Arealradius bleibt offen. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+Der Nachfolgertest schloss die letzten 40 Fälle mit positivem Nachfolger aus. Im Anschluss wurden die 21 verbliebenen Vorgängerfälle entschieden, darunter fünf Anbindungen mit direktem Vergleich zwischen leerem und positivem Gewicht. Bei ID 216141 ist eine stationäre Lösung aller 25 freien Feldgleichungen zertifiziert. In dieser Lösung liegt nur die Vorgängeruhr im Fenster.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N22_Abschluss_der_seriellen_Messfamilie.pdf) · [Vorgängerfälle im Vergleich](n22_abschluss_der_seriellen_messfamilie_v0_1/Vorgaengervergleich.tsv) · [Reproduktion](n22_abschluss_der_seriellen_messfamilie_v0_1/README.md) · [Abschluss-Prüfpaket (ZIP)](packages/CST_DUST_N22_Abschluss_der_seriellen_Messfamilie_Pruefpaket.zip)
+
+[Nachfolgerbericht (PDF)](reports/CST_DUST_N22_Ausschluss_der_Nachfolger.pdf) · [21 damals offene Fälle](n22_ausschluss_der_nachfolger_v0_1/Offene_Faelle.tsv) · [Nachfolgerprüfung](n22_ausschluss_der_nachfolger_v0_1/README.md) · [Nachfolger-Prüfpaket (ZIP)](packages/CST_DUST_N22_Ausschluss_der_Nachfolger_Pruefpaket.zip)
+
+## N22 · Stationäre Lösungen im gemeinsamen Messfenster
+
+Für die Anbindungen 216427 und 217269 schliesst die Prüfung eine zweite stationäre Lösung mit beiden Messuhren im Fenster [31/64, 33/64] aus. Zehn weitere Anbindungen sind ebenfalls ausgeschlossen, darunter 337411 über den gesamten Bereich der positiven Gerätegewichte. Nach dieser Zwischenprüfung waren 61 von 1 624 568 Fällen offen. Der physische Arealradius ist offen. Alle 60 P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Kurzbericht (PDF)](reports/CST_DUST_N22_Stationaere_Zweige_im_Messfenster.pdf) · [61 offene Fälle (TSV)](n22_stationaere_zweige_im_messfenster_v0_1/Offene_Faelle.tsv) · [Gleichungen und Nachrechnung](n22_stationaere_zweige_im_messfenster_v0_1/README.md) · [Offline-Prüfpaket (ZIP)](packages/CST_DUST_N22_Stationaere_Zweige_im_Messfenster_Pruefpaket.zip)
+
+## Erstprüfung der N22-Staubrandmessung mit einem dritten Ereignis
+
+Der Versuch fügt ein Ereignis unmittelbar vor dem materiellen oder nach dem leeren Messpunkt ein und prüft jeweils leeres und positives Gewicht. Im Zeitfenster x = 1/2 ± 1/64 sind 1 624 495 von 1 624 568 Fällen ausgeschlossen. Offen bleiben 6 mit leerem Vorgänger, 15 mit positivem Vorgänger und 52 mit positivem Nachfolger. Für zwei Anbindungen mit positivem Nachfolger liegen zertifizierte stationäre Lösungen ausserhalb des Fensters. Der Arealradius bleibt offen. Alle 60 physischen P3-Checkpoints stehen auf `NOT_RUN`.
+
+[Forschungsbericht (PDF)](reports/CST_DUST_N22_Ein_drittes_Ereignis_fuer_die_Staubrandmessung.pdf) · [73 offene Fälle](n22_ein_drittes_ereignis_fuer_die_staubrandmessung_v0_1/Offene_Faelle.tsv) · [Vollständiges Register (TSV.GZ)](n22_ein_drittes_ereignis_fuer_die_staubrandmessung_v0_1/Register.tsv.gz) · [Methode und Nachrechnung](n22_ein_drittes_ereignis_fuer_die_staubrandmessung_v0_1/README.md) · [Offline-Prüfpaket](packages/CST_DUST_N22_Ein_drittes_Ereignis_fuer_die_Staubrandmessung_Pruefpaket.zip)
+
+## N21-Messpaar zur halben Modellzeit
+
+Für die feste N19-Ordnung gibt es 406 142 Anbindungen eines neuen positiven und eines neuen leeren Ereignisses, die kausal unvergleichbar sind und gemeinsame alte positive Anker haben. 42 716 Anordnungen erreichen die Feldprüfung. Unter den übernommenen Rand- und Gerätebedingungen scheiden im Fenster x = 1/2 ± 1/64 alle aus. Die alten Innenfelder dürfen variieren. Der Arealradius bleibt offen, alle 60 physischen P3-Checkpoints stehen auf `NOT_RUN`.
+
+[Forschungsbericht (PDF)](reports/CST_DUST_N21_Vollstaendige_Pruefung_des_Messpaars.pdf) · [Vollständiges Fallregister](n21_vollstaendige_pruefung_des_messpaars_v0_1/Register.tsv) · [Methode und Nachrechnung](n21_vollstaendige_pruefung_des_messpaars_v0_1/README.md) · [Offline-Prüfpaket](packages/CST_DUST_N21_Vollstaendige_Pruefung_des_Messpaars_Pruefpaket.zip)
+
+### Vorstudie mit versetzten Ankern auf N20 und N21
+
+Die Vorstudie prüft 570 N20-Anbindungen mit einem neuen leeren Ereignis sowie die vier N21-Anbindungen zwischen den äusseren Ankern 12 und 14. Sie leitet die Vorbedingungen für die anschliessende vollständige N21-Rechnung her.
+
+[Forschungsbericht (PDF)](reports/CST_DUST_Versetzte_Anker_N20_und_N21.pdf) · [Herleitung](versetzte_anker_n20_und_n21_v0_1/README.md) · [Offline-Prüfpaket](packages/CST_DUST_Versetzte_Anker_N20_und_N21_Pruefpaket.zip)
+
+## Gemeinsame Stationarität auf den vier N21-Ordnungen
+
+Bei den veröffentlichten N19-Randdaten und Gerätekopplungen besitzt keine der vier Anbindungen zwischen Sender 16 und Empfänger 18 im Zielfenster x = 1/2 ± 1/64 eine stationäre Lösung. Alle freien Innenfelder dürfen variieren. In zwei Fällen scheitert die Dichtegleichung am neuen positiven Ereignis, in zwei Fällen am Empfänger. Das physische P3-Register steht bei 60 Einträgen auf `NOT_RUN`.
+
+[Forschungsbericht (PDF)](reports/CST_DUST_N21_Gemeinsame_Stationaritaet_im_Zielfenster.pdf) · [Herleitung und Nachrechnung](n21_gemeinsame_stationaritaet_im_zielfenster_v0_1/README.md) · [Offline-Prüfpaket](packages/CST_DUST_N21_Gemeinsame_Stationaritaet_im_Zielfenster_Pruefpaket.zip)
+
+## Schalenfläche im Zeitfenster und Verfeinerung von N19
+
+Zeitlich gemittelte Eigenvolumina und radiale Eigendicken begrenzen den Arealradius bei beiden klassischen Kontrollmassen auf höchstens 2,04 % relativen Fehler. Im N19-Fenster um die halbe Modellzeit liegen nur die Ereignisse 16 und 18. Für ein zusätzliches positives Ereignis zwischen diesen Ankern scheitern beide möglichen Vergangenheiten an der Dichtegleichung, wenn die Felder der bisherigen Lösung übernommen werden. Die anschliessende N21-Studie prüft die gemeinsame Stationarität bei frei variierenden Innenfeldern. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Forschungsbericht (PDF)](reports/CST_DUST_Zeitblock_Schalenflaeche_und_N19_Verfeinerung.pdf) · [Herleitung und Nachrechnung](zeitblock_schalenflaeche_und_n19_verfeinerung_v0_1/README.md) · [Offline-Prüfpaket](packages/CST_DUST_Zeitblock_Schalenflaeche_und_N19_Verfeinerung_Pruefpaket.zip)
+
+## Leitartikel zum Arealradius des Staubballs
+
+Der Leitartikel beweist die scharfe relative Fehlerschranke 7/92 für das kinematische N15-Paar. Im frühen Zwei-Massen-Piloten liegen beide aus Schalendaten bestimmten klassischen Radiusintervalle im jeweiligen 5-%-Zielband. Im geprüften N19-Zweig schliesst die Kausalordnung ein direktes materielles Dreiecksnetz zur Zielzeit aus. Die acht physischen Radiuswerte an diesem Schnitt sind offen. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Leitartikel (PDF)](reports/CST_DUST_Leitartikel_Arealradius_v0_1.pdf) · [Editierbares Manuskript](leitartikel_arealradius_und_zwei_massen_pilot_v0_1/Leitartikel.md) · [Prüfung und Reproduktion](leitartikel_arealradius_und_zwei_massen_pilot_v0_1/README.md) · [Offline-Prüfpaket](packages/CST_DUST_Leitartikel_und_Zwei_Massen_Pilot_v0_1.zip) · [Ursprüngliches Exposé (PDF)](reports/CST_DUST_Flagship_Expose_und_Forschungsprioritaet.pdf)
+
+## Driftfenster und Voruhreneichung auf N19
+
+Auf dem geprüften Viertelhintergrund schützt die Gegenprüfung mit aktuellen Voruhren 15 und 17 jede freigegebene Quellenentscheidung für alle reellen Hintergrundverschiebungen zwischen −10⁻⁶ und +10⁻⁶ und normierte Nachimpulse bis 112. Bei einem Voruhrenraster von 10⁻¹² genügt für die ungestörte fünfte Präparation ein unabhängig belegter Offset von höchstens 4,6·10⁻¹³ je Uhr. Stehen die Voruhranzeigen still, kann der Leser bei ausgeschalteter Quelle einen Puls melden. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Studie und Eichgrenzen](n19_driftfenster_und_voruhreneichung_v0_1/README.md) · [Offline-Prüfpaket](packages/CST_DUST_N19_Driftfenster_und_Voruhreneichung_Pruefpaket.zip)
+
+## Fünfter Takt und verdeckter Pulstest auf N19
+
+Nach den drei früheren Modellkontrollen beträgt der kleinste garantierte Fehler der Nullreferenz für den fünften Takt zwölf Rasterschritte. Eine vierte Nullablesung mit einem Schritt Unsicherheit senkt ihn auf sechs. Damit liegt er unter dem Budget von elf Schritten. Der Leser erkannte die Nullquelle sowie beide Pulsrichtungen in drei verdeckten Modellfällen.
+
+[Studie und Reproduktion](n19_fuenfter_takt_und_verdeckter_pulstest_v0_1/README.md) · [Offline-Prüfpaket](packages/CST_DUST_N19_Fuenfter_Takt_und_verdeckter_Pulstest.zip)
+
+## Kausale Nulluhr und Kontrollläufe auf N19
+
+Zwei stationäre Nullzustände haben am Sender denselben Vorlauf. Ihre Empfangsuhren liegen dennoch eine Million Rasterschritte auseinander. Drei frühere Läufe mit ausgeschalteter Quelle erlauben eine Eichung am angeschlossenen Gerät, wenn die Drift bis zur Pulswahl unabhängig begrenzt ist. Im Modell lag die zurückgehaltene vierte Nullablesung zwei Schritte vom vorhergesagten Wert entfernt. Ein unabhängiger Vergleich mit den Knotenuhren 15 und 17 deckte einen nachträglichen Hintergrundsprung auf.
+
+Bei normierten Nachimpulsen bis 112 erkennt der Leser die Nullquelle und beide Pulsrichtungen in allen 192 Modellfamilien mit bis zu elf Schritten Referenzfehler. Bei exakt bekannter Nullziffer reicht die Regel bis zur ganzzahligen Grenze 117. Bei 118 führt ein konkretes Gegenbeispiel für jede Pulsrichtung zur selben Vorzeichenziffer null. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Studie, Herleitung und Ergebnisse](n19_kausale_nulluhr_und_kontrolllaeufe_v0_1/README.md) · [Offline-Prüfpaket](packages/CST_DUST_N19_Kausale_Nulluhr_und_Kontrolllaeufe_Pruefpaket.zip)
+
+## Speicherkollision und Empfangsbit auf N19
+
+Ein negativer Puls und eine ausgeschaltete Quelle hinterlassen auf demselben Viertelhintergrund exakt dieselben sieben Ziffern am Speicherort 7. Ein zusätzliches Bit aus der Empfangsuhr an 18 genügt bei unabhängig geeichter Nulluhr, um die drei Quellen in allen 144 geprüften Modellfamilien für normierte Nachimpulse bis zum Betrag 96 zu unterscheiden. Für die speziell präparierte Verteilung aus 729 Zuständen reichen die vorhandenen Ziffern mit der passenden Referenz bereits aus.
+
+Die Studie enthält die beiden Kollisionszustände, den ausführbaren Leser und die vollständige Offline-Prüfung. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Studie, Herleitung und Ergebnisse](n19_speicherkollision_und_kausales_empfangsbit_v0_1/README.md) · [Offline-Prüfpaket](packages/CST_DUST_N19_Speicherkollision_und_kausales_Empfangsbit_Pruefpaket.zip)
+
+## Nullreferenz, Drift und Impulstest auf N19
+
+Wird die Anfangsanzeige derselben Spur und desselben Versuchs gespeichert, verschwinden im Modell alle acht bekannten Fehlpulse durch Ortsverschiebung. Für die untersuchte Verteilung aus 729 Zuständen ist die Quellwahl bei κ=1 in allen 72 Familien fehlerfrei. Bei κ=10⁻¹¹ bleibt durch seltene Anfangsimpulse eine Fehlerwahrscheinlichkeit von 0,00271 % bis 0,00814 %. Eine synthetische Gegenprobe zeigt ausserdem, wie quadratische Drift eine Vierpunkt-Eichung auf die falsche Seite der Wirkungsschwelle verschiebt. Die Eichung mit acht Messungen schliesst den vorgegebenen Wert ein.
+
+Das Paket enthält die vollständige Auswertung, die Eichsoftware und einen Test des Impulses nach der Ortsaufnahme. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Studie, Herleitung und Ergebnisse](n19_nullreferenz_drift_und_impulstest_v0_1/README.md) · [Offline-Prüfpaket](packages/CST_DUST_N19_Nullreferenz_Drift_und_Impulstest_Pruefpaket.zip)
+
+## Impulseichung und Verteilungsprüfung auf N19
+
+Im Referenzhintergrund kann eine Präparation mit exakt derselben Kovarianz wie der Gaußzustand aus PR #391 bei ausgeschalteter Quelle an 18 und 7 einen Puls vortäuschen. Für den ausgewählten gemeinsamen Gaußzustand benötigt ein kanonischer Quantenzeiger eine Wirkungsskala von mindestens rund 2 373 J·s. Das Paket enthält eine unabhängige Impulseichung sowie einen klassischen Verteilungstest mit zufällig gewählter Messeinstellung. Unter den geprüften Modell- und Stichprobenannahmen genügen 119 unabhängige Dreierpräparationen ohne Auffälligkeit für eine gemeinsame Auslesezuverlässigkeit von mindestens 95 % bei einseitig 95 % Konfidenz. Die vorliegenden Rohdaten sind synthetisch. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Studie, Herleitung und Ergebnisse](n19_impulseichung_und_verteilungspruefung_v0_1/README.md) · [Offline-Prüfpaket](packages/CST_DUST_N19_Impulseichung_und_Verteilungspruefung_Pruefpaket.zip)
+
+## Gemeinsame Speicherpräparation auf N19
+
+Eine vor der Pulswahl festgelegte klassische Verteilung von Position und kanonischem Impuls genügt für die zwölf geprüften Hintergründe, beide Geräteträgheiten und beide Transportregeln. Bei der angegebenen Gaußpräparation und einer Rundungsschrittweite von 2·10⁻¹² Modelluhreinheiten beträgt die gemeinsame Wahrscheinlichkeit für richtige Auslese an 18 und 7 mindestens 99,999995 % je Familie. Ein 33-Bit-Gegenbeispiel liefert für Nullpuls und negativen Puls an beiden Orten exakt dieselben Anzeigen. Die unabhängige physische Impulskalibrierung ist offen. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Studie, Herleitung und Ergebnisse](n19_gemeinsame_speicherpraeparation_und_auslese_v0_1/README.md) · [Offline-Prüfpaket](packages/CST_DUST_N19_Gemeinsame_Speicherpraeparation_und_Auslese_Pruefpaket.zip)
+
+## Quellenauslese und materieller Speicher auf N19
+
+Für die drei festgelegten Dichtequellen erkennt der passive Empfänger 18 im stationären N19-Modell die Pulswahl aus seiner eigenen Uhr und zwei früheren Leeruhren. Für den Vergleich der Stromänderungen aus zwei Läufen werden zusätzlich vier Staubgewichte benötigt. Diese Daten kommen erst bei Ereignis 7 zusammen. Die unabhängige Normierung bringt alle 144 untersuchten Paarungen in die publizierte Polungsschranke.
+
+Drei vollständige Lösungen mit unterschiedlichen Quellen haben im Empfängerkegel dieselben Uhren und Gewichte an sämtlichen positiven Staubereignissen. In einer erweiterten Wirkung erfassen zwei Gerätespuren die nötigen Uhrdifferenzen auf unmittelbaren Kausalverbindungen. Bei zwölf Hintergründen mit je drei Quellen bleibt die Pulswahl unter den geprüften Last- und Ablesefehlern sowohl bei 18 als auch aus dem gespeicherten Datensatz bei 7 eindeutig. Die gemeinsame physische Präparation mit der benötigten Auflösung und Impulsstreuung ist offen. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+| Untersuchung | Herleitung und Daten | Offline-Prüfpaket |
+|---|---|---|
+| Paarungskontrolle und Quellenauslese | [Studie](n19_paarungskontrolle_und_quellenauslese_v0_1/README.md) | [ZIP](packages/CST_DUST_N19_Paarungskontrolle_und_Quellenauslese_Pruefpaket.zip) |
+| Materielle Leeruhrauslese und Speicher | [Studie](n19_materielle_leeruhrauslese_und_speicher_v0_1/README.md) | [ZIP](packages/CST_DUST_N19_Materielle_Leeruhrauslese_und_Speicher_Pruefpaket.zip) |
+
+## Sendeschnitt, Stromvorhersage und Amplitudeneichung auf N19
+
+Die drei Studien verfolgen den Strom vom leeren Vorläufer zum positiven Sender. Die erste zerlegt die Staubwirkung an allen 121 kausal abgeschlossenen Teilmengen. Die zweite zeigt, dass die positiven Daten im Sendervorlauf den Wert der leeren Uhr nicht eindeutig bestimmen. Die dritte prüft, welche Eichung für die absolute Stromänderung und für den Vergleich entgegengesetzter Pulse erforderlich ist.
+
+Bei identischem Sendervorlauf und gleichen Anfangsimpulsen G₀ und G₁ können die absoluten Antworten auf denselben Puls fast um den Faktor drei auseinanderliegen. Für die beiden geprüften Quellen J_w=±10⁻⁶ genügt eine Vorbereitung des ungepulsten Stroms auf ±3,1 % um 1/8 für weniger als 4,94 % Fehler der vorhergesagten Modellstromänderung. Bei entgegengesetzten Pulsen am selben ungepulsten Ausgangszustand weichen die Beträge über die geprüften Fenster um weniger als 0,095 % voneinander ab. Eine physische Realisierung der Präparation bleibt offen. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+| Untersuchung | Herleitung und Daten | Offline-Prüfpaket |
+|---|---|---|
+| Kausaler Sendeschnitt und Leeruhrströme | [Studie](n19_kausaler_sendeschnitt_und_leeruhrstroeme_v0_1/README.md) | [ZIP](packages/CST_DUST_N19_Kausaler_Sendeschnitt_und_Leeruhrstroeme_Pruefpaket.zip) |
+| Leeruhrpräparation und Stromvorhersage | [Studie](n19_leeruhrpraeparation_und_stromvorhersage_v0_1/README.md) | [ZIP](packages/CST_DUST_N19_Leeruhrpraeparation_und_Stromvorhersage_Pruefpaket.zip) |
+| Amplitudeneichung und Polungsvergleich | [Studie](n19_amplitudeneichung_und_polungsvergleich_v0_1/README.md) | [ZIP](packages/CST_DUST_N19_Amplitudeneichung_und_Polungsvergleich_Pruefpaket.zip) |
+
+## Früher Uhrimpuls und Impulsspeicher auf N19
+
+Zwei stationäre Staubzustände ohne Sendepuls stimmen im kausalen Vorlauf des Senders und in der Summe der Anfangsimpulse überein. Bei freien Zukunftsgewichten unterscheiden sich ihre frühesten Uhrimpulse G₀ am nominalen Hintergrund um rund 0,00149394. Bei festem Zukunftskragen lässt sich G₀ in einem gemischten Randwertproblem lokal unabhängig von der Summe vorgeben.
+
+Ein zusätzliches klassisches Gerät kann einen vorbereiteten Impuls vor dem Sender aufzeichnen. Bei gleicher Anzeige und zwei entgegengesetzten Senderquellen ändert sich die früheste Staubuhr gegenüber dem Nullarm um jeweils mehr als 9,49·10⁻⁸ im Betrag. Die Eichwerte stammen aus der vollständigen Referenzlösung. Eine gerichtete Pulsübertragung und die physische P3-Messung bleiben offen. Alle 60 Prüfpunkte stehen auf `NOT_RUN`.
+
+| Untersuchung | Herleitung und Daten | Offline-Prüfpaket |
+|---|---|---|
+| Früher Uhrimpuls und gemischte Randpräparation | [Studie](n19_frueher_uhrimpuls_und_gemischte_randpraeparation_v0_1/README.md) | [ZIP](packages/CST_DUST_N19_Frueher_Uhrimpuls_und_gemischte_Randpraeparation_Pruefpaket.zip) |
+| Materieller Impulsspeicher vor dem Sender | [Studie](n19_materieller_impulsspeicher_vor_dem_sender_v0_1/README.md) | [ZIP](packages/CST_DUST_N19_Materieller_Impulsspeicher_vor_dem_Sender_Pruefpaket.zip) |
+
+## Staubantwort und Detektor auf N19
+
+Bei der nativen Staubwirkung bleiben Uhr und Dichte eines passiven Empfängers auf dem geprüften Zweig unverändert, wenn die Feldänderung auf den Sender und dessen kausale Zukunft beschränkt ist und die vier frühen Uhrimpulse einzeln gleich bleiben. Das gilt auch bei freien Zukunftsranddaten. Die Impulssumme allein lässt eine kleine Empfängerantwort bei veränderten frühen Einzelimpulsen zu. In den beiden geprüften Zeitfenstern genügen die Impulssumme und der Einzelimpuls am frühesten Randereignis, um diese Möglichkeit auszuschliessen.
+
+Das erweiterte Detektormodell führt eigene Speicher und einen internen Bewegungsschritt ein. Bei λ=1 steigt die Wahrscheinlichkeit für das vorab festgelegte linke Zeigerband von 45,16 % auf 50,00 %. Ein erst nach dem Empfang ausgelöster Puls lässt die Zeigerverteilung unverändert. Die physische Pulsaufzeichnung und die Lichtlaufzeitmessung bleiben offen. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+| Untersuchung | Herleitung und Daten | Offline-Prüfpaket |
+|---|---|---|
+| Endpunktsonden und gespeicherte Pulsantwort | [Detektorstudie](n19_sender_detektor_und_gespeicherte_pulsantwort_v0_1/README.md) | [ZIP](packages/CST_DUST_N19_Sender_Detektor_und_gespeicherte_Pulsantwort_Pruefpaket.zip) |
+| Native Staubantwort und frühe Uhrimpulse | [Staubstudie](n19_staubantwort_und_anfangsimpulse_v0_1/README.md) | [ZIP](packages/CST_DUST_N19_Staubantwort_und_Anfangsimpulse_Pruefpaket.zip) |
+
+## Sendepuls auf der N19-Ordnung
+
+Auf der festgehaltenen N19-Ordnung ergibt ein skalarer Einheitspuls im stationären masselosen Wirkungsansatz am Empfänger den Wert 1/5. Bei vertauschten Rollen reagiert der frühere Sender ebenfalls mit 1/5. Zwei innere Gleichungen schliessen eine rein vorwärts gerichtete Lösung für diese lokale Quelle auch bei frei wählbaren künftigen Skalar-Randwerten aus.
+
+Mit dem retardierten Benincasa-Dowker-Operator als zusätzlichem Testgesetz beträgt die Antwort in den gewählten Einheiten vorwärts −1 und rückwärts 0. Staubuhr und Dichte am Empfänger bleiben auf dem festgehaltenen Zweig gleich. Für eine Lichtlaufzeitmessung fehlt die materielle Aufzeichnung des Pulses. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`. [Herleitung und Rechenweg](n19_sendepuls_und_kausale_empfangsantwort_v0_1/README.md) · [Offline-Prüfpaket](packages/CST_DUST_N19_Sendepuls_und_kausale_Empfangsantwort_Pruefpaket.zip)
+
+## Sende- und Empfangsmarke auf einer N19-Ordnung
+
+Auf der gemischten N17-Ordnung ergibt ein auf den Sendeschnitt abgestimmtes Zukunftsrandgewicht eine stationäre positive Marke bei normierter Staubzeit x = 1/2. Alle 20 geprüften N18-Vergangenheiten eines einzelnen zusätzlichen positiven Empfängers verfehlen das Empfangsfenster.
+
+Bei N19 scheiden alle 3 816 geprüften Vergangenheitskegel mit zusätzlichem positivem Vorläufer aus. Mit leerem Vorläufer und den bisherigen Randgewichten liefert keine der 8 165 untersuchten Anbindungen beide Marken. Nach Anpassung zweier Randgewichte an die Zielzeiten belegt eine Vorwärtsrechnung mit festen, gerundeten Werten eine lokal eindeutige stationäre Lösung. Der Sender bei x ≈ 0,500000 und der Empfänger bei x ≈ 0,500268 sind durch einen unmittelbaren Kausallink verbunden. Die physische Radiusmessung bleibt offen. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+| Untersuchung | Herleitung und Daten | Offline-Prüfpaket |
+|---|---|---|
+| N17-Vakuumrand, Sendemarke und N18-Empfangstest | [Vorstudie](vakuumrand_sendemarke_und_empfangstest_v0_1/README.md) | [ZIP](packages/CST_DUST_Vakuumrand_Sendemarke_und_Empfangstest_Pruefpaket.zip) |
+| Gemeinsames stationäres Sende- und Empfangspaar bei N19 | [N19-Studie](n19_stationaeres_sende_und_empfangspaar_v0_1/README.md) | [ZIP](packages/CST_DUST_N19_Stationaeres_Sende_und_Empfangspaar_Pruefpaket.zip) |
+
+## Materialmarker im Echo-Zeitfenster
+
+Auf dem N15-Ausgangszweig 1767356 erreicht bei genau zwei neuen positiven Vorfahren keiner von 158 018 Vergangenheitskegeln das Messband `0,4995 ≤ T/T_end ≤ 0,5005`. In einer gemischten N17-Ordnung mit einem leeren Vorfahren existiert eine stationäre Lösung bei `T/T_end = 11/23`. Sie dient als Positivkontrolle. Bei festgehaltener gemeinsamer alter Vergangenheit {0,1,2} wurden alle 193 Anbindungen der gemischten Familie geprüft. Keine liefert im Messband einen stationären positiven Marker. Mit den festen Kragen ergibt ein vollständig geleertes Inneres an Ereignis 14 den Uhrgradienten −1/64.
+
+Im klassischen Kontrollfall mit M=1 liefern Schalenvolumen und Radar am mittleren Schnitt eine Radiusklammer von [8,9813969; 9,3268589], vereinbar mit den früheren Echo-Zeitfenstern. Die unabhängige physische Masseneichung und die diskrete Schalenmessung bleiben offen. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+| Untersuchung | Herleitung und Daten | Offline-Prüfpaket |
+|---|---|---|
+| Zwei positive Vorfahren und stationäre N17-Positivkontrolle bei 11/23 | [Erste Studie](zwei_positive_vorfahren_und_freie_vakuumuhr_v0_1/README.md) | [ZIP](packages/CST_DUST_Zwei_positive_Vorfahren_und_freie_Vakuumuhr_Pruefpaket.zip) |
+| Kopplung an alte Materie, Schnittstrom und Schalenmessung | [Zweite Studie](n17_materiekopplung_strom_und_schalen_v0_1/README.md) | [ZIP](packages/CST_DUST_N17_Materiekopplung_Strom_und_Schalen_Pruefpaket.zip) |
+
+## Arealradius aus mehreren Echo-Zeitfenstern
+
+In den klassischen LTB-Kontrollen mit M=1/4, 1 und 4 klammern 501 synthetische Zeitfenster pro Masse die Lichtlaufzeit desselben früh kalibrierten Sondenpaars ein. Bei M=1 ergibt sich für den Radius der Stützfläche eine Schätzung von 9,14839 bei einer Referenz von 9,14826. Über alle drei Kontrollen beträgt die garantierte relative Fehlergrenze höchstens 1,969 %. Die Rechnung setzt den exakten Anfangsradius und die angegebenen Uhr- und Ausbreitungsgrenzen voraus. Die 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+| Untersuchung | Rechenweg und Ergebnisse | Offline-Paket |
+|---|---|---|
+| Etappe 2a · Spektrum der Kugelkappe, Invertierbarkeit im Winkelband und erforderliche Sondenzahl | [Spektrale Echo-Prüfung](spektral_echo_und_winkelband_v0_1/README.md) | [ZIP](packages/CST_DUST_Etappe_2a_Spektral_Echo_Pruefpaket.zip) |
+| Etappe 2b · Rekonstruktion des Arealradius aus der Lichtlaufzeit | [Mehrfenster-Versuch](mehrfenster_echo_radius_v0_1/README.md) | [ZIP](packages/CST_DUST_Mehrfenster_Echo_Radius_Pruefpaket.zip) |
+
+## Materialmarker aus Lichtechos
+
+In drei klassischen Einstein-Staub-Kontrollen mit geeichter Anfangslänge bestimmen die 21 Paar-Echos von sieben mitbewegten Sonden ein Markerpaar und seine Senderichtung. Alle 5 040 Umbenennungen je Masse erhalten die Auswahl. Beim späteren Signal ist die Verbindung für M=1/4 ausgeschlossen, für M=4 gesichert und für M=1 offen.
+
+Auf dem geprüften positiven N15-Zweig verfehlt bei allen 1 656 zulässigen Vergangenheiten mit einem früheren neuen positiven Vorfahren jede mögliche Uhrwurzel das Messzeitband. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`. [Studie und Rechenweg](materialmarker_aus_echos_und_vorlaeufertest_v0_1/README.md) · [Prüfpaket (ZIP)](packages/CST_DUST_Zwei_Materialmarker_aus_Echos_und_Vorlaeufertest.zip)
+
+## Nicht-radiale Kausalabfrage
+
+Die erste Studie prüft die Wirkungsphasen der N16- und N17-Kandidaten und konstruiert eine winkelaufgelöste Abfrage für das kinematische Radienpaar 8,5 und 9,9. Die zweite Studie testet dieselbe Abfrage blind an 120 neuen Geometrien. Bei den festgelegten Uhr- und Winkelfehlern sind alle 60 Fälle in den beiden äusseren Radiusbereichen eindeutig. Von den übrigen 60 bleiben 31 offen. Für den positiven N15-Zweig fehlen die benötigten Grenzereignisse. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+| Studie | Quelltext und Ergebnisse | Offline-Paket |
+|---|---|---|
+| Phasensumme über 54 N16- und 131 N17-Kandidaten | [Studie und unabhängige Gegenrechnung](ensemblemittel_und_nichtradiale_kausalabfrage_v0_1/README.md) | [ZIP](packages/CST_DUST_Ensemblemittel_und_nichtradiale_Kausalabfrage.zip) |
+| Blinde Winkelabfrage und Übertragung auf die klassische Staubkontrolle | [Studie, Blindurteile und Fehlergrenzen](blindtest_der_nichtradialen_kausalabfrage_v0_1/README.md) | [ZIP](packages/CST_DUST_Blindtest_der_nichtradialen_Kausalabfrage.zip) |
+
+## Schalenvolumen und Seitenfluss
+
+Auf dem positiven N15-Zweig vom Typ 1767356 wurden 182 zweiseitig erreichbare Einfügungen einer Vakuumuhr geprüft. Keine erfüllt in den drei Uhrfenstern alle freien Gleichungen. Bei einem zusätzlichen früheren Materieereignis ergeben sich am mittleren Schnitt 11 943 N17-Ordnungen. Bei allen 131 Kandidaten, die die übrigen Bedingungen erfüllen, ist der Aussenuhrgradient von null getrennt.
+
+In der klassischen Einstein-Staub-Kontrolle enthalten alle 15 aus lokalen Volumina und Radarzeiten gewonnenen Intervalle den Kontrollradius. In zwölf Zeitabschnitten zählt der unabhängige Flusskanal an beiden mitbewegten Grenzmarken keine Übertritte. Die feste Kontrollfläche bei `R=6` registriert in jedem Abschnitt einströmenden Staub. Die physische CST-Oberfläche und die Masseneichung bleiben offen. Alle 60 P3-Prüfpunkte stehen auf `NOT_RUN`. [Studie und Rechenweg](schalenvolumen_und_seitenfluss_v0_1/README.md) · [Kurzbericht (PDF)](schalenvolumen_und_seitenfluss_v0_1/Kurzbericht.pdf) · [Offline-Prüfpaket (ZIP)](packages/CST_DUST_Schalenvolumen_und_Seitenfluss_auf_derselben_Historie_Pruefpaket.zip)
+
+## Bewegte Staubkante und Seitenfluss
+
+25. November 2026 · Zwei Studien prüfen auf demselben offenen Zeit-Raum-Gitter die Staubwirkung und ihren Strom. Die Ordnung ist vorgegeben. Eine intrinsische Oberfläche, deren Fläche und eine unabhängige physische Masseneichung bleiben offen. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+| Studie | Befund | Dateien |
+| --- | --- | --- |
+| [Innen und aussen auf derselben Historie](innen_und_aussen_auf_derselben_historie_v0_1/README.md) | Auf fünf Schnitten beträgt das Verhältnis von äusserer zu innerer Dichte rund 0,655 % bei 3 072 Stationsabständen. Auch aussen bleibt die Dichte positiv. | [Kurzbericht](innen_und_aussen_auf_derselben_historie_v0_1/Kurzbericht.pdf) · [Prüfpaket](packages/CST_DUST_Innen_und_Aussen_auf_derselben_Historie_Pruefpaket.zip) |
+| [Bewegte Staubkante und Seitenfluss](bewegte_staubkante_und_seitenfluss_v0_1/README.md) | Bei allen 701 Rückzugsfolgen mit der festgelegten Ruhephase verletzt eine scharfe Kante zum Vakuum die freie Uhrgleichung. Beim glatten Profil wandert die auf den Anfangswert fixierte Schwelle in 7 680 Ticks um 396 Stationen. | [Kurzbericht](bewegte_staubkante_und_seitenfluss_v0_1/Kurzbericht.pdf) · [Prüfpaket](packages/CST_DUST_Bewegte_Staubkante_und_Seitenfluss_Pruefpaket.zip) |
+
+## Strom und Vakuum im stationären N15-Katalog
+
+25. November 2026 · Unter den geprüften Randbedingungen (Randversatz 1/6, uniforme Zukunftsdichte 1/64, streng kausal geordnete Uhren und freie innere Uhrvariation) lässt keiner der 1 048 Typen ein stationäres inneres Ereignis zu, dessen Dichte und sämtliche einzelnen Kantenströme verschwinden. Die Prüfung umfasst 134 144 Belegungsmuster. Für die letzten beiden Muster bestätigen zwei rationale Rechnungen den Ausschluss in allen 136 Teilzellen. Auf Typ 1767356 machen gemischte Uhrpulse die gegenläufigen Ströme am Nullatom sichtbar. Ein räumlich gemitteltes Vakuum bleibt eine offene Frage. Die 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`. [Studie und Beweis](n15_strom_und_vakuum_im_katalog_v0_1/README.md) · [Kurzbericht als PDF](n15_strom_und_vakuum_im_katalog_v0_1/Kurzbericht.pdf) · [Offline-Prüfpaket](packages/CST_DUST_Strom_und_Vakuum_im_N15_Katalog_Pruefpaket.zip)
+
+## Materie, Vakuum und Masseneichung auf N15
+
+25. November 2026 · Auf Typ 1767356 gibt es bei gleichen äusseren Randdaten stationäre Belegungen mit einem oder zwei inneren Dichte-Nullatomen. An jedem leeren Ereignis kompensieren sich positive und negative Kantenströme. Für einen positiven Transport mit denselben Dichtemomenten braucht es mehr als das 4,8088- bzw. 4,7911-Fache der vorhandenen Eingangsladung. In der separaten Einstein-Staub-Kontrolle gelingt die Oberflächenauslese an allen 15 positiven Masse-Zeit-Kombinationen und die bei einer Masse geeichte Übertragung auf zwei weitere. Die physische CST-Masseneichung bleibt offen. Alle 60 P3-Prüfpunkte stehen auf `NOT_RUN`. [Bericht und Existenznachweise](n15_materie_vakuum_und_masseneichung_v0_1/README.md) · [Offline-Prüfpaket](packages/CST_DUST_Materie_Vakuum_und_Masseneichung_Pruefpaket.zip)
+
+## N15-Staubstrom und Stauboberfläche
+
+25. November 2026 · Vier aufeinander aufbauende Studien auf Typ 1767356. Die ersten beiden untersuchen die Wirkungsladung. Die beiden folgenden prüfen, welche geometrischen Messdaten den Oberflächenradius bestimmen.
+
+| Studie | Befund | Downloads |
+| --- | --- | --- |
+| [Kohärente Schnittladung](n15_kohaerente_schnittladung_v0_1/README.md) | Auf den 15 Schnitten weicht die kohärente Ladung bei voller Paketbreite um weniger als 1,11 × 10⁻⁹ relativ vom Eingang ab. | [PDF](n15_kohaerente_schnittladung_v0_1/Kurzbericht.pdf) · [ZIP](packages/CST_DUST_P3_Kohaerente_Schnittladung_N15_Pruefpaket.zip) |
+| [Positiver Staubstrom und Randuhren](n15_positive_stroeme_und_randuhren_v0_1/README.md) | Am stationären Mittelpunkt braucht ein positiver Transport mit denselben sieben Dichtemomenten mindestens das 5,150-Fache der Eingangsladung. | [PDF](n15_positive_stroeme_und_randuhren_v0_1/Kurzbericht.pdf) · [ZIP](packages/CST_DUST_P3_Positive_Stroeme_und_Randuhren_N15_Pruefpaket.zip) |
+| [Arealradius und Schalenauslese](n15_arealradius_und_schalenauslese_v0_1/README.md) | Zwei schrumpfende Kontrollgeometrien mit derselben N15-Ordnung und denselben Uhr- und Dichtewerten liefern bei halber Eigenzeit die Radien 8,5 und 9,9. Zwei lokale Schalenvolumina trennen das Paar. | [PDF](n15_arealradius_und_schalenauslese_v0_1/Kurzbericht.pdf) · [ZIP](packages/CST_DUST_P3_Arealradius_und_Schalenauslese_N15_Pruefpaket.zip) |
+| [Schalenzählung und Zähldichte](n15_schalenzaehlung_und_zaehldichte_v0_1/README.md) | Alle sechs synthetischen Radiusintervalle liegen innerhalb von ±5 %. Auf dem geprüften Raster erreicht die 128-fache Referenzzähldichte erstmals die geforderte gemeinsame Erfolgsuntergrenze von 95 %. | [PDF](n15_schalenzaehlung_und_zaehldichte_v0_1/Kurzbericht.pdf) · [ZIP](packages/CST_DUST_P3_Schalenzaehlung_und_Zaehldichte_N15_Pruefpaket.zip) |
+
+Für P3 fehlen eine unabhängige Ruhemasse-Eichung und die Oberflächenmessung auf dem gekoppelten Ensemble. Alle 60 physischen Prüfpunkte stehen auf `NOT_RUN`.
+
+## Stationärer Staubstrom auf N15 · 25. November 2026
+
+Bei der ursprünglichen Zukunftsdichte 1/8 liefert auf keinem der 1 048 Katalogtypen eines der beiden Uhrfenster eine stationäre Lösung mit sieben positiven inneren Dichten im zulässigen Bereich und streng kausal geordneten Uhren. Bei Zukunftsdichte 1/64 trägt Typ 1767356 eine positive, auf allen 15 Schnitten exakt erhaltene Gesamtladung. Im Paket mit einem Achtel beider Referenzbreiten weicht jede Schnittladung höchstens 1,728 % vom eigenen Eingang ab. Bei voller Breite gibt es ein Gegenbeispiel mit 13,488 % Abweichung. Die physikalische Ruhemasse-Eichung, die kohärente Stromauslese und die Oberflächengeometrie sind offen. P3 steht auf `HOLD`, alle 60 Prüfpunkte auf `NOT_RUN`. [Herleitung und Ergebnisse](n15_stationaerer_staubstrom_v0_1/README.md) · [Kurzbericht](n15_stationaerer_staubstrom_v0_1/Kurzbericht.pdf) · [Offline-Prüfpaket](packages/CST_DUST_P3_Stationaerer_Staubstrom_N15_Pruefpaket.zip)
+
+Die zwei im Herkunftsnachweis referenzierten Vorstudien enthalten ihre jeweiligen Kurzberichte und Prüfer. [Massentransport und Oberfläche](packages/CST_DUST_P3_Massentransport_und_Oberflaeche_Pruefpaket.zip) · [Uhrgleichungen und Massenauslese](packages/CST_DUST_P3_Uhrgleichungen_und_Massenauslese_Pruefpaket.zip)
+
+## Kohärenz am N15-Endrand · 25. November 2026
+
+Zwei Zählungen der Enddichten an 8 und 9 bestimmen im kalibrierten Modell Stärke und Phase der Eingangskohärenz der kollektiv verschobenen Uhrenzweige aus PR #373. Vorausgesetzt sind gleiche Zweigpopulationen und eine bekannte Dichteklasse. Im ursprünglichen Fenster unterscheiden sich gleichphasiger Eingang und Mischung um rund 6,44 × 10⁻¹⁶ in der Wahrscheinlichkeit, dass beide Dichten auf derselben Seite ihrer jeweiligen Fenstermitte liegen. Die separate Rechnung prüft auch zwei grössere Fenster. Eine physische Kalibrierung steht aus. Alle 60 P3-Prüfpunkte stehen auf `NOT_RUN`. [Herleitung und Ergebnisse](n15_kohaerenz_am_endrand_v0_1/README.md) · [Kurzbericht](n15_kohaerenz_am_endrand_v0_1/Kurzbericht.pdf) · [Offline-Prüfpaket](packages/CST_DUST_Kohaerenz_am_Endrand_N15_Pruefpaket.zip)
+
+## Kohärenz und Dichtespur auf N15 · 25. November 2026
+
+Wird Uhr 4 gleichphasig über das ganze Referenzfenster präpariert, liegt die Endintensität der hohen Dichteklasse beim festen Profil um 5,67 bis 6,50 Milliardstel höher. Beim ursprünglichen mitlaufenden Profil verschwindet der Unterschied exakt. Für die beiden getrennten Fenster aus PR #372 lässt sich der Vorzeichenwechsel mit abnehmender Kohärenz eingrenzen. Eine zusätzliche Kontrolle hält alle sieben vorbereiteten Staubdichten innerhalb jeder Klasse in beiden Uhrenzweigen paarweise gleich. Die physische Randpräparation ist offen. Alle 60 P3-Prüfpunkte stehen auf `NOT_RUN`. [Herleitung und Ergebnisse](n15_kohaerenz_dichtespur_v0_1/README.md) · [Kurzbericht](n15_kohaerenz_dichtespur_v0_1/Kurzbericht.pdf) · [Offline-Prüfpaket](packages/CST_DUST_Kohaerenz_und_Dichtespur_N15_Pruefpaket.zip)
+
+## Von Uhr 4 zu Ereignis 12 · 25. November 2026
+
+Bei gleicher Vorwahrscheinlichkeit lässt sich aus Uhr und Dichte an Ereignis 12 das frühere Uhrfenster im geprüften Fall höchstens mit 50,000001915 % Trefferquote bestimmen. Werden die beiden getrennten Fenster bereits am Eingang kohärent und gleichphasig präpariert, liegt die gemeinsame Endintensität der hohen Dichteklasse bei festem Referenzprofil um 1,3296 bis 1,3890 Milliardstel über der niedrigen. Beim ursprünglichen mitlaufenden Profil sind beide Intensitäten exakt gleich. Die physische Präparation bleibt offen. Alle 60 P3-Prüfpunkte stehen auf `NOT_RUN`. [Herleitung und Ergebnisse](n15_uhr4_ereignis12_v0_1/README.md) · [Kurzbericht](n15_uhr4_ereignis12_v0_1/Kurzbericht.pdf) · [Offline-Prüfpaket](packages/CST_DUST_Uhr_4_zu_Ereignis_12_Pruefpaket.zip)
+
+## Uhr 4 am Schnitt und die Dichte an Ereignis 12 · 25. November 2026
+
+Beim Gegenpaar aus PR #370 liefert ein gemeinsamer verschobener Uhrwert für Wirkung und Dichteauswahl exakt dieselben Ausgangswahrscheinlichkeiten für beide Klassen. Mit einem festgelegten Uhrwert in der Dichtepräparation ergibt ein reversibler Tausch zweier Uhrintervalle im breiten Modellfenster rund 50,0000718 % Treffer bei gleichen Vorchancen. Die gewöhnliche Verklebung gibt die Uhr unverändert weiter. Der physische Übergang zwischen den Intervallen ist offen. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`. [Herleitung und Ergebnisse](n15_uhr4_register_dichtefenster_v0_1/README.md) · [Kurzbericht](n15_uhr4_register_dichtefenster_v0_1/Kurzbericht.pdf) · [Offline-Prüfpaket](packages/CST_DUST_Uhr_4_Register_und_Dichtefenster_Pruefpaket.zip)
+
+## Dichte an Ereignis 12 am geschlossenen Zwischenschnitt · 25. November 2026
+
+Beim zweiten Paketpaar aus PR #369 trennen drei Einstellungen der hinter Ereignis 11 weitergereichten Uhr 4 die Ensembleantworten an der Dichteschwelle 1/8. Die Summe der sieben inneren Dichten liegt bei der Auslese mit 15 Einstellungen auf verschiedenen Seiten von 2047/2048. Der feste binäre Detektor erreicht bei gleichen Vorchancen rund 50,000280 % Treffer. Ein Puls, der auch die Dichtepräparation verschiebt, führt bei gleichen übrigen Uhren zu disjunkten Dichtefenstern. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`. [Herleitung und Ergebnisse](n15_dichte12_schnittauslese_v0_1/README.md) · [Kurzbericht](n15_dichte12_schnittauslese_v0_1/Kurzbericht.pdf) · [Offline-Prüfpaket](packages/CST_DUST_Ereignis_12_Schnittauslese_Pruefpaket.zip)
+
+## Dichte an Ereignis 12 bei Variation der Eingangsuhren · 25. November 2026
+
+Auf N15-Typ 2097151 erreicht ein fester Detektor beim Gegenpaar aus PR #368 mit zwei phasenstabil gekoppelten Einstellungen der vier Eingangsuhren rund 50,000014 % Treffer bei gleichen Vorchancen. Bei einem zweiten Paar mit identischen frühen Dichten bleibt der Wirkungsunterschied für beliebige Eingangsuhren eine konstante globale Phase. Eine unabhängig gemessene innere Dichtesumme mit absolutem Fehler bis 0,0001883 würde dieses zweite Paar trennen. Der physische Zugriff auf diese Summe ist offen. Alle 60 P3-Prüfpunkte stehen auf `NOT_RUN`. [Herleitung und Ergebnisse](n15_dichte12_eingangsuhren_v0_1/README.md) · [Kurzbericht](n15_dichte12_eingangsuhren_v0_1/Kurzbericht.pdf) · [Offline-Prüfpaket](packages/CST_DUST_Ereignis_12_Eingangsuhren_Pruefpaket.zip)
+
+## Dichte an Ereignis 12 am offenen Zukunftsrand · 25. November 2026
+
+Auf Typ 2097151 unterscheiden drei offene Zukunftsuhren und vier Zukunftsdichten die absolute Dichteschwelle bei gleichen Vorchancen, gleichphasiger Präparation, Nullpuls und flacher Hilfspaarung mit einer optimalen Trefferquote von 50,00000222 %. Zwei zulässige Pakete auf verschiedenen Seiten der Schwelle ergeben bei jeder Zukunftsbelegung exakt dieselbe Randwelle. Die Gleichheit bleibt für gewöhnliche Zukunftsanbauten mit demselben, unter dem Dichteaustausch invarianten Fortsetzungsmass erhalten. Die physikalische Auslese bleibt auf HOLD. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`. [Herleitung und Gegenproben](n15_dichte12_offener_zukunftsrand_v0_1/README.md) · [Kurzbericht](n15_dichte12_offener_zukunftsrand_v0_1/Kurzbericht.pdf) · [Prüfpaket](packages/CST_DUST_Ereignis_12_Offener_Zukunftsrand_Pruefpaket.zip)
+
+## Dichte an Ereignis 12 und Kausaldiamanten · 25. November 2026
+
+Auf Typ 2097151 beträgt die optimale Trefferquote hinter Ereignis 13 für die relative Dichtehälfte 50,0012 % und für die absolute Schwelle bei 1/8 rund 99,9250 %. Die Werte gelten bei gleichen Vorchancen, gleichphasiger Präparation und der geprüften Hilfspaarung. Die Kontrolle mit ausgeschalteter Staubphase reproduziert die hohe Trefferquote. Am festen Zukunftsrand haben beide normierten Zustände dieselbe Dichtematrix. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`. [Herleitung und Rechnungen](n15_ereignis12_dichte_und_rand_v0_1/README.md) · [Kurzbericht](n15_ereignis12_dichte_und_rand_v0_1/Kurzbericht.pdf) · [Prüfpaket](packages/CST_DUST_Ereignis_12_Dichte_und_Rand_Pruefpaket.zip)
+
+Die Grundlagenprüfung vom 24. November untersucht, welche äusseren Gewichte ein lokales Quantenmass offenlässt und welche N15-Typen Kausaldiamanten unterscheiden. Die anschliessende Wirkungsprüfung findet unter den 25 mehrfach besetzten sektormarkierten Diamantklassen vier mit unterschiedlichen lokalen Wirkungsableitungen. [Grundlagenprüfung](n15_quantenmass_diamanten_roadmap_v0_1/README.md) · [Prüfbericht](n15_quantenmass_diamanten_roadmap_v0_1/Pruefbericht.pdf) · [Prüfpaket](packages/CST_DUST_Pruefung_Quantenmass_Kausaldiamanten_und_P3_Pruefpaket.zip)
+
+## Materieprior und kosmologische Expansion · 24. November 2026
+
+Wie stark hängt der Distanztest vom heutigen Materieanteil ab? Für das publizierte Everpresent-Λ-Modell 2 ergibt die gewichtete Nachrechnung auf DESI DR2 und Pantheon+ ein Evidenzverhältnis gegenüber flachem ΛCDM von 0,06185 ± 0,00134. Mit demselben flachen Materieprior für beide Modelle beträgt es 0,12484 ± 0,00261. Die Unsicherheiten geben jeweils einen numerischen Standardfehler an. [Studie und Rechenprotokolle](everpresent_lambda_priorrobustheit_v0_1/README.md) · [Kurzbericht](everpresent_lambda_priorrobustheit_v0_1/Kurzbericht.pdf) · [Prüfpaket](packages/CST_DUST_Everpresent_Lambda_Replikation_und_Materieprior_Pruefpaket.zip)
+
+Welche Expansion folgt aus dem lokalen Staubball? Dieselbe klassische Kollapsbahn und dasselbe heutige H₀ lassen zwei kosmologische Anschlüsse mit unterschiedlichen Steigungen von H(z)/H₀ zu. Im endlichen Katalog besitzen 883 von 1 048 Typen unterschiedlich grosse inklusionsmaximale innere Antiketten. Eine äussere Volumenauslese kann die zwei klassischen Vergleichsräume unterscheiden. Ihre Herleitung aus N15 bleibt offen. Alle 60 physischen P3-Einträge stehen auf `NOT_RUN`. [Herleitung und Katalogauswertung](n15_kosmologische_expansion_v0_1/README.md) · [Kurzbericht](n15_kosmologische_expansion_v0_1/Kurzbericht.pdf) · [Prüfpaket](packages/CST_DUST_N15_Staubball_und_kosmologische_Expansion_Pruefpaket.zip)
+
+## Everpresent Λ mit DESI DR2 und Pantheon+ · 24. November 2026
+
+Der erste kosmologische Lauf des Projekts vergleicht 131 072 Historien aus Modell 2 von Zwane, Afshordi und Sorkin mit 13 BAO-Messwerten und 1 590 Supernova-Lichtkurven. Bei α = 0,8824, μ = 0,9804 und den dokumentierten Priors beträgt das gemeinsame Evidenzverhältnis zu flachem ΛCDM 0,0845 ± 0,0129 (Monte-Carlo-Standardfehler). 50 der Ziehungen erreichen das χ²-Minimum der Referenz oder einen kleineren Wert. Die Ableitung eines kosmologischen H(z) aus dem N15-Staubball bleibt offen.
+
+[Methode und Reproduktion](everpresent_lambda_dr2_pantheon_v0_1/README.md) · [Kurzbericht mit Distanzgrafik](everpresent_lambda_dr2_pantheon_v0_1/Kurzbericht.pdf) · [Distanzvergleich ohne Kalibrierung](everpresent_lambda_dr2_pantheon_v0_1/resultate/DESI_skalenfrei.csv) · [Vollständiges Prüfpaket](packages/CST_DUST_Everpresent_Lambda_DESI_DR2_PantheonPlus_Erstlauf_Pruefpaket.zip)
+
+## Uhr 11 als früher Zeiger und die Dichte an Ereignis 12 · 24. November 2026
+
+Auf dem geprüften N15-Ordnungstyp 2097151 wurde untersucht, ob die beiden präparierten Pakete der Uhr 5 schon an Uhr 11 unterscheidbar sind und wie die ursprüngliche Wirkung sie bis hinter Ereignis 13 transportiert.
+
+| Untersuchung | Ergebnis | Unterlagen |
+|---|---|---|
+| Uhr 11 als früher Zeiger | Eine diagonale Auslese ist unter der positiven Hilfsnorm phasenblind, solange Uhr 5 erhalten bleibt. Die kohärente Zusammenfassung beider Pakete erfordert für eine vollständige Messung einen zweiten Ausgang. | [Herleitung](n15_uhr5_gemeinsamer_zeigerausgang_v0_1/HERLEITUNG.md) · [Kurzbericht](n15_uhr5_gemeinsamer_zeigerausgang_v0_1/Kurzbericht.pdf) · [Prüfpaket](packages/CST_DUST_N15_Uhr_11_als_frueher_Zeiger_Pruefpaket.zip) |
+| Randpaarung hinter Ereignis 13 | Die normierte Überlappung der beiden Pakete beträgt im pulsfreien Fall mindestens 0,99998747 bei gemeinsamer positiver diagonaler Randgewichtung. Bei festgehaltener Dichte an Ereignis 12 fällt die spätere Pulsphase aus der Uhr-11-Statistik exakt heraus. | [Herleitung](n15_uhr5_randpaarung_hinter_13_v0_1/HERLEITUNG.md) · [Kurzbericht](n15_uhr5_randpaarung_hinter_13_v0_1/Kurzbericht.pdf) · [Prüfpaket](packages/CST_DUST_N15_Randpaarung_hinter_13_und_Dichte_12_Pruefpaket.zip) |
+
+Die Dichteauflösung ist eine Vergleichsannahme. Ihre physikalische Realisierung und die unabhängige Masseneichung sind offen. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+## Vierphasentest an Uhr 5 und kosmologischer Referenzfit · 23. November 2026
+
+Das ursprüngliche Wirkungspaar 5→11 ergibt auf der festen N15-Referenz für den Wechsel der zwei vorbereiteten Dichtemitten eine Änderung der relativen Phase von exakt 1/311296 rad an den Paketmitten. Der Vierphasentest zeigt, wie die Präparationsnormen in die Auswertung eingehen. Der physikalische frühe Messeffekt und die unabhängige Masseneichung sind offen. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`. [Herleitung](n15_uhr5_vierphasentest_v0_1/uhr5/HERLEITUNG.md)
+
+Der eigenständige Datenpilot reproduziert die veröffentlichte DESI-DR2-Referenz für flaches ΛCDM. Zusammen mit 1 590 unkalibrierten Pantheon+-Lichtkurven ergeben sich Ωₘ = 0,30447 ± 0,00795 und h r_d = 101,00 ± 0,67 Mpc. [Daten, Priors und Gegenrechnungen](n15_uhr5_vierphasentest_v0_1/daten/README.md) · [Vorausgehende Prüfung der fünf Datenangebote](reports/CST_DUST_Pruefung_oeffentlicher_Beobachtungsdaten.pdf)
+
+[Kurzbericht](n15_uhr5_vierphasentest_v0_1/Kurzbericht.pdf) · [Anleitung](n15_uhr5_vierphasentest_v0_1/README.md) · [Vollständiges Prüfpaket](packages/CST_DUST_Uhr5_Vierphasentest_und_DESI_Pantheon_Pruefpaket.zip)
+
+## Früher Dichtezeiger und Transport der Staubuhr 5 · 23. November 2026
+
+Bei der N15-Referenz mit markierter Dosis 1 und e = 1/4 bleiben nach der hypothetischen frühen Impulsmessung 97,48 % der Hilfsnorm im ursprünglichen Uhrfenster. Hinter Ereignis 12 lässt sich das erste Messbit in 97,41 % dieses Anteils fehlerfrei wiederlesen, wenn die zweite Auslese „unentschieden“ melden darf. Ein separat untersuchter Detektor mit offenen Fensterenden unterscheidet die beiden Dichtepräparationen mit 50,00004648 % Trefferquote. Die physikalische Kopplung, das Skalarprodukt und die unabhängige Masseneichung sind offen. Das physische P3-Register führt 60 Einträge mit `NOT_RUN`.
+
+| Studie | Fragestellung oder Befund | Dateien |
+|---|---|---|
+| [Früher Dichteeintrag](n15_frueher_dichterecord_v0_1/README.md) | Welche Dichteinformation liefern die vier äusseren Uhrquellen? | [PDF](n15_frueher_dichterecord_v0_1/Kurzbericht.pdf) · [Prüfpaket](packages/CST_DUST_N15_Frueher_Dichteeintrag_Pruefpaket.zip) |
+| [Dichtezeiger an der Verklebung](n15_zeiger_an_der_verklebung_v0_1/README.md) | Ein lokaler Eingriff schreibt eine dichteabhängige Phase an Ereignis 11. | [PDF](n15_zeiger_an_der_verklebung_v0_1/Kurzbericht.pdf) · [Prüfpaket](packages/CST_DUST_N15_Zeiger_an_der_Verklebung_Pruefpaket.zip) |
+| [Staubuhr 5 als Dichtezeiger](n15_natuerlicher_uhrzeiger_v0_1/README.md) | Die Wirkung koppelt zwei Uhrpakete an die Dichte. Ihr Phasenkontrast erreicht den Ausgang hinter 13. | [PDF](n15_natuerlicher_uhrzeiger_v0_1/Kurzbericht.pdf) · [Prüfpaket](packages/CST_DUST_N15_Staubuhr_5_als_Dichtezeiger_Pruefpaket.zip) |
+| [Frühe Phasenmessung](n15_fruehe_phasenmessung_uhr5_v0_1/README.md) | Eine geeignete Messbasis transportiert die beiden Ergebnisräume von 11 nach 12. | [PDF](n15_fruehe_phasenmessung_uhr5_v0_1/Kurzbericht.pdf) · [Prüfpaket](packages/CST_DUST_N15_Fruehe_Phasenmessung_der_Staubuhr_5_Pruefpaket.zip) |
+| [Randimpuls der Staubuhr 5](n15_uhr5_randimpuls_v0_1/README.md) | Ein hypothetischer Impulsfilter kann die Phase vor der Pulswahl auslesen. | [PDF](n15_uhr5_randimpuls_v0_1/Kurzbericht.pdf) · [Prüfpaket](packages/CST_DUST_N15_Randimpuls_der_Staubuhr_5_Pruefpaket.zip) |
+| [Fenstertransport der Staubuhr 5](n15_uhr5_fenstertransport_v0_1/README.md) | Wie gut lässt sich das erste Bit nach dem Transport wiederlesen? | [PDF](n15_uhr5_fenstertransport_v0_1/Kurzbericht.pdf) · [Prüfpaket](packages/CST_DUST_N15_Fenstertransport_der_Staubuhr_5_Pruefpaket.zip) |
+
+## Dichteantwort auf den Uhrpuls an Ereignis 6 · 22. November 2026
+
+Auf der N15-Kette messen zwei Profile der vier äusseren Eingangsuhren gezielt die skalierten Dichten an den Ereignissen 11 und 5. Bei markierter Masse 1 und Randdichte 1/4 beträgt die integrierte Dichteantwort an 11 rund 0,00000035 bei festgehaltenem Fenster und 0,02898052 bei mitverschobenem Fenster. Bei gemeinsamer Neupräparation beider Zellen antwortet Ereignis 5 mit umgekehrtem Vorzeichen. Beim allein mitverschobenen Fenster liegen je nach Pulsrichtung rund 35 bis 37 % des positiven Präparationsmasses ausserhalb des gesamten vor dem Puls zulässigen Dichtebereichs. Die physikalische Registrierung einer früheren Dichte und die unabhängige Masseneichung sind offen. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Studie und Nachrechnung](n15_dichteantwort_am_uhrpuls_v0_1/README.md) · [Kurzbericht (PDF)](n15_dichteantwort_am_uhrpuls_v0_1/Kurzbericht.pdf) · [Herleitung](n15_dichteantwort_am_uhrpuls_v0_1/HERLEITUNG.md) · [Offline-Prüfpaket (ZIP)](packages/CST_DUST_N15_Dichteantwort_am_Uhrpuls_Pruefpaket.zip)
+
+## Schnitttransport und Randpaarung auf der N15-Kette · 22. November 2026
+
+Die Massenauslese aus PR #359 ergibt an den vier Rechenschnitten hinter 11, 12, 13 und 14 dieselbe Wirkung auf jeder Geschichte, wenn die bereits durchlaufenen Paarphasen mitgenommen werden. Uhr 6 bestimmt auch das noch offene Dichteintervall von Ereignis 11. Bei markierter Masse 1 und Randdichte 1/4 ergibt sich die Massenschätzung 1,00016863, wenn die vorbereitete Dichte festgehalten wird, und 1,01617872, wenn das Dichteintervall mitverschoben wird. Die unverschobene Paarung entscheidet zwischen den beiden Vorschriften nicht. Eine physikalisch hergeleitete Kopplung und eine unabhängige positive Masseneichung bleiben offen. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Studie und Nachrechnung](n15_schnitttransport_randpaarung_v0_1/README.md) · [Kurzbericht (PDF)](n15_schnitttransport_randpaarung_v0_1/Kurzbericht.pdf) · [Herleitung](n15_schnitttransport_randpaarung_v0_1/HERLEITUNG.md) · [Offline-Prüfpaket (ZIP)](packages/CST_DUST_N15_Schnitttransport_und_Randpaarung_Pruefpaket.zip)
+
+## Kohärente Schnittantwort auf der N15-Kette · 22. November 2026
+
+Eine Verschiebung der gespeicherten Uhr 4 am Schnitt hinter Ereignis 11 macht zwei am äusseren Rand ununterscheidbare Präparationen unterscheidbar. Für beide geprüften Randdichten liegt die Differenz der Ausgangsbalancen nach kohärenter Integration über 6,24 × 10⁻⁵. Mit den drei Uhren 4, 5 und 6 und einer äusseren Eingangsquelle ergibt sich die gesamte innere Dichte vor der Integration exakt. Nach der Integration liegt der grösste relative Fehler der fünf positiven Massenübertragungen bei 0,02258 %. Der kohärente Zugriff auf die drei Uhren und eine unabhängige positive Masseneichung sind physikalisch offen. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Studie und Nachrechnung](n15_kohaerente_schnittantwort_v0_1/README.md) · [Kurzbericht (PDF)](n15_kohaerente_schnittantwort_v0_1/Kurzbericht.pdf) · [Herleitung](n15_kohaerente_schnittantwort_v0_1/HERLEITUNG.md) · [Offline-Prüfpaket (ZIP)](packages/CST_DUST_N15_Kohaerente_Schnittantwort_Pruefpaket.zip)
+
+## Randsteuerung und stationäre Staubuhr auf der N15-Kette · 22. November 2026
+
+In beiden Randuhrfenstern aus PR #357 erzwingen die ersten zwei stationären Dichtegleichungen auf Typ 2097151 die Reihenfolge Y₅ < Y₄. Damit ist ein durchgehend vorwärts laufender stationärer Staubpfad im vollständig positiven Sektor auch bei freigegebenen inneren Uhrfenstern ausgeschlossen. Mit geänderten Randuhren und einer Randdauer von 8Δ erfüllt eine gleichmässig vorwärts laufende Kontrolllösung alle 14 inneren Stationaritätsgleichungen. Zwei Feinhistorien mit identischen äusseren Randwirkungsfunktionen und unterschiedlichen inneren Quellantworten grenzen ein, was die Randdaten bestimmen. Die physikalische Ansteuerung im nichtstationären Kern und die unabhängige Ruhemasse-Eichung bleiben offen. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Studie und Nachrechnung](n15_randsteuerung_stationaere_staubuhr_v0_1/README.md) · [Kurzbericht (PDF)](n15_randsteuerung_stationaere_staubuhr_v0_1/Kurzbericht.pdf) · [Herleitung](n15_randsteuerung_stationaere_staubuhr_v0_1/HERLEITUNG.md) · [Offline-Prüfpaket (ZIP)](packages/CST_DUST_N15_Randsteuerung_und_stationaere_Staubuhr_Pruefpaket.zip)
+
+## Ausgangsfenster der beiden inneren Uhren · 22. November 2026
+
+Auf der N15-Siebenerkette 2097151 lassen sich die vierte und die sechste Uhr durch Zählen ihrer inneren Vorgänger adressieren. Bei Quellschritt 1/8 verwirft ein Ausgangsfenster der Halbbreite D/64 bei jeder inneren Verschiebung das gesamte rechte Randuhrfenster. Bei Verschiebung beider Uhren passieren je nach Vorzeichen nur 0,827 bis 0,865 % des positiven Eingangsreferenzmasses. Mit der vorab gewählten Halbbreite 7D/128 ist der vollständige Durchlass exakt nachgewiesen. Für die markierte Masse 1 ergibt dieselbe Eichung wie in PR #356 numerisch 0,999855920 und 0,999812474 an den beiden Dichtezentren. Die physikalische Quellenansteuerung, der kohärente Phasenvergleich und der unabhängige Ruhemasse-Standard bleiben offen. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Studie und Nachrechnung](n15_uhrzugriff_ausgangsfenster_v0_1/README.md) · [Kurzbericht (PDF)](n15_uhrzugriff_ausgangsfenster_v0_1/Kurzbericht.pdf) · [Herleitung der Fenstergrenzen](n15_uhrzugriff_ausgangsfenster_v0_1/HERLEITUNG.md) · [Offline-Prüfpaket (ZIP)](packages/CST_DUST_N15_Uhrzugriff_und_Ausgangsfenster_Pruefpaket.zip)
+
+## Massentransfer und Vakuum der N15-Auslese · 22. November 2026
+
+Dieselbe am N15-Typ 2097151 festgeschriebene Eichung rekonstruiert vier weitere markierte Massen an zwei Anfangsdichtezentren mit einem maximalen beobachteten relativen Fehler von rund 0,02031 %. Für Masse 1 ergeben sich 0,999855920 und 0,999812474. Für positive Massen nahe null liefert die Intervallrechnung an den beiden Zentren verschiedene Grenzwerte. Ein gemeinsamer Nullpunkt und eine feste Verstärkung ungleich null können deshalb die relative Zwei-Prozent-Toleranz dort nicht für beliebig kleine Massen einhalten. Die physikalische Ruhemasse-Eichung und der Zugriff auf die beiden inneren Uhren sind offen. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Studie und Nachrechnung](n15_massentransfer_vakuum_v0_1/README.md) · [Kurzbericht (PDF)](n15_massentransfer_vakuum_v0_1/Kurzbericht.pdf) · [Herleitung der Fehlerschranken](n15_massentransfer_vakuum_v0_1/BEWEIS.md) · [Offline-Prüfpaket (ZIP)](packages/CST_DUST_N15_Massentransfer_und_Vakuum_Pruefpaket.zip)
+
+## Zwei innere Uhren am integrierten Randkern · 22. November 2026
+
+Auf der N15-Siebenerkette 2097151 liefern 15 Phaseneinstellungen für die markierte Masse 4 die numerischen Werte 4,002411 und 3,999286 bei den Anfangsdichtezentren 1/8 und 1/4. Die Verklebung der drei Teilstücke reproduziert die gemeinsame Wirkung exakt, wenn alle 17 Paarbeiträge über die Schnittgrenzen erfasst werden. Eine garantierte Fehlergrenze für diese Massenauslese, der physikalische Zugriff auf die zwei relationalen Zeiten und die unabhängige Ruhemasse-Eichung sind offen. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Herleitung und Nachrechnung](n15_zwei_zeiten_randkern_v0_1/README.md) · [Kurzbericht (PDF)](n15_zwei_zeiten_randkern_v0_1/Kurzbericht.pdf) · [Exakte Ergebnisse](n15_zwei_zeiten_randkern_v0_1/exakt.json) · [Phasen und Quadraturwerte](n15_zwei_zeiten_randkern_v0_1/quadratur.json) · [Offline-Prüfpaket (ZIP)](packages/CST_DUST_N15_Zwei_Zeiten_Randkern_Pruefpaket.zip)
+
+## Welche Staubmasse erreicht den Rand der Siebenerkette? · 22. November 2026
+
+Auf dem N15-Typ 2097151 unterschätzt die bisherige Randquelle die markierte Masse 4 bei zwei Anfangsdichtezentren um mindestens 41,39 %. Zwei zusätzliche innere Uhren genügen, um die drei fehlenden Dichten aus der Staubwirkung zu rekonstruieren. Im selben kontinuierlichen Referenzmass bleibt der relative Fehler damit unter 0,00295 %. Die physikalische Auslese über zwei relationale Zeiten und die unabhängige Ruhemasse-Eichung sind offen. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Herleitung und Nachrechnung](n15_traeger_uhrzugriff_v0_1/README.md) · [Kurzbericht (PDF)](n15_traeger_uhrzugriff_v0_1/Kurzbericht.pdf) · [Ergebnisse (JSON)](n15_traeger_uhrzugriff_v0_1/ergebnis.json) · [Offline-Prüfpaket (ZIP)](packages/CST_DUST_N15_Traeger_und_Uhrzugriff_Pruefpaket.zip)
+
+## Welche Gewichte bestimmen die Massenauslese auf Typ 6840? · 22. November 2026
+
+Bei markierter Masse 4 und Eingangsdichtezentrum 1/8 liefern dieselben vier Feinhistorien bei gleichen äusseren Gewichten je nach innerer Präparation rund 3,65800 % oder 0,00486 % systematischen Massenfehler. Für das konditionierte kontinuierliche Produktmass über den ganzen Feldbereich bleibt der Fehler an beiden untersuchten Dichtezentren unter 0,00446 %. Ob die physikalische Präparation diese Gewichtung ergibt, ist offen. Die 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Herleitung und Nachrechnung](n15_randgewichte_6840_v0_1/README.md) · [Kurzbericht (PDF)](n15_randgewichte_6840_v0_1/Kurzbericht.pdf) · [Ergebnisse (JSON)](n15_randgewichte_6840_v0_1/ergebnis.json) · [Offline-Prüfpaket (ZIP)](packages/CST_DUST_Typ_6840_Randgewichte_Pruefpaket.zip)
+
+## Wie genau misst der Randzeiger die markierte Masse auf 61 Ordnungstypen? · 22. November 2026
+
+Bei markierter Masse 4 halten 46 von 61 Typen die Zwei-Prozent-Grenze an beiden Eingangsdichtezentren für jede zugelassene positive Verteilung der Feinhistorien ein. Für die übrigen 15 gibt es konkrete Präparationen mit grösserem Fehler. Auf Typ 6840 liegt er bei einer solchen Präparation zwischen 3,6562 % und 3,6684 %. Alle 122 Kombinationen aus Typ und Dichtezentrum sind im Modell entschieden. Die 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Herleitung und Nachrechnung](n15_massenauslese_61_typen_v0_1/README.md) · [Kurzbericht (PDF)](n15_massenauslese_61_typen_v0_1/Kurzbericht.pdf) · [122 Einzelentscheidungen (CSV)](n15_massenauslese_61_typen_v0_1/entscheidungen.csv) · [Offline-Prüfpaket (ZIP)](packages/CST_DUST_Massenauslese_61_Typen_Pruefpaket.zip)
+
+## Welche Randmessung trennt zwei Massen mit gleicher Ladungskurve? · 22. November 2026
+
+Auf Typ 2324 können die markierten Massen 1 und 19/20 bei jedem Eingangsuhrwert dieselbe feine Ladung liefern. Vier Wirkungswerte derselben Feldbelegung bestimmen die sichtbare innere Dichtesumme. Geteilt durch die am unverschobenen Rand gemessene Uhrdauer ergibt sie auf der exakt markierten Familie die Masse. Für die verteilte Präparation mit ±1 % Dichtevariation bleibt der systematische Modellfehler des ergänzten Phasenzeigers auf Typ 2324 auch bei M = 4 unter 1,316 %. Von 61 vollständig sichtbaren und dichtezulässigen Katalogtypen bestehen bei dieser Masse 19 die bedingte 2-%-Prüfung an beiden Eingangsdichtezentren. Die übrigen 42 bleiben mit der gewählten Schranke unentschieden. Alle 60 physischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Herleitung und Nachrechnung](n15_massenquelle_v0_1/README.md) · [Kurzbericht (PDF)](n15_massenquelle_v0_1/Kurzbericht.pdf) · [366 Katalogprüfungen](n15_massenquelle_v0_1/katalog.json) · [Offline-Prüfpaket (ZIP)](packages/CST_DUST_Randquelle_Massenvergleich_Pruefpaket.zip)
+
+## Wie verändert die Uhrkohärenz den Dichtekontrast auf einer zweiten Ordnung? · 22. November 2026
+
+Auf Typ 42429 erhalten zwei markierte Pakete mit entgegengesetztem Anfangsstrom dieselbe Dichteauslese wie auf Typ 375841. Für die ganzen Pakete liegt der kohärente minus zeitgemischte Vorzeichenkontrast in $[-2{,}639788;\,-2{,}639503]\times10^{-23}$. Das bestätigt die vor der Zielrechnung öffentlich festgelegte zweiseitige Vorhersage. An den Paketzentren unterscheidet der Detektor die Präparationen bereits bei scharfer früherer Uhr. Kohärenz verkleinert diesen Abstand. Die separate Massenkontrolle auf Typ 2324 zeigt, wann zwei Ladungsmittel die markierte Modellmasse bestimmen. Alle 60 physikalischen P3-Prüfpunkte stehen auf `NOT_RUN`.
+
+[Studie und Nachrechnung](n17_koharenztransfer_v0_1/README.md) · [Öffentlicher Prüfvertrag vor der Zielauswertung](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/7baa149a5c42de920d9249f30caeba6d527ebc9b/research/rax_cqg/dust_collapse/n17_koharenztransfer_v0_1/TRANSFER_42429.md) · [Kurzbericht (PDF)](n17_koharenztransfer_v0_1/Kurzbericht.pdf) · [Offline-Prüfpaket (ZIP)](packages/CST_DUST_N17_Kohaerenztransfer_Pruefpaket.zip)
+
+## Was lässt sich am gemeinsamen N17-Zukunftsereignis auslesen? · 22. November 2026
+
+Am stromerhaltenden Anschluss von N15-Typ 375841 liegt ein neues Ereignis in der Zukunft aller 16 bisherigen Ereignisse. Bei festgehaltener früherer Uhr unterscheiden sich die beiden Vorzeichenpakete in jeder binären Messung am neuen Ausgang um weniger als $6{,}203 \cdot 10^{-29}$. Wird die frühere Uhr über ein schmales Fenster kohärent integriert, hat das Paket mit negativem Anfangsstrom eine geringfügig höhere Wahrscheinlichkeit für eine Enddichte über $1/8$. Die Differenz zwischen positivem und negativem Paket liegt in $[-3{,}569;\,-3{,}178] \cdot 10^{-27}$. Der Befund gilt für die angegebene Randpräparation und positive Paarung. Alle 60 physikalischen P3-Prüfpunkte sind weiterhin offen.
+
+[Herleitung und Nachrechnung](n17_stromvorzeichen_v0_1/README.md) · [Kurzbericht (PDF)](n17_stromvorzeichen_v0_1/Kurzbericht.pdf) · [Offline-Prüfpaket (ZIP)](packages/CST_DUST_N17_Pruefpaket.zip)
+
 ## Stromvorzeichen am neuen N16-Rand · 21. November 2026
 
 Beim quellenfreien Anschluss über die vollständige innere Viererkette bleibt der aus der Wirkung bestimmte Anfangsstrom auf jeder Feinhistorie exakt erhalten. Ein gemeinsamer Dichtedetektor unterscheidet die beiden ganzen Vorzeichenpakete nach der Integration der alten Zukunftsdichte um rund $1{,}25639 \cdot 10^{-11}$. Am kleinsten aktiven Anschluss sind beide neuen Anfangsströme positiv. Hinter dem vollständigen alten Zukunftskragen liegt der Unterschied am selben Detektortyp unter $1{,}494 \cdot 10^{-29}$. Die bedingte Rechnung verwendet eine festgelegte positive Randpaarung. Ihre physikalische Herleitung bleibt offen.

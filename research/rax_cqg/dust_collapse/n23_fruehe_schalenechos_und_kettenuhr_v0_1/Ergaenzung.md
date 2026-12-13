@@ -1,0 +1,3 @@
+# Ergänzende Negativkontrolle
+
+Neben der im Vertrag vorgesehenen Verformung allein der Winkelmetrik wird vor der Auswertung der Gegenmodelle auch eine glatte Änderung des gesamten räumlichen Skalenfaktors geprüft. Bis T=11/8 sind beide kinematischen Fortsetzungen identisch mit dem homogenen Staubmodell. Ab T=7/4 beträgt der modifizierte Faktor 4/5 des ursprünglichen Skalenfaktors. Dasselbe Echo von derselben materiellen Marke und derselben Stationsuhr läuft dann in einer anderen späten Lichtgeometrie. Die Zielabfrage beginnt erst danach. Dies trennt die Abhängigkeit der Zeitprognose vom angenommenen Entwicklungsgesetz von der rein angularen Mehrdeutigkeit der Fläche. Für die beiden Gegenmodelle wird keine Einstein-Staub-Lösung behauptet.

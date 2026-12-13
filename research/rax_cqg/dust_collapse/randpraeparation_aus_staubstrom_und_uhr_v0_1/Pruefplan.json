@@ -1,0 +1,15 @@
+{
+  "datum": "2026-12-04",
+  "quellcommit": "5ca5c0590f9b84cb4f14a8698a934ad3ae6f8609",
+  "vorlauf_sha256": "f394f8179c22a37f6b62867a35bc32bb481b1efa79115c18ade0cbc27518b056",
+  "massenparameter": ["0","1/2","1","33/2","35/2","64","256"],
+  "normierung_g": "1/4096",
+  "eingang_spaet": "An 2 h = j01/(j01+j12), jxy = kxy*w_y*(T_y-T_x). Kontrollierte Zusatzquelle J_c = g*h. Gegenregel 1-h. Entgegengesetzte Polaritaet und Nullquelle.",
+  "eingang_frueh": "An 1 U = 8*g*j01. 1/8 ist die nominelle Einheit des frühen Stroms in archivierten Koordinaten. Positive und negative Polaritaet sowie Null.",
+  "arbeitsbegriff": "Eine lokale Aenderung an e darf weder alte Felder noch alte zusaetzliche Quellen ausserhalb von e und seiner kausalen Zukunft aendern. Im Basismodell getrennte Sektoren; saemtliche Umsetzer sind Versuchsannahmen.",
+  "kraftproben": "Einheitsantwort auf c bei festgehaltenen bisherigen Werten. Paar (f11,f13); gleiche Vergangenheit; minimax in Maximumsnorm. Zugehoeriger Anschluss ist der Betragssieger. Universelle Zusatzfehlergrenze 2^-26 je Kanal.",
+  "freie_proben": "Separat stationaere Variation bei gleicher Quelle, zuerst an {11,13,c,r}, danach mit Archivkragen und Minimalrand. Betragssieger an den beiden frei variierenden Skalarfeldern vorab als einfache Ausleseregel. Patt oder Singularitaet getrennt ausweisen.",
+  "gemeinsame_praeparation": "Zielwert U am spaeteren Empfaenger bei beiden Anschluessen mit identischen alten Feldern und identischem alten Lastvektor. Finde die genaue Gleichheitsbedingung. Pruefe zulaessige lokale Eingriffe ab 2 und ab 1.",
+  "konstruktion": "Einheitsziel. Seed auf 6,11,13 gleich 1 und c gleich 15+t. Sonst null. Zur Kompensation der alten Gleichungen ausserhalb Zukunft(1) nur terminal ungekoppelte gemeinsame alte Orte zulassen. Lerne auf N26; waehle kleinste Anzahl zusaetzlicher Stellen, bei Gleichstand lexikographisch. Bei Unterbestimmung freie Parameter auf null. Uebertrage unveraendert auf N28/29. Vergleiche direkt die Gesamtgleichung, Kontrollfeld Null, beide Anschluesse und alle sieben Massen. Weise aktive Quellen, Kausalitaet, Grenzen und benoetigte Randsteuerung aus.",
+  "p3": "Keine Flaechen- oder Radienmessung."
+}

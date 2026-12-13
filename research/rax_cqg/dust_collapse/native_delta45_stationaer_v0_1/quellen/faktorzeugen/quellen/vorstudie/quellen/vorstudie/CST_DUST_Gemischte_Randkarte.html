@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Exakt geprüfte gemischte mathematische Randkarten für N25 und N26; lokale Umparametrisierung, Quellen und Grenzen."><title>CST-DUST · Gemischte mathematische Randkarte</title><style>
+:root{color-scheme:light;--ink:#16313a;--muted:#52656b;--accent:#006d70;--line:#cddbdd;--paper:#fff;--bg:#edf3f3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.masthead{padding:28px max(22px,calc((100vw - 980px)/2));background:#143c45;color:#fff}.masthead p{margin:0}.kicker{font-weight:700;letter-spacing:.12em;font-size:.78rem;text-transform:uppercase}.stamp{font-size:.9rem;opacity:.85}
+main{max-width:980px;margin:28px auto;padding:36px 46px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+h1{font-size:clamp(1.65rem,3.3vw,2.5rem);line-height:1.2;margin:0 0 28px;letter-spacing:-.02em}h2{font-size:1.4rem;line-height:1.3;margin:46px 0 14px;padding-top:10px;border-top:2px solid var(--line)}p{margin:14px 0}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}a:focus-visible{outline:3px solid #edbd53;outline-offset:3px}strong{font-weight:700}
+code{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}p code{padding:1px 4px;background:#f0f5f5;border-radius:3px}pre{margin:22px 0;padding:18px 20px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:5px;background:#f6f9f9;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}pre.command{background:#eaf2f4}
+.table-wrap{overflow-x:auto;margin:22px 0}table{width:100%;border-collapse:collapse;min-width:490px;font-size:.92rem}th{text-align:left;background:#e8f1f1}th,td{padding:11px 13px;border:1px solid var(--line);vertical-align:top}tbody tr:nth-child(even){background:#f8fbfb}td:last-child{font-variant-numeric:tabular-nums}footer{max-width:980px;margin:22px auto 48px;padding:0 24px;font-size:.84rem;color:var(--muted)}.notice{padding:14px 18px;border-left:4px solid #b27b20;background:#fcf6e9}
+@media(max-width:650px){body{font-size:16px}.masthead{padding:22px 20px}main{margin:0;border-radius:0;border-left:0;border-right:0;padding:28px 20px}h2{margin-top:36px}pre{padding:14px}table{font-size:.85rem}}
+@media print{body{background:white;font-size:11pt}.masthead{background:white;color:#16313a;padding:0 0 10pt}main{max-width:none;margin:0;padding:0;border:0}h2{break-after:avoid}tr,pre{break-inside:avoid}a{color:inherit}footer{padding:0;margin:20pt 0}.table-wrap{overflow:visible}table{min-width:0}}
+</style></head><body><header class="masthead"><p class="kicker">X6 · RAX-CQG · CST-DUST</p><p class="stamp">Symbolische Anschlussstudie · 9. Dezember 2026 · Europe/Zurich</p></header><main><h1 id="section-1">CST-DUST: Gemischte mathematische Randkarte für N25 und N26</h1>
+<p><strong>Der veröffentlichte symbolische Anschlussvertrag ist ausgeführt.</strong> Die beiden vollständigen Systeme mit 32 beziehungsweise 34 Gleichungen und ebenso vielen Unbekannten sind aus der unveränderten Wirkung aufgebaut. Alle 2.180 Einträge ihrer Jacobi-Matrizen nach den Unbekannten und alle 1.188 Ableitungen nach den 18 Kartenargumenten stimmen exakt mit der Zusammensetzung aus den ursprünglichen Hesse-Blöcken überein.</p>
+<p>Die bereits zertifizierte Regularität der Innen-Jacobians und der vier-Uhr- Randantwortblöcke ermöglicht damit an jedem der 32 vorhandenen stationären Archivzustände eine <strong>eindeutige lokale mathematische Umparametrisierung</strong>: Vier frühe Uhrkovektoren ersetzen lokal die vier späten Uhrvorgaben. Die späten Uhrwerte werden Ausgaben der implizit definierten Karte.</p>
+<p><strong>P3 HOLD; acht Pilotradien und 60 Prüfpunkte NOT_RUN.</strong> Vier späte Gewichte und zwei Terminaldaten bleiben Eingaben. Physikalischer Randimpuls, Materietransfer und retardierte Dynamik bleiben <code>NOT_DERIVED</code>; eine gemeinsame vollständige physikalische Anfangspräparation bleibt <code>NOT_PROVED</code>.</p>
+<h2 id="section-2">1. Ausgangspunkt und Quellen</h2>
+<p>Diese Studie führt den <a href="quellen/vorstudie/Anschlussvertrag.md">veröffentlichten Anschlussvertrag</a> der <a href="quellen/vorstudie/README.md">Blocknormstudie</a> aus. Der Quellstand ist <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/467">PR #467</a>, Merge-Commit <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/f330e163ec69ea144f2d42253ccb54fbdcf57520">f330e163ec69ea144f2d42253ccb54fbdcf57520</a>. Sämtliche 164 Dateien der Vorstudie sind unter <code>quellen/vorstudie</code> bytegleich archiviert. Die vollständige Dateimenge und Prüfsummen stehen in <a href="Quellen.json">Quellen.json</a>. Der <a href="Pruefplan.md">Ausführungsplan</a> wurde vor der neuen Ergebnisrechnung lokal gehasht. Dies ist keine externe oder blinde Präregistrierung.</p>
+<p>Die vorherige Stufe hatte acht offene feste Randantwortblöcke durch den exakten Normtest geschlossen. Zusammen mit den 24 früheren Zertifikaten sind somit 32 Blöcke uniform invertierbar. Diese Nachweise und die bereits zertifizierten vollständigen Innen-Jacobians sind hier Voraussetzungen. Es werden keine neuen numerischen Regularitätsgrenzen berechnet.</p>
+<h2 id="section-3">2. Tatsächlich ausgeführte Systeme</h2>
+<p>Die unveränderte skalierte Wirkung des modifizierten <code>archived_pairs</code>-Modells ist</p>
+<pre class="formula"><code>Q_N = 19 Σ_j w_j + Σ_(i,j) c_ij w_j (y_j − y_i)².</code></pre>
+<p>Die sechs schon deklarierten Änderungen gegenüber dem reinen BD-Kern bleiben unverändert und erhalten keine neue physikalische Begründung. Die vier Gewichte w15,w17,w20,w22 bleiben null; ihre zugehörigen Uhren bleiben freie Innenvariablen. Die Terminaluhr τ und y7 sind verschiedene Argumentplätze.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Grösse</th><th scope="col">N25</th><th scope="col">N26</th></tr></thead><tbody>
+<tr><td>Ursprünglich freie Uhren</td><td>16</td><td>17</td></tr>
+<tr><td>Ursprünglich freie Gewichte</td><td>12</td><td>13</td></tr>
+<tr><td>Innenvariablen z</td><td>28</td><td>30</td></tr>
+<tr><td>Zusätzlich unbekannte späte Uhren l</td><td>4</td><td>4</td></tr>
+<tr><td>Gleichungen und Unbekannte insgesamt</td><td><strong>32</strong></td><td><strong>34</strong></td></tr>
+<tr><td>Kartenargumente</td><td>18</td><td>18</td></tr>
+<tr><td>Vollständige Jacobi-Einträge nach den Unbekannten</td><td>1.024</td><td>1.156</td></tr>
+<tr><td>Davon nicht identisch null</td><td>272</td><td>317</td></tr>
+<tr><td>Jacobi-Einträge nach allen Kartenargumenten</td><td>576</td><td>612</td></tr>
+<tr><td>Maximaler Polynomgrad der Gleichungen</td><td>2</td><td>2</td></tr>
+</tbody></table></div>
+<p>Die vollständigen Gleichungen sind im <a href="Gemischte_Karte_Register.json">Hauptregister</a> als exakte rationale Termlisten gespeichert, einschliesslich sämtlicher Zeilen- und Spaltenbezeichnungen. Sie werden nicht durch eine abstrakte Dimensionszählung ersetzt. Die Reihenfolge ist fest:</p>
+<pre class="formula"><code>e = (y0,y1,y2,y3)
+l = (y7,y8,y9,y10)
+c = (w0,w1,w2,w3,w7,w8,w9,w10,τ,W)
+z = (ursprüngliche freie Uhren, danach ursprüngliche freie Gewichte)
+u = (z,l)
+x = (e,c,pbar0,pbar1,pbar2,pbar3)</code></pre>
+<p>Die ursprünglichen Residuen sind zuerst die freien Dichtegleichungen, danach die freien Flussgleichungen. Ihre konstante invertierbare Zeilenabbildung L ordnet den Gradienten entsprechend um und multipliziert die Uhrgradienten mit −1/2. Deshalb gilt verbindlich:</p>
+<pre class="formula"><code>F = L Q_z,                 J = F_z = L H_zz,
+p_I = Q_e/38,
+G(z,l; e,c,pbar) = (F, p_I − pbar) = 0.</code></pre>
+<p>J ist der ursprüngliche Residuen-Jacobian. Er wird nicht mit der symmetrischen Hesse-Matrix H_zz gleichgesetzt. Der Faktor 1/38 entspricht der bisherigen Normierung Q=−38 S(sy,w); eine numerische physikalische Skala wird nicht gewählt.</p>
+<h2 id="section-4">3. Schur-Nachweis und lokale Karte</h2>
+<p>Die tatsächliche direkte Ableitung liefert</p>
+<pre class="formula"><code>G_u = [[J,          F_l],
+       [H_ez/38, H_el/38]],          F_l = L H_zl.
+
+H_el = 0,
+B = (H_el − H_ez J⁻¹ L H_zl)/38.</code></pre>
+<p>Der direkte frühe/späte Hesse-Block ist exakt null. Die stationäre Antwort B enthält dagegen die Rückwirkung über die Innenlösung. Sie ist genau der bereits zertifizierte vier-Uhr-Block. Aus H_el=0 folgt daher kein verschwindender stationärer Antwortblock.</p>
+<p>Setzt man C=H_ez/38 und D=H_el/38, so ergibt die beidseitige Blockelimination</p>
+<pre class="formula"><code>[[I, 0], [−C J⁻¹, I]] G_u [[I, −J⁻¹ F_l], [0, I]] = diag(J,B).</code></pre>
+<p>Die beiden Dreiecksmatrizen haben Determinante eins. Somit folgt exakt</p>
+<pre class="formula"><code>det(G_u) = det(J) det(B) ≠ 0.</code></pre>
+<p>Die Voraussetzungen sind für die 32 benannten stationären Archivfälle vorhanden. Der Satz über implizite Funktionen liefert um jeden dieser Zustände eine lokale Karte <code>(e,c,pbar) → (z,l)</code>. Der zugehörige Referenzwert von pbar ist der jeweilige frühe Kovektor des betreffenden Zustands. Es wird kein gemeinsamer pbar-Wert für N25 und N26 gewählt.</p>
+<p>Die Karte ist implizit festgelegt; dieser Schritt berechnet weder neue Lösungen noch Radien ihrer Fortsetzungsumgebungen. Die formale offene Umgebung ersetzt keine zertifizierte endliche Parameterbox. Auch ursprünglich einelementige Parameterintervalle behalten ihren bisherigen Geltungsbereich.</p>
+<h2 id="section-5">4. Exakte implizite Ableitungen</h2>
+<p>Bei festgehaltenem <code>(e,c)</code> gilt:</p>
+<pre class="formula"><code>∂l/∂pbar = B⁻¹,
+∂z/∂pbar = −J⁻¹ F_l B⁻¹.</code></pre>
+<p>Bei festem <code>(pbar,c)</code> lautet der frühe Antwortblock derselben stationären Randantwort</p>
+<pre class="formula"><code>R_II = (H_ee − H_ez J⁻¹ F_e)/38,
+∂l/∂e = −B⁻¹ R_II.</code></pre>
+<p>Diese Formeln sind exakte Blockidentitäten. Die <a href="audit_theorie/HERLEITUNG.md">getrennte Theorieprüfung</a> prüft die Reihenfolge der Matrixprodukte, Faktoren und Vorzeichen. Es wurde keine grosse neue Vollinverse ausgerechnet und keine numerische Schranke für B⁻¹ behauptet.</p>
+<h2 id="section-6">5. Welche Daten bleiben vorgegeben?</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Rolle</th><th scope="col">Daten</th><th scope="col">Anzahl</th></tr></thead><tbody>
+<tr><td>Frühe Koordinaten</td><td>y0,…,y3 und w0,…,w3</td><td>8</td></tr>
+<tr><td>Frühe mathematische Uhrkovektoren</td><td>pbar0,…,pbar3</td><td>4</td></tr>
+<tr><td>Weiterhin gehaltene späte Gewichte</td><td>w7,…,w10</td><td>4</td></tr>
+<tr><td>Weiterhin gehaltene Terminaldaten</td><td>τ,W</td><td>2</td></tr>
+<tr><td><strong>Gesamtzahl der Kartenargumente</strong></td><td></td><td><strong>18</strong></td></tr>
+</tbody></table></div>
+<p>Die vier frühen Gewichtskovektoren sind keine vier weiteren unabhängig einstellbaren Daten. Beide Ordnungen liefern exakt dieselben Polynome:</p>
+<pre class="formula"><code>p_w0 = 1/2,
+p_w1 = [19 + (y1−y0)²]/38,
+p_w2 = [19 − 9(y2−y0)² + (y2−y1)²]/38,
+p_w3 = [19 + 16(y3−y0)² − 9(y3−y1)² + (y3−y2)²]/38.</code></pre>
+<p>Bei gemeinsamen frühen Uhren sind diese Werte bereits festgelegt. Die Haupt- und Theorieprüfung bestätigen 344 Nullableitungen nach allen anderen aktiven Wirkungsargumenten. Die unabhängige Implementierung bezieht zusätzlich die vier pbar-Plätze je Ordnung ein und prüft dadurch 376 Nullableitungen. Das sind verschiedene Zählumfänge desselben Befunds.</p>
+<p>Die Aufzählung der 18 Argumente zählt mathematische Daten. Sie identifiziert keine 18 physikalischen Freiheitsgrade und liefert noch keine Entwicklung ausschliesslich aus frühen Daten. Die vier späten Uhren werden zwar ersetzt, aber die sechs späten beziehungsweise terminalen Argumente bleiben im jetzigen Vertrag als Eingaben vorgegeben. Ihre tatsächliche Unentbehrlichkeit oder unabhängige Wirkung wird erst im folgenden Rangtest untersucht.</p>
+<h2 id="section-7">6. Warum dies kein neues Variationsprinzip ist</h2>
+<p>Der Zusatz <code>−38 pbar·e</code> zur Wirkung ist bei festgehaltenem e hinsichtlich aller Ableitungen nach z und l konstant. Er erzeugt somit keine neue Gleichung <code>p_I=pbar</code>. Würde e stattdessen freigegeben, änderte sich der bisherige Vertrag der Anfangskoordinaten. Würde man l einfach zusätzlich frei variieren, entstünden Bedingungen für die späten Kovektoren.</p>
+<p>Der ausgeführte Gegenstand ist deshalb die ausdrücklich definierte algebraische Relation G=0 mit ihrer lokalen Umparametrisierung. Ein neues physikalisches Wirkungsprinzip, eine physische Legendre-Transformation und ein kanonischer oder retardierter Signalpropagator werden nicht hergeleitet.</p>
+<h2 id="section-8">7. Prüfung und Reproduktion</h2>
+<p>Die Hauptrechnung differenziert die vollständige Wirkung mit SymPy 1.14.0 und vergleicht sämtliche 4.420 Hesse-Einträge mit den unveränderten bisherigen Quellen. Die unabhängige Gegenrechnung verwendet eigene dünn besetzte Polynome mit rationalen Python-Fraction-Koeffizienten, eigene Ableitungen und einen direkten Aufbau über die ursprüngliche Kanteninzidenz.</p>
+<p>Beide Ergebnisse werden vor ihrem nachgelagerten vollständigen Vergleich getrennt gehasht. Sie teilen Rohdaten und Ausgabeformat, importieren aber keine wissenschaftliche Implementierung voneinander. Dies ist interne Implementationsunabhängigkeit, keine externe Replikation und kein Beweis mit einem formalen Beweisassistenten.</p>
+<p>Der vollständige Vergleich ist bestanden: <strong>7.406 Polynomzellen in 30 Matrixregistern</strong> sind exakt gleich, einschliesslich 1.666 nichtverschwindender Zellen und 5.535 rationaler Koeffiziententerme. Alle Variablenrollen, Masken und Bezeichnungen stimmen überein. Die getrennte Theorieprüfung bestätigt zusätzlich 22 nichtkommutative Blockidentitäten.</p>
+<p>Der <a href="audit_unabhaengig/Vergleichsregister.json">Vergleichsbeleg</a>, der <a href="audit_theorie/Theorieregister.json">Theoriebeleg</a> und das <a href="Integrationsregister.json">Integrationsregister</a> dokumentieren die jeweiligen Prüfungen. <a href="alles_pruefen.py">Alles prüfen</a> führt die neue Studie einschliesslich der vollständigen unveränderten Vorstudie lesend aus:</p>
+<pre class="command"><code>PYTHONDONTWRITEBYTECODE=1 python -B alles_pruefen.py</code></pre>
+<p>Die interne <a href="Validierung.json">Validierung.json</a> ist eine deterministische Prüfreferenz. Der tatsächliche Erfolg eines vollständigen Laufs wird erst nach dessen Ausführung ausgegeben. Die externen Auslieferungsnachweise protokollieren getrennt den Lauf im versiegelten Ordner und den Lauf aus einer frisch entpackten ZIP-Kopie, jeweils mit vollständiger Kontrolle von Dateimenge, Bytes und Änderungszeiten.</p>
+<h2 id="section-9">8. Geltungsbereich und nächster Schritt</h2>
+<p>Die zuvor festgestellte Trennung früher Kovektorwerte bei denselben archivierten späten Uhrwerten bleibt gültig. Getrennte lokale Umkehrbarkeit zeigt keine Überlappung der N25-/N26-Kovektorbildgebiete. Eine gemeinsame vollständige Präparation benötigt einen eigenen Kompatibilitätsnachweis. Die verschiedenen Vorzeichen der N26/light-Minoren an diskreten Archivgewichten werden weiterhin nicht zu einer Singularität auf einem unbewiesenen gemeinsamen stetigen Zweig interpoliert.</p>
+<p>Es wurden null neue Nullstellensuchen, Parameterpunkte, Antwortintervalle, Bildschnitte oder Skalenwahlen ausgeführt. Die bisherigen reinen BD-Ausschlüsse behalten ihren benannten Geltungsbereich. Den nächsten begrenzten Auftrag beschreibt der <a href="Anschlussvertrag.md">Anschlussvertrag</a>, Status <code>NEXT_CONTRACT_NOT_RUN</code>.</p>
+<p>Dieser Anschluss soll die tatsächliche lokale Abhängigkeit von den sechs weiterhin gehaltenen Argumenten q=(w7,w8,w9,w10,τ,W) prüfen. Da <code>D_q u=−G_u⁻¹ G_q</code> und G_u regulär ist, genügt eine Rangprüfung von G_q. Zwei symbolische Rangzeugen sollen vor einer einmaligen Bewertung auf den 32 vorhandenen Zustandsboxen fixiert werden. Ein generischer Rang allein beweist keinen Rang auf dem stationären Zweig; nullhaltige Zeugenintervalle müssen offen bleiben. Diese Anschlussrechnung wurde nicht vorweg ausgeführt.</p>
+<p><strong>P3 HOLD.</strong> Die acht Pilotradien und 60 Prüfpunkte bleiben <code>NOT_RUN</code>. Physikalischer Randimpuls, Materietransfer und retardierte Dynamik bleiben <code>NOT_DERIVED</code>; gemeinsame vollständige physikalische Anfangspräparation und gemeinsame N25-/N26-Bildüberlappung bleiben <code>NOT_PROVED</code>.</p></main><footer><p>Dieser Bericht ist ohne externe Skripte, Schriftdateien oder Netzwerkverbindung lesbar. Die relativen Beleglinks verweisen auf Dateien im vollständig entpackten Prüfpaket.</p><p>Darstellung: strukturell und inhaltlich geprüft. Visuelle Browserprüfung: NOT_RUN. Wissenschaftliche Nachweise stehen in den referenzierten Registern; die tatsächlichen vollständigen Replays werden gesondert protokolliert.</p></footer></body></html>

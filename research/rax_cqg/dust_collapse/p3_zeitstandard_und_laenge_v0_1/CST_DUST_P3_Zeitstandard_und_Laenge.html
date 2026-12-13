@@ -1,0 +1,96 @@
+<!doctype html><html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CST-DUST · Referenzuhr und Länge auf derselben Historie</title>
+<style>
+*{box-sizing:border-box}html{background:#e8efee;color:#163340;font:17px/1.56 system-ui,sans-serif}body{background:white;max-width:54rem;margin:0 auto}header,main,footer{padding:clamp(1.1rem,4.4vw,3.1rem)}header{background:#102f3b;color:white;border-top:6px solid #7cd5bb}h1,h2,h3{letter-spacing:-.02em;line-height:1.18;text-wrap:balance}h1{font-size:clamp(1.9rem,5.8vw,3rem);margin:.85rem 0}h2{font-size:clamp(1.36rem,4.3vw,1.75rem);margin:.35rem 0 .9rem}h3{font-size:1.1rem;margin:1.3rem 0 .5rem}header p{max-width:42rem;margin-bottom:0}p{margin:.6rem 0}.k,header small{color:#066557;letter-spacing:.075em;font-size:.82rem;font-weight:730;text-transform:uppercase}header small{color:#8be2c9}main{padding-top:1.4rem;padding-bottom:1.4rem}section{border-top:1px solid #cbdbdb;padding:1.4rem 0}.scroll{overflow-x:auto;margin:.9rem 0}table{border-collapse:collapse;font-size:.93rem;width:100%;font-variant-numeric:tabular-nums}td,th{padding:.55rem .48rem;text-align:left;vertical-align:top;border-bottom:1px solid #d0dedf}td{white-space:nowrap}th{background:#edf4f3;line-height:1.3}tr.mark td{font-weight:650;background:#e5f6ef}nav{display:flex;flex-wrap:wrap;gap:.6rem 1.15rem;margin-bottom:1.2rem;font-size:.91rem}a,summary{color:#006457;text-underline-offset:.18em}summary{font-weight:660;cursor:pointer}details{border:1px solid #c7dbda;padding:.75rem .95rem;margin:1rem 0;border-radius:.35rem}details[open]{background:#fafcfc}footer{padding-top:1.3rem;background:#eff5f5;font-size:.91rem}figure{margin:1.15rem 0}figcaption,.small{font-size:.88rem;color:#385865}svg{display:block;max-width:100%;height:auto;margin:0 auto .5rem}code{overflow-wrap:anywhere}.note{border-left:4px solid #13836d;background:#e6f6ef;padding:.8rem 1rem;margin:1.05rem 0}.hold{border-color:#ae6712;background:#fff3dc}.math{font:1.13rem/1.5 Georgia,serif;background:#edf3f5;padding:.58rem .75rem;overflow-wrap:anywhere}
+@media(max-width:540px){html{font-size:16px}table{font-size:.84rem}td,th{padding:.4rem .28rem}details{padding:.62rem}}
+@media print{html,body,header,footer{font-size:10.5pt;background:white;color:#163340}header small{color:#066557}nav{display:none}header,main,footer{padding:.5rem}figure,table,tr{break-inside:avoid}.scroll{overflow:visible}h2,h3{break-after:avoid}summary{display:none}details>*{display:block!important}}
+</style></head>
+<body><header><small>CST-DUST &nbsp; / &nbsp;P3 &nbsp; · &nbsp; 11. Dezember 2026</small>
+<h1>Welche Uhr passt zur Geometrie des Staubballs?</h1>
+<p>Auf der früheren N25-Modellgeometrie muss eine gleichförmig bewegte Sonde ab Ereignis 22 ihren zweiten Kontakt nach mehr als 70 % der Gesamtdauer erreichen. Die native Rohuhr setzt ihn spätestens bei 33,14 % an. Diese beiden Zeitangaben sind unvereinbar.</p></header>
+<main>
+<nav aria-label="Abschnitte"><a href="#test">Zeitvergleich</a><a href="#beweis">70-%-Schranke</a><a href="#laenge">Längen</a><a href="#grenzen">Geltung</a></nav>
+<section id="test"><div class="k">01 &nbsp; Zeitvergleich</div>
+<h2>Welche Daten sind unabhängig?</h2>
+<p>Der primäre Vergleich betrifft <strong>N25_light_20</strong>. Für diesen Zustand liegt aus einer früheren Studie eine flache Laborgeometrie mit 25 Ereignissen vor. Deren Referenzzeit stammt aus Lichtsignalen und einer inertialen Trägeruhr. Die Wahl der Stationen verwendet keine Werte der jetzt getesteten Rohuhr <i>y</i>. Die frühere Geometrie ist eine kinematische Modellannahme.</p>
+<p>Der neue Versuch übernimmt alle 25 Ereignisse und ergänzt die vier bereits in <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/489">PR 489</a> definierten Ereignisse. Die Reihen lauten 15 → 25 → 26 und 22 → 27 → 28. Für jede Reihe ist <i>u</i> der Anteil der Gesamteigenzeit vom Start bis zum mittleren Kontakt. Uhr und Länge werden auf <strong>derselben erweiterten Karte</strong> bestimmt.</p>
+<p class="note hold">Die vier neuen Kontakte besitzen keine früher aufgenommenen, unabhängig geeichten Zeitstempel. Die folgenden Empfangszeiten sind neu simuliert. Eine physikalische Zeit- und Längenmessung auf der ursprünglichen CST-Historie bleibt offen.</p>
+<div class="scroll"><table><thead><tr><th>Reihe</th><th>Vorhersage für N25_light_20</th><th>Neue Modellmessung</th></tr></thead><tbody>
+<tr><td>ab 15</td><td>55,0714 bis 55,0715 %</td><td>73,7382 bis 73,7423 %</td></tr>
+<tr class="mark"><td>ab 22</td><td>33,1342 bis 33,1343 %</td><td>96,5802 bis 96,5804 %</td></tr>
+</tbody></table></div>
+<p class="small">Die Modellmessung verwendet den direkten Vergleich der beiden zeitartigen Intervalle bei einer Taktweite von 2<sup>−24</sup> L. Alle tabellarischen Intervallgrenzen sind nach aussen gerundet. Die Unsicherheiten berücksichtigen die gewählten Rechen- und Taktgrenzen.</p>
+<h3>Wie die Referenzuhr geeicht ist</h3>
+<p>Die frühere Trägeruhr bewegt sich im Labor mit 3/5 der Lichtgeschwindigkeit. Die Lichtfront vom Sender bei −1 L trifft sie nach 5/2 L Laborzeit und damit nach 2 L Eigenzeit. Der zweite Sender lag bei 71751/32768 L. Sein Signal erreicht die Uhr beim Ereignis 12. Die archivierten Zählstände der Ereignisse 0, 12 und 10 sind 0, 561 und 1024 bei 512 Takten pro L. Die erneute Rechnung trifft alle drei Anzeigen.</p>
+<p>Wir rechnen im Ruhesystem dieser Uhr mit <i>c</i> = 1. Die beiden Endanzeigen ergeben mit je einem halben Takt Spielraum einen gemeinsamen Skalenfaktor von 1023/1024 bis 1025/1024. In <i>u</i> kürzt er sich heraus. In der Länge bleibt er erhalten. <strong>L ist eine Modelleinheit.</strong> Die Umrechnung in Meter oder Sekunden ist offen.</p>
+<details><summary>Wie sieben Empfänger Zeit und Ort rekonstruieren</summary>
+<p>Jeder der sechs Kontakte sendet im Modell einen Lichtimpuls aus. Ein Empfänger sitzt im Ursprung, sechs weitere bei ±2 L auf den drei Achsen. Die Empfänger sind ideal synchronisiert und stehen im Ruhesystem der Trägeruhr. Sie dürfen Licht nach dem Ende des Emissionsfensters empfangen. Diese passive Hilfsapparatur fügt dem geprüften Poset keine Ereignisse hinzu.</p>
+<p>Ein eigener Prozess erhält nur die sieben Empfangszähler je Kontakt, die Rasterfrequenz und den Basisabstand B = 2. Seien r₀ die zentrale Empfangszeit und p, q die Differenzen der positiven und negativen Achsenempfangszeiten zu r₀. Aus den Lichtkegelgleichungen ergeben sich der Abstand ρ zum Zentrum, die Sendezeit t und die jeweilige Koordinate x.</p>
+<div class="math">ρ = (2B² − p² − q²) / [2(p + q)]<br>t = r₀ − ρ<br>x = (q − p)(q + p + 2ρ) / (4B)</div>
+<p>Die drei Abstandseinschliessungen müssen sich schneiden. Die Gegenprobe mit einer absichtlich um eine halbe Zeiteinheit verfälschten Empfangszeit wird verworfen. Aus den rekonstruierten Kontakten folgen h und g als Quadratwurzeln der beiden positiven Werte Δt² − |Δx|². Dann ist u = h/(h+g). Die Formeln setzen geradlinige Bewegung zwischen den Kontakten voraus. Das Rechenprogramm kennt weder die Sollwerte noch die Koordinaten der Sender.</p>
+</details>
+<details><summary>Was lässt sich mit dem älteren Raster von 1/512 L sagen?</summary>
+<p>Für N25 ab 15 liefert die konservative direkte Eigenzeitrechnung auf diesem Raster nur die Spanne 0 bis 100 %. Ab 22 beträgt die Spanne 94,92 bis 100 %. Nicht alle Einzelabschnitte sind mit diesen groben Anzeigen als strikt zeitartig nachweisbar. Bei 1/4096 L sind beide Abschnitte jeder Reihe in beiden Modellen zeitartig aufgelöst.</p>
+<p>Für eine Sonde mit konstanter Geschwindigkeit kürzt sich der Lorentzfaktor im Zeitanteil heraus. Allein mit den rekonstruierten Emissionszeiten auf dem Raster 1/512 L ergibt die nachträgliche Kontrolle ab 15 den Bereich 72,81 bis 74,39 % und ab 22 den Bereich 95,91 bis 97,42 %. Die höhere numerische Auflösung des Hauptversuchs ist eine zusätzliche Modellvorgabe.</p>
+</details></section>
+<section id="beweis"><div class="k">02 &nbsp; Exakter Ausschluss auf N25</div>
+<h2>Warum keine gleichförmige Bahn die zweite Vorhersage retten kann</h2>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 182" width="640" height="182" role="img" aria-label="Reihe 22 auf N25. Alle Vorhersagen liegen zwischen rund 26 und 33 Prozent. Jede zulässige gerade Bahn erfordert mehr als 70 Prozent." font-family="system-ui,sans-serif" font-size="17">
+<rect width="640" height="182" rx="9" fill="#f0f5f5"/>
+<path d="M43 113H593" stroke="#738b94" stroke-width="1.5"/>
+<path d="M43 109v9 M180.5 109v9 M318 109v9 M428 109v9 M593 109v9" stroke="#738b94" stroke-width="1.5"/>
+<g text-anchor="middle" fill="#254554"><text x="43" y="140">0</text><text x="180.5" y="140">25</text><text x="318" y="140">50</text><text x="428" y="140">70</text><text x="593" y="140">100</text></g>
+<rect x="184.22" y="67" width="41.02" height="23" rx="2" fill="#b65124"/>
+<rect x="428" y="67" width="165" height="23" fill="#b1e4d3"/>
+<path d="M428 48V109" stroke="#0b6b5b" stroke-width="2.8" stroke-dasharray="5 3"/>
+<path d="M574.19 56V98" stroke="#103746" stroke-width="3.5"/>
+<g font-weight="600"><text x="205" y="41" fill="#943e14" text-anchor="middle">Native Werte</text><text x="511" y="41" fill="#075b4f" text-anchor="middle">u &gt; 70 %</text></g>
+<text x="318" y="168" text-anchor="middle" fill="#254554">Zeitanteil bis zum mittleren Kontakt in %</text>
+</svg>
+<figcaption>Orange zeigt die Hülle aller 16 N25-Vorhersagen ab 22. Grün zeigt die notwendige Bedingung. Der dunkle Strich markiert die konkret simulierte Messung. Die Schranke allein beweist keine Realisierbarkeit jedes Werts im grünen Bereich.</figcaption></figure>
+<p>Der Beweis benötigt nur drei alte Punkte und zwei Bedingungen der neuen Ordnung. Er gilt auch bei einem längeren Beobachtungsfenster.</p>
+<ol>
+<li>Seien V, W und F die alten Ereignisse 22, 15 und 5. Der Hilfspunkt C = 0,3 V + 0,7 W liegt strikt in der zeitartigen Vergangenheit von F. Die archivierten Koordinaten geben eine positive Zeitdifferenz von rund 0,163306 L und ein Intervallquadrat von rund +0,000329101 L². C ist ein geometrischer Hilfspunkt.</li>
+<li>Sei B das Endereignis 28. Auf einer inertialen Geraden liegt der mittlere Kontakt 27 bei P(u) = (1−u)V + uB. Die Ordnung verlangt, dass 5 vor 27 liegt. Bei u ≤ 0,7 läge also P(0,7) strikt in der Zukunft von C.</li>
+<li>Es gilt P(0,7) − C = 0,7(B − W). Damit müsste 15 vor 28 liegen. Diese beiden Ereignisse sind aber raumartig getrennt. Folglich gilt <strong>u &gt; 0,7</strong>.</li>
+</ol>
+<p>Der Nachweis wurde in beiden Koordinatensystemen und mit einer zusätzlichen Skalarproduktrechnung geprüft. Verwendet man für die drei alten Punkte nur simulierte Empfangszellen, ist das positive Vorzeichen in der geprüften Zweierfolge ab 1/8192 L gesichert.</p>
+<h3>Wie sich Reihe 15 unterscheidet</h3>
+<p>Auf einer alternativen geraden Bahn kann der Zwischenkontakt ab 15 zwischen 55 und 62 % der Gesamtdauer liegen. Die gesamte erweiterte Ordnung bleibt dabei erhalten. Dieser Bereich enthält sämtliche Vorhersagen beider Familien ab 15. Die Abweichung der ersten Messung hängt hier von der gewählten Bahn ab.</p>
+</section>
+<section id="laenge"><div class="k">03 &nbsp; Geometrische Länge</div>
+<h2>Wie weit liegen die beiden Messereignisse auseinander?</h2>
+<p>Für zwei raumartig getrennte Ereignisse verwenden wir die invariante Länge D = √(|Δx|² − Δt²). Das ist der räumliche Abstand in einem Bezugssystem, in dem beide Ereignisse gleichzeitig stattfinden. Die Punkte gehören zu den beiden Messreihen. Eine Identifikation mit dem Radius der Stauboberfläche ist dadurch nicht begründet.</p>
+<div class="scroll"><table><thead><tr><th>Modell</th><th>Ereignisse</th><th>D in L mit Skalenunsicherheit</th></tr></thead><tbody>
+<tr><td>N25</td><td>15 und 22 · alte Startstellen</td><td>0,71415 bis 0,71556</td></tr>
+<tr class="mark"><td>N25</td><td>25 und 27 · neue Zwischenpunkte</td><td>1,34858 bis 1,35123</td></tr>
+<tr><td>N26</td><td>15 und 22 · alte Startstellen</td><td>0,45191 bis 0,45281</td></tr>
+<tr><td>N26</td><td>26 und 28 · neue Zwischenpunkte</td><td>1,43182 bis 1,43463</td></tr></tbody></table></div>
+<p>Aus der bereits publizierten N25-Karte ergibt sich für die alten Startstellen direkt 0,71485353 L bei nomineller Skala. Die simulierte Empfangsmessung schliesst diesen Wert ein. Die neue Länge zwischen den beiden mittleren Kontakten liegt bereits auf dem groben Raster für N25 zwischen 1,33693 und 1,36313 L.</p>
+<p class="note"><strong>Wie eindeutig ist die neue Länge?</strong> Wird auf N25 nur das mittlere Ereignis der ersten Reihe auf ⅔ der Dauer verschoben, bleiben alle 406 Paarrelationen gleich. Die Länge zwischen den mittleren Punkten liegt dann bei 1,28407 bis 1,28660 L. Zwischen den beiden vollständigen Intervallen verbleiben mehr als 0,06199 L Abstand. Die Ordnung allein legt diese Länge daher nicht fest.</p>
+</section>
+<section id="grenzen"><div class="k">04 &nbsp; Geltung und Gegenproben</div>
+<h2>Welche Aussagen übertragen sich auf N26?</h2>
+<p>Für N26 wurden die 26 Punkte der früheren Kontrollkarte auf dieselbe Modellgesamtdauer von 2 L skaliert und um vier Kontakte ergänzt. Der Versuch erhält alle 435 Paarrelationen. Die früher gezogene N25-Laboruhr war N26 nicht zugeordnet. Die N26-Ergebnisse gelten daher als Modelltransfer.</p>
+<div class="scroll"><table><thead><tr><th>Reihe</th><th>Hülle aller Vorhersagen</th><th>Direkte Modellmessung</th></tr></thead><tbody>
+<tr><td>N25 ab 15</td><td>55,071 bis 61,259 %</td><td>73,738 bis 73,743 %</td></tr>
+<tr><td>N25 ab 22</td><td>25,677 bis 33,135 %</td><td>96,580 bis 96,581 %</td></tr>
+<tr><td>N26 ab 15</td><td>57,167 bis 61,318 %</td><td>74,198 bis 74,201 %</td></tr>
+<tr><td>N26 ab 22</td><td>25,591 bis 31,087 %</td><td>57,065 bis 57,066 %</td></tr></tbody></table></div>
+<p>Für die N26-Reihe ab 22 folgt im Emissionsfenster bis 2 L eine Untergrenze von mehr als 36,24 %. Bei Verlängerung des Fensters existiert dagegen eine Kontrollgeometrie mit Endzeit 21,32146769 L, in der sämtliche Anteile zwischen 25 und 32 % möglich sind. Hier lassen sich die Vorhersagen beider Reihen zugleich erfüllen. Die lange Bahn wurde nachträglich konstruiert.</p>
+<details><summary>Warum das Zeitfenster einen Unterschied macht</summary>
+<p>Der Zwischenpunkt A muss in der Zukunft des Startpunkts V und zugleich raumartig zum alten Endpunkt (2,0,0,0) liegen. Für t<sub>A</sub> ≤ 2 gilt daher 2−t<sub>A</sub> &lt; |x<sub>A</sub>| &lt; |x<sub>V</sub>|+t<sub>A</sub>−t<sub>V</sub>. Die konstante Geschwindigkeit liefert u = (t<sub>A</sub>−t<sub>V</sub>)/(t<sub>B</sub>−t<sub>V</sub>). Mit t<sub>B</sub> ≤ 2 erhält man u &gt; (2−t<sub>V</sub>−|x<sub>V</sub>|)/[2(2−t<sub>V</sub>)]. Die analytische Schranke der N25-Reihe ab 22 kommt ohne dieses Fenster aus.</p>
+<p>Für die Gegenbeispiele wurden die vollständigen Ordnungen an sämtlichen Ecken der angegebenen Bereiche geprüft. Jeder verschiebbare Zwischenpunkt läuft monoton auf einer zeitartigen Geraden. Sein frühester und spätester zulässiger Kontakt begrenzen damit auch alle Vergangenheits- und Zukunftsbeziehungen dazwischen.</p>
+</details>
+<details><summary>Wie sich Beschleunigung auswirken würde</summary>
+<p>Bei einer anderen Bewegung zwischen denselben Kontakten können identische Ankunftsdaten zu anderen Eigenzeiten gehören. Im Ruhesystem der geraden Bahn kann ein Hin- und Rückweg die erste Teilzeit verkürzen. Bei geradem Anteil a und gewünschtem Anteil u &lt; a darf der Bruchteil der ersten geraden Eigenzeit höchstens u(1−a)/[a(1−u)] betragen. Für die gewählte N25-Hauptbahn ab 22 sind das weniger als 1,76 %. Selbst für den grössten vorhergesagten Anteil müsste die Spitzengeschwindigkeit relativ zu dieser geraden Bahn dann mindestens 0,99984 c betragen. Diese bedingte Rechnung enthält keine Aussage über tatsächlich auftretende Beschleunigungen.</p>
+</details>
+<h3>Entscheid für P3</h3>
+<p class="note hold"><strong>P3 bleibt auf HOLD.</strong> Für einen physikalischen Test fehlen die unabhängigen Kontaktzeiten und ein geometrischer Längenstandard auf einer nativ präparierten Historie. Die acht Pilotradien und 60 Prüfpunkte bleiben auf NOT_RUN.</p>
+<p>Die nächste entscheidbare Frage ist, ob die native Dynamik für Reihe 22 eine inertiale Bewegung begründet. Dafür muss sie die Bahn oder die Beschleunigung unabhängig von der Uhrvorhersage bestimmen. Mit einer unabhängigen Geometrie lässt sich dann gezielt prüfen, ob der Hilfspunkt C weiterhin vor Ereignis 5 liegt.</p>
+</section></main>
+<footer><strong>Nachrechnung und Herkunft</strong>
+<p>32 archivierte Feldzustände auf zwei Ordnungen, zwei Hauptgeometrien und ein bereits früher zugeordneter Laborfall. Die 64 Vergleiche verwenden je Familie dieselbe geometrische Referenz. Die Vorhersagen waren bekannt. Die Suche nach den Hauptkarten erhielt nur Ordnungen und ältere Koordinaten. Der erste numerische Entwurf beider Karten bestand die exakte Prüfung.</p>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/79c2f555e65e44083ac59db7ae56a21f846354c4/research/rax_cqg/dust_collapse/p3_ungleiche_takte_v0_1">Ungleiche Takte und Quellarchiv</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/79c2f555e65e44083ac59db7ae56a21f846354c4/research/rax_cqg/dust_collapse/n25_n26_weltlinien_und_referenzuhren_v0_1">Frühere Zeitstandards</a></p>
+<p>Das begleitende Prüfarchiv enthält die Ausgangsdaten, alle Empfangszellen, die exakten Rechnungen und die Kontrollkarten. Im entpackten Ordner <code>python3 -B verify.py</code> ausführen. Python ab 3.10 genügt.</p></footer></body></html>

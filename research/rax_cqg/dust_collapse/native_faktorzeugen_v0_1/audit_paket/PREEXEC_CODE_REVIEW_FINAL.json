@@ -1,0 +1,70 @@
+{
+  "blocking_findings": [],
+  "changes_since_initial_static_review": [
+    "Pruefplan.md",
+    "ressourcenwache.py"
+  ],
+  "checks": {
+    "canonical_full_vector_lex_monomials": true,
+    "complete_witness_and_input_pins": true,
+    "exact_even_power_zero_rule": true,
+    "explicit_minimum_plan_and_factor_seal_membership": true,
+    "fixed_seed_per_family": true,
+    "no_main_interval_reads_in_independent_checker": true,
+    "one_evaluation_per_factor_and_case": true,
+    "primary_interval_controls_precede_cases": true,
+    "primitive_integer_factors_positive_lex_lead": true,
+    "pythonhashseed_zero_checked_and_recorded": true,
+    "rank_status_distinguishes_fixed_zero_from_rank_drop": true,
+    "rational_gamma_preserves_all_signs_and_multiplicities": true,
+    "separate_fraction_product_expansion": true,
+    "single_top_level_factor_list_per_family": true,
+    "source_manifest_hard_pin_in_both_implementations": true,
+    "sympy_version_ground_backend_cache_checked": true,
+    "syntax_checked_new_python_files": 7,
+    "whole_state_hashes_and_fixed_slots_preserved": true,
+    "write_guards_precede_calculation": true
+  },
+  "closed_findings": [
+    "Independent source manifest hash is now pinned.",
+    "Both independent write guards now reject existing output/sealed package before calculation.",
+    "Main plan/factor seals require explicit minimal code/source/product membership.",
+    "PYTHONHASHSEED=0 is checked and recorded.",
+    "Primary interval controls moved before scientific loop."
+  ],
+  "completed_utc": "2026-12-09T10:43:38.054790+00:00",
+  "final_guard_plan_alignment": "PASS_EXPLICIT_CHECKPOINT_SCOPE_WITH_FORMAL_GLOBAL_PEAK_PROOF_FALSE",
+  "new_scientific_factorizations_by_this_auditor": 0,
+  "new_scientific_results_read_by_this_final_code_review": false,
+  "new_stationary_evaluations_by_this_auditor": 0,
+  "package_changes_by_this_auditor": 0,
+  "previous_static_review_sha256": "8dfc2b49d0c42d795ab3d75b10c41c5300f204fdb0f9e04c8acc73be1f41113f",
+  "resource_monitor_scope": "PASS_OBSERVED_CONTAINERS only: current sympy.polys Python frames at call/return/exception, no line tracing; return values; active polynomial ancestors only at outermost Poly.factor_list return/exception; explicit observe calls. Function-body, operand-stack-only, C-internal and between-boundary alias-only peaks have no formal global bound.",
+  "reviewed_files_sha256": {
+    "Pruefplan.md": "b382e8729059729adf6ffec36aacac78b3e42caaba89b0bdc82734c3342380de",
+    "Quellen.json": "217714d79397d7c0120448c3e2065a35fac3ca7583c580fc4cba7ade89f3560b",
+    "audit_unabhaengig/PLAN.md": "197fc0fa49c54e3f3c8b839c73b7b80190d374963979bae85f7d1c31c1519648",
+    "audit_unabhaengig/fraction_core.py": "e4456616d41a2c1190f0593362ae63ab60ee539ea8d28f6cefe8669a4e83efd9",
+    "audit_unabhaengig/intervalle_pruefen.py": "c77fea1247ecc31fb3c1eacc38e4dde5e073eeacde34d864c771b8d1716bdafd",
+    "audit_unabhaengig/produkt_pruefen.py": "14aa76cf14a9a37e12c3c2d3208bc31b3aae2ba5dfff6d5cc50d497f07896d65",
+    "faktorintervalle_pruefen.py": "8507a9a07b4c782a630451cec745af7e4b3c1a3d2a64f6a936009c342ad0a2b2",
+    "faktorisieren.py": "72131a3cc61125880b676e2527ad190776796503a388209d6e63afdc3cb865f7",
+    "quellen_pruefen.py": "17c6f0483a520b628655cf705e382ad99c1b93b5411bd676dfcac596c3d9bbca",
+    "ressourcenwache.py": "3c1dfe00464feac0520421eb114f4851b8b909aef8aef5ce3a7577da727385c7"
+  },
+  "schema": "fixed_factor_final_static_code_review_v0_1",
+  "scientific_output_files_observed_absent": [],
+  "scientific_output_files_observed_present": [
+    "Faktorisierungsregister.json",
+    "Faktorisierung_Erstversiegelung.json",
+    "Faktorversiegelung.json",
+    "Faktor_Intervallregister.json",
+    "audit_unabhaengig/Produktregister.json",
+    "audit_unabhaengig/Faktor_Intervallregister.json"
+  ],
+  "source_study_copy": "PASS_252_BYTE_IDENTICAL_TO_SOURCE_PR_469",
+  "status": "PASS_FINAL_STATIC_CODE_REVIEW",
+  "synthetic_run_claims": "Reported PASS by root; this auditor read the final code and plan but did not repeat the controls.",
+  "timing_qualification": "The factorization register appeared during completion of this final static review. This report is not represented as a completed-before-execution approval; it does not change the independently sealed original code/plan chronology.",
+  "unchanged_previously_reviewed_files": 8
+}

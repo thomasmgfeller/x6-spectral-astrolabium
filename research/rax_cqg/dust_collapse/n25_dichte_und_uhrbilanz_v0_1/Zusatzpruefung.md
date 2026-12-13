@@ -1,0 +1,3 @@
+# Ergänzung nach Erkundung der sieben Anbindungen
+
+Die analytischen Zeugen für die sieben Fälle werden exakt über ihre ganze Box bewertet. Als ergänzender Belastungstest wird die bereits durch PR 437 untersuchte grössere Box mit Zusatzradius 1/128 verwendet. Der Vorfilter liefert 128 schwere und 86 leichte Anbindungen. Alle werden einzeln in (P,Q,U) aufgelöst und bei denselben archivierten Randbedingungen erneut geprüft. Einen Ausschluss nur bei einem rationalen Zertifikat oder einer sicheren Verletzung der Zeitordnung melden. Verbleibende Kandidaten gelten als unentschieden. Die Zeugen dürfen numerisch gesucht werden; der mitgelieferte Nachweis muss unabhängig vom Optimierer mit exakter Arithmetik wiederholbar sein.

@@ -1,0 +1,148 @@
+{
+  "archive_executions_by_audit": 0,
+  "blockers_in_reviewed_driver_scope": [],
+  "checks": [
+    "Complete fixed 12-stage order including source audit and complete inherited factor study",
+    "Inherited driver derives its own absolute ROOT and uses it as subprocess cwd",
+    "All new science/comparison commands explicitly use --check, original output paths and default independent symbol path",
+    "Every child uses interpreter -B and environment suppressing bytecode with fixed Python hash seed",
+    "Nonzero exits and unexpected stderr terminate; success emitted only after all stages",
+    "Full snapshots before and after include membership, SHA256, byte size, mtime_ns and mode",
+    "Final manifest membership and all four scientific seals checked before and after",
+    "Archive output must be new and outside study root; deterministic member order, dates and fixed permissions",
+    "ZIP CRC, exact complete member names and every contained byte compared with source files"
+  ],
+  "execution_status": "PASS_STATIC_DRIVER_SCOPE",
+  "files_sha256": {
+    "alles_pruefen.py": "641895f061a0c9a654456ad52d25b92b55da6609cb714d531749fae33df264da",
+    "paket_bauen.py": "434d7db580ef0f1c8729eb11a9033fb562a7f95a8661514c4abe55a9b41701a1",
+    "quellen/faktorzeugen/alles_pruefen.py": "2afa26f412b9885b78f5770e2eac2f40d45a6f5ae7a8cbc2834b54b15f4c93c1"
+  },
+  "fixed_default_commands_only": true,
+  "limitations": [
+    "Static source audit only; no subprocess, scientific replay or archive creation by this auditor",
+    "Report generator is outside this driver audit and must be present and checked by the actual final replay",
+    "A successful archive build alone is not a scientific replay",
+    "Observed original and fresh-ZIP complete replays still require separate external process receipts"
+  ],
+  "observed_at_utc": "2026-12-09T12:55:33.518164+00:00",
+  "schema": "delta45_static_replay_driver_audit_v0_1",
+  "scientific_executions_by_audit": 0,
+  "stages": [
+    {
+      "arguments": [
+        "audit_paket/source_audit.py",
+        "--check"
+      ],
+      "outer_timeout_seconds": 120,
+      "stage": "source_audit"
+    },
+    {
+      "arguments": [
+        "quellen/faktorzeugen/alles_pruefen.py"
+      ],
+      "outer_timeout_seconds": 1200,
+      "stage": "complete_inherited_factor_study"
+    },
+    {
+      "arguments": [
+        "hauptrechnung.py",
+        "controls"
+      ],
+      "outer_timeout_seconds": 30,
+      "stage": "primary_synthetic_controls"
+    },
+    {
+      "arguments": [
+        "audit_unabhaengig/kontrollen.py",
+        "--output",
+        "audit_unabhaengig/Kontrollen.json",
+        "--check"
+      ],
+      "outer_timeout_seconds": 30,
+      "stage": "independent_synthetic_controls"
+    },
+    {
+      "arguments": [
+        "integration_pruefen.py",
+        "controls"
+      ],
+      "outer_timeout_seconds": 30,
+      "stage": "logical_rule_synthetic_controls"
+    },
+    {
+      "arguments": [
+        "hauptrechnung.py",
+        "symbolic",
+        "--output",
+        "Symbolregister.json",
+        "--check"
+      ],
+      "outer_timeout_seconds": 510,
+      "stage": "primary_symbolic_replay"
+    },
+    {
+      "arguments": [
+        "audit_unabhaengig/unabhaengig_pruefen.py",
+        "symbolic",
+        "--output",
+        "audit_unabhaengig/Symbolregister.json",
+        "--check"
+      ],
+      "outer_timeout_seconds": 510,
+      "stage": "independent_symbolic_replay"
+    },
+    {
+      "arguments": [
+        "integration_pruefen.py",
+        "symbolic",
+        "--output",
+        "Symbolvergleich.json",
+        "--check"
+      ],
+      "outer_timeout_seconds": 60,
+      "stage": "complete_symbolic_comparison"
+    },
+    {
+      "arguments": [
+        "hauptrechnung.py",
+        "intervals",
+        "--output",
+        "Intervallregister.json",
+        "--check"
+      ],
+      "outer_timeout_seconds": 120,
+      "stage": "primary_interval_replay"
+    },
+    {
+      "arguments": [
+        "audit_unabhaengig/unabhaengig_pruefen.py",
+        "intervals",
+        "--output",
+        "audit_unabhaengig/Intervallregister.json",
+        "--check"
+      ],
+      "outer_timeout_seconds": 120,
+      "stage": "independent_interval_replay"
+    },
+    {
+      "arguments": [
+        "integration_pruefen.py",
+        "intervals",
+        "--output",
+        "Integrationsregister.json",
+        "--check"
+      ],
+      "outer_timeout_seconds": 60,
+      "stage": "complete_interval_comparison_and_logical_classification"
+    },
+    {
+      "arguments": [
+        "bericht_bauen.py",
+        "--check"
+      ],
+      "outer_timeout_seconds": 60,
+      "stage": "report_reproduction"
+    }
+  ]
+}

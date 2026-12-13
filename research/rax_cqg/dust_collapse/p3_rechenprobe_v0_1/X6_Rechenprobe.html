@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Welche Rechnung wird schneller?</title>
+<style>
+*{box-sizing:border-box}html{background:#f5f4ef;color:#102e39;font:17px/1.56 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;hyphens:auto}body{margin:0}header{background:#102f3b;color:#f8f6eb;border-top:6px solid #67d7c0}header>div,nav,main,footer{width:min(93%,970px);margin:auto}header>div{padding:30px 0 36px}h1,h2,.display{font-family:Georgia,serif;font-weight:400;letter-spacing:-.025em;line-height:1.09;text-wrap:balance}h1{font-size:clamp(2.2rem,6.3vw,4.15rem);margin:.46em 0 .32em}h2{font-size:clamp(1.72rem,4vw,2.42rem);margin:9px 0 18px}h3{font-size:1.09rem;line-height:1.36;margin:1.4em 0 .4em}p{margin:.6em 0;max-width:78ch}header p{color:#d9ebed;font-size:1.1rem;max-width:69ch}small,.muted,footer{font-size:.87rem;color:#4b6269}.tag{font-size:.73rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:#0a7162}header .tag{color:#90e8d3}.endtag{border:1px solid #96b5bb;border-radius:3px;padding:4px 8px;color:#e6f5fa;display:inline-block;letter-spacing:.07em}nav{display:flex;gap:8px 22px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #b6c5c2}a{color:#095f59;text-underline-offset:4px}nav a{font-size:.88rem;font-weight:700;text-decoration:none;padding:.25em 0}a:hover{text-decoration:underline}section{padding:29px 0;border-bottom:1px solid #bdcac8}section:last-child{border:0}footer{padding:12px 0 35px}.tilebox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#b9cfca;border:1px solid #b9cfca;border-radius:8px;overflow:hidden;margin:18px 0}.tilebox>div{background:#fff;padding:18px}.display{font-size:2.65rem;display:block;color:#00695e;margin-bottom:6px}.tilebox span{display:block;font-size:.9rem;line-height:1.4}.note,.call{padding:14px 19px;border-left:4px solid #007868;background:#e0f0e9;margin:18px 0 0}.call{background:#f8e9d5;border-color:#ae511e}.plot,.widget,.panel{padding:clamp(14px,3vw,26px);border:1px solid #c2d1cd;border-radius:9px;background:white;margin-top:18px}.line{display:grid;align-items:center;grid-template-columns:59px 1fr 98px;gap:12px;padding:8px 0}.track{height:18px;background:#e5e9e7;overflow:hidden;border-radius:3px}.ink{background:#007367;height:100%}.n{text-align:right;font-size:.92rem}.legend{margin:.5em 0 0;font-size:.84rem;color:#425e65}.labels{display:grid;grid-template-columns:1.15fr .9fr 1.4fr;gap:14px}label{font-size:.85rem;font-weight:680;display:block}select{display:block;font:inherit;font-size:1rem;font-weight:440;border:1px solid #819898;border-radius:6px;background:#fff;color:#102f3b;padding:9px;width:100%;min-height:48px;margin-top:5px}summary{min-height:46px;cursor:pointer;font-weight:710;padding:12px 3px;color:#10554f}select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #bf6417;outline-offset:3px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.95rem;margin:12px 0 5px}th,td{padding:10px 7px;border-bottom:1px solid #d4dedb;text-align:right;vertical-align:top}th:first-child,td:first-child{text-align:left}th{font-size:.85rem}td{white-space:nowrap}.ok{color:#006553;font-weight:700}.bad{color:#a23919;font-weight:750}.dim{color:#645a47;font-weight:690}#result{margin-top:15px}#reason{font-size:.94rem;margin:.65em 0}.formula,pre{background:#edf2ef;font: .94rem/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;border-radius:5px}details{border-top:1px solid #cad5d1;padding:4px 0}.panel details:first-child{border:0}.deep h2{font-size:1.6rem;margin:1.2em 0 .6em}.deep p,.deep li{font-size:.96rem}.deep li{margin:.65em 0}code{font-size:.92em;overflow-wrap:anywhere}.split{display:flex;justify-content:space-between;gap:9px;align-items:center;flex-wrap:wrap}[hidden]{display:none!important}
+@media(max-width:670px){html{font-size:16px}.tilebox,.labels{grid-template-columns:1fr}.tilebox>div{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:8px;padding:13px}.display{font-size:2rem;margin:0}.line{gap:8px;grid-template-columns:44px 1fr 85px}th,td{padding:9px 3px;font-size:.86rem}nav{gap:5px 18px}section{padding:23px 0}header>div{padding:19px 0 24px}ol{padding-left:1.2rem}.widget,.panel{padding:12px}.plot{padding:14px}}
+@media print{html,header{background:#fff;color:#111;font-size:10pt}header p,header .tag,.endtag{color:#111}nav,.labels{display:none}.plot,.widget,table,.tilebox{break-inside:avoid}.scroll{overflow:visible}header>div{padding:12px 0}section{padding:14px 0}.track,.ink{print-color-adjust:exact}}
+
+.tilebox b.display{font-size:clamp(1.56rem,4.4vw,2.5rem);white-space:nowrap}
+.pace{display:grid;grid-template-columns:1.5fr 2fr 5.4em;gap:10px;align-items:center;font-size:.92rem;margin:.9em 0}
+.pace b{text-align:right}.pace i{display:block;height:14px;background:#edf1ef;border-radius:2px}
+.pace em{display:block;height:100%;background:#007568;border-radius:2px}
+.pace:first-of-type em{background:#3d5e68}li{margin:.5em 0}ul{padding-left:1.3em}
+.refs a{display:inline-block;margin:.22em .8em .22em 0}
+h3{color:#153d48}.note h3,.call h3{margin:0 0 6px}
+@media(max-width:670px){.tilebox>div{grid-template-columns:115px auto}.pace{grid-template-columns:1.2fr 1fr 4.6em;gap:6px}.refs a{margin:.3em .6em .3em 0}}
+@media print{details>summary~*{display:block!important}.pace em,.pace i{print-color-adjust:exact}a{color:#143a40}h2,h3{break-after:avoid}}
+</style></head>
+<body>
+<header><div><div class="split"><span class="tag">X6 · Spectral Astrolabium · Methodenprüfung</span><span class="endtag">12. Dezember 2026</span></div>
+<h1>Welche Rechnung wird schneller?</h1>
+<p>Der Uhrenvergleich aus Etappe 2.8 lässt sich auf der CPU mit ganzen Zahlen beschleunigen. Bei grossen Kausalmengen sparen Bitmasken Speicher. Für den Staubball bleibt entscheidend, welche Grössen die Rechnung selbst vorhersagt.</p></div></header>
+<nav aria-label="Inhalt"><a href="#zeit">Uhren</a><a href="#ordnung">4D-Probe</a><a href="#staub">Staubball</a><a href="#system">Feldgleichungen</a><a href="#tablet">Tablet</a><a href="#belege">Quellen</a></nav>
+<main>
+<section id="zeit"><div class="tag">01 · Rechnung am veröffentlichten Datensatz</div><h2>Die exakte Gegenprüfung lohnt sich</h2>
+<div class="tilebox"><div><b class="display">12,1×</b><span>schneller mit zusätzlicher Kontrolle jeder gemeinsamen Anzeige</span></div><div><b class="display">12’508</b><span>Einzelentscheidungen stimmen einschliesslich der gefundenen Anzeigen überein</span></div><div><b class="display">HOLD</b><span>für P3. Acht Pilotradien und 60 Prüfpunkte bleiben auf NOT_RUN.</span></div></div>
+<p>Für einen festen Satz archivierter Endlösungen fragen wir, ob zwei entgegengesetzte Fensterurteile dieselben diskreten Uhrenanzeigen zulassen. Ist das möglich, kann ein Leser sie allein anhand dieser Anzeigen verwechseln. Der neue Code vergleicht die Grenzen von Brüchen durch Kreuzmultiplikation. Er braucht dafür weder eine GPU noch gerundete Gleitkommazahlen.</p>
+<div class="plot"><b>Median pro Durchlauf über alle elf Auflösungen</b>
+<div class="pace"><span>Archiv mit Brüchen</span><i><em style="width:100%"></em></i><b>19,231 s</b></div>
+<div class="pace"><span>Ganzzahlen mit Kontrolle</span><i><em style="width:8.287%"></em></i><b>1,594 s</b></div>
+<div class="pace"><span>Nur Ganzzahlverfahren</span><i><em style="width:3.46%"></em></i><b>0,665 s</b></div>
+<p class="muted">Lineare Zeitachse. Je drei lokale Läufe. Archiv und Ganzzahlverfahren liefen abwechselnd, die Kontrollvariante separat. Die Zeiten schliessen das Lösen der Feldgleichungen und das Einlesen des Archivs aus. Der Faktor 28,9 gilt nur für die schnellste Variante.</p></div>
+<p>Unter den 730 Endlösungen gibt es 412 positive und 318 negative Urteile. Ein erster Vergleich der möglichen Anzeige von 21 lässt über elf Auflösungen 3’127 Paar- und Auflösungskombinationen übrig. Vier Lesemodi ergeben 8’197 gemeinsame Anzeigen und 4’311 Ausschlüsse. Für jede gemeinsame Anzeige prüft die Kontrollvariante mit dem Bruchrechner beide Erklärungen. Separat wurden auch sämtliche Ausschlüsse und die Wahl der Zeugen mit dem Original verglichen.</p>
+<div class="scroll"><table><caption>Paare mit gemeinsamer Anzeige im endlichen Katalog</caption><thead><tr><th>Rate</th><th>Nur 21</th><th>21 und 19</th><th>21 und 22</th><th>Alle drei</th></tr></thead><tbody>
+<tr><td>2²⁷</td><td>778</td><td>414</td><td>726</td><td>414</td></tr>
+<tr><td>2³³</td><td>116</td><td>2</td><td>101</td><td>2</td></tr>
+<tr><td>2³⁴</td><td>40</td><td>0</td><td>35</td><td>0</td></tr>
+<tr><td>2³⁷</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p class="muted">Die Null bei 2³⁴ für 21 und 19 gilt für diese Punkte. Dazwischen sind weitere Lösungen möglich. Knoten 22 hat Gewicht null und dient nur dem Vergleich mit passivem Register.</p>
+<details><summary>Warum die schnelle Suche keine zulässige Anzeige überspringt</summary>
+<p>Mit H = 10²⁴ stehen die gespeicherten Tᵢ für Zeiten mit |tᵢ − Tᵢ/H| &lt; 1/H. Die Anzeigen zᵢ sind ganzzahlig. Innerhalb jeder Erklärung gilt dieselbe Rate G + δ mit |δ| ≤ 4 und derselbe Nullpunkt o. Die Eichmarken (0, 0) und (1, G) haben wie die übrigen Anzeigen eine Toleranz von zwei Takten. Daraus folgt |o| ≤ 2.</p>
+<div class="formula">rᵢ = H zᵢ − G Tᵢ
+|rᵢ − δ Tᵢ − H o| ≤ hᵢ
+hᵢ = 2H ± (G + 4), für Eichmarken 2H
+|(rᵢ − rⱼ) − δ (Tᵢ − Tⱼ)| ≤ hᵢ + hⱼ</div>
+<p>Für jedes feste δ sind die erlaubten Nullpunkte abgeschlossene Intervalle. Ihr gemeinsamer Schnitt ist genau dann nicht leer, wenn sich alle Paare schneiden. Die letzte Ungleichung gibt dafür die exakten Ratengrenzen. Gleiche Zeiten werden ohne Division geprüft. Die Suche schneidet alle Grenzen mit [−4, 4] und verwendet beliebig grosse ganze Zahlen.</p>
+<p>Ist T die grösste Zeit und V eine weitere, gilt für zwei Anzeigen mit derselben Bandbreite h zwingend</p>
+<div class="formula">H |T zᵥ − V zₜ| ≤ 2H(T − V) + h(T + V).</div>
+<p>Das folgt durch Eliminieren der Rate und |o| ≤ 2. Die Schranke verwirft nur unmögliche Kandidaten. Beide Erklärungen dürfen eigene Eichungen haben. Für eine einzelne Anzeige mit T &gt; H ergibt die Projektion der zwei Eichmarken einschliesslich der Toleranz genau das Intervall im Code.</p>
+<p>Ein Treffer im engeren Band belegt Überlappung. Scheitert auch das weitere Band, ist sie ausgeschlossen. Sonst meldet der Code einen offenen Grenzfall. Von 360 zusätzlichen Testfällen mit Wiederholungen und Grenzwerten blieb einer in beiden Rechnungen unentschieden. Der Test verlangte genau diese Enthaltung. Die beiden Programme teilen Daten, Vorfilter und Grundmodell. Ihr Vergleich ist keine unabhängige physikalische Validierung der Eichung.</p>
+</details>
+<div class="note"><h3>Empfehlung für Etappe 2.9</h3>Den geprüften Ganzzahlcode für einzelne Punkte einsetzen. Für 19→21 zuerst die Herkunft der Eichmarken und den positiven Übertragungsweg klären. Mit B = 7 alle 32 Hintergründe über −4 ≤ m ≤ 4 durch nach aussen gerundete Intervalle abdecken. Die vier Raten der Tabelle vorab festhalten. Bei unvollständiger Abdeckung, mehreren Urteilen oder unbekanntem Hintergrund bleibt die Entscheidung offen. Die zwölf Stellungen, den Fehlentscheid N25_light_25 und die historischen Kontrollen beibehalten.</div></section>
+<section id="ordnung"><div class="tag">02 · Skalierung auf der CPU</div><h2>Was 10’000 Ereignisse kosten</h2>
+<p>Ein flacher vierdimensionaler Diamant dient als Test mit bekannter Geometrie. Je Grösse wurden dreimal dieselben Punkte erzeugt, nach der Zeit sortiert, die strikte Ordnung und ihre Umkehrung aufgebaut und alle offenen Intervalle vergleichbarer Paare gezählt. Höhe und Prüfsummen sind enthalten. Gewichte, Gegenrechnung und Dynamik sind separat.</p>
+<div class="scroll"><table><thead><tr><th>N</th><th>Zeitartige Paare</th><th>Links</th><th>Beide Masken</th><th>Median</th></tr></thead><tbody>
+<tr><td>2’000</td><td>197’421</td><td>55’142</td><td>1,024 MB</td><td>0,097 s</td></tr>
+<tr><td>5’000</td><td>1’277’650</td><td>246’430</td><td>6,320 MB</td><td>0,516 s</td></tr>
+<tr><td>10’000</td><td>4’995’786</td><td>727’139</td><td>25,120 MB</td><td>2,478 s</td></tr></tbody></table></div>
+<p>Eine lückenlose Matrix braucht N²/8 Byte. Mit vollen 64-Bit-Wörtern pro Zeile sind es 8 N ⌈N/64⌉ Byte, bei 10’000 also 12,56 MB je Richtung. Der gesamte Messprozess mit Python, Hilfsfeldern und der Zusatzmessung erreichte rund 91,6 MiB. Die Grössen sind keine Obergrenze für andere Rechner.</p>
+<p>Für 8’192 vorab gewählte Indexpaare einschliesslich unvergleichbarer Punkte ergaben sich bei N = 10’000 pro Anfrage 3,05 µs einzeln mit NumPy, 0,63 µs mit Python-Ganzzahlen und 0,46 µs im Mittel in NumPy-Blöcken zu 1’024. Gemessen wurde nach einem Aufwärmlauf über fünf Wiederholungen. Der Durchsatz eines Blocks ist keine garantierte Latenz einer Einzelanfrage. Pro Schnitt fallen bis zu 157 Wörter an. Bei dichter Ordnung wächst die Arbeit für alle Schnitte wie O(N³/64) Wortoperationen.</p>
+<h3>Offene Intervalle und gewichtete Schichten</h3>
+<p>Die Masken enthalten alle strikten Vorgänger und Nachfolger, einschliesslich indirekter Beziehungen. Für x ≺ y ist I(x,y) ihr Schnitt. Bei reflexiven J-Mengen müssen x und y entfernt werden. Eine reine Linkmatrix reicht dafür nicht.</p>
+<p><b>POPCOUNT zählt Punkte.</b> Im Test enthalten I(0,89) und I(0,93) je einen Punkt. Ihre Gewichte sind 1,5 und 0,5. Bei Δw = 1 liegen sie in verschiedenen Schichten. Für mᵢ = 2wᵢ ∈ {1,2,3} speichern zwei zusätzliche Masken die Stellen von mᵢ.</p>
+<div class="formula">2 n_eff = popcount(I ∩ Maske₀) + 2 popcount(I ∩ Maske₁)</div>
+<p>Damit ist die Zuordnung zu den halboffenen Schichten für diese Testgewichte exakt. Auch die Quellgewichte der Beiträge mit 1, −9, 16, −8 gehen in die Kontrolle des Operatorausdrucks vor dem Vorfaktor ein. Für frei veränderliche Gewichte braucht es Summen mit gesicherten Grenzen und eine neue Prüfung bei jedem Schwellenwechsel.</p>
+<div class="call"><h3>Eine direkte Umstellung würde das X6-Modell ändern</h3>Für die bisherigen Koeffizienten von 16→21 und 2→21 müsste (w₁₆ + w₁₉)/w₁₉ &lt; 4 gelten. Etappe 2.8 belegt für alle 2’146 geprüften Boxen mindestens 6,241416578. Die gewichtete Schichtregel bleibt deshalb ein separater Test.</div>
+<details><summary>Verteilung und unabhängige Gegenrechnung</summary>
+<p>Die Spitzen bei t = ±½ werden ausgeschlossen. Für unabhängige gleichverteilte U und V gilt h = ½(2 min(U, 1−U))¹ᐟ⁴. Die Zeit ist je nach Hälfte h−½ oder ½−h, der Radius h V¹ᐟ³, die Richtung isotrop. Das entspricht vor der Rundung einer homogenen Poisson-Streuung bei festgehaltener Anzahl. Die Punkte werden auf Vielfache von 2⁻³⁰ gerundet. Die strikte zeitartige Ordnung wird auf diesem Gitter mit begrenzter 64-Bit-Ganzzahlarithmetik entschieden. Gleichzeitige und lichtartige Paare werden ausgeschlossen.</p>
+<p>Die zweite Implementierung prüft die gespeicherten 2’000 Punkte mit Gleitkommadifferenzen und rationaler Kontrolle in Lichtkegelnähe. Sie zählt für jeden Zwischenpunkt die Kombinationen seiner Vorgänger und Nachfolger. Die Prüfwerte der Ordnung und aller 197’421 Intervallgrössen stimmen überein. Es gibt 3’718’607 Dreierketten und eine längste Kette mit elf Schritten. Alle Gewichtssummen wurden zusätzlich verglichen, 22’297 Schwellennähen rational behandelt. Separate Tests decken Wortgrenzen und exakte Nullstrahlen ab. Die beiden grossen Läufe haben interne Konsistenzprüfungen, keine vollständige zweite Auszählung.</p>
+<p>Im kontinuierlichen Modell beträgt der erwartete Anteil vergleichbarer Paare 1/10. Bei N = 2’000 entspricht dies 199’900. Weil Paare einen Punkt teilen können, ist ihre Anzahl nicht binomialverteilt. Die Varianz beträgt 0,09 C(N,2) + 0,06 C(N,3). Der Mittelwert von 32 Startwerten war 201’269,34, rund 0,87 theoretische Standardfehler vom Soll entfernt. Das prüft grobe Verteilungsfehler. Für die beiden grossen Grössen wurde kein Ensemble kalibriert.</p>
+<p>Zum Vergleich erhält eine X6-Ordnung mit 1’977 zusätzlich angehängten leeren Empfängern ebenfalls elf Schritte, aber nur 19’931 Beziehungen. Die gleiche Höhe bei identischem N belegt keine vergleichbare Raumzeit und keine physikalische Verfeinerung.</p>
+</details></section>
+
+<section id="staub"><div class="tag">03 · Drei klassische Kontrollen</div><h2>Ein Staubball mit bekannten Antworten</h2>
+<p>Pro Masse folgen 400 Materialmarken auf zehn Schalen einer homogenen, räumlich flachen, kollabierenden FLRW-Innenlösung über fünf gemeinsame Zeitschnitte. Die 2’000 Ereignisse je Ball bilden eine gezielte Abtastung von Weltlinien. Es gibt keinen Aussenraum und keine berechnete Rückwirkung. Die Zufallspunkte der flachen Probe werden hier nicht verwendet.</p>
+<div class="scroll"><table><caption>Mittlere Zeit T* = 5√5/6 bei Anfangsradius 10 und G = 1</caption><thead><tr><th>M vorgegeben</th><th>Paare im Ball</th><th>R<sub>b</sub>(T*)</th><th>A<sub>ref</sub>(T*)</th><th>Bilanzrest</th></tr></thead>
+<tbody><tr><td>¼</td><td>61’056</td><td>9,578868</td><td>1’153,023696</td><td>0</td></tr>
+<tr><td>1</td><td>69’060</td><td>9,148264</td><td>1’051,688846</td><td>0</td></tr>
+<tr><td>4</td><td>89’488</td><td>8,254818</td><td>856,297906</td><td>0</td></tr></tbody></table></div>
+<p class="muted">Die Paarzahl bezieht sich auf alle fünf Zeitschnitte. Für ¼ und 4 stimmen die Flächen mit den auf sechs Nachkommastellen veröffentlichten Vergleichswerten überein.</p>
+<h3>Welche Information kommt von aussen?</h3>
+<ul><li><b>Gravitationsmasse M<sub>grav</sub>.</b> Die Eingabemasse bestimmt die Metrik. Das Zurückrechnen über H²R³/2 liefert in dieser Referenz die Misner-Sharp-Masse identisch. Im X6-Fallpaar sind sogar 164’025 geometrische Impulsantworten trotz getrennter Massenintervalle identisch. Ein Leser dieser Daten allein kann die beiden Zustände nicht trennen.</li>
+<li><b>Materialmarken ψ.</b> Schale und Richtung kennzeichnen jeden Tracer vorab. Ein nativer Leser müsste diese Identität ohne Kenntnis der eingebauten Nummerierung und ohne Zugriff auf spätere Daten wiederfinden.</li>
+<li><b>Fluss J<sub>uv</sub>.</b> Die Vorgabe transportiert die Masse exakt über vier Schnitte auf 1’600 positiven Links. Das Verändern einer Kante um eine Einheit erzeugt wie erwartet zwei Einheiten absoluten Bilanzrest. Im archivierten Modell mit gruppierten frühen und späten Rändern lässt sich ein nichtnegativer Vorwärtsstrom in 16 von 16 N25-Fällen, aber in keinem von 16 N26-Fällen realisieren. Die Randkonvention ist dafür wesentlich.</li>
+<li><b>Fläche A<sub>phys</sub>.</b> Der Abstand gegenüberliegender Randmarken wird mit dem bekannten Skalenfaktor in einen Durchmesser übersetzt. A = 4πR² setzt Kugelsymmetrie voraus. Dieselben konformen Ereigniskoordinaten und Markierungen auf statischem Grund ergeben 400π und geometrische Masse null. Das ist ein Gegenbeispiel zur Auslese allein aus Ordnung und Marken. Die statischen Testtracer bilden keine zweite gekoppelte Staublösung.</li></ul>
+<details><summary>Gleichungen und Prüfschwellen der Referenz</summary>
+<div class="formula">Tⱼ = j √500 / 24,  j = 0,…,4
+Tₛ = √(2000/M) / 3,  q = (1 − T/Tₛ)¹ᐟ³
+a = q²,  η = 3Tₛ (1 − q),  R = 10 a
+ρ = 3 M / (4π R³),  H = −2 / [3(Tₛ − T)]
+ä/a = −M/R³</div>
+<p>In konformer Zeit entscheidet der Vergleich von (Δη)² und dem quadrierten mitbewegten Abstand die strikte Ordnung. Nach Multiplikation mit 81 sind die räumlichen Quadrate ganzzahlig. Die kubischen Wurzeln werden mit rationalen Intervallen der Breite 10⁻³² eingeschlossen. Die Zeitschwellen liegen nachweislich zwischen benachbarten ganzen Zahlen. Flächen und übrige Tabellenwerte werden separat numerisch ausgewertet.</p>
+<p>Jede der 40 Richtungen in Schale s trägt M[s³−(s−1)³]/40’000. Die innere Hälfte des mitbewegten Radius enthält M/8. Die Bilanzprüfung summiert ganzzahlige Einheiten. Diese Verteilung setzt homogenen Staub voraus.</p></details>
+<div class="call"><h3>Warum P3 offen bleibt</h3>Erst dieselbe gekoppelte Historie mit unabhängig geeichter Masse, wiedererkennbaren Marken, bilanziertem Transport und geometrisch geeichter Oberfläche erlaubt die physikalische Prüfung. Der Modellvertrag verlangt unter anderem vier abgestimmte Dichten, die drei Massen und fünf Zeiten. Für R<sub>b</sub>, ρ, H und ä/a gelten 5 %, für Massenfehler und normierten Flussrest 2 %, für den Abstand der feinsten Stufen 2,5 %. Die Unsicherheit muss simultan zu 95 % abgedeckt sein. Die offenen Modellbedingungen D1 bis D7, Skalen und Ensembleplanung werden durch diese Kontrollrechnung nicht erfüllt.</div></section>
+<section id="system"><div class="tag">04 · Gleichungen und Ausschnitte</div><h2>Wann ein dünn besetzter Löser hilft</h2>
+<p>Für feste Koeffizienten c und Gewichte w ist die Uhrvariation der archivierten Wirkung linear in den Uhren, mit festem Rand affin. Bei freien Gewichten fordert dieselbe Wirkung zusätzlich</p>
+<div class="formula">Gⱼ(y) = 19 + Σᵢ cᵢⱼ (yⱼ − yᵢ)² = 0.</div>
+<p>Schon c₁₉,₂₁ = 1 liefert für die freie Gewichtszeile 21 eine zweite Ableitung nach y₁₉ von 2. Auch die Uhrgleichungen enthalten Produkte von Gewicht und Zeitdifferenz. Eine feste Schichtzuordnung allein linearisiert dieses System nicht. Im vorgelegten Auszug fehlt der vollständige Wortlaut von Proposition 3 und den Theoremen 2 und 5. Die Aussage hier gilt für die veröffentlichte Wirkung von Etappe 2.8.</p>
+<h3>Drei Aufgaben mit jeweils 20’000 Unbekannten</h3>
+<p>Die folgenden synthetischen Dirichlet-Probleme testen das Laufzeitversprechen. SciPy zerlegt jede Matrix mit <code>splu</code> und COLAMD, dann löst es für eine rechte Seite. Angegeben sind die Mediane aus drei Läufen mit jeweils neuem Aufbau und vorgegebener Threadzahl eins für die verwendeten BLAS-Umgebungsvariablen.</p>
+<div class="scroll"><table><thead><tr><th>Gitter</th><th>Einträge A</th><th>Einträge L + U</th><th>Aufbau bis Lösung</th></tr></thead>
+<tbody><tr><td>20’000</td><td>59’998</td><td>80’000</td><td>0,008 s</td></tr>
+<tr><td>100 × 200</td><td>99’400</td><td>1’541’578</td><td>0,054 s</td></tr>
+<tr><td>25 × 25 × 32</td><td>135’550</td><td>15’537’442</td><td>1,810 s</td></tr></tbody></table></div>
+<p>Beim dritten Gitter dauerte die Faktorisierung im Median 1,789 s, das anschliessende Lösen 0,016 s. Der relative Rückwärtsfehler lag jeweils unter 10⁻¹². Das begrenzt bei schlechter Konditionierung den Lösungsfehler allein noch nicht. Zwei vollständig miteinander verbundene Antiketten zu je 10’000 Punkten hätten bereits 100 Millionen Links. Auch die erste Schicht einer Kausalordnung kann dicht sein.</p>
+<p><b>Praktische Umsetzung.</b> Bei unveränderter Matrix die Zerlegung für weitere rechte Seiten wiederverwenden. Bei veränderten Gewichten oder Schichten die Matrix neu prüfen. Für die gekoppelten Gleichungen sind Newton-Schritte mit kontrolliertem Residuum denkbar. An Falten zusätzlich die Fortsetzung parametrisieren und die Existenz mit Intervallen absichern. Ein stationärer Randvergleich belegt keine zeitlich mögliche Signalübertragung.</p>
+<details open><summary>Warum ein exakter Ausschnitt von 30 Knoten täuschen kann</summary>
+<p>In der Dreierkette x ≺ z ≺ y macht das Entfernen von z aus einem Intervall der Grösse eins einen Link. Selbst ein ordnungskonvexer Ausschnitt kann die Randantwort einer stationären Rechnung verlieren. Ein kleines, exakt lösbares Beispiel zeigt diesen zweiten Fehler.</p>
+<div class="formula">S = (x−1)³/3 + (s−¼)x + (x−z)²/2 + (z−2)²/2
+Mit Aussenvariable z folgt z = (x+2)/2
+und s = ¼ − x² + 3x/2. Maximum 13/16.
+Ohne die beiden Terme mit z gilt
+s = ¼ − (x−1)². Maximum ¼.</div>
+<p>Bei s = ½ gibt es im vollständigen Problem zwei stationäre Lösungen und im Ausschnitt keine. Ein kleiner exakter Prüfer darf daher nur dann eine Aussage über die grosse Rechnung treffen, wenn alle Abhängigkeiten enthalten sind oder die Aussenantwort samt Fehlern kontrolliert übernommen wurde. Für einen invertierbaren linearen Aussenblock eignet sich das Schur-Komplement. Bei einem nichtlinearen Faltentest gehören auch die Ableitungen der Aussenantwort dazu.</p></details></section>
+<section id="tablet"><div class="tag">05 · Kosten und Handhabung</div><h2>Auf dem Tablet mit der CPU beginnen</h2>
+<ol><li><b>X6_Rechenprobe.ipynb</b> speichern. In <a href="https://colab.research.google.com/">Google Colab</a> über «Datei» und «Notebook hochladen» auswählen. Die Datei enthält die benötigten öffentlichen Daten bereits.</li>
+<li>Eine kostenlose CPU-Laufzeit auswählen. Unter «Laufzeit» auf «Alle ausführen» tippen. Die erste Ausgabe zeigt die tatsächlichen Versionen. Es braucht weder Drive-Zugriff noch einen GitHub-Schlüssel oder eine Installation.</li>
+<li>Am Ende müssen 12’508 Entscheidungen und die bestätigte Prüfsumme stehen. Eine Fehlermeldung bleibt ein offener Befund. Für die Zusatzmessung bis 10’000 Punkte in der ersten Codezelle <code>GROSSE_PROBE = True</code> wählen und erneut starten. Vor Sitzungsende die Ausgabe sichern.</li></ol>
+<h3>Welche Plattform eignet sich?</h3>
+<p><b>Colab.</b> Die freie Hardwarezuteilung ist variabel. Eine T4 und eine bestimmte Python-Version sind nicht zugesichert. Google listet unter anderem die Laufzeit 2026.07 mit Python 3.12.13 und NumPy 2.0.2 sowie 2026.10 mit Python 3.13.18. Frühere Versionen sind nur zeitweise auswählbar. Das Notebook verwendet NumPy und die Python-Standardbibliothek.</p>
+<p><b>Kaggle.</b> Die Dokumentation nennt 30 GPU-Stunden je Woche oder je nach Verfügbarkeit mehr. Vor dem Start die tatsächliche Restquote prüfen. Die aufgeführten 30 GB für CPU- und 29 GB für bestimmte GPU-Sitzungen beziehen sich auf den Arbeitsspeicher des Rechners. Für eine GPU-Messung müsste die Rechenarbeit ausdrücklich auf die GPU übertragen werden. Die Ganzzahlvergleiche in Python profitieren durch die Auswahl einer GPU allein nicht.</p>
+<p><b>Codespaces.</b> Sinnvoll für Entwicklung und reproduzierbare Berichte. GitHub Free für persönliche Konten umfasst monatlich 120 Kernstunden und 15 GB-Monate Speicher. Bei zwei Kernen entsprechen 120 Kernstunden höchstens 60 Laufstunden. Auch angehaltene Umgebungen können weiter Speicher verbrauchen. Vor Nutzung Kontingent und Ausgabenstopp prüfen. Für automatisierte Tests ist GitHub Actions ein eigener Dienst.</p>
+<div class="note">Die Zeiten stammen aus einer lokalen x86-64-Umgebung mit Python 3.12.16, NumPy 2.3.5 und SciPy 1.17.0. Es gab keinen Lauf auf einer Cloud-GPU, keine kostenpflichtige Buchung und keine Änderung an GitHub. Für eine spätere GPU-Entscheidung dieselben Eingaben samt Übertragungen, Synchronisation, Speicherverbrauch und Ergebnisprüfung messen. Nur den vollen Arbeitsgang vergleichen.</div></section>
+<section id="belege"><div class="tag">06 · Nachvollziehbarkeit</div><h2>Prüfwege und Quellen</h2>
+<p>Drei fachliche Gegenprüfungen behandelten die Struktur der Feldgleichungen, die kausalen Anforderungen an P3 sowie die unabhängige Auszählung des 4D-Diamanten. Der ZIP-Ordner enthält Messreihen, Eingangsdaten, Negativkontrollen, das eigenständige Notebook und denselben Ablauf als Python-Skript. Die Archivprüfung umfasst die Empfangsdaten. Das vollständige Ausgangsmodell wird dabei nicht erneut gelöst.</p>
+<div class="formula">python3 -B verify.py --check
+python3 -B verify.py
+python3 -B verify.py --full</div>
+<p>Die erste Variante prüft nur die Dateien, die zweite rechnet die Kontrollen nach. Der volle Lauf wiederholt auch den Archivvergleich, beide Nutzerfassungen und die Laufzeitmessungen. Prüfsumme der geordneten Uhrenzeugen einschliesslich der Ausschlüsse</p>
+<code>03dd0bb3fffbfa703f00e7197dc2d6f04dbfe34d29b63da76e2eb00fecc50113</code>
+<h3>X6 · Festgehaltener Stand 7036c2f</h3>
+<div class="refs">
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/7036c2fa4f189a7634d78f37d05f575463139ce0/research/rax_cqg/dust_collapse/p3_vergleich_v0_1/Nachweis.md">Etappe 2.8, §§ 3–5 und 11</a>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/7036c2fa4f189a7634d78f37d05f575463139ce0/research/rax_cqg/dust_collapse/p3_vergleich_v0_1/Anschluss.md">Prüfplan 2.9</a>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/7036c2fa4f189a7634d78f37d05f575463139ce0/research/rax_cqg/dust_collapse/model_contract_v0_1/CONTRACT.md#L95-L111">Modellvertrag § 5</a>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/7036c2fa4f189a7634d78f37d05f575463139ce0/research/rax_cqg/dust_collapse/correspondence_v0_1/results/eligibility.json">Zulassungsstatus</a>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/7036c2fa4f189a7634d78f37d05f575463139ce0/research/rax_cqg/dust_collapse/p3_native_massenreferenz_v0_1/README.md">Massenreferenz</a>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/7036c2fa4f189a7634d78f37d05f575463139ce0/research/rax_cqg/dust_collapse/p3_ereignis_7_und_strombilanz_v0_1/README.md">Strombilanz</a>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/7036c2fa4f189a7634d78f37d05f575463139ce0/research/rax_cqg/dust_collapse/material_current_surface_v0_1/README.md">Klassische Flächen</a>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/7036c2fa4f189a7634d78f37d05f575463139ce0/research/rax_cqg/dust_collapse/methods/checks/receiver_orders.py">Empfängerordnungen</a></div>
+<h3>Methoden und Anbieter · Stand 12. Dezember 2026</h3>
+<div class="refs"><a href="https://arxiv.org/abs/1709.03013">Cunningham und Krioukov · Kausalmengen</a>
+<a href="https://numpy.org/doc/stable/reference/generated/numpy.bitwise_count.html">NumPy · bitwise_count</a>
+<a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.linalg.splu.html">SciPy · splu</a>
+<a href="https://research.google.com/colaboratory/faq.html">Colab · Limits</a>
+<a href="https://research.google.com/colaboratory/runtime-version-faq.html">Colab · Versionen</a>
+<a href="https://www.kaggle.com/docs/efficient-gpu-usage">Kaggle · GPU-Zeit</a>
+<a href="https://www.kaggle.com/docs/notebooks">Kaggle · Hardware</a>
+<a href="https://docs.github.com/en/billing/concepts/product-billing/github-codespaces">GitHub · Codespaces</a>
+<a href="https://docs.github.com/en/actions">GitHub · Actions</a></div></section></main>
+<footer>X6 Spectral Astrolabium · Methodenprüfung zur Rechenleistung · Reproduzierbare Kontrollen, Stand P3 HOLD</footer></body></html>

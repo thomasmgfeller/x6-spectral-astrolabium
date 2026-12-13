@@ -1,0 +1,5 @@
+# Nachanalyse der 186 offenen Aufträge
+
+Die Häufung der Ausfälle bei positiver Änderung von 7 und die ersten Intervallschranken für die Maxima der 192 Lösungsbögen sind bereits bekannt. Diese Auswertung ist explorativ und bleibt getrennt vom ursprünglichen Versuch.
+
+Die 32 Konfigurationen der drei grenznahen Ausgangszustände werden sowohl mit Änderung von 7 allein als auch mit gemeinsamer Änderung beider Enduhren betrachtet. Aus der unteren Schranke von mehr als 0,000055 für das kleinste Maximum wird der kleinere Schritt 2⁻¹⁵ gewählt. Prüfe für alle 192 Bögen beide Schnittpunkte, sofern durch strikte Konkavität und Zwischenwertsatz gesichert. Werte die vollständige Trägerbedingung sowie die Meldungen getrennt je Lösung aus. Vergleiche ihre Urteile. Auch die sechs erreichbaren alten Ziele 2⁻¹² auf beiden Seiten der Umkehrstelle kontrollieren. Keine Beimischung dieser zusätzlichen Punkte zu den ursprünglichen 1 894 Messreihen. Kein Schluss auf andere Lösungszweige ausserhalb des nachgewiesenen Bereichs.

@@ -1,0 +1,290 @@
+{
+  "N26_solution": "T23=T24=t_plus; w23=w24=W*(tau-t_plus)/sqrt(D); incomparable labels permit equality.",
+  "P3": "HOLD",
+  "admissibility": "a>0, W>0, all 161 old strict relations, D>0, max(T4,T5,T6,T21)<(B+sqrt(D))/18<tau",
+  "admissible_branches": "Exactly one for each admissible boundary argument; domain need not be connected.",
+  "admissible_singular_cases": "None under the stated open domain.",
+  "algebraic_roots": {
+    "-1": {
+      "admissible_if_tau_gt_t_and_W_positive": false,
+      "denominator_sign_for_d_positive": -1,
+      "t": "B/18 - d/18",
+      "w": "-W*(-B/18 + d/18 + tau)/d"
+    },
+    "1": {
+      "admissible_if_tau_gt_t_and_W_positive": true,
+      "denominator_sign_for_d_positive": 1,
+      "t": "B/18 + d/18",
+      "w": "W*(-B/18 - d/18 + tau)/d"
+    }
+  },
+  "cases": {
+    "25": {
+      "action_identity": "PASS",
+      "all_old_predecessors": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        15,
+        16,
+        17,
+        19,
+        20,
+        21,
+        22
+      ],
+      "covector_identity": "PASS",
+      "full_old_covector": {
+        "15": "4*a*w23*(-T15 + T23)",
+        "16": "-a*(16*w23*(-T16 + T23) - 8*w24*(-T16 + T24))/2",
+        "17": "-a*(16*w23*(-T17 + T23) - 8*w24*(-T17 + T24))/2",
+        "19": "-a*(-9*w23*(-T19 + T23) + 16*w24*(-T19 + T24))/2",
+        "20": "-a*(16*w23*(-T20 + T23) - 8*w24*(-T20 + T24))/2",
+        "21": "-a*(w23*(-T21 + T23) - 9*w24*(-T21 + T24))/2",
+        "22": "-a*(-9*w23*(-T22 + T23) + 16*w24*(-T22 + T24))/2",
+        "3": "4*a*w23*(T23 - T3)",
+        "4": "-a*(w23*(T23 - T4) - 9*w24*(T24 - T4))/2",
+        "5": "-a*(w23*(T23 - T5) - 9*w24*(T24 - T5))/2",
+        "6": "-a*(w23*(T23 - T6) - 9*w24*(T24 - T6))/2"
+      },
+      "intermediate_coefficient_sum": 18,
+      "intermediate_old_coefficients": {
+        "15": -8,
+        "16": 16,
+        "17": 16,
+        "19": -9,
+        "20": 16,
+        "21": 1,
+        "22": -9,
+        "3": -8,
+        "4": 1,
+        "5": 1,
+        "6": 1
+      },
+      "maximal_old_predecessors": [
+        4,
+        5,
+        6,
+        21
+      ],
+      "new_new_pairs": [
+        [
+          23,
+          24
+        ]
+      ],
+      "new_relations": 29,
+      "terminal_old_coefficient_sum": -28,
+      "terminal_old_coefficients": {
+        "15": 0,
+        "16": -8,
+        "17": -8,
+        "19": 16,
+        "20": -8,
+        "21": -9,
+        "22": 16,
+        "3": 0,
+        "4": -9,
+        "5": -9,
+        "6": -9
+      },
+      "translation_orientation_identity": "PASS"
+    },
+    "26": {
+      "action_identity": "PASS",
+      "all_old_predecessors": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        15,
+        16,
+        17,
+        19,
+        20,
+        21,
+        22
+      ],
+      "covector_identity": "PASS",
+      "full_old_covector": {
+        "15": "-a*(-8*w23*(-T15 + T23) - 8*w24*(-T15 + T24))/2",
+        "16": "-a*(16*w23*(-T16 + T23) + 16*w24*(-T16 + T24))/2",
+        "17": "-a*(16*w23*(-T17 + T23) + 16*w24*(-T17 + T24))/2",
+        "19": "-a*(-9*w23*(-T19 + T23) - 9*w24*(-T19 + T24) - 8*w25*(-T19 + T25))/2",
+        "20": "-a*(16*w23*(-T20 + T23) + 16*w24*(-T20 + T24))/2",
+        "21": "-a*(w23*(-T21 + T23) + w24*(-T21 + T24) + 16*w25*(-T21 + T25))/2",
+        "22": "-a*(-9*w23*(-T22 + T23) - 9*w24*(-T22 + T24) - 8*w25*(-T22 + T25))/2",
+        "3": "-a*(-8*w23*(T23 - T3) - 8*w24*(T24 - T3))/2",
+        "4": "-a*(w23*(T23 - T4) + w24*(T24 - T4) + 16*w25*(T25 - T4))/2",
+        "5": "-a*(w23*(T23 - T5) + w24*(T24 - T5) + 16*w25*(T25 - T5))/2",
+        "6": "-a*(w23*(T23 - T6) + w24*(T24 - T6) + 16*w25*(T25 - T6))/2"
+      },
+      "intermediate_coefficient_sum": 18,
+      "intermediate_old_coefficients": {
+        "15": -8,
+        "16": 16,
+        "17": 16,
+        "19": -9,
+        "20": 16,
+        "21": 1,
+        "22": -9,
+        "3": -8,
+        "4": 1,
+        "5": 1,
+        "6": 1
+      },
+      "maximal_old_predecessors": [
+        4,
+        5,
+        6,
+        21
+      ],
+      "new_new_pairs": [
+        [
+          23,
+          25
+        ],
+        [
+          24,
+          25
+        ]
+      ],
+      "new_relations": 44,
+      "terminal_old_coefficient_sum": 48,
+      "terminal_old_coefficients": {
+        "15": 0,
+        "16": 0,
+        "17": 0,
+        "19": -8,
+        "20": 0,
+        "21": 16,
+        "22": -8,
+        "3": 0,
+        "4": 16,
+        "5": 16,
+        "6": 16
+      },
+      "translation_orientation_identity": "PASS"
+    }
+  },
+  "common_equations": [
+    "-W*a*(2*t - 2*tau)/4 - a*w*(-2*B + 36*t)/4",
+    "-a*(-2*B*t + C + 18*t**2)/4 - 1/2"
+  ],
+  "discriminant": "B**2 - 18*C - 36/a",
+  "full_F_differential_rank_N25": 2,
+  "full_F_differential_rank_N26": 4,
+  "global_stationary_gluing": "NOT_PROVED",
+  "hessian_inertia_N25": {
+    "negative": 1,
+    "positive": 1,
+    "zero": 0
+  },
+  "hessian_inertia_N26": {
+    "negative": 2,
+    "positive": 2,
+    "zero": 0
+  },
+  "inner_hessian": [
+    [
+      "-W*a/2 - 9*a*w",
+      "-a*(-2*B + 36*t)/4"
+    ],
+    [
+      "-a*(-2*B + 36*t)/4",
+      "0"
+    ]
+  ],
+  "inner_hessian_N26": [
+    [
+      "-W*a/2 - 9*a*w",
+      "-a*(-2*B + 36*t)/4",
+      "0",
+      "0"
+    ],
+    [
+      "-a*(-2*B + 36*t)/4",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "-W*a/2 - 9*a*w2",
+      "-a*(-2*B + 36*t2)/4"
+    ],
+    [
+      "0",
+      "0",
+      "-a*(-2*B + 36*t2)/4",
+      "0"
+    ]
+  ],
+  "inner_hessian_determinant_N26": "a**4*D**2/16",
+  "inner_hessian_determinant_each": "-a**2*D/4",
+  "mixed_boundary_derivative_symmetry": "PASS",
+  "new_source_coefficient_comparisons": 73,
+  "old_strict_order_pairs": 161,
+  "physical_boundary_impulse": "NOT_DERIVED",
+  "physical_material_transfer": "NOT_DERIVED",
+  "post_derivation_common_old_state_corollary": {
+    "conditions": "Same complete old T,w, same old kernel and a; arbitrary separately admissible positive held terminal data (tau25,W25) and (tau26,W26).",
+    "free_clock_obstruction_pair": [
+      15,
+      16
+    ],
+    "held_clock_not_used_as_free_equation": 3,
+    "not_excluded": [
+      "Shared smaller initial data",
+      "Different old complete solutions",
+      "Different old kernel contracts",
+      "Different geometric or action contracts"
+    ],
+    "old_isolated_stationarity_assumed": false,
+    "shared_terminal_special_case": {
+      "15": {
+        "old_variation_role": "free_clock",
+        "p25": "4*a*w*(-T15 + t)",
+        "p26": "8*a*w*(-T15 + t)",
+        "p26_minus_p25": "4*a*w*(-T15 + t)",
+        "strict_positive_on_domain": true
+      },
+      "3": {
+        "old_variation_role": "held_clock",
+        "p25": "4*a*w*(-T3 + t)",
+        "p26": "8*a*w*(-T3 + t)",
+        "p26_minus_p25": "4*a*w*(-T3 + t)",
+        "strict_positive_on_domain": true
+      }
+    },
+    "status": "EXCLUDED_IDENTICAL_COMPLETE_OLD_STATE_FOR_BOTH_BLOCKS_FOR_ALL_ADMISSIBLE_TERMINAL_DATA",
+    "terminal_parameter_scope": "Universal conditional statement over the pre-existing symbolic terminal family; no terminal data are selected, fitted or newly physically prepared.",
+    "timing": "Algebraic consequence identified during the new derivation, not a blind or separately preregistered result.",
+    "two_component_certificate": {
+      "delta_orientation": "p25_minus_p26",
+      "delta_p15": "4*a*(-T15 + t)*(u25 - 2*u26)",
+      "delta_p16": "-4*a*(T16*W25 - 2*T16*u25 + 4*T16*u26 - W25*tau25 + 2*t*u25 - 4*t*u26)",
+      "delta_p16_after_forced_equality": "-4*W25*a*(T16 - tau25)",
+      "division_free_lhs": "(t-T15)*delta_p16+2*(t-T16)*delta_p15",
+      "division_free_rhs": "-4*W25*a*(-T15 + t)*(T16 - tau25)",
+      "p15_equality_forces": "u25=2*u26 because t-T15>0",
+      "polynomial_identity": "PASS",
+      "rhs_strict_positive_reason": "a>0, W25>0, t>T15, tau25>t>T16 on the original strict domain.",
+      "source_free_clock_mask_check": "PASS for both 15 and 16"
+    }
+  },
+  "reduced_action": "-W/2-a*W*(R_N(tau)+m*(tau-t_plus)**2)/4, m=N-24",
+  "relation_geometry": "Smooth embedded exact Lagrangian graph p=-d_b(S_reduced), dimension 11, on the admissible open domain.",
+  "scope": "Conditional finite native birth-block relation only.",
+  "source_sha256": "d81a72a11e5f4cd64af65c9dbf2fde795a2499925ad997ac89fc7c9ec52fbc9f",
+  "status": "PASS",
+  "upper_root_partial_bi": "c_i*(t_plus-b_i)/sqrt(D)"
+}

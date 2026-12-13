@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Exakte Prüfung einer frühen CST-Geburt: normierte Informationskanäle, kausaler Anschluss, 672 Skalar-Lösungen und 224 Ausschlusszertifikate.">
+<title>CST-DUST · Frühe Geburt und Quellinformation</title>
+<style>
+:root{color:#173738;background:#edf2ef;font:17px/1.65 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:960px;margin:auto;background:#fff;padding:2.6rem clamp(1.1rem,5vw,3.8rem) 4rem}
+h1,h2,h3{line-height:1.25;color:#113b38}h1{font:600 clamp(2.1rem,5.5vw,3.3rem)/1.12 Georgia,serif;margin:.7rem 0 1.4rem}h2{font-size:1.5rem;margin-top:2.5rem}h3{font-size:1.12rem;margin-top:1.6rem}
+p{margin:.8rem 0}.eyebrow,.small{font-size:.9rem;color:#456564}.lead{font-size:1.15rem;border-left:4px solid #397c67;padding-left:1rem}.status{background:#faf3e4;border:1px solid #e5d2a4;padding:.8rem 1rem;margin:1.5rem 0;border-radius:.3rem}
+.scroll{overflow-x:auto;margin:1rem 0}table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums}th,td{padding:.65rem .6rem;text-align:left;vertical-align:top;border-bottom:1px solid #d8e3dd}th{background:#eaf2ed}td:first-child{min-width:8rem}
+a{color:#006365;text-underline-offset:3px}code{font-size:.91em;overflow-wrap:anywhere}pre,.eq{background:#f0f5f2;padding:.8rem 1rem;overflow:auto;border-radius:.2rem}pre{font-size:.85rem;white-space:pre-wrap}.eq{font-family:Georgia,serif;font-size:1.06rem;line-height:1.6}.note{border-left:3px solid #b6cbc2;padding-left:1rem}li{margin:.45rem 0}sub,sup{line-height:0}footer{margin-top:3rem;border-top:1px solid #d8e3dd;padding-top:1rem}
+@media print{body{background:white}main{padding:0;max-width:none;font-size:11pt}h2,h3{break-after:avoid}tr,.eq,.status{break-inside:avoid}a{color:inherit}.scroll{overflow:visible}}
+</style>
+</head>
+<body><main>
+<header><p class="eyebrow">CST-DUST · Endlicher Staubball · 8. Dezember 2026</p>
+<h1>Frühe Geburt: Welche Information erreicht die Quelle?</h1>
+<p class="lead">Der angekündigte Anschlussversuch ist ausgeführt. Eine Geburt vor dem N23-Stamm erzeugt codeabhängige Statistik und kann beim festgelegten Anschluss vor allen 18 Quellen liegen. Selbst vollständige Kenntnis des frühen Ausgangs liefert jedoch in keinem der 224 geprüften Fälle gemeinsame, vorab bestimmte Quellen- und Haltekraftbefehle für die unbekannte Fortsetzung N23/N25/N26.</p></header>
+<div class="status"><strong>P3: HOLD.</strong> Die acht Pilotradien und die 60 P3-Prüfpunkte stehen weiterhin auf <code>NOT_RUN</code>. Die neue Rechnung ist eine endliche klassische Informations- und Quellenprüfung.</div>
+<p class="small"><a href="README.md">Übersicht und Reproduktion</a> · <a href="Pruefregister.json">Exaktes Register</a> · <a href="Gegenregister.json">Unabhängige Gegenrechnung</a> · <a href="stationaer/STATIONARITAET_README.md">Stationäre Zertifikate</a> · <a href="Anschlussvertrag.md">Nächster Prüfvertrag</a></p>
+
+<h2>1. Anschluss an die letzte veröffentlichte Studie</h2>
+<p>Die Wachstumsstudie aus PR #457 hatte drei sechselementige Anfangsideale vor denselben N23-Stamm gesetzt. Ab diesem Stamm waren die Gewichte der drei untersuchten Zielordnungen für alle Anfangscodes gleich. Eine separate Geburt mit genau zwei kettenförmigen Vorfahren unterschied die Anfangsideale im Verhältnis 1 : 2 : 3. Damals erfolgte diese Geburt erst nach dem Stamm und konnte die alten Quellen nicht mehr informieren.</p>
+<p>Der neue Versuch verlegt genau diesen Schritt vor den Stamm. Er erfasst zusätzlich sämtliche anderen möglichen Ausgänge derselben Geburt. Die drei Anfangsideale besitzen 11, 10 und 11 zulässige Vorgängerideale. Insgesamt werden damit alle 32 Geburtsausgänge untersucht; auch das Leerideal, das Vollideal und alle Nichttreffer bleiben im Ensemble.</p>
+<p>Die Ordnungsdaten und übernommenen Methoden stammen aus Commit <code>1428bf6467527818a65dff0b421e0d23e530137b</code>. Die genaue Herkunft ist in <a href="Herkunft.json">Herkunft.json</a> und der <a href="stationaer/Stationaritaet_Provenienz.json">stationären Provenienzdatei</a> festgehalten. Es wurde kein Wachstumsgesetz auf einen gewünschten Endtyp angepasst.</p>
+
+<h2>2. Was tatsächlich gerechnet und geprüft wurde</h2>
+<div class="scroll"><table><thead><tr><th>Prüfung</th><th>Umfang</th><th>Befund</th></tr></thead><tbody>
+<tr><td>Vollständige frühe Geburt</td><td>32 Ausgänge, drei Referenzregeln</td><td>Exakte Verteilungen und Normierung; unabhängige Mengen- und Bitmaskenzählung stimmen überein.</td></tr>
+<tr><td>Kausaler Anschluss und späte Nullkontrolle</td><td>96 Geometrien</td><td>Früh liegt das neue Ereignis vor allen 18 Quellen; in der späten Kontrolle liegt keine alte Quelle in seiner Zukunft.</td></tr>
+<tr><td>Änderung alter freier Staubresiduen</td><td>1 088 Kombinationen</td><td>Alle Änderungen verschwinden exakt bei festem Frühteil.</td></tr>
+<tr><td>Skalarbefehle bei bekannter Fortsetzung</td><td>672 Probleme</td><td>Alle lösbar; beide Empfängeranschlüsse werden jeweils zugleich erfüllt.</td></tr>
+<tr><td>Vorab bestimmte Befehle bei unbekannter Fortsetzung</td><td>224 Probleme</td><td>Alle ausgeschlossen; jedes Problem besitzt einen rationalen Unmöglichkeitszeugen.</td></tr>
+<tr><td>Bedingte Fortsetzungen ab dem erweiterten Stamm</td><td>Alle 32 Frühpräfixe</td><td>Gleiche Zielpfadprofile und Vielfachheiten für alle frühen Ausgänge.</td></tr>
+</tbody></table></div>
+<p>Die 1 088 Fälle sind 32 Frühpräfixe mal 34 archivierte Staubzustände. Die 672 Skalarprobleme sind 32 Präfixe mal drei bekannte Fortsetzungen mal sieben Operatorparameter. Bei den 224 gemeinsamen Problemen bleiben die drei Fortsetzungen unbekannt; ein einziger Befehlssatz muss alle drei erfüllen. Die Parameter wurden unverändert übernommen:</p>
+<p class="eq">μ ∈ {0, 1/2, 1, 33/2, 35/2, 64, 256}.</p>
+<p>Hier bezeichnet μ den Parameter des stationären Skalaroperators L + μI. Die im folgenden Abschnitt verwendeten t<sub>i</sub> sind dagegen die Kopplungen des klassischen Wachstumsmodells.</p>
+
+<h2>3. Der frühe Effekt 1 : 2 : 3 ist real, aber statistisch</h2>
+<p>Sei k = 1, 2, 3 die Wurzelvalenz der drei Präparationen. Ihre bisherigen Modulo-3-Codes sind entsprechend 1, 2 und 0. Für eine Geburt mit einem bestimmten Vorgängerideal verwendet die klassische Rideout–Sorkin-Regel</p>
+<p class="eq">α(n,r,m) = λ(r,m) / λ(n,0),<br>λ(r,m) = ∑<sub>i=m,…,r</sub> binom(r−m,i−m) t<sub>i</sub>.</p>
+<p>r zählt die strikten Vorfahren, m deren maximale Elemente. Die Referenzfälle sind transitive Perkolation bei p = 1/2 und p = 1/3 sowie t<sub>i</sub> = 1/(i+1). Alle drei Codes verwenden dieselbe Kopplungsfolge. Die Übergangsregel und ihr Perkolationssonderfall sind in <a href="https://arxiv.org/abs/gr-qc/9904062">Rideout und Sorkin, Phys. Rev. D 61, 024002</a> beschrieben.</p>
+<p>Der binäre Record B meldet nur, ob die neue Geburt genau zwei kettenförmige Vorfahren besitzt. Für jedes Frühideal gibt es genau k solche Vorgängerideale. Daher gilt</p>
+<p class="eq">P(B=1 | k) = k a,<br>a = (t<sub>1</sub> + t<sub>2</sub>) / λ(6,0).</p>
+<div class="scroll"><table><thead><tr><th>Regel</th><th>Code 1: k=1</th><th>Code 2: k=2</th><th>Code 0: k=3</th></tr></thead><tbody>
+<tr><td>p = 1/2</td><td>1/32</td><td>1/16</td><td>3/32</td></tr>
+<tr><td>p = 1/3</td><td>16/243</td><td>32/243</td><td>16/81</td></tr>
+<tr><td>t<sub>i</sub> = 1/(i+1)</td><td>35/762</td><td>35/381</td><td>35/254</td></tr>
+</tbody></table></div>
+<p>Früh statt spät erhöht bei p = 1/2 die Trefferwahrscheinlichkeit um den Faktor 2<sup>23</sup>. Die Codeverteilungen überlappen trotzdem. Ein Treffer kann bei jeder der drei Präparationen auftreten; sein blosses Auftreten identifiziert keinen Code sicher.</p>
+<p>Für den folgenden Decodervergleich werden die drei Präparationen ausdrücklich gleich häufig gewählt, P(k)=1/3. Dies ist eine Auswertungsannahme des Kontrollversuchs und keine aus dem Wachstum hergeleitete Anfangsverteilung. Dann liefert ein Treffer die posterioren Gewichte 1/6, 1/3 und 1/2. Der optimale Entscheider aus B erreicht bei p = 1/2 nur</p>
+<p class="eq">P<sub>richtig</sub>(B) = 17/48 ≈ 35,42 %,<br>P<sub>Fehler</sub>(B) = 31/48.</p>
+<p>Ohne Beobachtung beträgt die Vergleichsbasis 1/3. Der kleine Vorteil ist exakt berechnet. Er reicht für eine verlässliche Dreiwertentscheidung in jedem Lauf nicht aus.</p>
+
+<h2>4. Ein nutzbarer Record mit ausdrücklicher Enthaltung</h2>
+<p>Die reichere Beobachtung Z = (r,m) enthält die vollständige Vorfahrenzahl und die Zahl maximaler Vorfahren der einen neuen Geburt. Der Entscheider erhält ausschliesslich diese Signatur, keinen Zugriff auf das gesamte frühe Poset. Bei p = 1/2 steigt sein bestmöglicher mittlerer Erfolg auf 9/16 = 56,25 %.</p>
+<p>Für eine wissenschaftlich sichere Ausgabe ist ein anderer Modus nützlicher: Nur Signaturen, die innerhalb der drei deklarierten Präparationen exklusiv sind, erhalten einen Code. In allen anderen Fällen gibt der Leser <code>HOLD</code> aus.</p>
+<div class="scroll"><table><thead><tr><th>Eindeutiger Code</th><th>Exklusive Signaturen (r,m)</th><th>Entscheidbare Fälle innerhalb dieses Codes bei p=1/2</th></tr></thead><tbody>
+<tr><td>1</td><td>(5,3)</td><td>1/16</td></tr>
+<tr><td>2</td><td>(4,1), (5,2)</td><td>1/4</td></tr>
+<tr><td>0</td><td>(4,3), (5,1)</td><td>9/32</td></tr>
+</tbody></table></div>
+<p>Bei gleich verteilten Präparationen beträgt die sichere Entscheidungswahrscheinlichkeit deshalb 19/96 ≈ 19,79 %; in den übrigen 77/96 ≈ 80,21 % wird enthalten. Dies sind exakte Modellwahrscheinlichkeiten, keine gezählten 96 empirischen Versuche. Die Referenzregeln p = 1/3 und harmonische Kopplungen liefern entsprechend 118/729 und 1036/5715 sichere Entscheidungen im Mittel.</p>
+<p>Dieser Leser ist in <a href="record_auslesen.py">record_auslesen.py</a> umgesetzt. Er benutzt nur die Vergangenheit des ausgezeichneten Messereignisses. Alle 32 Geburtstypen, ihre 96 späteren Erweiterungen und Umbenennungen wurden geprüft. Das <a href="Beispiel_Record.json">beigefügte Beispiel</a> liefert aus (r,m) = (5,3) den Code 1.</p>
+<p class="note">Der Reader benötigt ein ausgezeichnetes Messereignis und die Zusicherung, dass die Präparation zum deklarierten Dreierensemble gehört. Die physische relationale Markierung und ein Messfehlermodell sind noch nicht hergeleitet. Ein nachträglich verwendetes Geburtslabel allein ist kein physikalischer Record.</p>
+<p>Auch eine Anpassung der gemeinsamen Kopplungen kann die vollständige Einzelentscheidung aus diesen Records nicht beliebig verbessern. Für alle endlichen t<sub>i</sub> ≥ 0 mit t<sub>0</sub> = 1 und gleichem Prior gelten</p>
+<p class="eq">P<sub>MAP</sub>(B) &lt; 4/9,<br>P<sub>MAP</sub>(Z) &lt; 28/45 ≈ 62,22 %.</p>
+<p>Der zweite Nachweis ergibt sich aus dem Zählerpolynom (t<sub>0</sub> + 10t<sub>1</sub> + 28t<sub>2</sub> + 36t<sub>3</sub> + 24t<sub>4</sub> + 8t<sub>5</sub> + t<sub>6</sub>)/3 und dem Nenner λ(6,0). Der grösste Quotient entsprechender Koeffizienten ist 28/45. Der positive t<sub>0</sub>-Beitrag macht die Schranke für endliche Kopplungen strikt. Die Grenzen sind Suprema; sie werden mit wachsendem t<sub>1</sub> beziehungsweise t<sub>2</sub> angenähert.</p>
+
+<h2>5. Erreichbarkeit und erhaltene Staubgleichungen</h2>
+<p>Jeder sieben Ereignisse umfassende Frühteil J wird vollständig vor N23, N25 oder N26 gesetzt. Bei dieser Ordinalsumme liegt die neue Geburt konstruktiv vor allen 18 Stellplätzen. Die entsprechende späte Kontrollgeburt erreicht keinen alten Stellplatz. Damit ist die frühere zeitliche Blockade im Versuchsaufbau beseitigt.</p>
+<p>Diese Erreichbarkeit ist eine Ordnungsbeziehung. Sie beweist für sich noch keinen dynamischen Transport durch ein Materie- oder Skalarfeld. Ebenso liefern 18 Leser desselben Records 18 Kopien einer einzigen Zufallsvariable; daraus entstehen keine 18 unabhängigen Stichproben.</p>
+<p>Alle Intervalle zwischen alten Ereignissen bleiben unverändert. Neue Kreuzterme treffen keine frei variierte positive alte Dichte. Bei den betroffenen freien alten Uhren verschwindet das archivierte Gewicht exakt. Daher verschwinden alle Änderungen der alten freien Dichte- und Uhrgleichungen in 1 088 Kombinationen.</p>
+<p>Die frühen Uhren und Gewichte bleiben dabei feste Präparation. Die Rechnung löst keine frei variierte neue Staubgeschichte. Im übernommenen Modell behalten die frühere Wurzel und ihre unmittelbaren ersten Nachfolger die Dichteausdrücke D<sub>Wurzel</sub> = 19 und D<sub>j</sub> = 19 + (T<sub>j</sub>−T<sub>Wurzel</sub>)² &gt; 0. Sie erfüllen deshalb bei freier positiver Anfangsdichte die geforderte Gleichung D = 0 nicht.</p>
+
+<h2>6. Die entscheidende Quellenprüfung</h2>
+<p>Auf jeder neuen Geometrie wird der vorhandene symmetrische Intervall-Laplace-Operator neu aufgebaut. Die bisherige Feldstütze ab altem Ereignis 1, die 18 Stellplätze, der Zielwert 1 und beide Empfängeranschlüsse bleiben fest. Feld und Quelle verschwinden an den sieben frühen Orten. Die Gleichungen dieser Orte werden trotzdem mitgeführt.</p>
+<p>Bei <strong>bekannter</strong> Fortsetzung sind alle 672 Probleme lösbar. Für jede Geometrie und jeden Parameter existiert ein geeignetes Paar aus Vorbereitungsquelle und Haltekraft, das beide Empfängeranschlüsse erfüllt.</p>
+<p>Für die <strong>unbekannte</strong> Fortsetzung erhält der Regler sogar den gesamten markierten Frühteil J. Seine numerischen Befehle dürfen von J, Stellplatz und Parameter abhängen, müssen aber bei N23, N25 und N26 dieselben bleiben. Kein solches Vorabkommando existiert in den 224 geprüften Fällen.</p>
+<p class="eq">U<sub>J,23,μ</sub> ∩ U<sub>J,25,μ</sub> ∩ U<sub>J,26,μ</sub> = ∅.</p>
+<p>U bezeichnet hier die Menge der zulässigen Quellen- und Haltekraftbefehle im jeweiligen stationären Kontrollproblem. Für jedes leere gemeinsame System A x = b ist ein rationaler Zeuge y archiviert und unabhängig verifiziert:</p>
+<p class="eq">yᵀ A = 0, &nbsp; yᵀ b = 1.</p>
+<p>Wäre A x = b lösbar, folgte daraus zugleich 0 = yᵀ A x = yᵀ b = 1. Die Ausschlüsse benötigen deshalb keine numerische Toleranz und sind mehr als fehlgeschlagene Optimierungsversuche.</p>
+<p>Ein B- oder Z-abhängiger Befehl ist eine Spezialform eines J-abhängigen Befehls. Weniger frühe Information kann die leere Lösungsmenge nicht füllen. Der präzise Befund lautet daher: <strong>Vollständige frühe Präfixkenntnis ersetzt im geprüften stationären Vorabvertrag die fehlende Fortsetzungsinformation nicht.</strong></p>
+<p class="note">Dieser Ausschluss betrifft die 32 Präfixe, sieben Parameterwerte und festgelegten Quellen- und Randbedingungen. Eine spätere Rückkopplung, bei der dieselbe Funktionsregel nach neuen lokalen Messungen unterschiedliche Stellwerte erzeugt, wurde damit nicht ausgeschlossen. Auch andere materiell bestimmte Stellereignisse oder eine anders hergeleitete gemeinsame Dynamik fallen ausserhalb dieses Vertrags.</p>
+
+<h2>7. Der frühe Record wählt weiterhin keine Zielgeometrie</h2>
+<p>Ab dem präparierten J⊕N23-Stamm haben alle 32 frühen Ausgänge dieselben Zielpfadprofile und Vielfachheiten. Dies belegt die Gleichheit für jede gemeinsame Kopplungsfolge der deklarierten Familie. Bei p = 1/2 und unabhängig gleichverteiltem Beobachtungsende nach H = 0, 1, 2 oder 3 Geburten sind die absoluten Gewichte</p>
+<div class="scroll"><table><thead><tr><th>Beobachteter Zieltyp</th><th>Gewicht</th></tr></thead><tbody>
+<tr><td>N23</td><td>1/4</td></tr><tr><td>N25</td><td>1/33 554 432</td></tr><tr><td>N26</td><td>1/1 099 511 627 776</td></tr>
+<tr><td>Alle übrigen Endtypen</td><td>824 633 688 063 / 1 099 511 627 776</td></tr>
+</tbody></table></div>
+<p>Die drei Zielordnungen sind kein vollständiges Ensemble. Insbesondere ist das Gewicht 1/4 von N23 hier die Wahrscheinlichkeit des sofortigen Beobachtungsendes H=0. Es ist keine Wahrscheinlichkeit eines physikalischen Kollapsausgangs.</p>
+<p>Das siebte Frühereignis erhöht bei den Zielschritten sowohl die Gesamtzahl als auch die Vorfahrenzahl um eins. In der Perkolationsformel p<sup>m</sup>(1−p)<sup>n−r</sup> bleiben diese Zielgewichte daher dieselben wie im Vorgängerexperiment. Bei den harmonischen Kopplungen ändern sich die absoluten Zahlen; ihre Gleichheit über alle frühen Präfixe bleibt erhalten.</p>
+<p>Sei q<sub>y</sub> das gemeinsame bedingte Gewicht eines Zieltyps. Eine Auswahl von Läufen, die nur vom frühen J und unabhängigem Hilfszufall abhängt, lässt P(Y=y | akzeptiert) = q<sub>y</sub> unverändert. Auch die sicheren Records mit Enthaltung wählen dadurch keinen späteren Staubtyp. Eine vom späteren Endtyp abhängige Auswahl würde eine zusätzliche Selektion einführen und müsste ausdrücklich offengelegt werden.</p>
+
+<h2>8. Konsequenz für den nächsten physikalischen Schritt</h2>
+<p>Weitere Verbesserung desselben frühen Codes löst den nachgewiesenen Vorabvertrag nicht. Die nächste Prüfung richtet sich deshalb auf die zulässige gemeinsame Wirkung und ihre Anfangs- und Randaufgabe: Welche Quellenbefehle und Fortsetzungen können aus derselben kausalen Präparation gemeinsam entstehen?</p>
+<p>Ein Fortschritt müsste die Fortsetzungen und Quellen dynamisch korrelieren oder einschränken, oder materiell definierte spätere Stellereignisse mit echter lokaler Rückkopplung bereitstellen. Die neuen Staubereignisse von N25/N26 liegen vor keinem der 18 alten Stellereignisse. Ein retardierter Kanal kann deren bereits festgelegte Befehle nicht nachträglich informieren.</p>
+<p>Auch die Inverse der vollen symmetrischen Matrix L + μI liefert nicht durch Umbenennung einen retardierten Propagator. Wo diese Matrix invertierbar ist, ist ihre Inverse ebenfalls symmetrisch. Eine nichttriviale kausale Antwort braucht eine geeignete Anfangswert-/Randaufgabe mit expliziten freien und festen Freiheitsgraden. Die dafür nötigen Gates stehen im <a href="Anschlussvertrag.md">Anschlussvertrag</a>.</p>
+<p>Die unabhängige materielle Flächen- und Massenauslese bleibt eine weitere Voraussetzung für P3. Der vorliegende Versuch schaltet weder die acht Pilotradien noch die 60 Prüfpunkte frei.</p>
+
+<h2>9. Reproduzierbarkeit und Audit</h2>
+<p>Die Wachstums- und Informationsrechnung verwendet nur die Python-Standardbibliothek. Die stationäre Zertifikatsprüfung benötigt zusätzlich SymPy 1.14. Das vollständige Paket baut die Geometrien aus den Relationen erneut auf; die 672 Skalarfelder werden direkt in beide Empfängergleichungen eingesetzt. Für die 224 Ausschlüsse werden die linearen Systeme unabhängig vom ursprünglichen Assembler rekonstruiert.</p>
+<pre>python3 -B alles_pruefen.py</pre>
+<p>Der lokale Record-Leser lässt sich am beigefügten Beispiel ausführen:</p>
+<pre>python3 -B record_auslesen.py Beispiel_Record.json --ereignis 6</pre>
+<p>Eine zusätzliche Wiederholung sämtlicher 896 linearen Rechnungen ist mit <code>python3 -B stationaer/stationaritaet_pruefen.py --solve</code> möglich. Für die unabhängige Zertifikatsprüfung ist diese Wiederholung nicht erforderlich. Die Standardprüfung benötigt keinen Netzwerkzugriff.</p>
+<p>Mathematische Einordnung, unabhängige Numerik und stationärer Anschluss wurden getrennt gegengeprüft. Der schriftliche Plan wurde nach ersten explorativen Gegenrechnungen und vor dem integrierten Hauptlauf fixiert. Die SHA-256-Manifeste sichern die Dateiintegrität; der Lauf wird ausdrücklich nicht als empirischer Blindtest bezeichnet.</p>
+<footer><p class="small">Primärquelle der CSG-Regel: D. P. Rideout und R. D. Sorkin, <em>Classical sequential growth dynamics for causal sets</em>, Phys. Rev. D 61, 024002 (2000), <a href="https://doi.org/10.1103/PhysRevD.61.024002">DOI</a>, <a href="https://arxiv.org/abs/gr-qc/9904062">arXiv</a>. Endliche Projektresultate, Daten und überprüfbare Einschränkungen: <a href="README.md">Prüfpaket</a>.</p></footer>
+</main></body></html>

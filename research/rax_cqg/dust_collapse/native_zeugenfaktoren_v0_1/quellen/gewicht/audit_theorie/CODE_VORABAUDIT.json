@@ -1,0 +1,58 @@
+{
+  "audit_status": "PASS_CODE_AND_SCHEMA",
+  "blocking_findings": [],
+  "conclusion_synthetic_controls": {
+    "execution_status": "PASS",
+    "scientific_evaluations": 0,
+    "synthetic_controls": 12
+  },
+  "contradiction_precedence_review": "PASS",
+  "files": {
+    "Serialisierung.md": "36a9afb5aa8cb5303759b021e704d52caa779b65ba0682725eed5ae34f7e9d0d",
+    "audit_unabhaengig/unabhaengig_pruefen.py": "ecba09673836361dad6bc299a9e4b819dddbec21b262badb965c686d2ee34fdf",
+    "hauptrechnung.py": "a52122acb43bdd196e9ec235966d395b91176f7173f3442a422f69878f963e63",
+    "integration_pruefen.py": "d56378487f1516ef5e9bef0f1c8d02b13aca38abf48028b5abfb44c904c52d5d"
+  },
+  "independent_synthetic_controls": {
+    "execution_status": "PASS",
+    "implementation_sha256": "ecba09673836361dad6bc299a9e4b819dddbec21b262badb965c686d2ee34fdf",
+    "scientific_evaluations": 0,
+    "synthetic_interval_powers": 196,
+    "synthetic_interval_products": 784,
+    "synthetic_polynomial_and_guard_checks": 9
+  },
+  "interval_phase_explicit_gates": [
+    "plan seal",
+    "symbol seal",
+    "both symbolic PASS",
+    "both families and attempts",
+    "same plan",
+    "comparison PASS",
+    "zero differences",
+    "full common payload equality",
+    "first symbol seal binding"
+  ],
+  "limitations": [
+    "Static human-readable code review and synthetic controls, not a formal proof assistant.",
+    "The audit does not prove any weight relation and does not execute the scientific data.",
+    "Per-dictionary monomial limit is not a global process-memory limit."
+  ],
+  "no_new_C_rank_or_other_scientific_interval_calls_in_core": true,
+  "per_dictionary_and_per_family_resource_guard_review": "PASS",
+  "primary_synthetic_controls": {
+    "execution_status": "PASS",
+    "scientific_evaluations": 0,
+    "synthetic_controls": 9
+  },
+  "resolved_preexecution_finding": "Both engines explicitly require the other symbolic PASS and a successful complete comparison before interval evaluation; hash validity alone is not treated as a scientific PASS.",
+  "schema": "native_weight_difference_preseal_code_audit_v0_1",
+  "scientific_computations": 0,
+  "scope": "Core primary calculator, independent calculator, full comparison/classification and serialization; orchestration and report builder require their separate operational review.",
+  "source_data_opened_by_synthetic_controls": false,
+  "synthetic_failure_continuation": {
+    "independent": "N25 failure preserved; N26 attempted and passed",
+    "primary": "N25 failure preserved; N26 attempted and passed",
+    "shared_synthetic_N26_payload_equal": true,
+    "source_fixtures": "Entirely synthetic; original files replaced before family functions"
+  }
+}

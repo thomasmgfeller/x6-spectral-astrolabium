@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CST-DUST 2.4.4 · Zeitreferenz auf N25 und N26</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:48rem;padding:clamp(1rem,5vw,3rem);background:#f4f6f4;color:#132e3d;font:1.05rem/1.58 system-ui,sans-serif}
+h1,h2{font-family:Georgia,serif;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
+h1{font-size:clamp(2rem,5vw,3rem);margin:1.25rem 0}
+h2{margin-top:2rem}
+a,small{color:#00665e;text-underline-offset:.2rem}
+a:focus-visible{outline:3px solid #bc5e21;outline-offset:4px}
+.open{display:inline-block;padding:.75rem 1rem;background:#125851;color:#fff;text-decoration:none;border-radius:6px;font-weight:650}
+li{margin:.65rem 0}aside{border-left:4px solid #00695e;background:#e5efed;padding:1rem}
+code{overflow-wrap:anywhere}
+</style>
+</head>
+<body><main>
+<small>X6 Spectral Astrolabium · CST-DUST 2.4.4 · 11. Dezember 2026</small>
+<h1>Welche Zeitinformation erreicht Ereignis 21?</h1>
+<p>Mit einer vorab übermittelten Zeitvorgabe konnte der Leser in 128 von 160 stationären Modellzuständen die drei Zeitbedingungen richtig beurteilen. Bei den 32 Fällen nahe der oberen Grenze blieb die Entscheidung offen.</p>
+<p><a class="open" href="X6_Zeitreferenz.html">Bericht und Fallpaar öffnen</a></p>
+<h2>Was passiert bei einer Verwechslung?</h2>
+<p>Bei allen 64 gezielt vertauschten Zeitplänen war die frühe Entscheidung falsch. Ein nachträglicher Vergleich erkannte jeden Widerspruch. Er setzt voraus, dass die Enduhr mit der Uhr an Ort 7 übereinstimmt. Die Übertragung über Ort 15 erfordert im frühen Versuch einen zusätzlichen Speicher.</p>
+<aside><strong>P3 bleibt auf HOLD.</strong> Die unabhängige physische Zeitreferenz und die dynamische Zweigauswahl bleiben offen. Acht Pilotradien und 60 Prüfpunkte stehen auf NOT_RUN.</aside>
+<h2>Daten und Reproduktion</h2>
+<ul>
+<li><a href="X6_Zeitreferenz_Pruefpaket.zip">Vollständiges Prüfpaket mit Python-Quellcode</a> · ZIP, 4,3 MB</li>
+<li><a href="Vergleich.csv">864 Einzelmeldungen zu 160 Zuständen</a> · CSV</li>
+<li><a href="Plan.md">Interner Prüfplan</a> und <a href="Ergebnis.json">Hauptauswertung</a></li>
+<li><a href="Nachweis.md">Mathematischer Nachweis</a> mit <a href="Lokaler_Rang.json">Rangrechnung</a> und <a href="Gegenrechnung.json">Gegenrechnung</a></li>
+<li><a href="Nachtest.json">Späterer Vergleich</a> und <a href="Verteilt.json">getrennte Berichte der beiden Endorte</a></li>
+<li><a href="Anschluss.md">Vorschlag für Etappe 2.4.5</a> · <a href="README.md">Anleitung</a> · <a href="SHA256SUMS">SHA-256-Prüfsummen</a></li>
+</ul>
+<p>Nach dem Entpacken im Verzeichnis <code>X6_Zeitreferenz</code> mit Python 3.12 ausführen.</p>
+<p><code>python3 -B verify.py --full</code></p>
+<p><a href="../p3_zweigauswahl_v0_1/index.html">Vorstudie zur Zweigauswahl</a> · <a href="../README.md">Forschungsübersicht</a></p>
+</main></body></html>

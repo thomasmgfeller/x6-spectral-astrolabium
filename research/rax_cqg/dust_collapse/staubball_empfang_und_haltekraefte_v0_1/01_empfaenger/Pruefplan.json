@@ -1,0 +1,23 @@
+{
+  "stand": "2026-12-04",
+  "quelle_commit": "2f0f3c9ee91a3009985505cd0769948942cdd701",
+  "uhrenpaket_sha256": "b3a3c582e37172294bb906c5d6f153d36cce73f312ff808b5d49cbf5f836e96e",
+  "massenregister_sha256": "b54079193ca09f6e8f1ea9c7725570762b8fea52d5154142f716c4542002c7f3",
+  "empfaenger": {
+    "modell": "S_Z = (q-B)^2/2 + k q^2/2. q ist eine freie, reelle lokale Anzeige. Der leere Seitenort b hat eine freie Uhr. B ist die archivierte dimensionslose Differenz der beiden Kontakte am gemeinsamen Empfänger. Die zwei Eingänge und die gemeinsame Verstärkung werden vorausgesetzt.",
+    "lasten": ["0", "1/1024", "1"],
+    "sollversatz": ["-1/16384","0","1/16384"],
+    "fehler_grenze_je_kontakt_positive_kontrolle": "1/131072",
+    "entscheid": "Geprüft wird, ob es auf dem leeren Sektor ein stationäres Ergebnis je ursprünglicher Stellung mit kleinerer relativer Zeitstörung als einem vollen Versatz gibt. Für gleiche stationäre Anzeigen über drei Stellungen gilt die Unterscheidung im rauschfreien Fall als gescheitert. Keine nachträgliche Schwellenanpassung."
+  },
+  "poisson": {
+    "raum": "Minkowski 1+3, Signatur -+++, offenes kausales Intervall zwischen (-2,0,0,0) und (0,0,0,0). Feste eingefügte obere Spitze als Probe, kein Punkt unterhalb des unteren Randes und keine periodische Fortsetzung.",
+    "feld": "T=t auf dem ganzen Diamanten; Gamma=1/2 B[(T-T_Probe)^2]; lokaler Kontinuumswert -1.",
+    "lambda": [16,64],
+    "rho_durch_lambda": [1,4,8],
+    "K": 192,
+    "startseed": 20261204,
+    "statistik": "Je Zelle unabhängige PCG64-Sequenzen. Mittel, Standardabweichung einzelner Realisierungen, Standardfehler des Mittels und numerischer endlicher Poisson-Erwartungswert per unabhaengiger Integration. Kein P3-Kriterium; keine Auswahl eines Dichtepunkts nach Ergebnissen."
+  },
+  "geometrie_und_masse": "Die zwei archivierten flachen N25-Gegenpaare mit der zusaetzlichen stationaeren Anzeige prüfen. Im Massenregister die Intervalle gegen die ±2-%-Vorgabe und die Verfügbarkeit einer unabhängigen Masse kontrollieren. Physische Pilotwerte nur mit derselben geeichten Uhr, identifizierter Materiefläche und unabhängiger Masse."
+}

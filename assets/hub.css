@@ -30,3 +30,41 @@
 .stability-preview{display:block;min-width:0;border:1px solid #416b74;border-radius:6px;overflow:hidden;background:#0a101c}
 .stability-preview img{display:block;width:100%;height:auto}
 @media(max-width:900px){.stability-feature{grid-template-columns:1fr}.stability-preview{max-width:650px}}
+
+.dust-feature {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px 36px;
+  border-top: 4px solid #8ed7ca;
+}
+.dust-feature h2 {font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.08}
+.dust-feature .feature-links {margin: 20px 0; align-items: flex-start}
+.dust-feature .feature-status {border-left: 2px solid #8ed7ca; padding-left: 12px}
+.dust-cases {
+  margin: 0;
+  padding: 20px 24px;
+  color: var(--ink);
+  background: #eef5ec;
+  border-radius: 6px;
+}
+.dust-case + .dust-case {margin-top: 16px; padding-top: 16px; border-top: 1px solid #b9cec7}
+.dust-case h3 {margin: 8px 0 4px; font-size: 1.04rem; line-height: 1.25}
+.dust-case p, .dust-cases figcaption {margin: 0; font-size: .88rem; line-height: 1.45}
+.dust-cases figcaption {margin-top: 16px; color: var(--muted); font-size: .76rem}
+.dust-order {display: flex; align-items: center; gap: 9px; height: 20px; color: var(--teal); line-height: 1}
+.dust-order i {width: 15px; height: 15px; border: 2px solid currentColor; border-radius: 50%}
+.dust-order .occupied {background: currentColor}
+.dust-lab, .dust-archive {grid-column: 1 / -1; padding-top: 12px; border-top: 1px solid #52757d}
+.dust-lab {display: flex; gap: 12px 32px; align-items: center; justify-content: space-between}
+.dust-lab p {margin: 0; max-width: 720px; font-size: .94rem}
+.dust-lab a {flex-shrink: 0}
+.dust-archive summary {cursor: pointer; font-weight: 650}
+.dust-archive summary:focus-visible {outline: 2px solid #8ed7ca; outline-offset: 3px}
+.dust-archive .feature-links {gap: 12px; margin-bottom: 0}
+@media(max-width:900px) {
+  .dust-feature {grid-template-columns: 1fr}
+  .dust-lab {align-items: flex-start; flex-direction: column}
+}
+@media(max-width:500px) {
+  .dust-cases {padding: 16px}
+  .dust-lab a {flex-shrink: 1}
+}

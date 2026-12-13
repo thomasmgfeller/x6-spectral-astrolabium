@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CST-DUST 2.7 · Randbindung bei Ereignis 21 auf N25 und N26</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:49rem;padding:clamp(1rem,5vw,3rem);background:#f4f6f4;color:#132e3d;font:1.05rem/1.58 system-ui,sans-serif}
+h1,h2{font-family:Georgia,serif;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
+h1{font-size:clamp(2rem,5vw,3rem);margin:1.25rem 0}
+h2{margin-top:2rem}
+a,small{color:#00665e;text-underline-offset:.2rem}
+a:focus-visible{outline:3px solid #bc5e21;outline-offset:4px}
+.open{display:inline-block;padding:.75rem 1rem;background:#125851;color:#fff;text-decoration:none;border-radius:6px;font-weight:650}
+li{margin:.65rem 0}aside{border-left:4px solid #00695e;background:#e5efed;padding:1rem}
+code{overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:clamp(.82rem,3.7vw,1rem);font-variant-numeric:tabular-nums}
+th,td{padding:.5rem .3rem;text-align:right;border-bottom:1px solid #afc5c3}
+th:first-child{text-align:left;padding-left:0;hyphens:auto}
+</style>
+</head>
+<body><main>
+<small>X6 Spectral Astrolabium · CST-DUST 2.7 · 12. Dezember 2026</small>
+<h1>Was weiss die Uhr bei Ereignis 21?</h1>
+<p>Zwei Randzeiten bestimmen ein Zeitfenster. Bei Ereignis 1 wird eingestellt, wann die Uhren bei 3 und 7 auslösen sollen. Kann Ereignis 21 anhand der Meldungen und seiner eigenen Uhr sicher erkennen, ob es im Fenster liegt?</p>
+<p><a class="open" href="X6_Randbindung.html">96 Paare im Prüfbericht vergleichen</a></p>
+<p><a href="X6_Randbindung_Pruefpaket.zip">Reproduktionspaket herunterladen</a> · ZIP, 14,65 MB</p>
+<h2>Wie gut hält der Rand die Einstellung ein?</h2>
+<p>Die beiden Randzeiten bleiben in dieser Rechnung frei. Eine zusätzliche Rückstellwirkung mit der Stärke κ bindet sie an die Vorgabe. Diese Kopplung ist eine Modellannahme. Bei κ = 2²¹ halten alle 538 nachgewiesenen Endlösungen die beiden Zeitgrenzen ein. Für 70 weitere Ziele ist nur ein Teil des Lösungswegs gesichert.</p>
+<table>
+<caption>Ergebnisse bei κ = 2²¹ mit zutreffender Meldung</caption>
+<thead><tr><th scope="col">Versuch</th><th scope="col">Lösungen</th><th scope="col">Richtig</th><th scope="col">Offen</th><th scope="col">Falsch</th></tr></thead>
+<tbody>
+<tr><th scope="row">Hauptlauf</th><td>346</td><td>330</td><td>16</td><td>0</td></tr>
+<tr><th scope="row">Gegenprobe</th><td>192</td><td>144</td><td>48</td><td>0</td></tr>
+</tbody></table>
+<p>Die Spalte «Offen» zählt die Fälle, in denen sich der frühe Leser einer Entscheidung enthält. Die 70 Ziele ohne nachgewiesene Endlösung sind in der Tabelle nicht enthalten.</p>
+<h2>Wann bleibt die Antwort mehrdeutig?</h2>
+<p>Bei der Gegenprobe blieb die Vorgabe für die Uhr bei 7 gleich. In drei Paaren desselben Hintergrunds zeigte die Uhr bei 21 jeweils 698 352 774 an. Ein Zustand lag im Fenster, der andere ausserhalb. Wenn in beiden Zuständen über beide Wege dasselbe Wort gemeldet wird, erhält der Leser exakt dieselben Daten. Daraus kann er die Zustände nicht sicher unterscheiden.</p>
+<aside><strong>P3 bleibt auf HOLD.</strong> Für die acht Pilotradien und 60 Prüfpunkte fehlen weiterhin die unabhängige Massenreferenz, die Materialmarken, der Materietransport und die geometrische Fläche auf derselben Historie.</aside>
+<h2>Nachweise und Messdaten</h2>
+<ul>
+<li><a href="Plan.md">Prüfplan</a> · <a href="Nachweis.md">Mathematischer Nachweis</a> · <a href="Einstellungen.json">Einstellungen</a></li>
+<li><a href="Auswertung.json">Ergebnisse</a> · <a href="Pruefung.csv">Hauptlauf</a> · <a href="Zweige.csv">Lösungswege</a> · <a href="Vertauscht.csv">Vertauschte Meldungen</a> · <a href="Ueberlappung.csv">Zählerbereiche</a></li>
+<li><a href="Zusatzplan.md">Zusatzplan</a> · <a href="Achse.json">Zusatzstellungen</a> · <a href="Gegenprobe.json">Gegenprobe</a> · <a href="Achsenpaare.csv">96 Paare</a> · <a href="Achsenpruefung.csv">Einzelergebnisse</a> · <a href="Zeuge.json">Identische Eingaben bei 21</a></li>
+<li><a href="README.md">Anleitung</a> · <a href="Volltest.txt">Volltest</a> · <a href="SHA256SUMS">SHA-256</a> · <a href="Anschluss.md">Vorschlag für Etappe 2.8</a></li>
+</ul>
+<p>Nach dem Entpacken im Verzeichnis <code>X6_Randbindung</code> mit Python 3.12 ausführen.</p>
+<p><code>python3 -B verify.py --full</code></p>
+<p><a href="../p3_zwei_wege_v0_1/index.html">Vorstudie 2.6</a> · <a href="../README.md">Forschungsübersicht</a></p>
+</main></body></html>

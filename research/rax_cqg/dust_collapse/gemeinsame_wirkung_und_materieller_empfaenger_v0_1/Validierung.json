@@ -1,0 +1,147 @@
+{
+  "P3": "HOLD",
+  "P3_checkpoints": "60 NOT_RUN",
+  "algebra_and_reproduction": "PASS",
+  "canonical_device": {
+    "alternative_linear_extensions": 92,
+    "alternative_order_count_meaning": "92 comparisons with one alternative linear extension each; not 92 distinct independent orders.",
+    "classification_under_reference_preparation": "NOT_ESTABLISHED",
+    "common_source_results": {
+      "N23": {
+        "active_pointer_variance": "1134995520691/2",
+        "common_source": "v21",
+        "field_pairs": 27,
+        "gain": -1,
+        "intermediate_source_differences": {
+          "r_star": -1,
+          "v21": -1
+        },
+        "phase_dimension": 58
+      },
+      "N25": {
+        "active_pointer_variance": "547174701704",
+        "common_source": "v21",
+        "field_pairs": 29,
+        "gain": 1,
+        "intermediate_source_differences": {
+          "r_star": 1,
+          "v21": -1,
+          "v23": -1,
+          "v24": 8
+        },
+        "phase_dimension": 62
+      },
+      "N26": {
+        "active_pointer_variance": "543268700512",
+        "common_source": "v21",
+        "field_pairs": 30,
+        "gain": 8,
+        "intermediate_source_differences": {
+          "r_star": 8,
+          "v21": -1,
+          "v23": -1,
+          "v24": -1,
+          "v25": -18
+        },
+        "phase_dimension": 64
+      }
+    },
+    "geometries": 6,
+    "independent_momentum_coefficients": 4940,
+    "independent_position_coefficients": 4940,
+    "material_derivation": "NOT_DERIVED",
+    "primary_source_cases": 16,
+    "reference_preparation": "Independent field q variances 1/2, source and pointer variances 1; source mean 1.",
+    "status": "PASS_AS_ADDITIONAL_MODEL",
+    "symplectic_circuits": 190,
+    "true_late_source_controls": 6
+  },
+  "cross_audit_checks": {
+    "free_clock_coefficients": 96,
+    "reference_variances": 16,
+    "source_gains": 16
+  },
+  "external_paid_computation": "NONE",
+  "geometry": {
+    "forbidden_entries": 3244,
+    "geometries": 6,
+    "inverse_entries": 4940,
+    "late_unit_impulses": 10,
+    "old_receiver_zero_responses": 10,
+    "old_response_entries_preserved": 4602,
+    "relabelled_geometries": 6,
+    "status": "PASS"
+  },
+  "joint_action": {
+    "direct_dust_scalar_coupling": 0,
+    "exact_central_difference_checks": 80,
+    "mixed_derivative_checks_exact_zero": 3962,
+    "old_clock_gradient_checks": 74,
+    "scalar_hessian": "SYMMETRIC",
+    "scope": "Fixed geometry and fixed boundary preparation; no claim about history sums."
+  },
+  "material_device": {
+    "full_variation_checks": {
+      "all_clock_weight_envelope_derivatives": 8,
+      "device_equations": 6,
+      "eliminated_action_identity": 1,
+      "explicit_density_derivatives": 3,
+      "mixed_scalar_device_derivatives_zero": 14,
+      "record_scalar_source_derivatives_zero": 6,
+      "three_scalar_arms_same_material_record": true,
+      "unloaded_backreaction_zero": 8
+    },
+    "independent_scalar_to_material_record": "EXACT_ZERO_UNDER_FIXED_PREPARATION",
+    "original_action_checks": {
+      "exact_partial_derivatives": 176,
+      "exact_reductions": 4
+    },
+    "physical_scalar_to_native_matter_transfer": "NOT_DERIVED"
+  },
+  "native_positive_single_birth": {
+    "assumptions": [
+      "one new maximal native dust point",
+      "positive new weight",
+      "receiver past P=down(M) as defined in this study",
+      "positive normalization a=4/(sqrt(6)*ell^2)",
+      "strict clock increase",
+      "unchanged old clocks and weights",
+      "all old free equations retained",
+      "no added compensating forces"
+    ],
+    "jointly_readjusted_histories": "NOT_EXCLUDED_BY_THIS_TEST",
+    "status": "EXCLUDED_UNDER_STATED_CONTRACT",
+    "witnesses": {
+      "N23": {
+        "free_old_clock": "v21",
+        "gradient_increment": "1/2 * a * w_r * (T_r-T_21)",
+        "normalized_row_coefficient": 1
+      },
+      "N25": {
+        "free_old_clock": "v23",
+        "gradient_increment": "-9/2 * a * w_r * (T_r-T_23)",
+        "normalized_row_coefficient": -9
+      },
+      "N26": {
+        "free_old_clock": "v23",
+        "gradient_increment": "-9/2 * a * w_r * (T_r-T_23)",
+        "normalized_row_coefficient": -9
+      }
+    }
+  },
+  "part_register_sha256": {
+    "Kanonische_Ergebnisse.json": "9af35aec6ddb39887ff162c10a4cf62bcc630d464cd3ae388bf817320d366e87",
+    "audit_detektor/Ergebnisse.json": "4cbe1fddb484db542acb3e5ac4f20595fa7e21d4f47c131a375bf1f8582f5c86",
+    "audit_geometrie/Geometrie_Ergebnisse.json": "ee61283242c4d0a2a133afb0d1b501e67166b9c2e6a754a8951e5e867616e6b5",
+    "audit_wirkung/Wirkungsregister.json": "c7f5a2738cd0638b15d93a8449141d1eea8c494fa6ca39781bb85fdeb6c934f1"
+  },
+  "physical_material_transfer": "NOT_DERIVED",
+  "pilot_radii": "8 NOT_RUN",
+  "source_commit": "6989647968c1ba7aa244e3f6a40b1adf58f6e8c6",
+  "source_provenance": {
+    "direct_original_files_action": 27,
+    "direct_original_files_devices": 30,
+    "exact_extracted_action_members": 21
+  },
+  "study": "Gemeinsame Wirkung und materieller Empfaenger v0.1"
+}

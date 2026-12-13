@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Frühe mathematische Randkovektoren in 32 stationären CST-DUST-Archivfällen: vollständige Ableitungen und exakte rationale Intervallprüfung.">
+<meta name="source-readme-sha256" content="af0ea1290ea3a345a3f073cdcfd5e40fab1762a66397fe5783415d182b5c3d62">
+<title>CST-DUST: Frühe mathematische Randkovektoren</title><style>
+:root { color-scheme: light; --ink:#193138; --muted:#52666c; --line:#d9e2e4;
+  --paper:#fff; --wash:#f1f5f5; --teal:#176d73; --navy:#173b45; --amber:#946218;
+  --red:#8e353b; --green:#276845; }
+* { box-sizing:border-box; }
+html { scroll-behavior:auto; }
+body { margin:0; background:var(--wash); color:var(--ink);
+  font:18px/1.68 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  text-rendering:optimizeLegibility; }
+.page { max-width:1120px; margin:0 auto; padding:28px 36px 44px; }
+.skip { position:absolute; left:12px; top:-100px; padding:8px 14px; background:#fff;
+  border:2px solid var(--teal); z-index:10; }
+.skip:focus { top:12px; }
+a { color:#095c76; text-decoration-thickness:1px; text-underline-offset:3px;
+  overflow-wrap:anywhere; }
+a:focus-visible { outline:3px solid #d19a31; outline-offset:4px; border-radius:2px; }
+.masthead { background:var(--navy); color:#fff; border-radius:18px 18px 0 0;
+  padding:34px 38px 28px; }
+.eyebrow { margin:0 0 12px; font-size:13px; font-weight:700; letter-spacing:.12em;
+  text-transform:uppercase; color:#b8dbde; }
+h1 { margin:0; font-size:clamp(27px,4.5vw,43px); line-height:1.19; font-weight:720;
+  letter-spacing:-.02em; max-width:24ch; }
+.edition { margin:18px 0 0; color:#d6e4e7; font-size:16px; }
+.status { display:grid; grid-template-columns:1fr 1.65fr .75fr; gap:1px;
+  background:var(--line); border:1px solid var(--line); border-top:0; }
+.status-card { margin:0; min-width:0; background:#fff; padding:17px 20px; }
+.status-label { display:block; color:var(--muted); font-size:13px; font-weight:650;
+  letter-spacing:.015em; margin-bottom:5px; }
+.status-value { display:block; font-weight:760; font-size:20px; line-height:1.3; }
+.pass { color:var(--green); } .excluded { color:var(--red); } .hold { color:var(--amber); }
+.status-code { display:block; margin-top:5px; font:12px/1.5 ui-monospace,SFMono-Regular,
+  Consolas,monospace; overflow-wrap:anywhere; color:var(--muted); }
+.condition { margin:0; padding:17px 25px; background:#fff7e8; border:1px solid var(--line);
+  border-top:0; color:#6f4b15; font-size:16px; line-height:1.6; }
+.contents { margin:0; border:1px solid var(--line); border-top:0;
+  background:#f8fbfb; padding:20px 30px; }
+.contents-title { margin:0 0 8px; font-size:14px; font-weight:750; color:var(--muted); }
+.contents ol { margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr;
+  column-gap:28px; row-gap:5px; list-style:none; }
+.contents a { display:block; padding:4px 0; font-size:15px; line-height:1.5;
+  text-decoration:none; }
+.contents a:hover { text-decoration:underline; }
+main { background:var(--paper); border:1px solid var(--line); border-top:0;
+  border-radius:0 0 18px 18px; padding:24px 38px 34px; }
+article { max-width:88ch; margin:auto; }
+.intro { font-size:19px; }
+.intro p:first-child { margin-top:0; }
+section { min-width:0; margin-top:36px; padding-top:12px; border-top:1px solid var(--line); }
+h2 { font-size:26px; line-height:1.28; margin:9px 0 18px; letter-spacing:-.015em;
+  color:var(--navy); scroll-margin-top:18px; }
+h3 { font-size:21px; line-height:1.35; margin:27px 0 12px; color:var(--navy); }
+p { margin:0 0 18px; overflow-wrap:anywhere; }
+strong { font-weight:720; }
+ul { padding-left:1.35em; margin:0 0 24px; }
+li { margin:8px 0; }
+code { font:0.86em/1.55 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  background:#eff3f4; border-radius:4px; padding:.11em .28em; overflow-wrap:anywhere; }
+pre { background:#18343c; color:#f0f7f8; padding:18px 22px; border-radius:8px;
+  overflow:auto; font-size:16px; margin:23px 0; }
+pre code { background:transparent; padding:0; border:0; color:inherit; white-space:pre; }
+.table-wrap:focus-visible { outline:3px solid #d19a31; outline-offset:4px; }
+.table-wrap { width:100%; margin:25px 0; overflow-x:auto;
+  border:1px solid var(--line); border-radius:9px; }
+table.wide { min-width:860px; }
+table { width:100%; border-collapse:collapse; font-size:15.5px; line-height:1.52; }
+thead { background:#eaf1f2; }
+th { text-align:left; color:var(--navy); font-weight:730; }
+th,td { padding:12px 14px; border-bottom:1px solid var(--line); vertical-align:top;
+  overflow-wrap:anywhere; }
+tbody tr:nth-child(even) { background:#f8fafb; }
+tbody tr:last-child td { border-bottom:0; }
+.right { text-align:right; } .center { text-align:center; }
+.sources li { margin:13px 0; }
+.sources a::after { content:attr(href); display:block; color:var(--muted);
+  font-size:13px; line-height:1.5; font-weight:400; margin:3px 0 8px;
+  overflow-wrap:anywhere; word-break:break-word; }
+.footer { text-align:center; color:var(--muted); font-size:13px; margin:20px 0 0; }
+@media(max-width:760px) {
+  body { font-size:17px; } .page { padding:10px 10px 28px; }
+  .masthead { padding:26px 23px; } main { padding:23px 22px 28px; }
+  .contents { padding:18px 22px; } .contents ol { grid-template-columns:1fr; }
+  .status { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .status-card:last-child { grid-column:1/-1; }
+  .status-card { padding:13px 17px; } .status-value { font-size:18px; }
+  h2 { font-size:24px; } .intro { font-size:18px; }
+  table { font-size:14.5px; min-width:530px; } th,td { padding:10px 11px; }
+}
+@media print {
+  @page { size:A4; margin:17mm 15mm; }
+  body { background:#fff; font-size:10.5pt; line-height:1.5; color:#14272b; }
+  .page { max-width:none; margin:0; padding:0; }
+  .masthead { background:#fff; color:#193138; padding:0 0 14pt; border-radius:0;
+    border-bottom:2pt solid #173b45; }
+  .eyebrow,.edition { color:#52666c; } h1 { font-size:25pt; max-width:none; }
+  .status { margin:10pt 0; } .status-card { padding:9pt; }
+  .status-value { font-size:13pt; } .status-label { font-size:9pt; }
+  .status-code { font-size:8pt; } .contents { display:none; }
+  main { border:0; padding:4pt 0 0; } article { max-width:none; }
+  .intro { font-size:11pt; } section { margin-top:19pt; padding-top:8pt; }
+  h2 { font-size:16pt; break-after:avoid; } h3 { break-after:avoid; }
+  p,li { orphans:3; widows:3; } .table-wrap { overflow:visible; border-radius:0;
+    margin:14pt 0; break-inside:avoid; }
+  table, table.wide { min-width:0; font-size:9pt; line-height:1.4; } th,td { padding:6pt; }
+  thead { display:table-header-group; } tr { break-inside:avoid; }
+  pre { white-space:pre-wrap; background:#eff3f4; color:#193138; font-size:10pt; }
+  .sources a::after { font-size:8pt; } .skip { display:none; }
+}
+
+.status {grid-template-columns:1fr 1fr 1fr;} .mathnote{font-size:16px;}
+</style></head>
+<body><a class="skip" href="#bericht">Zum vollständigen Bericht</a><div class="page">
+<header class="masthead"><p class="eyebrow">X6 · CST-DUST · Mathematische Randdaten</p>
+<h1>CST-DUST: Frühe mathematische Randkovektoren</h1><p class="edition">8. Dezember 2026 · Vollständiger Bericht und exakte Prüfbilanz</p></header>
+<div class="status" role="group" aria-label="Prüfumfang und wissenschaftlicher Status">
+<p class="status-card"><span class="status-label">Geprüfte Lösungen</span><span class="status-value pass">32 / 32</span><span class="status-code">18 Komponenten je Fall · 576 rationale Einschließungen</span></p>
+<p class="status-card"><span class="status-label">Frühe Uhrkomponenten</span><span class="status-value">64 getrennt · 0 offen</span><span class="status-code">0 exakt gleich · 16 Paare · Δ = N26 − N25</span></p>
+<p class="status-card"><span class="status-label">Physikalischer P3-Test</span><span class="status-value hold">HOLD</span><span class="status-code">8 Pilotradien und 60 Prüfpunkte NOT_RUN</span></p></div>
+<p class="condition">Die geprüften Größen sind Ableitungen der stationären Wirkung des ausdrücklich benannten modifizierten Paarkerns. Ihre Normierung, der gemeinsame Parameterbereich und die Grenzen der physikalischen Interpretation sind Bestandteil des Ergebnisses.</p>
+<nav class="contents" aria-label="Inhaltsverzeichnis"><p class="contents-title">Inhalt</p><ol><li><a href="#1-ergebnis-und-geltungsbereich">1. Ergebnis und Geltungsbereich</a></li>
+<li><a href="#2-quellen-und-verbindlicher-arbeitsplan">2. Quellen und verbindlicher Arbeitsplan</a></li>
+<li><a href="#3-vollstandige-wirkung-und-18-getrennte-randargumente">3. Vollständige Wirkung und 18 getrennte Randargumente</a></li>
+<li><a href="#4-hullensatz-und-richtige-normierung">4. Hüllensatz und richtige Normierung</a></li>
+<li><a href="#5-vier-fruhe-gewichtskovektoren-sind-exakt-gleich">5. Vier frühe Gewichtskovektoren sind exakt gleich</a></li>
+<li><a href="#6-funf-sichere-bildschnitte-und-uniforme-wurzelerhaltung">6. Fünf sichere Bildschnitte und uniforme Wurzelerhaltung</a></li>
+<li><a href="#7-paarvergleich-mit-gemeinsamem-parameter-tupel">7. Paarvergleich mit gemeinsamem Parameter-Tupel</a></li>
+<li><a href="#8-unabhangige-gegenprufung-und-fehlerkontrollen">8. Unabhängige Gegenprüfung und Fehlerkontrollen</a></li>
+<li><a href="#9-uhrverschiebung-und-vollstandige-randbilanz">9. Uhrverschiebung und vollständige Randbilanz</a></li>
+<li><a href="#10-was-dieser-befund-klart">10. Was dieser Befund klärt</a></li>
+<li><a href="#11-vollstandige-reproduktion">11. Vollständige Reproduktion</a></li>
+<li><a href="#12-nachster-begrenzter-anschluss">12. Nächster begrenzter Anschluss</a></li></ol></nav>
+<main id="bericht"><article><div class="intro">
+<p><strong>Der vereinbarte Anschlussauftrag ist ausgeführt. Alle 16 N25/N26-Paare besitzen bei gemeinsamen gehaltenen Parametern verschiedene frühe Uhrkovektoren.</strong> Jede der vier Komponentendifferenzen ist für jedes Paar uniform von null getrennt: 64 von 64 Vergleichen. Die vier frühen Gewichtskovektoren sind hingegen bei gleichen frühen Uhren exakt gleich.</p>
+<p>Für die festgelegte Orientierung Δp=p(N26)−p(N25) lautet die Vorzeichenfolge durchgehend <strong>(−,+,−,+)</strong>. Der kleinste zertifizierte Komponentenabstand ist größer als die nach unten gerundete rationale Schranke <strong>0.000000054604921204</strong> in der Normierung p_y=∂Q/38. Er tritt bei light, m=27, Komponente y3 auf.</p>
+<p>Damit ist für diese Archivfälle belegt: Gleiche frühe Koordinaten gewährleisten noch keine Gleichheit des um die mathematischen konjugierten Daten ergänzten frühen Randdatensatzes. Der Befund bleibt ein Resultat des vollständig stationären, frühen und späten Randwertproblems mit dem modifizierten Paarkern. <strong>P3 HOLD; acht Pilotradien und 60 Prüfpunkte NOT_RUN.</strong></p>
+</div>
+<section aria-labelledby="1-ergebnis-und-geltungsbereich">
+<h2 id="1-ergebnis-und-geltungsbereich">1. Ergebnis und Geltungsbereich</h2>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 1. Ergebnis und Geltungsbereich"><table><thead><tr>
+<th scope="col">Gegenstand</th>
+<th scope="col">Ergebnis</th>
+<th scope="col">Geltungsbereich</th>
+</tr></thead><tbody>
+<tr>
+<td>Vollständige symbolische Randableitungen</td>
+<td>36 Komponenten, 18 je Ordnung</td>
+<td>Ursprüngliche vollständige Wirkungen N25 und N26</td>
+</tr>
+<tr>
+<td>Uniforme ursprüngliche Vollzertifikate</td>
+<td>32 von 32 reproduziert</td>
+<td>Unveränderte Zentren, Vorkonditionierer und gehaltene Parameterboxen</td>
+</tr>
+<tr>
+<td>Fünf sichere Bildschnitte je Fall</td>
+<td>160 Schritte</td>
+<td>115 neu erlaubt, 45 historische Schritte exakt reproduziert</td>
+</tr>
+<tr>
+<td>Randkovektoren auf den Lösungsboxen</td>
+<td>576 rationale Komponentenintervalle</td>
+<td>18 Komponenten in jedem der 32 Fälle</td>
+</tr>
+<tr>
+<td>Frühe Uhrdifferenzen</td>
+<td>64 von 64 UNIFORMLY_SEPARATED</td>
+<td>Vier Komponenten in jedem der 16 gepaarten Vergleiche</td>
+</tr>
+<tr>
+<td>Frühe Gewichtsdifferenzen</td>
+<td>Vier strukturelle EXACT_EQUAL-Identitäten</td>
+<td>In allen 16 Paaren, insgesamt 64 benannte Komponentengleichheiten</td>
+</tr>
+<tr>
+<td>Unabhängige Rechenwege</td>
+<td>Exakte Übereinstimmung</td>
+<td>Alle 576 Komponentenintervalle, 64 Differenzen und 160 Radius-Schritte</td>
+</tr>
+<tr>
+<td>Physikalischer Randimpuls und Materietransfer</td>
+<td>NOT_DERIVED</td>
+<td>Keine Herleitung aus den mathematischen Kovektoren</td>
+</tr>
+</tbody></table></div>
+<p>Die Aussage gilt für N25/N26, heavy/light und m=20,...,27 mit W=2^(−m). Für jedes gemeinsame gehaltene Parameter-Tupel in der jeweiligen ursprünglichen Box gibt es die schon zertifizierten vollständigen freien stationären Lösungen. Ihre Kovektordifferenzen liegen in den hier berechneten Intervallen. Es wird weder nur ein Mittelpunkt untersucht noch ein statistisches Konfidenzintervall angegeben: Die Schranken sind deterministische, nach außen einschließende rationale Beweise für die benannten Boxen.</p>
+<p>Die acht Terminalgewichte sind diskret. Zwischenwerte, andere Boxen, W=0, andere Ordnungen und ein kontinuierlicher Grenzübergang sind durch diesen Lauf nicht zertifiziert. Die Begriffe heavy und light bezeichnen die übernommenen Archivfamilien; eine neue physikalische Masseneichung wird nicht eingeführt.</p>
+</section>
+<section aria-labelledby="2-quellen-und-verbindlicher-arbeitsplan">
+<h2 id="2-quellen-und-verbindlicher-arbeitsplan">2. Quellen und verbindlicher Arbeitsplan</h2>
+<p>Ausgangspunkt ist <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/464">PR #464</a>, Merge-Commit <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/ca2fb584f8d97ff360415f757d4aae9c004339b1">ca2fb584f8d97ff360415f757d4aae9c004339b1</a>. Das vollständige vorherige Paket mit 69 Dateien liegt unverändert unter <code>quellen/vorstudie/</code>. Es wurde vor der neuen Untersuchung vollständig lesend reproduziert. <a href="Quellen.json">Quellenregister</a>, <a href="Quellen_Reproduktion.json">Reproduktionsnachweis der Vorstudie</a> und <a href="quellen/Anschlussvertrag_vorher.md">vorheriger Anschlussvertrag</a> halten die Herkunft fest.</p>
+<p>Der <a href="Pruefplan.md">interne Prüfplan</a> wurde nach der Quellensichtung und vor der neuen numerischen Ergebnisauswertung mit SHA-256 festgehalten. Er übernimmt das veröffentlichte Budget. Das ist keine externe oder blinde Präregistrierung. Die anfängliche Differenzrichtung N26 minus N25, sämtliche 32 Fälle, die fünf Schritte und die Statusregeln wurden nicht anhand der späteren Ergebnisse verändert.</p>
+<p>Drei Rollen bearbeiten die vollständige Theorie, die Intervallrechnung und die unabhängige Gegenprüfung. Der numerische Hauptprüfer verwendet die gepinnten ursprünglichen Residuen und die ursprüngliche rationale Intervallklasse für die Zertifikatsreproduktion. Der unabhängige Prüfer lädt ausschließlich die ursprünglichen JSON-Daten und implementiert Intervallarithmetik, Residuen, Jacobians und Wirkungspolynome erneut. Die Theorie verwendet SymPy auf dem Rohsnapshot. Diese getrennten Implementierungen sind interne Kontrollen, keine Replikation durch eine externe Forschungsgruppe und keine Verifikation mit einem Beweisassistenten.</p>
+</section>
+<section aria-labelledby="3-vollstandige-wirkung-und-18-getrennte-randargumente">
+<h2 id="3-vollstandige-wirkung-und-18-getrennte-randargumente">3. Vollständige Wirkung und 18 getrennte Randargumente</h2>
+<p>Die verwendete skalierte Wirkung lautet:</p>
+<pre><code class="language-text">Q(y,w) = −38 S(s y,w)
+       = 19 Σ_j w_j + Σ_(i≺j) κ_ij w_j (y_j−y_i)²,
+s² = 2/(19a),    s&gt;0,    a&gt;0.</code></pre>
+<p>Verwendet wird ausschließlich die archivierte Variante <code>archived_pairs</code>. Ihre sechs alten Änderungen gegenüber dem geometrischen BD-Kern bleiben benannte Modellannahmen. Die 32 reinen BD-Archivboxen der Vorstudie bleiben ausgeschlossen; ihre fehlenden Zertifikate werden nicht durch Zertifikate der anderen Wirkung ersetzt.</p>
+<p>Der volle freie Innenvektor besitzt 28 Komponenten bei N25 und 30 bei N26. Neben ihm gibt es genau 18 hier untersuchte Randargumente:</p>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 3. Vollständige Wirkung und 18 getrennte Randargumente"><table><thead><tr>
+<th scope="col">Rolle</th>
+<th scope="col">Argumentplätze</th>
+<th scope="col" class="right">Anzahl</th>
+</tr></thead><tbody>
+<tr>
+<td>Frühe Uhren</td>
+<td>y0,y1,y2,y3</td>
+<td class="right">4</td>
+</tr>
+<tr>
+<td>Frühe Gewichte</td>
+<td>w0,w1,w2,w3</td>
+<td class="right">4</td>
+</tr>
+<tr>
+<td>Späte Uhren</td>
+<td>y7,y8,y9,y10</td>
+<td class="right">4</td>
+</tr>
+<tr>
+<td>Späte Gewichte</td>
+<td>w7,w8,w9,w10</td>
+<td class="right">4</td>
+</tr>
+<tr>
+<td>Neues Terminal</td>
+<td>τ,W</td>
+<td class="right">2</td>
+</tr>
+</tbody></table></div>
+<p>Die Nullgewichte w15,w17,w20,w22 bleiben feste Stratumdaten. Die Uhren dieser Ereignisse gehören weiterhin zu den freien Innenvariablen und ihre Stationaritätsgleichungen bleiben vollständig erhalten. Die Argumente τ und y7 werden getrennt differenziert; ihr gemeinsamer Archivwert 2 ist keine Identifizierung dieser Argumentplätze.</p>
+<p>Gehaltene Randreaktionen werden als Ableitungen ausgewiesen und nicht zusätzlich als freie Nullgleichungen auferlegt. Auch ein derzeit einelementiges gehaltenes Parameterintervall verbietet nicht die mathematische Ableitung der lokalen Wirkungsfunktion in der formalen Umgebung; es vergrößert dadurch aber nicht den zertifizierten Parameterbereich.</p>
+</section>
+<section aria-labelledby="4-hullensatz-und-richtige-normierung">
+<h2 id="4-hullensatz-und-richtige-normierung">4. Hüllensatz und richtige Normierung</h2>
+<p>Sei z_star(b) die lokal durch den invertierbaren vollständigen freien Jacobian bestimmte stationäre Innenlösung und S_on(b)=S(z_star(b),b). Der mathematische Kovektor ist definiert als p_b=−d_b S_on. Auf dem stationären Zweig gilt der Hüllensatz:</p>
+<pre><code class="language-text">d_b Q(z_star(b),b)
+  = ∂_b Q + Σ_z (∂_z Q) (∂_b z_star)
+  = ∂_b Q.</code></pre>
+<p>Die innere Summe verschwindet wegen aller vollständigen freien Gleichungen. Ihre Beiträge werden nicht willkürlich weggelassen. Die bisherige reguläre Vollboxlösung liefert den lokalen Zweig; ein allgemeiner globaler Entwicklungsoperator folgt daraus nicht.</p>
+<p>Bei festgehaltener positiver Skala ist die Normierung:</p>
+<pre><code class="language-text">p_y = (∂Q/∂y)/38,    p_w = (∂Q/∂w)/38,    p_T = p_y/s.</code></pre>
+<p>Für einen beliebigen Uhrplatz i ergibt die volle Wirkung:</p>
+<pre><code class="language-text">19 p_yi = w_i Σ_(h≺i) κ_hi (y_i−y_h)
+           − Σ_(i≺j) κ_ij w_j (y_j−y_i),
+
+38 p_wi = 19 + Σ_(h≺i) κ_hi (y_i−y_h)².</code></pre>
+<p>Die entsprechenden Terminalableitungen werden am tatsächlichen Terminalplatz ausgewertet. Die <a href="audit_theorie/HERLEITUNG.md">symbolische Herleitung</a> und das <a href="audit_theorie/Theorieregister.json">Theorieregister</a> enthalten sämtliche 36 Komponenten und ihre Normierungsidentitäten. Eine numerische Wahl von a oder s erfolgt nicht. Daher wird der numerische Abstand in p_y-Einheiten angegeben; in den nativen Uhrvariablen lautet dieselbe Schranke δ/s.</p>
+</section>
+<section aria-labelledby="5-vier-fruhe-gewichtskovektoren-sind-exakt-gleich">
+<h2 id="5-vier-fruhe-gewichtskovektoren-sind-exakt-gleich">5. Vier frühe Gewichtskovektoren sind exakt gleich</h2>
+<p>Das frühe Set I={0,1,2,3} ist ein Anfangsideal. Jeder Vorgänger eines frühen Ereignisses gehört selbst zu I, und die beiden Erweiterungen besitzen dort dieselben Koeffizienten. Deshalb hängen die frühen Gewichtsableitungen ausschließlich von denselben frühen Uhren ab:</p>
+<pre><code class="language-text">38 p_w0 = 19,
+38 p_w1 = 19 + (y1−y0)²,
+38 p_w2 = 19 − 9(y2−y0)² + (y2−y1)²,
+38 p_w3 = 19 + 16(y3−y0)² − 9(y3−y1)² + (y3−y2)².</code></pre>
+<p>Die Gleichheiten gelten als Polynomaussagen, bevor Werte oder Intervalle eingesetzt werden. Insbesondere ist p_w0=1/2. Das Subtrahieren zweier gleich aussehender Intervallboxen wäre kein Ersatz für diese Identitäten. Die mathematischen Gewichtskovektoren werden nicht als gemessene Massen oder Teilchenzahlen interpretiert.</p>
+</section>
+<section aria-labelledby="6-funf-sichere-bildschnitte-und-uniforme-wurzelerhaltung">
+<h2 id="6-funf-sichere-bildschnitte-und-uniforme-wurzelerhaltung">6. Fünf sichere Bildschnitte und uniforme Wurzelerhaltung</h2>
+<p>Die Originalzentren z0 und rationalen Vorkonditionierer A bleiben unverändert. Die ursprünglichen vollständigen Parameterboxen P werden in Residuen und Jacobians mitgeführt. Die alten radiusgewichteten Kontraktions- und Selbstabbildungsschranken sind für alle 32 Fälle strikt kleiner als eins. Sie begründen für jedes p∈P genau eine ursprüngliche freie Nullstelle in der jeweiligen Vollbox.</p>
+<p>Schreibe F für den ursprünglichen freien Residuenvektor und J für seinen vollständigen Jacobian. Für jede in der aktuellen Box X=z0+[-ρ,ρ] liegende Nullstelle gilt:</p>
+<pre><code class="language-text">|z_star−z0| ≤ |A F(z0,P)| + |I−A J(X,P)| ρ.</code></pre>
+<p>Die rechte Seite wird nach oben auf das Gitter 10^(−28) gerundet und komponentenweise mit dem bisherigen Radius geschnitten. Jeder Schritt erhält somit alle ursprünglichen Nullstellen für jedes gehaltene Parameter-Tupel. Gleichbleibende Radien bleiben erhalten; es wird kein neuer Mittelpunkt berechnet. Das vollständige <a href="audit_intervalle/INTERVALLE.md">Intervallverfahren</a> beweist diese Einschließung und dokumentiert den Bezug zu den ursprünglichen Residuen.</p>
+<p>Genau 23 Fälle erhalten die im Anschlussvertrag erlaubten fünf neuen Schritte. Bei neun Fällen werden ihre fünf vorhandenen historischen Schritte exakt reproduziert. Damit sind 115 neue und 45 historische Schritte dokumentiert. Die neun ursprünglichen engeren Boxen stimmen exakt mit ihrem Archivstand überein. Alle strikt positiven Ordnungsabstände und nicht zum Nullstratum gehörenden Gewichte bleiben erhalten. Es folgt keine sechste Iteration und keine adaptive Suche.</p>
+</section>
+<section aria-labelledby="7-paarvergleich-mit-gemeinsamem-parameter-tupel">
+<h2 id="7-paarvergleich-mit-gemeinsamem-parameter-tupel">7. Paarvergleich mit gemeinsamem Parameter-Tupel</h2>
+<p>Verglichen werden ausschließlich N25 und N26 mit derselben Familie, demselben m, demselben gehaltenen alten Randkragen, denselben Terminalwerten und derselben positiven Skala. Gemeinsame Randparameter werden nicht unabhängig neu ausgewählt.</p>
+<p>Die ausschließlich von den gemeinsamen gehaltenen Argumenten abhängigen Terme werden vor der Intervallsubtraktion exakt algebraisch gekürzt. Der verbleibende Ausdruck wird konservativ über das Produkt X25×X26×P eingeschlossen. Die wahren beiden Lösungen für dasselbe p sind in diesem Produkt enthalten. Eine zusätzliche stochastische Unabhängigkeitsannahme wird nicht verwendet.</p>
+<p>Alle 64 resultierenden Differenzintervalle sind streng nullfrei. Für jedes der 16 Paare gilt uniform:</p>
+<pre><code class="language-text">Δp_y0 &lt; 0,    Δp_y1 &gt; 0,    Δp_y2 &lt; 0,    Δp_y3 &gt; 0,
+Δp_w0 = Δp_w1 = Δp_w2 = Δp_w3 = 0,
+Δp := p(N26) − p(N25).</code></pre>
+<p>Die folgende Tabelle nennt für jede Familie und jedes m eine nach unten gerundete rationale Untergrenze von min_i |Δp_yi| über die vier frühen Uhrkomponenten und den gesamten jeweiligen gehaltenen Parameterbereich. Alle Werte sind positive Zertifikatsschranken in p_y-Normierung, keine Mittelpunktschätzungen.</p>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 7. Paarvergleich mit gemeinsamem Parameter-Tupel"><table><thead><tr>
+<th scope="col" class="right">m</th>
+<th scope="col">W</th>
+<th scope="col" class="right">Untergrenze heavy</th>
+<th scope="col" class="right">Untergrenze light</th>
+</tr></thead><tbody>
+<tr>
+<td class="right">20</td>
+<td>2^(−20)</td>
+<td class="right">0.000007158537464790</td>
+<td class="right">0.000006996828812910</td>
+</tr>
+<tr>
+<td class="right">21</td>
+<td>2^(−21)</td>
+<td class="right">0.000003579237862118</td>
+<td class="right">0.000003496422468746</td>
+</tr>
+<tr>
+<td class="right">22</td>
+<td>2^(−22)</td>
+<td class="right">0.000001789611287630</td>
+<td class="right">0.000001747778333418</td>
+</tr>
+<tr>
+<td class="right">23</td>
+<td>2^(−23)</td>
+<td class="right">0.000000894803713741</td>
+<td class="right">0.000000873781204578</td>
+</tr>
+<tr>
+<td class="right">24</td>
+<td>2^(−24)</td>
+<td class="right">0.000000447401374139</td>
+<td class="right">0.000000436863384095</td>
+</tr>
+<tr>
+<td class="right">25</td>
+<td>2^(−25)</td>
+<td class="right">0.000000223700566360</td>
+<td class="right">0.000000218424843768</td>
+</tr>
+<tr>
+<td class="right">26</td>
+<td>2^(−26)</td>
+<td class="right">0.000000111850252999</td>
+<td class="right">0.000000109210703386</td>
+</tr>
+<tr>
+<td class="right">27</td>
+<td>2^(−27)</td>
+<td class="right">0.000000055925118954</td>
+<td class="right">0.000000054604921204</td>
+</tr>
+</tbody></table></div>
+<p>Der schwächste Fall ist light, m=27, y3. Seine kleinste sichere Untergrenze beträgt mindestens <strong>0.000000054604921204 &gt; 0</strong>. Sämtliche exakten Bruchendpunkte, 18 Komponenten je Fall und 64 gekürzten sowie ungekürzten Differenzen stehen im <a href="audit_intervalle/Intervallregister.json">Intervallregister</a>. Die endliche Tabelle begründet keinen Verlauf zwischen den acht geprüften Terminalgewichten.</p>
+</section>
+<section aria-labelledby="8-unabhangige-gegenprufung-und-fehlerkontrollen">
+<h2 id="8-unabhangige-gegenprufung-und-fehlerkontrollen">8. Unabhängige Gegenprüfung und Fehlerkontrollen</h2>
+<p>Der zweite Intervallprüfer baut Residuen, Jacobians, Bildschnitte und Kovektoren aus den gepinnten Rohdaten mit einer getrennten rationalen Intervallimplementation erneut auf. Er importiert keine wissenschaftlichen Python-Implementationen der Vorstudie oder der anderen neuen Rollen. Seine Endpunkte stimmen bei allen 576 Komponenten und allen 64 gekürzten Differenzen exakt mit dem Hauptprüfer überein. Auch sämtliche 160 Listen von Eingangs-, Bild- und Ausgangsradien stimmen überein.</p>
+<p>Zusätzlich stellt eine eigene rationale Polynomdarstellung die Übereinstimmung mit allen 36 symbolischen Randableitungen und den vier gekürzten Differenzpolynomen her. Die vier frühen Gewichtsgleichheiten und zwei vollständigen Uhrverschiebungsidentitäten werden nochmals exakt geprüft. 704 gehaltene Koordinatenidentitäten sichern die unveränderten Rand- und Stratumdaten.</p>
+<p>Fünf konkrete Fehlerkontrollen erkennen einen fehlenden Faktor 1/38, ein umgekehrtes Kovektorvorzeichen, eine weggelassene Terminaluhr, eine um eine Gittereinheit veränderte Radiuskomponente und einen veränderten gemeinsamen Parameterendpunkt. Der Hauptprüfer kontrolliert außerdem 576 Ableitungen durch exakte zentrale Differenzen der vollständigen rationalen Wirkung an rationalen Testpunkten. Diese Punktkontrollen prüfen die Implementierung; die eigentlichen wissenschaftlichen Einschließungen verwenden stets die vollständigen Boxen.</p>
+<p>Die <a href="audit_unabhaengig/AUDIT.md">unabhängige Auditdarstellung</a>, ihr <a href="audit_unabhaengig/Unabhaengiges_Register.json">Register</a> und der <a href="Integrationsregister.json">Integrationsnachweis</a> enthalten die getrennten Zählungen und Prüfsummen. Bei der Zusammenführung wurde eine Bezeichnung eines JSON-Inhaltshashes als Dateihash präzisiert: Die abschließenden Herkunftsfelder vergleichen die tatsächlichen Dateibytes. Wissenschaftliche Endpunkte und Resultate wurden dadurch nicht verändert.</p>
+</section>
+<section aria-labelledby="9-uhrverschiebung-und-vollstandige-randbilanz">
+<h2 id="9-uhrverschiebung-und-vollstandige-randbilanz">9. Uhrverschiebung und vollständige Randbilanz</h2>
+<p>Die Wirkung enthält nur Uhrdifferenzen. Deshalb verschwindet die Summe aller Uhrableitungen identisch, bereits vor Stationarität. Mit F_y als Menge sämtlicher freier Uhrplätze folgt exakt:</p>
+<pre><code class="language-text">38 [Σ_(i∈I) p_yi + Σ_(i∈L) p_yi + p_τ]
+  = −Σ_(j∈F_y) ∂Q/∂y_j.</code></pre>
+<p>Auf der vollständig stationären Lösung ist die rechte Seite null. Die Bilanz umfasst acht alte gehaltene Uhren und die getrennte Terminaluhr. Ein bloßes nullhaltiges Intervall der numerisch aufsummierten Randreaktionen wäre noch kein Identitätsbeweis. Hier liefert die vollständige Polynomidentität den Beweis; die 32 Intervallsummen dienen zusätzlich als Kompatibilitätskontrolle.</p>
+</section>
+<section aria-labelledby="10-was-dieser-befund-klart">
+<h2 id="10-was-dieser-befund-klart">10. Was dieser Befund klärt</h2>
+<p>Die früheren Existenzsätze erlauben verschiedene vollständig freie Innenlösungen bei demselben gehaltenen Randkragen. Der jetzige Test zeigt, dass sich ihre frühen mathematischen Uhrreaktionen unterscheiden. Die Aussage „gleiche frühe Koordinaten“ reicht daher in diesen Fällen nicht für „gleiche frühe Koordinaten und gleiche konjugierte mathematische Daten“.</p>
+<p>Das präzisiert die Frage nach einer vollständigen Anfangspräparation. Es beweist noch nicht, dass der so ergänzte Datensatz physikalisch vollständig, unabhängig oder beobachtbar ist. Der bisherige gehaltene Kragen enthält frühe und späte Daten; nur der frühe Teil ist ein Anfangsideal. Die Abhängigkeit einer stationären Randreaktion vom gewählten Anschluss wird nicht als physikalische Rückwärtswirkung oder als Kausalitätsverletzung interpretiert.</p>
+<p>Die physikalische Begründung der sechs Änderungen des Paarkerns, der Randgeräte, einer Materialquelle, physikalischer Anfangsimpulse, eines physikalischen Skalarprodukts und des operativen P3-Vertrags bleibt offen. Es ist weder ein Kollapsversuch noch ein Nachweis einer Singularitätsauflösung ausgeführt worden.</p>
+</section>
+<section aria-labelledby="11-vollstandige-reproduktion">
+<h2 id="11-vollstandige-reproduktion">11. Vollständige Reproduktion</h2>
+<p>Das Prüfpaket enthält alle 69 benötigten Vorstudiendateien unverändert sowie neue Herleitungen, Prüfer, Register, diesen Bericht und den nächsten Vertrag. Bei bereits installierten gepinnten Abhängigkeiten ist der Lauf vollständig offline ausführbar.</p>
+<pre><code class="language-sh">python3 -m pip install -r requirements.txt
+python3 -B alles_pruefen.py</code></pre>
+<p>Der Standardaufruf ist lesend und verlangt aktive Assertions. Er prüft Quellen, vollständige Dateimitgliedschaft und Prüfsummen, reproduziert die Vorstudie sowie die drei neuen Rollen und vergleicht die integrierten Resultate und das HTML. Erzeugungsoptionen sind ausdrücklich benannt. Eine frisch entpackte ZIP-Kopie wird gesondert mit diesem gewöhnlichen Aufruf reproduziert; der abschließende Laufbeleg steht außerhalb des versiegelten Pakets im Auslieferungsnachweis.</p>
+<p>Der eigenständige HTML-Bericht benötigt weder externe Schriftarten noch Skripte. Inhalt, vollständige Übernahme des Markdown-Texts, Tabellenstruktur, Anker und lokale Begleitlinks werden maschinell geprüft. Eine zusätzliche visuelle Browserprüfung wird nicht behauptet. <a href="Validierung.json">Validierung</a> und <a href="Laufumgebung.json">Laufumgebung</a> dokumentieren die genaue Prüfbilanz.</p>
+</section>
+<section aria-labelledby="12-nachster-begrenzter-anschluss">
+<h2 id="12-nachster-begrenzter-anschluss">12. Nächster begrenzter Anschluss</h2>
+<p>Der neue <a href="Anschlussvertrag.md">Anschlussvertrag</a> betrifft den vollständigen mathematischen Randantwortoperator und insbesondere den 4×10-Block der vier frühen Uhrreaktionen gegenüber späteren und terminalen Argumenten. Er fixiert dieselben 32 Fälle, eine endliche Inverseneinschließung und genau einen 4×4-Minor je Fall. Die formale Ableitung berücksichtigt Hüllensatz, Schur-Komplement, Uhrverschiebung und die exakt verschwindenden späten Ableitungen der frühen Gewichtskovektoren.</p>
+<p>Dieser nächste Auftrag ist <strong>NEXT_CONTRACT_NOT_RUN</strong>. Er soll die Unabhängigkeit mathematischer Randdaten genauer klären; eine physikalische Anfangswerttheorie folgt auch aus einem Rangbefund nicht automatisch.</p>
+<p><strong>P3 HOLD; acht Pilotradien und 60 Prüfpunkte NOT_RUN. Physikalischer Randimpuls und Materietransfer NOT_DERIVED; gemeinsame vollständige physikalische Anfangspräparation NOT_PROVED; retardierte Dynamik NOT_DERIVED.</strong></p>
+</section></article></main>
+<p class="footer">CST-DUST · Frühe Randkovektoren · Ohne externe Schriftarten, Skripte oder Renderdienste. Alle lokalen Begleitdateien gehören zum vollständigen Prüfpaket.</p>
+</div></body></html>

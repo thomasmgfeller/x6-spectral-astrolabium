@@ -120,6 +120,38 @@ def home(path, data, content, lang):
     dust = t['dust_collapse']
     dust_app = 'app/staubball/index.html?lang=' + lang
     dust_path = 'research/rax_cqg/dust_collapse/'
+    inventory = dust.get('inventory')
+    dust_label = dust['label']
+    inventory_links = inventory_md = ''
+    if inventory:
+        report = dust_path + inventory['path']
+        target = report + '#inventar'
+        dust_label += ' · ' + inventory['label'] + ' · ' + inventory['date']
+        inventory_links = (
+            link(rel(path, report), inventory['report'], **{'class': 'button'})
+            + link(rel(path, target), inventory['details'], **{'class': 'feature-link'})
+        )
+        inventory_md = (
+            '**' + inventory['title'] + ' · ' + inventory['date'] + '**\n\n'
+            + dust['scope'] + '\n\n'
+            + '[' + inventory['report'] + '](' + canonical(report) + ') · '
+            + '[' + inventory['details_md'] + '](' + BASE + target + ')\n\n'
+        )
+    clock = dust['clock']
+    clock_base = dust_path + 'p3_uhr_21_v0_1/'
+    clock_links = [(clock_base + 'colab/index.html', clock['report']),
+                   (clock_base + 'index.html', clock['studies'])]
+    dust_current = dust['current']
+    dust_current_path = dust_path + 'native_c_rang_y4gleichy5_v0_1/'
+    dust_current_report = dust_current_path + 'CST_DUST_Vollstaendiger_C_Rang.html'
+    dust_current_links = [
+        (rel(path, dust_current_report), dust_current['report']),
+        (REPO + '/tree/main/' + dust_current_path, dust_current['study']),
+        (REPO + '/blob/main/' + dust_path + 'reports/CST_DUST_Vollstaendiger_C_Rang_Publikation.md', dust_current['publication']),
+        (REPO + '/blob/main/' + dust_path + 'packages/CST_DUST_Vollstaendiger_C_Rang_Reproduktion.zip', dust_current['package']),
+    ]
+    dust_methods = dust_path + 'methods/' + ('staubball-methoden.html' if lang == 'de' else 'dust-ball-methods.html')
+    dust_proof = REPO + '/blob/e82b46fd1e33053133456be1708a47a1e685fcd8/' + dust_path + 'reports/CST-DUST-Stationaritaet.md'
     dust_coupling_report = dust_path + 'reports/CST_Staubkopplung_Endliche_Summe.pdf'
     dust_coupling_package = dust_path + 'packages/CST_Staubkopplung_Endliche_Summe_Pruefpaket.zip'
     dust_massflow_report = dust_path + 'reports/CST_Staubtransport_Massenfluss.pdf'
@@ -142,6 +174,7 @@ def home(path, data, content, lang):
     stability = t['stability_lab']
     body = '<section class="hero hero-visual"><div class="hero-copy"><p class="eyebrow">OPEN RESEARCH · PUBLIC PREVIEW</p><h1>' + E(t['headline']) + '</h1>' + p(t['lead'])
     body += '<div class="actions">' + link(rel(path, PHOTONICS_NOTEBOOK), visual['launch'], **{'class': 'button photonics-launch'})
+    body += link('#cst-dust-collapse', dust['jump'], **{'class': 'button secondary'})
     body += link(rel(path, 'app/causal-stability/index.html'), stability['launch'], **{'class': 'button stability-launch'}) + link(rel(path, dust_app), dust['launch'], **{'class': 'button dust-launch'}) + link(rel(path, gauge_app), gauge['launch'], **{'class': 'button gauge-launch'}) + link(rel(path, 'app/index.html'), t['launch_astrolabium'], **{'class': 'button'}) + link(rel(path, 'app/signal-lab.html'), t['launch'], **{'class': 'button secondary'}) + link(rel(path, 'app/proper-time.html'), t['launch_proper_time'], **{'class': 'button'}) + link(rel(path, 'modules/index.html'), t['browse'], **{'class': 'button secondary'}) + link(rel(path, 'wiki/' + lang + '/index.html'), 'X6 verständlich erklärt →' if lang == 'de' else 'X6 explained simply →', **{'class': 'button secondary'}) + link('#eigenzeit-results', eigenzeit['jump'], **{'class': 'button secondary'}) + '</div></div>'
     body += '<figure class="setup-visual"><a href="' + rel(path, SETUP_IMAGE) + '" aria-label="' + E(visual['expand'], quote=True) + '"><img src="' + rel(path, SETUP_IMAGE) + '" width="1536" height="1024" fetchpriority="high" alt="' + E(visual['alt'], quote=True) + '"></a><figcaption><span class="eyebrow">' + E(visual['label']) + '</span><strong>' + E(visual['title']) + '</strong>' + p(visual['caption'])
     body += ('<details class="photonics-sample"><summary>' + E(visual['sample_title']) + '</summary>'
@@ -170,11 +203,39 @@ def home(path, data, content, lang):
         + '</div></section>'
     )
     body += (
-        '<section class="research-feature" id="cst-dust-collapse" aria-labelledby="dust-collapse-title">'
-        '<div><p class="eyebrow">' + E(dust['label']) + '</p><h2 id="dust-collapse-title">' + E(dust['title'])
-        + '</h2><p class="feature-intro">' + E(dust['text']) + '</p><p class="feature-status">'
-        + E(dust['scope']) + '</p></div><div class="feature-links">'
-        + link(rel(path, dust_app), dust['launch'], **{'class': 'button'})
+        '<section class="research-feature dust-feature" id="cst-dust-collapse" aria-labelledby="dust-collapse-title">'
+        '<div><p class="eyebrow">' + E(dust_label) + '</p><h2 id="dust-collapse-title">' + E(dust['title'])
+        + '</h2><p class="feature-intro">' + E(dust['text']) + '</p><div class="feature-links">'
+        + inventory_links
+        + link(rel(path, dust_methods), dust['paper'], **{'class': 'feature-link' if inventory else 'button'})
+        + link(dust_proof, dust['proof'], **{'class': 'feature-link'}) + '</div>'
+        + '<p class="feature-status">' + E(dust['scope']) + '</p></div>'
+        + '<div><article class="dust-cases" aria-labelledby="dust-clock-title">'
+        + '<p><time datetime="2026-12-13">' + E(clock['date']) + '</time></p>'
+        + '<h3 id="dust-clock-title">' + E(clock['title']) + '</h3>'
+        + p(clock['text']) + '<p><strong>' + E(clock['status']) + '</strong></p>'
+        + '<div class="feature-links">'
+        + ''.join(link(rel(path, target), label, **({'class': 'button'} if i == 0 else {}))
+                  for i, (target, label) in enumerate(clock_links))
+        + '</div></article><details class="dust-archive dust-rank-archive"><summary>'
+        + E(clock['archive']) + '</summary>'
+        + '<article class="dust-cases" aria-labelledby="dust-current-title">'
+        + '<p><time datetime="2026-12-09">' + E(dust_current['date']) + '</time></p>'
+        + '<h3 id="dust-current-title">' + E(dust_current['title']) + '</h3>'
+        + p(dust_current['text']) + '<p><strong>' + E(dust_current['status']) + '</strong></p>'
+        + '<div class="feature-links">'
+        + ''.join(link(url, label, **({'class': 'button'} if i == 0 else {}))
+                  for i, (url, label) in enumerate(dust_current_links))
+        + '</div></article></details><details class="dust-archive"><summary>' + E(dust['earlier']) + '</summary>'
+        + '<figure class="dust-cases"><div class="dust-case"><span class="dust-order" aria-hidden="true">'
+        + '<i></i><span>→</span><i class="occupied"></i><span>→</span><i class="occupied"></i></span>'
+        + '<h3>' + E(dust['chain']) + '</h3>' + p(dust['chain_result']) + '</div>'
+        + '<div class="dust-case"><span class="dust-order" aria-hidden="true">' + '<i></i>' * 5 + '</span>'
+        + '<h3>' + E(dust['empty']) + '</h3>' + p(dust['empty_result']) + '</div>'
+        + '<figcaption>' + E(dust['figure_key']) + '</figcaption></figure></details></div>'
+        + '<div class="dust-lab">' + p(dust['lab_text'])
+        + link(rel(path, dust_app), dust['launch'], **{'class': 'feature-link'}) + '</div>'
+        + '<details class="dust-archive"><summary>' + E(dust['archive']) + '</summary><div class="feature-links">'
         + link(dust_guide, dust['dossier'], **{'class': 'feature-link'})
         + link(REPO + '/blob/main/' + dust_path + 'weight_robustness_v0_1/README.md', 'Gewichtsrobustheit: positive globale Untergrenze des vollständigen Blocks (DE) →' if lang == 'de' else 'Weight robustness: positive global lower bound for the complete block (DE) →', **{'class': 'feature-link'})
         + link(REPO + '/blob/main/' + dust_path + 'basis_invariant_coupling_v0_1/README.md', 'Basisunabhängiger Kopplungsbefund: vollständiger Block und zertifizierte Singularzahl (DE) →' if lang == 'de' else 'Basis-independent coupling: complete block and certified singular value (DE) →', **{'class': 'feature-link'})
@@ -209,7 +270,7 @@ def home(path, data, content, lang):
         + link(rel(path, dust_refinement_package), dust['refinement_package'], **{'class': 'feature-link'})
         + link(rel(path, dust_derivation), dust['derivation'], **{'class': 'feature-link'})
         + link(rel(path, dust_report), dust['report'], **{'class': 'feature-link'})
-        + link(rel(path, dust_package), dust['package'], **{'class': 'feature-link'}) + '</div></section>'
+        + link(rel(path, dust_package), dust['package'], **{'class': 'feature-link'}) + '</div></details></section>'
     )
     body += '<section aria-labelledby="tools"><h2 id="tools">' + E(t['tools_title']) + '</h2>' + p(t['tools_intro']) + '<div class="tool-grid">'
     for item in t['tools']:
@@ -242,7 +303,21 @@ def home(path, data, content, lang):
            + '[' + gauge['launch'] + '](' + BASE + gauge_app + ') · '
            + '[' + gauge['report'] + '](' + BASE + gauge_report + ') · '
            + '[' + gauge['archive'] + '](' + BASE + gauge_archive + ')\n')
-    md += ('\n## ' + dust['title'] + '\n\n' + dust['text'] + '\n\n' + dust['scope'] + '\n\n'
+    md += ('\n## ' + dust['label'] + ' · ' + dust['title'] + '\n\n' + dust['text'] + '\n\n'
+           + inventory_md
+           + '### ' + clock['title'] + '\n\n' + clock['date'] + '\n\n'
+           + clock['text'] + '\n\n**' + clock['status'] + '**\n\n'
+           + ''.join('- [' + label + '](' + BASE + target + ')\n' for target, label in clock_links) + '\n'
+           + '### ' + dust_current['title'] + '\n\n' + dust_current['date'] + '\n\n'
+           + dust_current['text'] + '\n\n**' + dust_current['status'] + '**\n\n'
+           + ''.join('- [' + label + '](' + (BASE + dust_current_report if i == 0 else url) + ')\n'
+                     for i, (url, label) in enumerate(dust_current_links))
+           + '\n### ' + dust['earlier'] + '\n\n'
+           + '- **' + dust['chain'] + '.** ' + dust['chain_result'] + '\n'
+           + '- **' + dust['empty'] + '.** ' + dust['empty_result'] + '\n\n'
+           + '[' + dust['paper'] + '](' + BASE + dust_methods + ') · '
+           + '[' + dust['proof'] + '](' + dust_proof + ')\n\n'
+           + dust['scope'] + '\n\n' + dust['lab_text'] + '\n\n'
            + '[' + dust['launch'] + '](' + BASE + dust_app + ') · '
            + '[' + dust['dossier'] + '](' + dust_guide + ') · '
            + '[' + dust['coupling_report'] + '](' + BASE + dust_coupling_report + ') · '

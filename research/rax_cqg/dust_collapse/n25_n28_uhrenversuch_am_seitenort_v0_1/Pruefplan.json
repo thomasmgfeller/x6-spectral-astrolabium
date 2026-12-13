@@ -1,0 +1,17 @@
+{
+  "quelle": "57c2ca35c9b2ca25e395d86a2da6c0477f34fcf8",
+  "quellpaket_sha256": "a617004bac5ccc5538053b239bf87fb93bd6b4db4f5fca90c5fff22b976e0135",
+  "faelle": "Alle zehn zertifizierten Präparationen von PR 449, jede mit drei Einstellungen",
+  "delta": "1/16384",
+  "zeitfenster_21": ["15/32", "17/32"],
+  "empfangszeit": "1",
+  "messgroesse": "Nur die Differenz der normierten einseitigen Kontaktreaktionen am gemeinsamen Empfänger, b minus 21",
+  "messmodell": "Zwei leer bleibende, getrennt belastbare Testgewichte am Empfänger. Einzeln gemessene Reaktionen bezogen auf das Quadrat der Randuhrspanne. Gleiche kalibrierte Verstärkung. Nullverschiebung der mechanischen Anschläge.",
+  "fehler_je_kontakt": ["1/131072", "1/65536"],
+  "adc_raster_je_kontakt": "1/4194304",
+  "schwelle": "Halber kleinster theoretischer Abstand auf dem vorgegebenen Zeitfenster: (2*(1-17/32)*delta-delta^2)/2",
+  "entscheidung": "Differenz über Schwelle: früher. Unter negativer Schwelle: später. Dazwischen: mittlere der drei Einstellungen. Schwellenberührung oder fehlender Wert: offen.",
+  "pruefungen": ["Ursprüngliche Ströme in allen drei Einstellungen", "Vergleich mit der nativen einseitigen Ableitung am leeren Empfänger", "Stationarität des gekoppelten Problems und Gegenprobe mit endlicher offener Last am Seitenort", "Verdeckte Reihenfolge, getrennter Leser ohne Feldwerte, doppelte Genauigkeit, Fehlerbox samt allen vier Ecken, Überlappungszeugen für die grobe Stufe"],
+  "blindverfahren": "Eine zufällige Permutation wird vor der Fallauswertung erzeugt und für die Wiederholung gespeichert. Der Leser erhält ausschliesslich eine Liste rationaler Differenzmessungen und die feste Schwelle aus seinem Programm.",
+  "p3": "HOLD, acht Pilotradien und sechzig Prüfpunkte NOT_RUN"
+}

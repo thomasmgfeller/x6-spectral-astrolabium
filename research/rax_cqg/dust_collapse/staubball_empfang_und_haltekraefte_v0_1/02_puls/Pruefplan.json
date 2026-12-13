@@ -1,0 +1,22 @@
+{
+  "datum": "2026-12-04",
+  "quelle_commit": "2f0f3c9ee91a3009985505cd0769948942cdd701",
+  "quelle_sha256": "b3a3c582e37172294bb906c5d6f153d36cce73f312ff808b5d49cbf5f836e96e",
+  "stufen": ["-1/16384","0","1/16384"],
+  "modell": "Drei bewegliche normierte Uhrvariablen gleicher Traegheit m und ein frei beweglicher Zeiger q mit Traegheit 1, permanente Rueckstellstaerke 1. V=q^2/2 + g(s)(q-B)^2/2, B=(tau_c-tau_b)^2-(tau_c-tau_21)^2. Ohne zusaetzliches Potential der drei Uhrvariablen. Externer Geraeteparameter s, g=1 bis s=1, danach 0. Lage und Geschwindigkeit beim Schalten stetig. Gemeinsame Anfangsdrift frei und fuer die Differenzen irrelevant.",
+  "haupt_traegheit":64,
+  "kontroll_traegheit":1,
+  "puls_ende":"1",
+  "letzte_auslese":"5/4",
+  "initialfehler_q_und_qtempo":"1/4194304",
+  "initialfehler_tempo_je_uhr":"1/8388608",
+  "fehler_q_inkl_digitalisierung":"1/262144",
+  "grober_fehler_q":"1/32768",
+  "adc_raster":"1/16777216",
+  "schwelle_roh_q":"1/65536",
+  "maximale_stoerung_relativ":"1/262144",
+  "entscheid": "Fein: jede Ausgangsklasse aus q allein fuer jeden Auslesezeitpunkt in [1,5/4] und alle Fehler. Die Stoerung des relativen Uhrversatzes gegen den parallel laufenden Versuch ohne Puls muss bis 5/4 strikt unter einem Sechzehntel des Stufenabstands bleiben. Zusaetzlich die Gesamtaenderung gegen den Anfang und die Einzeluhrstoerungen bestimmen. Fuer die Nullstellung gelten dieselben absoluten Grenzen. Mit grobem Fehler Ueberlappung verschoben/synchron zum ersten Auslesezeitpunkt testen.",
+  "kontrollen": "Kleinere Traegheit, ausgeschalteter Puls, spaete Messung nach einer halben freien Zeigerperiode, direkter Zahlenvergleich mit Integration der drei einzelnen Uhren, archivierte Kausalwege fuer ein spaeteres Ablesen.",
+  "blind": "Einzelzahlen ohne Zeit, Zweig oder wahre Klasse, neu gemischte Reihenfolge mit Seed 4122604. Zwei nominale Auslesezeiten 1 und 5/4. Garantien nur aus dem getrennten Intervallverfahren.",
+  "schrittweite":"1/128"
+}

@@ -1,0 +1,319 @@
+{
+  "checks": [
+    {
+      "evidence": {
+        "gradient_a": [
+          "f0 - j1 - r1",
+          "-18*f0 - 2*j2 + 2*r1 - 2*r2",
+          "48*f0 - 3*j3 - 27*r1 + 3*r2 - 3*r3",
+          "-40*f0 - 5*j4 + 80*r1 - 45*r2 + 5*r3 - 5*r4"
+        ]
+      },
+      "id": "RESPONSE_GRADIENT",
+      "statement": "Variation nach dem Differenzfeld liefert exakt W_F(A_FF r+A_FI f-j).",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "gradient_r": [
+          "-a1 + 2*a2 - 27*a3 + 80*a4",
+          "-2*a2 + 3*a3 - 45*a4",
+          "-3*a3 + 5*a4",
+          "-5*a4"
+        ]
+      },
+      "id": "ADJOINT_AUXILIARY_GRADIENT",
+      "statement": "Der adjungierte Operator bleibt im Hilfsfeldsektor vorhanden.",
+      "status": "PASS"
+    },
+    {
+      "id": "PHYSICAL_LIMIT_AFTER_VARIATION",
+      "statement": "Nach der Variation setzt a=0 nur die Hilfsfeldgleichung identisch null.",
+      "status": "PASS"
+    },
+    {
+      "id": "PREMATURE_PHYSICAL_LIMIT_LOSES_EQUATION",
+      "statement": "a=0 vor der Variation ergibt die Nullfunktion und verliert die Feldgleichung.",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "det_A_FF": "1",
+        "det_W_F": "30",
+        "det_auxiliary_operator": "30",
+        "field_solution": [
+          "f0 - j1",
+          "-8*f0 - j1 - j2",
+          "-f0 + 8*j1 - j2 - j3",
+          "79*f0 + j1 + 8*j2 - j3 - j4"
+        ],
+        "initial_data_varied": false
+      },
+      "id": "EXACT_STATIONARY_SOLUTION",
+      "statement": "Bei den festgelegten Anfangsdaten ist r=A_FF^(-1)(j-A_FI f), a=0 die eindeutige stationaere Loesung.",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "derivatives_wrt_future_fields": [
+          "1",
+          "-27/2",
+          "40"
+        ],
+        "first_naive_equation": "f0 - j1 - r1 + r2 - 27*r3/2 + 40*r4",
+        "first_retarded_equation": "f0 - j1 - r1"
+      },
+      "id": "NAIVE_DOUBLING_EXPECTED_COUNTEREXAMPLE",
+      "statement": "Die blosse Differenz zweier Einfeldwirkungen bleibt symmetrisiert und enthaelt Zukunftswerte; dies ist ein erwarteter Gegenbefund.",
+      "status": "PASS"
+    },
+    {
+      "id": "REQUIRED_CROSS_TERM_IDENTITY",
+      "statement": "Ein ausdruecklicher Kreuzterm reproduziert die Antwortwirkung algebraisch; seine physikalische Herleitung ist damit nicht erbracht.",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "jacobian_diagonal": "-kappa - 2*lambda*u - 1",
+        "residual": "h - j0 - kappa*u - lambda*u**2 - u",
+        "source": "j0 + kappa*u + lambda*u**2",
+        "vanishing_diagonal_example": {
+          "kappa": -1,
+          "lambda": 0
+        }
+      },
+      "id": "CURRENT_FEEDBACK_CHANGES_JACOBIAN",
+      "statement": "Abhaengigkeit der Quelle vom aktuellen Feld kann die nichtverschwindende Grunddiagonale aufheben.",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "fixed_parameters": {
+          "h": 1,
+          "j0": 0,
+          "kappa": 0
+        },
+        "lambda_1_real_roots": [
+          "-sqrt(5)/2 - 1/2",
+          "-1/2 + sqrt(5)/2"
+        ],
+        "lambda_minus_1_discriminant": "-3",
+        "physical_dust_interpretation": "NONE"
+      },
+      "id": "NONLINEAR_CURRENT_FEEDBACK_NONUNIQUENESS",
+      "statement": "Das eindimensionale Spielmodell hat bei lambda=1 zwei reelle Loesungen und bei lambda=-1 keine reelle Loesung.",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "jacobian": [
+          [
+            "-1",
+            "0"
+          ],
+          [
+            "-2*lambda*u1 + 1",
+            "-1"
+          ]
+        ]
+      },
+      "id": "STRICT_PAST_FEEDBACK_PRESERVES_DIAGONAL",
+      "statement": "Die kontrastierende Quelle nur aus strikt vergangenen Feldwerten behaelt in diesem Spielmodell die kausale Diagonale.",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "geometry_gradient_at_physical_limit": "0",
+        "geometry_gradient_before_limit": "-a1 + 3*a3*r1"
+      },
+      "id": "NO_GEOMETRY_EQUATION_FROM_PHYSICAL_RESPONSE_VALUE",
+      "statement": "Die Variation der reinen Antwortwirkung nach einem Geometrieparameter verschwindet bei a=0 und liefert allein keine Rueckwirkungsgleichung.",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "S_at_a_0": "0",
+        "exp_iS_at_a_0": "1"
+      },
+      "id": "NO_BIRTH_PHASE_FROM_PHYSICAL_RESPONSE_VALUE",
+      "statement": "Der physikalische Wert der Antwortwirkung ist null; sein Exponential ist eins und liefert kein nichttriviales Geburtsgewicht.",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "S_r_0": "0",
+        "imaginary_part": "0",
+        "microscopic_derivation": "NOT_ESTABLISHED",
+        "noise_kernel": "NOT_SPECIFIED"
+      },
+      "id": "NECESSARY_DOUBLED_ACTION_REALITY_IDENTITIES",
+      "statement": "Der reelle deterministische Ansatz erfuellt notwendige algebraische Verdopplungsidentitaeten; das ist kein mikroskopischer In-In-Nachweis.",
+      "status": "PASS"
+    }
+  ],
+  "fixture": {
+    "A": [
+      [
+        "-1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "-9",
+        "1",
+        "-1",
+        "0",
+        "0"
+      ],
+      [
+        "16",
+        "-9",
+        "1",
+        "-1",
+        "0"
+      ],
+      [
+        "-8",
+        "16",
+        "-9",
+        "1",
+        "-1"
+      ]
+    ],
+    "A_FF": [
+      [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "-1",
+        "0",
+        "0"
+      ],
+      [
+        "-9",
+        "1",
+        "-1",
+        "0"
+      ],
+      [
+        "16",
+        "-9",
+        "1",
+        "-1"
+      ]
+    ],
+    "A_FI": [
+      [
+        "1"
+      ],
+      [
+        "-9"
+      ],
+      [
+        "16"
+      ],
+      [
+        "-8"
+      ]
+    ],
+    "W_F": [
+      [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "2",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "3",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "5"
+      ]
+    ],
+    "W_interpretation": "Positive exakte Testgewichte, keine hergeleitete physikalische Volumenrekonstruktion.",
+    "diagonal": -1,
+    "free_events": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "initial_ideal": [
+      0
+    ],
+    "operator_convention": "A=(sqrt(6)*ell^2/4)*B_4; j=(sqrt(6)*ell^2/4)*J",
+    "poset": "0 < 1 < 2 < 3 < 4",
+    "strict_interval_layer_coefficients": [
+      1,
+      -9,
+      16,
+      -8
+    ]
+  },
+  "mathematical_check_count": 13,
+  "mathematical_checks_status": "PASS",
+  "schema": "x6.retardierte_quellenantwort.variationsregister.v0.1",
+  "scientific_limits": {
+    "P3": "NOT_RUN",
+    "continuum_limit": "NOT_TESTED",
+    "dust_equations": "NOT_IMPLEMENTED",
+    "dust_geometry_backreaction": "NOT_DERIVED",
+    "growth_transition_weights": "NOT_DERIVED",
+    "microscopic_in_in_theory": "NOT_ESTABLISHED",
+    "previous_stationary_inconsistencies": "NOT_RESOLVED_BY_THIS_TEST",
+    "quantum_state_and_noise": "NOT_SPECIFIED"
+  },
+  "scope": "Exakte endliche Antwortfeld-Algebra auf festem Kettenposet mit externen Quellen und festgehaltenen Anfangsdaten.",
+  "sources": [
+    {
+      "authors": "Benincasa; Dowker",
+      "role": "Normalisierter vierdimensionaler Schichtoperator; hier nur endliche algebraische Testkonvention.",
+      "url": "https://arxiv.org/abs/1001.2725"
+    },
+    {
+      "authors": "Galley",
+      "role": "Problem der symmetrisierten Einfeldwirkung und Variationsprinzip mit verdoppelten Freiheitsgraden.",
+      "url": "https://arxiv.org/abs/1210.2745"
+    },
+    {
+      "authors": "Galley; Tsang; Stein",
+      "role": "Nichtkonservative Variationsprinzipien und die zusaetzliche mikroskopische Herleitung im klassischen Grenzfall.",
+      "url": "https://arxiv.org/abs/1412.3082"
+    },
+    {
+      "authors": "Crossley; Glorioso; Liu",
+      "role": "Normierung, Realitaet, Positivitaet und Fluktuationen einer effektiven Schwinger-Keldysh-Theorie.",
+      "url": "https://arxiv.org/abs/1511.03646"
+    },
+    {
+      "authors": "Brown; Kuchar",
+      "role": "Kontinuumsziel fuer Staubstrom, Normierung und gekoppelte Dynamik; nicht durch diese Kontrolle diskret hergeleitet.",
+      "url": "https://arxiv.org/abs/gr-qc/9409001"
+    }
+  ]
+}

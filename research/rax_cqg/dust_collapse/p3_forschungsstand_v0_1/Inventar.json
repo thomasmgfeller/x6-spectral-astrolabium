@@ -1,0 +1,1102 @@
+{
+  "stand": "087c5cdd5619cf9230006d974f63b20249ef5aa1",
+  "ergebnisse": [
+    {
+      "id": "R1",
+      "thema": "Prüfvertrag",
+      "typ": "Definition",
+      "titel": "Was P3 entscheidet",
+      "aussage": "PST-FB-01 vergleicht einen gekoppelten diskreten Kandidaten mit einer vorab festgelegten klassischen Staubentwicklung vor der Singularität. Drei Massen, fünf Zeitmarken und vier physische Zähldichten ergeben 60 Prüfpunkte.",
+      "grenze": "Ein Erfolg im endlichen Fenster würde weder einen Grenzwertsatz noch einen Bounce oder globale Regularität beweisen.",
+      "quellen": [
+        "Vertrag",
+        "Herleitung",
+        "Plan"
+      ]
+    },
+    {
+      "id": "R2",
+      "thema": "Prüfvertrag",
+      "typ": "Register",
+      "titel": "Welche Werte fehlen",
+      "aussage": "Alle 60 Datensätze sind NOT_RUN. Die acht frühen Radiuswerte sind die Teilmenge M ∈ {¼, 4}, x = ½ bei vier Auflösungen. Der Plan enthält 524 Einzelvergleiche.",
+      "grenze": "Die 38 vorbereiteten Vergleiche für M = 1 auf der ersten Stufe sind ebenfalls keine ausgeführten physikalischen Messungen.",
+      "quellen": [
+        "Register",
+        "Status",
+        "Plan",
+        "S77"
+      ]
+    },
+    {
+      "id": "R3",
+      "thema": "Prüfvertrag",
+      "typ": "Analytisch",
+      "titel": "Der frühe Test trennt die Zielradien",
+      "aussage": "Für R₀ = 10 gilt R = 10(1−√M x/4)^(2/3). Bei x = ½, T* = 5√5/6, betragen die beiden klassischen Radien 9,578868 und 8,254818. Die geschlossenen 5-%-Bänder haben Abstand 0,432365.",
+      "grenze": "Die Trennung bestimmt die Auflösung des Tests. Der klassische Radius darf nicht als Eingabe des diskreten Schätzers dienen.",
+      "quellen": [
+        "S36",
+        "Pilot",
+        "Herleitung"
+      ]
+    },
+    {
+      "id": "R4",
+      "thema": "Prüfvertrag",
+      "typ": "Numerische Kontrolle",
+      "titel": "Das klassische Rechengitter",
+      "aussage": "Auf den Euler-Gittern mit 128, 256, 512 und 1024 Schritten erfüllen 54, 58, 60 und 60 von 60 Werten die numerische 0,5-%-Grenze. Die ODE-Intervalle umfassen alle 240 Referenzwerte.",
+      "grenze": "Die acht offenen numerischen Einzelurteile der groben Gitter sind von den acht physischen Pilotradien zu unterscheiden. Die Gitter variieren die Rechenschrittweite.",
+      "quellen": [
+        "ODE",
+        "Herleitung"
+      ]
+    },
+    {
+      "id": "D1",
+      "thema": "Modell",
+      "typ": "Offen",
+      "titel": "Zulässige vierdimensionale Historien",
+      "aussage": "Es fehlt eine vollständige oder kontrolliert abgeschnittene Menge markierter Ordnungen mit begründeter 4D-Auswahl und zulässigen Randdaten.",
+      "grenze": "N25 und N26 sind feste Ordnungen. Ihre zwei Ereigniszahlen bilden keine physische Dichteleiter.",
+      "quellen": [
+        "Modell",
+        "Plan",
+        "Zulassung"
+      ]
+    },
+    {
+      "id": "D2",
+      "thema": "Modell",
+      "typ": "Offen",
+      "titel": "Materie und Strom",
+      "aussage": "Die diskreten Materievariablen, Wirkung, Nebenbedingungen und das invariante Materiemass müssen für die zugelassenen Historien gemeinsam feststehen.",
+      "grenze": "Stationäre Gleichungen einer Unterklasse liefern keine allgemeine Präparations- und Entwicklungsvorschrift.",
+      "quellen": [
+        "Modell",
+        "Vertrag",
+        "S64"
+      ]
+    },
+    {
+      "id": "D3",
+      "thema": "Modell",
+      "typ": "Offen",
+      "titel": "Geometrie und relative Gewichte",
+      "aussage": "Zur vollständigen geometrischen Wirkung gehören Normierung, Nichtlokalität, Sektorgewichte sowie Rand- und Eckterme.",
+      "grenze": "Die in einer festen Ordnung verglichene Staubwirkung entscheidet allein keine Gewichte verschiedener Ordnungen.",
+      "quellen": [
+        "Modell",
+        "S64",
+        "Zweige"
+      ]
+    },
+    {
+      "id": "D4",
+      "thema": "Modell",
+      "typ": "Offen",
+      "titel": "Zustand und Vorhersageregel",
+      "aussage": "Anfangszustand und physikalisches inneres Produkt oder ein konsistentes normiertes Dekohärenzfunktional müssen eine gemeinsame Vorhersage erlauben.",
+      "grenze": "Eine eindeutige klassische Lösung pro Rand ist keine zwingende Forderung. Auch eine begründete Vorhersage über mehrere Zweige käme infrage.",
+      "quellen": [
+        "Modell",
+        "S68",
+        "S242"
+      ]
+    },
+    {
+      "id": "D5",
+      "thema": "Modell",
+      "typ": "Offen",
+      "titel": "Physikalische Messgrössen",
+      "aussage": "Relationale Uhr, Strom, Dichte, räumliches Volumen, Krümmung und die Gewichte gemeinsam ausgewerteter Historien sind physikalisch zu bestimmen.",
+      "grenze": "Der Korrespondenzplan führt D5 als teilweise auf der Referenz bearbeitet. Die physische Zuordnung bleibt offen.",
+      "quellen": [
+        "Modell",
+        "Plan",
+        "Herleitung"
+      ]
+    },
+    {
+      "id": "D6",
+      "thema": "Modell",
+      "typ": "Offen",
+      "titel": "Innenraum, Rand und Aussenraum",
+      "aussage": "Die materielle Grenze, die Bilanz über sie und die Behandlung des Aussenraums müssen zur selben Entwicklung gehören.",
+      "grenze": "Eine kleine positive Aussendichte belegt keinen Vakuumanschluss. Ein Rand mit zusätzlicher Senke ändert die Bilanzfrage.",
+      "quellen": [
+        "Modell",
+        "S72",
+        "S223"
+      ]
+    },
+    {
+      "id": "D7",
+      "thema": "Modell",
+      "typ": "Offen",
+      "titel": "Ausführbarer Laufplan",
+      "aussage": "Vor frischen Bestätigungsdaten sind die Basisdichte, abgeglichene Kopplungen und Skalen, Stichprobengrösse, Teststärke, Unsicherheitsverfahren, Startwerte und Budget festzulegen.",
+      "grenze": "Die Bonferroni-Zuteilung 0,05/524 = 1/10 480 pro Vergleich legt weder die benötigte Stichprobengrösse noch die systematischen Fehler fest.",
+      "quellen": [
+        "Modell",
+        "Plan",
+        "Zulassung",
+        "Herleitung"
+      ]
+    },
+    {
+      "id": "B1",
+      "thema": "Modell",
+      "typ": "Endlicher Nachweis",
+      "titel": "Zwei Geometrien bei gleichem äusserem Rand",
+      "aussage": "Im N11-Modell haben zwei Ordnungen bei denselben äusseren Daten positive stationäre innere Quellen. Die Wirkungsdifferenz hängt von der Quelle ab.",
+      "grenze": "Zugelassene Geometrien und eine Antwort auf Materiedaten sind von einer kausalen Zeitentwicklung zu unterscheiden.",
+      "quellen": [
+        "S64"
+      ]
+    },
+    {
+      "id": "B2",
+      "thema": "Modell",
+      "typ": "Endlicher Nachweis",
+      "titel": "Randzustände sind nicht eindeutig gewichtet",
+      "aussage": "Für ein N11-Paar existiert eine bedingte positive skalare Auslese. Die untersuchte Wirkung wählt sie nicht eindeutig aus. Auch in der N14-Kompression bleiben relative Gewichte frei.",
+      "grenze": "Die Beispiele betreffen verschiedene reduzierte Systeme. Keines liefert automatisch die Normierung für die volle Historienfamilie.",
+      "quellen": [
+        "S242",
+        "S68"
+      ]
+    },
+    {
+      "id": "B3",
+      "thema": "Modell",
+      "typ": "Endlicher Nachweis",
+      "titel": "Rang einer Teilmatrix",
+      "aussage": "Auf der eingeschränkten N25/N26-Familie bestimmt das Vorzeichen von y₅−y₆ den gewählten Zeugenminor. Ein Wert ungleich null würde Rang sechs belegen.",
+      "grenze": "Umfasst die Intervallschranke null, bleibt der Rang offen. Selbst ein verschwindender Minor schliesst andere Rangzeugen nicht aus. Der Test ist keine Voraussetzung des P3-Vertrags.",
+      "quellen": [
+        "S217"
+      ]
+    },
+    {
+      "id": "M1",
+      "thema": "Masse",
+      "typ": "Endlicher Nachweis",
+      "titel": "Wie weit die Eichung von N22 trägt",
+      "aussage": "Das leere Feld liefert null. Die auf der leichten N22-Präparation einmal geeichte Ladung liefert beim nominalen Ziel 1 auf N22 rund 0,997307 und auf N23 rund 0,934594. N23 verfehlt das 2-%-Band.",
+      "grenze": "Nominale Modellmassen sind keine unabhängigen positiven Standards. Mit der Ordnung ändert sich auch die Sondenwirkung. Die Ursache des Fehlers ist nicht isoliert.",
+      "quellen": [
+        "S231"
+      ]
+    },
+    {
+      "id": "M2",
+      "thema": "Masse",
+      "typ": "Klassische Kontrolle",
+      "titel": "Zwei Kanäle auf derselben Referenzhistorie",
+      "aussage": "Bei 32 Schalen liefert die Staubladung 0,67408 bis 0,67786. Die getrennte Geometrieauslese liefert 0,67286 bis 0,67909. Das Verhältnis liegt auf beiden Auflösungen im 2-%-Band.",
+      "grenze": "Die Einstein-Staub-Historie dient als Kontrolle. Beide Kanäle teilen denselben simulierten Hintergrund.",
+      "quellen": [
+        "S225"
+      ]
+    },
+    {
+      "id": "M3",
+      "thema": "Masse",
+      "typ": "Gegenbeispiel",
+      "titel": "Eine Impulsantwort trennt die Massen nicht",
+      "aussage": "Auf dem 32-Schalen-Paar stimmen alle 164 025 Einträge der getesteten geometrischen Impulsantwort überein. Die unabhängigen Massenintervalle sind getrennt. Diese Auslese verfehlt die gemeinsame 2-%-Anforderung.",
+      "grenze": "Der Ausschluss betrifft die konkrete Auslese. Zusätzliche Messgrössen können die Gleichheit brechen.",
+      "quellen": [
+        "S230"
+      ]
+    },
+    {
+      "id": "M4",
+      "thema": "Masse",
+      "typ": "Klassische Kontrolle",
+      "titel": "Kein Signal im gewählten Zeitfenster",
+      "aussage": "Bei Emission zur Bordzeit ¼ bleibt der Empfänger in sechs Referenzhistorien bis Zeit 1 ohne Signal. Die Kontrollpulse von Zeit 0 erreichen ihn bei ⅞.",
+      "grenze": "Ohne Empfang gibt es keine Ankunftszeit für den Massenvergleich. Ein fehlender Messwert ist keine gemessene Null.",
+      "quellen": [
+        "S228"
+      ]
+    },
+    {
+      "id": "M5",
+      "thema": "Masse",
+      "typ": "Klassische Kontrolle",
+      "titel": "Ein Empfangstakt im Blindpilot",
+      "aussage": "Im klassischen Lemaître-Tolman-Bondi-Modell liegen 32 von 32 Transferprofilen mit der geplanten Zeitauflösung 1/32768 im 2-%-Band. Der maximale relative Fehler beträgt 0,85294 %.",
+      "grenze": "Die diskrete Dynamik müsste das Empfangsereignis und die Taktweite selbst liefern. Ein zusätzlicher Takt Unsicherheit verändert den Test.",
+      "quellen": [
+        "S227",
+        "Puls"
+      ]
+    },
+    {
+      "id": "M6",
+      "thema": "Masse",
+      "typ": "Klassische Kontrolle",
+      "titel": "Zwei Radiusanzeigen und die Bahnannahme",
+      "aussage": "Im Fallpaar liegt das Verhältnis zur zweiten Station bei 32 Schalen zwischen 0,98861 und 1,01154. Dieselbe Auswertung liefert bei gleichförmiger Bewegung in flacher Raumzeit eine scheinbare Masse von etwa 0,496 L.",
+      "grenze": "Die Stationsbahn ist wesentlich. Für den P3-Radiustest wäre eine Eichung mit dessen eigener Zielgrösse zirkulär.",
+      "quellen": [
+        "S224"
+      ]
+    },
+    {
+      "id": "M7",
+      "thema": "Masse",
+      "typ": "Gegenbeispiel",
+      "titel": "Taktauflösung begrenzt die Massenauslese",
+      "aussage": "Bei einem zusätzlichen hypothetischen Fehler von höchstens einem Takt lassen 10 von 115 Paaren mit möglicher gemeinsamer Anzeige keinen gemeinsamen 2-%-Massenschätzer zu.",
+      "grenze": "Das ist ein nachträglicher Belastungstest an den vorhandenen Profilen. Die 115 Paare sind keine 115 neuen Historien.",
+      "quellen": [
+        "S226",
+        "S227"
+      ]
+    },
+    {
+      "id": "G1",
+      "thema": "Oberfläche",
+      "typ": "Gegenbeispiel",
+      "titel": "Radiale Daten lassen zwei Radien zu",
+      "aussage": "Im kinematischen N15-Paar stimmen Ordnung, Uhren, Dichten, radiale Radarzeiten und Gesamtvolumen überein. Bei x = ½ sind 8,5 und 9,9 möglich. Ein gemeinsamer Schätzer hat mindestens 7/92 relativen Maximalfehler.",
+      "grenze": "7,61 % übersteigt 5 %. Das Paar belegt keine Unmöglichkeit für die volle Dynamik. Zusätzliche Randvolumina trennen die beiden Geometrien.",
+      "quellen": [
+        "S92",
+        "S76"
+      ]
+    },
+    {
+      "id": "G2",
+      "thema": "Oberfläche",
+      "typ": "Gegenbeispiel",
+      "titel": "Kreuzende Links sind kein universeller Flächenmesser",
+      "aussage": "Zwei flache N22-Kontrollen mit identischen geprüften Daten erlauben die Flächen 4π und 16π. Der gemeinsame relative Flächenfehler ist mindestens 3/5.",
+      "grenze": "Die 60 % gelten für die Fläche in dieser Klasse. Der Radius wird durch eine Quadratwurzel bestimmt.",
+      "quellen": [
+        "S178"
+      ]
+    },
+    {
+      "id": "G3",
+      "thema": "Oberfläche",
+      "typ": "Klassische Kontrolle",
+      "titel": "Randzählung und kurze Radarzeit",
+      "aussage": "Eine Änderung des Winkelanteils auf 16/25 der Fläche kann radiale Zeiten erhalten. Eine andere kann die Zählverteilung erhalten. Zusammen liefern die Kanäle in den geprüften sphärischen Kontrollen zusätzliche Information.",
+      "grenze": "Eine unbekannte Winkelabdeckung kann den Flächeneffekt nachahmen. Markierung, Abdeckung und Kalibrierung sind extra zu prüfen.",
+      "quellen": [
+        "S267"
+      ]
+    },
+    {
+      "id": "G4",
+      "thema": "Oberfläche",
+      "typ": "Endlicher Nachweis",
+      "titel": "Erreicht derselbe Staub die Marke?",
+      "aussage": "Auf N22 treffen 0 von 6 positiven Pfaden über unmittelbare Links das Fenster, nach Entfernen leerer Orte 2 von 8. Auf N23 erreicht keiner der 620 geprüften durchgehenden Pfade über positive kausale Paare Ereignis 21.",
+      "grenze": "Die Definition erlaubter Wege beeinflusst den Befund. Ein Fenstertreffer allein identifiziert keine mitbewegte geschlossene Oberfläche.",
+      "quellen": [
+        "S232",
+        "S171"
+      ]
+    },
+    {
+      "id": "G5",
+      "thema": "Oberfläche",
+      "typ": "Endlicher Nachweis",
+      "titel": "Materialfortsetzung nach Ereignis 21",
+      "aussage": "Auf N23 ist 21 maximal. In den angegebenen Umgebungen scheitern beide untersuchten stationären Zweige an positiver Fortsetzung mit einem oder zwei neuen Orten ausschliesslich nach 21. Für die Kette wurden 495 Idealpaare geprüft.",
+      "grenze": "Andere Randbedingungen, umfassendere Änderungen oder zusätzliche Dynamik sind nicht ausgeschlossen.",
+      "quellen": [
+        "S222"
+      ]
+    },
+    {
+      "id": "G6",
+      "thema": "Oberfläche",
+      "typ": "Endlicher Nachweis",
+      "titel": "Dünner Aussenraum und echtes Vakuum",
+      "aussage": "Auf einem offenen Kontrollträger beträgt die gemittelte Aussendichte bei 3072 Stationsabständen rund 0,655 % der Innendichte. Eine vorgeschriebene scharfe Leere verletzt im untersuchten Ansatz eine freie Uhrgleichung.",
+      "grenze": "Ein Dichteverhältnis ersetzt keinen Nachweis des dynamischen Randanschlusses für denselben Staubball.",
+      "quellen": [
+        "S72"
+      ]
+    },
+    {
+      "id": "T1",
+      "thema": "Uhren",
+      "typ": "Endlicher Nachweis",
+      "titel": "Unterschiedliche Takte",
+      "aussage": "In allen 32 N25/N26-Archivboxen lassen sich zwei Messreihen mit ungleichen Rohuhrschritten konstruieren und die untersuchten Präparationen anhand relativer Zwischenzeiten unterscheiden.",
+      "grenze": "Die Anschlüsse wurden nach Einsicht gewählt. Ein unabhängiger Zeitstempel an Quelle, Innenort und Senke fehlt.",
+      "quellen": [
+        "S236",
+        "S198"
+      ]
+    },
+    {
+      "id": "T2",
+      "thema": "Uhren",
+      "typ": "Gegenbeispiel",
+      "titel": "Geometrie und Bewegung sind mitentscheidend",
+      "aussage": "Auf der früheren N25-Karte erfordert die gleichförmige Sonde mehr als 70 % Eigenzeit bis zum mittleren Kontakt. Die Rohuhr liefert höchstens 33,14 %. Zwei alternative flache Karten erhalten drei Anzeigen und erlauben Gleichförmigkeit.",
+      "grenze": "Der Widerspruch hängt an der Karte. Die Gleichungen legen die Sondenbeschleunigung nicht eindeutig fest.",
+      "quellen": [
+        "S238",
+        "S233"
+      ]
+    },
+    {
+      "id": "T3",
+      "thema": "Uhren",
+      "typ": "Klassische Kontrolle",
+      "titel": "Empfänger an 2 und 4",
+      "aussage": "246 und 515 simulierte Takte ergeben bei festgelegtem Endzeitfenster für eine gleichförmige Sonde einen Zeitanteil über 34,4473 %. Das verfehlen alle 16 nativen N25-Vorhersagen.",
+      "grenze": "Der Schluss hängt von der Endzeit und dem Bewegungsmodell ab. Die Zahlen sind simuliert.",
+      "quellen": [
+        "S234"
+      ]
+    },
+    {
+      "id": "T4",
+      "thema": "Uhren",
+      "typ": "Klassische Kontrolle",
+      "titel": "Drei Pulse an einer Station",
+      "aussage": "717, 1338 und 1362 simulierte Empfangstakte erzwingen bei gleichförmiger Sonde und Station einen Anteil von mindestens 124/129. Alle 16 nativen Prognosen scheitern auch bei freier Endzeit.",
+      "grenze": "Beschleunigte Bahnen bleiben möglich. Das beseitigt die Endzeitannahme im Test, nicht die Bewegungsannahme.",
+      "quellen": [
+        "S221"
+      ]
+    },
+    {
+      "id": "T5",
+      "thema": "Uhren",
+      "typ": "Endlicher Nachweis",
+      "titel": "Sonde und Staubtransport",
+      "aussage": "Im flachen N25-Modell dauert der Sondenweg über 22, 27 und 28 höchstens 925,624 Takte. Der Träger erreicht bereits bis 10 mindestens 1023 Takte. Der Sondenweg scheidet in 16 Fällen als optimaler Transport aus.",
+      "grenze": "Das Ergebnis setzt eine gemeinsame Eigenzeiteichung der Wirkung und der Trägeruhr voraus. Eine passive Sonde bleibt möglich.",
+      "quellen": [
+        "S235"
+      ]
+    },
+    {
+      "id": "T6",
+      "thema": "Uhren",
+      "typ": "Vorhersage",
+      "titel": "Ein neues Signal bei 7",
+      "aussage": "Auf der Hauptkarte liegt die erwartete Ankunft bei 821,30 Takten. Die alternative affine Uhr verlangt über 884,48. Eine Prüfung bei 839 ± 9 Takten trennt diese beiden Vorhersagen.",
+      "grenze": "Die Auswahl erfolgte auf bekannten Karten. Ruhende Station, unabhängiger Takt und gleiche Laufzeiten sind nötig. Eine eigenständige Ablesung steht aus.",
+      "quellen": [
+        "S223"
+      ]
+    },
+    {
+      "id": "K1",
+      "thema": "Stationarität",
+      "typ": "Endlicher Nachweis",
+      "titel": "Vorwärtsstrom unter Randgruppierung",
+      "aussage": "Bei zusammengefassten frühen und späten Rändern und separatem Seitenende erlauben 16 von 16 N25-Fällen und 0 von 16 N26-Fällen einen nichtnegativen Vorwärtsstrom.",
+      "grenze": "Die gewählte Randgruppierung gehört zur Aussage. Eine signierte Bilanz allein liefert keine positive physisch geeichte Masse.",
+      "quellen": [
+        "S223"
+      ]
+    },
+    {
+      "id": "K2",
+      "thema": "Stationarität",
+      "typ": "Eingriff bei festen Feldern",
+      "titel": "Was ein entfernter Ort ändert",
+      "aussage": "Von 496 Einzelentfernungen ändern nur 23 auf N25 sowie 23 oder 24 auf N26 das Vorzeichen der Seitenbilanz. Für N26 verletzen alle 32 gezielten Varianten bei festgehaltenen Feldern die Bilanz an 21.",
+      "grenze": "Der Eingriff isoliert die Abhängigkeit von der Schichtzählung. Für die Antwort eines stationären Systems müssen die Felder erneut gelöst werden.",
+      "quellen": [
+        "S226"
+      ]
+    },
+    {
+      "id": "K3",
+      "thema": "Stationarität",
+      "typ": "Endlicher Nachweis",
+      "titel": "Nicht eindeutige stationäre Lösungen",
+      "aussage": "Im Kopplungsraster haben 224 von 320 Fällen bei gleichem Rand mindestens zwei Lösungen mit gleichem Seitenvorzeichen und verschiedener Fensterlage. Je 32 Fälle sind nur ausserhalb gefunden, offen oder bei Kopplung null ausgeschlossen.",
+      "grenze": "Der Nullkopplungsausschluss gilt für die gesetzten Randmitten und den Gewichtssektor. Fehlende Funde in anderen Fällen sind keine Ausschlüsse.",
+      "quellen": [
+        "S229",
+        "Raster",
+        "Ausschluss"
+      ]
+    },
+    {
+      "id": "K4",
+      "thema": "Stationarität",
+      "typ": "Endlicher Nachweis",
+      "titel": "Wirkung ist keine Fensterregel",
+      "aussage": "In 224 Archivpaaren und 48 neuen Transferpaaren sind beide Lösungen Sattelpunkte. Das kleinere S liegt ausserhalb. Bei 32 zusätzlichen Belastungspaaren liegen beide ausserhalb.",
+      "grenze": "Die 224 Archivpaare stammen aus dem Raster. Eine Kurve bei veränderter Kopplung beschreibt keine physische Zeitentwicklung.",
+      "quellen": [
+        "S239",
+        "Paare",
+        "Zweige"
+      ]
+    },
+    {
+      "id": "K5",
+      "thema": "Stationarität",
+      "typ": "Endlicher Nachweis",
+      "titel": "Lokale Daten bestimmen das Fenster nicht",
+      "aussage": "An 32 oberen Schnitten lassen sich bei fester Ordnung und Kopplung die lokalen Uhren und Gewichte festhalten, während die Grenze die Anzeige 21 überquert. Die Ableitung der oberen Grenze nach y₃ ist strikt positiv.",
+      "grenze": "Der Satz lässt insbesondere Endgewicht und gemeinsame Enduhr variieren. Bei unabhängig festem Endgewicht oder fester Enduhr ist diese stärkere Aussage offen.",
+      "quellen": [
+        "Zeitbeweis",
+        "Ordnung",
+        "S237"
+      ]
+    },
+    {
+      "id": "K6",
+      "thema": "Stationarität",
+      "typ": "Interner Transfer",
+      "titel": "Frühe Zeitvorgabe an 21",
+      "aussage": "Bei 160 stationären Zuständen fallen 128 richtige, keine falsche und 32 offene Entscheidungen zu den drei Zeitbedingungen an. Alle 64 Vertauschungen führen zu Fehlurteilen. Alle 160 Vorzeichen sind richtig.",
+      "grenze": "Die frühen Sollzeiten, ein gemeinsamer Takt und Speicher an 15 sind zusätzliche Voraussetzungen. Verblindet war der Leser. Die 864 Meldungen stammen aus nur 160 Zuständen.",
+      "quellen": [
+        "S237",
+        "Transfer",
+        "Pruefplan"
+      ]
+    },
+    {
+      "id": "K7",
+      "thema": "Stationarität",
+      "typ": "Nachanalyse",
+      "titel": "Zwei getrennte Endberichte",
+      "aussage": "Der spätere Vieranzeigenvergleich erkennt alle 64 Widersprüche bei Vertauschung unter yT = y₇. Ort 7 meldet 31 zusätzliche Gründe zum Ausschluss wegen 18, aber keinen zusätzlich entschiedenen Fall.",
+      "grenze": "Ort 7 und 21 haben im Netz keinen gemeinsamen Nachfolger. Der Vergleich erfolgt extern. Die Gleichsetzung beider Enduhren ist eine Randvorgabe.",
+      "quellen": [
+        "Zeitbeweis",
+        "Ordnung",
+        "Endorte",
+        "Folgeversuch"
+      ]
+    },
+    {
+      "id": "K8",
+      "thema": "Stationarität",
+      "typ": "Neue Nachrechnung",
+      "titel": "Was das Vorzeichen allein leisten kann",
+      "aussage": "In 64 Paaren der neuen Auswertung bleibt das Vorzeichen gleich und das vollständige Fensterurteil wechselt. Jede feste binäre Regel nur aus dem Vorzeichen trifft auf diesen 128 Zuständen genau 64-mal zu.",
+      "grenze": "Die Teilmenge ist nachträglich bestimmt. Der Befund gilt für die vier deterministischen Regeln auf diesem einen Bit. Er schliesst zusätzliche lokale Daten nicht aus.",
+      "quellen": [
+        "Transfer",
+        "S237"
+      ]
+    },
+    {
+      "id": "Z8",
+      "thema": "P3-Ziel",
+      "typ": "Offen",
+      "titel": "Acht frühe Radiuswerte",
+      "aussage": "Je Masse und Dichte werden auf derselben gekoppelten Historie eine unabhängig geprüfte Masse, der physische Schnitt T*, die mitbewegte Oberfläche, ihre intrinsische Fläche und ein kontrollierter Übergang zur Vorhersage benötigt.",
+      "grenze": "Die acht Plätze sind Teil des Vergleichsplans. Eine erfolgreiche Pilotmessung würde nur die Radiusfrage am frühen Schnitt beantworten.",
+      "quellen": [
+        "S36",
+        "S76",
+        "S231",
+        "S232",
+        "Register"
+      ]
+    },
+    {
+      "id": "P3",
+      "thema": "P3-Ziel",
+      "typ": "Offen",
+      "titel": "Gesamte physikalische Korrespondenz",
+      "aussage": "Der dokumentierte physische Kandidat CST-DUST-C1 bleibt HOLD_NOT_ELIGIBLE. Im archivierten Register sind 60 von 60 Einträgen NOT_RUN. Der vollständige Vergleich erfordert das gemeinsame Unsicherheitsverfahren.",
+      "grenze": "Die Freigabefrage umfasst auch Dichte, Expansion, Beschleunigung, Erhaltung, Massenantwort und Verfeinerung. Die Regularität wird getrennt bewertet.",
+      "quellen": [
+        "Vertrag",
+        "Herleitung",
+        "Status",
+        "Zulassung"
+      ]
+    }
+  ],
+  "beziehungen": [
+    {
+      "von": "R1",
+      "nach": "R2",
+      "art": "Vertrag",
+      "grund": "Der Vergleichsplan bestimmt die Indizes des Registers und die sechs Vergleichsfamilien."
+    },
+    {
+      "von": "R1",
+      "nach": "R3",
+      "art": "Definition",
+      "grund": "Die gewählten Massen, R₀ und der gemeinsame Zeitparameter bestimmen die klassischen Zielwerte."
+    },
+    {
+      "von": "R1",
+      "nach": "R4",
+      "art": "Definition",
+      "grund": "Die vier klassischen Observablen legen die vier Spaltenfamilien der numerischen Kontrolle fest."
+    },
+    {
+      "von": "R3",
+      "nach": "R4",
+      "art": "Kontrolle",
+      "grund": "Die klassische Lösung ist eine Vergleichsreferenz für die ODE-Einschliessung."
+    },
+    {
+      "von": "R2",
+      "nach": "Z8",
+      "art": "Teilmenge",
+      "grund": "Filtern nach x = ½ und M = ¼ oder 4 ergibt genau acht der 60 Zeilen."
+    },
+    {
+      "von": "R3",
+      "nach": "Z8",
+      "art": "Referenz",
+      "grund": "Die getrennten Zielbänder dienen erst nach der Auslese zum Vergleich."
+    },
+    {
+      "von": "R4",
+      "nach": "Z8",
+      "art": "Kontrolle",
+      "grund": "Eine gut aufgelöste Referenz prüft den Zielwert. Sie gibt keine CST-Messung vor."
+    },
+    {
+      "von": "R1",
+      "nach": "P3",
+      "art": "Vertrag",
+      "grund": "P3 beurteilt die Korrespondenz auf dem vorab festgelegten endlichen Prüfgebiet."
+    },
+    {
+      "von": "R2",
+      "nach": "P3",
+      "art": "Register",
+      "grund": "Die Zeilen geben den Ausführungsstand an. Sie sind kein Testresultat."
+    },
+    {
+      "von": "D1",
+      "nach": "P3",
+      "art": "Pflicht",
+      "grund": "Ohne zulässige Historien und 4D-Auswahl fehlt die definierte Grundgesamtheit."
+    },
+    {
+      "von": "D2",
+      "nach": "P3",
+      "art": "Pflicht",
+      "grund": "Materiewirkung, Variablen und Mass müssen die Präparation und die Messung tragen."
+    },
+    {
+      "von": "D3",
+      "nach": "P3",
+      "art": "Pflicht",
+      "grund": "Ohne begründete relative Gewichte ist der Beitrag verschiedener Geometrien unbestimmt."
+    },
+    {
+      "von": "D4",
+      "nach": "P3",
+      "art": "Pflicht",
+      "grund": "Es fehlt eine normierte Vorhersageregel für die zugelassenen Alternativen."
+    },
+    {
+      "von": "D5",
+      "nach": "P3",
+      "art": "Pflicht",
+      "grund": "Die physikalischen Messgrössen müssen aus eigenen Daten bestimmt werden."
+    },
+    {
+      "von": "D6",
+      "nach": "P3",
+      "art": "Pflicht",
+      "grund": "Bewegter Rand und ein- oder austretender Fluss müssen zur selben Dynamik gehören."
+    },
+    {
+      "von": "D7",
+      "nach": "P3",
+      "art": "Pflicht",
+      "grund": "Bestätigungsdaten setzen die vorab fixierte Auswertung und den physischen Skalenabgleich voraus."
+    },
+    {
+      "von": "D1",
+      "nach": "Z8",
+      "art": "Pflicht",
+      "grund": "Eine gemeinsame Historie muss für jede Präparation und Auflösung identifizierbar sein."
+    },
+    {
+      "von": "D2",
+      "nach": "Z8",
+      "art": "Pflicht",
+      "grund": "Ladung und Transport benötigen eine begründete Regel für dieselbe Materie."
+    },
+    {
+      "von": "D3",
+      "nach": "Z8",
+      "art": "Pflicht",
+      "grund": "Der Pilot verlangt kontrollierte Gewichte oder eine Aussage, die für alle zugelassenen Gewichte trägt."
+    },
+    {
+      "von": "D4",
+      "nach": "Z8",
+      "art": "Pflicht",
+      "grund": "Eine Zweigauswahl oder gemeinsame Gewichtung darf die Zielradien nicht vorwegnehmen."
+    },
+    {
+      "von": "D5",
+      "nach": "Z8",
+      "art": "Pflicht",
+      "grund": "Masse, Uhr, Fläche und ihre Unsicherheiten müssen physikalisch zugeordnet sein."
+    },
+    {
+      "von": "D6",
+      "nach": "Z8",
+      "art": "Pflicht",
+      "grund": "Die Messfläche muss zum selben mitbewegten Material gehören."
+    },
+    {
+      "von": "D7",
+      "nach": "Z8",
+      "art": "Pflicht",
+      "grund": "Die physische Auswertung benötigt festgelegte Dichten und Fehlerkontrolle."
+    },
+    {
+      "von": "Z8",
+      "nach": "P3",
+      "art": "Teilmenge",
+      "grund": "Acht frühe Radien sind acht der 240 dynamischen Vergleiche. Sie sind kein zusätzlicher Durchlauf."
+    },
+    {
+      "von": "B1",
+      "nach": "D1",
+      "art": "Beispiel",
+      "grund": "Zwei endliche Ordnungen sind prüfbare Beispiele für Träger, ohne den Raum der Historien festzulegen."
+    },
+    {
+      "von": "B1",
+      "nach": "D2",
+      "art": "Beispiel",
+      "grund": "Die stationären Innenlösungen zeigen eine endliche Kopplung von Quelle und Geometrie."
+    },
+    {
+      "von": "B1",
+      "nach": "D3",
+      "art": "Beispiel",
+      "grund": "Eine Wirkungsdifferenz auf einem Paar definiert kein allgemeines Sektorgewicht."
+    },
+    {
+      "von": "B1",
+      "nach": "B2",
+      "art": "Daten",
+      "grund": "Der bedingte N11-Randvertrag untersucht das veröffentlichte Paar. Die N14-Rechnung hat einen anderen Umfang."
+    },
+    {
+      "von": "B2",
+      "nach": "D4",
+      "art": "Begrenzung",
+      "grund": "Eine zulässige Paarung ist durch Existenz allein nicht ausgewählt."
+    },
+    {
+      "von": "B3",
+      "nach": "D2",
+      "art": "Diagnose",
+      "grund": "Lokaler Rang betrifft die Lösbarkeit einer Teilaufgabe. Ein positiver Rangnachweis schliesst D2 nicht."
+    },
+    {
+      "von": "M1",
+      "nach": "D5",
+      "art": "Begrenzung",
+      "grund": "Der Fehlschlag auf N23 begrenzt den Transfer genau dieser beiden Modellkalibrierungen."
+    },
+    {
+      "von": "M2",
+      "nach": "M3",
+      "art": "Daten",
+      "grund": "Die Impulsantwort wird auf dem Referenzpaar mit getrennten Massenintervallen verglichen."
+    },
+    {
+      "von": "M2",
+      "nach": "M4",
+      "art": "Daten",
+      "grund": "Die sechs Referenzhistorien dienen dem Versuch mit Emission bei ¼."
+    },
+    {
+      "von": "M2",
+      "nach": "M6",
+      "art": "Daten",
+      "grund": "Der Zweipunktvergleich verwendet das publizierte Eich- und Transferpaar."
+    },
+    {
+      "von": "M2",
+      "nach": "D5",
+      "art": "Kontrolle",
+      "grund": "Die gemeinsame Referenzhistorie zeigt, wie ein zurückgehaltener Massenvergleich aussehen kann."
+    },
+    {
+      "von": "M3",
+      "nach": "D5",
+      "art": "Begrenzung",
+      "grund": "Gleiche Eingangsdaten für zwei inkompatible Zielbänder schliessen diesen Leser aus."
+    },
+    {
+      "von": "M4",
+      "nach": "M5",
+      "art": "Motivation",
+      "grund": "Das fehlende Ereignis begründet einen anderen Pulsversuch. Die neuen Profile bilden ein eigenes Kollektiv."
+    },
+    {
+      "von": "M5",
+      "nach": "M7",
+      "art": "Daten",
+      "grund": "Der zusätzliche Taktfehler betrifft die bereits ausgelesenen Profile."
+    },
+    {
+      "von": "M5",
+      "nach": "D5",
+      "art": "Kontrolle",
+      "grund": "Die Ein-Takt-Prognose testet einen klassischen Kanal bei festgelegter Zeitauflösung."
+    },
+    {
+      "von": "M6",
+      "nach": "D5",
+      "art": "Begrenzung",
+      "grund": "Ohne unabhängige Information über die Stationsbewegung kann flache Kinematik Masse vortäuschen."
+    },
+    {
+      "von": "M7",
+      "nach": "D7",
+      "art": "Begrenzung",
+      "grund": "Für die Bestätigung muss die Zeitauflösung einschliesslich Quantisierung feststehen."
+    },
+    {
+      "von": "G1",
+      "nach": "D5",
+      "art": "Begrenzung",
+      "grund": "Zusätzliche Information über die Winkelgeometrie oder den Rand ist für diese Klasse nötig."
+    },
+    {
+      "von": "G2",
+      "nach": "D5",
+      "art": "Begrenzung",
+      "grund": "Linkzählung allein lässt in der betrachteten Klasse verschiedene Flächen zu."
+    },
+    {
+      "von": "G1",
+      "nach": "G3",
+      "art": "Motivation",
+      "grund": "Die radiale Mehrdeutigkeit motiviert eine zusätzliche geometrische Auslese."
+    },
+    {
+      "von": "G3",
+      "nach": "D5",
+      "art": "Kontrolle",
+      "grund": "Der kombinierte Messweg ist ein Kandidat unter sphärischen Kontrollbedingungen."
+    },
+    {
+      "von": "M1",
+      "nach": "G4",
+      "art": "Daten",
+      "grund": "Masse und Materialpfade werden an den archivierten N22- und N23-Präparationen untersucht."
+    },
+    {
+      "von": "G4",
+      "nach": "G5",
+      "art": "Daten",
+      "grund": "Das maximale Ereignis 21 führt zur Frage nach zulässigen positiven Fortsetzungen."
+    },
+    {
+      "von": "G4",
+      "nach": "D6",
+      "art": "Begrenzung",
+      "grund": "Erlaubte Kanten beeinflussen die Identifikation derselben Materie."
+    },
+    {
+      "von": "G5",
+      "nach": "D6",
+      "art": "Begrenzung",
+      "grund": "Blosses Anhängen von bis zu zwei Orten schliesst den geprüften Anschluss nicht."
+    },
+    {
+      "von": "G6",
+      "nach": "D6",
+      "art": "Begrenzung",
+      "grund": "Die scharfe Vakuumgrenze verletzt eine lokale Gleichung im Kontrollansatz."
+    },
+    {
+      "von": "T1",
+      "nach": "T2",
+      "art": "Motivation",
+      "grund": "Ein Unterschied der Rohuhren verlangt einen unabhängigen Vergleichsmassstab."
+    },
+    {
+      "von": "T2",
+      "nach": "T3",
+      "art": "Motivation",
+      "grund": "Die alternative Karte motiviert zusätzliche Anzeigen bei 2 und 4."
+    },
+    {
+      "von": "T3",
+      "nach": "T4",
+      "art": "Variante",
+      "grund": "Der Drei-Puls-Test lockert die frühere Endzeitbedingung unter weiter vorausgesetzter Gleichförmigkeit."
+    },
+    {
+      "von": "T4",
+      "nach": "T5",
+      "art": "Variante",
+      "grund": "Die Frage nach Eigenzeitanteilen wird durch einen Test der optimalen Transportdauer ergänzt."
+    },
+    {
+      "von": "T5",
+      "nach": "T6",
+      "art": "Motivation",
+      "grund": "Die Trennung von Sonde und Transport motiviert die geplante unabhängige Trägerablesung."
+    },
+    {
+      "von": "T1",
+      "nach": "D5",
+      "art": "Begrenzung",
+      "grund": "Die retrospektive Trennung ersetzt keine Kalibrierung der Rohzeit auf T*."
+    },
+    {
+      "von": "T2",
+      "nach": "D5",
+      "art": "Begrenzung",
+      "grund": "Bewegung und Karte müssen separat gegen unbekannte Daten geprüft werden."
+    },
+    {
+      "von": "T4",
+      "nach": "D5",
+      "art": "Kontrolle",
+      "grund": "Der Ausschluss umfasst die definierte gleichförmige Sondenklasse."
+    },
+    {
+      "von": "T5",
+      "nach": "D2",
+      "art": "Begrenzung",
+      "grund": "Eine gemeinsame Eigenzeiteichung ist ein Zusatz zur untersuchten Wirkung."
+    },
+    {
+      "von": "T6",
+      "nach": "D5",
+      "art": "Vorschlag",
+      "grund": "Eine vorab fixierte externe Ablesung könnte die beiden Zeitzuordnungen trennen."
+    },
+    {
+      "von": "K1",
+      "nach": "K2",
+      "art": "Daten",
+      "grund": "Der Vorzeichenwechsel wird im selben N25/N26-Ausgangsbestand durch Ortsentfernungen untersucht."
+    },
+    {
+      "von": "K1",
+      "nach": "D6",
+      "art": "Begrenzung",
+      "grund": "Die Gruppierung der Randorte entscheidet mit über den verwendeten Positivitätstest."
+    },
+    {
+      "von": "K2",
+      "nach": "K3",
+      "art": "Motivation",
+      "grund": "Die verletzten Bilanzen motivieren die Suche nach vollständigen stationären Lösungen. Die Kopplungsvariation ist ein anderer Eingriff."
+    },
+    {
+      "von": "K3",
+      "nach": "K4",
+      "art": "Daten",
+      "grund": "Alle 224 Archivpaare stimmen in Fall und Kopplung überein. Die Zeiten stimmen auf die CSV-Rundung genau überein."
+    },
+    {
+      "von": "K3",
+      "nach": "D4",
+      "art": "Begrenzung",
+      "grund": "Die Existenz mehrerer stationärer Lösungen macht eine unabhängige Auswahl oder Gewichtung relevant."
+    },
+    {
+      "von": "K4",
+      "nach": "D3",
+      "art": "Begrenzung",
+      "grund": "Die kleinere Staubwirkung wählt im untersuchten Paarvergleich den Zweig ausserhalb."
+    },
+    {
+      "von": "K4",
+      "nach": "K5",
+      "art": "Daten",
+      "grund": "Die 32 archivierten Fensterschnitte sind die Grundlage der verschärften lokalen Rangrechnung."
+    },
+    {
+      "von": "K4",
+      "nach": "K6",
+      "art": "Daten",
+      "grund": "Bekannte Zweige liefern Startwerte. Die neuen Randdaten wurden vor der Auswertung festgelegt."
+    },
+    {
+      "von": "K5",
+      "nach": "D5",
+      "art": "Begrenzung",
+      "grund": "Auch zusätzliche lokale Gewichte bestimmen die Zeitreferenz unter diesen Randvariationen nicht."
+    },
+    {
+      "von": "K5",
+      "nach": "K6",
+      "art": "Motivation",
+      "grund": "Der lokale Ausschluss motiviert eine zusätzliche Nachricht. Die 64 neuen Paarvarianten teilen die lokalen Uhren. Die lokalen Gewichte dürfen variieren."
+    },
+    {
+      "von": "K6",
+      "nach": "K7",
+      "art": "Daten",
+      "grund": "Die nachträgliche Auswertung verwendet dieselben 160 Zustände und die bereits vorliegenden Vertauschungen."
+    },
+    {
+      "von": "K6",
+      "nach": "K8",
+      "art": "Daten",
+      "grund": "Der neue Vergleich verwendet die 160 Zeilen im Modus early und deren vollständige Referenzurteile."
+    },
+    {
+      "von": "K6",
+      "nach": "D5",
+      "art": "Kontrolle",
+      "grund": "Die frühe Auslese hängt von der richtigen Zuordnung und einer angenommenen Übertragung ab."
+    },
+    {
+      "von": "K7",
+      "nach": "D5",
+      "art": "Begrenzung",
+      "grund": "Die Kontrolle setzt yT = y₇ voraus und kann 21 nicht nachträglich informieren."
+    },
+    {
+      "von": "K8",
+      "nach": "D5",
+      "art": "Begrenzung",
+      "grund": "Die Seitenbilanz allein trennt auf den geprüften Paaren die beiden Urteile nicht."
+    }
+  ],
+  "risiken": [
+    {
+      "id": "A1",
+      "titel": "Zielwerte als Masseneichung",
+      "bezug": [
+        "M1",
+        "M2",
+        "M6",
+        "D5"
+      ],
+      "kette": "Sollradius → Masse → vorhergesagter Radius",
+      "risiko": "Wer die gesuchte Masse am Zielradius justiert, kann denselben Radius nicht mehr unabhängig testen.",
+      "gegenprobe": "Vakuum und positive Referenz vorab festlegen. Massentransfer mit zurückgehaltenem Fall prüfen. Gemeinsame Unsicherheiten fortpflanzen.",
+      "einordnung": "Risiko bei Übertragung"
+    },
+    {
+      "id": "A2",
+      "titel": "Sollgesetz im Leser",
+      "bezug": [
+        "R3",
+        "D5",
+        "P3"
+      ],
+      "kette": "Klassische Gleichung → Auslese von H und Beschleunigung → Bestätigung der Gleichung",
+      "risiko": "Eine Rekonstruktion mit der zu prüfenden Feldgleichung setzt den behaupteten klassischen Grenzfall voraus.",
+      "gegenprobe": "Entweder direkte Observablen oder eine separat kalibrierte Zeitreihe mit Fehler für Glättung, Korrelation und Ableitung einsetzen.",
+      "einordnung": "Im Prüfvertrag ausgeschlossen"
+    },
+    {
+      "id": "A3",
+      "titel": "Vorausgesetzte Enduhr",
+      "bezug": [
+        "K5",
+        "K6",
+        "K7"
+      ],
+      "kette": "yT = y₇ → Ersatz der Anzeige 7 → Bestätigung der Gleichheit",
+      "risiko": "Der spätere Vergleich benutzt die Bindung bereits. Seine Übereinstimmung kann die Bindung selbst nicht testen.",
+      "gegenprobe": "Beide Uhren separat kalibrieren. Erst nur die Anzeigen stören, dann bei geänderten Enddaten die freien Felder erneut lösen.",
+      "einordnung": "Explizite Modellannahme"
+    },
+    {
+      "id": "A4",
+      "titel": "Wahl des richtigen Zweigs",
+      "bezug": [
+        "K3",
+        "K4",
+        "D4"
+      ],
+      "kette": "Zielband → Wahl der Lösung → Treffer im Zielband",
+      "risiko": "Aus zwei zulässigen Lösungen die passende auszuwählen würde die Vorhersage vorwegnehmen.",
+      "gegenprobe": "Vor den Zielwerten eine dynamische Regel, ein Mass oder eine robuste Schranke über alle erlaubten Gewichte definieren.",
+      "einordnung": "Risiko bei Übertragung"
+    },
+    {
+      "id": "A5",
+      "titel": "Verdeckte Geometrievorgabe",
+      "bezug": [
+        "G1",
+        "G2",
+        "G3",
+        "D6"
+      ],
+      "kette": "Eingebettete Kugel → Wahl der Oberfläche → Bestätigung der Kugel",
+      "risiko": "Die Kenntnis des Zentrums oder der Winkelabdeckung kann die gesuchte Fläche bereits festlegen.",
+      "gegenprobe": "Gleiche radiale Daten mit geänderter Winkelgeometrie und unbekannter Akzeptanz prüfen. Die Materialmarken separat transportieren.",
+      "einordnung": "Konkrete Gegenbeispiele"
+    },
+    {
+      "id": "A6",
+      "titel": "Verwechslung von Intervention und Dynamik",
+      "bezug": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "kette": "Ort entfernen → Restfelder einfrieren → dynamische Ursache behaupten",
+      "risiko": "Geänderte Schichtzählung kann gleichzeitig die lokalen Feldgleichungen verletzen.",
+      "gegenprobe": "Bei exakt demselben Eingriff stationär neu lösen. Unzulässige Fälle, offene Fälle und alle zulässigen Zweige getrennt ausweisen.",
+      "einordnung": "Nachgewiesene Bilanzverletzung"
+    },
+    {
+      "id": "A7",
+      "titel": "Mehrfachverwendung als Replikation",
+      "bezug": [
+        "K3",
+        "K4",
+        "K6",
+        "K7",
+        "K8"
+      ],
+      "kette": "Wiederverwendete Zustände → zusätzliche Tabellen → scheinbar grössere Stichprobe",
+      "risiko": "224 Archivpaare und die Nachtests auf 160 Zuständen sind nachweislich abhängig. 864 Meldungen sind keine 864 unabhängigen Versuche.",
+      "gegenprobe": "Eindeutige Fallkennung, Elternstudie und Modus speichern. Für Bestätigung neue Präparationen und getrennte Auswertung verwenden.",
+      "einordnung": "Nachgewiesene Datenüberlappung"
+    },
+    {
+      "id": "A8",
+      "titel": "Verdeckter Nachrichtenkanal",
+      "bezug": [
+        "K5",
+        "K6",
+        "K7"
+      ],
+      "kette": "Sollzeit an 2 → Speicher an 15 → angeblich rein lokale Zeit an 21",
+      "risiko": "Der einzige Pfad von 2 nach 21 über unmittelbare Links führt durch ein Ereignis mit Gewicht null. Die frühe Entscheidung bekommt zusätzliche Information.",
+      "gegenprobe": "Vorgegebenen Speicher physikalisch modellieren oder Zugang sperren. Verwechslungen, Drift, Ankunftszeit und Ausfälle getrennt testen.",
+      "einordnung": "Explizite Modellannahme"
+    },
+    {
+      "id": "A9",
+      "titel": "Verwechslung der Verfeinerungen",
+      "bezug": [
+        "R2",
+        "R4",
+        "D7"
+      ],
+      "kette": "Kleinerer ODE-Schritt → gute Referenz → vermeintliche CST-Konvergenz",
+      "risiko": "Die Schrittweite eines klassischen Lösers ändert keine physische Ereignisdichte.",
+      "gegenprobe": "Basisdichte, Nichtlokalität, Mittelung und Kopplungen vorab abgleichen. Physische Stufen 4 und 8 separat vergleichen.",
+      "einordnung": "Verschiedene Skalen"
+    }
+  ]
+}

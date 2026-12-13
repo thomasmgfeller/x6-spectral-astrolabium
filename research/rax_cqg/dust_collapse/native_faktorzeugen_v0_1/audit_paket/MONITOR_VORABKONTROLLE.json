@@ -1,0 +1,65 @@
+{
+  "control": "FINAL_SYNTHETIC_11_VARIABLES_32_TERMS_DEGREE_6_TOP_FACTOR_BOUNDARY",
+  "detail": {
+    "degrees": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "factors": 6,
+    "prefactor": "7"
+  },
+  "elapsed_seconds": 1.3886311740006931,
+  "guard_sha256": "3c1dfe00464feac0520421eb114f4851b8b909aef8aef5ce3a7577da727385c7",
+  "monitor": {
+    "counting": "Conservative nonzero or opaque scalar leaves; shared containers counted per occurrence; frame metadata may overcount.",
+    "events": {
+      "call": 96631,
+      "exception": 10,
+      "return": 96631
+    },
+    "explicit_observations": 0,
+    "failure": null,
+    "formal_global_peak_proof": false,
+    "ground_types": "python",
+    "limit": 200000,
+    "maximum_conservative_nonzero_scalar_leaves": 200,
+    "maximum_label": "sympy.polys.monomials:monomial_min:352:locals",
+    "modules": [
+      "sympy.polys.densearith",
+      "sympy.polys.densebasic",
+      "sympy.polys.densetools",
+      "sympy.polys.domains.domain",
+      "sympy.polys.domains.field",
+      "sympy.polys.domains.integerring",
+      "sympy.polys.domains.rationalfield",
+      "sympy.polys.domains.ring",
+      "sympy.polys.euclidtools",
+      "sympy.polys.factortools",
+      "sympy.polys.monomials",
+      "sympy.polys.polyclasses",
+      "sympy.polys.polyconfig",
+      "sympy.polys.polytools",
+      "sympy.polys.polyutils",
+      "sympy.polys.sqfreetools"
+    ],
+    "monitor_result": "PASS_OBSERVED_CONTAINERS",
+    "scalar_only_domain_events": {
+      "call": 7033,
+      "return": 5035
+    },
+    "scalar_only_optimization": "ZZ/QQ domain frames with only immutable scalar locals and scalar returns cannot mutate ancestor polynomial containers; container appearances at function boundaries resume scanning.",
+    "schema": "polynomial_python_container_budget_v0_1",
+    "scope": "Current sympy.polys Python frame at call/return/exception, plus return values; active polynomial ancestors additionally at the outermost Poly.factor_list return/exception boundary; explicit observe calls. Line tracing is disabled.",
+    "uninitialized_polynomial_observations": 0,
+    "unobserved_scope": "Temporary peaks within function bodies, Python operand-stack-only values, C-internal temporaries and alias-only ancestor peaks between function boundaries have no formally proven global bound."
+  },
+  "scientific_factorizations": 0,
+  "source_witness_reads": 0,
+  "stationary_evaluations": 0,
+  "status": "PASS",
+  "synthetic_factorizations": 1
+}

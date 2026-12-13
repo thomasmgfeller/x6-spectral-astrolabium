@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Fester exakter Blocknormtest schliesst alle acht offenen Randantwortfälle. Zusammen 32 von 32 uniforme Rang-vier-Zertifikate, P3 HOLD.">
+<meta name="source-readme-sha256" content="9a8fa5345927d762fcf66edad87b2c0b14b902f42b4b056d591bab520550727b">
+<title>CST-DUST: Acht offene Randantworten geschlossen</title><style>
+:root { color-scheme: light; --ink:#193138; --muted:#52666c; --line:#d9e2e4;
+  --paper:#fff; --wash:#f1f5f5; --teal:#176d73; --navy:#173b45; --amber:#946218;
+  --red:#8e353b; --green:#276845; }
+* { box-sizing:border-box; }
+html { scroll-behavior:auto; }
+body { margin:0; background:var(--wash); color:var(--ink);
+  font:18px/1.68 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  text-rendering:optimizeLegibility; }
+.page { max-width:1120px; margin:0 auto; padding:28px 36px 44px; }
+.skip { position:absolute; left:12px; top:-100px; padding:8px 14px; background:#fff;
+  border:2px solid var(--teal); z-index:10; }
+.skip:focus { top:12px; }
+a { color:#095c76; text-decoration-thickness:1px; text-underline-offset:3px;
+  overflow-wrap:anywhere; }
+a:focus-visible { outline:3px solid #d19a31; outline-offset:4px; border-radius:2px; }
+.masthead { background:var(--navy); color:#fff; border-radius:18px 18px 0 0;
+  padding:34px 38px 28px; }
+.eyebrow { margin:0 0 12px; font-size:13px; font-weight:700; letter-spacing:.12em;
+  text-transform:uppercase; color:#b8dbde; }
+h1 { margin:0; font-size:clamp(27px,4.5vw,43px); line-height:1.19; font-weight:720;
+  letter-spacing:-.02em; max-width:24ch; }
+.edition { margin:18px 0 0; color:#d6e4e7; font-size:16px; }
+.status { display:grid; grid-template-columns:1fr 1.65fr .75fr; gap:1px;
+  background:var(--line); border:1px solid var(--line); border-top:0; }
+.status-card { margin:0; min-width:0; background:#fff; padding:17px 20px; }
+.status-label { display:block; color:var(--muted); font-size:13px; font-weight:650;
+  letter-spacing:.015em; margin-bottom:5px; }
+.status-value { display:block; font-weight:760; font-size:20px; line-height:1.3; }
+.pass { color:var(--green); } .excluded { color:var(--red); } .hold { color:var(--amber); }
+.status-code { display:block; margin-top:5px; font:12px/1.5 ui-monospace,SFMono-Regular,
+  Consolas,monospace; overflow-wrap:anywhere; color:var(--muted); }
+.condition { margin:0; padding:17px 25px; background:#fff7e8; border:1px solid var(--line);
+  border-top:0; color:#6f4b15; font-size:16px; line-height:1.6; }
+.contents { margin:0; border:1px solid var(--line); border-top:0;
+  background:#f8fbfb; padding:20px 30px; }
+.contents-title { margin:0 0 8px; font-size:14px; font-weight:750; color:var(--muted); }
+.contents ol { margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr;
+  column-gap:28px; row-gap:5px; list-style:none; }
+.contents a { display:block; padding:4px 0; font-size:15px; line-height:1.5;
+  text-decoration:none; }
+.contents a:hover { text-decoration:underline; }
+main { background:var(--paper); border:1px solid var(--line); border-top:0;
+  border-radius:0 0 18px 18px; padding:24px 38px 34px; }
+article { max-width:88ch; margin:auto; }
+.intro { font-size:19px; }
+.intro p:first-child { margin-top:0; }
+section { min-width:0; margin-top:36px; padding-top:12px; border-top:1px solid var(--line); }
+h2 { font-size:26px; line-height:1.28; margin:9px 0 18px; letter-spacing:-.015em;
+  color:var(--navy); scroll-margin-top:18px; }
+h3 { font-size:21px; line-height:1.35; margin:27px 0 12px; color:var(--navy); }
+p { margin:0 0 18px; overflow-wrap:anywhere; }
+strong { font-weight:720; }
+ul { padding-left:1.35em; margin:0 0 24px; }
+li { margin:8px 0; }
+code { font:0.86em/1.55 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  background:#eff3f4; border-radius:4px; padding:.11em .28em; overflow-wrap:anywhere; }
+pre { background:#18343c; color:#f0f7f8; padding:18px 22px; border-radius:8px;
+  overflow:auto; font-size:16px; margin:23px 0; }
+pre code { background:transparent; padding:0; border:0; color:inherit; white-space:pre; }
+.table-wrap:focus-visible { outline:3px solid #d19a31; outline-offset:4px; }
+.table-wrap { width:100%; margin:25px 0; overflow-x:auto;
+  border:1px solid var(--line); border-radius:9px; }
+table.wide { min-width:860px; }
+table { width:100%; border-collapse:collapse; font-size:15.5px; line-height:1.52; }
+thead { background:#eaf1f2; }
+th { text-align:left; color:var(--navy); font-weight:730; }
+th,td { padding:12px 14px; border-bottom:1px solid var(--line); vertical-align:top;
+  overflow-wrap:anywhere; }
+tbody tr:nth-child(even) { background:#f8fafb; }
+tbody tr:last-child td { border-bottom:0; }
+.right { text-align:right; } .center { text-align:center; }
+.sources li { margin:13px 0; }
+.sources a::after { content:attr(href); display:block; color:var(--muted);
+  font-size:13px; line-height:1.5; font-weight:400; margin:3px 0 8px;
+  overflow-wrap:anywhere; word-break:break-word; }
+.footer { text-align:center; color:var(--muted); font-size:13px; margin:20px 0 0; }
+@media(max-width:760px) {
+  body { font-size:17px; } .page { padding:10px 10px 28px; }
+  .masthead { padding:26px 23px; } main { padding:23px 22px 28px; }
+  .contents { padding:18px 22px; } .contents ol { grid-template-columns:1fr; }
+  .status { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .status-card:last-child { grid-column:1/-1; }
+  .status-card { padding:13px 17px; } .status-value { font-size:18px; }
+  h2 { font-size:24px; } .intro { font-size:18px; }
+  table { font-size:14.5px; min-width:530px; } th,td { padding:10px 11px; }
+}
+@media print {
+  @page { size:A4; margin:17mm 15mm; }
+  body { background:#fff; font-size:10.5pt; line-height:1.5; color:#14272b; }
+  .page { max-width:none; margin:0; padding:0; }
+  .masthead { background:#fff; color:#193138; padding:0 0 14pt; border-radius:0;
+    border-bottom:2pt solid #173b45; }
+  .eyebrow,.edition { color:#52666c; } h1 { font-size:25pt; max-width:none; }
+  .status { margin:10pt 0; } .status-card { padding:9pt; }
+  .status-value { font-size:13pt; } .status-label { font-size:9pt; }
+  .status-code { font-size:8pt; } .contents { display:none; }
+  main { border:0; padding:4pt 0 0; } article { max-width:none; }
+  .intro { font-size:11pt; } section { margin-top:19pt; padding-top:8pt; }
+  h2 { font-size:16pt; break-after:avoid; } h3 { break-after:avoid; }
+  p,li { orphans:3; widows:3; } .table-wrap { overflow:visible; border-radius:0;
+    margin:14pt 0; break-inside:avoid; }
+  table, table.wide { min-width:0; font-size:9pt; line-height:1.4; } th,td { padding:6pt; }
+  thead { display:table-header-group; } tr { break-inside:avoid; }
+  pre { white-space:pre-wrap; background:#eff3f4; color:#193138; font-size:10pt; }
+  .sources a::after { font-size:8pt; } .skip { display:none; }
+}
+
+.status {grid-template-columns:1fr 1.35fr .85fr;}
+@media(max-width:760px) {
+  .status {grid-template-columns:1fr;}
+  .status-card:last-child {grid-column:auto;}
+}
+</style></head>
+<body><a class="skip" href="#bericht">Zum vollständigen Bericht</a><div class="page">
+<header class="masthead"><p class="eyebrow">X6 · CST-DUST · Feste Blocknorm</p>
+<h1>CST-DUST: Acht offene Randantworten geschlossen</h1><p class="edition">9. Dezember 2026 · Vollständiger Bericht und exakte Prüfbilanz</p></header>
+<div class="status" role="group" aria-label="Prüfumfang und wissenschaftlicher Status">
+<p class="status-card"><span class="status-label">Neu geprüfte Archivfälle</span><span class="status-value">8 Fälle</span><span class="status-code">Unveränderte 4×4-Blöcke · zwei getrennte Rechnungen</span></p>
+<p class="status-card"><span class="status-label">Gemeinsame Rangbilanz</span><span class="status-value">32 von 32 zertifiziert</span><span class="status-code">24 frühere und 8 neue Uniformzertifikate</span></p>
+<p class="status-card"><span class="status-label">Physikalischer P3-Test</span><span class="status-value hold">HOLD</span><span class="status-code">8 Pilotradien und 60 Prüfpunkte NOT_RUN</span></p></div>
+<p class="condition">Die Ergebnisse betreffen die lokale mathematische Antwort des vollständig stationären Randproblems mit dem ausdrücklich benannten modifizierten Paarkern. Ein Rangbefund erweitert keine einelementigen Parameterbereiche und begründet keine physikalische Präparation oder retardierte Entwicklung.</p>
+<nav class="contents" aria-label="Inhaltsverzeichnis"><p class="contents-title">Inhalt</p><ol><li><a href="#1-warum-dieser-schritt-notig-war">1. Warum dieser Schritt nötig war</a></li>
+<li><a href="#2-alle-acht-ergebnisse">2. Alle acht Ergebnisse</a></li>
+<li><a href="#3-der-exakte-regularitatsnachweis">3. Der exakte Regularitätsnachweis</a></li>
+<li><a href="#4-das-unterschiedliche-vorzeichen-bei-n26-light">4. Das unterschiedliche Vorzeichen bei N26/light</a></li>
+<li><a href="#5-was-unverandert-bleibt">5. Was unverändert bleibt</a></li>
+<li><a href="#6-getrennte-rechnungen-und-reproduktion">6. Getrennte Rechnungen und Reproduktion</a></li>
+<li><a href="#7-bedeutung-fur-den-roten-faden">7. Bedeutung für den roten Faden</a></li>
+<li><a href="#8-verbindlicher-abschlussstatus">8. Verbindlicher Abschlussstatus</a></li></ol></nav>
+<main id="bericht"><article><div class="intro">
+<p><strong>Der veröffentlichte Blocknorm-Vertrag ist ausgeführt. Alle acht bisher offenen 4×4-Randantwortblöcke sind uniform invertierbar. Zusammen mit den 24 früheren Zertifikaten besitzen damit alle 32 benannten stationären Archivfälle einen mathematischen Zielblock von Rang vier.</strong></p>
+<p>Die grösste exakt berechnete Normhülle liegt zwischen <code>0.480659441850</code> und <code>0.480659441851</code>, also strikt unter der entscheidenden Grenze 1. Hauptrechnung und getrennte Gegenrechnung stimmen in sämtlichen Primärwerten exakt überein. Die ursprünglichen 1.280 Antwortintervalle und 32 Determinantenintervalle bleiben unverändert. Der frühere Befund 24 zertifiziert / 8 offen ist weiterhin vollständig archiviert.</p>
+<p><strong>P3 HOLD; acht Pilotradien und 60 Prüfpunkte NOT_RUN.</strong> Das Ergebnis betrifft die mathematische Randantwort eines stationären Problems mit frühen und späten Randvorgaben. Physikalischer Randimpuls, Materietransfer und retardierte Dynamik bleiben NOT_DERIVED; eine gemeinsame vollständige physikalische Anfangspräparation bleibt NOT_PROVED.</p>
+</div>
+<section aria-labelledby="1-warum-dieser-schritt-notig-war">
+<h2 id="1-warum-dieser-schritt-notig-war">1. Warum dieser Schritt nötig war</h2>
+<p>Die vorherige <a href="quellen/vorstudie/README.md">Randantwortstudie</a> und <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/466">PR #466</a> lieferten einen 4×10-Block: vier frühe mathematische Uhrkovektoren als Funktion von zehn späteren beziehungsweise terminalen Randargumenten. Der festgelegte 4×4-Minor verwendet die vier späten Uhren y7,y8,y9,y10. Bei m=22,...,27 war seine Determinante uniform von null getrennt. Bei m=20,21 enthielten die direkt berechneten Determinantenintervalle null. Diese offenen Intervalle bewiesen weder einen Rangdefekt noch einen singulären stationären Zustand.</p>
+<p>Der bereits veröffentlichte <a href="quellen/vorstudie/Anschlussvertrag.md">Anschlussvertrag</a> legt deshalb einen festen zweiten Regularitätstest auf genau denselben acht Intervallmatrizen fest. Die Methodenwahl wurde nach Sichtung der vorherigen Ergebnisse begründet. Der <a href="Pruefplan.md">interne Ausführungsplan</a> wurde vor der neuen Hauptauswertung gehasht; dies ist keine externe oder blinde Präregistrierung.</p>
+<p>Die 136 Vorstudiendateien stammen unverändert aus dem gepinnten <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/83945d6def56eb76fbf84206d40ecce034017a59">Merge-Commit</a>. Die Quellprüfung kontrolliert ihre vollständige Dateimenge und alle ursprünglichen Prüfsummen. Das neue Zahlenregister übernimmt ausschliesslich die ersten vier Spalten der bereits archivierten Antwortintervalle.</p>
+</section>
+<section aria-labelledby="2-alle-acht-ergebnisse">
+<h2 id="2-alle-acht-ergebnisse">2. Alle acht Ergebnisse</h2>
+<p>W=2^(−m) ist das jeweilige diskrete Terminalgewicht. Die Dezimalzahlen in der folgenden Tabelle sind <strong>nach oben gerundete Schranken</strong> für die exakten rationalen Normwerte r4. Die Rangentscheidung verwendet die rationalen Werte, nicht die Dezimaldarstellung.</p>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 2. Alle acht Ergebnisse"><table class="wide"><thead><tr>
+<th scope="col">Ordnung</th>
+<th scope="col">Archivfamilie</th>
+<th scope="col" class="right">m</th>
+<th scope="col" class="right">Obere Schranke für r4</th>
+<th scope="col">Determinantenvorzeichen</th>
+<th scope="col">Ergebnis</th>
+</tr></thead><tbody>
+<tr>
+<td>N25</td>
+<td>heavy</td>
+<td class="right">20</td>
+<td class="right">0.002992698128</td>
+<td>Negativ</td>
+<td>Uniform Rang vier</td>
+</tr>
+<tr>
+<td>N25</td>
+<td>heavy</td>
+<td class="right">21</td>
+<td class="right">0.002702333792</td>
+<td>Negativ</td>
+<td>Uniform Rang vier</td>
+</tr>
+<tr>
+<td>N25</td>
+<td>light</td>
+<td class="right">20</td>
+<td class="right">0.480659441851</td>
+<td>Positiv</td>
+<td>Uniform Rang vier</td>
+</tr>
+<tr>
+<td>N25</td>
+<td>light</td>
+<td class="right">21</td>
+<td class="right">0.098608136897</td>
+<td>Positiv</td>
+<td>Uniform Rang vier</td>
+</tr>
+<tr>
+<td>N26</td>
+<td>heavy</td>
+<td class="right">20</td>
+<td class="right">0.002127963446</td>
+<td>Negativ</td>
+<td>Uniform Rang vier</td>
+</tr>
+<tr>
+<td>N26</td>
+<td>heavy</td>
+<td class="right">21</td>
+<td class="right">0.002284771516</td>
+<td>Negativ</td>
+<td>Uniform Rang vier</td>
+</tr>
+<tr>
+<td>N26</td>
+<td>light</td>
+<td class="right">20</td>
+<td class="right">0.026445150374</td>
+<td>Negativ</td>
+<td>Uniform Rang vier</td>
+</tr>
+<tr>
+<td>N26</td>
+<td>light</td>
+<td class="right">21</td>
+<td class="right">0.212137862257</td>
+<td>Negativ</td>
+<td>Uniform Rang vier</td>
+</tr>
+</tbody></table></div>
+<p>Alle acht Mittelpunktmatrizen sind exakt invertierbar. In allen acht Fällen gilt r4&lt;1. Der maximale Wert gehört zu N25/light bei m=20; sogar seine angegebene obere Dezimalschranke lässt einen Abstand von mindestens 0.519340558149 zur Grenze 1. Dieser Abstand beschreibt den mathematischen Normtest in der vorgegebenen Normierung. Er ist keine physikalische Messgenauigkeit und kein Mass für die Stärke eines Materiesignals.</p>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 2. Alle acht Ergebnisse"><table><thead><tr>
+<th scope="col">Bilanz</th>
+<th scope="col" class="right">Zertifiziert</th>
+<th scope="col" class="right">Offen</th>
+</tr></thead><tbody>
+<tr>
+<td>Frühere feste Leibniz-Intervalle</td>
+<td class="right">24</td>
+<td class="right">8</td>
+</tr>
+<tr>
+<td>Neuer fester Normtest auf den acht offenen Fällen</td>
+<td class="right">8</td>
+<td class="right">0</td>
+</tr>
+<tr>
+<td>Vereinigung beider getrennt archivierten Zertifikate</td>
+<td class="right">32</td>
+<td class="right">0</td>
+</tr>
+</tbody></table></div>
+<p>Die vollständigen rationalen B-, B0-, P4- und Z-Matrizen, Hilfsdeterminanten, Zeilensummen und Normentscheidungen stehen im <a href="Blocknormregister.json">Hauptregister</a>. Die gemeinsame Bilanz steht im <a href="Integrationsregister.json">Integrationsregister</a>. Die ursprünglichen 32 vollständigen stationären Existenz- und Eindeutigkeitszertifikate bleiben gültig; der neue Test ergänzt die Aussage über die Randantwort.</p>
+</section>
+<section aria-labelledby="3-der-exakte-regularitatsnachweis">
+<h2 id="3-der-exakte-regularitatsnachweis">3. Der exakte Regularitätsnachweis</h2>
+<p>B ist ausschliesslich die bereits eingeschlossene 4×4-Matrix mit Zeilen p_y0,...,p_y3 und Spalten y7,y8,y9,y10. B0 bezeichnet ihren eintragsweisen rationalen Mittelpunkt. Dieser algebraische Mittelpunkt muss keinem stationären Zustand und keinem gemeinsamen physikalischen Parameterwert entsprechen. Er ist auch nicht der früher gleichnamig bezeichnete direkte Hesse-Block H_IB.</p>
+<pre><code class="language-text">B0_ij = (B_ij,unten + B_ij,oben)/2,
+P4 = adj(B0)/det(B0),
+P4 B0 = B0 P4 = I4,
+Z = I4 − P4 B,
+r4 = max_i sum_j max(abs(Z_ij,unten), abs(Z_ij,oben)).</code></pre>
+<p>Die Hauptrechnung bildet jedes Intervallprodukt mit vollständigen exakten rationalen Dot-Summen. Es gibt kein neues Rundungsgitter und keine Suche nach einer günstigeren Matrix. Bei einem singulären Mittelpunkt würde der Fall OPEN_MIDPOINT_SINGULAR bleiben; bei r4≥1 würde er OPEN_NORM_BOUND bleiben. Keiner dieser beiden offenen Fälle tritt im ausgeführten Lauf auf.</p>
+<p>Für jede reelle Matrix B_true in der unveränderten Intervallmatrix gilt die Normabschätzung <code>norm_infinity(I4−P4 B_true) ≤ r4 &lt; 1</code>. Die Neumann-Reihe macht P4 B_true invertierbar. Weil P4 invertierbar ist, ist auch B_true invertierbar. Dies umfasst insbesondere jeden tatsächlichen stationären Antwortblock in der ursprünglichen zertifizierten Box. Ein invertierbarer 4×4-Teilblock sichert Rang genau vier des 4×10-Zielblocks.</p>
+<p>Das Determinantenvorzeichen folgt durch die algebraische Strecke <code>B_t=B0+t(B_true−B0)</code>, 0≤t≤1. Der gleiche Normbeweis hält die ganze Strecke invertierbar; ihre reelle Determinante kann daher das Vorzeichen nicht wechseln. Somit gilt <code>sign det(B_true)=sign det(B0)</code>. Die Strecke wird nicht als physikalische Präparationsfamilie interpretiert. Der Versuch liefert keine neuen quantitativen Determinantenuntergrenzen.</p>
+<p>Der ausführliche <a href="audit_theorie/HERLEITUNG.md">Theorieaudit</a> behandelt zusätzlich die unabhängige Mittelpunkt-Radius-Identität und die Grenzen dieses Schlusses.</p>
+</section>
+<section aria-labelledby="4-das-unterschiedliche-vorzeichen-bei-n26-light">
+<h2 id="4-das-unterschiedliche-vorzeichen-bei-n26-light">4. Das unterschiedliche Vorzeichen bei N26/light</h2>
+<p>Bei N26/light sind die neu zertifizierten Minoren für m=20,21 <strong>negativ</strong>. Für die sechs bereits zertifizierten Gewichte m=22,...,27 sind sie <strong>positiv</strong>. Bei N25/light sind alle acht Minoren positiv, bei beiden heavy-Familien alle acht negativ. Die Gesamtbilanz umfasst somit 18 negative und 14 positive Minoren.</p>
+<p>Diese Aussage ist an die feste Zeilen- und Spaltenorientierung gebunden. Die beobachteten unterschiedlichen Vorzeichen betreffen verschiedene diskrete Archivfälle. Für eine Aussage über eine Nullstelle dazwischen müsste zunächst nachgewiesen werden, dass sie auf demselben stetigen stationären Fortsetzungszweig mit festgelegten übrigen Daten liegen. Ein solcher Fortsetzungsnachweis wurde hier nicht ausgeführt. Es wird weder eine Zwischengewichtssingularität noch eine physikalische Schwelle behauptet.</p>
+</section>
+<section aria-labelledby="5-was-unverandert-bleibt">
+<h2 id="5-was-unverandert-bleibt">5. Was unverändert bleibt</h2>
+<p>Der neue Versuch verwendet genau acht wissenschaftliche Fälle, acht Hilfsinversen und acht Normtests. Die Hilfsdeterminanten und Cofaktoren dienen ausschliesslich den festgelegten Mittelpunktinversen.</p>
+<ul>
+<li>Alle 1.280 ursprünglichen Antwortintervalle und 32 Leibniz-Determinantenintervalle bleiben unverändert.</li>
+<li>Zentren, ursprüngliche Vorkonditionierer, Radien, gehaltene Parameterboxen und Lösungsboxen bleiben unverändert.</li>
+<li>Die neun Neumann-Terme und die 160 bereits vorhandenen Bildschritte werden im Quellenreplay reproduziert; es gibt keine neuen Bildschnitte.</li>
+<li>Es werden keine neuen Nullstellen, Parameterpunkte, Zwischengewichte, anderen Minoren oder Skalierungsoptimierungen eingeführt.</li>
+<li>Die sechs deklarierten Änderungen des modifizierten archived_pairs-Kerns bleiben Modellannahmen. Frühere Ausschlüsse des reinen geometrischen BD-Kerns bleiben bestehen.</li>
+</ul>
+<p>Für native Uhrkoordinaten bei derselben festen positiven Skala s wird der vier-Uhr-Block durch s² geteilt, seine Determinante durch s⁸. Rang und Vorzeichen bleiben erhalten. Eine numerische physikalische Skala wurde nicht gewählt. Die Bezeichnungen heavy und light bleiben Archivnamen; dieser Versuch fügt keine neue physikalische Masseneichung hinzu.</p>
+</section>
+<section aria-labelledby="6-getrennte-rechnungen-und-reproduktion">
+<h2 id="6-getrennte-rechnungen-und-reproduktion">6. Getrennte Rechnungen und Reproduktion</h2>
+<p>Die Hauptimplementierung verwendet feste Leibnizsummen für die exakten Hilfsdeterminanten und direkte Intervall-Dot-Summen. Die unabhängig erstellte <a href="audit_unabhaengig/AUDIT.md">Gegenrechnung</a> liest ausschliesslich das ursprüngliche gepinnte Zahlenregister, entwickelt Cofaktoren nach Laplace und propagiert Intervallradien mit abs(P4). Beide Rechnungen verwenden rationale Arithmetik. Die gemeinsame Datenquelle und die gemeinsame Python-Fraction-Grundlage begrenzen die Unabhängigkeit; es handelt sich um getrennte interne Implementierungen.</p>
+<p>Der nachgelagerte <a href="audit_unabhaengig/Vergleichsregister.json">exakte Registervergleich</a> bestätigt 816 primäre rationale Skalare, alle acht Inhaltshashes der extrahierten Blöcke, alle acht Normentscheidungen und alle acht Vorzeichen. Dazu gehören 128 Eingangsintervalle, 128 Mittelpunktwerte, acht Hilfsdeterminanten, 128 Inversenwerte, 128 Z-Intervalle, 32 Zeilensummen und acht Normwerte. Beidseitig werden insgesamt 256 Einträge der Inversenidentitäten geprüft. Synthetische Implementations- und Mutationskontrollen prüfen unter anderem Vorzeichen, Adjunktenorientierung, die strikte Grenze 1 und die Zurückweisung veränderter Daten.</p>
+<p>Der vollständige lesende Prüflauf lautet im entpackten Studienordner:</p>
+<pre><code class="language-sh">python3 -B alles_pruefen.py</code></pre>
+<p>Die neue Acht-Fälle-Rechnung selbst benötigt nur die Python-Standardbibliothek. Der vollständige Replay der eingeschlossenen Vorstudie benötigt zusätzlich die in requirements.txt festgehaltenen Versionen SymPy 1.14.0 und mpmath 1.3.0. Die verwendete Umgebung ist in <a href="Laufumgebung.json">Laufumgebung.json</a> dokumentiert. Die Vollprüfung liest die versiegelten Dateien, reproduziert die Vorstudie, beide neuen Rechnungen, ihren Vergleich und den vollständigen HTML-Bericht. Sie prüft ausserdem, dass Dateimenge, Bytes und Änderungszeiten erhalten bleiben. Die <a href="Validierung.json">Validierungsreferenz</a> beschreibt vorab die erwarteten Prüfergebnisse und das vollständige Dateiinventar. Sie ist ausdrücklich kein Laufprotokoll. Erst ein erfolgreicher Gesamtlauf gibt den beobachteten Status PASS aus. Seine tatsächlichen Ausführungsbelege werden getrennt vom versiegelten Paket aufbewahrt. Referenz und SHA-256-Manifest gehören zum vollständigen Offline-Prüfpaket.</p>
+<p>Die Kontrollen sind weder eine externe Replikation noch eine Blindprüfung oder eine Validierung physischen Staubkollapses.</p>
+</section>
+<section aria-labelledby="7-bedeutung-fur-den-roten-faden">
+<h2 id="7-bedeutung-fur-den-roten-faden">7. Bedeutung für den roten Faden</h2>
+<p>Der bisherige numerische Unklarheitspunkt ist geschlossen: Für jeden der 32 benannten Archivfälle liegt jetzt ein Uniformzertifikat für Rang vier vor. Die vier frühen mathematischen Uhrkovektoren reagieren lokal auf vier unabhängig variierbare späte Uhrargumente im formalen stationären Problem. Die Antwort wird weiterhin durch die stationäre Anpassung der freien inneren Uhren und Gewichte vermittelt.</p>
+<p>Das liefert eine Grundlage, die mathematischen Randdaten anders zu ordnen: Kann man vier späte Uhrvorgaben lokal durch vier frühe Kovektorvorgaben ersetzen, und welche späten Vorgaben bleiben danach noch notwendig? Diese Frage führt näher an die Abgrenzung einer Anfangswertaufgabe heran. Der <a href="Anschlussvertrag.md">nächste begrenzte Anschlussvertrag</a> fixiert die entsprechende gemischte Randkarte und ihre Datenbilanz. Sein Status ist NEXT_CONTRACT_NOT_RUN; neue Parameterbereiche und gemeinsame Lösungen werden durch seine Formulierung nicht vorweggenommen.</p>
+<p>Einpunktige gehaltene Parameterbereiche werden durch formale Ableitungen oder vollen Rang nicht zu zertifizierten offenen Präparationsdomänen. Rang vier beweist weder eine gemeinsame vollständige frühe Präparation von N25 und N26 noch physikalische Signalübertragung, Retardierung oder Rückwärtskausalität. Der vollständige stationäre Schur-Operator bleibt symmetrisch. Eine physikalische Anfangswerttheorie muss ihre Variablen, zulässigen Daten, Kopplungen und kausale Entwicklung zusätzlich begründen.</p>
+</section>
+<section aria-labelledby="8-verbindlicher-abschlussstatus">
+<h2 id="8-verbindlicher-abschlussstatus">8. Verbindlicher Abschlussstatus</h2>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 8. Verbindlicher Abschlussstatus"><table><thead><tr>
+<th scope="col">Gegenstand</th>
+<th scope="col">Status</th>
+</tr></thead><tbody>
+<tr>
+<td>Acht-Fälle-Blocknormvertrag</td>
+<td>Ausgeführt, 8 neue Uniformzertifikate</td>
+</tr>
+<tr>
+<td>Rang vier über die 32 benannten Archivfälle</td>
+<td>Zertifiziert, 32 von 32</td>
+</tr>
+<tr>
+<td>Ursprüngliche Studien- und Intervallbytes</td>
+<td>Unverändert</td>
+</tr>
+<tr>
+<td>Physikalischer Randimpuls</td>
+<td>NOT_DERIVED</td>
+</tr>
+<tr>
+<td>Physikalischer Materietransfer</td>
+<td>NOT_DERIVED</td>
+</tr>
+<tr>
+<td>Retardierte Dynamik</td>
+<td>NOT_DERIVED</td>
+</tr>
+<tr>
+<td>Gemeinsame vollständige physikalische Anfangspräparation</td>
+<td>NOT_PROVED</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>HOLD</td>
+</tr>
+<tr>
+<td>Acht Pilotradien</td>
+<td>NOT_RUN</td>
+</tr>
+<tr>
+<td>60 P3-Prüfpunkte</td>
+<td>NOT_RUN</td>
+</tr>
+<tr>
+<td>Nächste gemischte Randkarte</td>
+<td>NEXT_CONTRACT_NOT_RUN</td>
+</tr>
+</tbody></table></div>
+<p>Stand: 9. Dezember 2026, Europe/Zurich. Der neue Studienstand ist als eigenständiges Prüfartefakt erstellt; eine spätere Veröffentlichung muss die hier versiegelten Bytes und die unveränderten historischen Befunde erhalten.</p>
+</section></article></main>
+<p class="footer">CST-DUST · Feste Blocknorm · Ohne externe Schriftarten, Skripte oder Renderdienste. Alle lokalen Begleitdateien gehören zum vollständigen Prüfpaket.</p>
+</div></body></html>

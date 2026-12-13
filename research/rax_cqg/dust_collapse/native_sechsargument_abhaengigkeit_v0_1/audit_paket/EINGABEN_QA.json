@@ -1,0 +1,28 @@
+{
+  "artifacts": {
+    "Eingabenregister.json": {
+      "bytes": 1448010,
+      "sha256": "7b3c5df7f596e95a16cc545642a8396a288c7615b3fd8a3579705fcb0d29b5a5"
+    },
+    "eingaben_pruefen.py": {
+      "bytes": 19533,
+      "sha256": "3b0f75457c5ef8b7391708517c97a639009002b016991a0e40d11975f6fca3c1"
+    }
+  },
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "/workspace/scratch/160934e0bb60/six_argument_package_audit/eingaben_pruefen.py",
+    "--study-root",
+    "/workspace/scratch/160934e0bb60/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/native_sechsargument_abhaengigkeit_v0_1",
+    "--output-root",
+    "/workspace/scratch/160934e0bb60/six_argument_package_audit"
+  ],
+  "read_only_source_and_output_bytes_and_mtimes": "UNCHANGED",
+  "required_interface": "cases[name].variable_intervals, final_state, source_final_state_sha256",
+  "schema": "six_argument_input_register_observed_local_qa_v0_1",
+  "sealed_write_guard": "PASS: write rejected before source loading and output creation",
+  "status": "PASS",
+  "stdout": "{\"cases\": 32, \"execution_status\": \"PASS\", \"held_parameter_intervals_preserved\": 576, \"input_register_sha256\": \"7b3c5df7f596e95a16cc545642a8396a288c7615b3fd8a3579705fcb0d29b5a5\", \"mode\": \"READ_ONLY_INPUT_CHECK\", \"state_interval_pairs\": 1632, \"witness_evaluations\": 0}\n",
+  "symbolic_or_witness_interval_evaluations": 0
+}

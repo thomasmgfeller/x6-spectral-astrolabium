@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CST-DUST · Drei Lichtsignale und die Fortsetzung der Trägeruhr</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#142f40;background:#f6f5f0;font:17px/1.59 system-ui,sans-serif;--sea:#00675e;--red:#983e16;--line:#c9d4d5}
+header,main,footer{max-width:900px;margin:auto;padding-inline:30px}header{padding-top:42px}footer{padding-block:26px 65px}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.025em;line-height:1.14;text-wrap:balance;margin:.42em 0}
+h1{font-size:clamp(2.25rem,5.8vw,3.55rem)}h2{font-size:clamp(1.65rem,4.1vw,2.25rem)}h3{margin:1.4em 0 .4em;font-size:1.12em}
+p{margin:.85em 0}nav{display:flex;gap:8px 20px;flex-wrap:wrap;margin:22px 0 29px;font-size:.94em}a{color:var(--sea);text-underline-offset:.18em}
+section,footer{border-top:1px solid var(--line)}section{padding-block:26px}
+.label{font-weight:730;font-size:.8rem;text-transform:uppercase;letter-spacing:.095em;color:var(--sea)}.lead{font-size:1.19rem}
+.note,details,figure,.formula,.trial{background:white;border:1px solid var(--line);margin:1em 0;padding:17px 21px;border-radius:9px}
+.note{border-left:5px solid var(--sea);background:#e5f1ec}.note.warning{border-left-color:var(--red);background:#f8eee5}
+.formula{font:1.15em/1.6 Georgia,serif;overflow-wrap:anywhere;background:#edf2f3}
+summary{font-weight:680;cursor:pointer;color:var(--sea)}svg{display:block;margin:0 auto 12px;max-width:685px;width:100%}
+table{width:100%;border-collapse:collapse;margin:1em 0;line-height:1.42;font-size:.94em}
+table,input,output{font-variant-numeric:tabular-nums}td,th{padding:10px 7px;border-bottom:1px solid #d2dad8;text-align:right;vertical-align:middle}td:first-child,th:first-child{padding-left:0;text-align:left}td:last-child,th:last-child{padding-right:0}th{color:var(--sea)}
+.em{background:#e1f0e9;font-weight:680}.em td:first-child{padding-left:6px}
+small,footer,figcaption,.sub{font-size:.9em;color:#445e69}code{font-size:.91em;overflow-wrap:anywhere}
+.pickers{display:flex;gap:9px;flex-wrap:wrap;margin-block:10px 16px}button{font:inherit;border:1px solid var(--sea);color:var(--sea);background:white;border-radius:5px;padding:8px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--sea);color:white}.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+input{width:100%;font-size:1.07rem;padding:10px 5px 10px 9px;color:inherit;border:1px solid #8a9da3;border-radius:5px;background:#fafbf9}label{font-size:.9em;font-weight:630;min-width:0}
+output{display:block;background:#edf3f2;padding:12px 14px;border-radius:6px;font-weight:680;margin-top:17px}
+@media(max-width:600px){body{font-size:16px}header,main,footer{padding-inline:16px}header{padding-top:23px}section{padding-block:19px}table{font-size:.84em;overflow-wrap:anywhere;hyphens:auto}td,th{padding:8px 4px}.note,details,figure,.formula,.trial{padding:13px 12px}.lead{font-size:1.09rem}.resulttable{font-size:.82em}button{font-size:.92rem;padding-inline:10px}label{font-size:.8rem}}
+@media print{body{background:white;font-size:10.5pt}header,main,footer{padding:0}nav,.trial{display:none}tr,.note,figure,.formula{break-inside:avoid}h2,h3{break-after:avoid}details>*{display:block}}
+.scroll{overflow:auto}h3{line-height:1.32}.trial h3{margin:0}.fields{grid-template-columns:repeat(4,1fr)}.num{white-space:nowrap}
+@media(max-width:530px){.fields{grid-template-columns:repeat(2,1fr)}.scroll table{min-width:450px}.scroll{border-right:1px solid var(--line)}}
+@media print{.scroll{overflow:visible}.scroll table{min-width:0}}
+</style></head>
+<body>
+<header>
+<div class="label">CST-DUST &nbsp; / &nbsp; P3 &nbsp; · &nbsp; 11. Dezember 2026</div>
+<h1>Was drei Lichtsignale über die Sondenbahn verraten</h1>
+<p class="lead">Eine einzige Empfangsuhr reicht für den Vergleich. Bei gleichförmiger Bewegung müsste die Sonde bis Ereignis 27 mindestens <strong>96,12 %</strong> ihrer Eigenzeit zwischen 22 und 28 verbraucht haben. Die 16 nativen N25-Vorhersagen lassen höchstens <strong>33,14 %</strong> zu.</p>
+<div class="note warning"><strong>Geltungsbereich.</strong> Die Ankunftszeiten stammen aus einer flachen Simulation. Eine beschleunigte Sonde kann dieselben Signale mit allen 16 Uhranteilen vereinbaren. Es liegt keine neue unabhängige Beobachtung des Staubballs vor. P3 bleibt auf HOLD.</div>
+<nav><a href="#uhr">Einzeluhr</a><a href="#rechner">Rechner</a><a href="#grenze">Beschleunigung</a><a href="#ordnung">Empfang im Kausalnetz</a><a href="#faelle">16 Fälle</a><a href="#pruefung">Prüfung</a></nav>
+</header>
+<main>
+<section id="uhr"><div class="label">01 &nbsp; / &nbsp; Empfang</div>
+<h2>Der letzte Abstand beträgt nur 24 Takte</h2>
+<p>Die Sonde sendet bei 22, 27 und 28 je einen markierten Lichtpuls. Die zentrale Station O registriert sie bei 717, 1 338 und 1 362. Der erste Abschnitt umfasst 621 der 645 Takte. Selbst wenn die Rundung einen ganzen Takt davon wegnimmt, bleiben 620 von 645.</p>
+<figure>
+<svg viewBox="0 0 640 226" role="img" aria-label="Anteil bis zum mittleren Kontakt. Die Obergrenze der nativen Vorhersagen liegt bei 33,14 Prozent. Die zentrale Empfangsuhr setzt die Untergrenze bei 96,12 Prozent.">
+<g font-family="system-ui,sans-serif" fill="#142f40" font-size="18">
+<text x="24" y="27" font-weight="650">Native Uhranteile</text><text x="616" y="27" text-anchor="end">25,67 bis 33,14 %</text>
+<rect x="24" y="41" width="592" height="18" fill="#e6ebeb" rx="5"/><rect x="176" y="41" width="44.2" height="18" fill="#a24622" rx="3"/>
+<path d="M220.2 61v42 M593.05 105v39" stroke="#617c83" stroke-dasharray="4 4"/>
+<path d="M220.2 86H593.05 M220.2 79v14 M593.05 79v14" stroke="#435c63" stroke-width="2"/>
+<text x="406" y="113" text-anchor="middle" font-weight="600">Abstand &gt; 62,98 Prozentpunkte</text>
+<rect x="24" y="145" width="592" height="18" fill="#e6ebeb" rx="5"/><rect x="593.05" y="145" width="22.95" height="18" fill="#00675e" rx="3"/>
+<text x="24" y="186" font-weight="650">Gleichförmige Sonde</text><text x="616" y="186" text-anchor="end">mindestens 96,12 %</text>
+<g font-size="15" fill="#526973"><text x="24" y="215">0 %</text><text x="320" y="215" text-anchor="middle">50 %</text><text x="616" y="215" text-anchor="end">100 %</text></g></g>
+</svg>
+<figcaption>Beide Balken verwenden dieselbe Skala. Oben liegt die Hülle der 16 Vorhersagen. Unten sind die Werte markiert, die nach Anwendung der notwendigen Untergrenze noch zu prüfen wären.</figcaption></figure>
+<h3>Weshalb der Vergleich funktioniert</h3>
+<p>Der Anteil <i>u</i> ist die Eigenzeit von 22 bis 27 geteilt durch die Eigenzeit von 22 bis 28. Für jede native Vorhersage wird eine konstante positive Umrechnung der Rohuhr <i>y</i> in Eigenzeit auf der Sonde vorausgesetzt. Der unbekannte Faktor kürzt sich im Quotienten heraus.</p>
+<p>Im Ruhesystem einer gleichförmigen Empfangsstation mit Ort <i>r</i> trifft direktes Licht zur Zeit <i>T(t) = t + ‖x(t) − r‖</i> ein. Die Lichtgeschwindigkeit ist auf eins gesetzt. Bei einer gleichförmigen Sonde ist der Ort affin in der Zeit, und die Zeit ist affin in der Eigenzeit. Die Dreiecksungleichung macht die Ankunftszeit zu einer konvexen Funktion der Sondeneigenzeit.</p>
+<div class="formula">T₂₇ ≤ (1 − u) T₂₂ + u T₂₈<br>q = (T₂₇ − T₂₂) / (T₂₈ − T₂₂) ≤ u</div>
+<p>Eine einzelne affine Empfangsuhr genügt. Ihr Zeitnullpunkt und ihre Einheit fallen weg. Benötigt werden drei richtig zugeordnete, direkte Lichtsignale in flacher Raumzeit. Die Auswertung braucht weder den Ort der Station noch eine Uhrensynchronisation oder eine Endzeit für Ereignis 28.</p>
+<p>Für ganzzahlige Anzeigen <i>a, b, c</i> mit je ±½ Takt wird <i>q</i> bei spätem erstem, frühem mittlerem und spätem letztem Empfang minimal. Daraus folgt die exakte Schranke</p>
+<div class="formula">u ≥ q<sub>min</sub> = (b − a − 1) / (c − a) = 620 / 645 = 124 / 129.</div>
+<p>Das ist eine Untergrenze. Die Laufwege können sich ändern, sodass Empfangsanteil und Eigenzeitanteil verschieden sind.</p>
+</section>
+<section id="rechner"><div class="label">02 &nbsp; / &nbsp; Robustheit</div>
+<h2>Jede der sieben Stationen genügt für sich</h2>
+<p>Für N25 und die Folge 22, 27, 28 ist die gröbste archivierte Auflösung von 512 Takten je L bereits ausreichend. L bezeichnet die Längeneinheit der Modellkarte, bei Lichtgeschwindigkeit eins zugleich eine Zeiteinheit.</p>
+<div class="scroll"><table><thead><tr><th>Station</th><th>Empfangstakte</th><th>q mindestens</th><th>D bis zu¹</th></tr></thead><tbody><tr><td>O</td><td>717 · 1338 · 1362</td><td>96,1240 %</td><td>406</td></tr><tr><td>+x</td><td>1330 · 1549 · 1558</td><td>95,6140 %</td><td>142</td></tr><tr><td>−x</td><td>1694 · 2358 · 2382</td><td>96,3662 %</td><td>435</td></tr><tr><td>+y</td><td>1573 · 2082 · 2101</td><td>96,2121 %</td><td>333</td></tr><tr><td>−y</td><td>1480 · 1977 · 1995</td><td>96,3106 %</td><td>325</td></tr><tr><td>+z</td><td>1663 · 2000 · 2013</td><td>96,0000 %</td><td>220</td></tr><tr><td>−z</td><td>1372 · 2060 · 2084</td><td>96,4887 %</td><td>451</td></tr></tbody></table></div>
+<p class="sub">¹ Grösste ganze Zahl zusätzlicher Takte, um die sich die Verzögerungen dieser drei Signale unterscheiden dürfen, wenn weiterhin alle 16 Vorhersagen ausgeschlossen werden sollen. Die Anzeigeunsicherheit ist bereits abgezogen.</p>
+<div class="trial"><h3>Eigene Anzeigen prüfen</h3>
+<p class="sub">Station wählen oder Werte eingeben. D begrenzt die Spannweite zusätzlicher Zeitfehler in Empfangstakten. Der Rechner setzt gleichförmige Bewegung voraus.</p>
+<div class="pickers"><button>O</button><button>+x</button><button>−x</button><button>+y</button><button>−y</button><button>+z</button><button>−z</button></div>
+<div class="fields">
+<label>22 · erster Puls<input id="a" value="717" inputmode="numeric"></label>
+<label>27 · zweiter Puls<input id="b" value="1338" inputmode="numeric"></label>
+<label>28 · letzter Puls<input id="c" value="1362" inputmode="numeric"></label>
+<label>Spielraum D<input id="d" value="0" inputmode="numeric"></label></div>
+<output id="result" aria-live="polite">Mindestens 96,1240 %. Damit scheiden 16 von 16 Vorhersagen aus.</output>
+<noscript><p>Für den Rechner ist JavaScript nötig. Alle Tabellen und Nachweise bleiben ohne JavaScript lesbar.</p></noscript>
+</div>
+<p>Der konservative Anteil sinkt auf max(0, (b − a − 1 − D) / (c − a)). Die zentrale Station schliesst bei D = 406 noch alle 16 Fälle aus. Bei D = 407 bleibt einer offen. Die Station −z toleriert 451 Takte. Diese Werte beschreiben die Empfindlichkeit des Tests. Das Archiv liefert keinen unabhängigen Nachweis der tatsächlichen Verzögerungen.</p>
+<details><summary>Wie ein verzögerter Puls täuschen kann</summary><p>Bei konstantem Abstand und gleich langen Abschnitten treffen die Pulse zum Beispiel bei 10, 110 und 210 ein. Eine Verzögerung des mittleren Pulses um 40 Takte ergibt 10, 150 und 210. Wer D = 0 einsetzt, schliesst den wahren Anteil ½ zu Unrecht aus. Bei D = 40 sinkt die Untergrenze auf 99/200.</p></details>
+<h3>Kontrolle an der zweiten Sonde und an N26</h3>
+<table><thead><tr><th>Fall · Start</th><th>u höchstens</th><th>q mindestens</th><th>Abstand¹</th></tr></thead><tbody><tr><td>N25 · 22</td><td>33,1343 %</td><td>95,6140 %</td><td>62,4797</td></tr><tr><td>N25 · 15</td><td>61,2590 %</td><td>62,3931 %</td><td>1,1341</td></tr><tr><td>N26 · 22</td><td>31,0869 %</td><td>51,0869 %</td><td>20,0001</td></tr><tr><td>N26 · 15</td><td>61,3172 %</td><td>63,7096 %</td><td>2,3925</td></tr></tbody></table>
+<p class="sub">¹ In Prozentpunkten. Pro Zeile stehen der grösste native Wert und die schwächste der sieben Empfangsschranken bei 512 Takten je L. Grenzen sind nach aussen, Abstände nach unten gerundet. Die zweite Sonde startet bei 15. Für N26 lauten die Folgen 15, 26, 27 und 22, 28, 29.</p>
+</section>
+<section id="grenze"><div class="label">03 &nbsp; / &nbsp; Bewegungsannahme</div>
+<h2>Wie viel Beschleunigung wäre mindestens nötig?</h2>
+<p>Die Sonde und die Station dürfen nun beide ihre Geschwindigkeit ändern. Wir addieren die über die jeweilige Eigenzeit integrierten Beträge ihrer Eigenbeschleunigungen vom ersten bis zum dritten Sende- beziehungsweise Empfangsereignis. Diese Summe <i>J</i> ist in Einheiten mit Lichtgeschwindigkeit eins dimensionslos.</p>
+<div class="formula">q / (1 − q) ≤ exp(J) · u / (1 − u)</div>
+<p>An der Station −z ergibt sich aus 1 372, 2 060 und 2 084 die Schranke q ≥ 687/712. Selbst der grösste native Anteil verlangt damit <strong>J &gt; 4,0155</strong>. Eine unabhängige obere Schranke J ≤ 4,0155 würde bei direkten Signalen und D = 0 für alle 16 Ausschlüsse ausreichen. Das ist eine Anforderung an einen künftigen Versuch. J wurde hier nicht gemessen.</p>
+<details><summary>Nachweis für zwei beschleunigte Weltlinien</summary>
+<p>Es seien E₀, E₁, E₂ die Sendeereignisse und R₀, R₁, R₂ die zugehörigen Empfänge in flacher Raumzeit. Wir wählen die Einheitsrichtung <i>n</i> des mittleren Lichtstrahls und die lineare Abbildung ℓ(X) = X⁰ − n · X⃗. Bei verschwindendem mittlerem Weg ist jede Einheitsrichtung zulässig.</p>
+<p>Für alle drei Strahlen gilt ℓ(Rᵢ) ≥ ℓ(Eᵢ), in der Mitte mit Gleichheit. Daher ist der erste ℓ-Zuwachs beim Empfänger höchstens so gross wie beim Sender. Der zweite ist mindestens so gross. Der Quotient aus erstem und zweitem ℓ-Zuwachs ist beim Empfänger folglich höchstens so gross wie beim Sender.</p>
+<p>Für eine zukunftsgerichtete normierte Vierergeschwindigkeit U gilt ℓ(U) &gt; 0. Im momentanen Ruhesystem von U hat der räumliche Teil des Nullkovektors den Betrag ℓ(U), die Viererbeschleunigung ist rein räumlich. Für absolut stetiges U folgt fast überall |d log ℓ(U)/dτ| ≤ |a|. Der Quotient zweier Mittelwerte von ℓ(U) auf aufeinanderfolgenden Abschnitten ist in jeder Richtung durch exp(∫|a|dτ) begrenzt.</p>
+<p>Jeder ℓ-Zuwachs ist Eigenzeitdauer mal Mittelwert. Einsetzen für beide Bahnen liefert die angegebene Ungleichung. Für eine native Obergrenze Uₘ gilt deshalb J ≥ log(qₘᵢₙ(1−Uₘ) / ((1−qₘᵢₙ)Uₘ)), sofern die rechte Seite positiv ist. Eine bekannte obere Grenze für J und ein bekannter Spielraum D lassen sich gemeinsam anwenden.</p>
+</details>
+<h3>Welche Gegenbahnen bestehen den Test?</h3>
+<p>Die gleichförmigen Gegenbahnen A und B aus PR #491 lassen sich mit den alten drei Referenzanzeigen vereinbaren. An Station O liegt das letzte Signal der Reihe 22 aber bei 1 493 bis 1 494 beziehungsweise 1 668 Takten. Die lange Bahn aus PR #492 liefert sogar 7 803. Die Hauptkarte liefert 1 362. Bei allen 672 Vergleichen mit den jeweils eigenen Empfangsintervallen bleibt die native Prognose durch den einseitigen Test zulässig.</p>
+<p><strong>Eine beschleunigte Bahn bewahrt alle Empfangszeiten der Hauptkarte.</strong> Die drei Sendepunkte jeder Sonde bleiben fest. Zwischen den Punkten kann sich die Sonde bewegen und dadurch weniger Eigenzeit sammeln. Für sämtliche 128 Abschnitte beider Familien genügt dieselbe Umrechnung von 1/128 L je Rohuhreinheit.</p>
+<details><summary>Konstruktion mit stetiger Geschwindigkeit</summary>
+<p>Die drei Sendepunkte jeder Folge sind zeitartig und liegen auf einer Geraden. Im gemeinsamen Ruhesystem ihrer Verbindungsstrecken sei H die Dauer eines Abschnitts und S = Δy/128 seine gewünschte Eigenzeit in L. Die Intervallprüfung ergibt jeweils 0 &lt; S &lt; H.</p>
+<p>Wir wählen die Rapidität η entlang einer Raumachse stückweise linear mit den Werten 0, z, 0, −z, 0 an den Viertelgrenzen der Eigenzeit. Der Ortsversatz ∫sinh(η)dτ verschwindet. Die Zeitdauer beträgt S sinh(z)/z. Da sinh(z)/z für z &gt; 0 streng von 1 bis unendlich wächst, gibt es genau ein passendes z. Beide Abschnitte schliessen in Ruhe aneinander an. Pro Abschnitt ist das Integral des Beschleunigungsbetrags 4z.</p>
+<p>Die Konstruktion erhält die markierten Ereignisse und erlaubt freie Bewegung dazwischen. Sie setzt weder zusätzliche registrierte Kontakte noch eine Kraftgleichung voraus. Die benötigten z-Intervalle aus PR #491 wurden gegen die quadrierten Zeitabstände und die Rohuhren neu geprüft.</p>
+</details>
+<p>Die archivierten Gleichungen verwenden die Ordnung, Koeffizienten, Gewichte und Uhrwerte. Sie enthalten keinen Verlauf der Geschwindigkeit zwischen den Kontakten. Auch die beiden längsten der 13 Pfade über direkte Ordnungsbeziehungen von 0 nach 10 umgehen Ereignis 22. Die geprüften Regeln entscheiden die Bewegungsfrage somit nicht.</p>
+</section>
+<section id="ordnung"><div class="label">04 &nbsp; / &nbsp; Diskrete Fortsetzung</div>
+<h2>Kann der Träger das Ende der Messung selbst registrieren?</h2>
+<p>Im bisherigen N25-Datensatz mit vier zusätzlichen Sondenereignissen hat 28 keinen Nachfolger. Als eigenen zweiten Versuch setzen wir einen Empfangspunkt R auf der ruhenden Trägerbahn an. Nach Ereignis 10 wartet der Träger zweimal so lange wie von 7 bis 10. Die geometrische Uhr zeigt damit für den ersten Abschnitt genau ein Drittel an.</p>
+<div class="formula">t<sub>R</sub> = 3t₁₀ − 2t₇ ≈ 2,79181 L<br>(t₁₀ − t₇) / (t<sub>R</sub> − t₇) = 1/3</div>
+<p>Bereits gegeben sind 22 ≺ 7 und die Unvergleichbarkeit von 27 und 10. Käme die Beziehung <strong>28 ≺ R</strong> hinzu, müsste bei gleichförmiger Sonde <strong>u &gt; 1/3</strong> gelten. Das liegt über allen 16 nativen Intervallen. Der kleinste Abstand übersteigt 0,1990 Prozentpunkte.</p>
+<details><summary>Warum eine zusätzliche Kausalbeziehung genügt</summary>
+<p>Die Verschiebungen von 22 nach 7 und von 28 nach R sind zukunftsgerichtet zeitartig. Auch die gewichtete Summe mit Gewichten ⅔ und ⅓ ist zukunftsgerichtet zeitartig. Sie verbindet den Punkt bei einem Drittel der geraden Sondenbahn mit Ereignis 10 auf der Trägerbahn. Wäre 27 dort oder früher, müsste 27 ≺ 10 gelten. Das verletzt die gegebene Ordnung.</p>
+<p>Auf der Hauptkarte beträgt das quadrierte Zeitintervall von 28 bis R rund 0,23334 L². Die neue Beziehung beschreibt einen möglichen Empfang bis R. Eine echte Registrierung und eine affine Trägeruhr bleiben zusätzliche Voraussetzungen. Dieser Vergleich ist getrennt von der Auswertung dreier Lichtpulse.</p>
+</details>
+<h3>Was die diskrete Uhrgleichung zulässt</h3>
+<p>Wir erhalten alle bisherigen Beziehungen und Felder. Neue Ereignisse liegen nach 10 und erhalten Gewicht null. Wir verlangen für jedes zusätzlich die Dichtegleichung Dⱼ = 0 und eine streng vorwärts laufende Uhr. Diese Zusatzbedingung wird bei fest auf null gesetztem Gewicht aus der ursprünglichen Variation allein nicht erzwungen.</p>
+<div class="formula">Dⱼ = 19 + ∑<sub>i ≺ j</sub> c(hᵢⱼ) (yⱼ − yᵢ)²<br>c(0…3) = (1, −9, 16, −8), &nbsp; c(h ≥ 4) = 0</div>
+<p>Dabei zählt hᵢⱼ die Ereignisse strikt zwischen i und j. Neue Paare verwenden diese Koeffizienten. Da kein neuer Punkt vor einem alten liegt und die neuen Gewichte verschwinden, bleiben die früheren Gleichungen erhalten.</p>
+<p><strong>Nur eine Kette.</strong> Insgesamt wurden 8 288 Anschlüsse an noch mögliche Präfixe untersucht. Bei 2 800 davon wäre 28 bereits in der Vergangenheit des neuen Ereignisses gewesen. Keiner dieser Anschlüsse erfüllt die Bedingungen. Spätestens beim 14. Schritt endet jede Kette in den untersuchten Uhrintervallen.</p>
+<details><summary>Vollständigkeit der Kettenprüfung und Sensitivität</summary>
+<p>Jeder Anschluss muss die 22 alten Punkte aus der Vergangenheit von 10 einschliesslich 10 enthalten. Die übrigen alten Punkte gehören zu den drei Ketten (21, 23, 24), (25, 26) und (27, 28). Aus ihren Anfangsstücken entstehen genau 4 × 3 × 3 = 36 zulässige Vergangenheiten. Bei 12 davon ist 28 enthalten. Entlang einer neuen Kette können diese alten Vergangenheiten nur wachsen.</p>
+<p>In der Schrittweite s &gt; 0 ist jede Bedingung quadratisch oder linear. Nach möglichem Vorzeichenwechsel hat jedes geprüfte Polynom einen nichtnegativen quadratischen und einen strikt positiven linearen Koeffizienten. Das Vorzeichen des konstanten Terms entscheidet über die Existenz einer positiven Nullstelle. Für 320 Fortsetzungen wurde die Nullstelle eingeschlossen und der nächste Schritt geprüft.</p>
+<p>Pro schwerem Fall bleiben in den ersten sechs Schritten 2, 3, 3, 2, 1, 1 Präfixe. Pro leichtem Fall sind es 2, 3, 3, 3, 2, 1. Bis Schritt 13 bleibt danach je eine Kette. Die Schranke ist empfindlich gegen Änderungen der Eingänge. Bei exakt 2, 3, 4, 5 als Uhren von 7 bis 10 könnten auf dem kleinsten alten Vorgängersatz beliebig viele Einheitsschritte folgen, denn 19 + 1 − 9·4 + 16·9 − 8·16 = 0. Dieses idealisierte Muster liegt ausserhalb der archivierten Intervalle.</p>
+</details>
+<p><strong>Verzweigung.</strong> Wir fixieren die alte Vergangenheit von R gemäss Hauptkarte auf alle 29 Punkte ausser 26 und lassen vor R untereinander unvergleichbare Hilfsereignisse nach 10 zu. Genau drei erfüllen den Test gemeinsam mit R. Aus allen 16 Datensätzen ergibt sich dieselbe Anzahl.</p>
+<table><thead><tr><th>Hilfspunkte</th><th>Koeffizient von y<sub>R</sub>²</th><th>Befund</th></tr></thead><tbody>
+<tr><td>0 oder 1</td><td>1</td><td>Für positive Uhrwerte stets positiv</td></tr>
+<tr><td>2</td><td>11</td><td>Negative Diskriminante</td></tr>
+<tr class="em"><td>3</td><td>−4</td><td>Genau eine künftige Nullstelle</td></tr>
+<tr><td>4 oder mehr</td><td>≥ 5</td><td>Im zulässigen Bereich positiv</td></tr></tbody></table>
+<details><summary>Geometrie und Grenzen der Aussage</summary>
+<p>Ein einzelner Hilfspunkt kann nur zwei alte Vorgängermengen haben, die eine positive Uhrfortsetzung zulassen. Eine davon enthält 26 und ist damit vor dem festgelegten R ausgeschlossen. Die andere ist die kleinste zulässige Vergangenheit einschliesslich 10. Alle unvergleichbaren Hilfspunkte haben deshalb dieselbe alte Vergangenheit und dieselbe Uhr nahe 6.</p>
+<p>Ab vier solchen Punkten fallen alle Terme dieser alten Vergangenheit für R weg. Das Polynom für vier ist ab dem Hilfsuhrwert positiv und steigend. Jeder weitere Hilfspunkt addiert ein nichtnegatives Quadrat. Bei drei Punkten ist es am Hilfsuhrwert positiv und bei 20 negativ. Es öffnet sich nach unten.</p>
+<p>Ein Beispiel platziert die drei Punkte gleichzeitig bei 2,01 L, mit je 0,004 L Abstand vom Träger entlang der drei positiven Raumachsen. R liegt am räumlichen Ursprung. Alle 528 Paare der 33 Punkte wurden mit exakten Koordinaten geprüft. Mit höchstens zwei Hilfspunkten wären nur eine Kette oder untereinander unvergleichbare Punkte möglich. Drei sind unter diesen Vorgaben minimal. Andere Vergangenheiten, gemischte längere Anordnungen und veränderte Gewichte sind offen.</p>
+</details>
+<div class="note warning"><strong>Die Eichung bleibt offen.</strong> Die neue Rohuhr ergibt für (y₁₀ − y₇)/(y<sub>R</sub> − y₇) nur 19,24 bis 23,15 %. Damit liegt sie in jedem Fall sogar unter dem zugehörigen nativen Sondenanteil. Die Ordnung erlaubt den Anschluss. Wer die Rohuhr selbst als Trägerzeit verwendet, erhält daraus keinen Ausschluss.</div>
+</section>
+<section id="faelle"><div class="label">05 &nbsp; / &nbsp; Einzelwerte</div>
+<h2>Alle 16 N25-Vorhersagen für 22, 27 und 28</h2>
+<p>Die ersten beiden Zahlen rechts vom Fall gehören zur Lichtmessung. Die letzten beiden stammen aus der Fortsetzung mit drei Hilfspunkten. Die Fallnamen entsprechen dem Archiv. Nur <code>light 20</code> war der alten N25-Laborkarte ursprünglich zugeordnet.</p>
+<div class="scroll"><table class="resulttable"><thead><tr><th>Fall</th><th>u bis</th><th>J ab¹</th><th>y<sub>R</sub> ab</th><th>Rohanteil bis</th></tr></thead><tbody><tr><td>light 27</td><td>31,1119 %</td><td>4,1083</td><td>16,6986</td><td>20,4100 %</td></tr><tr><td>light 26</td><td>31,1247 %</td><td>4,1077</td><td>16,7036</td><td>20,4031 %</td></tr><tr><td>light 25</td><td>31,1504 %</td><td>4,1065</td><td>16,7137</td><td>20,3892 %</td></tr><tr><td>light 24</td><td>31,2021 %</td><td>4,1041</td><td>16,7339</td><td>20,3612 %</td></tr><tr><td>light 23</td><td>31,3065 %</td><td>4,0992</td><td>16,7751</td><td>20,3043 %</td></tr><tr><td>light 22</td><td>31,5200 %</td><td>4,0893</td><td>16,8611</td><td>20,1869 %</td></tr><tr><td>light 21</td><td>31,9732 %</td><td>4,0684</td><td>17,0508</td><td>19,9325 %</td></tr><tr><td>light 20</td><td>33,1343 %</td><td>4,0155</td><td>17,5862</td><td>19,2478 %</td></tr><tr><td>heavy 27</td><td>25,6779 %</td><td>4,3762</td><td>14,9630</td><td>23,1427 %</td></tr><tr><td>heavy 26</td><td>25,6786 %</td><td>4,3762</td><td>14,9632</td><td>23,1424 %</td></tr><tr><td>heavy 25</td><td>25,6801 %</td><td>4,3761</td><td>14,9635</td><td>23,1419 %</td></tr><tr><td>heavy 24</td><td>25,6832 %</td><td>4,3759</td><td>14,9641</td><td>23,1407 %</td></tr><tr><td>heavy 23</td><td>25,6892 %</td><td>4,3756</td><td>14,9654</td><td>23,1385 %</td></tr><tr><td>heavy 22</td><td>25,7012 %</td><td>4,3750</td><td>14,9679</td><td>23,1340 %</td></tr><tr><td>heavy 21</td><td>25,7253 %</td><td>4,3737</td><td>14,9730</td><td>23,1250 %</td></tr><tr><td>heavy 20</td><td>25,7733 %</td><td>4,3712</td><td>14,9831</td><td>23,1070 %</td></tr></tbody></table></div>
+<p class="sub">¹ Stärkste der sieben Schranken bei 512 Takten je L und D = 0, jeweils an Station −z. Untergrenzen sind abgerundet, Obergrenzen aufgerundet. Exakte rationale Intervalle stehen in den beiden Ergebnisdateien.</p>
+</section>
+<section id="pruefung"><div class="label">06 &nbsp; / &nbsp; Reproduktion</div>
+<h2>Welche Daten wirklich vorliegen</h2>
+<p>Die nachträgliche Auswertung nutzt die bereits simulierten Empfangszahlen aus <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/490">PR #490</a>. Die neuen Sondenkontakte gehörten noch nicht zum ursprünglichen Laborlauf. Je Ordnung wird eine Geometrie für 16 Zustandsintervalle verwendet. N26 dient als Übertragungskontrolle. Auch die Hilfsereignisse sind nachträglich konstruiert.</p>
+<p>Der Leser erhält ausschliesslich drei Zahlen je Empfang. Gegen die Geometrie wurden separat 336 Zeitstempel geprüft. Zwei Ordnungen, zwei Sonden, vier Auflösungen und sieben Stationen ergeben 112 Tripel. Mit 16 Vorhersagen je Tripel ergeben sich 1 792 erfolgreiche bedingte Ausschlüsse. Die wiederverwendeten Signale und Zustände erlauben keine statistische Deutung als unabhängige Stichproben.</p>
+<p>Im entpackten Prüfverzeichnis berechnet <code>python3 -B verify.py</code> alle fünf JSON-Dateien neu. Der Aufruf <code>python3 -B entscheid.py &lt; Beispiel.json</code> prüft eine Empfangsreihe mit vorgegebenen Obergrenzen für D und J. Die Python-Standardbibliothek ab 3.10 genügt. Im Paket stehen die Quellen und die vollständigen Prüfsummen.</p>
+<div class="note"><strong>Entscheidender nächster Nachweis.</strong> Auf derselben Historie wären die drei direkt empfangenen Pulse samt Identität und einer unabhängig begründeten Grenze für Verzögerung und Bewegung zu protokollieren. Die Messregel ist vor der Auswertung festzulegen. Bei der diskreten Variante wäre zusätzlich die Trägerzeit zwischen 7, 10 und R unabhängig zu eichen. Die acht Pilotradien und 60 P3-Prüfpunkte bleiben NOT_RUN.</div>
+</section>
+</main>
+<footer>X6 Spectral Astrolabium · CST-DUST · Prüfstand 11. Dezember 2026<br>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/489">Native Takte</a> ·
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/491">Gegenbahnen</a> ·
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/492">Trägeruhr bei 2 und 4</a></footer>
+<script>
+(function(){
+const inputs=['a','b','c','d'].map(id=>document.getElementById(id));
+const output=document.getElementById('result');
+const buttons=Array.from(document.querySelectorAll('.pickers button'));
+const stamps=[[717, 1338, 1362], [1330, 1549, 1558], [1694, 2358, 2382], [1573, 2082, 2101], [1480, 1977, 1995], [1663, 2000, 2013], [1372, 2060, 2084]];
+const limits=["237244104720357353681218617900778399369828273735397/762552124841049853681218617900778399369828273735397", "31669184529389951952249656659431318283390731616991/101749433540183951952249656659431318283390731616991", "952283399151216592183043602516964414972248022111/3057051498492656592183043602516964414972248022111", "956738603442754605342489302140843193965399873369/3066268353590364605342489302140843193965399873369", "1931630278053372878670037903367073363769/6170076549819212878670037903367073363769", "9847084333248438911841306131237626736337/31240771275336838911841306131237626736337", "2565732669793821216889454673/8024638500382771216889454673", "571486187700089540676533257/1724757466319949540676533257", "275056753967817454466313594573066696614328315084547/1071183688116587454466313594573066696614328315084547", "68768665552228098181191293123326801929900084219937/267805498753279348181191293123326801929900084219937", "68777619920462137252255003181848343259366726991/267824652622277137252255003181848343259366726991", "5503642371846597300970484585416317446563091220261/21429036963527897300970484585416317446563091220261", "6883135307090581996989551087370297764777/26793958762955331996989551087370297764777", "27561206324337546532412022947142062170163/107237146328103546532412022947142062170163", "5523712405231818928712530631/21471962446382718928712530631", "5546675215009179954941306631/21521063818705979954941306631"].map(t=>t.split('/').map(BigInt));
+function update(){
+ const s=inputs.map(t=>t.value.trim());
+ const valid=s.every(t=>/^-?[0-9]{1,15}$/.test(t));
+ buttons.forEach((el,i)=>el.setAttribute('aria-pressed',String(valid&&stamps[i].every((v,j)=>String(v)===s[j]))));
+ if(!valid){output.textContent='Vier ganze Zahlen mit höchstens 15 Stellen eingeben.';return}
+ const [a,b,c,d]=s.map(BigInt);
+ if(b-a<=1n||c-b<=1n||d<0n){output.textContent='Die Pulse müssen mindestens zwei Takte auseinanderliegen. D muss mindestens null sein.';return}
+ const n=b-a-1n-d>0n?b-a-1n-d:0n;
+ const k=c-a;
+ const count=limits.filter(([u,v])=>n*v>k*u).length;
+ const t=String(n*1000000n/k).padStart(5,'0');
+ output.textContent='Mindestens '+t.slice(0,-4)+','+t.slice(-4)+' %. Bei gleichförmiger Bewegung entfallen '+count+' von 16.';
+}
+buttons.forEach((el,i)=>el.addEventListener('click',()=>{stamps[i].forEach((v,j)=>inputs[j].value=String(v));update()}));
+inputs.forEach(t=>t.addEventListener('input',update));
+update();
+})();
+</script>
+</body></html>

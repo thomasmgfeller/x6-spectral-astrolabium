@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CST-DUST · Die Trägeruhr an den Ereignissen 2 und 4</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#142f40;background:#f6f5f0;font:17px/1.59 system-ui,sans-serif;--sea:#00675e;--red:#983e16;--line:#c9d4d5}
+header,main,footer{max-width:900px;margin:auto;padding-inline:30px}header{padding-top:42px}footer{padding-block:26px 65px}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.025em;line-height:1.14;text-wrap:balance;margin:.42em 0}
+h1{font-size:clamp(2.25rem,5.8vw,3.55rem)}h2{font-size:clamp(1.65rem,4.1vw,2.25rem)}h3{margin:1.4em 0 .4em;font-size:1.12em}
+p{margin:.85em 0}nav{display:flex;gap:8px 20px;flex-wrap:wrap;margin:22px 0 29px;font-size:.94em}a{color:var(--sea);text-underline-offset:.18em}
+section,footer{border-top:1px solid var(--line)}section{padding-block:26px}
+.label{font-weight:730;font-size:.8rem;text-transform:uppercase;letter-spacing:.095em;color:var(--sea)}.lead{font-size:1.19rem}
+.note,details,figure,.formula,.trial{background:white;border:1px solid var(--line);margin:1em 0;padding:17px 21px;border-radius:9px}
+.note{border-left:5px solid var(--sea);background:#e5f1ec}.note.warning{border-left-color:var(--red);background:#f8eee5}
+.formula{font:1.15em/1.6 Georgia,serif;overflow-wrap:anywhere;background:#edf2f3}
+summary{font-weight:680;cursor:pointer;color:var(--sea)}svg{display:block;margin:0 auto 12px;max-width:685px;width:100%}
+table{width:100%;border-collapse:collapse;margin:1em 0;line-height:1.42;font-size:.94em}
+table,input,output{font-variant-numeric:tabular-nums}td,th{padding:10px 7px;border-bottom:1px solid #d2dad8;text-align:right;vertical-align:middle}td:first-child,th:first-child{padding-left:0;text-align:left}td:last-child,th:last-child{padding-right:0}th{color:var(--sea)}
+.em{background:#e1f0e9;font-weight:680}.em td:first-child{padding-left:6px}
+small,footer,figcaption,.sub{font-size:.9em;color:#445e69}code{font-size:.91em;overflow-wrap:anywhere}
+.pickers{display:flex;gap:9px;flex-wrap:wrap;margin-block:10px 16px}button{font:inherit;border:1px solid var(--sea);color:var(--sea);background:white;border-radius:5px;padding:8px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--sea);color:white}.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+input{width:100%;font-size:1.07rem;padding:10px 5px 10px 9px;color:inherit;border:1px solid #8a9da3;border-radius:5px;background:#fafbf9}label{font-size:.9em;font-weight:630;min-width:0}
+output{display:block;background:#edf3f2;padding:12px 14px;border-radius:6px;font-weight:680;margin-top:17px}
+@media(max-width:600px){body{font-size:16px}header,main,footer{padding-inline:16px}header{padding-top:23px}section{padding-block:19px}table{font-size:.84em;overflow-wrap:anywhere;hyphens:auto}td,th{padding:8px 4px}.note,details,figure,.formula,.trial{padding:13px 12px}.lead{font-size:1.09rem}.resulttable{font-size:.82em}button{font-size:.92rem;padding-inline:10px}label{font-size:.8rem}}
+@media print{body{background:white;font-size:10.5pt}header,main,footer{padding:0}nav,.trial{display:none}tr,.note,figure,.formula{break-inside:avoid}h2,h3{break-after:avoid}details>*{display:block}}
+</style></head>
+<body>
+<header><div class="label">CST-DUST &nbsp; / &nbsp; N25 &nbsp; · &nbsp; 11. Dezember 2026</div>
+<h1>Die Trägeruhr bei 2 und 4</h1>
+<p class="lead">Die simulierten Lichtempfänger ergeben <strong>246 und 515 Takte</strong>. Damit scheiden alle 16 nativen Vorhersagen für die gleichförmige Sonde im geprüften Zeitfenster aus. Der kleinste Abstand beträgt mehr als 1,313 Prozentpunkte.</p>
+<div class="note warning"><strong>Welche Unabhängigkeit erreicht der Versuch?</strong> Die Empfänger werten Lichtlaufzeiten ohne Kenntnis der nativen Uhren aus. Die Lichtsignale entstehen jedoch auf der früheren Modellkarte. Für 2 und 4 ist in den geprüften Quellen keine unabhängig aufgezeichnete Trägerzeit vorhanden.</div>
+<nav><a href="#anzeigen">Ablesung</a><a href="#ausschluss">Ausschluss</a><a href="#faelle">Alle 16 Fälle</a><a href="#fenster">Zeitfenster</a><a href="#paket">Nachrechnung</a></nav>
+</header>
+<main>
+<section id="anzeigen"><div class="label">01 &nbsp; Trägeruhr und Empfangsstationen</div>
+<h2>Wie die beiden Anzeigen entstehen</h2>
+<p>Die Trägeruhr durchläuft die Ereignisse 0, 2, 4, 12 und 10 in dieser Reihenfolge. Der ursprüngliche Laborlauf enthält 25 Positionen und drei abgelesene Zählstände. In dieser Wiederholung sendet die Trägeruhr bei jedem der fünf Ereignisse je einen Lichtimpuls nach links und rechts. Zwei ruhende Modelluhren an den Positionen der früheren Sender registrieren die Ankünfte.</p>
+<table aria-label="Rekonstruierte Trägeruhr"><thead><tr><th>Ereignis</th><th>Früheres Protokoll</th><th>Rekonstruierter Bereich in Takten</th><th>Anzeige</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>0 als Ursprung</td><td>0</td></tr>
+<tr class="em"><td>2</td><td>offen</td><td>246,1015–246,1407</td><td>246</td></tr>
+<tr class="em"><td>4</td><td>offen</td><td>514,6367–514,6758</td><td>515</td></tr>
+<tr><td>12</td><td>561</td><td>560,5390–560,5782</td><td>561</td></tr>
+<tr><td>10</td><td>1&#8239;024</td><td>1&#8239;023,9804–1&#8239;024,0196</td><td>1&#8239;024</td></tr>
+</tbody></table>
+<p class="sub">Alle Angaben in Takten der Trägeruhr mit 512 Takten pro L. Die Tabelle verwendet die feinste simulierte Empfangsauflösung von 32&#8239;768 Takten pro L. Die Bereiche sind nach aussen gerundet. L ist eine Modelleinheit bei c = 1.</p>
+<p>Auf der geprüften Folge von sieben Auflösungen liefert die Auswertung ab 8&#8239;192 Empfangstakten pro L eindeutige Anzeigen für 2 und 4. Auf dem gröberen 512er-Raster bleiben mehrere Rundungen möglich. Für den Ausschluss reicht bereits auf diesem Raster jeder Empfangskanal einzeln aus.</p>
+<details><summary>Rohdaten, Rechenweg und Trennung der Programme</summary>
+<p>Das Programm für die Emission erhält nur die vorab festgelegten Koordinaten der Trägergeraden aus der Startkarte und die alte Öffnung U = 38&#8239;983. Die rechte Station liegt bei D = 1 + U/32&#8239;768, die linke bei −1. Die alten Lichtfronten setzen die Eigenzeiten der Ereignisse 0, 12 und 10 auf 0, D/2 und 2. Die ursprüngliche Abbildung der Startkoordinate z auf die Trägerzeit lautet</p>
+<div class="formula">τ(z) = 2Dz / [(4 − D)(1 − z) + Dz].</div>
+<p>Die Startwerte bei 2 und 4 sind 0,207343 und 0,455152. Mit der archivierten Geschwindigkeit 3/5 ergeben sich t = 5τ/4 und x = 3τ/4 im Labor. Die Empfangszeiten sind t + x + 1 und t − x + D. Die Gegenrechnung prüft jede gerundete Empfangszelle direkt anhand der früheren Laborkoordinaten und des Lichtkegels.</p>
+<table><thead><tr><th>Ereignis</th><th>Links bei 512/L</th><th>Rechts bei 512/L</th></tr></thead><tbody><tr><td>0</td><td>512</td><td>1121</td></tr>
+<tr><td>2</td><td>1004</td><td>1244</td></tr>
+<tr><td>4</td><td>1541</td><td>1378</td></tr>
+<tr><td>12</td><td>1633</td><td>1401</td></tr>
+<tr><td>10</td><td>2560</td><td>1633</td></tr></tbody></table>
+<p>Ein separates Programm liest nur die Taktfrequenz und fünf markierte Paare ganzer Empfangszahlen. Nach Abzug der jeweiligen Startanzeige gilt für eine gerade Trägerbahn in einer Raumrichtung</p>
+<div class="formula">Δτ² = (Δt + Δx)(Δt − Δx) = Δt<sub>links</sub> Δt<sub>rechts</sub>.</div>
+<p>Die Subtraktion entfernt feste Stationsabstände und konstante Nullpunktfehler. Für jede Differenz wird ein ganzer Empfangstakt als Rundungsspielraum angesetzt. Für den Betrag der Eigenzeit werden beide Empfangsfrequenzen als exakt bekannt vorausgesetzt. Bei der Quotientenprüfung jeder einzelnen Station kürzt sich auch ein konstanter Skalenfaktor heraus.</p>
+<p>Die beiden Messkanäle teilen dieselbe simulierte Bewegung. Die Rechenwege sind funktional getrennt, die schon veröffentlichten Zielwerte waren bekannt. Es handelt sich um eine nachträgliche Kontrolle. Die zusätzlichen Lichtimpulse gehören zur Messapparatur und ändern die diskrete Ordnung nicht.</p>
+</details></section>
+<section id="ausschluss"><div class="label">02 &nbsp; Vergleich ohne Kenntnis der Sondenpositionen</div>
+<h2>Wie früh darf die Sonde den mittleren Kontakt erreichen?</h2>
+<p>Die Sonde startet bei Ereignis 22, passiert 27 und endet bei 28. Der gesuchte Anteil <i>u</i> misst die bis 27 vergangene Eigenzeit relativ zur gesamten Sondenzeit. In der untersuchten flachen Geometrie gelten für zwei gleichförmige Bahnen und einen letzten Kontakt spätestens zur Trägerzeit von 10 die folgenden Grenzen.</p>
+<figure>
+<svg viewBox="0 0 600 213" role="img" aria-labelledby="charttitle">
+<title id="charttitle">Die native Obergrenze von 33,1343 Prozent liegt unter beiden aus den Empfangstakten abgeleiteten Untergrenzen von 34,1902 und 34,4473 Prozent.</title>
+<g font-family="system-ui,sans-serif" font-size="17" fill="#142f40">
+<text x="14" y="25" font-weight="bold" fill="#983e16">Native Obergrenze</text>
+<text x="213" y="25" fill="#983e16" text-anchor="start">33,1343 %</text>
+<path d="M33 43 H215.2" stroke="#a74e26" stroke-width="13"/>
+<path d="M215.2 36 V159" stroke="#a74e26" stroke-dasharray="3 4"/>
+<text x="14" y="89">Empfänger rechts</text><text x="376" y="89" text-anchor="end" fill="#00675e">34,1902 %</text>
+<path d="M384.4 83 H570" stroke="#187d77" stroke-width="13"/>
+<text x="14" y="132">Empfänger links</text><text x="417" y="132" text-anchor="end" fill="#00675e">34,4473 %</text>
+<path d="M425.5 126 H570" stroke="#00675e" stroke-width="13"/>
+<path d="M33 160H570 M33 160v6 M194 160v6 M355 160v6 M515 160v6" stroke="#476576" fill="none"/>
+<g text-anchor="middle"><text x="33" y="185">32</text><text x="194" y="185">33</text><text x="355" y="185">34</text><text x="515" y="185">35</text><text x="300" y="208">Anteil bis zum mittleren Kontakt in %</text></g></g></svg>
+<figcaption>Vergrösserter Ausschnitt. Orange markiert den oberen Rand der 16 nativen Intervalle. Die grünen Bereiche zeigen notwendige Untergrenzen aus zwei getrennten Empfangsreihen bei je 512 Takten pro L.</figcaption></figure>
+<p>Jede der beiden Empfangszeiten hängt linear von der Eigenzeit der Trägeruhr ab. Für das Verhältnis <i>R</i> der Zeit von 2 bis 4 zur Zeit von 2 bis 10 genügt deshalb eine einzige Station. Bezeichnen j, l und m die zugehörigen drei Zählstände, ergibt die ungünstigste Kombination der halben Taktzellen</p>
+<div class="formula">u &gt; R ≥ (l − j − 1)/(m − j).</div>
+<table><thead><tr><th>Auswertung</th><th>Untere Grenze für R</th><th>Ausgeschlossen</th></tr></thead><tbody>
+<tr><td>Empfänger links</td><td>536/1&#8239;556 = 134/389</td><td>16 von 16</td></tr>
+<tr><td>Empfänger rechts</td><td>133/389</td><td>16 von 16</td></tr>
+<tr><td>Trägeranzeige 246, 515, 1&#8239;024</td><td>268/778 = 134/389</td><td>16 von 16</td></tr>
+</tbody></table>
+<p>Bei 512 Takten pro L dürfte links jede der drei Anzeigen zusätzlich um bis zu zehn Takte, rechts um bis zu zwei Takte abweichen. Diese beiden Grenzen sind getrennte konservative Fehlerbudgets. Sie sind keine gemessenen Gerätefehler.</p>
+<details><summary>Beweis der strikten geometrischen Ungleichung</summary>
+<p>Im Ruhesystem der Trägeruhr seien t₂, t₄ und T die Zeiten bei 2, 4 und 10. Die Sonde hat die Zeiten tᵥ, tₐ und tᵦ an 22, 27 und 28. Aus der raumartigen Trennung von 22 und 2 sowie der zeitartigen Ordnung von 22 vor 10 folgt für den Abstand rᵥ vom Ursprung</p>
+<div class="formula">tᵥ − t₂ &lt; rᵥ &lt; T − tᵥ &nbsp; ⇒ &nbsp; tᵥ &lt; (T + t₂)/2.</div>
+<p>Die Ordnung verlangt ausserdem 4 vor 27 und eine raumartige Trennung von 27 und 10. Deshalb gilt</p>
+<div class="formula">T − tₐ &lt; rₐ &lt; tₐ − t₄ &nbsp; ⇒ &nbsp; tₐ &gt; (T + t₄)/2.</div>
+<p>Für eine gleichförmige Sonde ist u = (tₐ − tᵥ)/(tᵦ − tᵥ). Bei tᵦ ≤ T wird der kleinste mögliche Anteil durch das späteste Ende und den spätesten Start begrenzt. Einsetzen liefert u &gt; (t₄ − t₂)/(T − t₂). Eine Übertragung von der Rohuhr auf die Eigenzeit verlangt einen konstanten positiven Umrechnungsfaktor pro Bahn.</p>
+<p>In der unteren Grenze für R ist die Zeit bei 2 im Zähler und im Nenner dieselbe. Man maximiert die Start- und Endzeit und minimiert die mittlere Zeit. Beide Enden des Nenners verschieben sich um denselben halben Takt. Das ergibt die oben verwendete Formel.</p>
+</details>
+<details><summary>Gegenrechnung nur mit den drei früheren Anzeigen und der Startkarte</summary>
+<p>Die Rundungszellen 0, 561 und 1&#8239;024 lassen beim normierten Zeitpunkt von 12 jeden Wert q zwischen 35/64 und 281/512 als äussere Schranke zu. Setzt man k = q/(1 − q), a = 0,207343 und b = 0,455152, liefert die archivierte Abbildung der Trägergeraden</p>
+<div class="formula">R = k(b − a) / [(1 − a)(1 + (k − 1)b)].</div>
+<p>Dieser Ausdruck wächst mit k. Der gesamte Bereich liegt zwischen 34,4839 % und 34,6194 %. Auch hier sind alle 16 Intervalle getrennt. Die Rechnung setzt dieselbe vorgegebene Startkarte und Abbildungsfamilie voraus. Eine Unabhängigkeit von dieser Wahl folgt daraus nicht.</p>
+</details></section>
+<section id="faelle"><div class="label">03 &nbsp; Einzelvergleich</div>
+<h2>Welcher Fall kommt der Grenze am nächsten?</h2>
+<p>Den geringsten Abstand hat <code>N25_light_20</code>. Nur diesem Fall war das ursprüngliche Labor direkt zugeordnet. Bei den übrigen 15 wird dieselbe Geometrie auf jeweils andere archivierte Feldzustände übertragen. Alle 16 Vergleiche verwenden die gleiche Referenz.</p>
+<table class="resulttable"><thead><tr><th>N25-Fall</th><th>Native Obergrenze</th><th>Abstand in Prozentpunkten</th><th>Ausschluss</th></tr></thead><tbody><tr class="em"><td>light 20</td><td>33,1343 %</td><td>1,3130</td><td>Ja</td></tr>
+<tr><td>light 21</td><td>31,9732 %</td><td>2,4741</td><td>Ja</td></tr>
+<tr><td>light 22</td><td>31,5200 %</td><td>2,9273</td><td>Ja</td></tr>
+<tr><td>light 23</td><td>31,3065 %</td><td>3,1408</td><td>Ja</td></tr>
+<tr><td>light 24</td><td>31,2021 %</td><td>3,2452</td><td>Ja</td></tr>
+<tr><td>light 25</td><td>31,1504 %</td><td>3,2969</td><td>Ja</td></tr>
+<tr><td>light 26</td><td>31,1247 %</td><td>3,3226</td><td>Ja</td></tr>
+<tr><td>light 27</td><td>31,1119 %</td><td>3,3354</td><td>Ja</td></tr>
+<tr><td>heavy 20</td><td>25,7733 %</td><td>8,6740</td><td>Ja</td></tr>
+<tr><td>heavy 21</td><td>25,7253 %</td><td>8,7220</td><td>Ja</td></tr>
+<tr><td>heavy 22</td><td>25,7012 %</td><td>8,7461</td><td>Ja</td></tr>
+<tr><td>heavy 23</td><td>25,6892 %</td><td>8,7581</td><td>Ja</td></tr>
+<tr><td>heavy 24</td><td>25,6832 %</td><td>8,7641</td><td>Ja</td></tr>
+<tr><td>heavy 25</td><td>25,6801 %</td><td>8,7672</td><td>Ja</td></tr>
+<tr><td>heavy 26</td><td>25,6786 %</td><td>8,7687</td><td>Ja</td></tr>
+<tr><td>heavy 27</td><td>25,6779 %</td><td>8,7694</td><td>Ja</td></tr></tbody></table>
+<p class="sub">Die Obergrenzen sind aufgerundet, die Abstände zu 134/389 abgerundet. Alle Entscheidungen verwenden exakte Brüche.</p>
+<div class="trial"><strong>Drei Anzeigen selbst prüfen</strong>
+<p>Eine Zeile entspricht einer Uhr oder einer Empfangsstation. Die Wahl einer Karte lädt deren simulierte Trägeranzeigen. Die Berechnung setzt ein gültiges Zeitfenster und gleichförmige Bewegung voraus.</p>
+<div class="pickers"><button type="button" aria-pressed="true">Frühere Karte</button><button type="button" aria-pressed="false">Karte A</button><button type="button" aria-pressed="false">Karte B</button></div>
+<div class="fields"><label>Bei 2<input type="number" step="1" value="246" id="j"></label><label>Bei 4<input type="number" step="1" value="515" id="l"></label><label>Bei 10<input type="number" step="1" value="1024" id="m"></label></div>
+<output aria-live="polite" id="res">Die Startwerte schliessen alle 16 Anteile im Modellfenster aus.</output>
+<p class="sub">Der Rechner betrachtet die angegebene Rundungsunsicherheit von ±½ Takt. Ein verbleibender Fall braucht weitere Prüfungen. Alle Eingaben bleiben lokal.</p></div></section>
+<section id="fenster"><div class="label">04 &nbsp; Grenzen und Gegenproben</div>
+<h2>Warum das Ende der Sondenmessung zählt</h2>
+<p><strong>Das Zeitfenster der früheren Hauptkarte lässt sich separat nachprüfen.</strong> Für den letzten Kontakt 28 enthält die frühere Simulation zwei Empfangszahlen von 1&#8239;558 und 2&#8239;382 Takten. Diese Stationen ruhen im Trägersystem bei +2 L und −2 L. Ihr Abstand von 4 L ist höchstens die Summe der beiden Lichtwege. Damit folgt einschliesslich der Rundung</p>
+<div class="formula">t₂₈ ≤ (1&#8239;558 + 2&#8239;382 + 1)/1&#8239;024 − 2 = 1,8486328125 L.</div>
+<p>Selbst bei ungünstiger gemeinsamer Skala ist t₂₈ kleiner als 1,851 L. Der früheste zulässige Endzeitpunkt der Trägeruhr liegt bei 1,998046875 L. Die Bedingung t₂₈ ≤ T ist auf dieser Modellkarte somit erfüllt. Die hier verwendeten Stationen stammen aus dem älteren Sieben-Empfänger-Versuch. Sie sind von den beiden neuen Rücksignalempfängern zu unterscheiden.</p>
+<h3>Was sich aus den Ablesungen allein folgern lässt</h3>
+<table><thead><tr><th>Geometrie</th><th>Bei 2</th><th>Bei 4</th><th>Ende im Fenster</th><th>Durch die Regel ausgeschlossen</th></tr></thead>
+<tbody><tr><td>Frühere Karte</td><td>246</td><td>515</td><td>Ja</td><td>16 von 16</td></tr>
+<tr><td>A</td><td>373</td><td>450</td><td>Ja</td><td>0 von 16</td></tr>
+<tr><td>B</td><td>343</td><td>360</td><td>Ja</td><td>0 von 16</td></tr>
+<tr><td>Lange Bahn</td><td>246</td><td>515</td><td>Nein</td><td>Regel entfällt</td></tr></tbody></table>
+<p>Die Karten A und B aus dem Vorversuch erhalten die alten Anzeigen 0, 561 und 1&#8239;024. Das Ableseprogramm unterscheidet beide von der Hauptkarte. Es liefert auf ihnen keinen Ausschluss. Die Rechnung ist damit empfindlich gegenüber der tatsächlich eingesetzten Geometrie.</p>
+<div class="note"><strong>Neue Gegenprobe mit unveränderter Trägeruhr.</strong> Bei frei wählbarer Endzeit lassen sich alle 16 Vorhersagen trotz derselben Anzeigen 246 und 515 erfüllen. Dafür bleiben alle zwölf Ereignisse der Trägerbahn an ihren alten Positionen. Von den 25 alten Punkten werden nur 20 und 22 verschoben. Der Endkontakt 28 liegt jetzt zwischen 8,14047 und 8,14051 L. Die zusätzlichen Empfangsdaten zu 28 ändern sich entsprechend.</div>
+<details><summary>Wie die lange Bahn geprüft wurde</summary>
+<p>Die alte Position von Ereignis 15 bleibt fest. Für 22 und 20 sowie die räumliche Endposition der zweiten Sonde liefert eine nachträgliche numerische Suche einen rationalisierten Entwurf. Für jede der zwei Sonden ist die räumliche Verschiebung Δx zum Ende vorgegeben. Bei der gemeinsamen Wahl κ = 1/128 L je Rohuhreinheit setzen wir die Zeitdifferenz zum Ende auf √(|Δx|² + (κΔy)²). Der Zwischenkontakt liegt beim jeweiligen nativen Anteil auf dieser Geraden.</p>
+<p>Der Entwurf erfüllt in jeder der 16 Zustandsboxen beide Uhrenreihen gleichzeitig. Die Kontaktzeiten dürfen pro Fall variieren. Die Intervallrechnung prüft alle 406 Paare einschliesslich der Zeitrichtung je Box, insgesamt 6&#8239;496 Paarprüfungen. Die kleinste nachgewiesene absolute Intervallquadratschranke liegt über 0,00001847 L². Es handelt sich um ein konstruiertes Gegenbeispiel zur Aussage ohne Zeitfenster und ohne Festlegung der übrigen Raumpositionen.</p>
+<p>Bleiben dagegen alle 25 ursprünglichen Koordinaten fest, gilt der frühere Beweis u &gt; 70 % auch ohne Zeitfenster. Er nutzt den Hilfspunkt 0,3 X₂₂ + 0,7 X₁₅, der auf der ursprünglichen Karte zeitartig vor 5 liegt. Bei der langen Bahn wechselt das Intervallquadrat zu 5 das Vorzeichen. Die vollständige frühere Karte und die blosse Kenntnis der Trägeruhr führen deshalb zu unterschiedlichen Aussagen.</p>
+</details></section>
+<section id="paket"><div class="label">05 &nbsp; Prüfergebnis</div>
+<h2>Was gemessen werden müsste</h2>
+<p>Für einen unabhängigen Test auf einer nativ präparierten Historie fehlen gemeinsam zugeordnete Rohaufzeichnungen bei 2 und 4, eine Kontrolle der Endzeit von 28 sowie ein von den Zielwerten unabhängiger Nachweis der Bewegungsgesetze. Die Trägerbahn muss dabei markiert sein. Die reine Ordnung unterscheidet 4 und 5 in dieser Anordnung nicht.</p>
+<p>Die archivierte Zeitaufzeichnung enthält nur die ursprünglichen drei Kontaktanzeigen. Eine frühere Feldsuche in elf Archiven umfasst 613 verschiedene strukturierte Datendateien. Die Treffer betrafen Zeitstempel der Verarbeitung. Das Paket dokumentiert diesen älteren Suchbefund und die jetzt geprüften Quelldaten. Eine vollständige Aussage über alle denkbaren externen Aufzeichnungen ist damit nicht verbunden.</p>
+<p><strong>Rechenprüfung bestanden. P3 bleibt auf HOLD.</strong> Acht Pilotradien und 60 Prüfpunkte bleiben auf <code>NOT_RUN</code>. Keiner der hier berechneten Werte ist eine neue physikalische Zeitmessung.</p>
+<p>Das Prüfarchiv enthält die alten Quellen, alle simulierten Empfangstakte, die Einzelvergleiche, die lange Bahn und den Prüfer. Im entpackten Ordner mit Python ab 3.10 <code>python3 -B verify.py</code> ausführen. Die Wiederholung benötigt nur die Standardbibliothek. Eine getrennte Kontrolle prüft 210 Empfangszellen, alle 256 Vergleiche an den Ecken der groben Taktzellen und die 6&#8239;496 Paarrelationen der langen Bahn.</p>
+</section></main>
+<footer>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/3da506085d65cd4bbcb27fb713593f7079dfa704/research/rax_cqg/dust_collapse/n25_n26_weltlinien_und_referenzuhren_v0_1">Laborlauf und Trägerkarte</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/489">Native Takte</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/490">Messstationen und Zeitfenster</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/491">Sondenbeschleunigung und Messregel</a>
+</footer>
+<script>
+const fractions=[["571486187700089540676533257", "1724757466319949540676533257"], ["2565732669793821216889454673", "8024638500382771216889454673"], ["9847084333248438911841306131237626736337", "31240771275336838911841306131237626736337"], ["1931630278053372878670037903367073363769", "6170076549819212878670037903367073363769"], ["956738603442754605342489302140843193965399873369", "3066268353590364605342489302140843193965399873369"], ["952283399151216592183043602516964414972248022111", "3057051498492656592183043602516964414972248022111"], ["31669184529389951952249656659431318283390731616991", "101749433540183951952249656659431318283390731616991"], ["237244104720357353681218617900778399369828273735397", "762552124841049853681218617900778399369828273735397"], ["5546675215009179954941306631", "21521063818705979954941306631"], ["5523712405231818928712530631", "21471962446382718928712530631"], ["27561206324337546532412022947142062170163", "107237146328103546532412022947142062170163"], ["6883135307090581996989551087370297764777", "26793958762955331996989551087370297764777"], ["5503642371846597300970484585416317446563091220261", "21429036963527897300970484585416317446563091220261"], ["68777619920462137252255003181848343259366726991", "267824652622277137252255003181848343259366726991"], ["68768665552228098181191293123326801929900084219937", "267805498753279348181191293123326801929900084219937"], ["275056753967817454466313594573066696614328315084547", "1071183688116587454466313594573066696614328315084547"]];
+const choices=[[246,515,1024],[373,450,1024],[343,360,1024]];
+const fields=['j','l','m'].map(k=>document.getElementById(k)),buttons=Array.from(document.querySelectorAll('.pickers button'));
+function show(){
+ const result=document.getElementById('res');
+ const vals=fields.map(e=>e.value.trim());
+ for(let i=0;i<3;i++)buttons[i].setAttribute('aria-pressed',String(vals.join()==choices[i].join()));
+ if(!vals.every(v=>/^-?[0-9]{1,14}$/.test(v))){result.textContent='Bitte drei ganzzahlige Zählstände eingeben.';return}
+ const [j,l,m]=vals.map(x=>BigInt(x));
+ if(l-j<=1n||m-l<=1n){result.textContent='Die Zählstände müssen mit mindestens zwei Takten Abstand aufeinander folgen.';return}
+ const n=l-j-1n,d=m-j;
+ const count=fractions.filter(([a,b])=>n*BigInt(b)>=d*BigInt(a)).length;
+ const scaled=n*1000000n/d;
+ result.textContent='Die abgerundete Untergrenze für R beträgt '+String(scaled/10000n)+','+String(scaled%10000n).padStart(4,'0')+' %. Im Messfenster sind '+count+' von 16 Vorhersagen ausgeschlossen.';
+}
+fields.forEach(e=>e.addEventListener('input',show));
+buttons.forEach((el,k)=>el.addEventListener('click',()=>{fields.forEach((t,i)=>t.value=choices[k][i]);show()}));
+show();
+window.addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+</script></body></html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CST-DUST · Welche Bahn trägt den Staubstrom?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#142f40;background:#f6f5f0;font:17px/1.59 system-ui,sans-serif;--sea:#00675e;--red:#983e16;--line:#c9d4d5}
+header,main,footer{max-width:900px;margin:auto;padding-inline:30px}header{padding-top:42px}footer{padding-block:26px 65px}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.025em;line-height:1.14;text-wrap:balance;margin:.42em 0}
+h1{font-size:clamp(2.25rem,5.8vw,3.55rem)}h2{font-size:clamp(1.65rem,4.1vw,2.25rem)}h3{margin:1.4em 0 .4em;font-size:1.12em}
+p{margin:.85em 0}nav{display:flex;gap:8px 20px;flex-wrap:wrap;margin:22px 0 29px;font-size:.94em}a{color:var(--sea);text-underline-offset:.18em}
+section,footer{border-top:1px solid var(--line)}section{padding-block:26px}
+.label{font-weight:730;font-size:.8rem;text-transform:uppercase;letter-spacing:.095em;color:var(--sea)}.lead{font-size:1.19rem}
+.note,details,figure,.formula,.trial{background:white;border:1px solid var(--line);margin:1em 0;padding:17px 21px;border-radius:9px}
+.note{border-left:5px solid var(--sea);background:#e5f1ec}.note.warning{border-left-color:var(--red);background:#f8eee5}
+.formula{font:1.15em/1.6 Georgia,serif;overflow-wrap:anywhere;background:#edf2f3}
+summary{font-weight:680;cursor:pointer;color:var(--sea)}svg{display:block;margin:0 auto 12px;max-width:685px;width:100%}
+table{width:100%;border-collapse:collapse;margin:1em 0;line-height:1.42;font-size:.94em}
+table,input,output{font-variant-numeric:tabular-nums}td,th{padding:10px 7px;border-bottom:1px solid #d2dad8;text-align:right;vertical-align:middle}td:first-child,th:first-child{padding-left:0;text-align:left}td:last-child,th:last-child{padding-right:0}th{color:var(--sea)}
+.em{background:#e1f0e9;font-weight:680}.em td:first-child{padding-left:6px}
+small,footer,figcaption,.sub{font-size:.9em;color:#445e69}code{font-size:.91em;overflow-wrap:anywhere}
+.pickers{display:flex;gap:9px;flex-wrap:wrap;margin-block:10px 16px}button{font:inherit;border:1px solid var(--sea);color:var(--sea);background:white;border-radius:5px;padding:8px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--sea);color:white}.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+input{width:100%;font-size:1.07rem;padding:10px 5px 10px 9px;color:inherit;border:1px solid #8a9da3;border-radius:5px;background:#fafbf9}label{font-size:.9em;font-weight:630;min-width:0}
+output{display:block;background:#edf3f2;padding:12px 14px;border-radius:6px;font-weight:680;margin-top:17px}
+@media(max-width:600px){body{font-size:16px}header,main,footer{padding-inline:16px}header{padding-top:23px}section{padding-block:19px}table{font-size:.84em;overflow-wrap:anywhere;hyphens:auto}td,th{padding:8px 4px}.note,details,figure,.formula,.trial{padding:13px 12px}.lead{font-size:1.09rem}.resulttable{font-size:.82em}button{font-size:.92rem;padding-inline:10px}label{font-size:.8rem}}
+@media print{body{background:white;font-size:10.5pt}header,main,footer{padding:0}nav,.trial{display:none}tr,.note,figure,.formula{break-inside:avoid}h2,h3{break-after:avoid}details>*{display:block}}
+.scroll{overflow:auto}h3{line-height:1.32}.trial h3{margin:0}.fields{grid-template-columns:repeat(2,1fr)}
+@media(max-width:570px){.scroll table{min-width:480px}.scroll{border-right:1px solid var(--line)}}
+@media print{.scroll{overflow:visible}.scroll table{min-width:0}}
+</style></head>
+<body>
+<header>
+<div class="label">CST-DUST &nbsp; / &nbsp; P3 · N25 &nbsp; / &nbsp; 11. Dezember 2026</div>
+<h1>Welche Bahn trägt den Staubstrom?</h1>
+<p class="lead">Im untersuchten Modell kann eine beschleunigte Sonde alle 16 nativen Uhranteile erklären. Als Weg des optimalen Staubtransports scheidet die Folge <strong>22, 27, 28</strong> jedoch aus, wenn die Wirkung dieselben Eigenzeiten bewertet wie die geeichte Trägeruhr.</p>
+<figure>
+<svg viewBox="0 0 650 210" role="img" aria-label="Der Sondenweg bis R dauert höchstens 925,624 Takte. Der Trägerweg dauert bereits bis Ereignis 10 mindestens 1023 Takte.">
+<g font-family="system-ui,sans-serif" font-size="19" fill="#173746">
+<text x="18" y="27" font-weight="650">Über die Sonde bis R</text><text x="628" text-anchor="end" y="27">höchstens 925,624</text>
+<rect x="18" y="42" width="523.2" height="21" fill="#aa5429" rx="3"/>
+<path d="M541.2 63V101 M596.2 83V121" stroke="#526d74" stroke-dasharray="4 4"/>
+<path d="M541.2 92H596.2 M541.2 85V99 M596.2 85V99" stroke="#526d74" stroke-width="2"/>
+<text x="523" y="99" text-anchor="end" font-weight="650">Mehr als 97 Takte Abstand</text>
+<rect x="18" y="121" width="578.2" height="21" fill="#00675e" rx="3"/>
+<text x="18" y="175" font-weight="650">Über den Träger bis 10</text><text x="628" text-anchor="end" y="175">mindestens 1 023</text>
+<text x="18" y="202" fill="#546c76" font-size="16">Zeit ab Ereignis 0 in Empfangstakten</text></g></svg>
+<figcaption>Beide Wege führen von 0 zum zusätzlichen Empfangspunkt R. Der Träger hat bereits vor dem letzten Stück von 10 nach R einen Vorsprung. Die Grenzen berücksichtigen ganze Empfangstakte und alle 16 N25-Intervalle.</figcaption>
+</figure>
+<div class="note warning"><strong>Die Schlussfolgerung ist bedingt.</strong> Die Daten sind simuliert. Der Befund betrifft die Zuordnung von Staubstrom zur Sonde. Die Uhrvorhersagen bleiben als Werte einer passiven Sonde möglich. Der Nachweis, dass der physikalische Staub genau diese Wirkung und Uhr benutzt, steht aus.</div>
+<nav><a href="#pfade">Transport</a><a href="#licht">Lichttest</a><a href="#uhr">Trägeruhr</a><a href="#freiheit">Gegenprobe</a><a href="#grenzen">Linkdauern</a><a href="#daten">16 Fälle</a></nav>
+</header>
+<main>
+<section id="pfade"><div class="label">01 &nbsp; / &nbsp; Diskrete Dynamik</div>
+<h2>Der neue Empfangspunkt ändert das Ziel</h2>
+<p>Die bereits untersuchte positive Weltlinienwirkung verteilt eine vorgegebene positive Masse auf direkte kausale Verbindungen, die sogenannten Links. An inneren Ereignissen fliesst so viel Masse ein wie aus. Die Wirkung maximiert die Summe aus transportierter Masse mal Linkdauer. Das Ziel ist unter den maximalen Ereignissen jenes mit der grössten strikten Vergangenheit.</p>
+<p>Im endlichen, schleifenfreien Netz lässt sich jeder solche Strom in Wege zerlegen. Trägt ein kürzerer Weg positive Masse, kann man diese auf einen längeren Weg verlegen und den Wert erhöhen. Im Optimum dürfen deshalb nur längste Wege Masse tragen. Das setzt freie Aufteilung ohne zusätzliche Kapazitätsgrenzen voraus.</p>
+<table><thead><tr><th>Ordnung</th><th>Ziel</th><th>Wege</th><th>Längste Wege</th><th>Links je Maximum</th></tr></thead><tbody>
+<tr><td>N25</td><td>10</td><td>13</td><td>2</td><td>11</td></tr>
+<tr><td>Mit Sonden</td><td>10</td><td>13</td><td>2</td><td>11</td></tr>
+<tr class="em"><td>Mit Empfang R</td><td>32</td><td>53</td><td>6</td><td>13</td></tr>
+</tbody></table>
+<p>Diese Tabelle setzt zunächst für jeden Link dieselbe Dauer an. Zu 25 alten Ereignissen kommen vier Sondenkontakte, drei Hilfspunkte und R hinzu. Die Wahl von R als neues Ziel folgt aus der Anwendung der früheren Zielregel auf die erweiterte Ordnung. Ein physikalischer Materialrand ist damit noch nicht identifiziert.</p>
+<p>Das Intervall von 0 bis R umfasst 32 Ereignisse und 55 Links. Ereignis 26 ist mit R unvergleichbar und liegt ausserhalb. Nur drei Wege enthalten den Link von 22 nach 27. Sie führen alle über 28 nach R und haben je fünf Links. Gegenüber 13 Links fehlen acht. Bei festgehaltenem Ziel 10 erreicht diese Sondenfolge das Ziel gar nicht.</p>
+<div class="note">Die sechs optimalen Wege der erweiterten Ordnung liefern für den Zeitanteil von 7 bis 10 im Abschnitt 7 bis R den Wert <strong>3/5</strong>. Die geometrische Hauptkarte liefert <strong>1/3</strong>. Auch bei Ereignis 12 weicht die Einheitsregel von der früheren Anzeige ab. Sie liefert 6/11 der Zeit bis 10, die simulierte Uhr 561/1 024.</div>
+</section>
+<section id="licht"><div class="label">02 &nbsp; / &nbsp; Test ohne Beschleunigungsgrenze</div>
+<h2>Wie lang kann der Weg über die Sonde sein?</h2>
+<p>Jetzt erhalten die Links die tatsächlichen Eigenzeiten der zugehörigen zeitartigen Wege im flachen Kontrollmodell. Sie dürfen beschleunigt verlaufen. Die Trägeruhr soll auf der Kette von 0 bis 10 mindestens 1 023 Takte verbürgen. Das verlangt eine gemeinsame Deutung der gemessenen und der in der Wirkung verwendeten Dauer.</p>
+<p>Die Station O ruht am räumlichen Ursprung der Ereignisse 0, 10 und R. Eine zweite Station X ruht im selben System. Pro Station ziehen wir die Ankunft des Pulses aus Ereignis 0 ab. Der Zeitnullpunkt jeder Uhr bleibt frei. Die Taktraten müssen bekannt und vergleichbar sein. Die Ausbreitung erfolgt direkt mit Lichtgeschwindigkeit eins.</p>
+<table><thead><tr><th>Station</th><th>Puls aus</th><th>Anzeige</th><th>Seit Startpuls</th></tr></thead><tbody>
+<tr><td>O</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>O</td><td>10</td><td>1 024</td><td>1 024</td></tr>
+<tr><td>O</td><td>22</td><td>717</td><td>717</td></tr>
+<tr><td>O</td><td>27</td><td>1 338</td><td>1 338</td></tr>
+<tr><td>O</td><td>28</td><td>1 362</td><td>1 362</td></tr>
+<tr><td>O</td><td>26</td><td>1 482</td><td>1 482</td></tr>
+<tr><td>+x</td><td>0</td><td>1 024</td><td>0</td></tr>
+<tr><td>+x</td><td>22</td><td>1 330</td><td>306</td></tr>
+</tbody></table>
+<p>Fünf Messanzeigen zu 22, 27, 28 und 26 ergänzen die drei Referenzanzeigen. Eine Differenz zweier ganzer Anzeigen ist bei Rundung um je einen halben Takt höchstens einen Takt unsicher. Weil 28 vor R liegt und 26 mit R unvergleichbar ist, liegt R auf der zentralen Uhr nach der Ankunft von 28 und vor der Ankunft von 26. Die genaue Endzeit von R wird nicht eingesetzt.</p>
+<div class="formula">Dauer über die Sonde ≤ √(718 · 307) + √((121 + 25/(1−u)²) · (1 483−307))</div>
+<p>Der native Anteil u ist die Eigenzeit von 22 bis 27 geteilt durch die Eigenzeit von 22 bis 28. Seine grösste obere Grenze liegt unter 0,331343. Damit bleibt die gesamte Dauer bis R unter 925,624 Takten. Selbst <strong>u ≤ 57,66 %</strong> würde unter denselben Voraussetzungen noch nicht ausreichen, um den Träger einzuholen. Das ist eine notwendige Schranke. Oberhalb davon ist keine Bahn nachgewiesen.</p>
+<details><summary>Herleitung aus den Lichtlaufzeiten</summary>
+<p>Für ein Ereignis mit Zeit t und Abstand r von O setzen wir a = t + r und v = t − r. a ist die zentrale Ankunftszeit. Beide Grössen wachsen auf zeitartigen Wegen. Für jeden Abschnitt ist dessen Eigenzeit S höchstens die gerade Eigenzeit. Wegen |Δr| ≤ ‖Δx‖ folgt S² ≤ Δa · Δv.</p>
+<p>Für das erste Wegstück bis 22 gelten a₂₂ ≤ 718 und 0 ≤ v₂₂ ≤ 307. Letzteres folgt aus der umgekehrten Dreiecksungleichung. Hat die zweite Station den Ort X, ist t₂₂ + ‖x₂₂−X‖ − ‖X‖ mindestens t₂₂ − ‖x₂₂‖. Der erste Abschnitt dauert also höchstens √(718 v₂₂).</p>
+<p>Die Eigenzeit von 22 bis 28 beträgt per Definition S₂₇→₂₈/(1−u). Das letzte Stück von 28 nach R hat die separate Dauer S₂₈→R. Es gelten Δa₂₇→₂₈ ≤ 25, Δa₂₈→R ≤ 121 und v<sub>R</sub> = t<sub>R</sub> ≤ 1 483. Mit Cauchy-Schwarz und v₂₇ ≥ v₂₂ folgt</p>
+<div class="formula">S₂₂→₂₈ + S₂₈→R ≤ √(K · (1 483 − v₂₂)),<br>K = 121 + 25/(1−u)².</div>
+<p>Die Summe beider Wurzeln hat ihr freies Maximum bei v = 718 · 1 483/(718 + K). Für die geprüften u liegt dieses über 307. Daher ist 307 einzusetzen. Die Rechnung verwendet weder eine Geschwindigkeit der Sonde noch eine Obergrenze für ihre Beschleunigung.</p>
+<p>Eine Gegenrechnung nutzt für alle v die Ungleichung 2√(Av) ≤ A/b + bv für b &gt; 0. Für die beiden Wurzeln wählen wir b = 1,529 und b = 0,388. Die resultierende Gerade wächst in v. Ihr Wert bei 307 liegt selbst für u = 0,331343 unter 925,624. Zusätzlich wurden alle 256 Ecken der acht Rundungsintervalle geprüft.</p>
+</details>
+<h3>Was ändert die Wahl der zweiten Station?</h3>
+<div class="scroll"><table><thead><tr><th>Zusatzstation</th><th>Abstand der Anzeigen</th><th>Dauer bis R, maximal</th><th>Optimaler Sondenweg</th></tr></thead><tbody><tr><td>+x</td><td>306</td><td>925,624</td><td>ausgeschlossen</td></tr><tr><td>−x</td><td>670</td><td>1073,122</td><td>offen</td></tr><tr><td>+y</td><td>549</td><td>1034,690</td><td>offen</td></tr><tr><td>−y</td><td>456</td><td>998,870</td><td>ausgeschlossen</td></tr><tr><td>+z</td><td>639</td><td>1064,066</td><td>offen</td></tr><tr><td>−z</td><td>348</td><td>948,491</td><td>ausgeschlossen</td></tr></tbody></table></div>
+<p class="sub">Die zentrale Station bleibt gleich. Jede Zeile kombiniert sie mit genau einer weiteren Station. Ein offenes Ergebnis bedeutet, dass diese Schranke alleine nicht entscheidet. Die Messungen stammen aus derselben Simulation.</p>
+<div class="trial"><h3>Grenzen selbst prüfen</h3>
+<p class="sub">Wähle die zweite Station. Der Fehler je Differenz enthält die Rundung. Die Rechnung zeigt die konservative Grenze für den eingegebenen Anteil.</p>
+<div class="pickers"><button>+x</button><button>−x</button><button>+y</button><button>−y</button><button>+z</button><button>−z</button></div>
+<div class="fields"><label>Anteil u in %<input id="u" value="33,1343" inputmode="decimal"></label><label>Fehler in Takten<input id="err" value="1" inputmode="numeric"></label></div>
+<output id="answer" aria-live="polite">Höchstens 925,624 Takte. Der Träger erreicht mindestens 1 023 Takte.</output>
+<noscript><p>Für die Eingabefelder ist JavaScript erforderlich.</p></noscript></div>
+<p>Für O und +x bleibt der Ausschluss aller 16 Fälle bis zu einer gemeinsamen Unsicherheit von 17 Takten je Differenz bestehen. Bei 18 Takten sind zwei Fälle offen. Diese Empfindlichkeitsrechnung belegt keine reale Messgenauigkeit.</p>
+</section>
+<section id="uhr"><div class="label">03 &nbsp; / &nbsp; Unabhängigkeit der Trägeruhr</div>
+<h2>Eine zusätzliche Anzeige bei Ereignis 7 würde entscheiden</h2>
+<p>Die alte Trägeruhr protokolliert 0, 12 und 10. Der spätere Versuch ergänzt 2 und 4. Für Ereignis 7 fehlt in diesen Reihen eine unabhängige Anzeige. Die Hauptkarte ergibt dort rechnerisch rund 821 Takte.</p>
+<p>Wir lassen alle Punkte ausser 7, 8 und 9 unverändert. Diese drei verschieben wir auf der ruhenden Trägerbahn so, dass die geometrische Zeit zwischen 7 und R mit der nativen Rohuhr y affin zusammenhängt. Für i = 7, 8, 9 gilt dann</p>
+<div class="formula">tᵢ = t₁₀ − (t<sub>R</sub> − t₁₀) (y₁₀ − yᵢ) / (y<sub>R</sub> − y₁₀).</div>
+<p>Die 16 Alternativen ergeben für 7 Zeiten zwischen 901,92 und 927,37 Takten. In jeder Alternative bleiben alle 528 Paarbeziehungen und die verwendeten Lichtanzeigen erhalten. Auch die diskreten Gleichungen sehen dieselben Ereignisbeziehungen, Uhren und Gewichte. Die Regel, R genau zwei frühere Abschnittsdauern nach 10 zu setzen, wird bei dieser Gegenprobe freigegeben. Sie wäre selbst eine zusätzliche Zeitvorgabe.</p>
+<div class="note"><strong>Konkrete Messschwelle.</strong> Wenn die Anzeige bei 7 seit dem Start höchstens 883 Takte beträgt und der Fehler dieser Differenz höchstens einen Takt, scheidet eine affine Rohuhr von 7 bis R in allen 16 Fällen aus. Die Messung fehlt bislang.</div>
+<details><summary>Weshalb die Schwelle auch bei unbekannter Zeit von R gilt</summary>
+<p>Die native Obergrenze für ρ = (y₁₀−y₇)/(y<sub>R</sub>−y₇) liegt unter 0,231427. Bei affiner Zeit ergeben t₁₀ ≥ 1 023 und t<sub>R</sub> ≤ 1 483 mindestens (1 023 − 1 483ρ)/(1−ρ) Takte für t₇. Die schwächste Schranke liegt über 884,48. Eine Anzeige von 883 mit einem Takt Unsicherheit erreicht höchstens 884. Eine höhere Anzeige beweist die affine Zuordnung nicht.</p>
+<p>Die Hauptkarte würde bei einer gerundeten Anzeige von 821 und einem Takt Unsicherheit bereits ρ ≥ 201/661 ergeben. Die alternative Karte legt die Rohuhr nur lokal an 7, 8, 9, 10 und R an. Sie kalibriert die früheren Links nicht mit.</p>
+</details>
+</section>
+<section id="freiheit"><div class="label">04 &nbsp; / &nbsp; Gegenproben</div>
+<h2>Wie viel Freiheit bleibt der Sonde?</h2>
+<p><strong>Beliebig grosse integrierte Beschleunigung.</strong> Auf der Hauptkarte liegen die drei Sondenkontakte auf einer zeitartigen Geraden. Im Ruhesystem dieser Geraden lässt sich jede kürzere vorgegebene Eigenzeit S für die feste Koordinatendauer H durch eine Hin- und Rückbewegung realisieren. Die Rapidität verläuft in vier gleich langen Eigenzeitstücken linear über 0, z, 0, −z, 0. Dabei gilt H/S = sinh(z)/z.</p>
+<p>Nun wiederholen wir das Profil n-mal in je einem n-tel der Dauer. Die Sonde erreicht dieselben Kontakte zur selben Zeit mit derselben Geschwindigkeit. Die Eigenzeit und alle registrierten Pulse bleiben gleich. Das Integral des Betrags der Eigenbeschleunigung wächst auf jedem Abschnitt wie 4nz. Für N25_light_20 und die Umrechnung 1/128 L je Rohuhreinheit ergeben beide Abschnitte zusammen rund 33,38 bei einer und 3 337,55 bei hundert Wiederholungen.</p>
+<p>Die archivierten Gleichungen enthalten keine Information über diese Zwischenbewegungen. Auch der Wert der Transportwirkung bleibt bei unveränderten Dauern gleich. Damit liefern die geprüften Variablen keine endliche obere Schranke für dieses Integral. Ein zusätzlicher Kraftterm oder eine Regel für die Zwischenbewegung könnte das Ergebnis ändern.</p>
+<h3>Was bei fehlender Eichung schiefgeht</h3>
+<p>Wir setzen auf jedem der 55 Links die Dauer auf (yⱼ−yᵢ)/128 in Einheiten L. Alle Differenzen sind positiv, jede Dauer ist kürzer als die gerade Eigenzeit des Links. Jede einzelne lässt sich durch zeitartige Teilwege verwirklichen. Beim Addieren heben sich alle inneren Uhrwerte auf. <strong>Alle 53 Wege sind dann gleich lang.</strong> Der Sondenweg könnte optimal sein.</p>
+<p>In dieser Gegenprobe vergehen auf dem Träger von 0 bis 10 jedoch nur rund 40 Takte. Eine einzige globale Umrechnung der Rohuhr kann den Fehler nicht korrigieren. Mindestens ein Link pro Fall würde dann länger dauern als seine maximal mögliche Eigenzeit. Das Gegenbeispiel verbindet einzelne zeitartige Linkwege und erlaubt Geschwindigkeitswechsel an Knoten.</p>
+<h3>Ein Modell mit der geeichten Uhr bleibt möglich</h3>
+<p>Auf der festen Hauptkarte setzen wir zunächst alle Linkdauern gleich den geraden Eigenzeiten. Drei Wege über den Träger erreichen gemeinsam das Maximum von rund 2,79096 L. Keiner nutzt die beiden Sondenlinks. Verkürzen wir nur diese auf die zuvor geprüften Eigenzeiten aus den nativen Differenzen, bleiben die drei Maxima erhalten und die Sonde kann ihre Anzeigen realisieren. Sie trägt dabei keinen optimalen Strom über den Link 22 nach 27.</p>
+<p>Eine zusätzliche Kontrolle mit allen Koordinaten begrenzt die Dauer über die Sonde auf weniger als 659,007 Takte. Dazu werden der längste gerade Zuweg bis 22, die gerade Eigenzeit von 27 bis 28 geteilt durch (1−u) und die gerade Eigenzeit von 28 bis R addiert. Diese engere Schranke benötigt die ganze gewählte Karte.</p>
+</section>
+<section id="grenzen"><div class="label">05 &nbsp; / &nbsp; Variation der Linkdauern</div>
+<h2>Wie stark müsste sich das Einheitsmodell ändern?</h2>
+<p>Wir betrachten nun frei wählbare positive Linkdauern. Die einzige Begrenzung ist zunächst ein gemeinsames Band von 1−δ bis 1+δ nach Wahl der Zeiteinheit. Die folgende Rechnung prüft die Wirkung auf der Ordnung. Sie verlangt keine Realisierbarkeit dieser Dauern in der Modellgeometrie.</p>
+<table><thead><tr><th>Bedingung für optimalen Strom über 22 und 27</th><th>Kleinstes nötiges δ je Fall</th></tr></thead><tbody>
+<tr><td>Ohne Uhrvorgabe</td><td>44,44… %</td></tr>
+<tr><td>Nativer Sondenanteil u</td><td>48,60–49,90 %</td></tr>
+<tr><td>Zusätzlich Trägeranteil ρ = 1/3</td><td>60,05–62,01 %</td></tr>
+<tr><td>Stattdessen ρ der nativen Rohuhr</td><td>71,23–73,85 %</td></tr>
+</tbody></table>
+<p>Das sind scharfe Grenzen für dieses freie Dauerproblem. Jede Zeile mit Uhrdaten erlaubt eigene Linkdauern pro Fall. Im letzten Fall wird nur der native Trägeranteil gefordert. Eine globale affine Umrechnung aller Uhren ist eine stärkere Bedingung.</p>
+<details><summary>Untere Schranken und Konstruktionen bei Gleichheit</summary>
+<p>Normiere die kürzeste Dauer auf 1 und setze M = (1+δ)/(1−δ), x = u/(1−u). Ein Sondenweg besteht aus zwei Links bis 22 und je einem nach 27, 28 und R. Ohne Uhrvorgabe erfordern 13 konkurrierende Links mindestens 5M ≥ 13. Ein Weg über 17 und 22 mit seinen fünf Dauern gleich 13/5 und allen anderen gleich 1 erreicht die Grenze.</p>
+<p>Bei vorgegebenem u darf der erste Sondenlink höchstens xM dauern. Dann ist M ≥ 13/(4+x). Setze auf dem Weg (0, 17, 22, 27, 28, R) die Dauern (M, M, xM, M, M) und sonst 1. Der Weg und die Trägerwege sind optimal. Am Minimum erzwingen die 13 Links des Trägers jeweils die Dauer 1.</p>
+<p>Bei vorgegebenem Trägeranteil ρ verwenden wir die dualen Uhrwerte θ. Für jeden Link gilt θⱼ−θᵢ ≥ Dauer, auf belegten Links gilt Gleichheit. Der direkte Link von 22 nach 7 verlangt mindestens 1, die drei Links von 7 nach 10 mindestens 3. Also muss θ<sub>R</sub>−θ₂₂ ≥ 1 + 3/ρ gelten. Auf dem belegten Sondenweg ist diese Differenz höchstens (2+x)M. Daraus folgt M ≥ (1 + 3/ρ)/(2+x).</p>
+<p>Für beide getesteten Vorgaben von ρ erreichen wir Gleichheit mit den fünf Dauern (7/2, 7/2, xM, M, M). Auf den Verbindungen von 10 über einen der drei Hilfspunkte nach R erhält jeder der jeweils zwei Links die Dauer 3(1/ρ−1)/2. Alle übrigen dauern 1. Der Prüfer vergleicht alle 53 Wege und kontrolliert unabhängig den optimalen Fluss mit je halber Masse auf Sonden- und Trägerweg.</p>
+<p>Die Eckwerte genügen für die ganzen Eingangsintervalle. Im freien Fall gilt xM = 13−4M. Im gebundenen Fall ist xM = 1+3/ρ−2M. Bei festem ρ sind alle Wegdifferenzen affin in M, an beiden Enden des x-Intervalls wiederum affin in 1/ρ. Somit gelten die linearen Ungleichungen auch im Inneren.</p>
+</details>
+</section>
+<section id="daten"><div class="label">06 &nbsp; / &nbsp; Prüfprotokoll</div>
+<h2>Alle 16 N25-Fälle</h2>
+<div class="scroll"><table class="resulttable"><thead><tr><th>Fall</th><th>u bis<br>%</th><th>Sondenweg bis<br>Takte</th><th>δ frei ab<br>%</th><th>δ bei ⅓ ab<br>%</th><th>Alternative 7 ab<br>Takte</th></tr></thead><tbody><tr><td>light 27</td><td>31,112</td><td>921,434</td><td>48,983</td><td>60,621</td><td>920,03</td></tr><tr><td>light 26</td><td>31,125</td><td>921,460</td><td>48,980</td><td>60,618</td><td>920,08</td></tr><tr><td>light 25</td><td>31,151</td><td>921,511</td><td>48,976</td><td>60,611</td><td>920,17</td></tr><tr><td>light 24</td><td>31,203</td><td>921,614</td><td>48,966</td><td>60,597</td><td>920,35</td></tr><tr><td>light 23</td><td>31,307</td><td>921,823</td><td>48,948</td><td>60,568</td><td>920,71</td></tr><tr><td>light 22</td><td>31,520</td><td>922,253</td><td>48,909</td><td>60,510</td><td>921,46</td></tr><tr><td>light 21</td><td>31,974</td><td>923,178</td><td>48,826</td><td>60,384</td><td>923,07</td></tr><tr><td>light 20</td><td>33,135</td><td>925,624</td><td>48,609</td><td>60,057</td><td>927,36</td></tr><tr><td>heavy 27</td><td>25,678</td><td>911,673</td><td>49,894</td><td>62,002</td><td>901,92</td></tr><tr><td>heavy 26</td><td>25,679</td><td>911,674</td><td>49,894</td><td>62,002</td><td>901,92</td></tr><tr><td>heavy 25</td><td>25,681</td><td>911,676</td><td>49,894</td><td>62,001</td><td>901,93</td></tr><tr><td>heavy 24</td><td>25,684</td><td>911,681</td><td>49,894</td><td>62,001</td><td>901,94</td></tr><tr><td>heavy 23</td><td>25,690</td><td>911,691</td><td>49,893</td><td>61,999</td><td>901,95</td></tr><tr><td>heavy 22</td><td>25,702</td><td>911,711</td><td>49,891</td><td>61,996</td><td>901,98</td></tr><tr><td>heavy 21</td><td>25,726</td><td>911,750</td><td>49,887</td><td>61,991</td><td>902,04</td></tr><tr><td>heavy 20</td><td>25,774</td><td>911,828</td><td>49,879</td><td>61,979</td><td>902,17</td></tr></tbody></table></div>
+<p class="sub">„Frei“ lässt die Trägerquote offen und verlangt den nativen Sondenanteil. Untergrenzen sind abgerundet, Obergrenzen aufgerundet. Die letzte Spalte verwendet die verschobenen Ereignisse bei festem t<sub>R</sub>. Die erste Lichtschranke verwendet O und +x.</p>
+<h3>Herkunft und Reproduktion</h3>
+<p>Die Analyse verwendet das unveränderte <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/493">Paket aus PR #493</a>, die darin enthaltenen <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/490">simulierten Lichtsignale</a> und den früheren Kandidaten für positiven Weltlinientransport. Die frühere Laborzuordnung betraf nur N25_light_20. Die Hauptkarte wird auf die weiteren 15 Zustandsintervalle übertragen. Der Empfang R wurde nachträglich ergänzt. Die sechs Zusatzstationen und vier Auflösungen dienen als Kontrollen auf denselben Daten.</p>
+<p>Im entpackten Ordner genügt <code>python3 -B verify.py</code> mit Python ab 3.10. Der Prüfer kontrolliert die eingebetteten Quellen, die Ordnung, alle Weglängen, die Eckfälle der Zeitintervalle und die Gegenbeispiele. Er berechnet fünf JSON-Dateien neu und vergleicht sie byteweise. Der separate Lichttest liest mit <code>python3 -B empfang.py &lt; Beispiel.json</code> nur Empfangsdaten und verwendet die nach oben gerundete native Grenze.</p>
+<div class="note warning"><strong>Entscheidender offener Schritt.</strong> Unabhängig klären, ob der gemessene Träger und die Materie in der Wirkung dieselbe Zeit verwenden und ob die Sonde überhaupt Materiestrom tragen soll. Eine gesonderte Ablesung bei 7 muss vor Kenntnis der Auswertung festgelegt werden. P3 bleibt auf HOLD. Acht Pilotradien und 60 Prüfpunkte bleiben NOT_RUN.</div>
+</section>
+</main>
+<footer>X6 Spectral Astrolabium · CST-DUST · N25 · 11. Dezember 2026<br>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/491">Bewegung der Sonde</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/492">Trägeruhr</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/493">Empfang und Fortsetzung</a></footer>
+<script>
+(function(){
+ const values=[306, 670, 549, 456, 639, 348],buttons=Array.from(document.querySelectorAll('.pickers button'));
+ const u=document.getElementById('u'),err=document.getElementById('err'),out=document.getElementById('answer');
+ let i=0;
+ function compute(){
+  buttons.forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));
+  let val=u.value.trim().replace(',','.'),hd=err.value.trim();
+  let p=Number(val)/100,h=Number(hd);
+  if(!/^[0-9]{1,2}([.][0-9]{1,6})?$/.test(val)||!/^\d+$/.test(hd)||!(p>0&&p<1&&h>=1&&h<=100)){
+   out.textContent='Anteil zwischen 0 und 100 % und einen ganzen Fehlerwert von 1 bis 100 eingeben.';return
+  }
+  const A=717+h,T=1482+h,K=120+h+(24+h)/((1-p)*(1-p)),v=Math.min(values[i]+h,A*T/(A+K)),C=1024-h;
+  const M=Math.ceil((Math.sqrt(A*v)+Math.sqrt(K*(T-v)))*1000)/1000;
+  out.textContent='Sondenweg höchstens '+M.toFixed(3).replace('.',',')+' Takte. Träger mindestens '+C+' Takte. '+(M<C?'Der Sondenweg scheidet als Optimum aus.':'Diese Schranke lässt den Fall offen.');
+ }
+ buttons.forEach((el,k)=>el.addEventListener('click',()=>{i=k;compute()}));
+ for(const input of [u,err])input.addEventListener('input',compute);
+ compute();
+})();
+</script>
+</body></html>

@@ -1,0 +1,3 @@
+# Nachprüfung der Gewichtsskala
+
+Diese Folgeprüfung wurde nach der ersten Kreuzkontrolle angesetzt. Vor der neuen Zielrechnung wird s=1/4 als geometrische Mitte zwischen 1 und 1/16 gewählt. Alle acht schweren Randuhren und die vier frühen Randgewichte bleiben erhalten. Die vier späten Randgewichte werden gleichzeitig mit s multipliziert. G2 soll aus nur einer schweren N23-Referenz und den Strömen mit frühem Ziel vorhergesagt werden. Verwendet werden die nominellen Linkparameter. Die Vorhersage wird vor dem Start des neuen Gleichungslaufs gespeichert. Für die numerische Gegenrechnung ist die gesamte einschliessende Differenz kleiner als 1e-7 in rohen Einheiten gefordert. Die Lage eventueller weiterer Lösungszweige ist nicht Teil des Vertrags.

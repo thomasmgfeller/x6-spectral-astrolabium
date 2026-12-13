@@ -1,0 +1,5 @@
+# Zusatztest zu einem Empfänger mit Ausgangsstrom
+
+Nach dem N25-Ausschluss wird die Rolle der Terminalbedingung isoliert. Für genau die ursprünglichen vier schweren und drei leichten Fälle im Uhrenradius 1/1024 bleibt die gesamte Vergangenheit von a, b, 19 und 21 erhalten. Alle weiteren neuen Ereignisse liegen nach b. Zuerst die Dichtezeile von b um ihre stationäre Uhr quadratisch ergänzen. Eine verbleibende Schranke für den nötigen Ausgangsstrom pro positivem Gewicht an b angeben. Eine allein aus Dichtezeilen folgende Unverträglichkeit gilt auch ohne terminale Uhrbilanz.
+
+Als endliche Probe genau einen positiven, frei variierten und nun terminalen Nachfolger c von b hinzufügen. Jede mit der alten Ordnung verträgliche zusätzliche alte Vergangenheit von c zulassen. Für alle betreffenden Idealwahlen zuerst die kausal möglichen Dichtewurzeln von a und b einschliessen, danach D_c und G_c prüfen. Fälle ohne exakten Ausschluss verbleiben offen. Untersucht werden die sieben Ursprungskandidaten bei 1/1024; diese Erweiterung ist keine Enumeration aller N26-Ordnungen.

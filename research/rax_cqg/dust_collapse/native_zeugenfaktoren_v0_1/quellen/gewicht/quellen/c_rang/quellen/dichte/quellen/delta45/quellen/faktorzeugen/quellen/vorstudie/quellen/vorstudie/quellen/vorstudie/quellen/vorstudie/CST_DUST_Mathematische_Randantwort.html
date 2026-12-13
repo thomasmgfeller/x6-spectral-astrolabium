@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mathematische Randantwort in 32 stationären CST-DUST-Archivfällen: 1280 rationale Antwortintervalle, 24 Rang-vier-Zertifikate und acht offene Fälle.">
+<meta name="source-readme-sha256" content="c425b47901fb18b0325c50b674e0fdf613e49b1e6b9cf3299ecf15423c14bddf">
+<title>CST-DUST: Mathematische Randantwort</title><style>
+:root { color-scheme: light; --ink:#193138; --muted:#52666c; --line:#d9e2e4;
+  --paper:#fff; --wash:#f1f5f5; --teal:#176d73; --navy:#173b45; --amber:#946218;
+  --red:#8e353b; --green:#276845; }
+* { box-sizing:border-box; }
+html { scroll-behavior:auto; }
+body { margin:0; background:var(--wash); color:var(--ink);
+  font:18px/1.68 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  text-rendering:optimizeLegibility; }
+.page { max-width:1120px; margin:0 auto; padding:28px 36px 44px; }
+.skip { position:absolute; left:12px; top:-100px; padding:8px 14px; background:#fff;
+  border:2px solid var(--teal); z-index:10; }
+.skip:focus { top:12px; }
+a { color:#095c76; text-decoration-thickness:1px; text-underline-offset:3px;
+  overflow-wrap:anywhere; }
+a:focus-visible { outline:3px solid #d19a31; outline-offset:4px; border-radius:2px; }
+.masthead { background:var(--navy); color:#fff; border-radius:18px 18px 0 0;
+  padding:34px 38px 28px; }
+.eyebrow { margin:0 0 12px; font-size:13px; font-weight:700; letter-spacing:.12em;
+  text-transform:uppercase; color:#b8dbde; }
+h1 { margin:0; font-size:clamp(27px,4.5vw,43px); line-height:1.19; font-weight:720;
+  letter-spacing:-.02em; max-width:24ch; }
+.edition { margin:18px 0 0; color:#d6e4e7; font-size:16px; }
+.status { display:grid; grid-template-columns:1fr 1.65fr .75fr; gap:1px;
+  background:var(--line); border:1px solid var(--line); border-top:0; }
+.status-card { margin:0; min-width:0; background:#fff; padding:17px 20px; }
+.status-label { display:block; color:var(--muted); font-size:13px; font-weight:650;
+  letter-spacing:.015em; margin-bottom:5px; }
+.status-value { display:block; font-weight:760; font-size:20px; line-height:1.3; }
+.pass { color:var(--green); } .excluded { color:var(--red); } .hold { color:var(--amber); }
+.status-code { display:block; margin-top:5px; font:12px/1.5 ui-monospace,SFMono-Regular,
+  Consolas,monospace; overflow-wrap:anywhere; color:var(--muted); }
+.condition { margin:0; padding:17px 25px; background:#fff7e8; border:1px solid var(--line);
+  border-top:0; color:#6f4b15; font-size:16px; line-height:1.6; }
+.contents { margin:0; border:1px solid var(--line); border-top:0;
+  background:#f8fbfb; padding:20px 30px; }
+.contents-title { margin:0 0 8px; font-size:14px; font-weight:750; color:var(--muted); }
+.contents ol { margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr;
+  column-gap:28px; row-gap:5px; list-style:none; }
+.contents a { display:block; padding:4px 0; font-size:15px; line-height:1.5;
+  text-decoration:none; }
+.contents a:hover { text-decoration:underline; }
+main { background:var(--paper); border:1px solid var(--line); border-top:0;
+  border-radius:0 0 18px 18px; padding:24px 38px 34px; }
+article { max-width:88ch; margin:auto; }
+.intro { font-size:19px; }
+.intro p:first-child { margin-top:0; }
+section { min-width:0; margin-top:36px; padding-top:12px; border-top:1px solid var(--line); }
+h2 { font-size:26px; line-height:1.28; margin:9px 0 18px; letter-spacing:-.015em;
+  color:var(--navy); scroll-margin-top:18px; }
+h3 { font-size:21px; line-height:1.35; margin:27px 0 12px; color:var(--navy); }
+p { margin:0 0 18px; overflow-wrap:anywhere; }
+strong { font-weight:720; }
+ul { padding-left:1.35em; margin:0 0 24px; }
+li { margin:8px 0; }
+code { font:0.86em/1.55 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  background:#eff3f4; border-radius:4px; padding:.11em .28em; overflow-wrap:anywhere; }
+pre { background:#18343c; color:#f0f7f8; padding:18px 22px; border-radius:8px;
+  overflow:auto; font-size:16px; margin:23px 0; }
+pre code { background:transparent; padding:0; border:0; color:inherit; white-space:pre; }
+.table-wrap:focus-visible { outline:3px solid #d19a31; outline-offset:4px; }
+.table-wrap { width:100%; margin:25px 0; overflow-x:auto;
+  border:1px solid var(--line); border-radius:9px; }
+table.wide { min-width:860px; }
+table { width:100%; border-collapse:collapse; font-size:15.5px; line-height:1.52; }
+thead { background:#eaf1f2; }
+th { text-align:left; color:var(--navy); font-weight:730; }
+th,td { padding:12px 14px; border-bottom:1px solid var(--line); vertical-align:top;
+  overflow-wrap:anywhere; }
+tbody tr:nth-child(even) { background:#f8fafb; }
+tbody tr:last-child td { border-bottom:0; }
+.right { text-align:right; } .center { text-align:center; }
+.sources li { margin:13px 0; }
+.sources a::after { content:attr(href); display:block; color:var(--muted);
+  font-size:13px; line-height:1.5; font-weight:400; margin:3px 0 8px;
+  overflow-wrap:anywhere; word-break:break-word; }
+.footer { text-align:center; color:var(--muted); font-size:13px; margin:20px 0 0; }
+@media(max-width:760px) {
+  body { font-size:17px; } .page { padding:10px 10px 28px; }
+  .masthead { padding:26px 23px; } main { padding:23px 22px 28px; }
+  .contents { padding:18px 22px; } .contents ol { grid-template-columns:1fr; }
+  .status { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .status-card:last-child { grid-column:1/-1; }
+  .status-card { padding:13px 17px; } .status-value { font-size:18px; }
+  h2 { font-size:24px; } .intro { font-size:18px; }
+  table { font-size:14.5px; min-width:530px; } th,td { padding:10px 11px; }
+}
+@media print {
+  @page { size:A4; margin:17mm 15mm; }
+  body { background:#fff; font-size:10.5pt; line-height:1.5; color:#14272b; }
+  .page { max-width:none; margin:0; padding:0; }
+  .masthead { background:#fff; color:#193138; padding:0 0 14pt; border-radius:0;
+    border-bottom:2pt solid #173b45; }
+  .eyebrow,.edition { color:#52666c; } h1 { font-size:25pt; max-width:none; }
+  .status { margin:10pt 0; } .status-card { padding:9pt; }
+  .status-value { font-size:13pt; } .status-label { font-size:9pt; }
+  .status-code { font-size:8pt; } .contents { display:none; }
+  main { border:0; padding:4pt 0 0; } article { max-width:none; }
+  .intro { font-size:11pt; } section { margin-top:19pt; padding-top:8pt; }
+  h2 { font-size:16pt; break-after:avoid; } h3 { break-after:avoid; }
+  p,li { orphans:3; widows:3; } .table-wrap { overflow:visible; border-radius:0;
+    margin:14pt 0; break-inside:avoid; }
+  table, table.wide { min-width:0; font-size:9pt; line-height:1.4; } th,td { padding:6pt; }
+  thead { display:table-header-group; } tr { break-inside:avoid; }
+  pre { white-space:pre-wrap; background:#eff3f4; color:#193138; font-size:10pt; }
+  .sources a::after { font-size:8pt; } .skip { display:none; }
+}
+
+.status {grid-template-columns:1fr 1.35fr .85fr;}
+@media(max-width:760px) {
+  .status {grid-template-columns:1fr;}
+  .status-card:last-child {grid-column:auto;}
+}
+</style></head>
+<body><a class="skip" href="#bericht">Zum vollständigen Bericht</a><div class="page">
+<header class="masthead"><p class="eyebrow">X6 · CST-DUST · Mathematische Randantwort</p>
+<h1>CST-DUST: Mathematische Randantwort</h1><p class="edition">8. Dezember 2026 · Vollständiger Bericht und exakte Prüfbilanz</p></header>
+<div class="status" role="group" aria-label="Prüfumfang und wissenschaftlicher Status">
+<p class="status-card"><span class="status-label">Geprüfte Archivfälle</span><span class="status-value">32 Fälle</span><span class="status-code">4×10-Block je Fall · 1.280 rationale Antwortintervalle</span></p>
+<p class="status-card"><span class="status-label">Festgelegter Rangtest</span><span class="status-value">24 zertifiziert · 8 offen</span><span class="status-code">32 feste 4×4-Minoren · OPEN ist kein Rangdefekt</span></p>
+<p class="status-card"><span class="status-label">Physikalischer P3-Test</span><span class="status-value hold">HOLD</span><span class="status-code">8 Pilotradien und 60 Prüfpunkte NOT_RUN</span></p></div>
+<p class="condition">Die Ergebnisse betreffen die lokale mathematische Antwort des vollständig stationären Randproblems mit dem ausdrücklich benannten modifizierten Paarkern. Ein Rangbefund erweitert keine einelementigen Parameterbereiche und begründet keine physikalische Präparation oder retardierte Entwicklung.</p>
+<nav class="contents" aria-label="Inhaltsverzeichnis"><p class="contents-title">Inhalt</p><ol><li><a href="#1-ausgangspunkt-frage-und-festgelegter-umfang">1. Ausgangspunkt, Frage und festgelegter Umfang</a></li>
+<li><a href="#2-ergebnisubersicht">2. Ergebnisübersicht</a></li>
+<li><a href="#3-vollstandige-wirkung-und-getrennte-argumentplatze">3. Vollständige Wirkung und getrennte Argumentplätze</a></li>
+<li><a href="#4-richtige-residuenordnung-und-vollstandiger-schur-operator">4. Richtige Residuenordnung und vollständiger Schur-Operator</a></li>
+<li><a href="#5-exakte-strukturkontrollen-und-nativeinheiten">5. Exakte Strukturkontrollen und Nativeinheiten</a></li>
+<li><a href="#6-festes-einschlieungsverfahren">6. Festes Einschließungsverfahren</a></li>
+<li><a href="#7-alle-32-determinantenintervalle">7. Alle 32 Determinantenintervalle</a></li>
+<li><a href="#8-getrennte-gegenprufung-und-fehlerkontrollen">8. Getrennte Gegenprüfung und Fehlerkontrollen</a></li>
+<li><a href="#9-nachtragliche-breitenanalyse-vorhandener-daten">9. Nachträgliche Breitenanalyse vorhandener Daten</a></li>
+<li><a href="#10-mathematische-bedeutung-und-physikalische-grenzen">10. Mathematische Bedeutung und physikalische Grenzen</a></li>
+<li><a href="#11-nachster-begrenzter-vertrag-fester-p4-test">11. Nächster begrenzter Vertrag: fester P4-Test</a></li>
+<li><a href="#12-reproduktion-und-auslieferungsnachweis">12. Reproduktion und Auslieferungsnachweis</a></li></ol></nav>
+<main id="bericht"><article><div class="intro">
+<p><strong>Der vereinbarte Randantwortauftrag ist ausgeführt. In 24 der 32 benannten Archivfälle ist der festgelegte gemischte Antwortblock uniform von Rang vier. Acht Fälle bleiben mit dem vorab festgelegten Determinantentest OPEN.</strong> Die zertifizierten Fälle liegen in allen vier Archivfamilien bei <code>m=22,...,27</code>; die offenen Fälle bei <code>m=20,21</code>. Ein offenes Intervall beweist keinen Rangdefekt und keinen singulären Parameterpunkt.</p>
+<p>Die Rechnung bestimmt die lokale mathematische Reaktion der vier frühen Uhrkovektoren auf zehn spätere und terminale Randargumente. Sie umfasst <strong>1.280 rationale Antwortintervalle</strong>, <strong>32 feste 4×4-Minoren</strong> und genau <strong>neun Neumann-Terme je Fall</strong>. Alle Ergebnisse stimmen zwischen zwei getrennten Intervallimplementierungen exakt überein. Die ursprünglichen 32 Vollzertifikate und 160 bereits vorhandenen Bildschnitte werden reproduziert; <strong>kein neuer Bildschnitt und kein neuer Parameterpunkt</strong> kommt hinzu.</p>
+<p>Das Resultat betrifft die formale lokale Fortsetzung eines stationären Randwertproblems. <strong>P3 bleibt HOLD; acht Pilotradien und 60 Prüfpunkte bleiben NOT_RUN.</strong> Der nächste begrenzte Normtest auf den acht vorhandenen offenen Blöcken ist vorbereitet und <strong>NEXT_CONTRACT_NOT_RUN</strong>.</p>
+</div>
+<section aria-labelledby="1-ausgangspunkt-frage-und-festgelegter-umfang">
+<h2 id="1-ausgangspunkt-frage-und-festgelegter-umfang">1. Ausgangspunkt, Frage und festgelegter Umfang</h2>
+<p>Ausgangspunkt ist <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/465">PR #465</a>, Merge-Commit <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/c33e9d85711ee13654dcc49cbf4957b2d3f1df43">c33e9d85711ee13654dcc49cbf4957b2d3f1df43</a>. Seine vollständige Studie mit <strong>102 Dateien</strong> liegt als unveränderte <a href="quellen/vorstudie/README.md">Vorstudie</a> unter <code>quellen/vorstudie/</code>. Der vorherige <a href="quellen/vorstudie/Anschlussvertrag.md">Anschlussvertrag</a>, das <a href="Quellen.json">Quellenregister</a>, der <a href="Pruefplan.md">interne Prüfplan</a> und die <a href="Implementationsfestlegung.md">feste Arithmetikergänzung</a> bestimmen den Lauf. Plan und Ergänzung wurden vor der neuen numerischen Auswertung gehasht; dies ist eine interne Festlegung, keine externe oder blinde Präregistrierung.</p>
+<p>Die Vorstudie verglich Werte früher Randkovektoren. Jetzt wird deren <strong>Ableitung nach den gehaltenen Randargumenten</strong> untersucht: Welche frühen Uhrreaktionen können auf voneinander unabhängige Änderungen späterer Randargumente reagieren? Der untersuchte Operator ist eine zweite Ableitung der stationären Wirkung.</p>
+<p>Untersucht werden ausschließlich N25/N26, heavy/light und die acht diskreten Gewichte <code>W=2^(−m)</code>, <code>m=20,...,27</code>, unter <code>archived_pairs</code>. Für jedes gehaltene Parameter-Tupel der jeweiligen ursprünglichen Box wird die bereits zertifizierte vollständige freie stationäre Lösung verwendet. Die Begriffe heavy und light bleiben Archivbezeichnungen. Eine neue physikalische Masseneichung, andere Ordnungen, Zwischengewichte oder ein kontinuierlicher Grenzübergang gehören nicht zu dieser Aussage.</p>
+</section>
+<section aria-labelledby="2-ergebnisubersicht">
+<h2 id="2-ergebnisubersicht">2. Ergebnisübersicht</h2>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 2. Ergebnisübersicht"><table><thead><tr>
+<th scope="col">Gegenstand</th>
+<th scope="col">Ergebnis</th>
+</tr></thead><tbody>
+<tr>
+<td>Ursprüngliche vollständige Zertifikate</td>
+<td>32 von 32 reproduziert</td>
+</tr>
+<tr>
+<td>Bereits vorhandene Bildschnitte</td>
+<td>160 reproduziert, 0 neue</td>
+</tr>
+<tr>
+<td>Mathematischer Zielblock</td>
+<td>4×10, auf 32 Fällen</td>
+</tr>
+<tr>
+<td>Antwortkomponenten</td>
+<td>1.280 rationale Intervalle</td>
+</tr>
+<tr>
+<td>Festgelegte Minoren</td>
+<td>32, jeweils dieselben vier Uhrspalten</td>
+</tr>
+<tr>
+<td>Rangentscheidung</td>
+<td>24 UNIFORM_RANK_FOUR, 8 OPEN</td>
+</tr>
+<tr>
+<td>Vorzeichen der zertifizierten Minoren</td>
+<td>12 negativ, 12 positiv</td>
+</tr>
+<tr>
+<td>Numerische Übereinstimmung</td>
+<td>Alle 1.280 Antwortintervalle und 32 Determinanten exakt gleich</td>
+</tr>
+<tr>
+<td>Neumann-Auswertung</td>
+<td>Neun Terme, Originalnorm, Originalradien</td>
+</tr>
+<tr>
+<td>Interne Rundung</td>
+<td>Festes auswärts gerichtetes Gitter 2^(−256)</td>
+</tr>
+</tbody></table></div>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 2. Ergebnisübersicht"><table><thead><tr>
+<th scope="col">Ordnung</th>
+<th scope="col">Archivfamilie</th>
+<th scope="col">m=20,21</th>
+<th scope="col">m=22,...,27</th>
+<th scope="col">Zertifiziertes Vorzeichen</th>
+</tr></thead><tbody>
+<tr>
+<td>N25</td>
+<td>heavy</td>
+<td>2 OPEN</td>
+<td>6 Rang-vier-Zertifikate</td>
+<td>Negativ</td>
+</tr>
+<tr>
+<td>N25</td>
+<td>light</td>
+<td>2 OPEN</td>
+<td>6 Rang-vier-Zertifikate</td>
+<td>Positiv</td>
+</tr>
+<tr>
+<td>N26</td>
+<td>heavy</td>
+<td>2 OPEN</td>
+<td>6 Rang-vier-Zertifikate</td>
+<td>Negativ</td>
+</tr>
+<tr>
+<td>N26</td>
+<td>light</td>
+<td>2 OPEN</td>
+<td>6 Rang-vier-Zertifikate</td>
+<td>Positiv</td>
+</tr>
+</tbody></table></div>
+<p>Alle 32 inneren Lösungen bleiben durch die ursprünglichen vollständigen Existenz- und Eindeutigkeitszertifikate abgesichert. <strong>OPEN betrifft ausschließlich den hier geprüften gemischten Randantwortminor.</strong> Die Verteilung der Zertifikate über acht diskrete Gewichte begründet weder eine physikalische Schwelle noch eine Aussage über ungeprüfte Zwischenwerte.</p>
+</section>
+<section aria-labelledby="3-vollstandige-wirkung-und-getrennte-argumentplatze">
+<h2 id="3-vollstandige-wirkung-und-getrennte-argumentplatze">3. Vollständige Wirkung und getrennte Argumentplätze</h2>
+<p>Die vollständige skalierte Wirkung lautet</p>
+<pre><code class="language-text">Q(y,w) = −38 S(s y,w)
+       = 19 Σ_j w_j + Σ_(i≺j) κ_ij w_j (y_j−y_i)²,
+s² = 2/(19a),   s&gt;0,   a&gt;0.</code></pre>
+<p>Die sechs alten Änderungen von <code>archived_pairs</code> gegenüber dem geometrischen BD-Kern bleiben Modellannahmen. Die früher ausgeschlossenen 32 reinen BD-Archivboxen werden durch diese Rechnung nicht ersetzt oder umgedeutet.</p>
+<p>Die freien Koordinaten stehen in der ursprünglichen Reihenfolge: zuerst sämtliche freien Uhren, dann sämtliche freien Gewichte. Bei N25 sind dies 16 Uhren und zwölf Gewichte, bei N26 17 Uhren und 13 Gewichte. Die Gewichte <code>w15,w17,w20,w22</code> bleiben feste Nullstratumdaten; ihre Uhren bleiben frei. Daneben werden genau 18 Randargumente getrennt geführt:</p>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 3. Vollständige Wirkung und getrennte Argumentplätze"><table><thead><tr>
+<th scope="col">Rolle</th>
+<th scope="col">Argumente</th>
+<th scope="col" class="right">Anzahl</th>
+</tr></thead><tbody>
+<tr>
+<td>Frühe Uhren</td>
+<td>y0,y1,y2,y3</td>
+<td class="right">4</td>
+</tr>
+<tr>
+<td>Frühe Gewichte</td>
+<td>w0,w1,w2,w3</td>
+<td class="right">4</td>
+</tr>
+<tr>
+<td>Späte Uhren</td>
+<td>y7,y8,y9,y10</td>
+<td class="right">4</td>
+</tr>
+<tr>
+<td>Späte Gewichte</td>
+<td>w7,w8,w9,w10</td>
+<td class="right">4</td>
+</tr>
+<tr>
+<td>Terminal</td>
+<td>τ,W</td>
+<td class="right">2</td>
+</tr>
+</tbody></table></div>
+<p><code>τ</code> und <code>y7</code> werden unabhängig differenziert. Ihre gemeinsamen Archivwerte 2 identifizieren die Argumentplätze nicht. Die tatsächlichen neuen N26-Ereignisse bleiben ebenfalls getrennte Variablen. Gehaltene Reaktionen werden nicht als zusätzliche freie Nullgleichungen eingeführt.</p>
+</section>
+<section aria-labelledby="4-richtige-residuenordnung-und-vollstandiger-schur-operator">
+<h2 id="4-richtige-residuenordnung-und-vollstandiger-schur-operator">4. Richtige Residuenordnung und vollständiger Schur-Operator</h2>
+<p>Mit k freien Uhren und m freien Gewichten lauten die ursprünglichen Residuen und die genaue Zeilenabbildung</p>
+<pre><code class="language-text">z = (y_frei,w_frei),
+F = (Q_w,−Q_y/2) = L grad_z Q,
+L = [[0_(m×k), I_m], [−I_k/2, 0_(k×m)]],
+J = L H_zz,     H_zz^(-1) = J^(-1) L.</code></pre>
+<p>Der ursprüngliche Residuen-Jacobian J darf deshalb nicht mit dem symmetrischen Hesse-Block H_zz gleichgesetzt werden. Die <a href="audit_theorie/HERLEITUNG.md">Theorieherleitung</a> und das <a href="audit_theorie/Theorieregister.json">Theorieregister</a> prüfen alle Faktoren, Zeilen- und Variablenpermutationen sowie die tatsächlichen ungleichen Blockgrößen. Sie vergleichen 4.420 vollständige Hessianeinträge mit einer direkten Paarzusammenstellung, 1.684 Einträge von <code>J=L H_zz</code> und 1.044 Einträge der entsprechenden Randableitung <code>F_b=L H_zb</code>.</p>
+<p>Die ursprünglich zertifizierte Kontraktionsnorm sichert die Invertierbarkeit von J und damit von H_zz. Der Satz über implizite Funktionen liefert an der stationären Lösung einen lokalen glatten Zweig <code>z_star(b)</code>. Vollständige freie Stationarität und Hüllensatz ergeben</p>
+<pre><code class="language-text">dz_star/db = −H_zz^(-1) H_zb,
+p_b = −d_b S_on = (∂_b Q)/38,
+R = dp_b/db = [H_bb − H_bz H_zz^(-1) H_zb]/38.</code></pre>
+<p>Die komplette ursprüngliche Wirkung, einschließlich rein gehaltener Paarbeiträge, geht in diese Blöcke ein. Die Matrixformel wird zusätzlich durch exakte abstrakte Schur-Identitäten überprüft. Die Einschließung der Blöcke auf ganzen Boxen enthält insbesondere ihre Werte an den vollständig stationären Lösungen.</p>
+</section>
+<section aria-labelledby="5-exakte-strukturkontrollen-und-nativeinheiten">
+<h2 id="5-exakte-strukturkontrollen-und-nativeinheiten">5. Exakte Strukturkontrollen und Nativeinheiten</h2>
+<p><strong>R ist symmetrisch.</strong> Die vollständigen Hesse-Blöcke sind symmetrisch angeordnet, und der inverse reguläre Innenblock erhält diese Eigenschaft im Schur-Komplement. Ferner besitzt R die gemeinsame Uhrverschiebung als Nullrichtung: Einsen an allen neun gehaltenen Uhrplätzen einschließlich τ, Nullen an allen Gewichtplätzen. Der Prüfer bestätigt dazu die tatsächlichen Identitäten</p>
+<pre><code class="language-text">H_zz u_z + H_zb u_b = 0,
+H_bz u_z + H_bb u_b = 0,
+daraus R u_b = 0.</code></pre>
+<p>Die freien Uhren an den festen Nullgewichten sind in u_z enthalten. Ein regulärer 4×4-Mischblock widerspricht dieser gemeinsamen Verschiebungsrichtung nicht; die Verschiebung betrifft zugleich frühe, späte und terminale Uhren.</p>
+<p>Die vier frühen Gewichtskovektoren hängen nur von frühen Uhren ab. Ihre zehn späten/terminalen Ableitungen verschwinden daher exakt: <strong>80 symbolische Nullantworten</strong>, 40 für jede Ordnung, gelten in allen Archivfällen. Zusätzlich ist der direkte Zielblock <strong>H_IB=0</strong> für beide Ordnungen exakt nachgewiesen. Die gesuchte frühe Uhrantwort gegenüber späteren Argumenten stammt somit vollständig aus dem inneren stationären Schur-Term. Dies allein bestimmt ihren Rang nicht.</p>
+<p>Die Ergebnisse werden in der Rohkoordinatennormierung <code>p_y=Q_y/38</code> angegeben. Für native Koordinaten gilt bei festem positivem s</p>
+<pre><code class="language-text">R_native = L_b^(-T) R_raw L_b^(-1),
+L_b = diag(s an neun Uhrplätzen, 1 an neun Gewichtplätzen).</code></pre>
+<p>Im Zielblock werden Uhrspalten deshalb durch <code>s²</code>, Gewichtspalten durch s geteilt. Die Determinante des festen vier-Uhr-Minors skaliert mit <code>s^(−8)</code>. Rang und Vorzeichen bleiben erhalten; eine numerische Skalenwahl findet nicht statt. Auch sämtliche 4.420 nativen Hessian-Normierungsrelationen werden exakt geprüft.</p>
+</section>
+<section aria-labelledby="6-festes-einschlieungsverfahren">
+<h2 id="6-festes-einschlieungsverfahren">6. Festes Einschließungsverfahren</h2>
+<p>Die numerischen Zeilen sind <code>(p_y0,p_y1,p_y2,p_y3)</code>, die zehn Spalten <code>(y7,y8,y9,y10,w7,w8,w9,w10,τ,W)</code>. Der einzige Rangtest verwendet die ersten vier dieser Spalten. Die ursprünglichen Zentren, Vorkonditionierer A, gehaltenen Parameterboxen und positiven ursprünglichen Radien in D bleiben unverändert. Die fünf vorhandenen Bildschnitte je Fall werden nur reproduziert.</p>
+<p>Für jedes tatsächliche J der eingeschlossenen Box gilt mit dem ursprünglichen zertifizierten q</p>
+<pre><code class="language-text">M_true = D^(-1)(I−A J)D,       ||M_true||_∞ ≤ q &lt; 1,
+J^(-1) = D [Σ_(k=0)^8 M_true^k + Rest] D^(-1) A,
+||Rest||_∞ ≤ q^9/(1−q).</code></pre>
+<p>Die Stellung von A rechts und die zusätzliche Residuenabbildung L sind wesentlich. Für den Zielblock werden</p>
+<pre><code class="language-text">C = H_Iz D,     V = D^(-1) A L H_zB,     B0 = H_IB</code></pre>
+<p>eingeschlossen. Der endliche Teil enthält genau die neun Terme <code>V,MV,...,M^8V</code>. Eine direkte komponentenweise Restfortpflanzung liefert</p>
+<pre><code class="language-text">eps_ij ≥ ||C_i,:||_1 · [q^9/(1−q)] · ||V_:,j||_∞ /38.</code></pre>
+<p>Die Normen verwenden maximale absolute Intervallendpunkte. Der symmetrische Rest <code>[-eps,+eps]</code> berücksichtigt das Vorzeichen des subtrahierten Schur-Terms. Abhängigkeiten der Matrizen von gemeinsamen Variablen werden durch konservative Intervalle eingeschlossen; eine Unabhängigkeitsannahme ist nicht erforderlich.</p>
+<p>Das feste Gitter <code>h=2^(−256)</code> begrenzt das Nennerwachstum. Jede Rundung verbreitert ein rationales Intervall auf <code>[floor(a/h)h,ceil(b/h)h]</code>. Matrixprodukte verwenden exakte vollständige Dot-Summen vor der Rundung. Die ursprüngliche Schranke q gilt für jede wahre Matrix M_true, selbst wenn die absichtlich verbreiterte Intervallmatrix eine größere Normhülle besitzt. Sie wird nicht durch einen nachträglich günstigeren Wert ersetzt.</p>
+<p>Die <a href="audit_intervalle/INTERVALLE.md">Intervallherleitung</a> dokumentiert alle Rundungsstellen und Restfaktoren. Die endgültigen Minoren werden mit dem festen Leibniz-Ausdruck über 24 Permutationen vollständig rational ausgewertet. Weitere Terme, höhere Präzision, andere Minoren oder zusätzliche Unterteilungen sind nicht eingesetzt worden.</p>
+</section>
+<section aria-labelledby="7-alle-32-determinantenintervalle">
+<h2 id="7-alle-32-determinantenintervalle">7. Alle 32 Determinantenintervalle</h2>
+<p>Die Tabellen übernehmen die nach außen gerundeten Endpunkte mit <strong>24 Dezimalnachkommastellen</strong> aus dem <a href="Integrationsregister.json">Integrationsregister</a>. Die vollständigen rationalen Endpunkte im <a href="audit_intervalle/Antwortregister.json">Antwortregister</a> sind die Primärdaten. Es gilt jeweils <code>W=2^(−m)</code>. „Rang 4“ bezeichnet <code>UNIFORM_RANK_FOUR</code>. Ein nullfreies Intervall zertifiziert Rang vier für jedes gehaltene Parameter-Tupel des benannten Falls. Ein nullhaltiges Intervall bleibt OPEN.</p>
+<h3 id="n25-heavy">N25 · heavy</h3>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 7. Alle 32 Determinantenintervalle"><table><thead><tr>
+<th scope="col" class="right">m</th>
+<th scope="col" class="right">Untere Grenze</th>
+<th scope="col" class="right">Obere Grenze</th>
+<th scope="col">Status</th>
+</tr></thead><tbody>
+<tr>
+<td class="right">20</td>
+<td class="right">-0.000000020122123944996576</td>
+<td class="right">0.000000015480523229537405</td>
+<td>OPEN</td>
+</tr>
+<tr>
+<td class="right">21</td>
+<td class="right">-0.000000020022252711874027</td>
+<td class="right">0.000000014949149144907910</td>
+<td>OPEN</td>
+</tr>
+<tr>
+<td class="right">22</td>
+<td class="right">-0.000000002644072722956638</td>
+<td class="right">-0.000000002644014436303115</td>
+<td>Rang 4</td>
+</tr>
+<tr>
+<td class="right">23</td>
+<td class="right">-0.000000002697723214355987</td>
+<td class="right">-0.000000002697665162753157</td>
+<td>Rang 4</td>
+</tr>
+<tr>
+<td class="right">24</td>
+<td class="right">-0.000000002724524723606204</td>
+<td class="right">-0.000000002724466789097964</td>
+<td>Rang 4</td>
+</tr>
+<tr>
+<td class="right">25</td>
+<td class="right">-0.000000002737919554778837</td>
+<td class="right">-0.000000002737861678710566</td>
+<td>Rang 4</td>
+</tr>
+<tr>
+<td class="right">26</td>
+<td class="right">-0.000000002744615490831973</td>
+<td class="right">-0.000000002744557643956914</td>
+<td>Rang 4</td>
+</tr>
+<tr>
+<td class="right">27</td>
+<td class="right">-0.000000002747963089141334</td>
+<td class="right">-0.000000002747905256856187</td>
+<td>Rang 4</td>
+</tr>
+</tbody></table></div>
+<h3 id="n25-light">N25 · light</h3>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 7. Alle 32 Determinantenintervalle"><table><thead><tr>
+<th scope="col" class="right">m</th>
+<th scope="col" class="right">Untere Grenze</th>
+<th scope="col" class="right">Obere Grenze</th>
+<th scope="col">Status</th>
+</tr></thead><tbody>
+<tr>
+<td class="right">20</td>
+<td class="right">-0.000000007161564035693814</td>
+<td class="right">0.000000007163951506580485</td>
+<td>OPEN</td>
+</tr>
+<tr>
+<td class="right">21</td>
+<td class="right">-0.000000000200355572589906</td>
+<td class="right">0.000000000201026118915933</td>
+<td>OPEN</td>
+</tr>
+<tr>
+<td class="right">22</td>
+<td class="right">0.000000000000194492437867</td>
+<td class="right">0.000000000000194492437869</td>
+<td>Rang 4</td>
+</tr>
+<tr>
+<td class="right">23</td>
+<td class="right">0.000000000000141523600048</td>
+<td class="right">0.000000000000141523600049</td>
+<td>Rang 4</td>
+</tr>
+<tr>
+<td class="right">24</td>
+<td class="right">0.000000000000117946689888</td>
+<td class="right">0.000000000000117946689889</td>
+<td>Rang 4</td>
+</tr>
+<tr>
+<td class="right">25</td>
+<td class="right">0.000000000000106770250867</td>
+<td class="right">0.000000000000106770250868</td>
+<td>Rang 4</td>
+</tr>
+<tr>
+<td class="right">26</td>
+<td class="right">0.000000000000101323228083</td>
+<td class="right">0.000000000000101323228084</td>
+<td>Rang 4</td>
+</tr>
+<tr>
+<td class="right">27</td>
+<td class="right">0.000000000000098633669347</td>
+<td class="right">0.000000000000098633669349</td>
+<td>Rang 4</td>
+</tr>
+</tbody></table></div>
+<h3 id="n26-heavy">N26 · heavy</h3>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 7. Alle 32 Determinantenintervalle"><table><thead><tr>
+<th scope="col" class="right">m</th>
+<th scope="col" class="right">Untere Grenze</th>
+<th scope="col" class="right">Obere Grenze</th>
+<th scope="col">Status</th>
+</tr></thead><tbody>
+<tr>
+<td class="right">20</td>
+<td class="right">-0.000000019750325356523704</td>
+<td class="right">0.000000013538212752017219</td>
+<td>OPEN</td>
+</tr>
+<tr>
+<td class="right">21</td>
+<td class="right">-0.000000019851221656962238</td>
+<td class="right">0.000000013992989259508210</td>
+<td>OPEN</td>
+</tr>
+<tr>
+<td class="right">22</td>
+<td class="right">-0.000000002840340046852952</td>
+<td class="right">-0.000000002840282690333714</td>
+<td>Rang 4</td>
+</tr>
+<tr>
+<td class="right">23</td>
+<td class="right">-0.000000002795853456140289</td>
+<td class="right">-0.000000002795795868086750</td>
+<td>Rang 4</td>
+</tr>
+<tr>
+<td class="right">24</td>
+<td class="right">-0.000000002773589012993480</td>
+<td class="right">-0.000000002773531308740596</td>
+<td>Rang 4</td>
+</tr>
+<tr>
+<td class="right">25</td>
+<td class="right">-0.000000002762451495037137</td>
+<td class="right">-0.000000002762393732576147</td>
+<td>Rang 4</td>
+</tr>
+<tr>
+<td class="right">26</td>
+<td class="right">-0.000000002756881410781442</td>
+<td class="right">-0.000000002756823619189245</td>
+<td>Rang 4</td>
+</tr>
+<tr>
+<td class="right">27</td>
+<td class="right">-0.000000002754096037186343</td>
+<td class="right">-0.000000002754038231021745</td>
+<td>Rang 4</td>
+</tr>
+</tbody></table></div>
+<h3 id="n26-light">N26 · light</h3>
+<div class="table-wrap" role="group" tabindex="0" aria-label="Tabelle zu 7. Alle 32 Determinantenintervalle"><table><thead><tr>
+<th scope="col" class="right">m</th>
+<th scope="col" class="right">Untere Grenze</th>
+<th scope="col" class="right">Obere Grenze</th>
+<th scope="col">Status</th>
+</tr></thead><tbody>
+<tr>
+<td class="right">20</td>
+<td class="right">-0.000000000008891575646870</td>
+<td class="right">0.000000000008679982124919</td>
+<td>OPEN</td>
+</tr>
+<tr>
+<td class="right">21</td>
+<td class="right">-0.000000000017920751595092</td>
+<td class="right">0.000000000017874686002749</td>
+<td>OPEN</td>
+</tr>
+<tr>
+<td class="right">22</td>
+<td class="right">0.000000000000030051530785</td>
+<td class="right">0.000000000000030051530786</td>
+<td>Rang 4</td>
+</tr>
+<tr>
+<td class="right">23</td>
+<td class="right">0.000000000000061034808680</td>
+<td class="right">0.000000000000061034808682</td>
+<td>Rang 4</td>
+</tr>
+<tr>
+<td class="right">24</td>
+<td class="right">0.000000000000077946690445</td>
+<td class="right">0.000000000000077946690448</td>
+<td>Rang 4</td>
+</tr>
+<tr>
+<td class="right">25</td>
+<td class="right">0.000000000000086809291896</td>
+<td class="right">0.000000000000086809291899</td>
+<td>Rang 4</td>
+</tr>
+<tr>
+<td class="right">26</td>
+<td class="right">0.000000000000091349801855</td>
+<td class="right">0.000000000000091349801858</td>
+<td>Rang 4</td>
+</tr>
+<tr>
+<td class="right">27</td>
+<td class="right">0.000000000000093648383068</td>
+<td class="right">0.000000000000093648383071</td>
+<td>Rang 4</td>
+</tr>
+</tbody></table></div>
+<p>Unter den <strong>24 zertifizierten Fällen</strong> stammt die kleinste berechnete sichere untere Determinanten-Abstandsschranke aus <strong>N26 light, m=22</strong>. Ihre nach unten gerundete Darstellung lautet</p>
+<pre><code class="language-text">δ_det = 0.000000000000030051530785 = 3.0051530785 × 10^(−14) &gt; 0.</code></pre>
+<p>Dies ist eine gemeinsame sichere Untergrenze für die Beträge der zertifizierten Minoren in der angegebenen Normierung. Sie gilt nicht als Trennungsschranke für die acht offenen Fälle und bestimmt nicht das exakte Minimum der tatsächlichen Determinanten. In nativen Uhrkoordinaten lautet die entsprechende Schranke <code>δ_det/s^8</code>. Negative und positive Minorvorzeichen sind Orientierungsbefunde dieses Blocks; daraus folgt keine Aussage über dynamische Stabilität oder ein physikalisches Skalarprodukt.</p>
+</section>
+<section aria-labelledby="8-getrennte-gegenprufung-und-fehlerkontrollen">
+<h2 id="8-getrennte-gegenprufung-und-fehlerkontrollen">8. Getrennte Gegenprüfung und Fehlerkontrollen</h2>
+<p>Die Theorie verwendet den Rohsnapshot und SymPy. Die numerische Hauptrolle darf die gepinnten ursprünglichen Residuen- und Intervallroutinen zur Zertifikatsreproduktion verwenden. Der unabhängige Prüfer verwendet die vorherige eigene rationale Intervall- und Polynomimplementierung lesend weiter und erklärt diese Wiederverwendung. Seine neue Antwortrechnung übernimmt keine wissenschaftlichen Zwischenresultate der neuen Hauptrolle als Rechenbasis.</p>
+<p>Die <a href="audit_unabhaengig/AUDIT.md">unabhängige Auditdarstellung</a> und ihr <a href="audit_unabhaengig/Unabhaengiges_Register.json">Register</a> bestätigen exakte Übereinstimmung sämtlicher <strong>1.280 Antwortintervalle</strong>, <strong>1.280 Restschranken</strong>, <strong>32 Determinanten</strong>, <strong>288 Neumann-Termhashes</strong> und <strong>224 Matrixhashes</strong>. Die ursprünglichen Vorkonditionierer und Restnormen stimmen in allen 32 Fällen überein. Der formale Abgleich umfasst alle 4.420 Hesse-Blockeinträge, 1.684 J-Einträge und 1.044 Rand-Jacobi-Einträge. Zusätzlich werden 26.944 numerische Einträge der ursprünglichen Jacobian-Hessian-Zuordnung geprüft.</p>
+<p>Vier gezielte Fehlerarten werden für beide Ordnungen erkannt: fehlender Faktor <code>1/38</code>, falsche Gleichsetzung <code>J=H_zz</code>, unzulässiges Verschieben von A über den Neumann-Faktor und eine fehlende Terminaluhr in der Verschiebungsrichtung. Das sind acht Implementationskontrollen. Sie erweitern die wissenschaftliche Parameterfallmenge nicht. Die getrennten Rechenwege bilden eine interne Gegenprüfung, keine externe Replikation und keine Verifikation durch einen Beweisassistenten.</p>
+</section>
+<section aria-labelledby="9-nachtragliche-breitenanalyse-vorhandener-daten">
+<h2 id="9-nachtragliche-breitenanalyse-vorhandener-daten">9. Nachträgliche Breitenanalyse vorhandener Daten</h2>
+<p>Nach Feststehen der Ergebnisse wurde ausschließlich die gespeicherte Breite der <strong>128 Einträge</strong> in den acht offenen 4×4-Blöcken ausgewertet. Mit w_K als Breite des bereits berechneten endlichen Anteils und eps als vorhandener Restschranke beträgt die Gesamtbreite <code>w_K+2eps</code>. Für alle diese Einträge ist der Restanteil nach oben begrenzt durch</p>
+<pre><code class="language-text">2eps/(w_K+2eps) ≤ 0.000000204701539113,
+also höchstens 0.000020470154 Prozent.</code></pre>
+<p>Der größte protokollierte Anteil liegt bei N26 heavy, m=21, Zeile y3, Spalte y7. Die kleinste gespeicherte Verhältnisuntergrenze <code>w_K/(2eps)</code> beträgt <code>4885160.119614</code>. Die vorhandene Hülle wird somit überwiegend durch ihren endlichen Anteil bestimmt.</p>
+<p>Dies ist ausdrücklich eine <strong>post-hoc-deskriptive Analyse vorhandener Schranken</strong>. Es wurden dabei weder neue Antworten noch neue Determinanten berechnet. Die Analyse erklärt keine tatsächliche Singularität und beweist nicht, dass eine kleinere Restschranke unter keinen Umständen eine knappe Determinantenentscheidung ändern könnte. Sie begründet lediglich die Wahl einer anderen, gesonderten Regularitätsprüfung auf denselben Intervallen.</p>
+</section>
+<section aria-labelledby="10-mathematische-bedeutung-und-physikalische-grenzen">
+<h2 id="10-mathematische-bedeutung-und-physikalische-grenzen">10. Mathematische Bedeutung und physikalische Grenzen</h2>
+<p>In den 24 zertifizierten Fällen sind vier formale Reaktionsrichtungen mathematisch unabhängig: Bei festgehaltenen übrigen Randargumenten besitzt die lokale Abbildung von den vier späten Uhrargumenten auf die vier frühen Uhrkovektoren einen invertierbaren Jacobian. Das ist eine lokale Aussage; eine globale Umkehrabbildung oder eine zeitliche Entwicklungsregel ist damit nicht hergeleitet.</p>
+<p>Aus Symmetrie folgt exakt <code>R_LI=R_ILᵀ</code>. Der reguläre Mischblock ist also in beiden Richtungen regulär. Dies bezeichnet reziproke partielle Ableitungen stationärer mathematischer Randreaktionen. Es bedeutet nicht, dass jeder einzelne Matrixeintrag ungleich null sein muss. Es ist auch kein Signalpropagator: Weder physikalische Retardierung noch ihre Verletzung wird dadurch bewiesen.</p>
+<p>Der gehaltene Kragen umfasst weiterhin frühe und späte Daten. Die formale offene Fortsetzung, in der Ableitungen definiert sind, vergrößert keine archivierten einelementigen Parameterintervalle zu physikalisch erlaubten Präparationen. Ein Rangbefund liefert weder einen vollständigen physikalischen Cauchy-Datensatz noch aus bloßem Zählen eine sechsdimensionale physikalische Lösungsfamilie. Die physikalische Begründung des modifizierten Kerns, physikalischer Anfangsimpulse, eines Skalarprodukts und des operativen P3-Vertrags bleibt offen.</p>
+</section>
+<section aria-labelledby="11-nachster-begrenzter-vertrag-fester-p4-test">
+<h2 id="11-nachster-begrenzter-vertrag-fester-p4-test">11. Nächster begrenzter Vertrag: fester P4-Test</h2>
+<p>Der neue <a href="Anschlussvertrag.md">Anschlussvertrag</a> betrifft ausschließlich die <strong>acht vorhandenen offenen 4×4-Antwortblöcke</strong>. Ihre bisherigen Endpunkte, sämtliche 1.280 Antwortintervalle und alle ursprünglichen Leibniz-Determinanten bleiben unverändert. Für jeden offenen Block wird künftig genau seine rationale Mittelpunktmatrix als Hilfsmatrix betrachtet. Ist sie exakt invertierbar, darf ihre über Adjunkte und Determinante berechnete Inverse P4 für genau einen Intervallnormtest verwendet werden:</p>
+<pre><code class="language-text">Z = I4−P4 B,    r4 = max_i Σ_j max(|Z_ij.unten|,|Z_ij.oben|).</code></pre>
+<p>Ein Beweis <code>r4&lt;1</code> würde alle im festen Intervallblock B enthaltenen Matrizen als invertierbar zertifizieren. Ein Homotopieargument würde außerdem ihr gemeinsames Determinantenvorzeichen bestimmen. Eine singuläre Mittelpunktmatrix oder eine unzureichende Normschranke beendet den Fall weiterhin offen; alternative Mittelpunkte, Skalierungen oder Minoren sind nicht vorgesehen.</p>
+<p>Der Hilfsmittelpunkt muss keinem physikalischen Parameterpunkt entsprechen und ersetzt die Intervallmatrix nicht. P4 ersetzt auch nicht den ursprünglichen Vorkonditionierer A. Der Folgevertrag ist nach Sichtung der abgeschlossenen Ergebnisse und ihrer Breiten formuliert worden. <strong>Er ist NEXT_CONTRACT_NOT_RUN; Hilfsinversen und neue Rangentscheidungen sind nicht Teil dieses Berichts.</strong> Ein Erfolg wird nicht vorausgesetzt.</p>
+</section>
+<section aria-labelledby="12-reproduktion-und-auslieferungsnachweis">
+<h2 id="12-reproduktion-und-auslieferungsnachweis">12. Reproduktion und Auslieferungsnachweis</h2>
+<p>Die vollständigen Quellen, Herleitungen, Prüfer und rationalen Register gehören zum Paket. Bei installierten gepinnten Abhängigkeiten ist der gewöhnliche Lauf offline und lesend ausführbar:</p>
+<pre><code class="language-sh">python3 -m pip install -r requirements.txt
+python3 -B alles_pruefen.py</code></pre>
+<p>Die Umgebung verwendet SymPy <strong>1.14.0</strong> und mpmath <strong>1.3.0</strong>. Der Prüflauf verlangt aktive Assertions, verifiziert Eingaben und Dateiinventar und reproduziert die wissenschaftlichen Rollen sowie ihre Integration. Die <a href="Validierung.json">Validierung</a> dokumentiert die abschließende Prüfbilanz. Der gewöhnliche Lauf aus einer frisch entpackten ZIP-Kopie wird als gesonderter Auslieferungsnachweis außerhalb des versiegelten Pakets protokolliert; dieser Bericht behauptet dessen Erfolg nicht vorweg.</p>
+<p>Die HTML-Fassung übernimmt den Bericht mit seinen Tabellen und lokalen Begleitlinks. Ihre vorgesehene Prüfung umfasst Struktur und vollständigen Inhalt. Eine zusätzliche visuelle Browserprüfung wird nicht behauptet.</p>
+<p><strong>P3 HOLD; acht Pilotradien und 60 Prüfpunkte NOT_RUN. Physikalischer Randimpuls, Materietransfer und retardierte Dynamik NOT_DERIVED; gemeinsame vollständige physikalische Anfangspräparation NOT_PROVED.</strong></p>
+</section></article></main>
+<p class="footer">CST-DUST · Mathematische Randantwort · Ohne externe Schriftarten, Skripte oder Renderdienste. Alle lokalen Begleitdateien gehören zum vollständigen Prüfpaket.</p>
+</div></body></html>

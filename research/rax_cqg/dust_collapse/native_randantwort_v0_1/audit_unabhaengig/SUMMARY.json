@@ -1,0 +1,61 @@
+{
+  "P3": "HOLD",
+  "P3_checkpoints": "60 NOT_RUN",
+  "counts": {
+    "cases": 32,
+    "fixed_minor_determinants": 32,
+    "minor_statuses": {
+      "OPEN": 8,
+      "UNIFORM_RANK_FOUR": 24
+    },
+    "neumann_terms_per_case": 9,
+    "original_J_Hzz_interval_entry_checks": 26944,
+    "replayed_image_steps": 160,
+    "response_intervals": 1280
+  },
+  "cross_checks": {
+    "exact_matches": {
+      "epsilon_bounds": 1280,
+      "exact_L_inverse_entries": 1684,
+      "fixed_minor_determinants": 32,
+      "formal_boundary_residual_derivatives": 1044,
+      "formal_hessian_block_entries": 4420,
+      "formal_residual_jacobian_entries": 1684,
+      "matrix_hashes": 224,
+      "neumann_term_hashes": 288,
+      "response_intervals": 1280,
+      "source_preconditioners": 32,
+      "tail_norms": 32
+    },
+    "independence_limit": "New calculations use pinned original data and explicitly reused prior independent code; no new other-role result is a scientific calculation input.",
+    "independent_register_sha256": "80582668e1e1b81d661ade568ca11a38d4b5aef92e68d2cee025371fff09f176",
+    "numeric_register_sha256": "ded9abfab3e895056fa1b426dabdad7359c6948d59dd148a50570fc89cbcb0f8",
+    "status": "PASS",
+    "theory_register_sha256": "437bd9fc9fce2358e483fd4fd52ee5639fa66ff0591591d1eb9e1e4d5c312643"
+  },
+  "negative_controls": {
+    "N25": {
+      "A_moved_across_neumann_factor_rejected_by_noncommutation": true,
+      "missing_factor_1_over_38_rejected": true,
+      "omitted_tau_in_shift_rejected": true,
+      "wrong_J_equals_Hzz_rejected": true
+    },
+    "N26": {
+      "A_moved_across_neumann_factor_rejected_by_noncommutation": true,
+      "missing_factor_1_over_38_rejected": true,
+      "omitted_tau_in_shift_rejected": true,
+      "wrong_J_equals_Hzz_rejected": true
+    }
+  },
+  "open_cases": [
+    "N25_heavy_20",
+    "N25_heavy_21",
+    "N25_light_20",
+    "N25_light_21",
+    "N26_heavy_20",
+    "N26_heavy_21",
+    "N26_light_20",
+    "N26_light_21"
+  ],
+  "pilot_radii": "8 NOT_RUN"
+}

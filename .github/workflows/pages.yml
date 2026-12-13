@@ -1,0 +1,61 @@
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check website packaging safeguards
+        run: python3 -m unittest discover -s tests/pages -v
+      - name: Build a bounded website without changing source evidence
+        run: python3 tools/build_pages.py --output "$RUNNER_TEMP/x6-pages"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Install pinned browser test runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/x6-pages-tools" --no-save --no-package-lock --no-audit --no-fund --ignore-scripts playwright@1.62.1
+          node "$RUNNER_TEMP/x6-pages-tools/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Check the staged website and interactive labs
+        env:
+          NODE_PATH: ${{ runner.temp }}/x6-pages-tools/node_modules
+          X6_HUB_SITE_ROOT: ${{ runner.temp }}/x6-pages
+        run: node tools/check_hub_browser.cjs "$RUNNER_TEMP/x6-pages-browser"
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/x6-pages
+          retention-days: 1
+          include-hidden-files: true
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Deploy validated website
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

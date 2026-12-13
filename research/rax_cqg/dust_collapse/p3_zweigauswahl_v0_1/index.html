@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CST-DUST 2.4.3 · Zweigauswahl auf N25 und N26</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:48rem;padding:clamp(1rem,5vw,3rem);background:#f4f6f4;color:#132e3d;font:1.05rem/1.58 system-ui,sans-serif}
+h1,h2{font-family:Georgia,serif;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
+h1{font-size:clamp(2rem,5vw,3rem);margin:1.25rem 0}
+h2{margin-top:2rem}
+a,small{color:#00665e;text-underline-offset:.2rem}
+a:focus-visible{outline:3px solid #bc5e21;outline-offset:4px}
+.open{display:inline-block;padding:.75rem 1rem;background:#125851;color:#fff;text-decoration:none;border-radius:6px;font-weight:650}
+li{margin:.65rem 0}aside{border-left:4px solid #00695e;background:#e5efed;padding:1rem}
+code{overflow-wrap:anywhere}
+</style>
+</head>
+<body><main>
+<small>X6 Spectral Astrolabium · CST-DUST 2.4.3 · 11. Dezember 2026</small>
+<h1>Welche Lösung liegt im Messfenster?</h1>
+<p>In 32 konstruierten Fallpaaren zeigen acht lokale Uhren exakt dieselben Werte. Die Kopplung bleibt gleich. Ändert man die Referenzuhr 3 und vier späte Randgewichte, kann sich die Entscheidung über das Messfenster umkehren.</p>
+<p><a class="open" href="X6_Zweigauswahl.html">Bericht und 32 Fallpaare öffnen</a></p>
+<p>Bei jeweils gleichen Randwerten haben wir 224 Archivpaare und 48 neue Paare verglichen. Beide Lösungen sind Sattelpunkte. Wer die kleinere Wirkung S wählt, verfehlt in diesen Fällen das Messfenster. Bei weiteren 32 Belastungstests liegen beide gefundenen Lösungen ausserhalb.</p>
+<h2>Daten und Reproduktion</h2>
+<ul>
+<li><a href="X6_Zweigauswahl_Pruefpaket.zip">Vollständiges Prüfpaket herunterladen</a> · ZIP, 3,7 MB</li>
+<li><a href="X6_Paarvergleich.csv">304 Paarvergleiche</a> und <a href="X6_Zeitgrenzen.csv">32 Zeitgrenzen</a> · CSV</li>
+<li><a href="Nachweis.md">Mathematischer Nachweis</a> und <a href="Bilanz.json">Ergebnisübersicht</a></li>
+<li><a href="Anschluss.md">Vorschlag für den nächsten Uhrenversuch</a> und <a href="Referenz.json">Fehlergrenzen</a></li>
+<li><a href="README.md">Anleitung für den Volltest</a> und <a href="SHA256SUMS">SHA-256-Prüfsummen</a></li>
+</ul>
+<p>Nach dem Entpacken im Ordner <code>X6_Zweigauswahl</code> mit Python 3.12 ausführen.</p>
+<p><code>python3 -B verify.py --full</code></p>
+<aside><strong>P3 bleibt auf HOLD.</strong> Die physikalische Zweigauswahl und eine unabhängig erzeugte Zeitreferenz bleiben offen. Acht Pilotradien und 60 Prüfpunkte stehen auf NOT_RUN.</aside>
+<p><a href="../p3_lokale_uhren_und_kopplung_v0_1/index.html">Vorstudie zu lokalen Uhren und Kopplung</a> · <a href="../README.md">Forschungsübersicht</a></p>
+</main></body></html>

@@ -74,11 +74,50 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 
 [Eichfeld-Labor öffnen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/eichfeld/index.html) · [Forschungsbericht (PDF) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/eichfeld_u1_v0_1/X6_Eichfeld_U1_Blindtest.pdf) · [Code und 256 Blindtestfälle (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/eichfeld_u1_v0_1/X6_Eichfeld_U1_Pruefpaket.zip)
 
-## Wie genau misst ein Kausalset die Masse eines kollabierenden Staubballs?
+## CST-DUST · Staubball · Wie lässt sich der Radius eines Staubballs aus Kausaldaten bestimmen?
 
-Erkunde den klassischen Kollaps und vergleiche die lokale mit der geglätteten Massenschätzung auf denselben zwölf Kausalordnungen. Bei einer Eingangsdichte von 1,2 Millionen lag ein geglätteter Einzelwert im Zielband von ±10 % um die Sollmasse.
+Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
 
-Die zwölf Messpaare gehören zum gleichen Schnitt im periodischen Referenzwürfel. Für die zwei offenen Probeläufe bei sechs Millionen steht ein eigenes Prüfprotokoll bereit.
+**Wissenschaftlicher Gesamtbericht · 11. Dezember 2026**
+
+P3 bleibt auf HOLD. Die acht frühen Radiuswerte sind Teil der 60 noch nicht ausgeführten Prüfpunkte. Der Gesamtbericht verbindet 43 Einträge und zeigt, welche Voraussetzungen fehlen.
+
+[P3-Gesamtbericht lesen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_forschungsstand_v0_1/) · [Inventar und Abhängigkeiten](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_forschungsstand_v0_1/index.html#inventar)
+
+### Die lokale Uhr bei Ereignis 21
+
+Colab-Nachrechnung · 13. Dezember 2026
+
+Auf Google Colab stimmen alle 59 Ergebnisdateien der vier Studien bytegenau mit dem Archiv überein. Die Vorwärtsrechnung braucht weiterhin vier kalibrierte Zeitmarken und die Wahl einer Wurzel.
+
+**P3 HOLD · Die unabhängige Drittprüfung steht aus.**
+
+- [Prüfbericht und Downloads →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/colab/index.html)
+- [Die vier Studien →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/index.html)
+
+### Vollständiger C-Rang unter y4 = y5
+
+Mathematischer Teilbefund · 9. Dezember 2026
+
+Die vollständigen C-Matrizen für N25 und N26 behalten nach Einsetzen der bewiesenen Relation y4 = y5 den generischen Rang 6. Die exakten stationären Ränge bleiben in allen 32 Archivfällen OPEN: Sämtliche festen Zeugenintervalle enthalten null.
+
+**P3 HOLD · 60 Prüfpunkte einschliesslich der acht Pilotradien NOT_RUN.**
+
+- [Bericht zum C-Rang lesen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/native_c_rang_y4gleichy5_v0_1/CST_DUST_Vollstaendiger_C_Rang.html)
+- [Studie, Quellen und Prüfungen auf GitHub →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/native_c_rang_y4gleichy5_v0_1/)
+- [Publikationsvermerk und Verifikation →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/reports/CST_DUST_Vollstaendiger_C_Rang_Publikation.md)
+- [Original-Reproduktionspaket auf GitHub →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/packages/CST_DUST_Vollstaendiger_C_Rang_Reproduktion.zip)
+
+### Frühere stationäre Befunde
+
+- **Ein leerer Ort, danach zwei staubtragende Orte.** Vier Ausgangsfälle mit 25 Ereignissen erlauben je 300 Anbindungen. In den festgelegten Uhr- und Randbereichen schliessen die Feldgleichungen alle 1 200 geprüften Ketten aus.
+- **Fünf leere Empfänger.** Fünf Empfänger können auf Ereignis 21 folgen, ohne dass einer dem anderen kausal vorausgeht. So entsteht eine explizite stationäre Lösung mit 28 Ereignissen.
+
+[Früheres Methodenpapier](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/methods/staubball-methoden.html) · [Frühere Herleitung und Zertifikate auf GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/e82b46fd1e33053133456be1708a47a1e685fcd8/research/rax_cqg/dust_collapse/reports/CST-DUST-Stationaritaet.md)
+
+P3 bleibt auf HOLD. Die acht frühen Radiuswerte sind Teil der 60 noch nicht ausgeführten Prüfpunkte. Der Gesamtbericht verbindet 43 Einträge und zeigt, welche Voraussetzungen fehlen.
+
+Vergleiche im interaktiven Labor lokale und geglättete Massenschätzungen für zwölf Kausalordnungen am festen Messschnitt eines klassischen Referenzkollapses.
 
 [Staubball-Labor öffnen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/staubball/index.html?lang=de) · [Forschungsübersicht und Belege (DE/EN) →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/README.md) · [Endliche Staubkopplung – Prüfbericht (PDF) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST_Staubkopplung_Endliche_Summe.pdf) · [Endliche Staubkopplung – Prüfpaket (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST_Staubkopplung_Endliche_Summe_Pruefpaket.zip) · [Erhaltener Massenfluss – Prüfbericht (PDF) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST_Staubtransport_Massenfluss.pdf) · [Erhaltener Massenfluss – Prüfpaket (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST_Staubtransport_Massenfluss_Pruefpaket.zip) · [Wegabhängige Staubphasen – Prüfbericht (PDF) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST_Staubtransport_Wegphasen.pdf) · [Wegabhängige Staubphasen – Prüfpaket (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST_Staubtransport_Wegphasen_Pruefpaket.zip) · [Endzustände im Staubkollaps – Prüfbericht (PDF) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/Kausalordnung_Endzustaende_Pruefbericht.pdf) · [Endzustände – Code, Daten und Zertifikate (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/Kausalordnung_Endzustaende_Reproduktionspaket.zip) · [Rekursive Wegteilung – Prüfbericht (PDF) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/Kausalordnung_Rekursive_Wegteilung.pdf) · [Rekursive Wegteilung – Code, Daten und Zertifikat (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/Kausalordnung_Rekursive_Wegteilung_Pruefpaket.zip) · [Wegpunkt aus der Kausalordnung – Prüfbericht (PDF) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/Kausalordnung_Wegpunkt_Pruefbericht.pdf) · [Wegpunkt aus der Kausalordnung – Code und Rohdaten (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/Kausalordnung_Wegpunkt_Reproduktionspaket.zip) · [4D-Wegverfeinerung – Prüfbericht (PDF) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST_Wegphasen_4D_Verfeinerung.pdf) · [4D-Wegverfeinerung – Prüfpaket (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST_Wegphasen_4D_Verfeinerung_Pruefpaket.zip) · [Herleitung der Quantendynamik des Staubballs (PDF) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST_Staubkollaps_Quantendynamik_Herleitung.pdf) · [Geglätteter Massestrom (PDF) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/reports/CST_Staubkollaps_Geglaetteter_Massestrom.pdf) · [Code und Messpaare (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/packages/CST_Staubkollaps_Geglaetteter_Massestrom_Pruefpaket.zip)
 

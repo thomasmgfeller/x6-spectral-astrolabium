@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Reproduktion von Kapitel I 1.2 und Kapitel II § 5</title>
+<style>
+*{box-sizing:border-box}body{color:#1e3543;background:#eff1f0;margin:0;font:17px/1.55 system-ui,sans-serif}
+main{margin:auto;max-width:840px;background:white; padding:clamp(16px,5vw,60px)}header{border-top:5px solid #126e64;padding-top:1.2rem}
+small,dt{font-size:.85rem;letter-spacing:.03em;font-weight:650;color:#12584f}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.15}
+h1{font-size:clamp(2.15rem,5vw,3.2rem);margin:1rem 0}h2{font-size:1.6rem;margin:1.6rem 0 .6rem}p{margin:.6rem 0}a{color:#005f6a;text-underline-offset:.18em}
+table{width:100%;border-collapse:collapse;font-size:clamp(.78rem,2.5vw,1rem);font-variant-numeric:tabular-nums}td,th{text-align:right;padding:.55rem .25rem;border-bottom:1px solid #c0d6d2}td:first-child,th:first-child{text-align:left}tbody tr:first-child{background:#e6f5f0;font-weight:650}
+aside{background:#f6f2e8;padding:1rem 1.2rem;margin:1.3rem 0;border-left:4px solid #b16b24}
+dd{margin:0 0 .65rem}code,pre{font-size:.82rem;overflow-wrap:anywhere;white-space:pre-wrap}
+details{border-top:1px solid #b3cbc7;margin:1.2rem 0;padding:1rem 0}summary{cursor:pointer;font-weight:650}footer{padding-bottom:1rem}
+@media print{@page{margin:16mm}body,main{font-size:10pt;background:white;padding:0}h2{font-size:15pt}h1{font-size:24pt}table{font-size:10pt}code{font-size:8.5pt}details{display:none}dt,small{font-size:9pt}}
+</style></head><body><main>
+<header><small>X6 &nbsp; / &nbsp; GOOGLE COLAB &nbsp; · &nbsp; 13.12.2026 · 11:03:51 MEZ</small>
+<h1>Die Prüfausgaben stimmen bytegenau überein</h1>
+<p>Kapitel I, Fassung 1.2 und Kapitel II, § 5 &nbsp;·&nbsp; Relationale Kausalstrukturen</p></header>
+<h2>Reproduktion bestanden</h2>
+<table><thead><tr><th>Umgebung</th><th>Python</th><th>Prüfzeit</th><th>Status</th></tr></thead><tbody><tr><td>Colab · CPU</td><td>3.13.18</td><td>9,118 s</td><td>PASS</td></tr><tr><td>Lokal · CPU</td><td>3.12.16</td><td>8,828 s</td><td>PASS</td></tr><tr><td>Lokal · CPU</td><td>3.13.5</td><td>8,751 s</td><td>PASS</td></tr></tbody></table>
+<p>Die Zeit misst die Ausführung des Originalprüfers einschliesslich seiner Unterprozesse. Verbindungsaufbau, Download und Entpacken sind ausgenommen. Die lokalen Kontrollen nutzten das bereits geladene ZIP. Colab lud das Archiv selbst von GitHub Pages.</p>
+<p>Der reguläre Lauf bestätigte die Prüfsummen von 21 Dateien, die Kontrollen an 11’723 Ordnungs-Träger-Kombinationen sowie die Linkvariation und die Gegenprobe für alle 256 Bereiche. Er verwendet archivierte Daten. Die Vorstudien wurden nicht alle von Grund auf neu berechnet.</p>
+<aside><strong>Einordnung</strong> · Dieselbe Implementierung lieferte in drei Umgebungen dieselbe Ausgabe. Die zweite Modellvariante ist damit noch keine physikalisch zulässige Lösung. Der Vorversuch A0 verletzt drei Zeitvergleiche. Die unabhängige Prüfung durch Dritte steht aus. <strong>P3 bleibt auf HOLD.</strong></aside>
+<h2>Kosten und Zugriff</h2>
+<p>Colab zeigte vor dem Start kein Abonnement, null verfügbare Recheneinheiten und die CPU als gewählte Hardware. Es wurden keine Käufe ausgelöst. Google speicherte das Notebook im Konto. Die Laufzeit erhielt keinen eingebundenen Drive-Speicher und benötigte weder Schlüssel noch Paketinstallationen.</p>
+<p>Grösse und SHA-256 wurden vor dem Entpacken geprüft. In fünf Python-Prozessen registrierte die Zusatzkontrolle keine Socket-Ereignisse. Sie überwacht Python-Ereignisse und garantiert keine vollständige Netzwerkisolation. Nach der Sicherung wurde die temporäre Laufzeit getrennt und gelöscht.</p>
+<h2>Nachweis und Rückgabe</h2>
+<p>Der direkte JSON-Download lieferte im verwendeten Browser keine Datei. Die Sicherung aus dem Colab-Editor stimmt mit der vom Notebook ausgegebenen SHA-256 überein. Die Protokolle enthalten unterschiedliche Laufzeiten und Zeitstempel. Die Standardausgabe des Prüfprogramms ist identisch.</p>
+<p>Für die Drittprüfung nur das separate ZIP mit den Eingaben und der Arbeitsanleitung weitergeben. Dessen Hash kann getrennt übermittelt werden. Wer die Vergleichswerte erst nach Abgabe sehen soll, erhält den Bericht und das Notebook erst danach.</p>
+<dl><dt>Archiv 1.2</dt><dd><code>cc654aa08bd21e09cec0c5bb79dfaa63176b5849ac2ee044ce85f192d6eb25af</code></dd><dt>Standardausgabe aller drei Läufe</dt><dd><code>d008e943238602066d12d8da7f8cacbb731789c2849108f3b50d44ef7c0fe8f6</code></dd><dt>JSON aus Google Colab</dt><dd><code>f0d0ec085c497b6816cdfab01b9d680f1ad1014089942f87c0b173788b0af6ad</code></dd><dt>Notebook vor dem Hochladen</dt><dd><code>9b28e1233bebe4f053980662bfa69c01488340a14d687ab5e8a0eff785845c97</code></dd><dt>Paket für Drittpersonen</dt><dd><code>ebef4b2e2163daa595d5562e171d4d535f983b5ac4721d46b46cc1ca4632f88e</code></dd></dl>
+<details><summary>Vollständige Standardausgabe aus Colab</summary><pre>OK · SHA-256 21 Dateien
+OK · Kantenlemma, Siebenerbeispiele und Vergleichsfaktoren
+OK · 11723 Ordnungs-Träger-Kombinationen, 1088 verschiedene Hüllen
+OK · 2553 Vierer, 5402 Endpaare, 11427 Endtripel
+OK · Satz 2, vier Schichtänderungen, Korollar 2.1 in 256 Bereichen
+OK · SHA-256 der aufgeführten Dateien
+OK · Abbildung 1, eingebettetes SVG, PNG-Format, 66/96, beide Gewichte und 32 Gegenpaare
+OK · Gleichheit der Ergebnistabellen und der rationalen Kontrollen
+OK · Direkte Archivlesung · 14 + 20 + 32, 43/22/3, ungleiche Gewichte bei 19 und 21
+OK · 32 historische Gegenpaare mit gleichen lokalen Ankerwerten
+OK · 1922 Endlösungen · w19 182247193871546959856615302670679546779596677792343545009/25000000000000000000000000000000000000000000000000000000000000000000 [&#x27;-&#x27;, &#x27;N25_light_27&#x27;, 143] [&#x27;+&#x27;, &#x27;N25_light_27&#x27;, 2159]
+OK · 1922 Endlösungen · w21 94988967134223576625204460764223888023731562972372822013/25000000000000000000000000000000000000000000000000000000000000000000 [&#x27;-&#x27;, &#x27;N26_light_25&#x27;, 2141] [&#x27;+&#x27;, &#x27;N26_light_25&#x27;, 125]
+PASS · Kapitel I · Geltungsbereich gemäss Prüfbericht · P3 HOLD
+OK · Prüfsummen
+OK · Eingangsdaten aus öffentlicher Fassung 1.1 rekonstruiert
+N 25 |E,H,P,H(P),H[P],TC(H[P])| = [190, 40, 148, 30, 29, 136]
+N 26 |E,H,P,H(P),H[P],TC(H[P])| = [205, 45, 159, 35, 34, 147]
+256 Boxen: Änderung des Links und Gegenprobe mit fester Ordnung bestanden.
+Vorversuch A0: Kontraktion lokal bestätigt, Ordnungsverletzungen [(19, 21), (20, 21), (20, 22)]
+Kontraktionsschranke (gerundet) 4.698175070781781e-44
+Qubit-Kontrolle 1 [1, 0]
+Qubit-Kontrolle 0 [0, 1]
+Qubit-Kontrolle None [0, 0]
+PASS · interne Gegenprüfung. Keine Freigabe von P3.
+OK · SHA-256 21 Dateien
+PASS · Kapitel I 1.2 und Auftakt Kapitel II · interne Prüfung · P3 HOLD</pre></details>
+<footer><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/b44c1ac7596302503e60d5f0d124b74028d52f35">Quellstand b44c1ac</a> &nbsp;·&nbsp; <a href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/kapitel_i_v1_2/X6_Kapitel_I_II_Pruefpaket_v1_2.zip">Originalarchiv 1.2</a> &nbsp;·&nbsp; <a href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/kapitel_i_v1_2/">Manuskript</a></footer></main></body></html>
