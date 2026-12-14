@@ -24,6 +24,8 @@ Rahmen. v0.2 ergänzt v0.1; beide Fassungen bleiben separat zitierbar.
 
 [Die 15 Rechenstufen mit Satz, Quellen und vollständiger Nachrechnung](SERIES.md) schliessen die 38 offenen Zellen aus #122. Über 2’367 Endzellen gilt die Schranke bei TV bis 1/4 im untersuchten Würfel gegenüber **einer festen Referenz**. Die ursprünglichen Fassungen v0.1 und v0.2 bleiben unverändert.
 
+[Prüfbericht, Methoden und Reproduktion](SERIES.md) · [SHA-256 der 263 Fachdateien](EIGENZEIT_15.sha256) · [Integrationscommit](https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/0014ef1733e5219b16e100106c725eda2f7ab00e) · [PR-Prüfung](https://github.com/thomasmgfeller/x6-spectral-astrolabium/actions/runs/49182738749) · [Prüfung auf main](https://github.com/thomasmgfeller/x6-spectral-astrolabium/actions/runs/49185047886)
+
 ### Was gezeigt wird und was offen bleibt
 
 - v0.1 formuliert ein Identifizierbarkeitskriterium auf einer kompakten Modellklasse

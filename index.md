@@ -31,7 +31,7 @@ All 38 open cells for three moving supports are resolved. Against one fixed refe
 Physicists are invited to check the proofs, reproduce the calculations and propose counterexamples. Please specify the document version, theorem or equation, and your assumptions. Research drafts awaiting independent expert review; the PDFs are in German.
 
 - [New: variance bounds, density budget and reproducible checks →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/cspp/variance_budget_v0_4/README.md)
-- [GFEST · 15 stages and scope (DE/EN) →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/docs/research/eigenzeit/gfest/SERIES.md)
+- [GFEST · Verification, 15 stages and SHA-256 (DE/EN) →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/docs/research/eigenzeit/gfest/SERIES.md)
 - [New v0.5: conditional 20-geometry gate, derivation & replay →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/eigenzeit_4d/constrained_region_v0_5/README.md)
 - [v0.4: information budgets, geometry checks & remaining limit →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/eigenzeit_4d/refined_bound_v0_4/README.md)
 - [v0.3: certificates, derivation & full replay →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/eigenzeit_4d/joint_region_v0_3/README.md)
