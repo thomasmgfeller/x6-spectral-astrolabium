@@ -5,18 +5,21 @@ import hashlib
 import html
 from html.parser import HTMLParser
 import json
+import os
 import posixpath
 from pathlib import Path, PurePosixPath
 import re
 import stat
 import subprocess
+import sys
 from urllib.parse import quote, unquote, urljoin, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = 'thomasmgfeller/x6-spectral-astrolabium'
 PROJECT_PATH = '/x6-spectral-astrolabium/'
 SITE_HOST = 'thomasmgfeller.github.io'
-MAX_BYTES = 250_000_000
+WARNING_BYTES = 400_000_000
+MAX_BYTES = 500_000_000
 WEB_SUFFIXES = {
     '.html', '.htm', '.css', '.js', '.mjs', '.svg', '.png', '.jpg', '.jpeg',
     '.gif', '.webp', '.ico', '.woff', '.woff2', '.ttf', '.otf', '.pdf',
@@ -222,6 +225,28 @@ def repository_url(path, revision, directory=False, query='', fragment=''):
     return urlunsplit((*urlsplit(url)[:3], query, fragment))
 
 
+def check_size(estimate, max_bytes):
+    """Apply both thresholds to the final TAR estimate, including the build record."""
+    if estimate > max_bytes:
+        raise BuildError(f'Pages size gate: {estimate} estimated bytes > {max_bytes}')
+    if estimate < WARNING_BYTES:
+        return
+    message = (f'Estimated Pages archive {estimate:,} bytes has reached the '
+               f'{WARNING_BYTES / 1_000_000:g} MB warning threshold. '
+               f'{max_bytes - estimate:,} bytes remain before the {max_bytes:,}-byte limit.')
+    if os.environ.get('GITHUB_ACTIONS') != 'true':
+        print(f'WARNING: {message}', file=sys.stderr)
+        return
+    print(f'::warning title=X6 Pages size::{message}')
+    summary = os.environ.get('GITHUB_STEP_SUMMARY')
+    if summary:
+        try:
+            with open(summary, 'a', encoding='utf-8') as stream:
+                stream.write(f'\n### X6 Pages size warning\n\n{message}\n')
+        except OSError as exc:
+            print(f'Could not append the Pages warning to the job summary: {exc}', file=sys.stderr)
+
+
 def build(root, output, revision, max_bytes=MAX_BYTES, runtime_files=RUNTIME_FILES,
           split_downloads=SPLIT_DOWNLOADS):
     if Path(output).is_symlink():
@@ -319,7 +344,8 @@ def build(root, output, revision, max_bytes=MAX_BYTES, runtime_files=RUNTIME_FIL
         'schema': 'x6.pages-build/1', 'source_commit': revision,
         'files': len(rendered) + 1, 'html_pages': len(pages),
         'content_bytes': content_bytes, 'tar_upper_estimate_bytes': 0,
-        'maximum_bytes': max_bytes, 'rewritten_navigation_links': len(rewritten),
+        'warning_bytes': WARNING_BYTES, 'maximum_bytes': max_bytes,
+        'rewritten_navigation_links': len(rewritten),
         'preexisting_unresolved_navigation_links': sorted(preexisting_missing, key=lambda x: (x['source'], x['href'])),
         'runtime_files': sorted(runtime_files),
         'download_sha256': verified_downloads,
@@ -336,8 +362,7 @@ def build(root, output, revision, max_bytes=MAX_BYTES, runtime_files=RUNTIME_FIL
         report['tar_upper_estimate_bytes'] = estimate
     else:
         raise BuildError('Unable to stabilize build-record size')
-    if estimate > max_bytes:
-        raise BuildError(f'Pages size gate: {estimate} estimated bytes > {max_bytes}')
+    check_size(estimate, max_bytes)
     rendered['site-build.json'] = record
     output.mkdir(parents=True)
     for name, data in rendered.items():

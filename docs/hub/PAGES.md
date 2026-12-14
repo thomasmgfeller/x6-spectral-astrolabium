@@ -32,9 +32,21 @@ counts the result against the same size limit and records the digest in
 
 The build accepts only regular tracked files, refuses symlinks and submodules,
 and requires a fresh output directory outside the repository. It verifies that
-copied source bytes did not change during the build. A conservative **250 MB**
-gate includes a TAR-header allowance. Oversized builds fail before deployment.
-`site-build.json` identifies the deployed source commit, size and runtime files.
+copied source bytes did not change during the build.
+
+## Size limits
+
+The build checks the final TAR estimate, including headers and the build
+record. One MB is 1,000,000 bytes.
+
+- Below **400 MB** the build proceeds without a size warning.
+- From **400 MB through 500 MB** each build reports the estimated size and
+  remaining bytes. GitHub Actions shows a warning annotation and a job summary.
+  Local builds print the warning to standard error. Publication can proceed.
+- Above **500 MB** the build stops before writing the output directory.
+
+The deployed `site-build.json` records the source commit, runtime files,
+`tar_upper_estimate_bytes`, `warning_bytes` and `maximum_bytes`.
 
 The build record also lists already-missing historical navigation targets. It
 does not invent source URLs for files absent from the repository. Missing
