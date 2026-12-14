@@ -31,7 +31,7 @@ Bei drei beweglichen Stützpunkten sind alle 38 offenen Zellen geklärt. Gegenü
 Wir laden Physikerinnen und Physiker zu unabhängiger Beweisprüfung, Reproduktion und Gegenbeispielen ein. Bitte nennen Sie Dokumentversion, Satz oder Gleichung und Ihre Annahmen. Forschungsentwürfe, noch ohne unabhängige fachliche Begutachtung.
 
 - [Neu: Varianzgrenzen, Dichtebudget und reproduzierbare Prüfungen →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/cspp/variance_budget_v0_4/README.md)
-- [GFEST · 15 Rechenstufen und ihre Grenzen →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/docs/research/eigenzeit/gfest/SERIES.md)
+- [GFEST · Prüfbericht, 15 Rechenstufen und SHA-256 →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/docs/research/eigenzeit/gfest/SERIES.md)
 - [Neu v0.5: bedingter 20-Geometrien-Test, Herleitung & Prüfung →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/eigenzeit_4d/constrained_region_v0_5/README.md)
 - [v0.4: Informationsbudget, Geometrieprüfung & offene Grenze →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/eigenzeit_4d/refined_bound_v0_4/README.md)
 - [v0.3: Zertifikate, Herleitung & vollständige Prüfung →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/eigenzeit_4d/joint_region_v0_3/README.md)
