@@ -12,6 +12,8 @@ Die formale Prüfung beginnt bei den angegebenen Integralen und Schichtgewichten
 - [Formaler Prüfbericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_metrik_rand_lean4_v0_1/X6_Lean4_Rand.html) und [Lean-Prüfpaket](https://github.com/thomasmgfeller/x6-spectral-astrolabium/raw/refs/heads/main/research/rax_cqg/dust_collapse/p3_metrik_rand_lean4_v0_1/X6_Lean4_Rand_Pruefpaket.zip) mit Eingabedaten, Dezimalexport und vollständigem Prüfprogramm. Die direkt einsehbaren Dateien unter [lean](lean) stimmen mit dem Archiv überein.
 - [SHA-256](SHA256SUMS) für Berichte, Archive und Quellen. Die archivierten README-Dateien beschreiben die internen Prüflisten, die Umgebung und die feste Wahl der Zufallsfolgen. Beide Pakete enthalten die zugehörigen Lizenz- und Herkunftsangaben.
 
+Die Webansicht entpackt die 92 Beweise im Browser. Die Prüfung vergleicht das entpackte Verzeichnis bytegenau mit der Originalfassung. Im Lean-Prüfpaket ist der vollständige Bericht auch ohne diese Browserfunktion lesbar.
+
 ## Wiederholung
 
 Im Ordner dieser Veröffentlichung prüfen die ersten beiden Befehle die Dateien, die Herkunft der Eingaben und den Dezimalexport. Der dritte Befehl simuliert die Streuungen erneut und kontrolliert den interaktiven Bericht.

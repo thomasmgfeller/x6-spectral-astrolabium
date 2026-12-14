@@ -5,6 +5,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 import argparse
+import base64
+import gzip
 import subprocess
 import sys
 
@@ -33,6 +35,38 @@ def manifest(folder):
     return seen
 
 
+def web_report(original, encoded):
+    """The browser expands only the 92 proof entries. All other content is static."""
+    start = original.index(b'<details class="proof"')
+    end = original.rindex(b'</details>') + len(b'</details>')
+    entries = original[start:end]
+    check(entries.count(b'<details class="proof"') == 92, "proof count")
+    check(gzip.decompress(base64.b64decode(encoded, validate=True)) == entries, "proof bytes")
+    fallback = """<div id="proof-list"><p>Alle 92 Beweise stehen in der
+<a href="X6_Lean4_Rand_Pruefpaket.zip" download>Offline-Ausgabe im Prüfpaket</a>
+und in den <a href="lean/X6/">Lean-Quellen</a>. Die Webansicht benötigt
+JavaScript und einen Browser mit Unterstützung für die Gzip-Dekompression.</p></div>
+<script type="application/octet-stream" id="proof-data">""".encode() + encoded + b"</script>"
+    loader = b"""async function loadProofs(){
+  const query=document.querySelector('#query'),clear=document.querySelector('#clear');
+  query.disabled=clear.disabled=true;
+  try {
+    const encoded=document.getElementById('proof-data').textContent;
+    const bytes=Uint8Array.from(atob(encoded),ch=>ch.charCodeAt(0));
+    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    const html=await new Response(stream).text();
+    const template=document.createElement('template');
+    template.innerHTML=html;
+    if(template.content.querySelectorAll('details.proof').length!==92)return;
+    document.getElementById('proof-list').replaceChildren(template.content);
+    query.disabled=clear.disabled=false;
+  } catch { return }
+"""
+    tail = original[end:].replace(b'<script>', b'<script>'+loader, 1)
+    tail = tail.replace(b'</script>', b'}\nloadProofs();\n</script>', 1)
+    return original[:start] + fallback + tail
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--full", action="store_true", help="also regenerate both simulations and check the display")
@@ -56,7 +90,13 @@ def main():
                 copies.append("Bericht.md")
             for name in copies:
                 rel = name if name.endswith((".html", ".md")) else "lean/" + name
-                check(rel in published and (ROOT/rel).read_bytes() == (work/name).read_bytes(), name)
+                published_bytes = (ROOT/rel).read_bytes()
+                original = (work/name).read_bytes()
+                if name == LEAN + ".html":
+                    marker = b'id="proof-data">'
+                    data = published_bytes.split(marker, 1)[1].split(b"</script>", 1)[0]
+                    original = web_report(original, data)
+                check(rel in published and published_bytes == original, name)
         source = Path(temp) / STUDY
         proofs = Path(temp) / LEAN
         for p in (proofs / "Data").iterdir():
