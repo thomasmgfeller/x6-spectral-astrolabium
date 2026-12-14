@@ -20,6 +20,10 @@ möglicherweise korrelierte Kausalzählungen beobachtet werden?
 v0.2. v0.1 liefert die vollständigen Definitionen und den allgemeinen bedingten
 Rahmen. v0.2 ergänzt v0.1; beide Fassungen bleiben separat zitierbar.
 
+### Ergänzung vom 14. Dezember 2026
+
+[Die 15 Rechenstufen mit Satz, Quellen und vollständiger Nachrechnung](SERIES.md) schliessen die 38 offenen Zellen aus #122. Über 2’367 Endzellen gilt die Schranke bei TV bis 1/4 im untersuchten Würfel gegenüber **einer festen Referenz**. Die ursprünglichen Fassungen v0.1 und v0.2 bleiben unverändert.
+
 ### Was gezeigt wird und was offen bleibt
 
 - v0.1 formuliert ein Identifizierbarkeitskriterium auf einer kompakten Modellklasse
@@ -34,8 +38,7 @@ Rahmen. v0.2 ergänzt v0.1; beide Fassungen bleiben separat zitierbar.
 - Das ist keine 7%-Genauigkeitsgarantie aus einer einzelnen Stichprobe.
   Der ursprüngliche allgemeine Claim `TV(Pθ,Pθ′) ≤ 1/4 ⇒ g ≤ 1/5` bleibt offen.
   Die 38 offenen Zellen aus [PR #122](https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/122)
-  werden durch die Ergänzung nicht geschlossen. Veröffentlichung bedeutet keine
-  Zusammenführung dieses separaten Forschungs-PRs.
+  schliesst die gesonderte Rechnung #124, wie oben dokumentiert.
 - Algebraische Kontrollen, numerische Diagnostik und lokale rationale Zertifikate
   sind im Material getrennt ausgewiesen. Keine formale Verifikation, kein
   unabhängiges Peer Review und kein Neuheitsanspruch werden behauptet.
@@ -97,8 +100,7 @@ and conditional stability statements. The local `g < 0.07` certificate assumes
 that each complete observation law is within TV `1e-5` of the archived reference,
 under the declared complete labelled Poisson-landmark model with known density
 and scale. It is not a statistical reconstruction guarantee from one sample.
-The original general claim at pairwise TV `1/4` remains open, as do the 38 cells
-referenced in PR #122. No independent expert review, proof-assistant verification
+The original general claim at pairwise TV `1/4` remains open. The [separate three-support study](SERIES.md) closes all 38 cells from #122 for one fixed reference. No independent expert review, proof-assistant verification
 or novelty claim is asserted.
 
 [Submit scientific feedback](https://github.com/thomasmgfeller/x6-spectral-astrolabium/issues/new?template=01-math.yml&title=GFEST%3A%20)

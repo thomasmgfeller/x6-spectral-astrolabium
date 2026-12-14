@@ -615,6 +615,8 @@ packages and explicit scope. Physicists working on causal sets, Lorentzian geome
 and inverse problems are invited to review, reproduce and propose counterexamples.
 The local certificate does not close the general claim at TV 1/4.
 
+**14 December 2026.** The [15-stage Eigenzeit calculation](docs/research/eigenzeit/gfest/SERIES.md) closes the 38 unresolved cells in #122. The 2,367 terminal cells cover the closed cube for three moving supports against one fixed reference in 2+1 dimensions. Arbitrary pairs remain open.
+
 [Deutsch: Dokumente direkt auf der Startseite](https://thomasmgfeller.github.io/x6-spectral-astrolabium/de/#eigenzeit-results)
 · [English landing page](https://thomasmgfeller.github.io/x6-spectral-astrolabium/#eigenzeit-results).
 
