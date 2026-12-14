@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="de-CH"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Autonomie 4 · Zwei Zeitabstände als Anfangsgesetz</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f1;color:#142f39;font:17px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#0d313e;color:#fcfaf0;border-bottom:5px solid #77d2bf}
+header>div,main,footer,nav{width:min(950px,100%);margin:auto;padding-inline:clamp(17px,5.6vw,54px)}
+header>div{padding-block:32px 36px}h1,h2,h3,p,figure{margin:0}h1,h2,.num{font:400 2rem/1.13 Georgia,serif;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5.6vw,3.75rem);margin:26px 0 21px;max-width:21ch}h2{font-size:clamp(1.68rem,4vw,2.34rem);margin:6px 0 18px}
+h3{font-size:1.09rem;margin:18px 0 7px}p{margin-bottom:13px;max-width:76ch}p:last-child{margin-bottom:0}header p{font-size:1.1em;color:#e2f2ef;max-width:66ch}
+.line,nav,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px 18px}.line{justify-content:space-between}
+.line,.label,dt{font-size:.78rem;font-weight:740;text-transform:uppercase;letter-spacing:.09em;color:#0b6a5b}.line{color:#a5e6d8}
+nav{padding-block:15px;gap:7px 24px;font-weight:700;font-size:.91rem}a{color:#006255;text-underline-offset:4px}
+section{border-top:1px solid #c4d1ca;padding:29px 0}figure,details,.panel{border:1px solid #d4dfd8;background:white;border-radius:13px;margin:18px 0;padding:clamp(14px,3vw,23px)}
+small,.small,figcaption,footer{font-size:.91rem;color:#445d67}summary{cursor:pointer;font-weight:740;color:#006456}details[open] summary{margin-bottom:14px}
+.formula{font:1.12rem/1.64 Georgia,serif;overflow-wrap:anywhere;margin:8px 0 15px}.note{padding:17px 19px;background:#e1f1ec;border-left:4px solid #107762;border-radius:0 9px 9px 0;margin:16px 0}.warm{background:#f9ebdd;border-color:#ae4929}
+.row{display:grid;grid-template-columns:1fr 1.62fr;gap:12px 24px;padding:16px 2px;border-bottom:1px solid #d3dbd5}
+.row:last-child{border-bottom:0;padding-bottom:0}.row>strong{line-height:1.39}.pass{color:#006453}.neg{color:#9d3d22}
+.barline{display:flex;align-items:baseline;justify-content:space-between;gap:4px;flex-wrap:wrap;margin:15px 0 6px}.track{height:13px;background:#e9efeb;border-radius:3px;overflow:hidden}.bar{height:100%;background:#0e7466}.rust{background:#b65029}
+.axis{display:flex;justify-content:space-between;font-size:.82rem;color:#4c666e;margin:3px 0 12px}
+button,select,input{font:inherit;min-height:44px;accent-color:#006c5d}button,select{border-radius:8px;padding:8px 12px;color:#0c554b;background:#fff;border:1px solid #6b9f94;cursor:pointer}
+button.primary{background:#006550;color:white;font-weight:650}select{max-width:100%;width:100%;margin:5px 0 13px}
+:focus-visible{outline:3px solid #e1a345;outline-offset:3px}.actions{gap:8px;justify-content:space-between}label{display:block;font-weight:700;font-size:.92rem}
+input{width:100%;margin:0;cursor:pointer}.live{padding:17px 19px;background:#e7f3ef;border-radius:8px;margin-top:15px}
+.num{color:#005a4b;font-size:clamp(1.7rem,5vw,2.33rem);margin:6px 0 12px}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 16px;margin:17px 0 0}dl div{border-top:1px solid #b4d4c8;padding-top:9px}dd{margin:3px 0;font-size:1.08rem;font-weight:700}
+footer{padding-block:20px 42px;border-top:1px solid #c8d4cf}footer p{max-width:none}
+@media(max-width:580px){body{font-size:16px}.row{grid-template-columns:auto;gap:5px}.line{font-size:.7rem}.barline{font-size:.94rem}nav{gap:8px 16px}dl{grid-template-columns:1fr;gap:5px}dl div{display:flex;justify-content:space-between;align-items:center;padding:3px 0}.actions button{font-size:.88rem;padding:7px 8px}.live{padding:14px}section{padding-block:23px}}
+@media print{body{background:white;font-size:10.5pt}header,.line,header p{color:#143441;background:white}h1{font-size:28pt}h2{font-size:20pt}nav,.actions,input,select,.controls{display:none}section{padding-block:16px}.note,.row,figure,.panel,details{break-inside:avoid}h2,h3{break-after:avoid}header>div,main,footer{padding-inline:0}*{print-color-adjust:exact}}
+
+h1{max-width:22ch}header .small{color:#acded5}.eq{font:1.25rem/1.5 Georgia,serif;overflow-wrap:anywhere}
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 16px}
+.terms div{border-block-start:3px solid #9e432e;background:#fff;padding:14px;border-radius:0 0 9px 9px}
+.terms div:nth-child(2){border-color:#006654}.terms b{display:block;font:400 clamp(1.55rem,4.7vw,2.35rem)/1.2 Georgia,serif;white-space:nowrap;margin-top:7px}
+.terms span,.cap{font-weight:700;color:#46606a;font-size:.88rem}
+.slider{max-width:none;margin:15px 0 0}.actions{justify-content:start}.k{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.k output{font:bold 1.5rem/1.3 system-ui;color:#155e57}
+.gates{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.gates>div{border:1px solid #cdd9d3;border-radius:8px;padding:15px}.gates b{display:block}.gates strong{font:normal 2rem/1.3 Georgia,serif;display:block;margin:6px 0}
+.call{display:block;background:#e0f1ed;padding:14px 18px;border-radius:8px;color:#164940}
+figcaption{line-height:1.43}.eqrow{display:flex;flex-wrap:wrap;gap:9px 23px}
+table{border-collapse:collapse;width:100%;font-size:.94rem}th,td{padding:11px 6px;border-bottom:1px solid #d3ddd6;text-align:right;vertical-align:middle}th:first-child,td:first-child{text-align:left}td:not(:first-child){white-space:nowrap}th{font-size:.83rem;line-height:1.35;color:#184b48}tr:last-child td{border-bottom:0}
+.navtag{border:1px solid #99ceb9;border-radius:18px;padding:4px 9px}strong.neg{color:#9d3d22}
+@media(max-width:540px){.terms{gap:6px}.terms div{padding:9px 6px}.terms span{font-size:.75rem}.terms b{font-size:clamp(1.12rem,5vw,1.5rem)}.gates{gap:7px}.gates>div{padding:11px 8px}.gates strong{font-size:1.6rem}.gates span,.gates b{font-size:.87rem}th,td{padding:9px 3px;font-size:.78rem}details{padding:12px}table{table-layout:fixed}th:first-child{width:29%}.actions button{font-size:.82rem}}
+@media print{header .small{color:#1a4c4a}.slider,.interactive{display:none}section{break-inside:auto}.terms,table{break-inside:avoid}header>div{padding-block:12px}.terms b{font-size:19pt}}
+</style></head>
+<body><header><div>
+<div class="line"><span>X6 &nbsp; / &nbsp; CST-DUST &nbsp; · &nbsp; Autonomie 04</span><span class="navtag">P3 · HOLD</span></div>
+<h1>Wie müssen sich die drei Anfangsreaktionen ändern?</h1>
+<p>Für beide untersuchten Impulsvorgaben müssen die Reaktionen bei 0 und 2 sinken und bei 1 steigen. Ein Anfangsgesetz mit gleicher Kopplung auf beiden frühen Zeitabständen kann das in keiner der beiden Ordnungen leisten.</p>
+<p class="small">14. Dezember 2026 &nbsp; · &nbsp; N25 und N26 &nbsp; · &nbsp; Interne Modellprüfung</p>
+</div></header>
+<nav aria-label="Inhalt"><a href="#grenzen">Drei Reaktionen</a><a href="#gesetz">Anfangsgesetz</a><a href="#beweis">Nachweis</a><a href="#folge">Folgerung</a></nav>
+<main>
+<section id="grenzen">
+<div class="label">01 &nbsp; / &nbsp; Was der Anfang liefern müsste</div>
+<h2>Eine Änderung an nur einem Ort reicht nicht</h2>
+<p>Die ersten drei Ereignisse haben bereits untereinander Verbindungen. Aus ihnen ergeben sich die Reaktionen, die wir in Schritt 3 als Startwerte verwendet haben. Das Symbol δ bezeichnet hier die Änderung gegenüber diesem Ausgangswert am jeweiligen Ereignis.</p>
+<p>Für die beiden Impulsvorgaben aus Schritt 3 gelten gleichzeitig diese notwendigen Grenzen in Modelleinheiten.</p>
+<div class="terms" aria-label="Notwendige Abweichungen">
+<div><span>Ereignis 0</span><b>δ₀ &lt; −4,71</b></div>
+<div><span>Ereignis 1</span><b>δ₁ &gt; 8,60</b></div>
+<div><span>Ereignis 2</span><b>δ₂ &lt; −2,06</b></div>
+</div>
+<p>Diese Werte sind Mindestanforderungen. Ob es eine vollständige Lösung mit geeigneten Reaktionen gibt, bleibt offen.</p>
+<details><summary>Wie unterscheiden sich die beiden Zeiten bei 18?</summary>
+<p>Für Ereignis 18 gibt es zwei rechnerisch zulässige Zeiten. Die Tabelle zeigt, wie sich die notwendigen Grenzen mit der gewählten Zeit und der Impulsstärke d verschieben.</p>
+<table aria-label="Schranken nach Zeit und Impulsstärke"><thead><tr><th>d und Zeit</th><th>δ₀ kleiner als</th><th>δ₁ grösser als</th><th>δ₂ kleiner als</th></tr></thead>
+<tbody><tr><td>⅛ · früher</td><td>−36,16</td><td>40,06</td><td>−8,35</td></tr>
+<tr><td>⅛ · später</td><td>−4,71</td><td>8,60</td><td>−2,06</td></tr>
+<tr><td>b/8 · früher</td><td>−78,68</td><td>82,57</td><td>−16,85</td></tr>
+<tr><td>b/8 · später</td><td>−15,77</td><td>19,66</td><td>−4,27</td></tr></tbody></table>
+<p class="small">Alle Grenzen sind nach aussen gerundet. Die 456 Gitterzeilen ergeben mit den beiden Ordnungen 912 Kombinationen. Beide Wurzeln wurden innerhalb jeder Kombination berücksichtigt.</p></details>
+</section>
+<section id="gesetz"><div class="label">02 &nbsp; / &nbsp; Ein Gesetz aus den frühen Zeiten</div>
+<h2>Was passiert bei gleicher Kopplung?</h2>
+<p>Wir legen das Stellwort W vor dem Start fest. Die Quelle kennt nur die Zeiten 0, 1 und b sowie die gewählte Kopplung κ. Sie bildet die Quadrate der Zeitabstände von 0 nach 1 und von 1 nach 2 und gewichtet beide gleich. Die Ableitungen dieser zusätzlichen Wirkung ergeben die Änderungen der drei Reaktionen.</p>
+<p class="eq">δ = κ · (1, b − 2, −(b − 1))</p>
+<p>Bei κ = 1 übersteigt der alte Prüfausdruck aus Schritt 3 den Wert 10,9998. Der geforderte Wert von 4,032 ist damit überschritten. Zwei weitere Bilanzen zeigen, weshalb trotzdem keine Fortsetzung möglich ist.</p>
+<div class="note">
+<p><strong>Bedingung A</strong> verlangt κ &lt; −13,865.</p>
+<p><strong>Bedingung B</strong> verlangt κ &gt; 0.</p>
+<p>Das schliesst jede gemeinsame reelle Kopplung aus, auch ausserhalb des Reglerbereichs.</p></div>
+<figure class="interactive" id="demo" hidden>
+<div class="label">Beispiel &nbsp; / &nbsp; k = 1</div>
+<div class="k"><label for="kappa">Gemeinsame Kopplung κ</label><output id="value" for="kappa">1</output></div>
+<input class="slider" id="kappa" type="range" min="-25" max="10" step="0.25" value="1">
+<div class="axis"><span>−25</span><span>+10</span></div>
+<div class="actions" aria-label="Beispiele"><button type="button" id="left">κ = −15</button><button type="button" id="zero">κ = 0</button><button type="button" id="right">κ = 1</button></div>
+<div aria-live="polite"><div class="gates">
+<div><b>A &gt; 2,773</b><strong id="a"></strong><span id="ra"></span></div>
+<div><b>B &gt; 1,707</b><strong id="b"></strong><span id="rb"></span></div>
+</div><p class="call" id="decision"></p></div>
+<figcaption>Der Regler setzt b = 2 + 1/2²¹ und zeigt A = −κ/5 und B = κ(5 + 4/2²¹). Die Anzeige ist gerundet. Die Entscheidungen werden mit ganzen Zahlen geprüft.</figcaption>
+</figure>
+<details><summary>Wirkung und Eingangsgrössen</summary>
+<p class="eq">Sₚ = −κ [(t₁ − t₀)² + (t₂ − t₁)²] / 2</p>
+<p>Die Reaktionsänderung ist der Gradient dieser Wirkung nach den drei Zeiten. Die Wirkungsform ist eine Modellhypothese. Eine unabhängige physikalische Begründung steht aus. Die Wahl κ = 1 dient als Kontrollversuch. Die vier Impulse werden separat nach der Vorschrift aus Schritt 3 gesetzt.</p>
+<p>Der Quellengenerator liest keine Historie, keine spätere Endzeit und keine Tabelle mit Sollzeiten. Für die anschliessende Prüfung der Fortsetzung werden die nominellen Modellvorgaben aus der Vorstudie verwendet.</p>
+</details>
+</section>
+<section id="beweis"><div class="label">03 &nbsp; / &nbsp; Was unabhängig vom Ansatz gilt</div>
+<h2>Zwei Bilanzen schränken jede Quelle ein</h2>
+<p>Wir zählen die Beiträge jeder Verbindung an ihren beiden Enden mit entgegengesetztem Vorzeichen. Zwei verschiedene Gewichtungen der Zeitgleichungen lassen die unbekannten Randreaktionen und die Stellkräfte wegfallen. Die übrigen Koeffizienten haben ein überprüfbares Vorzeichen.</p>
+<div class="panel">
+<p class="eq">A = 0,8 δ₀ + δ₁ + δ₂ &gt; 2,773</p>
+<p class="eq">B = −δ₁ − 5 δ₂ &gt; 1,707</p>
+<p>Aus fünfmal A plus einmal B folgt nach Division durch vier</p>
+<p class="eq"><strong>δ₀ + δ₁ &gt; 3,893.</strong></p>
+</div>
+<p>Diese beiden Bedingungen gelten auch für vier unabhängig veränderliche Impulse mit Beträgen bis 10⁻⁷. Sobald man nur einen der drei Plätze ändert, ist mindestens eine Bedingung verletzt.</p>
+<details><summary>Wie entstehen die drei Einzelgrenzen?</summary>
+<p>Für die beiden speziellen Impulsstärken beträgt der Beitrag von Ereignis 18 mehr als 0,6915. Die ersten beiden Zeitgleichungen liefern damit eine weitere obere Schranke.</p>
+<p class="eq">(6002/4001) δ₀ + δ₁ &lt; 49153631/32008000</p>
+<p>Ziehen wir die untere Schranke für δ₀ + δ₁ ab, folgt δ₀ &lt; −4,71. Durch Einsetzen erhalten wir δ₁ &gt; 8,60 und aus B schliesslich δ₂ &lt; −2,06. Im Prüfpaket stehen die exakten Brüche für beide Zeiten bei 18 und jede Gitterzeile.</p>
+</details>
+<details><summary>Geltungsbereich und Kontrollen</summary>
+<p>Variante A mit N25 oder N26 und den nominellen Sollzeiten. Die offene Grenze liegt bei 8, 9, 10 und T = N−1. Das Gewicht bei T ist 2⁻²⁰. Die weiteren Gewichte sind wie in Schritt 3 beschränkt. Es gelten 0 ≤ W ≤ 4096, K ≥ 2²¹ und b = 2 + k/2²¹. Reihe H umfasst k = ±1 bis ±32 und G umfasst ±1 bis ±6.</p>
+<p>Für die drei Einzelgrenzen oben wird zusätzlich die Impulsvorgabe (0, −εd/2, εd/2, 0) mit ε = 10⁻¹¹ und d = ⅛ oder b/8 benutzt. Hier ist K gleich 2²¹, 2³² oder 2⁴⁰.</p>
+<p>Die Faktoren wurden durch lineare Optimierung gesucht und mit exakten Brüchen geprüft. Eine zweite Rechnung mit ganzzahligen Kantenkoeffizienten bestätigt die Schranken. Beide Rechenwege verwenden die Zeitintervalle aus Schritt 3. Die Prüfung ist intern.</p>
+</details>
+</section>
+<section id="folge"><div class="label">04 &nbsp; / &nbsp; Nächste Entscheidung</div>
+<h2>Woher könnte die Asymmetrie kommen?</h2>
+<p>Erzeugt eine Zusatzwirkung alle drei Änderungen allein und bleibt sie bei einer gemeinsamen Zeitverschiebung unverändert, summieren sich die Änderungen zu null. Dann gelten im erweiterten Impulsbereich sogar</p>
+<p class="eq eqrow"><span>δ₀ &lt; −13,865</span><span>δ₁ &gt; 17,758</span><span>δ₂ &lt; −3,893.</span></p>
+<p>Für eine Wirkung aus zwei getrennten Zeitabständen müssten deren Ableitungen entgegengesetzte Vorzeichen haben. Der nächste Test sollte klären, ob die schon am Anfang bekannte kausale Ordnung diese unterschiedliche Rolle begründen kann.</p>
+<div class="note warm"><strong>P3 bleibt auf HOLD.</strong> Der Versuch schliesst die symmetrische quadratische Kopplung aus. Eine autonome Fortsetzung ist weiterhin offen.</div>
+</section></main>
+<footer><p>Der Bericht ist offline lesbar. Das Prüfpaket enthält die Beweise, die exakten Rechnungen, die Eingabedaten und die unveränderte Vorstudie.</p>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/1dccfd26df03f58c8c0ecad51f9578604804e2f2/research/rax_cqg/dust_collapse/p3_autonomie_startregel_v0_1">Autonomie 3 auf GitHub</a></p></footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+function fmt(x,n){return x.toFixed(n).replace('.',',').replace('-','−')}
+function update(){
+  const u=Math.round(Number(el('kappa').value)*4),m=2097152;
+  const values=[-u/20,u*(5*m+4)/(4*m)];
+  const pass=[-u*1000>2773*20,u*(5*m+4)*1000>1707*4*m];
+  el('value').textContent=fmt(u/4,2);
+  ['a','b'].forEach((s,i)=>{
+    el(s).textContent=fmt(values[i],3);
+    el('r'+s).textContent=pass[i]?'Erfüllt':'Verletzt';
+    el('r'+s).className=pass[i]?'pass':'neg';
+  });
+  el('decision').textContent=pass[0]?'A ist erfüllt. B scheitert an der negativen Kopplung.':pass[1]?'B ist erfüllt. A scheitert an der positiven Kopplung.':'Beide Bedingungen sind verletzt.';
+}
+for(const [key,x] of [['left',-15],['zero',0],['right',1]])el(key).addEventListener('click',()=>{el('kappa').value=x;update()});
+el('kappa').addEventListener('input',update);
+update();el('demo').hidden=false;
+</script></body></html>
