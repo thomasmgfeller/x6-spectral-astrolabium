@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Autonomie 5 · Die Zeit bei Ereignis 21</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#132f3c;font:17px/1.58 system-ui,sans-serif}
+header{background:#102f3e;color:#fff;border-bottom:5px solid #40b2a0}
+header>div,main,footer{max-width:830px;margin:auto;padding:clamp(20px,5vw,44px)}
+small{display:block;font-size:.79rem;letter-spacing:.1em;font-weight:700;color:#95e2d1;text-transform:uppercase}
+h1,h2{overflow-wrap:anywhere;font:normal clamp(2rem,5vw,3.2rem)/1.12 Georgia,serif;margin:.5em 0}
+h2{font-size:1.7rem;margin-top:1.2em}h2:first-child{margin-top:0}
+a{color:#00625c;text-underline-offset:.2em}nav{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+nav a{padding:.65rem .9rem;background:#aff1df;color:#102f3e;text-decoration:none;font-weight:650;border-radius:5px}
+nav a+a{background:white}nav a:hover,nav a:focus-visible{text-decoration:underline}
+code{overflow-wrap:anywhere;font-size:.9em}footer{border-top:1px solid #c6d5d7;font-size:.94rem}
+</style>
+</head>
+<body>
+<header><div>
+<small>X6 · CST-DUST · Autonomie 5 · 14. Dezember 2026</small>
+<h1>Was entscheidet die Zeit bei Ereignis 21?</h1>
+<p>In zwei geprüften Lösungen stimmen die Ordnung und die Zeiten aller Vorgänger von 21 überein. Die stationären Gleichungen erzwingen bei 21 verschiedene Zeiten. Die Anfangsreaktionen der beiden Lösungen unterscheiden sich.</p>
+<nav aria-label="Bericht und Daten">
+<a href="X6_Autonomie_Schritt_5.html">Prüfbericht lesen</a>
+<a href="X6_Autonomie_Schritt_5_Pruefpaket.zip" download>Prüfpaket · 1,39 MB</a>
+</nav></div></header>
+<main>
+<h2>Wie weit liegen die Zeiten auseinander?</h2>
+<p>Für jedes der 76 Paare aus Reihe und k beträgt der Abstand mehr als 0,00002, falls beide Fortsetzungen existieren. Im <a href="X6_Autonomie_Schritt_5.html#controls">interaktiven Vergleich</a> lassen sich die Zeitintervalle für N25 und N26 ablesen. Für H bei k = 32 ist je eine Lösung bei kleinerem Impuls nachgewiesen.</p>
+<h2>Was folgt für die Anfangsregel?</h2>
+<p>Die drei Zusatzreaktionen müssen zusammen grösser als 2,6 sein. Eine geschlossene Wirkung auf den beiden frühen Zeitabständen allein scheidet damit aus. Auch bei frei wählbaren Anfangsreaktionen scheitern beide bisherigen Impulsvorgaben in allen 912 Kombinationen.</p>
+<p>Die zwei Existenznachweise bei d = 1/500 verwenden verschiedene Anfangsreaktionen. Eine gemeinsame autonome Präparation bleibt offen. <strong>P3 bleibt auf HOLD.</strong></p>
+<h2>Wie lässt sich die Rechnung prüfen?</h2>
+<p>Der <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/p3_autonomie_ereignis_21_v0_1/Nachweis.md">mathematische Nachweis</a> beschreibt Annahmen und Beweise. Nach dem Entpacken des Archivs startet <code>python3 -B verify.py --full --node</code> im Studienordner die vollständige Prüfung samt Vorstudien.</p>
+<p><a href="SHA256SUMS" download>SHA-256-Prüfsummen</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/p3_autonomie_ereignis_21_v0_1">Prüfanleitung auf GitHub</a></p>
+</main>
+<footer><a href="../p3_autonomie_anfangsgesetz_v0_1/index.html">Autonomie 4 · Anfangsgesetz und drei Reaktionen</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse">Staubkollaps</a></footer>
+</body>
+</html>
