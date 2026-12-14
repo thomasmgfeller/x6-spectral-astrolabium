@@ -1,15 +1,18 @@
 """Exercise the Pages projection's integrity and deployment boundaries."""
+from contextlib import redirect_stderr, redirect_stdout
 import hashlib
 from html.parser import HTMLParser
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 import tarfile
 import tempfile
 import unittest
+from unittest import mock
 
 
 sys.dont_write_bytecode = True
@@ -325,6 +328,40 @@ class BuildPagesTests(unittest.TestCase):
                 with self.assertRaisesRegex(pages.BuildError, "full commit SHA"):
                     pages.build(self.root, self.output, revision, runtime_files=set())
         self.assertFalse(self.output.exists())
+
+    def test_pages_size_thresholds_in_actions(self):
+        self.assertEqual(pages.WARNING_BYTES, 400_000_000)
+        self.assertEqual(pages.MAX_BYTES, 500_000_000)
+        summary = self.base / "summary.md"
+        env = {"GITHUB_ACTIONS": "true", "GITHUB_STEP_SUMMARY": str(summary)}
+        with mock.patch.dict(os.environ, env):
+            for estimate in (399_999_999, 400_000_000, 400_000_001, 500_000_000):
+                with self.subTest(estimate=estimate), redirect_stdout(io.StringIO()) as out:
+                    summary.write_text("Previous step\n")
+                    pages.check_size(estimate, pages.MAX_BYTES)
+                    if estimate < 400_000_000:
+                        self.assertEqual(out.getvalue(), "")
+                        self.assertEqual(summary.read_text(), "Previous step\n")
+                    else:
+                        self.assertEqual(out.getvalue().count("::warning "), 1)
+                        self.assertTrue(summary.read_text().startswith("Previous step\n"))
+                        for text in (out.getvalue(), summary.read_text()):
+                            self.assertIn(f"{estimate:,} bytes", text)
+                            self.assertIn(f"{500_000_000 - estimate:,} bytes remain", text)
+            with self.assertRaisesRegex(pages.BuildError, "500000001.*500000000"):
+                pages.check_size(500_000_001, pages.MAX_BYTES)
+
+    def test_local_warning_uses_final_estimate_and_allows_publication(self):
+        self.write("index.html", "Small site")
+        self.stage()
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "false"}), \
+                mock.patch.object(pages, "WARNING_BYTES", 20_000), \
+                redirect_stderr(io.StringIO()) as err:
+            report = self.build()
+        self.assertLess(report["content_bytes"], report["warning_bytes"])
+        self.assertIn(f'WARNING: Estimated Pages archive {report["tar_upper_estimate_bytes"]:,}', err.getvalue())
+        self.assertEqual(report["maximum_bytes"], 500_000_000)
+        self.assertEqual(json.loads((self.output / "site-build.json").read_bytes()), report)
 
     def test_byte_gate_accounts_for_archive_overhead_before_writing(self):
         self.write("index.html", "")
