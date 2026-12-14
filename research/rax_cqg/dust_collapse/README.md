@@ -1,5 +1,7 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+**Etappe 2.13 · Dynamische Bilanz bei Ereignis 21 · 14. Dezember 2026.** Vier zusätzliche Kanäle gleichen die Reaktionen an den Zeitmarken aus. In allen 1’070 Gruppen mit je drei Endzeiten ändern sich die nötigen Anfangsimpulse. Bei der grössten getesteten Nachgiebigkeit unterscheiden sich die Fensterurteile in 30 der 150 bereits zuvor zulässigen Grenzpaare. P3 bleibt auf HOLD. [Prüfbericht und Downloads](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_bilanz_21_v0_1/) · [Reproduktion und Prüfsummen](p3_bilanz_21_v0_1/README.md)
+
 **Etappe 2.12 · Gemeinsame Quelle und Wurzelwahl bei 21 · 14. Dezember 2026.** Mit vier vorgegebenen Zeitmarken erfordern 108 Vergleichspaare auf N25 und N26 bei gleichen frühen Daten verschiedene Wurzeln. In der separaten Grenzprobe unterscheiden sich die Urteile bei 21 von 150 beidseitig zulässigen Paaren. P3 bleibt auf HOLD. [Prüfbericht und Downloads](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_quelle_21_v0_1/) · [Reproduktion und Prüfsummen](p3_quelle_21_v0_1/README.md)
 
 **Google Colab · Uhr bei Ereignis 21 · 13. Dezember 2026.** Alle 59 Ergebnisdateien der vier Studien stimmen bytegenau mit dem Archiv überein. Eine unabhängige Nachrechnung steht aus. [Prüfbericht und Downloads](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/colab/) · [Prüfanleitung und getrennte Drittprüfung](p3_uhr_21_v0_1/colab/README.md)
