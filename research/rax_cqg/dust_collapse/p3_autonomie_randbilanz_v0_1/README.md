@@ -2,7 +2,7 @@
 
 **CST-DUST · N25 und N26 · 14. Dezember 2026 · P3 bleibt auf HOLD**
 
-[Interaktiver Bericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_autonomie_randbilanz_v0_1/X6_Autonomie_Schritt_2.html) · [Mathematischer Nachweis](Nachweis.md) · [Prüfpaket](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_autonomie_randbilanz_v0_1/X6_Autonomie_Schritt_2_Pruefpaket.zip) · [SHA-256](SHA256SUMS) · [Staubkollaps](../README.md)
+[Interaktiver Bericht](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_autonomie_randbilanz_v0_1/X6_Autonomie_Schritt_2.html) · [Mathematischer Nachweis](Nachweis.md) · [Prüfpaket](https://github.com/thomasmgfeller/x6-spectral-astrolabium/raw/refs/heads/main/research/rax_cqg/dust_collapse/p3_autonomie_randbilanz_v0_1/X6_Autonomie_Schritt_2_Pruefpaket.zip) · [SHA-256](SHA256SUMS) · [Staubkollaps](../README.md)
 
 ## Was legt die Endzeit fest?
 
