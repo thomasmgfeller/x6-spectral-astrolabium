@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Kritische Prüfung der Metrik und des Staubkollapses</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1e3039;background:#f6f5ef;font:17px/1.62 system-ui,sans-serif}
+header{background:#122e39;color:#fbf6e8;border-bottom:5px solid #d99c60;padding:2rem 0 2.4rem}
+main,header>div,footer{width:min(94%,880px);margin:auto}
+h1,h2{font-family:Georgia,serif;line-height:1.16;font-weight:500;text-wrap:balance}
+h1{font-size:clamp(2.05rem,5.7vw,3.55rem);max-width:22ch;margin:1.2rem 0}
+.tag,small{letter-spacing:.1em;font-size:.77rem;text-transform:uppercase;font-weight:700}
+.tag{color:#aadfd9}small{color:#0d655d}header p{font-size:1.02rem;margin:0;color:#d3e6e8;max-width:69ch}
+h2{font-size:clamp(1.6rem,4vw,2.15rem);color:#0a4946;margin:0 0 1rem}
+h3{font-size:1.18rem;margin:1.65rem 0 .45rem;color:#633914}section{background:#fff;margin:1.1rem 0;padding:clamp(1.1rem,4vw,2rem);border-radius:12px;border:1px solid #e0e3df;overflow-wrap:anywhere}
+a{color:#00685d;text-underline-offset:.17em}nav{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}nav a{display:inline-block;padding:.55rem .8rem;font-size:.9rem;line-height:1.4;border:1px solid #c6cfce;background:white;border-radius:20px;text-decoration:none}
+section p:last-child{margin-bottom:0}section>p:first-child{margin-top:0}
+strong{color:#0b3744}li+li{margin-top:1em}ol{padding-left:1.5rem}footer{color:#445661;padding:.45rem 0 2rem}
+pre,.scroll{overflow:auto;max-width:100%}pre{padding:.85rem;font: .91rem/1.6 "DejaVu Sans Mono",monospace;background:#f1f6f4;border-left:4px solid #137468}
+table{font-size:.89rem;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:.5rem 0}th,td{padding:.62em .67em;border-bottom:1px solid #d9deda;text-align:right}td{white-space:nowrap}th{background:#eaf2f0;color:#163e47;font-weight:650}td:first-child,th:first-child{text-align:left}#s4 td,#s4 th{text-align:left;white-space:normal;vertical-align:top}#s4 td:first-child{font-weight:650}
+#s2>p:first-of-type{background:#f9f2e4;padding:1rem;border-left:4px solid #cf8b44}
+#panel{padding:1.1rem;background:#eff6f4;border:1px solid #bad5d0;border-radius:10px}
+select{background:white;color:#0a4543;font:inherit;padding:.5em;min-width:4.9em;min-height:44px;border:1px solid #528e8e;border-radius:6px;margin:0 .6em .3em .3em}
+#margin{font-size:1.18rem;font-weight:bold;color:#084b51;font-variant-numeric:tabular-nums}
+.reason{font-size:.9rem;color:#3e505b}#answer{font-weight:600}
+#bar{position:relative;height:17px;background:#dae6e1;margin:.85em 0;border-radius:4px}
+#bar i,#bar b{height:100%;position:absolute;left:0}#bar i{background:#18786b;border-radius:4px}
+#bar b{background:#876632}#bar span{position:absolute;left:3.333333%;top:-6px;bottom:-6px;width:3px;background:#9f3219}
+label{display:inline-block}#panel p{margin:.7rem 0}.small{font-size:.86rem}
+@media(max-width:620px){body{font-size:16px}section{padding:.92rem}header{padding:1.4rem 0}#panel{padding:.75rem}nav a{font-size:.85rem}
+#s4 td:first-child{width:34%}#s4 td{padding:.43em}th,td{padding:.5em}}
+@media print{body{background:white;font-size:10.4pt}header,header p,.tag{background:white;color:#123}header{padding:.6rem 0}section{padding:0;border:none;margin:1.3rem 0}main,header>div,footer{width:100%}h1{font-size:24pt}h2{font-size:17pt}h2,h3{break-after:avoid}table,pre,#panel{break-inside:avoid}nav{display:none}pre{white-space:pre-wrap}.scroll{overflow:visible}}
+</style></head><body id="start"><header><div>
+<div class="tag">X6 · CST-DUST &nbsp; / &nbsp; Interne Fachprüfung &nbsp; / &nbsp; 14. Dezember 2026</div>
+<h1>Was trägt die kausale Ordnung zur Metrik bei?</h1><p>Die nächste belastbare Vorhersage sollte aus einer unabhängig bestimmten Geometrie folgen. Am Ereignis 21 lässt sich bereits prüfen, wie stark das bisherige Ergebnis von einer einzelnen Kopplung abhängt.</p>
+</div></header><main>
+<nav aria-label="Inhalt"><a href="#s1">Autonomie</a><a href="#s2">Rechnung bei 21</a><a href="#s3">Metrik</a><a href="#s4">Randterme</a><a href="#s5">Staubkollaps</a><a href="#s6">Prüfprogramm</a></nav><section>
+<p><strong>Urteil zum Fokuswechsel.</strong> Ich empfehle, die emergente Geometrie zur Hauptfrage zu machen und den Staubkollaps als vorab definierten Vergleich daneben aufzubauen. Die bisherige Suche nach einer geschlossenen Anfangsregel auf drei Zeitwerten kann ruhen. Für das Gesamtsystem bleibt zu prüfen, welche Daten der Umgebung eine Vorhersage tatsächlich benötigt. P3 bleibt auf HOLD.</p>
+<p>Die wichtige Trennung verläuft zwischen <strong>einer algebraischen Randreaktion</strong>, <strong>einem physikalisch identifizierten Weltrohr</strong> und <strong>den Gleichungen, die beide Seiten dieses Weltrohrs verbinden</strong>. Der Vorschlag ist als Forschungsprogramm tragfähig. Eine Gleichsetzung dieser drei Gegenstände wäre derzeit unbegründet.</p>
+</section><section id="s1"><h2>1 · Was der letzte Nachweis entscheidet</h2>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/9860f9260ba0751a45d2a910b72eabd3e268b202/research/rax_cqg/dust_collapse/p3_autonomie_ereignis_21_v0_1/Nachweis.md">Autonomie 5, PR 527</a> behandelt zwei stationäre Randwertprobleme. Die positive Summe S &gt; 2,6 schliesst in der angegebenen Klasse eine allein aus den drei Anfangszeiten gebildete verschiebungsinvariante Zusatzwirkung aus. Der Vergleich bei 21 schliesst einen gemeinsamen deterministischen Zeitleser aus, der nur die Ordnung und die Zeiten der strikten Vergangenheit von 21 erhält. Die beiden positiven Beispiele verwenden <strong>unterschiedliche Anfangsreaktionen</strong>. Sie sind kein Gegenbeispiel zur Eindeutigkeit bei identischem vollständigem Zustand.</p>
+<p>Ein offenes Teilgebiet darf auf die Umgebung reagieren. In einer klassischen Anfangswertdeutung muss man angeben, welche physikalischen Randdaten wann eintreffen und wie Zwangsbedingungen erfüllt werden. In einer geschichts- oder amplitudenbasierten Deutung ist stattdessen die Zusammensetzung der Randzustände und die daraus gewonnene operationelle Antwort zu prüfen. Die Abhängigkeit einer stationären Lösung von Randdaten allein weist keine rückwärts gerichtete Signalübertragung nach.</p>
+<p>Die Kontrollen sind bereits teilweise vorhanden. Beim <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/9860f9260ba0751a45d2a910b72eabd3e268b202/research/rax_cqg/dust_collapse/n19_sendepuls_und_kausale_empfangsantwort_v0_1/README.md">N19-Quellenversuch</a> wurden die stationäre und die gesondert angesetzte retardierte Antwort getrennt. Die <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/9860f9260ba0751a45d2a910b72eabd3e268b202/research/rax_cqg/dust_collapse/variation_v0_1/DERIVATION.md">Variationsstudie</a> unterscheidet schon das integrierte Dichtegewicht von der Ruhemasse. Die <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/9860f9260ba0751a45d2a910b72eabd3e268b202/research/rax_cqg/dust_collapse/p3_forschungsstand_v0_1/README.md">P3-Konsolidierung</a> verlangt Masse, Oberfläche und Zeit auf derselben Historie. Daran sollte die neue Etappe anschliessen.</p>
+</section><section id="s2"><h2>2 · Neue Gegenprobe an Ereignis 21</h2>
+<p><strong>Bedingter Ausschlusssatz.</strong> Bei N26 ist die stationäre X6-Bilanz aus Schritt 5 mit dem unveränderten BD-Schichtgewicht auf 22 → 21 unvereinbar. Dies gilt sowohl bei Rücknahme allein dieses Zusatzes als auch bei Rücknahme aller sechs eingetragenen Koeffizientenänderungen. Das Resultat betrifft die Einsetzung der Schichtgewichte in diese X6-Gleichungen. Es widerlegt weder den Benincasa–Dowker-Operator noch einen möglichen Kontinuumsgrenzwert.</p>
+<h3 id="voraussetzungen-und-beweis">Voraussetzungen und Beweis</h3>
+<p>Es gelten die Ordnungen, nominellen Sollzeiten und Gleichungen aus <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/9860f9260ba0751a45d2a910b72eabd3e268b202/research/rax_cqg/dust_collapse/p3_autonomie_ereignis_21_v0_1/Nachweis.md">Abschnitt 2 des Nachweises</a> bis auf die jeweils ausdrücklich geänderten Kopplungen. Die Zahlen sind dimensionslos. H hat 1 ≤ |k| ≤ 32, G hat 1 ≤ |k| ≤ 6. Es gilt t₀ = 0, t₁ = 1, t₂ = 2 + k/2²¹. An Z = (15,17,20,22) gilt tᵢ = τᵢ + (pᵢ + Σp)/K mit |pᵢ| ≤ 10⁻⁷ und K ≥ 2²¹. Die Prüfung überdeckt dies durch unabhängige Intervalle der Halbbreite 5·10⁻⁷/2²¹. Die drei Anfangsreaktionen werden nicht eingeschränkt.</p>
+<p>Sei bᵢⱼ der rohe Schichtkoeffizient aus (1, −9, 16, −8, 0, …), indiziert durch die Zahl der strikt dazwischenliegenden Elemente. Für die lokal untersuchte Kante setzen wir c₂₂,₂₁ = 1 + λ. Im veröffentlichten Modell ist λ₀ = 19969/256 = 78,00390625, der <strong>gesamte</strong> Koeffizient also 79,00390625. Der rohe Wert ist 1, weil 22 und 21 durch einen Link verbunden sind. Die übrigen Eingänge in 21 entsprechen bereits der unveränderten Schichtregel.</p>
+<div tabindex="0" class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Vorgänger i</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">15</th>
+<th style="text-align: right;">16</th>
+<th style="text-align: right;">17</th>
+<th style="text-align: right;">19</th>
+<th style="text-align: right;">20</th>
+<th style="text-align: right;">22</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>bᵢ,₂₁</td>
+<td style="text-align: right;">−8</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">−9</td>
+<td style="text-align: right;">−9</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">−9</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Summe ist −17. Die übrigen Vorgänger 0 und 1 tragen null bei. Definiere u = t₂₁ − t₂₂ &gt; 0 sowie</p>
+<pre><code>h = Σᵢ bᵢ,₂₁ (t₂₂ − tᵢ)
+f = 19 + Σᵢ bᵢ,₂₁ (t₂₂ − tᵢ)²
+F₂₁ = f + 2hu + (λ − 17)u²
+G₂₁ = ½ ∂F₂₁/∂u = h + (λ − 17)u.</code></pre>
+<p>Für alle 76 Zeilen und beide Varianten bei 16 liefert die rationale Intervallrechnung −6 &lt; h &lt; −5,6 und 0,5 &lt; f &lt; 0,55. Um dies zu prüfen, müssen nur F₁₆ und F₁₉ gelöst werden. Ihre Polynome a s²−2b s+d haben a ≤ 0, b &gt; 0 und d &gt; 0. Die einzige positive Wurzel ist d/(b+√(b²−ad)). Alle sonstigen Änderungen ausser derjenigen bei 15 → 16 und der untersuchten bei 22 → 21 liegen ausserhalb dieser Eingangsrechnung und der verwendeten Ausgangszeile.</p>
+<p>In N26 hat 21 ausschliesslich die ausgehenden Koeffizienten 1, 1 und 16 zu 23, 24 und 25. Mit strikter Zeitordnung, positiven Zielgewichten, w₂₁ &gt; 0 und J₂₁ = 0 ist deshalb</p>
+<pre><code>w₂₁ G₂₁ = w₂₃(t₂₃−t₂₁) + w₂₄(t₂₄−t₂₁) + 16w₂₅(t₂₅−t₂₁) &gt; 0.</code></pre>
+<p>Für λ ≤ 17 ist dagegen G₂₁ &lt; 0. Das ist der Widerspruch. Er benötigt keine Deutung der Kante 22 → 21 als Rand. In N25 enthält die Ausgangszeile einen Beitrag mit Koeffizient −9. Für N25 folgt aus diesem Argument kein Existenzurteil.</p>
+<h3 id="wie-empfindlich-ist-die-sonderkopplung">Wie empfindlich ist die Sonderkopplung?</h3>
+<p>Bei sonst unveränderter X6-Regel und festgehaltenen Vorgängerzeiten erzwingen F₂₁ = 0 und G₂₁ &gt; 0 die notwendige Bedingung</p>
+<pre><code>17 &lt; λ &lt; λkrit = 17 + h²/f.</code></pre>
+<p>Bei Gleichheit am oberen Ende wäre G₂₁ = 0. Der Abstand λkrit − λ₀ liegt bei |k| = 1 in beiden Reihen zwischen 0,87·10⁻⁶ und 0,93·10⁻⁶. Erhöht man λ₀ isoliert um 10⁻⁶, so hat F₂₁ für diese vier Zeilen in <strong>beiden Ordnungen</strong> keine reelle Nullstelle mehr. Der zweite Prüfer bestätigt das durch ein positives globales Minimum des Polynoms. Dies ist ein einseitiger Sensitivitätstest der lokalen Gleichung. Er beweist weder eine gleich enge zulässige Spanne nach unten noch die Existenz einer vollständigen Lösung für jeden kleineren Wert. Die übrigen Randdaten werden nicht neu angepasst.</p>
+<aside id="panel" hidden><small>Interaktive Kontrolle · 76 Fälle</small>
+<p><label>Reihe<select id="series"><option>H</option><option>G</option></select></label><label>k<select id="k"></select></label></p>
+<div aria-live="polite"><div id="margin"></div>
+<div id="bar" role="presentation"><i id="low"></i><b id="band"></b><span></span></div>
+<div class="reason">Skala von 0 bis 30 Millionstel. Grün zeigt den gesicherten Abstand zur oberen Schwelle, Ocker die verbleibende Unsicherheit. Die rote Marke liegt bei einem Millionstel.</div>
+<p id="answer"></p><p class="small" id="shift"></p></div></aside>
+<h3 id="gegenprobe-auf-derselben-historie">Gegenprobe auf derselben Historie</h3>
+<p>Das vorige Experiment veränderte eine Gleichung. Für einen reinen Vergleich der Auslese bleiben dagegen sämtliche Zeiten einer möglichen X6-Lösung fest. Normiere das rohe quadratische Uhrenmoment in derselben Einheit wie F₂₁ mit dem Faktor 1/19. Wegen F₂₁ = 0 gilt exakt</p>
+<pre><code>Qroh = Σᵢ bᵢ,₂₁ (t₂₁−tᵢ)² / 19 = −1 − λ₀ u² / 19.</code></pre>
+<p>Über beide lokal zulässigen Wurzeln und alle Impulsquader liegt der Betrag der Abweichung von −1 zwischen <strong>3,52 % und 3,63 %</strong>. In der unveränderten Zeile 4 ergibt dieselbe Auslese dagegen genau −1. Keine gemeinsame multiplikative Umrechnung kann beide Werte zugleich auf −1 bringen. Der Nenner 19 ist die X6-Normierung. Die Prozentzahl ist eine interne Differenz der beiden Auslesevorschriften. Es gibt hier keinen geeichten physikalischen Massstab, keine gemessene Metrikabweichung und keine statistische Fehlerrate. Die 76 Zeilen sind Parameterfälle, keine Stichprobe von Raumzeiten.</p>
+</section><section id="s3"><h2>3 · Was ein Metrikvergleich nachweisen müsste</h2>
+<p>Für die Signatur (−+++) lautet der unverschmierte, retardierte vierdimensionale Benincasa–Dowker-Operator mit Diskretheitslänge ℓ</p>
+<pre><code>Bφ(x) = 4/(√6 ℓ²) [−φ(x) + Σ_{y≺x} bᵧₓ φ(y)].</code></pre>
+<p>Die <a href="https://arxiv.org/abs/1001.2725">ursprüngliche Arbeit</a> und die <a href="https://arxiv.org/abs/1510.04656">Analyse des Kontinuumsgrenzwerts</a> präzisieren die Voraussetzungen. Für geeignete glatte Felder und Geometrien liefert der Poisson-Ensemblemittelwert im Grenzfall □φ − ℛφ/2. Die Folgerung ℛ ≈ −2B1 ist nur dort ein begründeter Test, wo Träger, Rand und Grenzübergang kontrolliert sind. Praktisch ist auch ein glattes Testfeld mit lokal konstantem Plateau und kontrolliertem Auslauf zu prüfen. Ein Mittelwertgrenzsatz garantiert keine Konzentration einer einzelnen Realisierung.</p>
+<p>Die X6-Gewichtsgleichung F misst quadratische Zeitdifferenzen. J enthält auch zukünftige Ziele. Beide unterscheiden sich mathematisch von der linearen retardierten Gleichung Bφ = Quelle. Die BDG-Wirkung ist nochmals ein eigener, über die Ordnung summierter Gegenstand. Eine gemeinsame Koeffizientenliste verbindet diese Objekte, macht ihre Aussagen aber nicht austauschbar.</p>
+<h3 id="direkte-metrikprobe">Direkte Metrikprobe</h3>
+<p>Die <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/9860f9260ba0751a45d2a910b72eabd3e268b202/research/rax_cqg/dust_collapse/variation_v0_1/DERIVATION.md">X6-Variationsstudie</a> enthält bereits die quadratische Uhrenform. Durch Polarisation erhält man für zwei skalare Referenzfelder U und V</p>
+<pre><code>Γᴮ(U,V) = ½ [B(UV) − U BV − V BU + UV B1]
+         = 2/(√6 ℓ²) Σᵧ bᵧₓ (Uᵧ−Uₓ)(Vᵧ−Vₓ).</code></pre>
+<p>Im glatten Grenzfall fällt der Krümmungsterm algebraisch heraus. Das Ziel ist gᵃᵇ∂ₐU∂ᵦV. Für ein lokales Koordinatensystem aus vier unabhängigen physikalischen Skalarfeldern Xᴬ wäre Γᴮ(Xᴬ,Xᴮ) ein Kandidat für die inverse Metrik in diesen Koordinaten. Das setzt gemeinsame Konvergenz, eine nichtsinguläre Koordinatenwahl und beherrschte Fehler voraus. Sind die Felder selbst aus derselben Zufallsordnung geschätzt, müssen Korrelationen und Fehlerfortpflanzung mitgeprüft werden. Eine durch F vorgegebene Uhrnorm kann sich nicht selbst validieren.</p>
+<p><strong>Zusätzliche endliche Schranke.</strong> Am einzelnen Ereignis ist die Matrix proportional zu Vᵀ diag(b) V, mit einer Zeile von Felddifferenzen pro Vorgänger. Ihre Zahl positiver Eigenwerte kann die Zahl positiver b nicht übersteigen. Denn V bildet jeden Unterraum, auf dem die Matrix positiv definit ist, injektiv auf einen positiven Unterraum der Diagonalform ab. Eine vierdimensionale Lorentz-Signatur (−+++) verlangt mindestens drei positive und einen negativen Koeffizienten. An den inneren Ereignissen 4, 5, 6, 12, 16 und 19 gibt es jeweils nur zwei positive. Damit kann dieser <strong>punktweise, unverschmierte</strong> Schätzer dort für keine Wahl von vier reellen Feldern die richtige Signatur haben. Das betrifft sechs von zwölf F-Zeilen bei N25 und sechs von dreizehn bei N26. An 21 reicht die Anzahl aus. Das ist keine Garantie. Aussagen über verschmierte Operatoren, grössere Ordnungen oder den sphärisch reduzierten Zweierblock folgen daraus nicht.</p>
+<p>Auch ein korrekt wiedergegebener Ricci-Skalar würde die Metrik nicht bestimmen. Minkowski und Schwarzschild im Vakuum haben beide ℛ = 0. Beim Schwarzschild-Aussenraum ist <a href="https://doi.org/10.1103/PhysRevD.81.123011">der Kretschmann-Skalar</a> jedoch 48M²/R⁶ in geometrisierten Einheiten. Als unabhängiger Vergleich kommen Laufzeiten, Volumina und bei Kugelsymmetrie die geometrische Masse in Betracht. Die neueren Vorabdrucke zur <a href="https://arxiv.org/abs/2607.05840">Einbettungseindeutigkeit</a> und <a href="https://arxiv.org/abs/2610.36695">Krümmungsrekonstruktion</a> sind bedingt durch Einbettungs- bzw. Zählannahmen. Für N25 und N26 sind diese Voraussetzungen nicht gezeigt.</p>
+</section><section id="s4"><h2>4 · Randterme als physikalische Schnittstellen prüfen</h2>
+<div tabindex="0" class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Gegenstand</th>
+<th>Was zu prüfen ist</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Anfangs- und Enddaten</td>
+<td>Zustandspräparation, zulässige Variationen, ausgehende Reaktionen und Einflüsse späterer Randwerte.</td>
+</tr>
+<tr class="even">
+<td>Zeitartiges Materialweltrohr Σ</td>
+<td>Eine mit dem Staub mitbewegte Grenzfläche, auf beiden Seiten identifizierbar. Kontinuität von induzierter Metrik und extrinsischer Krümmung, kein normaler Staubfluss im schichtfreien Fall.</td>
+</tr>
+<tr class="odd">
+<td>Äusserer Rechenrand</td>
+<td>Lage, Zeitumfang und abgeschnittene Kausalintervalle variieren. Kontrollieren, ob das innere Ergebnis bei fixer physischer Präparation stabil wird.</td>
+</tr>
+<tr class="even">
+<td>Lichtartige Flächen und Ecken</td>
+<td>Eigene geometrische Beiträge. Eine Trapping-Fläche oder ein Horizont ist im Allgemeinen nicht die materielle Oberfläche.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Exakte Schnittkontrolle.</strong> Nach der <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/9860f9260ba0751a45d2a910b72eabd3e268b202/research/rax_cqg/dust_collapse/gluing_v0_1/DERIVATION.md">X6-Verklebungsregel</a> ist die dimensionslose 4D-Kombination D(C) = N−N₀+9N₁−16N₂+8N₃, wobei Nᵣ Paare mit r inneren Ereignissen zählt. Für eine disjunkte Zerlegung setze Δ = D(C)−D(A)−D(B). Die gemeinsame Teilordnung A = {0,…,23} ist in beiden Fällen vergangenheitsabgeschlossen. B ist der Rest. Es ergibt sich ohne freie Parameter</p>
+<div tabindex="0" class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Ordnung</th>
+<th style="text-align: right;">D(C)</th>
+<th style="text-align: right;">D(A)</th>
+<th style="text-align: right;">D(B)</th>
+<th style="text-align: right;">Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N25</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">+27</td>
+</tr>
+<tr class="even">
+<td>N26</td>
+<td style="text-align: right;">−48</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">−67</td>
+</tr>
+</tbody>
+</table></div>
+<p>Das ist eine Kontrolle eines Ordnungsschnitts. Der Schnitt ist kein nachgewiesenes zeitartiges Staubweltrohr. Da A vergangenheitsabgeschlossen ist, ändert die spätere Erweiterung keine innere Schicht in A. Insbesondere kann die grosse Änderung auf 22 → 21 nicht durch ein blosses Neuzählen der Intervalle dieses Schnitts entstehen. Eine effektive Kopplung durch Elimination äusserer Freiheitsgrade wäre eine andere, eigens herzuleitende Hypothese.</p>
+<p>Für ein räumlich begrenztes Materialgebiet können dagegen auch Intervalle zwischen zwei inneren Ereignissen äussere Zwischenpunkte enthalten. Deshalb sind auf <strong>derselben</strong> Gesamtordnung die vollständige Wirkung, die beiden isoliert berechneten Teilwirkungen, die Kreuzpaare und die geänderten inneren Schichtzahlen getrennt zu erfassen. Der Unterschied der ersten Variationen unter einer gemeinsamen Randänderung ist die physikalisch interessantere Grösse. Man muss angeben, wie dieselbe Verformung des Weltrohrs diskret realisiert wird und wie Geometrie, Mass und Materiedaten dabei variieren. Die algebraische Rekonstruktion der Gesamtwirkung durch Definition von Δ ist allein kein Test des Anschlussgesetzes.</p>
+<p><strong>Literaturgrenze.</strong> <a href="https://arxiv.org/abs/1502.05388">Buck, Dowker, Jubb und Surya</a> konstruieren Terme für raumartige Grenzen mit Gibbons–Hawking–York-Grenzwert im Mittel. Das lässt sich nicht direkt auf das zeitartige Staubweltrohr übertragen. <a href="https://doi.org/10.1088/1361-6382/ae0be5">Dowker, Liu und Lloyd-Jones</a> geben für Regionen des Minkowski-Raums analytische und numerische Evidenz für einen führenden Beitrag proportional zum zeitartigen Randvolumen geteilt durch ℓ. Das ist eine Vermutung für diese Klasse. Weder eine universelle Divergenz am gekrümmten Staubrand noch deren automatische Aufhebung bei Verklebung ist damit bewiesen.</p>
+<p><strong>Prüfung gegen ein Randartefakt.</strong> Zuerst dieselbe homogene Geometrie mit einer künstlich eingetragenen, verschobenen Trennfläche auswerten. Die Summe aller Teile muss die unverkleinerte Rechnung ergeben. Eine physikalische Oberflächenschicht darf dadurch nicht erzeugt werden. Dann einen bekannten glatten, schichtfreien Anschluss und als Positivkontrolle einen vorgegebenen dünnen Schalenfall prüfen. Eine etwaige Subtraktion muss an unabhängigen Kontrollen festgelegt und für alle Massen unverändert verwendet werden. Auswärts gerichtete Normalen der Teilgebiete sind entgegengesetzt. Für die Sprünge unten gilt dagegen eine gemeinsame Normalenrichtung.</p>
+</section><section id="s5"><h2>5 · Welchen Oppenheimer–Snyder-Vergleich meint P3?</h2>
+<p>Für G = c = 1, Λ = 0, homogenen druckfreien Staub mit mitbewegtem Rand und Schwarzschild-Vakuum verlangt der schichtfreie Anschluss in einheitlicher Normalenrichtung [hₐᵦ] = [Kₐᵦ] = 0. Ein nicht verschwindender Sprung in Kₐᵦ−K hₐᵦ würde nach den Israel-Bedingungen einen Oberflächenstress anzeigen. Eine interne Grenzfläche kann daher physikalisch wesentlich sein, obwohl sie keine eigene Materieschicht trägt. Der reguläre Dichtesprung vom Staub ins Vakuum ist davon zu unterscheiden. Siehe die <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/9860f9260ba0751a45d2a910b72eabd3e268b202/research/rax_cqg/dust_collapse/boundary_completion_v0_1/DERIVATION.md">klassische Anschlussrechnung in X6</a> und <a href="https://arxiv.org/pdf/1407.3577">Ellis et al., Abschnitt VI</a>.</p>
+<p>Die <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/9860f9260ba0751a45d2a910b72eabd3e268b202/research/rax_cqg/dust_collapse/material_current_surface_v0_1/README.md">bisherige P3-Referenz</a> verwendet die räumlich flache, marginal gebundene Variante. Für die Oberfläche R folgt Ṙ² = 2M/R, Ṙ &lt; 0 und R̈ = −M/R². Die Variante mit <a href="https://doi.org/10.1103/PhysRevD.31.2459">Start aus Ruhe bei endlichem Radius</a> erfüllt dagegen Ṙ² = 2M(1/R−1/R₀). Die beiden Fälle gehören zur homogenen Staubfamilie. Sie haben verschiedene Anfangsgeschwindigkeiten und verschiedene räumliche Geometrien.</p>
+<p>Bei R₀ = 10 und T* = 5√5/6 erhält man für die erste Variante R³ = 1000(1−√M/8)². Für die zweite ist R = 5(1+cos η) mit η+sin η = √M/6. M bezeichnet hier die gravitative Masse. Eine mit dem Staubstrom gemessene Ruhemasse darf auf der räumlich geschlossenen Anfangsfläche nicht ungeprüft damit gleichgesetzt werden.</p>
+<div tabindex="0" class="scroll"><table>
+<thead>
+<tr class="header">
+<th>M</th>
+<th style="text-align: right;">R bei T* marginal gebunden</th>
+<th style="text-align: right;">R bei T* aus Ruhe</th>
+<th style="text-align: right;">Γ(T,R) marginal</th>
+<th style="text-align: right;">Γ(R,R) marginal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1/4</td>
+<td style="text-align: right;">9,578868</td>
+<td style="text-align: right;">9,995659</td>
+<td style="text-align: right;">0,228469</td>
+<td style="text-align: right;">0,947802</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td style="text-align: right;">9,148264</td>
+<td style="text-align: right;">9,982629</td>
+<td style="text-align: right;">0,467569</td>
+<td style="text-align: right;">0,781379</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td style="text-align: right;">8,254818</td>
+<td style="text-align: right;">9,930394</td>
+<td style="text-align: right;">0,984445</td>
+<td style="text-align: right;">0,030869</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die zwei äusseren Massen sind die P3-Vergleichsfälle. M = 1 ist hier eine zusätzliche klassische Kontrolle. Alle Werte sind <strong>analytische Referenzen</strong>. Keine dieser Zahlen ist als diskrete Vorhersage gezählt. Die letzten Spalten geben die staubseitigen Grenzwerte an der Oberfläche an.</p>
+<h3 id="der-trennschärfste-nächste-test">Der trennschärfste nächste Test</h3>
+<p>Unter explizit angenommener Kugelsymmetrie genügen zunächst die Staubeigenzeit T und ein unabhängig aus der Fläche A bestimmter Arealradius R = √(A/4π) als zwei lokale Koordinaten des radialen Raums, wo ihre Differentiale unabhängig sind. In mitbewegten Koordinaten ist Γ(T,R) = −∂R/∂T bei festem Materielabel. Für die marginal gebundene Referenz gilt am Rand</p>
+<pre><code>Γ(T,T) = −1
+Γ(T,R) = +√(2M/R)
+Γ(R,R) = 1 − 2M/R
+det Γ = −1
+m_geom = R [1 − Γ(R,R)] / 2.</code></pre>
+<p>Die letzte Beziehung ist die <a href="https://arxiv.org/abs/2005.04770">Misner–Sharp-Masse</a> in Kugelsymmetrie. Der Vorzeichentest für Γ(T,R) trennt Kollaps und Expansion. Bei R = 2M ist Γ(R,R) null, während der radiale Block regulär bleibt. Der massive Fall M = 4 ist bei T* nahe an dieser Null. Ein kleiner absoluter Fehler kann das Vorzeichen umkehren. Dort sind absolute Fehlerintervalle und ein eigener Vorzeichentest sinnvoll. Für eine Aussage über Trapping müssen zusätzlich die beiden zeitlich orientierten Nullausdehnungen geprüft werden.</p>
+<p><strong>Zirkelschluss vermeiden.</strong> R muss als Feld in einer Umgebung des Weltrohrs zugänglich sein. Eine einzige Zahl R(T*) oder nur die zeitliche Ableitung entlang einer Randlinie liefert keine radiale Ableitung. T benötigt für einen über die Grenze reichenden Operator eine festgelegte Fortsetzung oder einen kontrollierten einseitigen Grenzwert. Falls R schon mit der Zielmasse oder einer vorgegebenen Schwarzschild-Metrik berechnet wird, ist der Rückschluss auf M kein unabhängiger Test. Das gleiche gilt für eine mit der Zielgleichung erzwungene Uhrnorm. Ein radialer Erfolg unter angenommener Symmetrie wäre noch keine Rekonstruktion einer allgemeinen vierdimensionalen Metrik.</p>
+</section><section id="s6"><h2>6 · Entscheidung für die nächste Forschungsetappe</h2>
+<ol type="1">
+<li><strong>Messverfahren prüfen.</strong> Auf unabhängig erzeugten bekannten Geometrien mit und ohne künstlichen Schnitt die unveränderte BD-Auslese, eine vorab festgelegte Verschmierung und die X6-Modifikation getrennt testen. Minkowski und Schwarzschild müssen trotz gleicher Vakuum-Ricci-Skalare über mindestens eine unabhängige Grösse unterscheidbar sein. Die Einbettungskoordinaten dürfen nur der Auswertung der Referenz dienen, wenn eine native Auslese beansprucht wird.</li>
+<li><strong>Physikalische Schnittstelle bestimmen.</strong> Auf derselben Historie eine mit Materie mitbewegte Weltfläche, ihren Arealradius, eine Uhr und eine unabhängig geeichte Masse identifizieren. Die Oberfläche muss den Staub vom Vakuum trennen. Jedes innere mitbewegte Rohr hat ebenfalls verschwindenden Normalfluss. Durch Verschieben des äusseren Rechenrands bei festem Materialrand und durch einen schichtfreien Kontrollfall künstliche Effekte messen. Eine Änderung des äusseren Zustands ist von einer blossen Vergrösserung des Rechengebiets zu unterscheiden.</li>
+<li><strong>Erst dann den dynamischen Vergleich entscheiden.</strong> Die P3-Referenz vorab als marginal gebunden festhalten. Auf mehreren Dichten und vor der Singularität über ein ganzes Eigenzeitintervall prüfen, ob die aus X6 selbst gewonnenen Daten zugleich Radiusverlauf, Γ(T,R), Γ(R,R), Massenerhaltung und Anschlussbedingungen treffen. Den Start aus Ruhe als getrennte Referenz behandeln.</li>
+</ol>
+<p><strong>Was als Grenzwertaussage zählen würde.</strong> Eine Folge von Ordnungen braucht eine definierte Verteilung oder ein physikalisch begründetes Mass sowie eine Regel für den Vergleich derselben Observablen. N25 und N26 sind zwei verschiedene Erweiterungen, keine solche Verfeinerungsfolge. Bei einer statistischen Methode sind systematische Abweichung, Streuung und Kovarianzen getrennt zu prüfen. Für verschmierte Schätzer ist beispielsweise ein Bereich ℓ ≪ L ≪ Lₖ mit ℓ/L → 0 und L/Lₖ → 0 zu untersuchen. L bezeichnet die Mittelungsskala und Lₖ die kleinste relevante geometrische Variationslänge. Die Wirkung der langen, fast lichtartigen Intervalle ist separat zu kontrollieren. Am Dichtesprung sind einseitige oder schwache Grenzwerte erforderlich.</p>
+<p>Ein mögliches Ziel ist für jedes vor der Singularität endende kompakte Zeitintervall I und jede feste Toleranz ε &gt; 0 die Konvergenz der Wahrscheinlichkeit für sup über I von |Oℓ−Oref| &gt; ε gegen null. Das setzt eine wohldefinierte Wahrscheinlichkeitsbeschreibung voraus. Bei einer komplexen Pfadsumme muss erst geklärt werden, welche physikalischen Wahrscheinlichkeiten verglichen werden. Endliche Testreihen liefern Evidenz für Skalierung. Ein Beweis erfordert kontrollierte Fehlergrenzen im Limes.</p>
+<p><strong>Abbruchkriterium.</strong> Lässt sich der Arealradius nicht unabhängig vom Zielmodell gewinnen oder bleibt das Resultat nach Verfeinerung vom rein numerischen Rand abhängig, darf kein physikalischer OS-Grenzfall berichtet werden. Gelingt nur die Rekonstruktion auf vorgegebenen OS-Streuungen, ist die Auslese kalibriert. Der dynamische Nachweis beginnt mit einer von X6 selbst erzeugten Geometrie. Für die Umgebung bleibt Frage 1 als Bedingung der Vorhersagbarkeit erhalten.</p>
+</section><section id="s7"><h2>Herkunft und Prüftiefe</h2>
+<p>Geprüft wurde der <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/9860f9260ba0751a45d2a910b72eabd3e268b202">Main-Stand 9860f926</a> vom 14. Dezember 2026. Das begleitende Paket enthält einen kompakten, maschinenprüfbaren Auszug der Ordnungen und Sollwerte, die Rechnungen zu 21, Signatur und Ordnungsschnitt sowie die beiden klassischen Referenzen. Die zweite Rechnung kontrolliert den Vorzeichenwiderspruch und das Verschwinden der Wurzeln bei |k| = 1. Die zugrunde liegenden Modellvorgaben sind gemeinsam. Es wurden weder neue physikalische 4D-Ensembles erzeugt noch eine externe Replikation oder ein Grenzwertbeweis durchgeführt.</p>
+</section></main><footer><a href="#start">Zum Anfang</a> · X6 Spectral Astrolabium · P3 HOLD</footer>
+<script>
+const data={"H":{"-32":["290780895521","291034537981","352508824594941","352509037002471","353483878780581","353484091481673"],"-31":["281677155422","281930793587","352532608469974","352532824289459","353492328425778","353492544538833"],"-30":["272574246961","272827880830","352556517769315","352556737169778","353500653039679","353500872733719"],"-29":["263472170046","263725799619","352580558792919","352580781957828","353508846307855","353509069766349"],"-28":["254370924583","254624549861","352604738388420","352604965517479","353516901366408","353517128789060"],"-27":["245270510481","245524131463","352629064020213","352629295331447","353524810732595","353525042337431"],"-26":["236170927648","236424544334","352653543850159","352653779582357","353532566223765","353532802249572"],"-25":["227072175992","227325788382","352678186832398","352678427247993","353540158862104","353540399571317"],"-24":["217974255419","218227863514","352703002825411","352703248213892","353547578762049","353547824444155"],"-23":["208877165839","209130769637","352728002725322","352728253407308","353554814996316","353555065971935"],"-22":["199780907159","200034506661","352753198625584","352753454957722","353561855435397","353562112061178"],"-21":["190685479286","190939074493","352778604009719","352778866390623","353568686553778","353568949228331"],"-20":["181590882129","181844473040","352804233985895","352804502863397","353575293194043","353575562365202"],"-19":["172497115596","172750702211","352830105574988","352830381455092","353581658277115","353581934450885"],"-18":["163404179595","163657761914","352856238067847","352856521525895","353587762442782","353588046194504"],"-17":["154312074032","154565652055","352882653473241","352882945167982","353593583598840","353593875587262"],"-16":["145220798817","145474372544","352909377086294","352909677777863","353599096348750","353599397334008"],"-15":["136130353857","136383923288","352936438219584","352936748792784","353604271255238","353604582122136"],"-14":["127040739060","127294304195","352963871157684","352964192652635","353609073878389","353609395667045"],"-13":["117951954335","118205515174","352991716424754","352992050077951","353613463497637","353613797444547"],"-12":["108863999588","109117556131","353020022500640","353020369801123","353617391380565","353617738974769"],"-11":["99776874728","100030426975","353048848196180","353049210964201","353620798385096","353621161446845"],"-10":["90690579663","90944127615","353078266026476","353078646526765","353623611551621","353623992345646"],"-9":["81605114302","81858657957","353108367148107","353108768258362","353625739110565","353626140514565"],"-8":["72520478551","72774017910","353139268849933","353139694321460","353627062899434","353627488664713"],"-7":["63436672319","63690207382","353171126425193","353171581305866","353627426328393","353627881502826"],"-6":["54353695515","54607226281","353204153034770","353204644397885","353626614211107","353627105867990"],"-5":["45271548045","45525074516","353238655321697","353239193623336","353624316521733","353624855117147"],"-4":["36190229818","36443751993","353275103412571","353275705298797","353620056943663","353620659123671"],"-3":["27109740743","27363258622","353314287440664","353314982495772","353613032405366","353613727754263"],"-2":["18030080727","18283594309","353357743912035","353358595253187","353601672867888","353602524502836"],"-1":["8951249678","9204758964","353409416613726","353410620729840","353581901172403","353583105582321"],"1":["8950425393","9203926100","353441680156597","353442884396838","353614172586903","353615377120965"],"2":["18026775007","18280271430","353422267772857","353423119289538","353666218994477","353667070804989"],"3":["27102296437","27355788577","353411069502655","353411764772735","353709855372676","353710550936597"],"4":["36176989777","36430477634","353404141962115","353404744096566","353749158471334","353749760899635"],"5":["45250855117","45504338691","353399948878738","353400487457896","353785698093557","353786236966575"],"6":["54323892550","54577371840","353397700277014","353398191944132","353820277151914","353820769112901"],"7":["63396102167","63649577174","353396926146234","353397381355264","353853371846384","353853827349292"],"8":["72467484060","72720954783","353397319933198","353397745755748","353885292112484","353885718228922"],"9":["81538038320","81791504760","353398668549308","353399070031877","353916253063896","353916654840360"],"10":["90607765039","90861227196","353400816761143","353401197653880","353946411230360","353946792417002"],"11":["99676664309","99930122182","353403647330402","353404010510022","353975884723584","353976248197118"],"12":["108744736222","108998189812","353407069143982","353407416874362","354004765269482","354005113293785"],"13":["117811980869","118065430175","353411009724686","353411343825330","354033125789597","354033460184174"],"14":["126878398341","127131843364","353415410295105","353415732254390","354061025392437","354061347645663"],"15":["135943988731","136197429471","353420222405165","353420533458993","354088512780522","354088824128300"],"16":["145008752130","145262188586","353425405557444","353425706745399","354115628647566","354115930129480"],"17":["154072688630","154326120802","353430925491551","353431217697951","354142407409198","354142699909566"],"18":["163135798321","163389226210","353436752916920","353437036901456","354168878480582","354169162759096"],"19":["172198081297","172451504902","353442862558574","353443138979590","354195067238016","354195343953019"],"20":["181259537647","181512956969","353449232426278","353449501858739","354220995755086","354221265481542"],"21":["190320167465","190573582503","353455843246303","353456106195867","354246683374800","354246946618368"],"22":["199379970841","199633381596","353462678013653","353462934927830","354272147160275","354272404368464"],"23":["208438947867","208692354338","353469721634945","353469972912046","354297402254064","354297653825187"],"24":["217497098634","217750500822","353476960640460","353477206636852","354322462167804","354322708458227"],"25":["226554423235","226807821138","353484382949679","353484623985717","354347339017998","354347580348075"],"26":["235610921759","235864315379","353491977678622","353492214043547","354372043719711","354372280378684"],"27":["244666594300","244919983636","353499734980246","353499966936255","354396586147004","354396818397070"],"28":["253721440948","253974826001","353507645911203","353507873696865","354420975266825","354421203346553"],"29":["262775461795","263028842564","353515702319840","353515926152970","354445219251553","354445443378758"],"30":["271828656932","272082033417","353523896751437","353524116831541","354469325574189","354469545948377"],"31":["280881026451","281134398653","353532222367544","353532438877901","354493301089383","354493517893832"],"32":["289932570443","290185938361","353540672876943","353540885986396","354517152102763","354517365506316"]},"G":{"-6":["53037773344","53279017154","361991099497637","361991584599988","362418781799614","362419267188447"],"-5":["44176167361","44417407918","362025025543244","362025556985013","362415452420800","362415984149060"],"-4":["35315311504","35556548808","362060921575899","362061515790777","362410137182212","362410731683588"],"-3":["26455205700","26696439750","362099587640705","362100273835548","362402023265554","362402709746902"],"-2":["17595849874","17837080671","362142579623404","362143420110104","362389521680020","362390362453231"],"-1":["8737243950","8978471494","362193891630343","362195080390391","362368506649635","362369695696201"],"1":["8736497643","8977718691","362224546885853","362225735764801","362399169293137","362400358458619"],"2":["17592858149","17834075955","362203887108339","362204727763178","362450850062713","362451691004097"],"3":["26448469447","26689684011","362191545368449","362192231769214","362494019385399","362494706072718"],"4":["35303331613","35544542934","362183527938176","362184122390828","362532802653248","362533397392463"],"5":["44157444720","44398652799","362178279150961","362178810858566","362568788635685","362569320629863"],"6":["53010808843","53252013680","362174999109760","362175484503314","362602790001797","362603275681933"]}};
+const el=id=>document.getElementById(id);
+const g=el('series'),k=el('k');
+function value(n,den,up){
+ const q=up?(n+den-1n)/den:n/den;
+ const s=q.toString().padStart(5,'0');
+ return s.slice(0,-4)+','+s.slice(-4);
+}
+function show(){
+ const [l,h,a,b,c,d]=data[g.value][k.value].map(BigInt);
+ el('margin').textContent='Abstand zur Schwelle · '+value(l,1000000n,false)+' bis '+value(h,1000000n,true)+' Millionstel';
+ el('low').style.width=(Number(l)/3e9)+'%';
+ el('band').style.left=el('low').style.width;
+ el('band').style.width=(Number(h-l)/3e9)+'%';
+ el('answer').textContent=h<10000000000n?'Bei einer Erhöhung um ein Millionstel entfällt jede reelle Wurzel.':'Bei einer Erhöhung um ein Millionstel bleiben zwei reelle Wurzeln. Eine vollständige Lösung folgt daraus noch nicht.';
+ el('shift').textContent='Abweichung des rohen Uhrenmoments bei der ursprünglichen Kopplung, früh '+value(a,10000000000n,false)+'–'+value(b,10000000000n,true)+' %, spät '+value(c,10000000000n,false)+'–'+value(d,10000000000n,true)+' %.';
+}
+function fill(){
+ const prev=k.value;
+ const keys=Object.keys(data[g.value]).sort((a,b)=>Number(a)-Number(b));
+ k.replaceChildren(...keys.map(i=>new Option(i,i)));
+ k.value=keys.includes(prev)?prev:'1';show();
+}
+g.onchange=fill;k.onchange=show;fill();el('panel').hidden=false;
+</script></body></html>
