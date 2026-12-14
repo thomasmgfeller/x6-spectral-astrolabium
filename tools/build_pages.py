@@ -30,6 +30,9 @@ ROOT_FILES = {
 # These two applications construct some data URLs dynamically. Keep the complete
 # app/ tree above and these external payloads; do not depend on JS string parsing.
 RUNTIME_FILES = {
+    # CST-DUST 2.14, the original archive and its checksum list.
+    'research/rax_cqg/dust_collapse/p3_markierte_kausalstrukturen_v0_1/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/p3_markierte_kausalstrukturen_v0_1/X6_Etappe_2_14_Pruefpaket.zip',
     # CST-DUST 2.13, the original archive and its checksum list.
     'research/rax_cqg/dust_collapse/p3_bilanz_21_v0_1/SHA256SUMS',
     'research/rax_cqg/dust_collapse/p3_bilanz_21_v0_1/X6_Etappe_2_13_Pruefpaket.zip',
