@@ -30,6 +30,8 @@ ROOT_FILES = {
 # These two applications construct some data URLs dynamically. Keep the complete
 # app/ tree above and these external payloads; do not depend on JS string parsing.
 RUNTIME_FILES = {
+    # CST-DUST Autonomie 5. Pages links to the revision-pinned ZIP on GitHub.
+    'research/rax_cqg/dust_collapse/p3_autonomie_ereignis_21_v0_1/SHA256SUMS',
     # CST-DUST Autonomie 4. Pages links to the revision-pinned ZIP on GitHub.
     'research/rax_cqg/dust_collapse/p3_autonomie_anfangsgesetz_v0_1/SHA256SUMS',
     # CST-DUST Autonomie 3. Pages links to the revision-pinned ZIP on GitHub.

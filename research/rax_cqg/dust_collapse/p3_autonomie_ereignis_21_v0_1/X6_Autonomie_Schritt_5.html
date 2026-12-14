@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Autonomie 5 · Die Zeit bei Ereignis 21</title>
+<style>
+*{box-sizing:border-box}html{font:17px/1.6 system-ui,sans-serif;background:#f4f3ee;color:#172c34}body{margin:0}main,header>div,footer>div{width:min(935px,92%);margin:auto}
+header{background:#0e3038;color:#f7f3e6;padding:1.8rem 0 2rem;border-bottom:5px solid #e4ac5b}
+.tag,.eyebrow{font-size:.74rem;font-weight:750;letter-spacing:.115em;text-transform:uppercase}.tag{color:#a1dcd4}.eyebrow{color:#09675e}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.badge{font-size:.75rem;color:#ffe1b1;border:1px solid #98784c;border-radius:99px;padding:.23rem .75rem;letter-spacing:.08em}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:500;line-height:1.13;text-wrap:balance}
+h1{font-size:clamp(2.12rem,5.4vw,3.55rem);max-width:22ch;margin:.9rem 0}header p{max-width:72ch;color:#d7e9e7;font-size:1.05rem;margin:.65rem 0}
+h2{font-size:clamp(1.6rem,4.3vw,2.15rem);margin:.45rem 0 1rem}h3{font-size:1.12rem;margin:1.5rem 0 .4rem}
+section,details{margin:1.5rem 0;background:#fff;border:1px solid #d7dfdb;border-radius:14px;padding:clamp(16px,4vw,32px)}
+p{margin:.55rem 0 1rem}p:last-child{margin-bottom:0}b,strong{color:#123641}a{color:#00685e;text-underline-offset:.16em}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin:1.5rem 0}
+.metrics div{padding:1.1rem 1.2rem;background:#fff;border-radius:10px;border-top:4px solid #23786e;box-shadow:0 3px 12px #0c343408}
+.metrics b{display:block;font-size:1.48rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-bottom:.3rem}.metrics span{font-size:.91rem}
+small,.fine{color:#455d61;font-size:.88rem}.bar[hidden]{display:none}.bar{display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap;margin:1.35rem 0 1rem}
+select,button{font:inherit;padding:.42em .9em;color:#113d43;background:white;border:1px solid #94b3b0;border-radius:8px;min-height:46px;cursor:pointer}label{font-weight:650}select{margin-left:.5em}
+button{color:white;background:#0b6059;border-color:#0b6059}button:hover{background:#124941}
+figure{margin:0;padding:1.25rem;border:1px solid #dce7e4;background:#f3f8f7;border-radius:10px;font-variant-numeric:tabular-nums}
+#chart{display:block;width:100%;height:60px;margin:.5rem 0}.ends{display:flex;justify-content:space-between;gap:1rem;font-weight:bold;font-size:.9rem}
+#gap{font-size:1.28rem;letter-spacing:-.02em;display:block;margin-bottom:.25rem;color:#073f42}
+.left{color:#08695c}.right{color:#98491a}.reading{font-family:ui-monospace,monospace;font-size:.86rem}
+.note{margin-top:1rem;background:#f9f2e7;border-left:4px solid #c58237;padding:1rem 1.1rem}
+.inset{padding:.9rem 1rem;border-left:4px solid #208576;background:#eff8f5;margin:1rem 0;font-size:.94rem}
+.overflow,pre{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.88rem;margin:.75rem 0}
+td,th{text-align:right;padding:.59em .8em;border-bottom:1px solid #d7dfdb}td{white-space:nowrap}th{color:#345358;background:#f1f5f3}td:first-child,th:first-child{text-align:left}
+summary{cursor:pointer;font-size:1.16rem;color:#0a5b55;font-weight:700}details[open] summary{padding-bottom:1rem;border-bottom:1px solid #ccd7d3}
+article{overflow-wrap:anywhere}article h2{margin-top:2rem;font-size:1.68rem}li{margin-bottom:.45rem}pre{font-size:.86rem;padding:1rem;background:#f2f6f4;border-radius:8px}
+code{font-family:'DejaVu Sans Mono',monospace}footer{padding:0 0 2rem;color:#455d61;font-size:.84rem}
+@media(max-width:690px){html{font-size:16px}.metrics{grid-template-columns:1fr;gap:.6rem}.metrics div{padding:.68rem 1rem}.metrics b{margin-bottom:0;font-size:1.29rem}.metrics span{font-size:.93rem}.bar{gap:.6rem}figure{padding:.82rem}.reading{font-size:.83rem}.ends{font-size:.78rem}header{padding:1.2rem 0 1.4rem}article ol,article ul{padding-left:1.3rem}}
+@media print{html{background:white;font-size:10.4pt}header{background:white;color:#123!important;padding:0}header p,.tag,.badge{color:#123}main,header>div,footer>div{width:100%}section,details{border:0;margin:.5rem 0;padding:.25rem 0}.bar,summary{display:none}details:not([open])>*{display:block!important}details::details-content{content-visibility:visible;display:block}pre{white-space:pre-wrap}figure,table,pre,.metrics{break-inside:avoid}h2,h3{break-after:avoid}td,th{padding:.35em}.overflow{overflow:visible}}
+</style></head><body>
+<header><div><div class="banner"><span class="tag">X6 · CST-DUST &nbsp; / &nbsp; Autonomie 05</span><span class="badge">P3 &nbsp; HOLD</span></div>
+<h1>Was entscheidet die Zeit bei Ereignis 21?</h1>
+<p>In zwei endlichen Modellen stimmen die kausale Ordnung und die Zeiten aller Vorgänger von 21 überein. Trotzdem erzwingen die stationären Gleichungen verschiedene Zeiten bei 21. Die Anfangsreaktionen der beiden Beispiele unterscheiden sich.</p>
+<div class="tag">Interne Modellprüfung &nbsp; · &nbsp; 14. Dezember 2026</div></div></header>
+<main>
+<div class="metrics"><div><b>S &gt; 2,6</b><span>Die ersten drei Zusatzreaktionen müssen zusammen positiv sein.</span></div>
+<div><b>0 &lt; d &lt; 0,08</b><span>Beide bisherigen Impulsvorgaben sind zu gross. Alle 912 Kombinationen scheiden aus.</span></div>
+<div><b>2 Lösungen</b><span>Je eine pro Ordnung ist bei d = 1/500 mit eigenen Anfangsreaktionen lokal nachgewiesen.</span></div></div>
+<section><div class="eyebrow">01 · Anfangsordnung</div><h2>Der Rang unterscheidet die Abstände. Die Bilanz entscheidet über die Wirkung.</h2>
+<p>In der Kette 0 ≺ 1 ≺ 2 lässt sich der erste Abstand vom zweiten unterscheiden. Welches Vorzeichen eine Kopplung hat, bleibt frei. Das entscheidende Hindernis ist die Summe der drei Reaktionsänderungen S.</p>
+<p>Eine Wirkung allein auf den beiden Abständen ändert sich bei einer gemeinsamen Verschiebung der drei Zeiten nicht. Daher summieren sich ihre drei Ableitungen zu null. Die Kantenbilanz jeder zulässigen Fortsetzung verlangt dagegen <strong>S &gt; 2,6</strong>. Auch eine asymmetrische oder nichtlineare Kopplung kann diesen Widerspruch nicht auflösen.</p>
+<div class="inset"><b>Die Gesamtbilanz bleibt erhalten.</b> Die übrigen Ereignisse tragen zusammen −S. Welche früh verfügbare Grösse diesen Austausch bestimmen könnte, ist offen.</div>
+</section>
+<section><div class="eyebrow">02 · Zeitvergleich</div><h2>Zwei getrennte Zeitintervalle bei 21</h2>
+<p>Die innere Gleichung für die Zeit bei 21 hat zwei Wurzeln. In N25 muss die Ableitung negativ sein, in N26 positiv. Das legt die kleinere bzw. die grössere Wurzel fest. Die Lücke bleibt für jede gemeinsame Wahl von Reihe und k grösser als <strong>0,00002</strong>.</p>
+<div class="bar" id="controls" hidden><label>Reihe<select id="series"><option>H</option><option>G</option></select></label>
+<label>k<select id="k"></select></label><button id="reset" type="button">Beispielpaar anzeigen</button></div>
+<noscript><p>Die statische Ansicht zeigt H mit k = 32. Alle 76 Zeilen stehen in der Tabelle im Prüfarchiv.</p></noscript>
+<figure><div class="ends"><span class="left">N25 · früher</span><span class="right">N26 · später</span></div>
+<svg id="chart" viewBox="0 0 800 60" preserveAspectRatio="none" role="img" aria-label="Die beiden Zeitintervalle bei 21 sind durch einen offenen Zwischenraum getrennt.">
+<path d="M10 30H790" stroke="#809c9a" stroke-width="1.8"/><path d="M10 13V47M790 13V47" stroke="#426965" stroke-width="2"/>
+<rect id="lo" x="10" y="16" width="2.3" height="28" fill="#087364"/><rect id="hi" x="787.7" y="16" width="2.3" height="28" fill="#ad571b"/>
+<path d="M391 23l-9 7 9 7m18-14 9 7-9 7" fill="none" stroke="#587d7c" stroke-width="2"/></svg>
+<figcaption aria-live="polite"><b id="gap">Lücke &gt; 0,000127687</b>
+<div id="a" class="reading left">N25 &nbsp; 5,227124060742322789 bis 5,227124438374904388</div><div id="b" class="reading right">N26 &nbsp; 5,227252125752684463 bis 5,227252503390127385</div>
+<p id="status" class="fine">H · k = 32 · Für dieses Wertepaar liegen zwei Existenznachweise vor.</p></figcaption></figure>
+<p class="fine">Die Skala passt sich der gewählten Zeile an. Farbige Abschnitte zeigen äussere Zeitintervalle, der Zwischenraum ist ausgeschlossen. Die Anzeige rundet nach aussen. Alle Zeiten sind dimensionslos.</p>
+<p><strong>Was kann eine lokale Regel wissen?</strong> Eine Regel, die nur die gemeinsame Vorgängerordnung und deren Zeiten kennt, liefert für das Beispielpaar denselben Wert. Mindestens einmal liegt sie um mehr als 0,00001 daneben. Zusätzliche Gewichte, Reaktionen oder eine vorab festgelegte Gesamtordnung könnten den Unterschied erklären.</p></section>
+<section><div class="eyebrow">03 · Kontrolle am vollständigen System</div><h2>Kleinere Impulse lassen Lösungen zu</h2>
+<p>Der Vergleich der Ereignisse 17 und 20 bestimmt die normierte Impulsdifferenz d = (p₂₀−p₁₇)/10⁻¹¹. Die späte Zeitwurzel bei 18 scheidet aus. Auf der frühen muss d unter 0,08 liegen. Die bisherigen Werte 1/8 und b/8 liegen darüber. Selbst bei frei wählbaren Anfangsreaktionen scheitern sie.</p>
+<p>Für die Gegenprobe wurden H, k = 32, K = 2²¹, W = 2048 und d = 1/500 festgelegt. Die vier Ausgangszeiten blieben frei. Die Tabelle zeigt die jeweils angesetzten Anfangsreaktionen und die daraus berechnete Zeit.</p>
+<div class="overflow" tabindex="0"><table><thead><tr><th>Fall</th><th>J₀</th><th>J₁</th><th>J₂</th><th>t₂₁ ≈</th></tr></thead>
+<tbody><tr><td>N25</td><td>−0,15303505</td><td>3,40154929</td><td>0,44458061</td><td>5,227124249</td></tr>
+<tr><td>N26</td><td>−0,15129794</td><td>3,39691264</td><td>0,46230185</td><td>5,227252315</td></tr></tbody></table></div>
+<p>Eine exakte Kontraktionsrechnung belegt bei diesen Eingaben je eine Lösung in einem Würfel mit Radius 10⁻²⁸. Die Eindeutigkeit gilt nur innerhalb des jeweiligen Würfels.</p>
+<div class="note"><b>Offene Frage</b><br>Die Tripel wurden je Ordnung nachträglich bestimmt. Können beide Ordnungen mit <em>demselben</em> Tripel auskommen? Dafür braucht es entweder ein gemeinsames geprüftes Beispiel oder einen Beweis, dass die beiden Mengen zulässiger Reaktionen getrennt sind.</div>
+</section>
+<section><div class="eyebrow">04 · Reichweite</div><h2>Was hier geprüft wurde</h2>
+<p>Die Aussagen gelten für Variante A, die zwei vorgegebenen Ordnungen, die nominellen Sollzeiten, |pᵢ| ≤ 10⁻⁷, K ≥ 2²¹ und 0 ≤ W ≤ 4096. Die unabhängigen Rechenwege verwenden gemeinsame Modelleingaben. Eine externe Replikation steht aus.</p>
+<p>Die bisherigen Reaktionsgrenzen für die beiden Pilotimpulse beschreiben eine leere Lösungsmenge. Der Befund betrifft ein stationäres Randwertproblem. Daraus folgt weder ein physikalischer Rückwärtseinfluss noch ein Ergebnis über den realen Staubkollaps.</p></section>
+<details id="proof"><summary>Vollständiger mathematischer Nachweis</summary><article><h2 id="1-fragestellung-und-ergebnis">1. Fragestellung und Ergebnis</h2>
+<p>Die Anfangskette 0 ≺ 1 ≺ 2 hat nur den identischen Ordnungsautomorphismus. Die beiden Links lassen sich durch den Rang ihres Endpunkts unterscheiden. Auf das isolierte Zweierintervall eingeschränkt sind sie isomorph. Eine Umkehrung der Zeitrichtung wäre ein Antiisomorphismus. Aus der Kovarianz unter Umbenennungen allein folgt weder Gleichheit noch Gegensätzlichkeit der Kopplungen. Beliebige Konstanten a und b in einer linearen Wirkung auf den beiden Abständen illustrieren diese Freiheit.</p>
+<p>Die offene Frage aus <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/e36a1c909d5734cbae062b6a7584fec5736f9a09/research/rax_cqg/dust_collapse/p3_autonomie_anfangsgesetz_v0_1/Nachweis.md">Schritt 4</a> lässt sich deshalb schärfer stellen. Kann irgendeine geschlossene Präparation auf den drei Zeiten die stationären Gleichungen erfüllen? Und welche Daten reichen aus, um die Zeit eines inneren Ereignisses festzulegen?</p>
+<p><strong>Satz.</strong> Unter den Voraussetzungen in Abschnitt 2 gilt für jede zulässige Fortsetzung</p>
+<ol type="1">
+<li>S = δ₀ + δ₁ + δ₂ &gt; 2,6. Damit ist jede Regel mit verschwindender Summe der drei Zusatzreaktionen ausgeschlossen.</li>
+<li>Die spätere Wurzel bei 18 ist ausgeschlossen. Es gelten t₁₈ &lt; 5,037, w₁₈ &lt; 0,413 und 0 &lt; d = (p₂₀−p₁₇)/ε &lt; 0,08. Das gilt auch bei freien Anfangsreaktionen.</li>
+<li>Bei 21 nimmt N25 die kleinere Wurzel, N26 die grössere. Für dasselbe Paar aus Reihe und k gilt t₂₁(N26) − t₂₁(N25) &gt; 0,00002, wenn beide Lösungen existieren. Die sonstigen zulässigen Eingaben dürfen hier sogar verschieden sein.</li>
+<li>Für d = 1/500 gibt es bei gleichem k, K, W, gleicher Reihe und gleichem p in beiden Ordnungen je eine Lösung mit jeweils eigens gewählten Anfangsreaktionen. Die Aussage der lokalen Eindeutigkeit bezieht sich auf die zwei angegebenen Würfel bei ihren jeweils festgelegten Eingaben.</li>
+</ol>
+<p>Die Beweise sind deterministisch und computerunterstützt. Die Ordnungen, die speziellen Kopplungen und die Sollzeiten sind Modellvorgaben. Das ist keine Aussage über beliebige kausale Mengen, eine Kontinuumsgrenze oder physikalische Messwerte.</p>
+<h2 id="2-vollständige-voraussetzungen">2. Vollständige Voraussetzungen</h2>
+<p>Verwendet wird Variante A mit offenem Ausgang aus Schritt 3. Alle Zahlen sind dimensionslos. E ist die strikte transitive Relation aus Modell.json für N ∈ {25,26}. Es gilt tᵢ &lt; tⱼ auf jeder Relation i ≺ j. Für r strikt dazwischenliegende Ereignisse ist cᵢⱼ der Eintrag mit Index min(r,4) in (1,−9,16,−8,0), beginnend bei 0. Ziehe ε = 10⁻¹¹ auf (15,16), (16,18), (17,18), (18,7) ab, ziehe 89/8 auf (22,7) ab und addiere 19969/256 auf (22,21). Die sechs Änderungen werden übernommen. Ihre Ableitung aus der Ordnung bleibt offen.</p>
+<pre><code>fᵢⱼ = cᵢⱼ wⱼ (tⱼ−tᵢ)
+Gⱼ = Σ_{i≺j} cᵢⱼ (tⱼ−tᵢ)
+Fⱼ = 19 + Σ_{i≺j} cᵢⱼ (tⱼ−tᵢ)²
+Jᵢ = Σ_{i≺j} fᵢⱼ − wᵢ Gᵢ</code></pre>
+<p>J ist eine Reaktion der stationären Zeitgleichungen. Eine Identifikation mit Energie, Masse oder einem physikalischen Staubstrom ist unbegründet. Die Summe aller J verschwindet identisch, weil jede Kante zweimal mit entgegengesetzten Vorzeichen eingeht.</p>
+<ul>
+<li>t₀ = 0, t₁ = 1, t₂ = b = 2 + k/2²¹. In Reihe H gilt 1 ≤ |k| ≤ 32, in G gilt 1 ≤ |k| ≤ 6, jeweils ganzzahlig. Die Sollzeiten τ sind diejenigen der zugehörigen Tabellenzeile. Es gilt τ₁₇ = τ₂₀.</li>
+<li>T = N−1. Die Gewichte 0 bis 3 sind 1/8. w₇ = 786361718748578919257229775609 / (2·10³²) und w_T = 2⁻²⁰. An Z = (15,17,20,22) verschwinden die Gewichte. An allen anderen Plätzen gilt 0 &lt; wᵢ &lt; 1.</li>
+<li>Für i ∈ Z ist Jᵢ = pᵢ und tᵢ = τᵢ + (pᵢ + Σ_{j∈Z} pⱼ)/K. Untersucht werden sämtliche |pᵢ| ≤ 10⁻⁷ und K ≥ 2²¹.</li>
+<li>0 ≤ W ≤ 4096 wird vorgegeben. J₃ = 2²¹(t₃−19/6) − (W−2048), J₇ = 2²¹(t₇−7). Die ersten drei J sind zunächst frei. Die übrigen inneren J sind null. Fⱼ = 0 für j ∈ {4,5,6,11,12,13,14,16,18,19,21,23} sowie 24 bei N26.</li>
+<li>Bei 8, 9, 10 und T werden weder J noch F vorgeschrieben. Alle vier Ausgangszeiten und die Gewichte 8, 9, 10 bleiben frei.</li>
+<li>Die drei internen Reaktionen der Anfangskette sind jˢ = ((1−9b)/8, (b−2)/8, (8b+1)/8). Für i = 0,1,2 gilt δᵢ = Jᵢ−jˢᵢ. Wegen Σ jˢᵢ = 0 gilt S = J₀+J₁+J₂.</li>
+</ul>
+<p><strong>Eingeschlossene Zeiten.</strong> Aus <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/1dccfd26df03f58c8c0ecad51f9578604804e2f2/research/rax_cqg/dust_collapse/p3_autonomie_startregel_v0_1/Nachweis.md">Schritt 3, Abschnitte 3 und 4</a> werden nur die äusseren Zeitgrenzen aus Robust.json benötigt. Die Herleitung verwendet die Ordnung, F, J₃ und |tᵢ−τᵢ| ≤ 5·10⁻⁷/2²¹ auf Z. Aus F₄, F₁₃ und den weiteren Vorgängerzeilen folgt zunächst |J₃| &lt; 1050. Das Intervall [3,165 bis 3,169] für t₃ wird lückenlos in 100 Teile zerlegt. Bei 18 und 21 gehen beide zeitlich zulässigen Wurzeln ein. Eine Bedingung an δ wird dafür nicht verwendet. Für N26 haben 23 und 24 dieselben Vorgänger, dieselbe Gleichung und nur eine kausal zulässige Wurzel. Folglich gilt t₂₄ = t₂₃. Der Volltest berechnet die Einschliessungen erneut. Die alten Ausschlüsse aus Projektionen werden nicht als Prämisse benötigt.</p>
+<h2 id="3-beweis-der-positiven-anfangssumme">3. Beweis der positiven Anfangssumme</h2>
+<h3 id="31-zeit-bei-7">3.1 Zeit bei 7</h3>
+<p>Alle Vorgängerzeiten von 7 liegen in [0,t₇). Setze Xⱼ = wⱼ tⱼ. Die Zeilen J₁₁, J₁₂, J₁₄ verschwinden. Ihre eingehenden absoluten Koeffizientensummen sind 26, 20, 43. Beispielsweise gilt</p>
+<pre><code>8 w₈(t₈−t₁₁) = 16 w₇(t₇−t₁₁) + w₁₂(t₁₂−t₁₁)
+                   − 9 w₁₄(t₁₄−t₁₁) − w₁₁G₁₁.</code></pre>
+<p>Durch Weglassen negativer Terme, Addition von 8 w₈t₁₁ und die Schranke w ≤ 1 folgt die erste Zeile. Analog isoliert man in den beiden nächsten Zeilen die Beiträge von 9 und 10.</p>
+<pre><code>8 X₈  ≤ (16+1+26+8)t₇       &lt; 8·7 t₇
+8 X₉  ≤ (16·7+1+20+8)t₇     &lt; 8·18 t₇
+8 X₁₀ ≤ (1+16·18+43+8)t₇    &lt; 8·43 t₇</code></pre>
+<p>Da die ausgehenden Koeffizienten bei 7 gleich 1, −9, 16 sind und die eingehende Absolutsumme kleiner als 120 ist, folgt |J₇| &lt; (7+9·18+16·43+120)t₇ &lt; 1000t₇. Aus der Stellergleichung folgt |t₇−7| &lt; 7000/(2²¹−1000) &lt; 0,0034. Der Beweis verwendet nach aussen erweitert [6,99 bis 7,01].</p>
+<h3 id="32-linearkombination-der-reaktionen">3.2 Linearkombination der Reaktionen</h3>
+<p>Für einen Vektor y mit y₀ = y₁ = y₂ = 1 und Nullen bei 3, 7, 8, 9, 10, T gilt durch Zusammenfassen der Kanten</p>
+<pre><code>S + Σ_{i∈Z} yᵢpᵢ = Σ_{j≥3, j∉Z} wⱼ Dⱼ
+Dⱼ = Σ_{i≺j} cᵢⱼ (yᵢ−yⱼ)(tⱼ−tᵢ).</code></pre>
+<p>Die folgenden Einträge sind in Ereignisreihenfolge ab 0 angegeben und durch 1000 zu teilen.</p>
+<pre><code>N25   1000 1000 1000 0 1640 1640 10435 0 0 0 0 −3984 1188
+      −1240 −184 834 1206 1881 0 −2154 0 −15657 2333 4402 0
+N26   1000 1000 1000 0 1640 1640 10348 0 0 0 0 −3984 1194
+      −1232 −167 844 1196 1925 0 −1956 0 2118 2118 −30000 −30000 0</code></pre>
+<p>Für L = {8,9,10,T} ist jede Zeit grösser als 6. Von L ausgehende Kanten haben yᵢ = yⱼ = 0. Setze daher für j ∈ L die Zielzeit auf 6 und ergänze σⱼ(tⱼ−6) mit σⱼ = Σᵢ cᵢⱼ(yᵢ−yⱼ). Sei Dⱼ° der verbleibende Ausdruck, für die anderen j unverändert. Jeder Ausdruck ist affin. Nach Zusammenfassung gleicher Variablen setzt man bei positiven Faktoren die untere und bei negativen die obere Zeitgrenze ein. Nenne das Minimum mⱼ.</p>
+<p>In allen vier Fällen sind die σⱼ und alle verwendeten mⱼ ausser den separat berücksichtigten m₇ und m_T positiv. Es folgt</p>
+<pre><code>S ≥ m₃/8 + w₇ m₇ + 2⁻²⁰ m_T − 10⁻⁷ Σ_{i∈Z}|yᵢ|.</code></pre>
+<div class="overflow" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Reihe</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">Kleinstes geprüft positives m oder σ</th>
+<th style="text-align: right;">Untergrenze S</th>
+<th style="text-align: right;">Eckauswertungen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>H</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">0,036729</td>
+<td style="text-align: right;">2,626838</td>
+<td style="text-align: right;">7’516</td>
+</tr>
+<tr class="even">
+<td>H</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">0,028879</td>
+<td style="text-align: right;">2,655484</td>
+<td style="text-align: right;">11’228</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">0,025852</td>
+<td style="text-align: right;">2,629064</td>
+<td style="text-align: right;">7’516</td>
+</tr>
+<tr class="even">
+<td>G</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">0,039986</td>
+<td style="text-align: right;">2,657988</td>
+<td style="text-align: right;">11’228</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Werte sind abgerundet. Die Gegenrechnung durchläuft je Koeffizient die Ecken der aktiven Zeitintervalle mit ganzen Zahlen. Die 37’488 Auswertungen sind weder verschiedene physikalische Konfigurationen noch statistische Versuche. Lineare Optimierung diente zur Suche der Multiplikatoren. Für die Gültigkeit genügt der ausgewiesene rationale Vektor. Optimalität wird nicht behauptet.</p>
+<h3 id="33-konsequenz-für-eine-wirkung-auf-drei-zeiten">3.3 Konsequenz für eine Wirkung auf drei Zeiten</h3>
+<p>Ist Φ(t₀+a,t₁+a,t₂+a) = Φ(t₀,t₁,t₂) für alle kleinen a und bei festen übrigen Daten, so liefert die Ableitung bei a = 0 für δ = ∇Φ die Identität Σδᵢ = 0. Das widerspricht Abschnitt 3.2. Jede differenzierbare Wirkung auf den beiden Abständen scheitert deshalb, auch mit Rangabhängigkeit, beliebiger Nichtlinearität oder Kreuztermen. Die Untergrenze gilt für die ganze Menge der Lösungen mit den Voraussetzungen aus Abschnitt 2.</p>
+<p>Als Negativkontrolle setze Φ = f(t₁−t₀)+f(t₂−t₁), f(s) = −7s + 31(s−1)/(1+2⁵⁰(s−1)²). Mit z = 256k² ist v = 7+31(z−1)/(1+z)² und δ = (−24,24+v,−v). Die drei alten Projektionen A = 0,8δ₀+δ₁+δ₂, B = −δ₁−5δ₂ und P = 2δ₀+3δ₁−9δ₂ liegen auf dem gesamten Gitter über 2,773, 1,707 und 4,032. Dennoch ist S = 0. Die gewählte Skala ist konstruiert. Das Beispiel zeigt die begrenzte Aussagekraft der alten Einzeltests.</p>
+<p>Ein vierter Referenzzeitpunkt r könnte formal einen Term C(t₀−r) mit Summe C auf der Dreierkette und Gegenreaktion −C bei r tragen. Damit wäre eine andere Klasse von Präparationen definiert. Weder der Wert von C noch eine dynamische Realisierung folgt daraus. Im unveränderten System tragen alle übrigen Ereignisse gemeinsam die Bilanz −S.</p>
+<h2 id="4-innere-gleichungen-bei-21-und-18">4. Innere Gleichungen bei 21 und 18</h2>
+<h3 id="41-warum-der-zweig-bei-21-wechselt">4.1 Warum der Zweig bei 21 wechselt</h3>
+<p>Setze ν = N−24, L = w_T(t_T−t₂₃) &gt; 0, x = t₂₃−t₂₁, y = t₂₃−t₁₉ und z = t₂₁−t₁₉. Die betreffenden Koeffizienten (a,b′) = (c₁₉,ᵀ,c₂₁,ᵀ) sind (16,−9) in N25 und (−8,16) in N26. Aus den Zeitquadern folgen</p>
+<pre><code>1 &lt; x &lt; 1,5       0 &lt; y &lt; 1,5       z &gt; 0,2
+G₂₃ &gt; 19          |G₂₁| &lt; 0,067.</code></pre>
+<p>Für 23 und gegebenenfalls 24 ist die einzige ausgehende Kante diejenige nach T mit Koeffizient 1. Also ist w₂₃ = L/G₂₃ und in N26 auch w₂₄ = w₂₃. Aus J₂₁ = 0 folgt</p>
+<pre><code>w₂₁ G₂₁ = (b′ + ν x/G₂₃)L + b′ x w_T.</code></pre>
+<p>Beide Terme haben das Vorzeichen von b′. Der Betrag der Klammer ist grösser als 8, also 8L+9w_T &lt; 0,067w₂₁. Insbesondere ist G₂₁ negativ in N25 und positiv in N26. Als Funktion der Zielzeit hat F₂₁ den positiven quadratischen Koeffizienten 15617/256 und die Ableitung 2G₂₁. Damit ist die Wurzelwahl erzwungen. Dieser Schluss verwendet weder J₀ bis J₂ noch deren Summe.</p>
+<h3 id="42-ein-gemeinsamer-ausgeschlossener-zeitabschnitt">4.2 Ein gemeinsamer ausgeschlossener Zeitabschnitt</h3>
+<p>Die strikte Vergangenheit von 21 ist in beiden Ordnungen {0,1,2,15,16,17,19,20,22}. Die Ordnungen stimmen auf allen Ereignissen 0 bis 23 überein. Insbesondere sind die Vorgänger und Koeffizienten bei 16, 19 und 21 gleich. Bei festem (Reihe,k,K,p) sind auf dieser Vergangenheit alle Zeiten bestimmt. Die Zeiten auf Z sind vorgegeben, F₁₆ und F₁₉ liefern je eine positive Wurzel.</p>
+<p>Für jeden der 76 Werte von (Reihe,k) wird die vollständige Impulshülle |tᵢ−τᵢ| ≤ 5·10⁻⁷/2²¹ auf Z verwendet. Die erste Rechnung schliesst die Wurzeln nacheinander mit rationalen Intervallen und ganzzahlig eingeschlossenen Quadratwurzeln ein. Die kleinste abgerundete Differenz zwischen der unteren Grenze der späteren und der oberen Grenze der früheren Wurzel beträgt 0,000020390953722585. Die örtlichen Grenzen stehen in Ereignis21.csv. Die letzte Spalte wird vor der Rundung der beiden einzelnen Intervalle gebildet.</p>
+<p>Eine zweite Rechnung verwendet ausschliesslich Vorzeichen. F₁₆ und F₁₉ sind konkav oder linear, bei null positiv und fallen in ihren Suchintervallen. Durch Intervallhalbierung mit äusseren Vorzeichen erhält man ihre Wurzelintervalle. Sei u der Scheitelpunkt von F₂₁ bei den Mittelpunkten der Vorgängerintervalle. Für jede der 76 Zeilen wird an beiden Stellen u ± 10⁻⁵ das Supremum von F₂₁ über dem ganzen Vorgängerquader nach oben abgeschätzt. Es ist strikt negativ. Wegen Konvexität ist das gesamte Zwischenintervall frei von Nullstellen. N25 muss links und N26 rechts davon liegen. Die beiden Impulsvektoren müssen für diese Schranke nicht übereinstimmen.</p>
+<p><strong>Informationsgrenze.</strong> Bei denselben Werten von Reihe, k, K und p stimmen Ordnung und Zeiten der strikten Vergangenheit von 21 überein. Die von diesen Daten bestimmte Funktion F₂₁ ist identisch. Eine deterministische Abbildung allein dieser Informationen muss denselben Wert liefern. Sobald beide Fortsetzungen realisiert sind, beträgt ihr absoluter Fehler in mindestens einem der beiden Fälle mehr als 10⁻⁵. Das folgt aus der Dreiecksungleichung. Abschnitt 5 belegt, dass dieser Vergleich tatsächlich vorkommt. Gewichte der Vergangenheit, Anfangsreaktionen, eine vorher bekannte Gesamtordnung oder weitere Zustandsvariablen können zusätzliche Information enthalten. Für solche erweiterten Eingaben gilt der Schluss nicht ohne Weiteres. Die Abhängigkeit eines stationären Randwertproblems von späteren Randdaten begründet für sich keine physikalische Signalübertragung in die Vergangenheit.</p>
+<h3 id="43-warum-bei-18-nur-die-frühere-wurzel-bleibt">4.3 Warum bei 18 nur die frühere Wurzel bleibt</h3>
+<p>Der gemeinsame Anteil der ausgehenden Kanten von 14, 18 und 19 definiert eine affine Funktion des Arguments s</p>
+<pre><code>H(s) = w₇(t₇−s) − 9w₈(t₈−s) + 16w₉(t₉−s) − 8w₁₀(t₁₀−s).</code></pre>
+<p>Bei 19 ist zusätzlich</p>
+<pre><code>B₁₉ = z w₂₁ + (a−9ν y/G₂₃)L + a y w_T
+     &gt; 0,2 w₂₁ − 10 L − 12 w_T &gt; 0,11 w₂₁.</code></pre>
+<p>Der letzte Schritt verwendet 10 L+12 w_T ≤ (4/3)(8 L+9 w_T) aus Abschnitt 4.1. Aus den Intervallen folgen G₁₄ &lt; −10, G₁₉ &lt; −0,99 und t₁₉ &lt; t₁₈ &lt; t₁₄. Also sind H(t₁₄) = w₁₄G₁₄ und H(t₁₉) = w₁₉G₁₉−B₁₉ negativ. Affinität liefert H(t₁₈) &lt; 0. Wegen der Änderung von c₁₈,₇ um −ε gilt</p>
+<pre><code>H(t₁₈) = w₁₈G₁₈ + εw₇(t₇−t₁₈).</code></pre>
+<p>Damit ist G₁₈ &lt; 0. F₁₈ hat den positiven quadratischen Koeffizienten 2−2ε und Ableitung 2G₁₈. Nur die kleinere Wurzel ist möglich. Die obere Intervallgrenze von F₁₈(5,037) liegt in H unter −0,0189 und in G unter −0,00082. Also gilt t₁₈ &lt; 5,037.</p>
+<p><strong>Alternative Kontrolle.</strong> Für die grössere Wurzel s gilt s &gt; 5,30 wegen F₁₈(5,30) &lt; 0. Setze u = (t₁₄−s)/(t₁₄−t₁₉). Die Zeiten liefern 2/5 &lt; u &lt; 4/5. Verwende die Multiplikatoren y₁₄ = 1−u, y₁₈ = −1, y₁₉ = u, y₂₃ = −1 und bei N26 zusätzlich y₂₁ = 3/5, y₂₄ = −1. Alle übrigen sind null. Auf 14,18,19 verschwinden sowohl die Summe als auch das erste Zeitmoment der Multiplikatoren. Folglich sind D₈, D₉, D₁₀ null und D₇ = ε(t₇−s) &gt; 0. Es gilt D₁₈ = G₁₈ &gt; 0. Alle übrigen benötigten D sind nichtnegativ, wie die Kontrolle der beiden Endwerte von u bei festen Zeiten und anschliessend der Zeitintervalle zeigt. Bei T ist auch die Steigung positiv. Damit wäre die gewichtete Summe strikt positiv, obwohl alle benutzten J verschwinden. Das ist ein zweiter Widerspruch für die spätere Wurzel.</p>
+<h3 id="44-grösse-der-impulsdifferenz">4.4 Grösse der Impulsdifferenz</h3>
+<p>Verwende die Kantenidentität aus Abschnitt 3.2 mit neuen Multiplikatoren. Es sind nur y₁₅ = −43/200, y₁₆ = −1, y₁₇ = 1, y₂₁ = −1/10 in N25 bzw. +1/10 in N26 und yⱼ = −1/2 für 23 ≤ j &lt; T ungleich null. Damit entfällt S auf der linken Seite. Setze bei 7,8,9,10,T jeweils den unteren Zeitwert 6 ein und prüfe die Steigungen. Sie sind sämtlich nichtnegativ. Die unteren Grenzen der Koeffizienten ausser 7 und 16 sind ebenfalls nichtnegativ. Für beide Wurzeln von 18 zusammen liefern die vier Zeitquader</p>
+<pre><code>D₇° &gt; −8,845       D₁₆ &gt; −1,216        D₁₈ &gt; 3,034.</code></pre>
+<p>Mit w₇ &lt; 0,004, w₁₆ &lt; 1 und |Σ yᵢpᵢ| ≤ 1,215·10⁻⁷ folgt</p>
+<pre><code>3,034 w₁₈ &lt; 1,216 + 8,845·0,004 + 1,215·10⁻⁷
+w₁₈ &lt; 0,413.</code></pre>
+<p>Schreibe g = Σⱼ c₂₀,ⱼ wⱼ. Es gilt |g| ≤ 67. Die ausgehenden Kopplungen bei 20 und 17 unterscheiden sich einzig durch ε bei 18. Da t₂₀−t₁₇ = (p₂₀−p₁₇)/K, ergibt die Differenz J₂₀−J₁₇</p>
+<pre><code>(1+g/K)d = w₁₈(t₁₈−t₁₇),     d = (p₂₀−p₁₇)/ε.</code></pre>
+<p>Die rechte Seite ist strikt positiv. Aus t₁₇ &gt; 4,846 und Abschnitt 4.3 folgt d &lt; 0,413·(5,037−4,846)/(1−67/2²¹) &lt; 0,08. Somit gilt 0 &lt; p₂₀−p₁₇ &lt; 8·10⁻¹³. Die Grenze ist notwendig, ihre Schärfe ist unbekannt.</p>
+<p>Die beiden früheren Vorgaben p = (0,−εd/2,+εd/2,0) mit d = 1/8 oder b/8 verletzen diese Bedingung. Die 76 Wertepaare, drei Exponenten m = 21,32,40 für K = 2ᵐ, zwei Impulswahlen und zwei Ordnungen ergeben 912 Kombinationen. Ohne jede Einschränkung an J₀,J₁,J₂ existiert für keine dieser Kombinationen eine Lösung unter den übrigen Voraussetzungen. Die in Schritt 4 für diese speziellen Fälle abgeleiteten notwendigen Reaktionsgrenzen sind damit Bedingungen für eine leere Lösungsmenge. Sie sind keine gemessenen oder realisierten Reaktionen.</p>
+<h2 id="5-positive-kontrolle-mit-vollständigen-gleichungen">5. Positive Kontrolle mit vollständigen Gleichungen</h2>
+<p>Für beide Ordnungen wählen wir H, k = 32, W = 2048, K = 2²¹ und p = (0,−10⁻¹⁴,+10⁻¹⁴,0). Damit ist d = 1/500. Die folgenden Reaktionen sind exakte Dezimalzahlen. Die Zeiten in der letzten Spalte sind gerundet.</p>
+<div class="overflow" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>N</th>
+<th style="text-align: right;">J₀</th>
+<th style="text-align: right;">J₁</th>
+<th style="text-align: right;">J₂</th>
+<th style="text-align: right;">S</th>
+<th style="text-align: right;">t₂₁ ungefähr</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>25</td>
+<td style="text-align: right;">−0,15303505</td>
+<td style="text-align: right;">3,40154929</td>
+<td style="text-align: right;">0,44458061</td>
+<td style="text-align: right;">3,69309485</td>
+<td style="text-align: right;">5,227124249</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td style="text-align: right;">−0,15129794</td>
+<td style="text-align: right;">3,39691264</td>
+<td style="text-align: right;">0,46230185</td>
+<td style="text-align: right;">3,70791655</td>
+<td style="text-align: right;">5,227252315</td>
+</tr>
+</tbody>
+</table></div>
+<p>Der kleinere Impuls und die drei Reaktionen je Ordnung wurden explorativ gewählt. Bei zunächst angesetzten Zeiten wurden die linear auftretenden Gewichte und Produkte aus Ausgangsgewichten und Zeiten auf Zulässigkeit untersucht. Danach wurden die Steller einbezogen, die drei Anfangsreaktionen je Ordnung abgelesen, auf acht Stellen gerundet und das volle Gleichungssystem bei festgehaltenen Reaktionen neu gelöst. Weder die Wahl von d noch die Reaktionen sind eine Vorhersage aus dem Anfang. Der Nachweis verwendet nur die angegebenen Eingaben und rationalen Mittelpunkte. Die Suchheuristik ist keine Voraussetzung seiner Gültigkeit.</p>
+<h3 id="51-fixpunktbeweis">5.1 Fixpunktbeweis</h3>
+<p>Eliminiere die festen Zeiten und Gewichte sowie die vier über p bestimmten Zeiten. Bezeichne mit R den Vektor aller verbleibenden F-Gleichungen und aller J-Gleichungen ausser 8,9,10,T, jeweils nach Abzug der Sollwerte. Die unbekannten Variablen sind sämtliche freien Zeiten und Gewichte einschliesslich der vier Ausgangszeiten. Das quadratische System ist in N25 von Dimension 33 und in N26 von Dimension 35. Beide Male werden J₁₇ und J₂₀ getrennt geprüft.</p>
+<p>Für den in Zeugen.json angegebenen Mittelpunkt c und Radius r = 10⁻²⁸ in der Maximumsnorm sei B eine rationale Näherung zur Inversen von M = R′(c). Eine Dezimalrechnung liefert nur den Vorschlag B. Alle Schranken werden anschliessend mit exakten Brüchen berechnet. Für Zeile l sei Hₗ eine obere Schranke für die Summe aller Absolutbeträge ihrer Hesse-Matrix. Pro quadratischer Zeitdifferenz reicht 8|cᵢⱼ| und pro Flussterm 4|cᵢⱼ|. Die linearen Stellergleichungen liefern keinen Zusatz. Dann gelten im gesamten Würfel</p>
+<pre><code>e = ‖B R(c)‖∞
+q = ‖I−BM‖∞ + r · maxᵢ Σₗ |Bᵢₗ| Hₗ
+‖I−B R′(x)‖∞ ≤ q.</code></pre>
+<div class="overflow" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>N</th>
+<th style="text-align: right;">Obere Grenze e</th>
+<th style="text-align: right;">Obere Grenze q</th>
+<th style="text-align: right;">Kleinster Zeitabstand auf E</th>
+<th style="text-align: right;">Abstand der positiven Gewichte zu 0 und 1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>25</td>
+<td style="text-align: right;">10⁻⁷¹</td>
+<td style="text-align: right;">0,00000542</td>
+<td style="text-align: right;">&gt; 0,09</td>
+<td style="text-align: right;">&gt; 9·10⁻⁸</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td style="text-align: right;">10⁻⁷¹</td>
+<td style="text-align: right;">0,00000629</td>
+<td style="text-align: right;">&gt; 0,09</td>
+<td style="text-align: right;">&gt; 9·10⁻⁸</td>
+</tr>
+</tbody>
+</table></div>
+<p>Wegen e+qr &lt; r ist x ↦ x−B R(x) eine kontrahierende Selbstabbildung des abgeschlossenen Würfels. Aus ‖I−BM‖∞ &lt; 1 folgt die Regularität von BM und damit von B. Der eindeutige Fixpunkt im Würfel ist eine Nullstelle des ursprünglichen Systems. Die Nebenbedingungen gelten im gesamten Würfel. Die Jacobi-Matrix wird zusätzlich durch exakte zentrale Differenzen einer zweiten Auswertung aus Kanten geprüft. Bei Polynomen vom Grad höchstens zwei gibt es dabei keinen Differenzenfehler.</p>
+<p>In beiden Lösungen liegen t₁₈ zwischen 5,02042329 und 5,02042330 sowie w₁₈ zwischen 0,01375295 und 0,01375296. Der Unterschied bei 21 beträgt in diesem Paar mehr als 0,000127. Da die sieben Eingaben aus den drei Reaktionen und vier Impulsen wegen der Reaktionen verschieden sind, ist dies kein Nachweis zweier Lösungen bei identischen sieben Eingaben. Die lokale Eindeutigkeit gibt keine globale Eindeutigkeit oder dynamische Stabilität.</p>
+<h3 id="52-einordnung-der-historischen-zentren">5.2 Einordnung der historischen Zentren</h3>
+<p>An den 3’210 gerundeten historischen Zentren wird J₁₅ neu aus den Kanten berechnet. Das Minimum von |J₁₅| liegt über 0,00198. Da w₁₅ = 0 und 15 keine direkte Kante mit von null verschiedenem Koeffizienten zum Endpunkt T hat, hängt diese Rechnung nicht von einer Rekonstruktion von t_T ab. Jeder dieser gespeicherten Punkte liegt bereits bei 15 ausserhalb der hier benutzten Impulsgrenze 10⁻⁷. Diese Diagnose überträgt sich ohne weiteren Beweis weder auf ganze Referenzfamilien noch auf andere Impulsbereiche.</p>
+<h2 id="6-forschungsentscheidung-und-grenzen">6. Forschungsentscheidung und Grenzen</h2>
+<p>Die Rangordnung erlaubt, die beiden Abstände zu unterscheiden. Die geschlossene Dreierpräparation ist wegen der Summenbilanz ausgeschlossen. Unabhängig davon muss die bisherige Impulswahl aufgegeben werden, wenn das Modell unverändert bleibt. Die positive Kontrolle belegt, dass beide Ordnungen bei kleineren Impulsen mathematisch konsistent sein können. Ob ein vom späteren Ausbau unabhängiges Gesetz alle nötigen Eingaben erzeugt, bleibt offen.</p>
+<p><strong>Nächste prüfbare Frage.</strong> Für feste gemeinsame Präparationsdaten ist zu klären, ob sich die zulässigen Mengen der drei Anfangsreaktionen von N25 und N26 überschneiden. Die beiden gefundenen Punkte entscheiden das nicht. Ein positiver Nachweis müsste dasselbe Tripel für beide vollständigen Lösungen zertifizieren. Ein negativer Nachweis benötigt eine trennende Ungleichung über dem gesamten festgelegten Bereich. Getrennt zu prüfen wäre dann, ob lokal verfügbare Gewichte im gemeinsamen Vergangenheitsbereich die Wahl bei 21 schon kodieren. Ein erst aus der fertigen Lösung ausgelesener Wert wäre keine autonome Präparation. P3 bleibt auf HOLD.</p>
+<p>Die Gegenrechnungen sind interne Prüfungen mit gemeinsamem Modellmaterial. Es gibt keine externe Replikation, keine verblindete Präregistrierung und keinen Nachweis eines physikalischen Effekts. Die Rang- und Intervallbegriffe orientieren sich am Kontext der kausalen Mengen. Zur fachlichen Einordnung dienen <a href="https://arxiv.org/abs/1903.11544">Surya, The causal set approach to quantum gravity</a> und <a href="https://arxiv.org/abs/1001.2725">Benincasa und Dowker, The Scalar Curvature of a Causal Set</a>. Die sechs Änderungen, die stationären Randbedingungen und alle konkreten Schranken hier gehören zum X6-Modell. Keine der externen Arbeiten wird als Beleg für diese Resultate verwendet.</p>
+</article></details>
+</main><footer><div>X6 Spectral Astrolabium · Interne Prüfung · Alle Berechnungen offline reproduzierbar<br>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/526">Publizierter Ausgangsstand zu Schritt 4</a></div></footer>
+<script>
+const data={"H":{"-32":["5226203730003407406","5226204107712012490","5226331795013544276","5226332172727011890","127687301531787"],"-31":["5226219116478222378","5226219500229488339","5226345164554522515","5226345548310650986","125664325034176"],"-30":["5226234519155975216","5226234909249600974","5226358517494472039","5226358907592960288","123608244871065"],"-29":["5226249938851209137","5226250335612514631","5226371852993221669","5226372249759389636","121517380707038"],"-28":["5226265376448870849","5226265780231972245","5226385170137021531","5226385573924985382","119389905049286"],"-27":["5226280832913136281","5226281244104645721","5226398467929192781","5226398879125564655","117223824547061"],"-26":["5226296309297711910","5226296728321071750","5226411745279191789","5226412164307414045","115016958120039"],"-25":["5226311806757924899","5226312234078514729","5226425000989747224","5226425428315199451","112766911232496"],"-24":["5226327326564997035","5226327762696188819","5226438233741637990","5226438669877692152","110471045449171"],"-23":["5226342870123004834","5226343315633390612","5226451442075560563","5226451887590808700","108126442169952"],"-22":["5226358438989170769","5226358894511252924","5226464624370375195","5226465079897319692","105729859122272"],"-21":["5226374034898321982","5226374501139044910","5226477778816805803","5226478245062391054","103277677760894"],"-20":["5226389659792612980","5226390137546236643","5226490903385375385","5226491381143861351","100765839138742"],"-19":["5226405315857966970","5226405806021952020","5226503995786953118","5226504485955800451","98189765001098"],"-18":["5226421005569190902","5226421509164003787","5226517053423719329","5226517557023394479","95544259715543"],"-17":["5226436731746429438","5226437249940518630","5226530073327540412","5226530591526491851","92823387021782"],"-16":["5226452497626648673","5226453031768344226","5226543052081561766","5226543586228119546","90020313217541"],"-15":["5226468306955350267","5226468858614186840","5226555985719070205","5226556537382768988","87127104883365"],"-14":["5226484164105987421","5226484735127093213","5226568869591012072","5226569440616980054","84134463918860"],"-13":["5226500074238052214","5226500666815036390","5226581698189407402","5226582290771253749","81031374371012"],"-12":["5226516043510339674","5226516660284999744","5226594464907265908","5226595081686788130","77804622266164"],"-11":["5226532079374927898","5226532723576918513","5226607161704645438","5226607805911498186","74438127726925"],"-10":["5226548190992683767","5226548866640646851","5226619778631684924","5226620454284510122","70911991038073"],"-9":["5226564389837990832","5226565102038809082","5226632303125753131","5226633015331433476","67201086944050"],"-8":["5226580690610063560","5226581446021911321","5226644718936337036","5226645474353046872","63272914425715"],"-7":["5226597112665369906","5226597920249439997","5226657004403943300","5226657811992875448","59084154503304"],"-6":["5226613682389466910","5226614554706053016","5226669129543907111","5226670001865355256","54574837854096"],"-5":["5226630437392860651","5226631393017084095","5226681050730887849","5226682006359973313","49657713803754"],"-4":["5226647434609493599","5226648503133978112","5226692700013433731","5226693768542780245","44196879455619"],"-3":["5226664767936517514","5226666002026530940","5226703960421741982","5226705194516617390","37958395211042"],"-2":["5226682614310280984","5226684126691065357","5226714594959482925","5226716107345129260","30468268417569"],"-1":["5226701398799540870","5226703544900254219","5226723935853976803","5226726081959552096","20390953722585"],"1":["5226730159142262223","5226732305229352154","5226752696197995470","5226754842289947307","20390968643316"],"2":["5226740134992411563","5226741647354126318","5226772115642515351","5226773628009091994","30468288389033"],"3":["5226751048957264660","5226752283023966277","5226790241443223222","5226791475514786707","37958419256945"],"4":["5226762475968412561","5226763544465996458","5226807741372987773","5226808809875433520","44196906991316"],"5":["5226774239089633654","5226775194683790360","5226824852428228626","5226825808027247164","49657744438267"],"6":["5226786244423836728","5226787116707491767","5226841691578795120","5226842563867311972","54574871303353"],"7":["5226798435037111987","5226799242585615975","5226858326776165081","5226859134329530862","59084190549107"],"8":["5226810773318972003","5226811528692800441","5226874801645694176","5226875557024384389","63272952893736"],"9":["5226823232883870459","5226823945044364905","5226891146172055792","5226891858337411993","67201127690888"],"10":["5226835794375345266","5226836469980804670","5226907382014747754","5226908057625068894","70912033943085"],"11":["5226848443094184648","5226849087251598070","5226923525424284855","5226924169586559995","74438172686785"],"12":["5226861167566005583","5226861784294107125","5226939588963298210","5226940205696261450","77804669191085"],"13":["5226873958629940179","5226874551158465376","5226955582581647405","5226956175115034283","81031423182029"],"14":["5226886808833908203","5226887379804726293","5226971514319272109","5226972085294951860","84134514545816"],"15":["5226899712019111647","5226900263625895971","5226987390783159360","5226987942394805326","87127157263389"],"16":["5226912663026054803","5226913197113991418","5227003217481285286","5227003751574083524","90020367293868"],"17":["5226925657481280330","5226926175619956418","5227018999062699243","5227019517206236935","92823442742825"],"18":["5226938691639282031","5226939195177075595","5227034739494109746","5227035243036764896","95544317034152"],"19":["5226951762263088943","5226952252368492465","5227050442192366421","5227050932302631510","98189823873956"],"20":["5226964866532551271","5226965344226071782","5227066110125597657","5227066587823979716","100765899525876"],"21":["5226978001972856718","5226978468151992442","5227081745891617703","5227082212075614956","103277739625262"],"22":["5226991166398076542","5226991621857122363","5227097351779551787","5227097807243459117","105729922429425"],"23":["5227004357866050550","5227004803311983429","5227112929818871171","5227113375269665541","108126506887743"],"24":["5227017574641945781","5227018010707298569","5227128481818846078","5227128917889060337","110471111547510"],"25":["5227030815168533835","5227031242421927150","5227144009400610289","5227144436658865057","112766978683140"],"26":["5227044078041732169","5227044496996564860","5227159514023461269","5227159932983155395","115017026896409"],"27":["5227057361990312889","5227057773111989892","5227174997006613979","5227175408133152398","117223894624088"],"28":["5227070665858942652","5227071069570930276","5227190459547333545","5227190863264182566","119389976403270"],"29":["5227083988593908739","5227084385282841804","5227205902736157331","5227206299429951774","121517453315528"],"30":["5227097329231028921","5227097719251045108","5227221327569757863","5227221717594635410","123608318712755"],"31":["5227110686885350140","5227111070561789840","5227236734961878650","5227237118643179690","125664400088811"],"32":["5227124060742322789","5227124438374904388","5227252125752684463","5227252503390127385","127687377780075"]},"G":{"-6":["5203000175281644958","5203001044830027419","5203055622479566636","5203056492032811135","54577649539217"],"-5":["5203016359263056125","5203017311854313345","5203066972658257623","5203067925254376862","49660803944278"],"-4":["5203032785525797427","5203033850658240906","5203078051009682295","5203079116146987775","44200351441390"],"-3":["5203049547998296927","5203050778168900581","5203088740606739537","5203089970782205173","37962437838956"],"-2":["5203066823693983720","5203068331265452581","5203098804570258505","5203100312146589329","30473304805924"],"-1":["5203085037955590070","5203087177184815410","5203107575663310060","5203109714897397345","20398478494651"],"1":["5203112656266717182","5203114795482062853","5203135193975754618","5203137333195962195","20398493691766"],"2":["5203122060312864216","5203123567864903472","5203154041190054943","5203155548746956087","30473325151471"],"3":["5203132402924122587","5203133633070974077","5203171595533310778","5203172825685024137","37962462336701"],"4":["5203143258758110841","5203144323863145444","5203188524242640732","5203189589352537185","44200379495289"],"5":["5203154450801525629","5203155403362147972","5203205064197303791","5203206016762787966","49660835155820"],"6":["5203165885125996962","5203166754640826059","5203221332324444946","5203222201844135855","54577683618887"]}};
+const el=id=>document.getElementById(id);
+const series=el('series'),k=el('k');
+function decimals(n){
+  const s=n.toString().padStart(10,'0');
+  return s.slice(0,-9)+','+s.slice(-9);
+}
+function show(){
+  const g=series.value,key=k.value;
+  const [a,b,c,d,gap]=data[g][key].map(BigInt);
+  const floor=n=>decimals(n/1000000000n),ceil=n=>decimals((n+999999999n)/1000000000n);
+  el('a').textContent='N25  '+floor(a)+' bis '+ceil(b);
+  el('b').textContent='N26  '+floor(c)+' bis '+ceil(d);
+  el('gap').textContent='Lücke > '+floor(gap-1n);
+  const left=780*Number(b-a)/Number(d-a),right=780*Number(d-c)/Number(d-a);
+  el('lo').setAttribute('width',left);
+  el('hi').setAttribute('x',790-right);
+  el('hi').setAttribute('width',right);
+  el('status').textContent=g+' · k = '+key+' · '+(g==='H'&&key==='32'?'Für dieses Wertepaar liegen zwei Existenznachweise vor.':'Notwendige Zeitgrenzen. Die Existenz beider Lösungen wurde hier nicht geprüft.');
+}
+function update(){
+  let old=k.value;
+  const keys=Object.keys(data[series.value]).sort((a,b)=>Number(a)-Number(b));
+  k.replaceChildren(...keys.map(key=>new Option(key,key)));
+  k.value=keys.includes(old)?old:keys[keys.length-1];
+  show();
+}
+series.onchange=update;
+k.onchange=show;
+el('reset').onclick=()=>{series.value='H';update();k.value='32';show()};
+el('controls').hidden=false;
+update();
+</script></body></html>
