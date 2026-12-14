@@ -30,6 +30,9 @@ ROOT_FILES = {
 # These two applications construct some data URLs dynamically. Keep the complete
 # app/ tree above and these external payloads; do not depend on JS string parsing.
 RUNTIME_FILES = {
+    # CST-DUST 2.12, the two public downloads linked from the study page.
+    'research/rax_cqg/dust_collapse/p3_quelle_21_v0_1/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/p3_quelle_21_v0_1/X6_Etappe_2_12_Pruefpaket.zip',
     # Clock at event 21, archived run and separate review packages.
     'research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/colab/SHA256SUMS',
     'research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/colab/X6_Uhr_21_20261213T164502576770Z.json',
