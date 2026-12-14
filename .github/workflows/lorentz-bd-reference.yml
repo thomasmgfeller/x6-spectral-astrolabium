@@ -9,6 +9,278 @@ on:
 permissions:
   contents: read
 jobs:
+  triple-hold-closure-certificates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install -r research/lorentz_local_dalembert/finite_poisson_bounds/requirements.txt
+      - run: python3 -B research/lorentz_local_dalembert/triple_hold_closure/assemble.py
+      - run: python3 -B research/lorentz_local_dalembert/triple_hold_closure/thc_run.py --workers 2 --verify
+      - run: python3 -B research/lorentz_local_dalembert/triple_hold_closure/thc_audit.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/triple_hold_closure/thc_inventory.py --verify
+      - run: sha256sum -c research/lorentz_local_dalembert/triple_hold_closure/SHA256SUMS
+      - run: python3 tests/python/verify_manifest.py
+
+  triple-subdivision-certificates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install -r research/lorentz_local_dalembert/finite_poisson_bounds/requirements.txt
+      - run: python3 -B research/lorentz_local_dalembert/triple_subdivision/assemble.py
+      - run: python3 -B research/lorentz_local_dalembert/triple_subdivision/tsd_run.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/triple_subdivision/tsd_audit.py --verify
+      - run: sha256sum -c research/lorentz_local_dalembert/triple_subdivision/SHA256SUMS
+      - run: python3 tests/python/verify_manifest.py
+
+  triple-overlap-refinement-certificates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install -r research/lorentz_local_dalembert/finite_poisson_bounds/requirements.txt
+      - run: python3 -B research/lorentz_local_dalembert/triple_overlap_refinement/assemble.py
+      - run: python3 -B research/lorentz_local_dalembert/triple_overlap_refinement/tor_run.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/triple_overlap_refinement/tor_audit.py --verify
+      - run: sha256sum -c research/lorentz_local_dalembert/triple_overlap_refinement/SHA256SUMS
+      - run: python3 tests/python/verify_manifest.py
+
+  triple-tail-certificates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install -r research/lorentz_local_dalembert/finite_poisson_bounds/requirements.txt
+      - run: python3 -B research/lorentz_local_dalembert/triple_tail/tt_run.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/triple_tail/tt_audit.py --verify
+      - run: sha256sum -c research/lorentz_local_dalembert/triple_tail/SHA256SUMS
+      - run: python3 tests/python/verify_manifest.py
+
+  triple-cube-certificates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install -r research/lorentz_local_dalembert/finite_poisson_bounds/requirements.txt
+      - run: python3 -B research/lorentz_local_dalembert/triple_cube/tc_algebra.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/triple_cube/tc_run.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/triple_cube/tc_audit.py --verify
+      - run: sha256sum -c research/lorentz_local_dalembert/triple_cube/SHA256SUMS
+      - run: python3 tests/python/verify_manifest.py
+
+  surface-overlap-refinement-certificates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install -r research/lorentz_local_dalembert/finite_poisson_bounds/requirements.txt
+      - run: python3 -B research/lorentz_local_dalembert/surface_overlap_refinement/sor_run.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/surface_overlap_refinement/sor_audit.py --verify
+      - run: sha256sum -c research/lorentz_local_dalembert/surface_overlap_refinement/SHA256SUMS
+      - run: python3 tests/python/verify_manifest.py
+
+  surface-tail-certificates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install -r research/lorentz_local_dalembert/finite_poisson_bounds/requirements.txt
+      - run: python3 -B research/lorentz_local_dalembert/surface_tail/sft_run.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/surface_tail/sft_audit.py --verify
+      - run: sha256sum -c research/lorentz_local_dalembert/surface_tail/SHA256SUMS
+      - run: python3 tests/python/verify_manifest.py
+
+  paired-surface-certificates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install -r research/lorentz_local_dalembert/finite_poisson_bounds/requirements.txt
+      - run: python3 -B research/lorentz_local_dalembert/paired_surface/ps_run.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/paired_surface/ps_audit.py --verify
+      - run: sha256sum -c research/lorentz_local_dalembert/paired_surface/SHA256SUMS
+      - run: python3 tests/python/verify_manifest.py
+
+  overlap-tail-certificates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install -r research/lorentz_local_dalembert/finite_poisson_bounds/requirements.txt
+      - run: python3 -B research/lorentz_local_dalembert/overlap_tails/ot_run.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/overlap_tails/ot_audit.py --verify
+      - run: sha256sum -c research/lorentz_local_dalembert/overlap_tails/SHA256SUMS
+      - run: python3 tests/python/verify_manifest.py
+
+  paired-tail-certificates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install -r research/lorentz_local_dalembert/finite_poisson_bounds/requirements.txt
+      - run: python3 -B research/lorentz_local_dalembert/paired_tail/pft_run.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/paired_tail/pft_audit.py --verify
+      - run: sha256sum -c research/lorentz_local_dalembert/paired_tail/SHA256SUMS
+      - run: python3 tests/python/verify_manifest.py
+
+  continuous-paired-family:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install -r research/lorentz_local_dalembert/finite_poisson_bounds/requirements.txt
+      - run: python3 -B research/lorentz_local_dalembert/paired_family/pf_fast.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/paired_family/pf_audit.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/paired_family/pf_directions.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/paired_family/pf_transfer.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/paired_family/pf_transfer_audit.py --verify
+      - run: sha256sum -c research/lorentz_local_dalembert/paired_family/SHA256SUMS
+      - run: python3 tests/python/verify_manifest.py
+
+  continuous-paired-supports:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install -r research/lorentz_local_dalembert/finite_poisson_bounds/requirements.txt
+      - run: python3 -B research/lorentz_local_dalembert/paired_continuous/pc_run.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/paired_continuous/pc_audit.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/paired_continuous/pc_overlap.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/paired_continuous/pc_overlap_audit.py --verify
+      - run: sha256sum -c research/lorentz_local_dalembert/paired_continuous/SHA256SUMS
+      - run: python3 tests/python/verify_manifest.py
+
+  coordinated-support-motions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install -r research/lorentz_local_dalembert/finite_poisson_bounds/requirements.txt
+      - run: python3 -B research/lorentz_local_dalembert/coordinated_motions/cm_run.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/coordinated_motions/cm_audit.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/coordinated_motions/cm_joint.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/coordinated_motions/cm_joint_audit.py --verify
+      - run: sha256sum -c research/lorentz_local_dalembert/coordinated_motions/SHA256SUMS
+      - run: python3 tests/python/verify_manifest.py
+
   witness-overlap-volumes:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
@@ -566,4 +838,46 @@ jobs:
       - run: python3 -B research/lorentz_local_dalembert/poisson_tail_obstruction/pto_run.py --verify
       - run: python3 -B research/lorentz_local_dalembert/poisson_tail_obstruction/pto_audit.py --verify
       - run: sha256sum -c research/lorentz_local_dalembert/poisson_tail_obstruction/SHA256SUMS
+      - run: python3 tests/python/verify_manifest.py
+
+  continuous-energy-certificates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install -r research/lorentz_local_dalembert/finite_poisson_bounds/requirements.txt
+      - run: python3 -B research/lorentz_local_dalembert/continuous_energy/ce_run.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/continuous_energy/ce_energy.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/continuous_energy/ce_compat.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/continuous_energy/ce_audit.py --verify
+      - run: sha256sum -c research/lorentz_local_dalembert/continuous_energy/SHA256SUMS
+      - run: python3 tests/python/verify_manifest.py
+
+  joint-ray-obstruction:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install -r research/lorentz_local_dalembert/finite_poisson_bounds/requirements.txt
+      - run: python3 -B research/lorentz_local_dalembert/joint_ray_obstruction/jr_run.py --verify
+      - run: python3 -B research/lorentz_local_dalembert/joint_ray_obstruction/jr_audit.py --verify
+      - run: sha256sum -c research/lorentz_local_dalembert/joint_ray_obstruction/SHA256SUMS
       - run: python3 tests/python/verify_manifest.py
