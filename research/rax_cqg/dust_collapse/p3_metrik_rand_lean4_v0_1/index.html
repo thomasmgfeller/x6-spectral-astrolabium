@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Metrik und Rand 1 · Formale Prüfung</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#132f3c;font:17px/1.58 system-ui,sans-serif}
+header{background:#102f3e;color:#fff;border-bottom:5px solid #40b2a0}
+header>div,main,footer{max-width:830px;margin:auto;padding:clamp(20px,5vw,44px)}
+small{display:block;font-size:.79rem;letter-spacing:.1em;font-weight:700;color:#95e2d1;text-transform:uppercase}
+h1,h2{overflow-wrap:anywhere;font:normal clamp(2rem,5vw,3.2rem)/1.12 Georgia,serif;margin:.5em 0}
+h2{font-size:1.7rem;margin-top:1.2em}h2:first-child{margin-top:0}
+a{color:#00625c;text-underline-offset:.2em}nav{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+nav a{padding:.65rem .9rem;background:#aff1df;color:#102f3e;text-decoration:none;font-weight:650;border-radius:5px}
+nav a+a{background:white}nav a:hover,nav a:focus-visible{text-decoration:underline}
+code{overflow-wrap:anywhere;font-size:.9em}footer{border-top:1px solid #c6d5d7;font-size:.94rem}
+</style>
+</head>
+<body>
+<header><div>
+<small>X6 · CST-DUST · 14. Dezember 2026</small>
+<h1>Was misst der Rand des Staubballs?</h1>
+<p>Schon eine künstliche Trennfläche kann im flachen Raum eine scheinbare Masse erzeugen. Zwei Berichte zeigen, wie der Effekt entsteht und welche Aussagen Lean 4 bestätigt.</p>
+<nav aria-label="Forschungsberichte">
+<a href="X6_Lean4_Rand.html">Formale Prüfung</a>
+<a href="X6_Metrik_Rand_1.html">Interaktiver Versuch</a>
+</nav></div></header>
+<main>
+<h2>Der Einfluss der Zählregel</h2>
+<p>Im flachen radialen Kontrollfall mit Radius 10 geht die gemessene Masse bei vollständiger Zählung gegen null. Zählt jede Seite nur die eigenen Zwischenereignisse, ergibt sich im Grenzwert 5/2. In vier Dimensionen wächst der Fehler der Zeitkomponente sogar unbeschränkt.</p>
+<h2>Was ist bewiesen?</h2>
+<p>Das <a href="X6_Lean4_Rand.html#beweise">Verzeichnis der 92 Sätze</a> zeigt Beweise und Axiome. Die Grenzwerte gelten für die angegebenen reduzierten Integrale. Die Auszählung umfasst sechs archivierte Serien mit je 512 Fällen. Eine emergente X6-Metrik und ein dynamischer Oppenheimer–Snyder-Grenzwert bleiben offen. <strong>P3 bleibt auf HOLD.</strong></p>
+<h2>Selbst nachrechnen</h2>
+<p><a href="X6_Lean4_Rand_Pruefpaket.zip" download>Lean 4, Mathlib-Projekt und Prüfdaten · 2,6 MB</a><br>
+<a href="X6_Metrik_Rand_1_Pruefpaket.zip" download>Versuch, Simulation und Messwerte · 2,6 MB</a></p>
+<p><a href="SHA256SUMS" download>SHA-256</a> · <a href="lean/X6/">Lean-Quellen</a> · <a href="README.md">Reproduktionsanleitung</a></p>
+</main>
+<footer><a href="../p3_emergente_metrik_bd_randterme_v0_1/index.html">Vorstudie zur emergenten Metrik</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse">Staubkollaps auf GitHub</a></footer>
+</body>
+</html>
