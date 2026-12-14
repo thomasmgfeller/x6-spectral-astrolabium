@@ -30,6 +30,8 @@ ROOT_FILES = {
 # These two applications construct some data URLs dynamically. Keep the complete
 # app/ tree above and these external payloads; do not depend on JS string parsing.
 RUNTIME_FILES = {
+    # CST-DUST boundary experiment and Lean proofs. ZIP links are pinned to the deployed commit.
+    'research/rax_cqg/dust_collapse/p3_metrik_rand_lean4_v0_1/SHA256SUMS',
     # CST-DUST metric and boundary tests. Pages links to the revision-pinned ZIP on GitHub.
     'research/rax_cqg/dust_collapse/p3_emergente_metrik_bd_randterme_v0_1/SHA256SUMS',
     # CST-DUST Autonomie 5. Pages links to the revision-pinned ZIP on GitHub.
