@@ -1,0 +1,20 @@
+-- SPDX-License-Identifier: Apache-2.0
+import X6.Abgleich
+import X6.Anfang
+import X6.Ansatz
+import X6.Basis
+import X6.Beispiel
+import X6.Felder
+import X6.Frueh
+import X6.FruehDaten
+import X6.Kontrolle
+import X6.Minoren
+import X6.Mittel
+import X6.Ordnung
+import X6.Positiv
+import X6.Schicht
+import X6.Schluss
+import X6.Spaet
+import X6.Traegheit
+import X6.Treue
+import X6.Variation
