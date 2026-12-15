@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Randwirkung aus der X6-Dynamik · CST-DUST</title>
+<style>
+:root{--ink:#152c3c;--teal:#006b68;--pale:#e9f3f1;--copper:#a44b22;--line:#d6dfdf;--paper:#fffefb}
+*{box-sizing:border-box}body{margin:0;background:#f0f3f3;color:var(--ink);font:17px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}header{background:#112f41;color:white;border-top:6px solid #4bc6af}main,header>div,footer{max-width:960px;margin:auto;padding:2.6rem clamp(1rem,5.6vw,4rem)}main{background:var(--paper)}header>div{padding-bottom:2.4rem}
+.eyebrow{letter-spacing:.125em;font-size:.77rem;font-weight:730;color:#85e2cc;text-transform:uppercase}
+h1,h2{font:normal 2.05rem/1.15 Georgia,"DejaVu Serif",serif;letter-spacing:-.024em;text-wrap:balance}h1{font-size:clamp(2.1rem,5.8vw,3.65rem);margin:.8rem 0 1.2rem}header p{max-width:43em;color:#e6eff4;font-size:1.1rem}
+h2{margin:0 0 1rem}h3{margin:1.8em 0 .6em;color:var(--teal);font-size:1.15rem;line-height:1.38}
+section{border-top:1px solid var(--line);padding:1.85rem 0 1.25rem}section p{max-width:76ch}p{margin:.75rem 0 1em}a{color:var(--teal);text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:3px solid #e49551}
+.re{font-size:.84rem;color:#425969}nav{display:flex;flex-wrap:wrap;gap:.44rem;padding:0 0 1.5rem}
+nav a{padding:.37rem .6rem;background:var(--pale);border-radius:5px;font-size:.86rem;text-decoration:none;font-weight:600}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:0 0 1.6rem}.tally div{border-left:3px solid #00847b;padding:.45rem 1rem;background:#f1f6f4;font-size:.87rem}.tally strong{font-size:1.3rem;display:block;color:var(--teal)}.tally div:last-child{border-color:#be6c37}.tally div:last-child strong{color:var(--copper)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#ecf4f3;border-left:3px solid #448783;padding:.9rem 1rem;color:#0a373e;font:1.04rem/1.66 "Cambria Math","DejaVu Serif",serif}
+.scroll{overflow-x:auto;padding:0 0 .6rem}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}
+tr:nth-child(even){background:#f0f5f3}td,th{border-bottom:1px solid var(--line);text-align:right;padding:.58em .67em;white-space:nowrap}th{background:#193d4e;color:white;font-weight:590}td:first-child,th:first-child{text-align:left}
+details{border:1px solid var(--line);padding:.5rem .9rem;margin:.8rem 0}summary{cursor:pointer;color:var(--teal);font-weight:650}details pre{font: .82rem/1.54 ui-monospace,monospace;max-height:32rem;overflow:auto}
+figure{padding:1rem;margin:1.4rem 0;background:#f2f5f4;border:1px solid var(--line)}svg{width:100%;height:auto;max-width:700px;display:block;margin:auto}figcaption{font-size:.93rem;margin-top:.55rem}li{margin:.45rem 0}
+footer{font-size:.86rem}strong{color:#0a5656}html{scroll-padding-top:14px}
+@media(max-width:600px){body{font-size:16px}.tally{grid-template-columns:1fr;gap:.3rem}.tally div{display:flex;align-items:baseline;gap:1rem}.tally strong{min-width:6rem;font-size:1.02rem}h2{font-size:1.64rem}pre{font-size:.94rem;padding:.6rem}figure{padding:.25rem}figcaption{padding:.3rem}main{padding-top:1.1rem}}
+@media print{body,main,header{background:white;color:black;font-size:10pt}header p,.eyebrow{color:#193d4e}header>div,main,footer{padding:8px}nav,.re,details{display:none}th{color:black;background:#e1e9e9}h2,h3{break-after:avoid}tr,figure,pre{break-inside:avoid}table{font-size:9pt}td,th{white-space:normal}pre{font-size:10pt}.scroll{overflow:visible}a{color:#152c3c}}
+</style></head><body id="top"><header><div>
+<div class="eyebrow">X6 &nbsp; / &nbsp; CST-DUST &nbsp; · &nbsp; 15. Dezember 2026</div>
+<h1>Randwirkung aus der X6-Dynamik</h1>
+<p>Wie fügt man zwei Teile einer kausalen Geschichte wieder zusammen? Die diskrete Wirkung gibt dafür eine exakte Regel vor. Am Ausgang bleibt eine messbare Reaktion, die ein allein von der Ordnung abhängiger Zusatz nicht ausgleichen kann.</p>
+</div></header><main>
+<div class="tally"><div><strong>55 Schnitte</strong>direkt nachgerechnet</div><div><strong>65 Sätze</strong>Lean 4 und Mathlib</div><div><strong>P3 · HOLD</strong>physikalischer Anschluss offen</div></div>
+
+<nav aria-label="Kapitel">
+<a href="#s1">1 · Befund</a>
+<a href="#s2">2 · Verklebung</a>
+<a href="#s3">3 · Variation</a>
+<a href="#s4">4 · Ausschluss</a>
+<a href="#s5">5 · Randantwort</a>
+<a href="#s6">6 · Staubgrenze</a>
+<a href="#s7">7 · Offene Frage</a>
+<a href="#s8">8 · Prüfung</a>
+<a href="#s9">9 · Quellen</a>
+</nav>
+<section id="s1"><h2>1 · Was der Rand leisten muss</h2>
+<p>Eine aufgeteilte Rechnung muss wieder dieselbe Wirkung ergeben wie die Rechnung auf der ganzen Geschichte. Diese Forderung bestimmt den fehlenden Term für die gegebene X6-Wirkung exakt. Er hängt auch von Ereignissen im Inneren beider Teile ab. Eine zweite Frage ist, welche Kräfte am Rand übrig bleiben, wenn alle inneren Gleichungen erfüllt sind. Sie lässt sich lokal an zwei Lösungen beantworten.</p>
+<p>Die physikalische Schlüsselfrage ist strenger. Erzeugt diese Wirkung von selbst den glatten Anschluss eines Staubballs an den Aussenraum? Dafür fehlt die Zuordnung zwischen den diskreten Variationen und den Messgrössen einer zeitartigen Hülle. Ein konkretes Hindernis lässt sich bereits ohne eine solche Zuordnung nachweisen. Bei einer erlaubten Verschiebung von Gewicht von 9 nach 8 wächst die Wirkung mit einer Steigung grösser als 98,5 in den Arbeitseinheiten. Jede Zusatzwirkung, die auf diesen Tausch unempfindlich ist, lässt den Fehler bestehen.</p>
+<p>Die Resultate gelten für die publizierten endlichen Ordnungen N25 und N26. Der Ausgang der Rechnung, ein Schnitt durch die Ereignismenge und die angenommene physikalische Oberfläche sind drei verschiedene Objekte. Ihre Gleichsetzung wäre eine zusätzliche Hypothese.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s2"><h2>2 · Von der Volumenwirkung zur diskreten Randwirkung</h2>
+<p>Für i ≺ j sei kᵢⱼ die Zahl der strikt dazwischenliegenden Ereignisse. Setze aᵢⱼ = b(kᵢⱼ) mit b = (1, −9, 16, −8, 0, …). Alle Einträge ausserhalb der Ordnung sind null. Mit Mₖ als Zahl der Paare dieser Schicht ist der geometrische Teil des unverschmierten Projektkandidaten</p>
+<pre>D(C) = |C| − M₀ + 9M₁ − 16M₂ + 8M₃ = |C| − Σ aᵢⱼ
+S_g / ℏ = κ_BDG D(C).</pre>
+<p>Für die Materie wird c aus a gebildet. Die Modellvorgaben subtrahieren 10⁻¹¹ auf (15,16), (16,18), (17,18), (18,7) und 89/8 auf (22,7). Sie addieren 19969/256 auf (22,21). Keine Änderung betrifft die drei Zielspalten 8, 9, 10. Die Herkunft dieser sechs Änderungen aus einer mikroskopischen Theorie bleibt offen.</p>
+<p>Für den retardierten Operator mit Ausserdiagonale Bⱼᵢ = a₀ cᵢⱼ, a₀ &gt; 0, setze Γ = (B(T²) − 2T BT + T² B1)/2. Ausmultiplizieren entfernt die Diagonale. Die Wirkung für rotationsfreien Staub mit Normierungsbedingung nimmt damit im Modell folgende Form an.</p>
+<pre>Γⱼ = (a₀/2) Σᵢ cᵢⱼ (Tⱼ−Tᵢ)²
+S_d = −½ Σⱼ wⱼ (1+Γⱼ)
+Tᵢ = s tᵢ,   s² = 2/(19 a₀)
+I = 19 S_d = −½ Σⱼ wⱼ Fⱼ
+Fⱼ = 19 + Σᵢ cᵢⱼ (tⱼ−tᵢ)².</pre>
+<p>Diese Wahl reproduziert die Normierung des Projekts. Die Zahlenrechnungen verwenden dimensionslose t und w. Ein integriertes Dichtegewicht w ist ohne unabhängige Strom- und Flächenmessung keine Ruhemasse. Schreibe die gemeinsame Wirkung in gleichen Arbeitseinheiten als g D + I, mit konstantem Geometriefaktor g. In Einheiten mit ℏ = 1 wäre g = 19 κ_BDG. Die Rechnung bestimmt g nicht.</p>
+<h3>Die fehlenden Paare und die neu gezählten Intervalle</h3>
+<p>Teile C disjunkt in P und Q und werte beide induzierten Ordnungen einzeln aus. In den getrennten Matrizen ā und c̄ werden Paare über den Schnitt auf null gesetzt. Auf jeder Seite werden die Zwischenzahlen nur dort gezählt. Die sechs Korrekturen werden bei erhaltenem Paar beibehalten. Schreibe Δa = a−ā und Δc = c−c̄. Die Forderung S(C) = S(P) + S(Q) + S₍Rand₎ ergibt für den gewählten Volumenterm eindeutig</p>
+<pre>S₍Rand₎(P,Q) = − Σᵢⱼ [ g Δaᵢⱼ + ½ wⱼ Δcᵢⱼ (tⱼ−tᵢ)² ].</pre>
+<p>Die Ereigniszahlen und die Summen der Einzelgewichte sind additiv und fallen weg. Die übrigen Summanden zerfallen in zwei Gruppen. Bei getrennten Endpunkten fehlt das Paar ganz. Bei zwei Endpunkten auf derselben Seite kann ein Zwischenereignis auf der anderen Seite liegen. Dadurch ändert sich das Schichtgewicht. Bei drei Teilen führt jede Reihenfolge der Zusammensetzung auf S(C) abzüglich der drei Einzelwirkungen. Die Gleichung setzt fest, wie separat berechnete Teile zusammenpassen. Eine eigenständige physikalische Schicht wäre ein zusätzlicher Term. Wer bereits auf C zählt und diesen Randterm nochmals addiert, zählt ihn doppelt.</p>
+<p>Beispiel einer Dreierkette i ≺ z ≺ j mit P = {i,j} und Q = {z}. Die zwei fehlenden Links tragen zusammen −2 zu ΔD bei. Das Paar i,j wechselt von −9 auf +1 in der separat ausgewerteten Matrix. Dieser Unterschied liefert +10 zu ΔD. Die richtige geometrische Korrektur ist +8. Selbst das Vorzeichen ginge verloren, würde man nur die beiden Links zählen.</p>
+<figure><svg role="img" viewBox="0 0 620 195" aria-labelledby="kettentitel kettenbild">
+<title id="kettentitel">Aufteilung einer Dreierkette</title><desc id="kettenbild">Auf der ganzen Kette ist z zwischen i und j. Nach Abtrennung von z fehlt das Zwischenereignis im Teil P. Das Paar i und j hat ein anderes Schichtgewicht.</desc>
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#466479"/></marker></defs>
+<g font-family="sans-serif" font-size="18" fill="#193d4e">
+<text x="10" y="55" font-weight="bold">Vollständig</text><text x="10" y="144" font-weight="bold">Teil P</text>
+<g fill="none" stroke="#466479" stroke-width="2.5" marker-end="url(#arr)"><path d="M178 49H291"/><path d="M339 49H451"/><path d="M178 138H451"/><path d="M175 62 Q315 114 455 62"/></g>
+<g fill="#006b68"><circle cx="155" cy="49" r="20"/><circle cx="475" cy="49" r="20"/><circle cx="155" cy="138" r="20"/><circle cx="475" cy="138" r="20"/></g><circle cx="315" cy="49" r="20" fill="#a44b22"/>
+<g text-anchor="middle" font-weight="bold" fill="white"><text x="155" y="55">i</text><text x="315" y="55">z</text><text x="475" y="55">j</text><text x="155" y="144">i</text><text x="475" y="144">j</text></g>
+<text x="315" y="19" text-anchor="middle" fill="#98401b">Teil Q</text><text x="515" y="55">aᵢⱼ = −9</text><text x="515" y="144">aᵢⱼ = +1</text>
+<text x="315" y="181" text-anchor="middle" font-size="17">Beitrag des Paars i, j zur Korrektur von D = +10</text>
+</g></svg><figcaption>Das Ereignis z liegt in Q. Bei der getrennten Rechnung sieht P die beiden Enden i und j als direkte Nachbarn. Zusammen mit den zwei fehlenden Links ergibt sich die Korrektur +8.</figcaption></figure>
+<h3>Messung auf den beiden Ordnungen</h3>
+<p>Untersucht werden die vier Ausgänge O = {8,9,10,T} mit T = N−1 sowie die vier Stellen Z = {15,17,20,22} mit Gewicht null. T bezeichnet ab hier den Ereignisindex. Beide Markierungen sind Rechenkontrollen. Es wird keine räumliche Lage unterstellt. Die Tabelle trennt die beiden Beiträge zu ΔD und nennt ΔI am jeweiligen Referenzzustand.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Ordnung und Teil</th><th>Getrennte Endpunkte</th><th>Gleiche Seite</th><th>ΔD</th><th>ΔI gerundet</th></tr>
+<tr><td>N25 · O</td><td>+39</td><td>0</td><td>+39</td><td>+0,899990</td></tr>
+<tr><td>N26 · O</td><td>−38</td><td>0</td><td>−38</td><td>+0,935561</td></tr>
+<tr><td>N25 · Z</td><td>−10</td><td>+7</td><td>−3</td><td>+5,442633</td></tr>
+<tr><td>N26 · Z</td><td>−17</td><td>+7</td><td>−10</td><td>+5,472732</td></tr>
+</table></div>
+<p>Bei Z ändern sich in beiden Ordnungen elf Paargewichte mit Endpunkten auf derselben Seite. Allein sie liefern rund 5,053 beziehungsweise 5,067 zur Materiekorrektur. Auch bei 21 von 25 beziehungsweise 23 von 26 Schnitten mit einem einzelnen abgetrennten Ereignis ist ihr geometrischer Nettobeitrag von null verschieden. Die 55 Vergleiche in Verklebung.json prüfen jeweils die Differenz dreier direkter Wirkungswerte gegen die Paarformel. Für die Materie werden die Unsicherheiten der Zeugen mitgeführt. Der Wechsel von +39 auf −38 ist eine Eigenschaft der zwei Ordnungen und kein gemessener Krümmungssprung.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s3"><h2>3 · Welche Variation am Ausgang übrig bleibt</h2>
+<p>Bei fester Ordnung und festem Schnitt ist D unabhängig von t und w. Definiere fᵢⱼ = cᵢⱼ wⱼ(tⱼ−tᵢ). Jede Zeitdifferenz liefert an ihren beiden Enden entgegengesetzte Beiträge. Für jede differenzierbare Variation gilt</p>
+<pre>Jᵢ = Σⱼ fᵢⱼ − Σₕ fₕᵢ
+δI = Σᵢ Jᵢ δtᵢ − ½ Σⱼ Fⱼ δwⱼ,     Σᵢ Jᵢ = 0.</pre>
+<p>Für die Korrektur in Abschnitt 2 gilt dieselbe Ableitung mit Δc und ohne die 19. Werden die Zeiten einer Menge Q gemeinsam um h verschoben, ergibt sich sogar exakt</p>
+<pre>I(t+h 1_Q,w)−I(t,w) = h Σᵢ∈Q Jᵢ − (h²/2) Σ₍Schnitt₎ cᵢⱼ wⱼ.</pre>
+<p>Im letzten Term kreuzen genau die Paare mit einem Ende in Q den Schnitt. Hier werden bei festgehaltener Ordnung Uhren verschoben. Diese Operation verformt keine bereits identifizierte Raumzeitoberfläche.</p>
+<h3>Zusatzannahmen zur lösbaren Randaufgabe</h3>
+<p>Als Ausgangspunkt dienen die zwei eingeschlossenen Lösungen aus Autonomie 5. Dort sind die Sollzeiten τ auf Z in Reihe H bei k = 32, W = 2048 und K = 2²¹ vorgegeben. Es gilt t₀ = 0, t₁ = 1, t₂ = 2+32/K. Die Gewichte 0 bis 3 sind je 1/8, w₇ bleibt beim Archivwert, w_T = 2⁻²⁰. Auf Z ist p = (0, −10⁻¹⁴, +10⁻¹⁴, 0). Wir realisieren die Steller und den gemeinsamen Bezug konservativ. Mit zᵢ = tᵢ−τᵢ wird folgende Funktion von I abgezogen.</p>
+<pre>V = K/2 [(t₃−19/6)² + (t₇−7)² + r² + Σᵢ∈Z (zᵢ−r)²]
+∂ᵣV = 0  ⇒  r = (Σᵢ∈Z zᵢ)/5
+pᵢ = K(zᵢ−r)  ⇔  zᵢ = (pᵢ+Σⱼ∈Z pⱼ)/K.</pre>
+<p>Damit folgen die gegebenen Stellergleichungen bei 3, 7 und Z. Diese Realisierung enthält äussere Sollwerte. Bei der Variation der Ausgangsdaten sind die Anfangszeiten fest, ihre drei Reaktionen dürfen sich ändern. Zum Vergleich halten wir einmal alle Zeiten auf Z fest und lassen sie einmal gemeinsam nach der obigen Gleichung reagieren. Die beiden Verfahren gehen durch denselben Referenzzustand.</p>
+<p>Die sieben Randdaten sind b = (t₈,t₉,t₁₀,t_T,w₈,w₉,w₁₀). Die inneren Variablen u sind Zeit und Gewicht an 4,5,6,11,12,13,14,16,18,19,21,23 sowie zusätzlich 24 bei N26, ferner die Zeiten 3 und 7 und im beweglichen Fall die vier Zeiten auf Z. Der Innenblock hat damit 26 oder 30 Variablen bei N25 und 28 oder 32 bei N26. Wir eliminieren zuerst r und setzen L = I−V. Den konstanten geometrischen Anteil lassen wir in W_X weg.</p>
+<pre>∂ᵤL(u*(b),b) = 0,       W_X(b) = L(u*(b),b)
+∇W_X = π = (J₈,J₉,J₁₀,J_T,−F₈/2,−F₉/2,−F₁₀/2).</pre>
+<p>Der Term mit der Ableitung der inneren Lösung entfällt wegen ∂ᵤL = 0. Dies ist die Randwirkung nach Einsetzen der stationären inneren Felder. Ein gekoppelter Aussenraum müsste an einer gemeinsamen stationären Lösung auf jeder zulässigen Variation die Gegenreaktion −π liefern. Eine willkürliche Funktion von b lässt alle inneren Gleichungen unverändert. Selbst zwei Messungen von Wert, Gradient und Hesse-Matrix könnten eine an beiden Stellen bis zur zweiten Ordnung verschwindende Zusatzfunktion nicht ausschliessen. Das blosse Ansetzen von −W_X erklärt daher physikalisch nichts.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s4"><h2>4 · Ein Ausschluss für alle rein zukünftigen Erweiterungen</h2>
+<p>Eine endliche Erweiterung heisst hier rein zukünftig, wenn die alten Spalten cᵢⱼ unverändert bleiben und keine neue Zeile in eine alte Zielspalte koppelt. Die neuen Spalten dürfen beliebige alte und neue Zeiten verwenden. Bei derselben Form der Materiewirkung gilt exakt</p>
+<pre>I(erweitert) − I(alt) = −½ Σⱼ neu wⱼ Fⱼ(erweitert).</pre>
+<p>Auf der rechten Seite steht kein altes Gewicht. Diese Aussage betrifft partielle Ableitungen bei festen Zeiten. Werden neue innere Variablen differenzierbar stationär eliminiert, verschwinden deren implizite Ableitungsterme ebenfalls. Eine geänderte Lösung kann alte Zeiten verschieben. Deshalb wird der folgende Ausschluss auf einem ganzen Zeitbereich nachgewiesen.</p>
+<h3>Verwendete Zeitgrenzen</h3>
+<p>Es genügt 6,99 ≤ t₇ ≤ t₈ ≤ t₉ ≤ t₁₀. Daneben werden die folgenden geschlossenen Intervalle für 1000 tᵢ verwendet. Die Hülle umfasst beide Ordnungen, die Reihen H und G und beide Zeitäste bei 18 der Vorstudie. Die Untergrenze für 7 folgt für die alten Lösungen aus Autonomie 5, Abschnitt 3.1. Eine neue Theorie muss gesondert darauf geprüft werden, ob sie in dieser Hülle bleibt.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>i</th><th>11</th><th>12</th><th>13</th><th>14</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th><th>22</th></tr>
+<tr><td>Minimum</td><td>4722</td><td>4916</td><td>4807</td><td>6268</td><td>3999</td><td>4846</td><td>5020</td><td>4999</td><td>4846</td><td>5109</td></tr>
+<tr><td>Maximum</td><td>4749</td><td>4938</td><td>4819</td><td>6422</td><td>4001</td><td>4876</td><td>5730</td><td>5001</td><td>4876</td><td>5135</td></tr>
+</table></div>
+<p>Schreibe xⱼ = tⱼ−6,99 ≥ 0. Schätze (−1)ʲ Fⱼ nach oben ab. Bei positivem vorzeichenbereinigtem Koeffizienten wird die untere Vorgängerzeit eingesetzt, bei negativem die obere. Für Vorgänger 7,8,9 genügt 0 ≤ tⱼ−tᵢ ≤ xⱼ. Durch direktes Summieren der Schichten ergibt sich</p>
+<pre>F₈   ≤ −35 x₈²  − 117,200 x₈  − 102,848442
+−F₉  ≤ −39 x₉²  − 113,392 x₉  −  95,382200
+F₁₀  ≤ −15 x₁₀² −  90,752 x₁₀ −  55,458960.</pre>
+<p>Insbesondere gilt F₈ &lt; −102, F₉ &gt; 95 und F₁₀ &lt; −55. Lean wertet die drei Spalten aus den Vorgängermasken aus und beweist diese strikten Schranken für reelle Zeiten. Für w₈ → w₈+λ und w₉ → w₉−λ ist die Summe konstant. Wenn diese Richtung frei ist, ergibt sich</p>
+<pre>dW_X/dλ = (−F₈+F₉)/2 &gt; 197/2 = 98,5.</pre>
+<p>Damit scheitert jeder Zusatz, der in dieser Richtung keine Arbeit leistet. Das betrifft eine reine Ordnungsfunktion bei fester Ordnung, eine ausschliessliche Abhängigkeit von der Gewichtssumme und die genannte zukünftige Erweiterung. Sind beide Gewichte unabhängig variierbar, scheitert auch eine einzige skalare Auslese mit gleichgerichteten Empfindlichkeiten gegenüber beiden Gewichten. Ihre Ableitungen multipliziert mit demselben Faktor können die gegensinnigen Komponenten von π nicht beide aufheben.</p>
+<p>Fest vorgeschriebene Gewichte ändern die Variationsaufgabe. Eine zusätzliche Zwangsbedingung kann den Tausch verbieten. Eine gemeinsame Vorgeschichte, geänderte Kopplungen oder ein eigener Materieterm mit unterschiedlicher Antwort auf 8 und 9 liegen ausserhalb des Ausschlusses. Eine konstante Summe w₈+w₉ belegt noch keine Massenerhaltung.</p>
+<h3>Auch ein einzelnes früheres Ereignis genügt an den zwei Referenzen nicht</h3>
+<p>Wir lassen genau ein Ereignis z mit beliebiger verträglicher Zeit zu. Die alte induzierte Ordnung und alle bisherigen Felder bleiben fest. Die Zahlen der Zwischenereignisse werden vollständig neu berechnet, ohne neue Sonderkopplungen. Gesucht ist das Infimum E von max(|F₈|,|F₉|,|F₁₀|) über solche Einfügungen. Es werden nur diese drei Gleichungen gefordert. Das neue Gewicht kommt darin nicht vor.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Ordnung</th><th>Strenge Untergrenze für E</th><th>Strenge Obergrenze für E</th></tr>
+<tr><td>N25</td><td>54,540719</td><td>54,540720</td></tr>
+<tr><td>N26</td><td>53,652295</td><td>53,652296</td></tr>
+</table></div>
+<p>Liegt z nicht vor 8, bleibt F₈ &lt; −400. Andernfalls liegt z vor 8, 9 und 10. Deren ursprüngliche Vergangenheiten wachsen jeweils genau um das vorige Ereignis. Die drei neuen Schichtindizes lauten somit m, m+1, m+2. Eine alte Schicht wächst um eins genau dann, wenn ihr Anfang vor z liegt. Nur elf der 19 Vorgänger von 8 können überhaupt beitragen. Die Rechnung überdeckt je Ordnung 2¹¹ × 5 = 10 240 Fälle mit m = 0,1,2,3 oder m ≥ 4. Für die scharfe Schranke werden die 134 möglichen abwärts geschlossenen Teilmengen und die Zeitordnung verlangt. Es bleiben 670 überdeckende Fälle je Ordnung.</p>
+<p>Für jede Zeile wird das Urbild von |a+h(tⱼ−t_z)²| ≤ E₀ mit nach aussen gerundeten ganzzahligen Quadratwurzeln eingeschlossen. Bei der unteren Testschwelle E₀ ist der Schnitt aller drei Zeitmengen stets leer. Auch die geschlossene Relaxation schliesst Gleichheit aus. Für m &lt; 4 wächst der Betrag der ersten Zeile für unbeschränkte Zeiten unbegrenzt, für m ≥ 4 sind alle drei neuen Koeffizienten null. Die endliche Fallzahl gibt daher eine strikte Schranke für das Infimum. Für die Obergrenze enthält Einfuegung.json je eine explizite transitive Erweiterung mit geprüfter Zeitordnung. Eine Neuoptimierung aller alten Felder wird damit nicht ausgeschlossen.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s5"><h2>5 · Messbare Unterschiede der stationären Randaufgabe</h2>
+<p>Die Zahlen der ersten Variation sind in Arbeitseinheiten gerundet. Die vollständigen Einschliessungen stehen in Randantwort.json. Der konstante geometrische Wert ist aus W_X entfernt.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Grösse</th><th>N25</th><th>N26</th></tr>
+<tr><td>W_X</td><td>−9,360833252</td><td>−9,327751614</td></tr>
+<tr><td>J₈</td><td>+0,313219671</td><td>+0,313614124</td></tr>
+<tr><td>J₉</td><td>−0,624826866</td><td>−0,617410983</td></tr>
+<tr><td>J₁₀</td><td>+0,524568239</td><td>+0,517461346</td></tr>
+<tr><td>J_T</td><td>+0,000193926</td><td>−0,000210289</td></tr>
+<tr><td>Summe der vier J</td><td>+0,213154970</td><td>+0,213454199</td></tr>
+<tr><td>−F₈/2</td><td>+202,854817</td><td>+202,853733</td></tr>
+<tr><td>−F₉/2</td><td>−318,379083</td><td>−297,187168</td></tr>
+<tr><td>−F₁₀/2</td><td>+377,145257</td><td>+376,259642</td></tr>
+<tr><td>Steigung beim Tausch</td><td>+521,233901</td><td>+500,040901</td></tr>
+</table></div>
+<p>Auch die vier Zeitgleichungen haben eine unabhängige Hürde. Ein abgeschlossenes Aussenmodell, das von den alten Zeiten nur die vier Ausgangszeiten sieht und unter gemeinsamer Zeitverschiebung invariant ist, hat bei stationären neuen Zeiten die Reaktionssumme null. Dazu verschiebt man alle neuen Zeiten und die vier Ausgänge gemeinsam. Die vier alten Reaktionen summieren sich an beiden Zeugen auf mehr als 0,21. Für diese Zustände ist daher ein weiterer Zeitbezug oder eine Kopplung an andere alte Zeiten erforderlich. J besitzt hier keine nachgewiesene Interpretation als Energie oder Staubstrom.</p>
+<h3>Zweite Variation und Ereignis 21</h3>
+<p>Seien A, C und D die Blöcke Lᵤᵤ, Lᵤᵦ und Lᵦᵦ. Der Buchstabe D steht in diesem Abschnitt für den Randblock. An den vier untersuchten Innenblöcken ist A invertierbar. Der implizite Funktionensatz liefert einen lokal analytischen Zweig. Für Verschiebungen e der sieben Randwerte gilt</p>
+<pre>X = ∂u*/∂b = −A⁻¹ C,       Λ = D + Cᵀ X
+W_X(b+e) = W_X(b) + π·e + ½ eᵀΛe + O(‖e‖³).</pre>
+<p>Die symmetrische Matrix Λ hat bei N25 vier positive und drei negative Richtungen, bei N26 drei positive und vier negative. Beide Ergebnisse gelten mit festem und mit beweglichem Bezug. Sie beschreiben eine siebenkomponentige stationäre Randantwort. Daraus folgt keine Raumzeitsignatur. Bei beweglichem Bezug beträgt beispielsweise Λ(t₈,t₉) rund 0,004021255 und 0,004121155. Wegen der Symmetrie wäre ein streng retardierter ausserdiagonaler Eintrag in dieser Paarung zugleich null. Die Matrix beschreibt deshalb keine zeitgerichtete Ausbreitung.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Variation von t_T</th><th>N25 · ∂t₂₁/∂t_T</th><th>N26 · ∂t₂₁/∂t_T</th></tr>
+<tr><td>Zeiten auf Z fest</td><td>exakt 0</td><td>exakt 0</td></tr>
+<tr><td>Gemeinsamer Bezug reagiert</td><td>−0,000011067403206</td><td>+0,000019859013248</td></tr>
+</table></div>
+<p>Im festen Fall bilden die Gleichungen F₁₆, F₁₉ und F₂₁ ein geschlossenes Dreieck mit drei von null getrennten Diagonaleinträgen. Die Zeit 21 reagiert auf keinem der sieben Wege. Mit beweglichem Bezug liegt die Ableitung nach t_T bei N25 zwischen −0,000011067403205857 und −0,000011067403205848, bei N26 zwischen +0,000019859013248312 und +0,000019859013248321.</p>
+<p>Zusätzlich wurden je zwei volle nichtlineare Lösungen bei t_T ± 10⁻⁷ eingeschlossen. Die sechs anderen Randwerte liegen auf den rationalen Mittelpunkten der ursprünglichen Würfel. Die zentralen Differenzenquotienten stimmen mit der jeweiligen Tangente auf weniger als 10⁻¹² absolut überein. Die Anfangsreaktionen und die vier Stellimpulse können dabei variieren. Verglichen werden also benachbarte stationäre Lösungen. Die Rechnung zeigt keine Signalübertragung in die Vergangenheit.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s6"><h2>6 · Physikalische Herleitung für eine zeitartige Staubgrenze</h2>
+<p>Jetzt wird für den Vergleich eine vierdimensionale Lorentzmetrik mit Einstein-Hilbert-Wirkung angenommen. Es gelten die Signatur (−,+,+,+), c = 1 und κ = 8πG. Wir betrachten eine reguläre zeitartige Kugelhülle. Die Variationen haben kompakten Träger abseits der Anfangs- und Endflächen. Beiträge von Ecken und vom äusseren Rechenrand bleiben fest. Innen und aussen teilen sich dieselbe induzierte Metrik h. Die gemeinsame Normale n zeigt von innen nach aussen. Ein Sprung [X] bezeichnet den Aussenwert minus den Innenwert.</p>
+<h3>Warum der geometrische Randterm seinen Koeffizienten hat</h3>
+<p>In lokalen gaussschen Normalkoordinaten sei ξ der Eigenabstand in Richtung n, u ein Zeitparameter der Hülle und dΩ² die Metrik der Einheitskugel. N bezeichnet in diesem Abschnitt den positiven Zeitfaktor der Hülle. Ein Strich bedeutet ∂ξ, ein Punkt die Ableitung nach der Eigenzeit dτ = N du.</p>
+<pre>ds² = dξ² − N² du² + R² dΩ²,      R &gt; 0
+Kₐᵦ = ½ h′ₐᵦ,      Kᵃᵦ = diag(A,B,B)
+A = N′/N,          B = R′/R,       K = A + 2B.</pre>
+<p>Die geometrische Zerlegung der Skalarkrümmung bei raumartiger Einheitsnormale und die Volumenableitung ergeben mit v = √|det h|</p>
+<pre>ℛ₄ = ℛ[h] − Kₐᵦ Kᵃᵇ − K² − 2K′,     v′ = K v
+v ℛ₄ = v(ℛ[h] + K² − Kₐᵦ Kᵃᵇ) − 2(vK)′.</pre>
+<p>Die letzte Ableitung in der Einstein-Hilbert-Wirkung mit Vorfaktor 1/(2κ) liefert −∫vK/κ bei äusserer Normale. Mit festen Randwerten h ist die Variation ihrer Normalableitung noch frei. Deren Koeffizient verschwindet genau durch den Gibbons-Hawking-York-Term</p>
+<pre>S_GHY = (1/κ) ∫∂ v K₍aussenorientiert₎ d³y.</pre>
+<p>Dieses Argument legt den Koeffizienten des K-Terms fest. Rein intrinsische Randfunktionen sind damit noch frei. Am gemeinsamen Rand zeigen die beiden äusseren Normalen gegeneinander. Die Summe der zwei Terme lautet daher −∫v[K]/κ, mit der obigen gemeinsamen Normalen für den Sprung. Die eigentliche Anschlussbedingung folgt erst durch Variation beider Gebiete einschliesslich ihrer Volumenterme.</p>
+<h3>Zwei unabhängige Kräfte an der Hülle</h3>
+<p>Nach Entfernung der totalen Ableitung und Integration über die Winkel enthält die verbleibende Dichte folgenden von den Normalableitungen abhängigen Teil</p>
+<pre>L⊥ = (4π/κ) (2R N′R′ + N(R′)²).</pre>
+<p>Die Ableitung nach N′ und R′, gepaart mit δN und δR, ergibt an der oberen Grenze einer Seite den Beitrag (4πNR²/κ) [2B δ ln N + 2(A+B) δ ln R]. An der unteren Grenze der anderen Seite hat er das umgekehrte Vorzeichen. Wir lassen die beiden Randwerte gemeinsam variieren, bevor wir einen glatten Anschluss einsetzen. Der Vergleich verwendet sonst keine zusätzlichen intrinsischen Terme.</p>
+<p>Eine wirkliche Materieschicht mit fester Teilchenzahl und ohne Austausch kann bei kugelsymmetrischer, konservativer Dynamik durch ihre Ruheenergie U als Funktion der Fläche 𝒜 beschrieben werden. Mit dem eigenen Zeitmass der Schicht ergibt sich</p>
+<pre>𝒜 = 4πR²,     S_Schicht = −∫ N U(𝒜) du
+σ = U/𝒜,     p = −dU/d𝒜
+δS_Schicht = ∫ N𝒜 (−σ δ ln N + 2p δ ln R) du.</pre>
+<p>Für eine drucklose Schicht konstanter Ruheenergie ist p = 0. Ein endlicher Staubball kann auch ganz ohne separate Oberflächenschicht auskommen. Nach Erfüllung der Volumengleichungen und bei passenden Materieranddaten ist die gemeinsame Randvariation</p>
+<pre>δS = ∫ (4πNR²/κ) { (−2[B]−κσ) δ ln N
+                      + 2(−[A]−[B]+κp) δ ln R } du.</pre>
+<p>Die beiden unabhängigen Variationen ergeben die kugelsymmetrischen Israel-Bedingungen</p>
+<pre>[B] = −κσ/2,        [A] + [B] = κp.</pre>
+<p>Bei gleicher induzierter Metrik gilt damit Schichtfreiheit genau für [A] = [B] = 0. Die Argumentation setzt die gravitative Volumenwirkung und die geometrische Interpretation von A und B voraus. Sie zeigt, welche Gleichungen eine aus X6 gewonnene Geometrie reproduzieren müsste.</p>
+<h3>Zwei Kontrollen gegen eine voreilige Identifikation</h3>
+<p>Für die geometrisierte Misner-Sharp-Masse m = GM gilt aus 1−2m/R = ∇R·∇R mit der gemeinsamen Eigenzeitableitung des Radius</p>
+<pre>m = R/2 [1 + Ṙ² − (RB)²],       μ = κσR²/2
+[m] = μ n₋(R) − μ²/(2R),        n₋(R) = R B₋.</pre>
+<p>Die zweite Gleichung folgt durch Einsetzen von [B]. Bei n₊(R)+n₋(R) ≠ 0 impliziert Massengleichheit σ = 0. Die Druckgleichung muss zusätzlich geprüft werden. Zwei algebraische Gegenproben verwenden κ = R = 1, Ṙ = 0 und innen (A,B) = (0,1).</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Aussen (A,B)</th><th>Befund</th><th>Aus den Anschlussgleichungen</th></tr>
+<tr><td>(1, 1/2)</td><td>[K] = 0</td><td>σ = 1, p = 1/2, [m] = 3/8</td></tr>
+<tr><td>(1, 1)</td><td>[m] = 0</td><td>σ = 0, p = 1</td></tr>
+</table></div>
+<p>Das sind lokale algebraische Werte ohne zusätzliche Energiebedingung. Schon deshalb reicht weder der Zahlenwert der kombinierten GHY-Wirkung noch die Masse allein als Nachweis eines glatten Anschlusses.</p>
+<p>Im marginal gebundenen geodätischen Referenzfall der Poisson-Studie ist beidseits n(R) = 1, A = 0 und B = 1/R, bei Ṙ² = 2m/R. Dann ist die Schicht tatsächlich leer. Die einzelnen GHY-Beiträge sind +∫ R dτ/G und −∫ R dτ/G und heben sich auf. Diese Probe verwendet eine vorgegebene Geometrie. Sie begründet keine Identifikation der vier X6-Ausgänge mit dieser Oberfläche.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s7"><h2>7 · Welche Verbindung zur Metrik noch fehlt</h2>
+<p>Für eine physikalische Zuordnung muss ein unabhängiges Messverfahren aus denselben X6-Historien die Eigenzeit der Hülle, ihre Fläche und die zwei einseitigen Normalableitungen bestimmen. Soll eine zusätzliche Aussenwirkung allein über die beiden Messgrössen ln N und ln R koppeln, muss ihre auf die X6-Daten zurückgerechnete Variation die fehlende Arbeit auf allen freien Richtungen liefern. Für eine einzelne Randzelle mit Messabbildung Φ(b) = (ln N, ln R) und konjugierten Reaktionen P lautet der notwendige Test</p>
+<pre>π·e + P·(DΦ e) = 0    für jede freie Richtung e.</pre>
+<p>Bei mehreren Zellen ist über die Zellen zu summieren. Für jede Richtung, in der alle gemessenen Grössen gleich bleiben, muss also π·e = 0 gelten. Für den Gewichtstausch wurde das Gegenteil bewiesen. Eine Abbildung, die allein auf der festen Ordnung, den festgehaltenen Zeiten oder der Gewichtssumme beruht und den Tausch nicht sieht, fällt damit als einzige zusätzliche Kopplung aus. Falls die Messung über andere mitreagierende innere Felder erfolgt, zählt die gesamte Ableitung der Messung. Eine Rückwirkung auf die inneren Gleichungen verlangt eine erneute Lösung des gekoppelten Problems.</p>
+<p>Der nächste trennscharfe Versuch ist eine unabhängige Messung dieses Unterschieds zwischen 8 und 9. Die Messregel muss vor der Auswertung festgelegt werden und ohne die Zielwerte F₈ und F₉ auskommen. Bei einem von null verschiedenen Unterschied wären anschliessend beide Variationen der Hülle und ihre Skalierung unter Verfeinerung zu prüfen. Eine nur auf den zwei Lösungen angepasste Gegenkraft genügt nicht.</p>
+<p>Für die zeitartige Grenze einer in flache Raumzeit eingestreuten kausalen Menge berichten Dowker, Liu und Lloyd-Jones analytische und numerische Hinweise auf einen wie 1/ℓ anwachsenden Beitrag zur mittleren Wirkung. Das ist eine andere Konstruktion als die zwei endlichen X6-Ordnungen. Ein Grenzübergang müsste mögliche divergente Terme, Ecken und die verbleibende endliche Variation getrennt kontrollieren. Weder die endliche Verklebungsformel noch die Übernahme eines Kontinuumsterms beweist einen solchen Grenzübergang.</p>
+<p><strong>Entscheid.</strong> Die diskrete Korrektur, die Randvariation und die benannten Ausschlüsse sind bestimmt. Der gravitative Vergleich ist bedingt. Die Emergenz der Metrik und eine physikalisch kalibrierte Aussenwirkung bleiben offen. P3 bleibt auf HOLD.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s8"><h2>8 · Nachweis und Fehlerkontrolle</h2>
+<p>Lean 4 und Mathlib prüfen 65 Sätze in sieben Modulen. Verklebung prüft die Zerlegung, Variation die Ableitungen und die Schnittbilanz, Fortsetzung die Trennung alter und neuer Spalten, Ausgang die Zeilenschranken, Reduktion die lineare Antwort und die vier Uhren, Radial die Produktregel und die Ableitung der Randmomente sowie Anschluss die Sprung- und Massengleichungen. Das Modul Radial setzt die geometrische Krümmungszerlegung voraus. Es formalisiert keine Differentialgeometrie der Raumzeit. Die Zuordnung der archivierten Daten zu den formalen Hypothesen und die nachfolgenden Einschliessungen werden separat durch Python geprüft. Das Axiomenprotokoll umfasst alle 65 Sätze.</p>
+<details><summary>Vollständiger Prüflauf</summary><pre>PASS SHA-256 29 Dateien
+PASS Ausgang.json bytegleich
+PASS Randantwort.json bytegleich
+PASS Verklebung.json bytegleich
+PASS Einfuegung.json bytegleich
+PASS 2 Ordnungen, 3 Ausgangszeilen, 4 Schur-Matrizen, 4 verschobene Lösungen, 55 Schnitte
+PASS SHA-256 17
+SHA-256 · X6_Autonomie_Schritt_5 19 Dateien
+SHA-256 · X6_Autonomie_Schritt_4 15 Dateien
+SHA-256 · X6_Autonomie_Schritt_3 28 Dateien
+SHA-256 · 15 Dateien geprüft
+SHA-256 · 28 Dateien geprüft
+Startdaten · 456 Zeilen ohne Modelldatei neu erstellt
+Gegenprobe · 8 Zertifikate mit direkten Kantenbilanzen bestätigt
+A · 456 Präparationen · 912 Paare aus Start und Ordnung ausgeschlossen
+B · 1070 stetige Familien geprüft
+PASS · Autonomie 3 · fünf Dateien bytegleich · Startregel ausgeschlossen · P3 HOLD
+PASS · 12 Zertifikate, 456 Startzeilen, 912 Kombinationen, beide Wurzeln
+PASS · Autonomie 4 · Start und drei Dateien bytegleich · P3 HOLD
+PASS · vier Zeitquader, 912 Pilotkombinationen, 76 Zweigtrennungen
+PASS · Existenz in zwei Würfeln mit freien Ausgangszeiten
+PASS · 76 negative F21-Intervalle, jeweils Länge 0,00002
+PASS · Autonomie 5 · fünf Dateien bytegleich · 37 488 Eckauswertungen · P3 HOLD
+PASS 22 + 3 F-Stellen in beiden Reihen, 100 Feldtests, 92 Lorentzsignaturen, 0 Kegeltreffer
+PASS Bernoulli-Mittel, 76 Eingabezeilen
+PASS einheitliche Schichtgewichte, 81920 Intervallboxen
+PASS vier Ergebnisdateien bytegleich. P3 HOLD.
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib ohne .git, geprüftes Abhängigkeitsmanifest d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8
+PASS X6Rand/Anschluss.lean
+PASS X6Rand/Reduktion.lean
+PASS X6Rand/Variation.lean
+PASS X6Rand/Fortsetzung.lean
+PASS X6Rand/Verklebung.lean
+PASS X6Rand/Ausgang.lean
+PASS X6Rand/Radial.lean
+PASS X6Rand.lean
+PASS Audit.lean 65 Sätze, verwendete Axiome Classical.choice, Quot.sound, propext
+PASS · Prüfung abgeschlossen · P3 HOLD
+</pre></details>
+<details><summary>Axiome aller 65 Lean-Sätze</summary><pre>&#x27;X6Rand.Anschluss.coefficients&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Anschluss.jumps&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Anschluss.stationary_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Anschluss.no_shell_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Anschluss.mass_jump&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Anschluss.mass_binding&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Anschluss.mass_match_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Anschluss.trace_counterexample&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Anschluss.pressure_counterexample&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Ausgang.expand&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Ausgang.high&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Ausgang.row8&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Ausgang.bound8&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Ausgang.row9&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Ausgang.bound9&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Ausgang.row10&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Ausgang.bound10&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Ausgang.transfer&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Ausgang.one_readout&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Fortsetzung.old_equation&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Fortsetzung.action_split&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Fortsetzung.no_old_weight&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Fortsetzung.reduced_weight&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Fortsetzung.necessary_F&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Fortsetzung.three_outputs&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Fortsetzung.outer_shift&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Fortsetzung.joint_derivative&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Fortsetzung.outer_balance&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Fortsetzung.no_closed_balance&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Radial.density&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Radial.coefficient&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Radial.radial_reduction&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Radial.momentum&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Radial.surface&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Radial.missing_channel&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Reduktion.reduction&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Reduktion.reciprocity&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Reduktion.solve&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Reduktion.unique&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Reduktion.schur_formula&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Reduktion.symmetric&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Reduktion.retarded_zero&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Reduktion.clock_split&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Reduktion.clock_variation&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Reduktion.clock_stationary&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Reduktion.clock_response&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Reduktion.clock_inverse&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Variation.summation&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Variation.balance&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Variation.translation&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Variation.clock_derivative&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Variation.row_derivative&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Variation.first_variation&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Variation.boundary_variation&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Variation.native_first_variation&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Variation.native_boundary_variation&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Variation.marked&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Variation.cut_balance&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Variation.finite_shift&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Variation.cut_variation&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Verklebung.geometric&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Verklebung.glue&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Verklebung.unique&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Verklebung.associative&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Rand.Verklebung.three_chain&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+</pre></details>
+<h3>Fehler der stationären Randantwort</h3>
+<p>Die Referenzwürfel haben Radius ρ = 10⁻²⁸ in der Maximumsnorm. Das Programm bildet die vollständige Hesse-Matrix H der Wirkung L und prüft Gradient und H am rationalen Mittelpunkt mit zentralen Differenzen. Diese sind für die betrachteten einzelnen Koordinaten exakt. Jede Kante trägt höchstens 4|cᵢⱼ| zur Lipschitz-Konstante einer betroffenen Zeile bei, für die Variablen tᵢ, tⱼ und wⱼ. Es ergeben sich L_H = 40481/64 und 40737/64. Die Steller haben konstante Hesse-Matrizen.</p>
+<p>Sei R₀ eine auf 70 Dezimalen gerundete Näherung der Inversen des Innenblocks am Mittelpunkt. Nur dieser Vorschlag wird mit Dezimalarithmetik gebildet. Die Nachweise verwenden Brüche und ganze Zahlen. Alle Matrixnormen sind maximale absolute Zeilensummen. Der Index 0 steht für den Mittelpunkt.</p>
+<pre>q₀ = ‖1−R₀ A₀‖ &lt; 10⁻⁵⁸,   M = ‖R₀‖,   ε = L_H ρ
+q = q₀ + M ε &lt; 10⁻¹⁶
+X₀ = −R₀ C₀
+‖X−X₀‖ ≤ e_X = (q ‖X₀‖ + M ε)/(1−q)
+‖Λ−(D₀+C₀ᵀX₀)‖ ≤ ε(1+‖X₀‖) + (‖C₀ᵀ‖+ε)e_X.</pre>
+<p>Die Neumann-Reihe sichert die Regularität im Würfel. Für die letzte Zeile ist auch die Änderung von Cᵀ durch ε beschränkt, da beide Teilblöcke aus der symmetrischen Hesse-Matrix stammen. Nach aussen auf 10⁻¹⁶ gerundete Matrixintervalle liefern über die Leibnizformel Intervalle der sieben führenden Hauptminoren. Keines enthält null. Die Vorzeichenwechsel ab dem Minor der Ordnung null zählen die negativen Richtungen.</p>
+<h3>Kontrolle endlicher Verschiebungen</h3>
+<p>Für s = 10⁻⁷ und v = X₀ e₄ mit der vierten Randkomponente t_T wird eine Röhre mit Radius r = 10⁻¹⁵ um u₀+h v für |h| ≤ s geprüft. Da T terminal ist und w_T festliegt, ist der innere Hesse-Block bei festen inneren Werten unabhängig von t_T. Der Kontraktionsfaktor ist höchstens q₀ + M L_H (s‖v‖+r) &lt; 0,01. Der vorkonditionierte innere Gradient auf der Geraden ist quadratisch in h/s. Die drei Auswertungen bei −s, 0 und s bestimmen die Koeffizienten exakt. Die Summe ihrer Normen plus Kontraktionsfaktor mal Radius ist kleiner als der Radius. Damit liegt für jeden Parameter eine eindeutige Lösung in dieser Röhre. Am Nullpunkt ist die Abweichung der ursprünglichen Randwerte vom Mittelpunkt mit abgedeckt. Für die vier Endpunkte wird der Radius auf 10⁻⁴⁶ verkleinert und erneut geprüft. Die Impulsgrenzen gelten in der gesamten Röhre. Das Ergebnis ist lokal.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s9"><h2>9 · Grundlagen und Belege</h2>
+<ul><li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/bac3fb3026fac5654712ec4532d3a8b76cb319ab/research/rax_cqg/dust_collapse/native_mehrgeburtskonsistenz_v0_1/quellen/wirkung_Herleitung.md">X6 · gemeinsamer Variationskandidat, Abschnitte 1 und 2</a></li><li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/524">X6 · Randbilanz und lokale Eindeutigkeit, #524</a></li><li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/525">X6 · Autonomie 3 und Zeithüllen, #525</a></li><li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/527">X6 · Autonomie 5 und Referenzlösungen, #527</a></li><li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/531">X6 · Poisson-Prozess und vorgegebene Randgeometrie, #531</a></li><li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/532">X6 · Metrik aus der Dynamik, Eingabearchiv aus #532</a></li><li><a href="https://arxiv.org/abs/2203.03049">Bence Racskó · Variational formalism for generic shells in general relativity</a></li><li><a href="https://arxiv.org/pdf/gr-qc/9409045">Anschlussformalismus nach Israel, Abschnitt II</a></li><li><a href="https://arxiv.org/pdf/2005.04770">Andrea Giusti und Valerio Faraoni · geometrische Massendefinition in Gleichung 2.4</a></li><li><a href="https://arxiv.org/abs/2501.00139">Fay Dowker, Roger Liu und Daniel Lloyd-Jones · Timelike boundary and corner terms in the causal set action</a></li></ul>
+</section></main><footer>X6 Spectral Astrolabium · Prüfbericht v0.1 · <a href="#top">Zum Anfang ↑</a></footer></body></html>

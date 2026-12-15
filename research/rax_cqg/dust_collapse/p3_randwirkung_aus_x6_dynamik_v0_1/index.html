@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="de-CH"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Randwirkung aus der Dynamik</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.57 system-ui,sans-serif}header{background:#102e40;color:white;border-top:6px solid #52c4a8}header>div,main,footer{max-width:860px;margin:auto;padding:clamp(20px,5vw,42px)}h1{font:500 clamp(2rem,6vw,3.15rem)/1.1 Georgia,serif;margin:.4em 0}h2{line-height:1.22;font-size:1.4rem;margin:0 0 .6em}small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}nav a{padding:.65em .85em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}nav a:hover,nav a:focus-visible{text-decoration:underline}section{padding-bottom:1em;margin-bottom:1.4em;border-bottom:1px solid #c9d8d5}section:last-child{margin-bottom:0}strong{font-weight:700}code{overflow-wrap:anywhere;font-size:.9em}footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #c58936;color:#623c11}
+</style></head>
+<body><header><div><small>X6 · CST-DUST / 15. DEZEMBER 2026</small>
+<h1>Randwirkung aus der X6-Dynamik</h1>
+<p>Welche Beiträge gehen verloren, wenn zwei Teile einer kausalen Geschichte separat berechnet werden? Und reichen spätere Ereignisse aus, um die offenen Gleichungen am Rand zu erfüllen?</p>
+<nav aria-label="Bericht und Reproduktion"><a href="pruefung/X6_Randwirkung.html">Prüfbericht lesen</a><a href="X6_Randwirkung_Pruefpaket.zip" download>Prüfpaket · ZIP · 1,55 MB</a></nav>
+</div></header><main>
+<section><h2>Elf Paare auf derselben Seite</h2>
+<p>Ein Zwischenereignis kann auf der anderen Seite der Grenze liegen als die beiden Endpunkte eines Paars. Bei getrennter Zählung ändert sich dann sein Schichtgewicht. Beim Abtrennen der vier Ereignisse mit Gewicht null betrifft das in beiden Ordnungen elf Paare. Ihr Beitrag zur geometrischen Korrektur ist jeweils +7.</p>
+<p><a href="pruefung/X6_Randwirkung.html#s2">Herleitung an einer Dreierkette und Prüfung an 55 Schnitten</a></p></section>
+<section><h2>Der Tausch zwischen 8 und 9</h2>
+<p>Bleibt die Summe der beiden Gewichte gleich, wächst die normierte Wirkung bei einer Verschiebung von 9 nach 8 mit einer Steigung von mehr als 98,5. Das gilt für N25 und N26 im geprüften Zeitbereich, sofern der Tausch zulässig ist. Neue Ereignisse allein in der Zukunft können diese Reaktion bei unveränderten alten Zielspalten nicht ausgleichen.</p>
+<p><a href="pruefung/X6_Randwirkung.html#s4">Ausschluss und Gegenprobe mit einem früheren Ereignis</a></p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Die <a href="pruefung/X6_Randwirkung.html#s6">Herleitung für eine zeitartige Kugelhülle</a> setzt eine Raumzeitmetrik voraus. Ihre Entstehung aus X6 bleibt offen.</p></section>
+<section><h2>Was sich nachrechnen lässt</h2>
+<p>Lean 4 und Mathlib prüfen 65 Sätze in sieben Modulen. Python prüft die Modellwerte und die Einschliessungen separat. Der Bericht erläutert die Annahmen beider Verfahren.</p>
+<p><a href="pruefung/Nachweis.md">Herleitung</a> · <a href="pruefung/X6Rand/">Lean-Quellen</a> · <a href="pruefung/Axiome.txt">Axiomenprotokoll</a> · <a href="pruefung/Prueflauf.txt">Prüflauf</a></p>
+<p><a href="pruefung/README.md">Anleitung</a> · <a href="SHA256SUMS">Prüfsummen</a></p>
+<p>SHA-256 des Prüfpakets<br><code>66580e3e1b58779e9e4d05b977f6a39fc2ebbfcb66ba2532fc1e4479e54c04fb</code></p></section>
+</main><footer><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse">Staubkollaps auf GitHub</a> · <a href="../p3_metrik_aus_x6_dynamik_v0_1/index.html">Vorstudie zur Metrik</a></footer></body></html>
