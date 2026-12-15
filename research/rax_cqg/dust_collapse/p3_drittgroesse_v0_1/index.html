@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de-CH"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Die dritte Messgrösse an 8, 9 und 10</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.57 system-ui,sans-serif}header{background:#102e40;color:white;border-top:6px solid #52c4a8}header>div,main,footer{max-width:860px;margin:auto;padding:clamp(20px,5vw,42px)}h1{font:500 clamp(2rem,6vw,3.15rem)/1.1 Georgia,serif;margin:.4em 0}h2{line-height:1.22;font-size:1.4rem;margin:0 0 .6em}small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}nav a{padding:.65em .85em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}nav a:hover,nav a:focus-visible{text-decoration:underline}section{padding-bottom:1em;margin-bottom:1.4em;border-bottom:1px solid #c9d8d5}section:last-child{margin-bottom:0}strong{font-weight:700}code{overflow-wrap:anywhere;font-size:.9em}footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #c58936;color:#623c11}
+</style></head>
+<body><header><div><small>X6 · CST-DUST / 15. DEZEMBER 2026</small>
+<h1>Die dritte Messgrösse an 8, 9 und 10</h1>
+<p>Wie stark ändert sich die Gewichtskraft, wenn wir eine einzelne Uhr verschieben? Diese Steigung lässt sich aus der X6-Wirkung bestimmen, bevor die drei Zielgewichte bekannt sind.</p>
+<nav aria-label="Bericht und Reproduktion"><a href="pruefung/X6_Drittgroesse.html">Interaktiven Bericht öffnen</a><a href="X6_Drittgroesse_Pruefpaket.zip" download>Prüfpaket · ZIP · 2,64 MB</a></nav>
+</div></header><main>
+<section><h2>Ein Eingriff, zwei Vorzeichen</h2>
+<p>Bei festgehaltenen Vorgängern ändern wir die Zeitlast an Ereignis 8 um −0,09. In der Modellgeschichte mit 25 Ereignissen beträgt w₉−w₈ dann <strong>−0,000040065</strong>. Bei 26 Ereignissen ergibt sich <strong>+0,000061917</strong>. Die ursprünglichen sechs Randgleichungen bestätigen beide Werte.</p>
+<p>Der Regler zeigt, bei welcher Last die Gewichte gleich werden. Die beiden Zusatzfälle wurden nach Bestimmung der Schwellen ausgewählt.</p>
+<p><a href="pruefung/X6_Drittgroesse.html#s2">Messvorschrift</a> · <a href="pruefung/X6_Drittgroesse.html#s3">Unabhängigkeit</a> · <a href="pruefung/X6_Drittgroesse.html#s6">Lastversuch</a></p></section>
+<section><h2>Wo die Erklärung noch fehlt</h2>
+<p>Die drei Messspalten sind in beiden Referenzen linear unabhängig. Eine gemeinsame lineare Formel mit drei konstanten Koeffizienten scheitert weiterhin. Die Kopplung aus der Wirkung beschreibt, wie sich die Gewichte bei vorgegebenen Lasten ändern.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Die Halterungen der Vorgänger können Kräfte aufnehmen. Woher die Lasten im geschlossenen Modell kommen, bleibt offen.</p>
+<p><a href="pruefung/X6_Drittgroesse.html#s4">Grenzen des linearen Gesetzes</a> · <a href="pruefung/X6_Drittgroesse.html#s5">Kopplung der Ereignisse</a></p></section>
+<section><h2>Beweise und Reproduktion</h2>
+<p>Lean und Mathlib prüfen 57 neue Sätze. Die numerische Prüfung umfasst 52 Ausgangszustände, 28 systematische Laständerungen und zwei zusätzliche Vergleiche. Zwölf der 52 Ausgangszustände bleiben wegen der früheren Stellgrenze ausgeschlossen.</p>
+<p><a href="pruefung/Nachweis.md">Herleitung</a> · <a href="pruefung/X6Drei/">Lean-Quellen</a> · <a href="pruefung/Pruefung.json">Kontrollwerte</a> · <a href="pruefung/trennprobe.py">Zusatzprobe</a></p>
+<p><a href="pruefung/README.md">Anleitung</a> · <a href="pruefung/Prueflauf.txt">Prüflauf</a> · <a href="SHA256SUMS">Prüfsummen</a></p>
+<p>SHA-256 des Prüfpakets<br><code>3404bbd54faa14b80626db8a8e8da6d10a86c2eb33428dba39776f629ab59762</code></p></section>
+</main><footer><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse">Staubkollaps auf GitHub</a> · <a href="../p3_nettostrom_v0_1/index.html">Vorstudie zum Nettostrom an 7</a></footer></body></html>

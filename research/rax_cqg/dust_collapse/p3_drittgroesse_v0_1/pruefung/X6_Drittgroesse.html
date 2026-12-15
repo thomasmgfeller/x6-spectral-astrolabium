@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Die dritte Messgrösse</title>
+<style>
+:root{--ink:#152c3c;--teal:#006b68;--pale:#e9f3f1;--copper:#a44b22;--line:#d6dfdf;--paper:#fffefb}
+*{box-sizing:border-box}body{margin:0;background:#f0f3f3;color:var(--ink);font:17px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}header{background:#112f41;color:white;border-top:6px solid #4bc6af}main,header>div,footer{max-width:960px;margin:auto;padding:2.6rem clamp(1rem,5.6vw,4rem)}main{background:var(--paper)}header>div{padding-bottom:2.4rem}
+.eyebrow{letter-spacing:.125em;font-size:.77rem;font-weight:730;color:#85e2cc;text-transform:uppercase}
+h1,h2{font:normal 2.05rem/1.15 Georgia,"DejaVu Serif",serif;letter-spacing:-.024em;text-wrap:balance}h1{font-size:clamp(2.1rem,5.8vw,3.65rem);margin:.8rem 0 1.2rem}header p{max-width:43em;color:#e6eff4;font-size:1.1rem}
+h2{margin:0 0 1rem}h3{margin:1.8em 0 .6em;color:var(--teal);font-size:1.15rem;line-height:1.38}
+section{border-top:1px solid var(--line);padding:1.85rem 0 1.25rem}section p{max-width:76ch}p{margin:.75rem 0 1em}a{color:var(--teal);text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:3px solid #e49551}
+.re{font-size:.84rem;color:#425969}nav{display:flex;flex-wrap:wrap;gap:.44rem;padding:0 0 1.5rem}
+nav a{padding:.37rem .6rem;background:var(--pale);border-radius:5px;font-size:.86rem;text-decoration:none;font-weight:600}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:0 0 1.6rem}.tally div{border-left:3px solid #00847b;padding:.45rem 1rem;background:#f1f6f4;font-size:.87rem}.tally strong{font-size:1.3rem;display:block;color:var(--teal)}.tally div:last-child{border-color:#be6c37}.tally div:last-child strong{color:var(--copper)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#ecf4f3;border-left:3px solid #448783;padding:.9rem 1rem;color:#0a373e;font:1.04rem/1.66 "Cambria Math","DejaVu Serif",serif}
+.scroll{overflow-x:auto;padding:0 0 .6rem}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}
+tr:nth-child(even){background:#f0f5f3}td,th{border-bottom:1px solid var(--line);text-align:right;padding:.58em .67em;white-space:nowrap}th{background:#193d4e;color:white;font-weight:590}td:first-child,th:first-child{text-align:left}
+details{border:1px solid var(--line);padding:.5rem .9rem;margin:.8rem 0}summary{cursor:pointer;color:var(--teal);font-weight:650}details pre{font: .82rem/1.54 ui-monospace,monospace;max-height:32rem;overflow:auto}
+figure{padding:1rem;margin:1.4rem 0;background:#f2f5f4;border:1px solid var(--line)}svg{width:100%;height:auto;max-width:700px;display:block;margin:auto}figcaption{font-size:.93rem;margin-top:.55rem}li{margin:.45rem 0}
+footer{font-size:.86rem}strong{color:#0a5656}html{scroll-padding-top:14px}
+@media(max-width:600px){body{font-size:16px}.tally{grid-template-columns:1fr;gap:.3rem}.tally div{display:flex;align-items:baseline;gap:1rem}.tally strong{min-width:6rem;font-size:1.02rem}h2{font-size:1.64rem}pre{font-size:.94rem;padding:.6rem}figure{padding:.25rem}figcaption{padding:.3rem}main{padding-top:1.1rem}}
+@media print{body,main,header{background:white;color:black;font-size:10pt}header p,.eyebrow{color:#193d4e}header>div,main,footer{padding:8px}nav,.re,details{display:none}th{color:black;background:#e1e9e9}h2,h3{break-after:avoid}tr,figure,pre{break-inside:avoid}table{font-size:9pt}td,th{white-space:normal}pre{font-size:10pt}.scroll{overflow:visible}a{color:#152c3c}}
+
+#lab h2{font-size:clamp(1.45rem,4vw,2rem)}#lab .tiles output{font-size:1.12rem}
+#lab .tiles{grid-template-columns:1fr 1fr}#lab .tiles div{padding:.75rem}
+#lab #d,#lab #a26{color:#ffd18b;font-weight:700}#lab .range{margin:1rem 0}
+#lab .controls button{flex:auto;padding:.45rem .65rem}
+#lab button[aria-pressed=true]{box-shadow:inset 0 -4px #17ae89;background:#9fefdf}
+#lab #split{font-weight:650;line-height:1.4;min-height:2.8em}#lab svg{margin:.8em auto}
+#s7 td:last-child,#s7 th:last-child{text-align:left;white-space:normal;min-width:13em}
+td:first-child,table tr:first-child th{text-align:left}
+@media(max-width:540px){#lab{padding:.9rem}#lab .tiles output{font-size:1rem}#lab .tiles div{padding:.5rem}.tally{grid-template-columns:1fr}}
+@media print{#lab{display:none}}
+</style></head><body id="top">
+<header><div><div class="eyebrow">X6 &nbsp; / &nbsp; CST-DUST &nbsp; · &nbsp; 15. Dezember 2026</div>
+<h1>Wann kippt der Gewichtsunterschied?</h1>
+<p>Eine kurze Verschiebung der Uhr zeigt, wie empfindlich die Gewichtskraft reagiert. Die Steigung an 8, 9 und 10 erklärt, wie sich eine Laständerung entlang der Kette auswirkt. Eine gemeinsame lineare Kopplung mit festen Konstanten scheitert weiterhin.</p>
+</div></header><main>
+<div class="tally"><div><strong>Rang 3</strong>in beiden Referenzen</div><div><strong>28 von 28</strong>Laständerungen bestätigt</div><div><strong>57 Sätze</strong>in Lean und Mathlib</div></div>
+<nav aria-label="Kapitel">
+<a href="#s1">1 · Ergebnis</a>
+<a href="#s2">2 · Messung</a>
+<a href="#s3">3 · Unabhängigkeit</a>
+<a href="#s4">4 · Konstanten</a>
+<a href="#s5">5 · Kopplung</a>
+<a href="#s6">6 · Lastversuch</a>
+<a href="#s7">7 · Prüfung</a>
+<a href="#s8">8 · Ausblick</a>
+</nav>
+<aside id="lab" hidden aria-label="Zeitlast an Ereignis 8">
+<h2>Zwei Schwellen für den Gleichstand</h2>
+<p>Verändern Sie die Zeitlast an Ereignis 8. Wo die Linie die Null schneidet, sind beide Gewichte gleich. Im schmalen hellen Bereich sagen N25 und N26 verschiedene Reihenfolgen voraus.</p>
+<div class="controls"><button id="minus">−1/8</button><button id="cross26">Gleichstand N26</button><button id="between">Trennprobe −0,09</button><button id="cross25">Gleichstand N25</button><button id="origin">Ausgangslage</button><button id="plus">+1/8</button></div>
+<div class="range"><label for="load">Zeitlast ΔF₈ &nbsp; <output id="d"></output></label><input type="range" id="load" min="-0.125" max="0.125" step="any" value="0"></div>
+<svg viewBox="0 0 610 258" role="img" aria-labelledby="gt gd">
+<title id="gt">Gewichtsunterschied in Abhängigkeit von der Zeitlast</title>
+<desc id="gd">N25 durchgezogen und N26 gestrichelt steigen nahezu parallel. Die Nullstellen liegen bei minus 0,08523 und minus 0,09737.</desc>
+<g font-family="system-ui,sans-serif" font-size="18" fill="#daeaef">
+<text x="12" y="20">1000 × (w₉ − w₈)</text>
+<rect id="band" y="32" height="185" fill="#e4f2fd" opacity=".18"/>
+<path d="M58 37H565M58 109H565" stroke="#54707b"/><path d="M58 181H565" stroke="#f9fffe"/>
+<g text-anchor="end"><text x="46" y="43">2</text><text x="46" y="115">1</text><text x="46" y="187">0</text></g>
+<g text-anchor="middle"><text x="58" y="246">−0,125</text><text x="311.5" y="246">0</text><text x="565" y="246">+0,125</text></g>
+<path id="line25" fill="none" stroke="#94e9d4" stroke-width="3"/>
+<path id="line26" fill="none" stroke="#ffd18b" stroke-width="3" stroke-dasharray="9 5"/>
+<path id="cursor" stroke="white" stroke-width="1.5"/>
+<circle id="dot25" r="5.5" fill="#94e9d4" stroke="#112f41" stroke-width="2"/>
+<circle id="dot26" r="5.5" fill="#ffd18b" stroke="#112f41" stroke-width="2"/>
+</g></svg>
+<div class="tiles" aria-live="polite"><div>N25 · durchgezogen<output id="a25"></output><span id="state25"></span></div><div>N26 · gestrichelt<output id="a26"></output><span id="state26"></span></div></div>
+<p id="split"></p><p class="minor">Die Zahlen unter dem Diagramm zeigen w₉−w₈ ohne Vergrösserung. Die Vorgänger bleiben fest. Der Regler berechnet die exakte lineare Antwort für diese einzelne Zeitlast mit gerundeten Eingangswerten.</p>
+<details><summary>28 systematische Lastfälle ansehen</summary><p>Je eine Zeitlast F, Gewichtslast G oder kombinierte Last FG. Die Tabelle zeigt den Gewichtsunterschied aus der getrennten Neulösung. Die beiden Rechenwege stimmen auf alle angezeigten Stellen überein.</p><div class="scroll" tabindex="0"><table><tr><th>Eingriff</th><th>N25</th><th>N26</th></tr><tr><td>ΔF8 −1/8</td><td>−0,000334234</td><td>−0,000232253</td></tr><tr><td>ΔF8 +1/8</td><td>+0,001766973</td><td>+0,001868960</td></tr><tr><td>ΔF9 −1/8</td><td>+0,000965842</td><td>+0,001039710</td></tr><tr><td>ΔF9 +1/8</td><td>+0,000466896</td><td>+0,000596998</td></tr><tr><td>ΔF10 −1/8</td><td>+0,001361272</td><td>+0,001492600</td></tr><tr><td>ΔF10 +1/8</td><td>+0,000071466</td><td>+0,000144108</td></tr><tr><td>ΔG8 −1/32</td><td>+0,000793688</td><td>+0,000895566</td></tr><tr><td>ΔG8 +1/32</td><td>+0,000634573</td><td>+0,000736679</td></tr><tr><td>ΔG9 −1/32</td><td>+0,000768818</td><td>+0,000876130</td></tr><tr><td>ΔG9 +1/32</td><td>+0,000665919</td><td>+0,000762938</td></tr><tr><td>ΔG10 −1/32</td><td>+0,000707211</td><td>+0,000809283</td></tr><tr><td>ΔG10 +1/32</td><td>+0,000725831</td><td>+0,000827727</td></tr><tr><td>FG −</td><td>+0,000334925</td><td>+0,000472311</td></tr><tr><td>FG +</td><td>+0,001065911</td><td>+0,001135071</td></tr></table></div></details></aside><noscript>Für den Regler ist JavaScript erforderlich. Die Messwerte stehen auch im Text.</noscript>
+<section id="s1"><h2>1 · Welche Information fehlte?</h2>
+<p><strong>Wir messen, wie sich die Gewichtskraft ändert, wenn die Uhr am selben Ereignis kurz verschoben wird.</strong> Diese Steigung h lässt sich aus der X6-Wirkung berechnen, bevor die drei Zielgewichte bekannt sind. In beiden Referenzgeschichten ergänzt sie die bisherigen zwei Kraftspalten zu drei linear unabhängigen Spalten.</p>
+<p>Die physikalische Konsequenz ist am deutlichsten bei einer Laständerung am ersten Glied. Für festgehaltene Vorgänger und unveränderte Gewichtslasten sagt allein h₈ mit dem bekannten Massstab s voraus, um wie viel sich der Gewichtsunterschied ändert. Im Modell wechselt sogar die Reihenfolge der Gewichte.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Referenz</th><th>w₉−w₈ anfangs</th><th>Änderung bei ΔF₈ = −1/8</th><th>w₉−w₈ danach</th></tr>
+<tr><td>N25</td><td>+0,000716369</td><td>−0,001050604</td><td>−0,000334234</td></tr>
+<tr><td>N26</td><td>+0,000818354</td><td>−0,001050606</td><td>−0,000232253</td></tr>
+</table></div>
+<p><strong>Was damit gelöst ist.</strong> Für von aussen vorgeschriebene Lasten gibt es auf dem untersuchten regulären Zweig eine gemeinsame, aus der Wirkung abgeleitete Antwort für Takte und Gewichte. Sie berücksichtigt, wie die frühere Uhr auf spätere Glieder wirkt. Alle 28 geänderten Lastfälle bestehen die Gegenrechnung.</p>
+<p><strong>Was offen bleibt.</strong> Das alte Federgesetz bleibt mit den Referenzen unvereinbar. Auch eine Erweiterung um drei gemeinsame lineare Koeffizienten scheitert. Das neue Ergebnis beschreibt eine erzwungene Randantwort. Welche innere Dynamik im geschlossenen X6-System genau diese Lasten erzeugt, bleibt ungeklärt. Die Versuche sind Modellrechnungen.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s2"><h2>2 · Von der Wirkung zur Messvorschrift</h2>
+<p>Die <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/538">Vorstudie zum Strom an 7</a> benutzt dieselben Referenzen mit 25 beziehungsweise 26 Ereignissen. Die Nummern sind Kennungen in der partiellen Ordnung. Die Kette 7 → 8 → 9 → 10 endet bei 10. In den verwendeten Graphen besitzt keines der letzten drei Ereignisse einen Nachfolger ausserhalb der Kette.</p>
+<p>Wir übernehmen den Massstab s = w₇ ≈ 0,003931808594 sowie die Koeffizienten C einschliesslich der sechs festen Korrekturen aus <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/533">der X6-Randwirkung</a>. Die folgenden Grössen gelten in den normierten Modelleinheiten. U enthält die bisherigen Steller V. Ein zusätzliches dynamisches Randfeld geht in diese Messung nicht ein.</p>
+<pre>U = −½ Σⱼ wⱼ [19 + Σₗ≺ⱼ Cₗⱼ (tⱼ−tₗ)²] − V
+pᵢ = tᵢ−tᵢ₋₁           yᵢ = wᵢ/s           dᵢ = yᵢ−pᵢ
+fᵢ = −∂U/∂pᵢ = −Σⱼ₌ᵢ¹⁰ ∂U/∂tⱼ
+gᵢ = −∂U/∂yᵢ = s/2 [19 + Σₗ≺ᵢ Cₗᵢ(tᵢ−tₗ)²]</pre>
+<p>d ist die Abweichung d* aus der Vorstudie. Wer pᵢ allein ändert, verschiebt alle Uhren von i bis 10 gemeinsam. Für die neue Messung ändert man allein tᵢ und hält die anderen Uhren fest. Ableiten der Gewichtskraft ergibt das vorzeichenbehaftete erste Zeitmoment der eingehenden Schichten.</p>
+<pre>hᵢ = ∂gᵢ/∂tᵢ = −∂²U/(∂tᵢ ∂yᵢ)
+   = s Σₗ≺ᵢ Cₗᵢ (tᵢ−tₗ)
+Kᵢ = ∂hᵢ/∂tᵢ          (K₈,K₉,K₁₀) = s (−35,40,−24)
+hᵢ(tᵢ+u) = hᵢ(tᵢ) + Kᵢ u
+gᵢ(tᵢ+u) = gᵢ(tᵢ) + hᵢ(tᵢ) u + Kᵢ u²/2</pre>
+<p>Dies ist eine exakte Änderung bei festen Vorgängerzeiten. Kᵢ bezeichnet hier die lokale Krümmung von g, unabhängig vom bisherigen Stellerparameter 2²¹. Für h braucht man die Abstände zu den Vorgängern, die Kopplungen und s. Keines der Gewichte w₈, w₉, w₁₀ und keine Zielabweichung d gehen in diese Formel ein.</p>
+<h3>Vier virtuelle Messungen</h3>
+<p>Für U(σ,τ) versetzen wir tᵢ um σa und wᵢ um τsb. Dabei sind σ und τ jeweils +1 oder −1. Die vier Werte eliminieren alle Terme, die nur von einem der beiden Eingriffe abhängen.</p>
+<pre>hᵢ = [U(−,+) + U(+,−) − U(+,+) − U(−,−)] / (4ab)</pre>
+<p>Die gleichzeitige Zeit- und Gewichtsabhängigkeit ist quadratisch in der Zeit und linear im Gewicht. Daher stimmt der Quotient für endliche a,b ≠ 0 exakt mit der Ableitung überein. Getestet wurden a = b = 1/1024 an allen Zentren sowie 1/2048 an beiden Referenzen. Die zentrierten Einzelmessungen von f und g verwenden dieselbe alte Wirkung. Das virtuelle Instrument hat Zugriff auf die Modellzustände. Der Auswerter erhält nur p,f,g,h.</p>
+<p>Bei einem Fehler von höchstens ε pro Wirkungswert kann der Fehler von h bis ε/|ab| betragen. Bei 1/1024 entspricht dies dem Faktor 1 048 576. Exakte Bruchrechnung vermeidet hier Auslöschung. In einer tatsächlichen Messung müsste man zusätzlich fremde gemischte Beiträge zur Wirkung trennen und das Rauschen begrenzen.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s3"><h2>3 · Wie unabhängig ist h?</h2>
+<h3>Drei Messwerte auf derselben Kette</h3>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Ereignis</th><th>h in N25</th><th>h in N26</th></tr>
+<tr><td>8</td><td>−0,467803498</td><td>−0,467802245</td></tr>
+<tr><td>9</td><td>+0,617154823</td><td>+0,595542984</td></tr>
+<tr><td>10</td><td>−0,521275713</td><td>−0,520269174</td></tr>
+</table></div>
+<p>Die zwei bisherigen Spalten f,g konnten d nicht darstellen. Für eine dritte Spalte verlangte die Vorstudie (f × g) · h ≠ 0. Die folgende Übersicht enthält die Determinanten mit den Ereignissen als Zeilen.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Test</th><th>N25</th><th>N26</th></tr>
+<tr><td>det[f,g,d]</td><td>−0,189758868</td><td>−0,127979734</td></tr>
+<tr><td>det[f,g,h]</td><td>−0,077039586</td><td>−0,067720621</td></tr>
+</table></div>
+<h3>Unabhängige Änderungen bei festem Takt</h3>
+<p>Bei festen p und t₇ variieren wir die früheren Uhren paarweise. Für 8 wählen wir 11 und 16, für 9 die Uhren 12 und 13, für 10 die Uhren 14 und 18. Jedes Paar besitzt in seiner Zielspalte den Koeffizienten −8 und in allen späteren Zielspalten null. Für die Abstände A und B dieser Vorgänger zum Ziel hat der Ableitungsblock von (gᵢ,hᵢ) die Determinante</p>
+<pre>(−s C₁ A)(−s C₂) − (−s C₂ B)(−s C₁) = s² C₁ C₂ (A−B).</pre>
+<p>Alle drei Blöcke sind regulär. Durch die Nullen in den späteren Spalten ergibt sich eine Blockdreiecksmatrix. Die Ableitung von f nach y ist zusätzlich Hᵀ aus Abschnitt 5. Ihre Determinante ist h₈h₉h₁₀. Zusammen hat die Abbildung der sechs Vorgängeruhren und der drei Gewichte y auf (g₈,h₈,g₉,h₉,g₁₀,h₁₀,f₈,f₉,f₁₀) Rang neun. Die neun Variablen sind hier unabhängig verstellbar. Der Rang gilt für diesen Versuchsaufbau und ist keine Aussage über neun freie Änderungen innerhalb der stationären Gesamtlösungen.</p>
+<h3>Zwei verschiedene Antworten bei gleichem p, f und g</h3>
+<p>Eine endliche Gegenprobe verändert nur zwei frühe Uhren und ein Gewicht. Setze A = t₈−t₁₁, B = t₈−t₁₆ und drehe dieses Abstandspaar mit u = ±1/1024.</p>
+<pre>A′ = [(1−u²)A−2uB]/(1+u²)
+B′ = [2uA+(1−u²)B]/(1+u²)
+y₈′ = y₈ h₈/h₈′</pre>
+<p>A²+B² bleibt erhalten, A+B ändert sich. Dadurch bleibt g₈ gleich und h₈ ändert sich. Die Anpassung von y₈ hält den Beitrag y₈h₈ zu f₈ exakt fest. Die beiden anderen Ereignisse behalten ihre Kräfte. In allen vier Gegenproben sind sämtliche p,f,g exakt gleich, alle kausalen Zeitabstände bleiben positiv und der Gewichtsunterschied ändert sich. In N25 beträgt die Änderung bei positivem u rund −3,219 · 10⁻⁷. Die veränderten frühen Uhren werden von aussen gehalten.</p>
+<p><strong>Grenze der Unabhängigkeit.</strong> Bei vollständig fixierten Vorgängern ist hᵢ²−2Kᵢgᵢ konstant. Auf einem festgelegten Vorzeichenzweig bestimmt gᵢ dann auch hᵢ. Die gemessene Steigung trägt Information über die Vorgeschichte. Einen zusätzlichen frei propagierenden Freiheitsgrad beweist sie damit nicht.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s4"><h2>4 · Warum drei feste Konstanten scheitern</h2>
+<p>Im <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/536">bisherigen Federmodell</a> folgt fᵢ−gᵢ = κdᵢ. Bei den beiden alten Referenzen widersprechen alle sechs Zeilen einer positiven Steifigkeit. Eine gemeinsame Erweiterung dᵢ = αfᵢ + βgᵢ + γhᵢ kann wegen des vollen Rangs jede einzelne Dreiergruppe exakt interpolieren. Welche Koeffizienten fordert sie?</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Geschichte</th><th>α</th><th>β</th><th>γ</th></tr>
+<tr><td>N25</td><td>1,867411</td><td>−1,116529</td><td>2,463135</td></tr>
+<tr><td>N26</td><td>1,523525</td><td>−0,689138</td><td>1,889819</td></tr>
+</table></div>
+<p>Mit den Konstanten aus N25 sind die Fehler d−d̂ in N26 der Reihe nach +0,000795, +0,123594 und −0,156049. Das Scheitern hängt auch bei gemeinsamer Anpassung nicht allein von der Wahl der ersten Referenz ab.</p>
+<h3>Untergrenze für jede gemeinsame Wahl</h3>
+<p>Nehmen wir die drei Zeilen von N25 und Zeile 10 von N26. Wir bilden die 4×3-Matrix M aus f,g,h. Der Vektor b enthält die Determinanten nach Streichen jeweils einer Zeile mit alternierendem Vorzeichen, beginnend mit Plus. Entwicklung einer Determinante mit doppelter Spalte ergibt bᵀM = 0. Für jeden Koeffizientenvektor θ folgt</p>
+<pre>maxᵢ |dᵢ−(Mθ)ᵢ| ≥ |bᵀd| / Σᵢ |bᵢ| &gt; 0,07689004438.</pre>
+<p>Der Prüfer untersucht alle 15 Vierergruppen und verwendet die stärkste nachgewiesene Untergrenze. Sie ist eine Schranke für dieses lineare Gesetz in den gewählten d-Einheiten. Sie schliesst keine allgemeinen nichtlinearen Gesetze aus.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s5"><h2>5 · Die Kopplung zwischen den Ereignissen</h2>
+<p>Bei festgehaltener Umgebung ist der von p und y abhängige Teil der alten Wirkung genau −Σᵢ yᵢgᵢ(p). Folglich ist H = ∂g/∂p die Matrix, welche die Uhrenänderungen auf Änderungen der Gewichtskräfte abbildet. Zur Zeitkraft trägt ihre Transponierte bei.</p>
+<pre>δU = −(Hᵀ y) · δp − g · δy             f = Hᵀ y
+H₈₈ = h₈             H₉₉ = h₉             H₁₀,₁₀ = h₁₀
+H₉₈ = h₉−s p₉       H₁₀,₉ = h₁₀−s p₁₀
+H₁₀,₈ = h₁₀−s p₁₀+9s(p₉+p₁₀)          Hᵢⱼ = 0 für j &gt; i</pre>
+<p>Ein Beispiel erklärt den Korrekturterm. Bei Änderung von p₈ laufen t₈ und t₉ gemeinsam. Der Abstand t₉−t₈ bleibt konstant. Deshalb muss sein Beitrag s p₉ aus h₉ entfernt werden. Der Faktor 9 in der letzten Zeile folgt aus C₈,₁₀ = −9. Alle anderen gemeinsamen Verschiebungen werden analog berücksichtigt.</p>
+<h3>Eindeutige Gewichte</h3>
+<p>Wenn h₈h₉h₁₀ ≠ 0, lassen sich die Gewichte ohne angepasste Kraftkonstanten bestimmen.</p>
+<pre>y₁₀ = f₁₀/h₁₀
+y₉  = (f₉−H₁₀,₉ y₁₀)/h₉
+y₈  = (f₈−H₉₈ y₉−H₁₀,₈ y₁₀)/h₈
+d   = y−p                 w₉−w₈ = s(y₉−y₈)</pre>
+<p>Die Rückwärtsreihenfolge löst ein lineares Gleichungssystem. Aus ihr folgt kein rückwärts laufender physikalischer Prozess. Wer nur die Diagonale h benutzt und yᵢ = fᵢ/hᵢ setzt, unterschätzt y₉ um rund 0,8603 in N25 und 0,8804 in N26.</p>
+<p><strong>Warum die Rekonstruktion allein nicht genügt.</strong> Der gemessene Wert f enthält bereits die Wirkung der Gewichte. f = Hᵀy ist eine Identität der ursprünglichen Wirkung. Sie ersetzt keine unabhängige Quelle für f. Deshalb ändern wir im nächsten Versuch die vorgegebenen Lasten und berechnen die neue Antwort, bevor die Vergleichslösung ausgewertet wird.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s6"><h2>6 · Belastungsversuch mit sechs freien Randvariablen</h2>
+<p>Wir halten alle Zeiten und Gewichte ausser denen an 8, 9, 10 fest. Zur alten Wirkung addieren wir die Arbeit F · p + G · y. Die sechs stationären Gleichungen lauten dann f = F und g = G. Die Ausgangslasten sind die an der jeweiligen Referenz gemessenen f und g. Damit wird das Referenzniveau übernommen. Die Änderungen ΔF und ΔG sind Versuchsparameter.</p>
+<p>Je Referenz erhält jede der drei Zeitlasten einzeln ±1/8 und jede der drei Gewichtslasten einzeln ±1/32. Hinzu kommen zwei simultane Eingriffe mit ΔF = ±(1,−1,1)/16 und ΔG = ±(−1,1,1)/32 mit gleichem Gesamtvorzeichen. Das ergibt 14 Fälle je Ordnung. Die Wahl der Amplituden dient der Untersuchung eines möglichen Vorzeichenwechsels. Dies ist ein interner Test ohne externe Vorregistrierung.</p>
+<h3>Zuerst die Uhren</h3>
+<p>Schreibe uᵢ = tᵢ′−tᵢ und Tⱼᵢ = tᵢ−tⱼ. Nur frühere Ereignisse j aus der Kette mit 8 ≤ j &lt; i können sich mitbewegen. Die Entwicklung des Quadrats in gᵢ ergibt ohne Restterm</p>
+<pre>ΔGᵢ = hᵢ uᵢ + Kᵢ uᵢ²/2
+       + (s/2) Σⱼ Cⱼᵢ [uⱼ²−2(Tⱼᵢ+uᵢ)uⱼ].
+aᵢ = hᵢ−s Σⱼ Cⱼᵢ uⱼ
+bᵢ = ΔGᵢ+s Σⱼ Cⱼᵢ (Tⱼᵢ uⱼ−uⱼ²/2)
+aᵢ uᵢ + Kᵢ uᵢ²/2 = bᵢ</pre>
+<p>Für i = 8, 9, 10 nacheinander wählen wir die Lösung mit unverändertem Vorzeichen der korrigierten Steigung. In allen geprüften Fällen sind aᵢ und hᵢ gleichgerichtet und die Diskriminante ist strikt positiv.</p>
+<pre>rᵢ = sign(aᵢ) √(aᵢ²+2Kᵢbᵢ)           uᵢ = 2bᵢ/(aᵢ+rᵢ)
+hᵢ′ = rᵢ            pᵢ′ = pᵢ+uᵢ−uᵢ₋₁            u₇ = 0</pre>
+<h3>Dann die Gewichte</h3>
+<p>Mit H′ aus p′ und h′ folgt y′ aus H′ᵀ y′ = F+ΔF. Die vorhergesagten Intervalle für Takte, Steigungen, Gewichte, Abweichungen und Gewichtskontrast werden gespeichert. Bei reinen Zeitlasten ist u = 0 auf diesem Zweig. Dann gilt exakt Δy = (Hᵀ)⁻¹ ΔF. Für diese Änderung genügen die Ausgangsuhren, h, s und die Laständerung. Weder alte Gewichte noch die alte Zeitkraft werden benötigt.</p>
+<pre>Nur ΔF₈ verändert      Δ(w₉−w₈) = −s ΔF₈/h₈
+Gleichstand bei        ΔF₈ = (w₉−w₈) h₈/s</pre>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Ergebnis</th><th>N25</th><th>N26</th></tr>
+<tr><td>ΔF₈ bei Gleichstand</td><td>−0,085233056</td><td>−0,097366854</td></tr>
+<tr><td>w₉−w₈ bei ΔF₈ = −1/8</td><td>−0,000334234</td><td>−0,000232253</td></tr>
+<tr><td>w₉−w₈ bei ΔF₈ = +1/8</td><td>+0,001766973</td><td>+0,001868960</td></tr>
+<tr><td>w₉−w₈ bei ΔG₉ = +1/32</td><td>+0,000665919</td><td>+0,000762938</td></tr>
+<tr><td>w₉−w₈ bei simultanem Plus</td><td>+0,001065911</td><td>+0,001135071</td></tr>
+</table></div>
+<p>Da h₈ negativ ist, vergrössert eine negative Zeitlast das Gewicht w₈. Alle drei Gewichte bleiben in jedem der 28 Fälle positiv. Genau zwei Fälle kehren die Reihenfolge um. Die Schwelle für den Gleichstand braucht den Ausgangskontrast. Die vorhergesagte Änderung bei gegebener Last kommt ohne ihn aus.</p>
+<h3>Ein Eingriff, zwei entgegengesetzte Vorhersagen</h3>
+<p>Die beiden Schwellen begrenzen ein Intervall, in dem eine einzige Last die Referenzen unterscheidet. Nach Bestimmung der Schwellen haben wir ΔF₈ = −0,09 innerhalb dieses Intervalls gewählt. Die übrigen fünf Lasten bleiben jeweils auf ihrem Ausgangswert. Für diese Zusatzprobe berechnen wir beide Kontraste aus der Formel und lösen anschliessend die sechs ursprünglichen Randgleichungen getrennt.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Referenz</th><th>Vorhersage w₉−w₈</th><th>Neulösung w₉−w₈</th><th>Reihenfolge</th></tr>
+<tr><td>N25</td><td>−0,000040065349</td><td>−0,000040065349</td><td>w₈ &gt; w₉</td></tr>
+<tr><td>N26</td><td>+0,000061917314</td><td>+0,000061917314</td><td>w₉ &gt; w₈</td></tr>
+</table></div>
+<p>Die Zusatzprobe nutzt die unterschiedlichen Ausgangskontraste und die gemessenen Steigungen. Die gleiche Laständerung erlaubt daher eine Prüfung durch das Vorzeichen allein. Für die absoluten Endwerte sind die Ausgangskontraste weiterhin erforderlich. Diese zwei nachträglich gewählten Fälle sind getrennt von der Serie mit 28 Laständerungen dokumentiert.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s7"><h2>7 · Gegenrechnung und Reichweite der Beweise</h2>
+<h3>Welche Prüfungen bestanden haben</h3>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Umfang</th><th>Prüfung</th><th>Ergebnis</th></tr>
+<tr><td>2 Referenzen</td><td>Zwei Pulsweiten gegen die Ableitung</td><td>exakt gleich</td></tr>
+<tr><td>52 Zustände</td><td>Messung, Rang, Rückrechnung</td><td>40 zugelassen, 12 alte Ausschlüsse</td></tr>
+<tr><td>4 Änderungen der Vorgeschichte</td><td>Identische p,f,g bei geändertem h</td><td>alle vier unterscheiden d₈</td></tr>
+<tr><td>28 Laständerungen</td><td>Sechs ursprüngliche Gleichungen neu gelöst</td><td>alle 28 bestätigt</td></tr>
+<tr><td>12 reine Zeitlasten</td><td>Gewichtsänderung ohne alte Gewichte und f</td><td>alle 12 bestätigt</td></tr>
+</table></div>
+<p>Die 52 Zustände sind die zwei Referenzen, 40 Nullfälle, acht Lastfälle und zwei Hilfsuhren aus der Vorstudie. Zwölf Nullfälle überschreiten die frühere Stellgrenze und bleiben ausgeschlossen. Sie dienen nur der algebraischen Prüfung. Alle 52 Determinanten det[f,g,h] liegen unter −0,053. Die 28 zusätzlichen Laständerungen verwenden ausschliesslich die beiden Referenzen. Die zwölf reinen Zeitlasten sind eine Teilmenge davon.</p>
+<h3>Wie die Rechnungen getrennt sind</h3>
+<p>Die Messung verwendet symmetrische Differenzen der alten Wirkung an den archivierten Zustandszentren. Der Auswerter bekommt nach aussen gerundete Intervalle mit einem zusätzlichen Radius von 10⁻²³. Die direkte Auswertung der Quellintervalle prüft diese Eingrenzung. Der Auswerter benutzt ein festes s, die drei Kᵢ und die bekannten inneren Kopplungen. Er enthält weder die Zustände noch den Newton-Löser. Vor dem Vergleich erhält die Prognosedatei einen SHA-256-Wert. Er kontrolliert die Unverändertheit innerhalb des Laufs. Beide Rechnungen verwenden dieselbe Modellwirkung.</p>
+<p>Für die gesonderte Kontrolle der 28 Lasten bleiben die früheren Variablen exakt auf den archivierten Zentren. Wir lösen in den drei Zeiten und drei unskalierten Gewichten. Zu den alten sechs Gradientenkomponenten kommen Fᵢ−Fᵢ₊₁ mit F₁₁ = 0 sowie Gᵢ/s hinzu, jeweils einschliesslich der Laständerung. Die Kontrolle verwendet die ursprüngliche Hesse-Matrix, ohne die Dreiecksformel aufzurufen.</p>
+<p>Sei R der neue Sechsergradient, A seine Ableitung, M eine angenäherte Inverse und L die alte Lipschitzschranke für A. In der Maximumsnorm prüfen wir mit rationalen Zahlen am Newton-Zentrum x und Radius r = 10⁻³⁵</p>
+<pre>q = ‖I−M A(x)‖ + ‖M‖ L r &lt; 10⁻²³
+‖M R(x)‖ + q r &lt; r.</pre>
+<p>Die Abbildung z ↦ z−M R(z) ist dort eine Kontraktion. M ist wegen ‖I−M A(x)‖ &lt; 1 invertierbar. Das liefert jeweils eine eindeutige Nullstelle in dieser Kugel. Die maximale obere Schranke für den Vergleich der Ausgangsgrössen bleibt bei den 52 Rückrechnungen und den 28 Lastfällen unter 2,86 · 10⁻²² in Modelleinheiten. Exakt verschwindende Zeitverschiebungen werden auf Einschluss der Null im Newton-Intervall geprüft. Die Genauigkeit betrifft die Lösung der Modellgleichungen. Experimentelle Präzision wurde nicht bestimmt.</p>
+<h3>Lean und Mathlib</h3>
+<p>Lean 4.24.0 und Mathlib prüfen 57 Sätze. Puls behandelt Ableitungen, vier Messungen und Fehlerfortpflanzung. Rang beweist unter anderem die Gegenprobe, die Zweierblöcke und die allgemeine Fehlerschranke. Antwort enthält virtuelle Arbeit, Dreiecksform und Inversion. Last behandelt die gestörten Gleichungen, die Wurzelwahl und die lineare Antwort bei festem H. Zahlen prüft im Lean-Kernel gerundete Daten für 52 Determinanten, die Kontraste, die zwei Umkehrungen und die Schranke 0,07689 an vier Zeilen.</p>
+<p>Die explorative Zusatzprobe bei −0,09 wird separat mit trennprobe.py geprüft. Die konkrete Graphzuordnung, die ungerundeten Intervallschranken, die neunvariable Rangprüfung und die Kontraktionstests werden mit Python und rationaler Arithmetik geprüft. Diese numerischen Teile sind nicht vollständig in Lean formalisiert. Die Begleitdateien enthalten den Axiomenbericht und den vollständigen Prüflauf einschliesslich der numerischen Vorstudien.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s8"><h2>8 · Welche physikalische Frage jetzt entscheidet</h2>
+<p><strong>Kann die Vorgeschichte die Randlasten erzeugen, wenn sie selbst auf die Kette reagiert?</strong> Im hier gelösten Versuch können die Halterungen der frühen Uhren Kräfte aufnehmen. Ihre Reaktionen werden beim Lastwechsel nicht auf null gesetzt. Die Strombilanz an 7 wird daher für die veränderten Zustände nicht als geschlossene Bilanz beansprucht.</p>
+<p>Der nächste unterscheidende Test ist, die Halterungen der sonst freien inneren Variablen zu lösen und nur eine bereits früher definierte Anregung zu ändern. Die Laständerungen müssten aus den inneren Gleichungen und der Bilanz an 7 allein bestimmt werden, bevor die Gewichte an 8 und 9 ausgewertet werden. Für den Vergleich wären die neue Steigung h, die Richtung von w₉−w₈ und die Differenz zum Versuch mit festen Vorgängern gemeinsam aufzuzeichnen.</p>
+<p>Die dritte Messgrösse besteht den Rangtest und macht die erzwungene Antwort berechenbar. Eine geschlossene Dynamik für die absoluten Lasten bleibt offen. <strong>P3 bleibt auf HOLD.</strong></p>
+<details><summary>Vollständiger Prüflauf vor Ergänzung der Begleittexte</summary><pre>PASS SHA-256 22 Dateien
+PASS 52 Auslesen, 28 Lastvorhersagen, SHA-256 3e5585ad7b5a944239a89a58a2179e1fd8f45f9965529b2874ec636e153076a3
+PASS Impulse.json bytegleich
+PASS Prognosen.json bytegleich
+PASS Pruefung.json bytegleich
+PASS 52 Rangtests, vier Paare mit identischen p,f,g und verschiedenen h,d
+PASS 28 separate Newton-Kontrollen und Schranke für gemeinsame Konstanten
+PASS SHA-256 26 Dateien
+PASS 52 Strombestimmungen aus frühen Daten 4f0dfcb81a96658658822890f84baa360dd649e3ce97d35af673bd1493d1e3a6
+PASS Eingaben.json bytegleich
+PASS Strom.json bytegleich
+PASS Kontrolle.json bytegleich
+PASS Quellen.json bytegleich
+PASS 2 Referenzen, 40 Nullkontrollen, 8 Lasten und 2 Hilfsuhren
+PASS unabhängige Schnittvariation und Prüfung der beiden Kopplungsdeterminanten
+PASS SHA-256 35 Dateien
+PASS 12 Quelllösungen und separate frühe Messpakete
+PASS 12 Rekonstruktionen und Prognosen festgehalten 3967c35c20bb59177a0939bf990fce159af50be69c75b760cf98ad51bc194d18
+PASS Vorstudie.json bytegleich
+PASS Fruehdaten.json bytegleich
+PASS Prognosen.json bytegleich
+PASS Vergleich.json bytegleich
+PASS Quellen.json bytegleich
+PASS Kontrollwerte.json bytegleich
+PASS 12 Übertragungsintervalle und 28 Vorzeichen, davon 16 innerhalb der Stellgrenze
+PASS Gegenbeispiele für beide Ordnungen und Quellvergleich mit der Lean-Tabelle
+PASS SHA-256 30 Dateien
+PASS Befund.json bytegleich
+PASS Zustaende.json bytegleich
+PASS 18 lokale Einschliessungen, darunter 8 verworfene Kontrollen
+PASS alle Ableitungen, 2 stetige Transferintervalle, 14 Uhren und Rekonstruktion der Trägheit
+PASS Quellvergleich der 41 + 43 Gleichungsreste
+PASS SHA-256 34 Dateien
+PASS 24 neue Lösungen, 24 veränderte Präparationen, 6 Kontrollen, ein unzulässiger Zusatzversuch
+PASS Messpakete.json bytegleich
+PASS Ergebnis.json bytegleich
+PASS Neu.json bytegleich
+PASS Transferdaten.json bytegleich
+PASS 97 verschiedene Messpakete, 88 Zeitvergleiche, ganzzahlige Zertifikate und Fehlerschranken
+PASS SHA-256 34 Dateien
+PASS Ordnungen, Zeilen, Spalten und ganzzahlige Zeitdaten aus beiden Referenzen
+PASS Referenzen.json bytegleich
+PASS Stationaer.json bytegleich
+PASS Messdaten.json bytegleich
+PASS Tausch.json bytegleich
+PASS 54 Lösungswürfel, 47 zulässige Paare, 7 verworfen, beide Rekonstruktionen und Impulskontrolle
+PASS SHA-256 29 Dateien
+PASS Ausgang.json bytegleich
+PASS Randantwort.json bytegleich
+PASS Verklebung.json bytegleich
+PASS Einfuegung.json bytegleich
+PASS 2 Ordnungen, 3 Ausgangszeilen, 4 Schur-Matrizen, 4 verschobene Lösungen, 55 Schnitte
+PASS SHA-256 17
+SHA-256 · X6_Autonomie_Schritt_5 19 Dateien
+SHA-256 · X6_Autonomie_Schritt_4 15 Dateien
+SHA-256 · X6_Autonomie_Schritt_3 28 Dateien
+SHA-256 · 15 Dateien geprüft
+SHA-256 · 28 Dateien geprüft
+Startdaten · 456 Zeilen ohne Modelldatei neu erstellt
+Gegenprobe · 8 Zertifikate mit direkten Kantenbilanzen bestätigt
+A · 456 Präparationen · 912 Paare aus Start und Ordnung ausgeschlossen
+B · 1070 stetige Familien geprüft
+PASS · Autonomie 3 · fünf Dateien bytegleich · Startregel ausgeschlossen · P3 HOLD
+PASS · 12 Zertifikate, 456 Startzeilen, 912 Kombinationen, beide Wurzeln
+PASS · Autonomie 4 · Start und drei Dateien bytegleich · P3 HOLD
+PASS · vier Zeitquader, 912 Pilotkombinationen, 76 Zweigtrennungen
+PASS · Existenz in zwei Würfeln mit freien Ausgangszeiten
+PASS · 76 negative F21-Intervalle, jeweils Länge 0,00002
+PASS · Autonomie 5 · fünf Dateien bytegleich · 37 488 Eckauswertungen · P3 HOLD
+PASS 22 + 3 F-Stellen in beiden Reihen, 100 Feldtests, 92 Lorentzsignaturen, 0 Kegeltreffer
+PASS Bernoulli-Mittel, 76 Eingabezeilen
+PASS einheitliche Schichtgewichte, 81920 Intervallboxen
+PASS vier Ergebnisdateien bytegleich. P3 HOLD.
+PASS · Datenprüfung ohne Lean · P3 HOLD
+PASS · Datenprüfung ohne Lean · P3 HOLD
+PASS · Datenprüfung ohne Lean · P3 HOLD
+PASS · Datenprüfung ohne Lean · P3 HOLD
+PASS · Datenprüfung ohne Lean · P3 HOLD
+PASS · Datenprüfung ohne Lean · P3 HOLD
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib ohne .git, geprüftes Abhängigkeitsmanifest d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8
+PASS X6Drei/Antwort.lean
+PASS X6Drei/Puls.lean
+PASS X6Drei/Rang.lean
+PASS X6Drei/Zahlen.lean
+PASS X6Drei/Last.lean
+PASS X6Drei.lean
+PASS Audit.lean 57 Sätze, verwendete Axiome Classical.choice, Quot.sound, propext
+PASS · Prüfung abgeschlossen · P3 HOLD
+</pre></details>
+<details><summary>Axiome aller 57 neuen Lean-Sätze</summary><pre>&#x27;X6Drei.Antwort.triangle&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Antwort.dual&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Antwort.substitution&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Antwort.right_inverse&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Antwort.unique&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Antwort.reconstruct&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Antwort.work&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Antwort.change_coordinates&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Antwort.moment_value&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Antwort.moment_slope&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Antwort.polynomial&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Antwort.jacobian&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Antwort.variation&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Last.regroup&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Last.reduce_row&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Last.transport_g&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Last.transport_h&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Last.root_slope&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Last.root&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Last.discriminant&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Last.branch_unique&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Last.signed_root&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Last.solve_exact&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Last.recover&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Last.step_exact&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Last.predict_exact&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Last.fixed_H&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Puls.h_affine&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Puls.g_quadratic&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Puls.derivative_g&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Puls.derivative_h&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Puls.transport_h&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Puls.transport_g&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Puls.central&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Puls.pulse&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Puls.second&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Puls.discriminant&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Puls.same_g&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Puls.reflected&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Puls.four&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Puls.measured&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Puls.noise&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Rang.denominator&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Rang.squares&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Rang.sum_change&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Rang.same_g&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Rang.different_h&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Rang.compensation&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Rang.different_y&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Rang.collision&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Rang.column&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Rang.determinant&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Rang.full_rank&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Rang.dual_bound&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Drei.Zahlen.checks&#x27; does not depend on any axioms
+&#x27;X6Drei.Zahlen.stimulated&#x27; does not depend on any axioms
+&#x27;X6Drei.Zahlen.lower_bound&#x27; does not depend on any axioms
+</pre></details>
+</section></main><footer>X6 Spectral Astrolabium · Modellprüfung v0.1 · <a href="#top">Zum Anfang ↑</a></footer>
+<script>const data={"25":{"base":0.0007163692963637247,"h":-0.4678034983359633,"threshold":-0.08523305622576213},"26":{"base":0.0008183539858124193,"h":-0.46780224506970325,"threshold":-0.09736685362406108}};
+const el=k=>document.getElementById(k),set=(k,v)=>el(k).textContent=v;
+const orders=['25','26'],s=0.003931808593742894596286148878045;
+const x=v=>58+507*(v+.125)/.25,y=v=>181-72000*v;
+const value=(n,v)=>data[n].base-s*v/data[n].h;
+const fmt=v=>((v>0?'+':'')+v.toFixed(9)).replace('-','−').replace('.',',');
+const lo=data['26'].threshold,hi=data['25'].threshold;
+const buttons={minus:-.125,cross26:lo,between:-.09,cross25:hi,origin:0,plus:.125};
+function show(v){
+  el('load').value=String(v);set('d',fmt(v));
+  for(const [k,b] of Object.entries(buttons))el(k).setAttribute('aria-pressed',String(Math.abs(v-b)<1e-13));
+  el('cursor').setAttribute('d','M'+x(v)+' 32V217');
+  for(const n of orders){
+    const q=value(n,v),w=Math.abs(q)<5e-13?0:q;
+    set('a'+n,fmt(w));set('state'+n,w===0?'w₉ = w₈':w<0?'w₈ ist grösser':'w₉ ist grösser');
+    el('dot'+n).setAttribute('cx',x(v));el('dot'+n).setAttribute('cy',y(w));
+  }
+  set('split',Math.abs(v-lo)<1e-13?'Gleichstand in N26. In N25 ist w₈ grösser.':
+  Math.abs(v-hi)<1e-13?'Gleichstand in N25. In N26 ist w₉ grösser.':
+  v<lo?'Ereignis 8 trägt in beiden Fällen das grössere Gewicht.':v>hi?'Ereignis 9 trägt in beiden Fällen das grössere Gewicht.':
+  'Die Vorhersagen unterscheiden sich. In N25 ist w₈ grösser, in N26 ist w₉ grösser.');
+}
+for(const n of orders)el('line'+n).setAttribute('d','M58 '+y(value(n,-.125))+'L565 '+y(value(n,.125)));
+el('band').setAttribute('x',x(lo));el('band').setAttribute('width',x(hi)-x(lo));
+for(const [k,b] of Object.entries(buttons))el(k).onclick=()=>show(b);
+el('load').oninput=()=>show(Number(el('load').value));
+show(buttons.between);el('lab').hidden=false;
+</script></body></html>
