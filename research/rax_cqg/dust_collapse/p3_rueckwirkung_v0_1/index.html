@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de-CH"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Randlasten unter vollständiger Rückwirkung</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.57 system-ui,sans-serif}header{background:#102e40;color:white;border-top:6px solid #52c4a8}header>div,main,footer{max-width:860px;margin:auto;padding:clamp(20px,5vw,42px)}h1{font:500 clamp(2rem,6vw,3.15rem)/1.1 Georgia,serif;margin:.4em 0}h2{line-height:1.22;font-size:1.4rem;margin:0 0 .6em}small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}nav a{padding:.65em .85em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}nav a:hover,nav a:focus-visible{text-decoration:underline}section{padding-bottom:1em;margin-bottom:1.4em;border-bottom:1px solid #c9d8d5}section:last-child{margin-bottom:0}strong{font-weight:700}code{overflow-wrap:anywhere;font-size:.9em}footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #c58936;color:#623c11}
+</style></head>
+<body><header><div><small>X6 · CST-DUST / 15. DEZEMBER 2026</small>
+<h1>Randlasten unter vollständiger Rückwirkung</h1>
+<p>Eine Anregung an Ereignis 3 verändert alle sechs Lasten an 8, 9 und 10. Wie gross fällt die Gewichtsänderung aus, wenn sich auch die früheren Uhren und Gewichte neu einstellen?</p>
+<nav aria-label="Bericht und Reproduktion"><a href="pruefung/X6_Rueckwirkung.html">30 Gleichgewichte vergleichen</a><a href="X6_Rueckwirkung_Pruefpaket.zip" download>Prüfpaket · ZIP · 2,89 MB</a></nav>
+</div></header><main>
+<section><h2>Wie stark das Innere mitwirkt</h2>
+<p>Bei einer Änderung der Anregung W von 2048 auf 2060 und der Steifigkeit κ = 128 berechnen wir zuerst die Lasten im gekoppelten Modell. Dann übertragen wir dieselben Laständerungen auf eine festgehaltene Umgebung. In beiden Ordnungen ist die Änderung von w₉−w₈ bei freier Rückwirkung <strong>rund 69 % kleiner</strong>.</p>
+<p>Der Vergleich gilt für die Änderung des Gewichtsunterschieds. Untersucht werden stationäre Gleichgewichte. Eine Dämpfung im Zeitverlauf ist damit nicht nachgewiesen.</p>
+<p><a href="pruefung/X6_Rueckwirkung.html#s2">Bilanz bei 7</a> · <a href="pruefung/X6_Rueckwirkung.html#s4">Herleitung der Lasten</a> · <a href="pruefung/X6_Rueckwirkung.html#s5">Vergleich bei gleichen Lasten</a></p></section>
+<section><h2>Warum die frühere Trennprobe ausscheidet</h2>
+<p>Bei der direkten Zusatzlast von −0,09 aus der Vorstudie werden in der Fortsetzung mit den alten Ausgangslasten vier innere Gewichte negativ. Im dynamischen Feldmodell bleiben diese Gewichte positiv, doch auch dort übersteigt die grösste Stellreaktion das 31-Fache des Grenzwerts.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Die Steifigkeit, die Trägheit und drei Bedingungen an die Steller gehen in die Rechnung ein. Bei anderer Steifigkeit kann sich die Gewichtsreihenfolge umkehren.</p>
+<p><a href="pruefung/X6_Rueckwirkung.html#s3">Grenze der Trennprobe</a> · <a href="pruefung/X6_Rueckwirkung.html#s6">Zulässige Bereiche</a></p></section>
+<section><h2>Beweise und Reproduktion</h2>
+<p>Lean und Mathlib prüfen 58 Sätze. Von 30 numerisch geprüften Gleichgewichten halten 22 die Stellgrenze ein. Der Bericht weist die acht ausgeschlossenen Fälle separat aus.</p>
+<p><a href="pruefung/Nachweis.md">Herleitung</a> · <a href="pruefung/X6Rueck/">Lean-Quellen</a> · <a href="pruefung/Lastprognose.json">Lasten</a> · <a href="pruefung/Rueckprobe.json">Kontrollwerte</a> · <a href="pruefung/Halterungen.json">Trennprobe</a></p>
+<p><a href="pruefung/README.md">Anleitung</a> · <a href="pruefung/Prueflauf.txt">Prüflauf</a> · <a href="SHA256SUMS">Prüfsummen</a></p>
+<p>SHA-256 des Prüfpakets<br><code>f835d89b4174a8d939ef7b23410f26a38777956c5e74026e58df9007f5ff1dd7</code></p></section>
+</main><footer><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse">Staubkollaps auf GitHub</a> · <a href="../p3_drittgroesse_v0_1/index.html">Vorstudie zur dritten Messgrösse</a></footer></body></html>
