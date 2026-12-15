@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Der Nettostrom bei Ereignis 7</title>
+<style>
+:root{--ink:#152c3c;--teal:#006b68;--pale:#e9f3f1;--copper:#a44b22;--line:#d6dfdf;--paper:#fffefb}
+*{box-sizing:border-box}body{margin:0;background:#f0f3f3;color:var(--ink);font:17px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}header{background:#112f41;color:white;border-top:6px solid #4bc6af}main,header>div,footer{max-width:960px;margin:auto;padding:2.6rem clamp(1rem,5.6vw,4rem)}main{background:var(--paper)}header>div{padding-bottom:2.4rem}
+.eyebrow{letter-spacing:.125em;font-size:.77rem;font-weight:730;color:#85e2cc;text-transform:uppercase}
+h1,h2{font:normal 2.05rem/1.15 Georgia,"DejaVu Serif",serif;letter-spacing:-.024em;text-wrap:balance}h1{font-size:clamp(2.1rem,5.8vw,3.65rem);margin:.8rem 0 1.2rem}header p{max-width:43em;color:#e6eff4;font-size:1.1rem}
+h2{margin:0 0 1rem}h3{margin:1.8em 0 .6em;color:var(--teal);font-size:1.15rem;line-height:1.38}
+section{border-top:1px solid var(--line);padding:1.85rem 0 1.25rem}section p{max-width:76ch}p{margin:.75rem 0 1em}a{color:var(--teal);text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:3px solid #e49551}
+.re{font-size:.84rem;color:#425969}nav{display:flex;flex-wrap:wrap;gap:.44rem;padding:0 0 1.5rem}
+nav a{padding:.37rem .6rem;background:var(--pale);border-radius:5px;font-size:.86rem;text-decoration:none;font-weight:600}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:0 0 1.6rem}.tally div{border-left:3px solid #00847b;padding:.45rem 1rem;background:#f1f6f4;font-size:.87rem}.tally strong{font-size:1.3rem;display:block;color:var(--teal)}.tally div:last-child{border-color:#be6c37}.tally div:last-child strong{color:var(--copper)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#ecf4f3;border-left:3px solid #448783;padding:.9rem 1rem;color:#0a373e;font:1.04rem/1.66 "Cambria Math","DejaVu Serif",serif}
+.scroll{overflow-x:auto;padding:0 0 .6rem}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}
+tr:nth-child(even){background:#f0f5f3}td,th{border-bottom:1px solid var(--line);text-align:right;padding:.58em .67em;white-space:nowrap}th{background:#193d4e;color:white;font-weight:590}td:first-child,th:first-child{text-align:left}
+details{border:1px solid var(--line);padding:.5rem .9rem;margin:.8rem 0}summary{cursor:pointer;color:var(--teal);font-weight:650}details pre{font: .82rem/1.54 ui-monospace,monospace;max-height:32rem;overflow:auto}
+figure{padding:1rem;margin:1.4rem 0;background:#f2f5f4;border:1px solid var(--line)}svg{width:100%;height:auto;max-width:700px;display:block;margin:auto}figcaption{font-size:.93rem;margin-top:.55rem}li{margin:.45rem 0}
+footer{font-size:.86rem}strong{color:#0a5656}html{scroll-padding-top:14px}
+@media(max-width:600px){body{font-size:16px}.tally{grid-template-columns:1fr;gap:.3rem}.tally div{display:flex;align-items:baseline;gap:1rem}.tally strong{min-width:6rem;font-size:1.02rem}h2{font-size:1.64rem}pre{font-size:.94rem;padding:.6rem}figure{padding:.25rem}figcaption{padding:.3rem}main{padding-top:1.1rem}}
+@media print{body,main,header{background:white;color:black;font-size:10pt}header p,.eyebrow{color:#193d4e}header>div,main,footer{padding:8px}nav,.re,details{display:none}th{color:black;background:#e1e9e9}h2,h3{break-after:avoid}tr,figure,pre{break-inside:avoid}table{font-size:9pt}td,th{white-space:normal}pre{font-size:10pt}.scroll{overflow:visible}a{color:#152c3c}}
+
+.controls button{flex:auto}button[aria-pressed=true]{background:#85ebd0;box-shadow:inset 0 -4px #16ab89}
+#lab .tiles output{font-size:1.09rem}#lab h2{font-size:clamp(1.5rem,4vw,2rem)}
+#lab .range{margin:1.2rem 0 .6rem}#lab #d{color:#adf7e4;font-weight:700}
+#lab .rail{height:8px;position:relative;background:#4a6575;margin:1.2rem 9px .7rem}
+#mark{position:absolute;top:-6px;bottom:-6px;width:2px;background:white}
+#point{position:absolute;top:-4px;width:16px;height:16px;margin-left:-8px;background:#ffd18b;border-radius:50%}
+#split{font-weight:600;color:#b4f2e3}#sum{font: .94rem/1.55 ui-monospace,monospace;overflow:auto;white-space:pre}
+td:first-child,table tr:first-child th{text-align:left}
+#s7 td:last-child,#s7 th:last-child{text-align:left;white-space:normal;min-width:14em}
+@media(max-width:540px){.controls button{padding:0 .45rem}#lab{padding:1rem}.tally{grid-template-columns:1fr}#sum{font-size:.76rem;padding:.6rem}}
+</style></head><body id="top">
+<header><div><div class="eyebrow">X6 · CST-DUST &nbsp; / &nbsp; 15. Dezember 2026</div>
+<h1>Welcher Strom fehlt bei Ereignis 7?</h1>
+<p>Aus der Zeitbilanz ausserhalb der Kette folgt, wie viel die Vorgeschichte von ihr verlangt. Der benötigte Beitrag macht die Gewichte wieder positiv. An den drei lokalen Kraftgleichungen scheitert das bisherige Randgesetz trotzdem.</p>
+</div></header><main>
+<div class="tally"><div><strong>0,212961</strong>Nötiger Strom in N25</div><div><strong>0,213664</strong>Nötiger Strom in N26</div><div><strong>Quelle offen</strong>Gemeinsame monotone Antwort ausgeschlossen</div></div>
+<nav aria-label="Kapitel">
+<a href="#s1">1 · Ergebnis</a>
+<a href="#s2">2 · Gegenbilanz</a>
+<a href="#s3">3 · Nebenast</a>
+<a href="#s4">4 · Gewichte</a>
+<a href="#s5">5 · Hilfsuhr</a>
+<a href="#s6">6 · Kopplung</a>
+<a href="#s7">7 · Prüfung</a>
+<a href="#s8">8 · Ausblick</a>
+</nav>
+<aside id="lab" hidden aria-label="Bilanz bei fester Vorgeschichte">
+<h2>Was verändert der Strom?</h2>
+<p>Wählen Sie einen Fall und eine angenommene Gegenreaktion. Der Regler zeigt die notwendige Gewichtsgleichung bei unveränderten frühen Daten. Er löst keine neue Geschichte.</p>
+<div class="controls"><select id="order" aria-label="Referenz"><option value="25">N25 · 25 Ereignisse</option><option value="26">N26 · 26 Ereignisse</option></select>
+<button id="bzero">Ohne Strom</button><button id="bneutral">Hilfsuhr</button><button id="bthreshold">Nullgewicht</button><button id="bcurrent">Gegenbilanz</button></div>
+<div class="range"><label for="current">Angenommener Strom δ &nbsp; <output id="d"></output></label><input id="current" type="range" min="-0.005" max="0.240" step="any" value="0.213"></div>
+<div class="rail" aria-hidden="true"><div id="point"></div><div id="mark"></div></div>
+<p class="minor"><span id="low"></span> · Weisser Strich für die Schwelle und gelber Punkt für die Auswahl.</p>
+<div class="tiles" aria-live="polite"><div>Benötigter Strom<output id="cut"></output></div><div>Erzwungenes Gewicht w₈<output id="forced"></output></div><div>Abweichung vom Bedarf<output id="miss"></output></div></div>
+<p id="split"></p><p class="minor" id="model"></p><details><summary>Sieben Beiträge zur Gegenbilanz</summary><p>Der Nettostrom ist die negative Summe der folgenden Beiträge. Die Anzeige rundet nach der Auswertung.</p><pre id="sum"></pre></details>
+</aside><noscript>Der Regler benötigt JavaScript. Herleitung und Ergebnisse stehen im folgenden Text.</noscript>
+<section id="s1"><h2>1 · Wie viel fehlt und woher könnte es kommen?</h2>
+<p><strong>Für die beiden alten Referenzgeschichten lässt sich der nötige Strom aus der Gegenbilanz bestimmen.</strong> Die Rechnung verwendet 16 Uhren und 10 Gewichte bis einschliesslich Ereignis 7. Die Zeiten und Gewichte von 8, 9 und 10 bleiben verborgen. Auch die tatsächliche Wahl zwischen N25 und N26 bleibt zunächst verborgen. Die zwei möglichen Kopplungsmatrizen, die festen Vorgaben und die Sollzeiten sind bekannt.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Grösse</th><th>N25</th><th>N26</th></tr>
+<tr><td>Schwelle für w₈ &gt; 0 aus #537</td><td>0,201039295055</td><td>0,201750253374</td></tr>
+<tr><td>Nötiger Nettostrom δ</td><td>0,212961043814</td><td>0,213664487471</td></tr>
+<tr><td>Überschuss über die Schwelle</td><td>0,011921748759</td><td>0,011914234097</td></tr>
+<tr><td>Daraus rekonstruiertes w₈</td><td>0,003305006665</td><td>0,003302924183</td></tr>
+<tr><td>Daraus rekonstruiertes w₉</td><td>0,004021375961</td><td>0,004121278169</td></tr>
+<tr><td>Differenz w₉−w₈</td><td>0,000716369296</td><td>0,000818353986</td></tr>
+</table></div>
+<p><strong>Die Quelle bleibt offen.</strong> Die Bilanz legt fest, welche Gegenreaktion die Kette braucht. Eine zusätzliche Uhr kann eine Gegenreaktion erzeugen. Ein einziges monoton wachsendes Gesetz des Abstandes von 0 bis 7 scheitert aber am Fallpaar, selbst mit gemeinsamer Vorspannung. Zudem widersprechen die alten Zustände der linearen Kopplung an den drei Stellen 8 bis 10. Ein zusätzlicher Strom allein bei 7 löst dieses zweite Problem nicht.</p>
+<p>Das Wort Strom bezeichnet hier die zur Verschiebung der Modellzeiten konjugierte Grösse. Ihre physikalische Bedeutung folgt aus der virtuellen Arbeit in der diskreten Wirkung. Alle Zahlen sind dimensionslos. Die Identifikation mit transportierter Energie, Materie oder einem messbaren Staubstrom ist offen.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s2"><h2>2 · Die Gegenbilanz aus einer gemeinsamen Zeitverschiebung</h2>
+<p>Ausgangspunkt ist der zeitabhängige Teil der X6-Wirkung aus <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/533">#533</a>. Bei festgehaltener Ordnung und festen Gewichten bezeichnen Cᵢⱼ die dortigen Schichtkoeffizienten einschliesslich der sechs Korrekturen. Ein Paar i ≺ j trägt die Reaktion Fᵢⱼ bei i und die entgegengesetzte Reaktion bei j.</p>
+<pre>I = −½ Σᵢ≺ⱼ Cᵢⱼ wⱼ (tⱼ−tᵢ)² + zeitunabhängige Terme
+Fᵢⱼ = Cᵢⱼ wⱼ (tⱼ−tᵢ)
+Jᵢ = ∂I/∂tᵢ = Σⱼ Fᵢⱼ − Σₗ Fₗᵢ
+Σᵢ Jᵢ = 0</pre>
+<p>J bezeichnet in diesem Bericht immer die reine Volumenreaktion. Die Steller werden separat als p verbucht. In <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/536">#536</a> war ihr Beitrag teilweise schon in J enthalten. Mit der Kennfunktion χ der Menge Q = {7, 8, 9, 10} verschieben wir diese vier Uhren gemeinsam um h. Die paarweisen Zeitdifferenzen innerhalb von Q bleiben gleich.</p>
+<pre>I(t+hχ)−I(t) = h Φ − h²/2 Σᵢ≺ⱼ Cᵢⱼ wⱼ (χᵢ−χⱼ)²
+Φ = Σᵢ≺ⱼ Fᵢⱼ (χᵢ−χⱼ) = Σᵢ∈Q Jᵢ</pre>
+<p>Die lineare Antwort Φ hängt nur von Paaren ab, die den Schnitt überqueren. Das Randfeld von #536 sieht innerhalb der Kette nur Zeitdifferenzen und liefert bei der gemeinsamen Verschiebung keinen Nettobeitrag. Der alte Steller bei 7 liefert −p₇. Soll ein neuer Austausch an 7 die Gesamtbilanz schliessen, muss seine Reaktion dort −δ sein. Wir definieren δ positiv in Richtung der erforderlichen Kompensation.</p>
+<pre>δ = Φ−p₇ = J₇−p₇+J₈+J₉+J₁₀
+δ = −(J₀+J₁+J₂+J_T+p₃+p₇+p₁₅+p₁₇+p₂₀+p₂₂)</pre>
+<p>Die zweite Zeile folgt durch Summation über das Komplement von Q. Dort gelten für die inneren Ereignisse die bisherigen Zeitgleichungen. Nur die drei Anfangsreaktionen und der zweite Endpunkt T = N−1 bleiben neben den Stellern übrig. Bei den alten offenen Lösungen gilt zusätzlich J₇ = p₇. Bei den gekoppelten Kontrollfällen muss der Term J₇−p₇ erhalten bleiben.</p>
+<p><strong>Die vier äusseren Reaktionen allein würden ein falsches Ergebnis liefern.</strong> Die grösste Kompensation betrifft die Anfangsreaktionen und den Steller bei 3. Der zweite Ausgang trägt eine kleinere Korrektur mit unterschiedlichem Vorzeichen bei.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Beiträge in der Klammer</th><th>N25</th><th>N26</th></tr>
+<tr><td>J₀</td><td>−0,153035050</td><td>−0,151297940</td></tr>
+<tr><td>J₁</td><td>+3,401549290</td><td>+3,396912640</td></tr>
+<tr><td>J₂</td><td>+0,444580610</td><td>+0,462301850</td></tr>
+<tr><td>p₃</td><td>−3,905845669</td><td>−3,920941029</td></tr>
+<tr><td>p₇</td><td>−0,000404152</td><td>−0,000429720</td></tr>
+<tr><td>Summe auf Z</td><td>0</td><td>0</td></tr>
+<tr><td>J_T</td><td>+0,000193926</td><td>−0,000210289</td></tr>
+</table></div>
+<p>Die Nullsumme auf Z gilt für die beiden alten Vorbereitungen. Bei allen übrigen Fällen wird sie neu berechnet. Eine verschiebungsinvariante Erweiterung innerhalb von Q mit freien stationären Hilfsuhren hat ebenfalls verschwindende Summenreaktion. Für einen bleibenden Austausch muss mindestens eine Gegenreaktion ausserhalb von Q liegen oder eine äussere Vorgabe Arbeit leisten.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s3"><h2>3 · Wie man den Nebenast aus den frühen Daten liest</h2>
+<p>Die frühe Teilordnung P umfasst 0 bis 7, 11 bis 20 und 22. Die Nummern sind Ereigniskennungen. Vorgegeben sind t₀ = 0, t₁ = 1, t₂ = 2+32/K, K = 2²¹, vier Gewichte 1/8 an 0 bis 3, das archivierte s = w₇, die Nullgewichte auf Z = {15,17,20,22} und H = w_T = 2⁻²⁰. Die Sollzeiten τ stammen aus Reihe H, Index 32. Die Rechnung beginnt mit Jᴾ aus allen Paaren innerhalb von P.</p>
+<pre>p₃ = K(t₃−19/6)−(W−2048)        p₇ = K(t₇−7)
+pᵢ = K(zᵢ−Σⱼ∈Z zⱼ/5)           zᵢ = tᵢ−τᵢ auf Z
+rᵢ = pᵢ−Jᵢᴾ                     dᵢ = t₇−tᵢ</pre>
+<p>Für andere innere Stellen gilt pᵢ = 0. Nur die sieben Restwerte bei 3, 4, 14, 15, 18, 19 und 22 sind für den Nebenast nötig. Die Ausgangsbeiträge bei 14, 18, 19 und 22 sind wegen derselben drei Kopplungskoeffizienten affine Funktionen des Alters d mit identischen Koeffizienten. Bei 14 und 18 fehlt der Nebenast ganz. Wir subtrahieren daher bei 19 und 22 die durch diese beiden Zeilen bestimmte Gerade. Die übrigen drei Zeilen 3, 4 und 15 erhalten keine Beiträge von 8 bis 10.</p>
+<h3>Fünf Unbekannte und fünf Gleichungen</h3>
+<p>Es seien Xⱼ = wⱼ(tⱼ−t₇), A = X₂₁, B = w₂₁, C = Σ Xⱼ und D = Σ wⱼ über die direkten Eltern j von T, sowie E = H(t_T−t₇). Die fünf bereinigten Werte lauten</p>
+<pre>y₃  = −8(C+d₃D)
+y₄  = C+d₄D + l(E+H d₄)
+y₁₅ = 16(A+d₁₅B)−8(C+d₁₅D)
+yᵢ  = aᵢ(A+dᵢB)−9(C+dᵢD)+g(E+H dᵢ)     für i = 19, 22
+a₁₉ = 1     a₂₂ = 20225/256
+(l,g) = (−9,16) in N25 und (16,−8) in N26</pre>
+<p>Die ersten drei Zeilen eliminieren C, E, A. Die verbleibenden Koeffizienten von B und D sind uᵢ = aᵢ(dᵢ−d₁₅) und vᵢ = aᵢ(d₁₅−d₃)/2−9(dᵢ−d₃)+g(d₃−d₄)/l. Ist u₁₉v₂₂−u₂₂v₁₉ ungleich null, gibt es höchstens eine Lösung je Ordnung. Die Intervallrechnung prüft die Nenner. In allen 52 Fällen ergibt die jeweils andere Ordnung t_T &lt; t₄ trotz 4 ≺ T und scheidet aus.</p>
+<pre>t₂₁ = t₇+A/B        t_Eltern = t₇+C/D        t_T = t₇+E/H
+J₀ = J₀ᴾ            J₁ = J₁ᴾ                J₂ = J₂ᴾ−8(A+d₂B)
+J_T = −H Σᵢ≺T CᵢT (t_T−tᵢ)</pre>
+<p>Die Gleichheit der beiden Elternzeiten in N26 verwendet die stationären Elterngleichungen aus <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/537">#537</a>. Beide Eltern haben dieselbe quadratische Gewichtsgleichung. Die Zeitgleichung erzwingt jeweils eine positive Steigung an der Nullstelle. Dafür kommt nur eine der Wurzeln in Frage. Der Leser kennt die zwei möglichen Fortsetzungen des Nebenasts. Er benötigt weder beobachtete Zeiten jenseits von 7 noch die Randparameter, die Zielgewichte oder die Steifigkeit.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s4"><h2>4 · Rückprüfung an den alten Gewichten</h2>
+<p>Erst nach Festhalten der Stromwerte wird die Hauptkette rekonstruiert. Aus <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/537">#537</a> stammen der frühe Zähler R und die Abstandskombination D₀. Eine Reaktion −δ an 7 entspricht r₇ → r₇+δ. Damit ergibt sich</p>
+<pre>D₀ = d₁₆+d₁₇+d₂₀−3d₁₁
+R = 4r₁₁ + r₇ + r₁₂+r₁₃ + r₁₄+r₁₈ + B₁₉+B₂₂
+w₈ = (R+δ)/(8D₀)
+v = (r₁₂−r₁₃)/(d₁₂−d₁₃)          w₉ = 2w₈−v/8</pre>
+<p>B₁₉ und B₂₂ sind die in Abschnitt 3 subtrahierten Werte der Geraden durch 14 und 18. Die fünf früheren Zeilen und die korrigierte sechste Gleichung bestimmen auch die übrigen Zeitmomente und w₁₀. D₀ ist in beiden Fällen positiv. δ überschreitet −R in beiden Fällen. Die Intervalle für alle drei Gewichte und Zeiten enthalten die archivierten Werte.</p>
+<p>Das ist eine unabhängige Auswertung der alten stationären Antworten. Sie erklärt, wie der Strom und die Gewichte in diesen Antworten zusammenhängen. Die ursprünglichen Anfangsvorgaben allein liefern diese Messwerte bisher nicht. Eine spätere kausale Entwicklung aus reinen Anfangsdaten ist damit nicht konstruiert.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s5"><h2>5 · Ein physikalischer Träger und sein Test</h2>
+<p>Als zusätzliche Modellhypothese koppeln wir eine Hilfsuhr u zwischen der festgehaltenen Uhr 0 und Uhr 7 an. Sie verändert die zugrunde gelegte Kausalordnung und ihre Schichtkoeffizienten nicht. Das ist eine zusätzliche mechanische Variable. Mit der positiven Federkonstanten k und zwei Ruhedauern a und b wird von der Wirkung die Energie V abgezogen.</p>
+<pre>ℓ = t₇−t₀
+V = k/2 [(t₇−u−a)² + (u−t₀−b)²]
+∂V/∂u = 0    ⇒    u* = (t₇+t₀−a+b)/2
+V* = k/4 (ℓ−a−b)²
+δ_Uhr = ∂V*/∂ℓ = k/2 (ℓ−a−b)</pre>
+<p>Daraus folgen exakt −δ_Uhr an 7 und +δ_Uhr an 0. Die Gegenkraft verlässt den betrachteten Bereich an einem benannten Anker. Soll auch dessen bisherige Reaktion unverändert bleiben, muss der Träger dort seinerseits durch ein äusseres System ausgeglichen werden.</p>
+<h3>Prüfung ohne Anpassung an die gesuchte Reaktion</h3>
+<p>Wir nehmen k = 2²¹ vom bisherigen Steller und a+b = 7 von seiner Sollzeit. Das ist eine prüfbare Wahl für den Zusatzterm. Sie folgt aus keiner bisherigen X6-Gleichung. Am alten Zustand liefert diese Wahl in beiden Fällen das falsche Vorzeichen.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Prüfung der Hilfsuhr</th><th>N25</th><th>N26</th></tr>
+<tr><td>ℓ im alten Zustand</td><td>6,999999999807285</td><td>6,999999999795094</td></tr>
+<tr><td>δ_Uhr bei diesen ℓ und a+b = 7</td><td>−0,000202076</td><td>−0,000214860</td></tr>
+<tr><td>Erforderliche Summe a+b bei k = 2²¹</td><td>6,999999796711808</td><td>6,999999796028760</td></tr>
+<tr><td>δ_Uhr in neu gelöster Geschichte mit a+b = 7</td><td>+0,061324427</td><td>+0,061233064</td></tr>
+</table></div>
+<p>Die letzte Zeile verwendet die feste Präparation aus #536 mit κ = 128 und m = 4. Hier werden alle 41 beziehungsweise 43 Gleichungen nach Elimination von u neu gelöst. Beide Lösungen erfüllen die Stellgrenze. Die Uhr kann einen realen Beitrag innerhalb des Modells erzeugen. Die veränderten Zustände lösen die Aufgabe der unveränderten Referenzgeschichte nicht.</p>
+<h3>Ausschluss für jede gemeinsame monotone Antwort</h3>
+<p>Es gilt ℓ₂₅ &gt; ℓ₂₆ und gleichzeitig δ₂₅ &lt; δ₂₆. Daher kann keine einzige monoton nicht fallende Funktion δ = F(ℓ) beide Punkte treffen. Selbst bei freier gemeinsamer Vorspannung muss mindestens einer der beiden absoluten Fehler grösser als 0,0003517 sein. Die Abstände sind durch rationale Intervalle streng getrennt. Die kleine Differenz der beiden ℓ macht diese Aussage empfindlich gegenüber experimentellem Rauschen.</p>
+<p>Der Ausschluss betrifft eine gemeinsame Funktion nur des Abstandes. Er lässt weitere Zustandsvariablen, ein Gedächtnis und von anderen Messgrössen abhängige Kräfte offen. Zwei getrennt angepasste Ruhedauern würden die gesuchten Werte übernehmen und keine unabhängige Herleitung liefern.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s6"><h2>6 · Warum ein Strom allein nicht ausreicht</h2>
+<p>Jetzt erlauben wir sogar einen beliebigen Strom bei 7. Die frühen Werte, die bisherigen Volumen- und Stellerkräfte und die Gleichungen an 8 bis 10 bleiben fest. Die Gegenbilanz legt δ fest. Die Eindeutigkeit in Abschnitt 4 fixiert damit die drei Paare aus Zeit und Gewicht. Unabhängig vom Impuls des Randfelds verlangen die lokalen Gleichungen</p>
+<pre>eᵢ = tᵢ−tᵢ₋₁−1             ρᵢ = wᵢ/s−1          dᵢ* = ρᵢ−eᵢ
+fᵢ = −Σⱼ₌ᵢ¹⁰ Jⱼ            gᵢ = s/2 [19 + Σₗ Cₗᵢ(tᵢ−tₗ)²]</pre>
+<p>Im Gesetz aus #536 gilt fᵢ = κ(qᵢ−eᵢ) und gᵢ = κ(qᵢ−ρᵢ). Subtraktion eliminiert das Feld qᵢ. Bei positiver Steifigkeit müssten fᵢ−gᵢ und dᵢ* dieselbe Richtung haben. In allen sechs Zeilen ist das Gegenteil der Fall.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Erforderliche Steifigkeit (fᵢ−gᵢ)/dᵢ*</th><th>N25</th><th>N26</th></tr>
+<tr><td>Ereignis 8</td><td>−0,886575</td><td>−0,884803</td></tr>
+<tr><td>Ereignis 9</td><td>−3,718485</td><td>−2,261455</td></tr>
+<tr><td>Ereignis 10</td><td>−1,576411</td><td>−1,279008</td></tr>
+</table></div>
+<h3>Auch Kreuzterme reichen nicht aus</h3>
+<p>Seien uᵢ = qᵢ−eᵢ und vᵢ = qᵢ−ρᵢ. Wir erlauben vier beliebige reelle Koeffizienten A, B, C, D, die auf den drei Gliedern einer Geschichte gemeinsam gelten. Das umfasst unterschiedliche Steifigkeiten, Kreuzterme und sogar unsymmetrische oder singuläre Matrizen.</p>
+<pre>fᵢ = A uᵢ + B vᵢ           gᵢ = C uᵢ + D vᵢ
+dᵢ* = uᵢ−vᵢ
+M = Matrix mit den drei Zeilen (fᵢ, gᵢ, dᵢ*) für i = 8, 9, 10</pre>
+<p>Alle drei Spalten von M wären Linearkombinationen der zwei Vektoren u und v. Also müsste det M = 0 gelten. Die Intervallrechnung ergibt stattdessen</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Test</th><th>N25</th><th>N26</th></tr>
+<tr><td>det M, gerundet</td><td>−0,189758868456</td><td>−0,127979733897</td></tr>
+<tr><td>Mindestfehler bei d* ≈ α f + β g</td><td>&gt; 0,2380</td><td>&gt; 0,1769</td></tr>
+</table></div>
+<p>Für die zweite Zeile bildet man den Vektor n = f × g. Das Skalarprodukt von n mit dem Fehler ist für jede Wahl von α und β gleich det M. Daher beträgt der grösste absolute Komponentenfehler mindestens |det M|/Σᵢ|nᵢ|. Diese zweite Schranke betrifft die lineare Darstellung der Takt-Gewicht-Differenz bei festgehaltenen Kräften. Der Determinantentest selbst benötigt keine Invertierbarkeit.</p>
+<p>Damit scheitert in jeder Ordnung bereits die gemeinsame lineare Abbildung ohne konstanten Zusatzterm aus den zwei Abweichungen. Der Nachweis setzt voraus, dass der neue Austausch nur an 7 und am äusseren Anker wirkt. Zusätzliche Kräfte direkt bei 8 bis 10, ein weiterer unabhängiger Zustand, ortsabhängige Materialgesetze oder eine veränderte Vorgeschichte würden die Voraussetzungen ändern.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s7"><h2>7 · Prüfung an 52 Modellzuständen</h2>
+<p>Das Auswerteprogramm erhält anonymisierte frühe Messpakete und die bekannten Kopplungen innerhalb von P und zum Nebenast. Die Matrixspalten 8, 9 und 10 sowie sämtliche tatsächlichen Zustände ausserhalb von P sind aus seiner Eingabe entfernt. Die Gleichheit der drei Kopplungen für die vier Zeilen der Interpolation wird separat am Modell geprüft. Der SHA-256-Wert der Auslese wird vor dem Vergleich festgehalten.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Gruppe</th><th>Fälle</th><th>Prüfung</th></tr>
+<tr><td>Alte offene Referenzen aus #527</td><td>2</td><td>Nötige Reaktion und Rekonstruktion der alten Gewichte</td></tr>
+<tr><td>Stationäre Quellen aus #537</td><td>12</td><td>Null im berechneten Stromintervall</td></tr>
+<tr><td>Übertragungen aus #537</td><td>28</td><td>Null im Intervall, darunter 12 Fälle über der Stellgrenze</td></tr>
+<tr><td>Neu vorgegebene Lasten</td><td>8</td><td>Je Ordnung −1/4, −1/16, +1/16 und +1/4 wiedergefunden</td></tr>
+<tr><td>Neue Lösungen mit Hilfsuhr</td><td>2</td><td>Reaktion der abstandsabhängigen Energie wiedergefunden</td></tr>
+</table></div>
+<p>Die acht Lasten entstehen durch den Term −b(t₇−t₀) mit vorab gesetztem b. Die zwei Hilfsuhren verwenden die Energie aus Abschnitt 5 mit a+b = 7. Alle zehn neuen Lösungen liegen innerhalb der Stellgrenze. Für die vierzig Nullfälle verschwindet die gemeinsame Reaktion der Kette einschliesslich Steller. Einzelne Jᵢ können dabei erheblich von null verschieden sein. Die zwölf verworfenen Kontrollfälle zählen nur zur mathematischen Prüfung.</p>
+<h3>Drei Wege zur selben Grösse</h3>
+<p>Die Gegenbilanz wird mit der direkten Summe der Beiträge über den Schnitt von Q verglichen. Zusätzlich berechnen wir am vollständigen Zustandszentrum die Änderung der bisherigen Wirkung einschliesslich Steller bei einer gemeinsamen Verschiebung der vier Uhren. Für beide Schrittweiten h = 1/1000 und 1/1024 ergibt der symmetrische Differenzenquotient exakt die direkte Reaktionssumme. Der quadratische Term hebt sich weg.</p>
+<p>Alle 52 Intervalle der frühen Auslese umfassen das jeweilige direkte Schnittintervall. Die obere Schranke für die absolute Abweichung bleibt unter 5,57 · 10⁻²¹. Verwendet werden auf 30 Nachkommastellen gerundete Eingaben, ein gemeinsamer zusätzlicher Radius von 10⁻²⁸ und nach aussen gerundete Intervallquotienten. Die neuen stationären Lösungen sind mit einer rational geprüften Kontraktion im Radius 10⁻⁴⁰ eingeschlossen. Der lineare und der quadratische Zusatzterm erhöhen die Lipschitzschranke der Ableitung der Gleichungen nicht.</p>
+<p>Bei Nachrundung der alten Referenzen auf 13 Nachkommastellen lässt sich die Stromrichtung noch eindeutig feststellen. Bei zwölf verweigert dieser Intervallalgorithmus die vollständige Auslese. Das ist eine Grenze des eingesetzten Verfahrens. Es handelt sich um interne Modellkontrollen mit bereits gelösten Ausgangszuständen. Eine unabhängige experimentelle Messung steht aus.</p>
+<h3>Beweisumfang</h3>
+<p>Lean 4.24.0 und Mathlib prüfen 59 neue Sätze in fünf Modulen. Schnitt behandelt Variation und Erhaltung, Nebenast die Injektivität des reduzierten Systems, Traeger die zusätzliche Uhr und die Gegenkräfte. Kopplung beweist den Ausschluss durch die Determinante und die Fehlerschranke für ein gemeinsames monotones Abstandsgesetz. Zahlen überprüft im Lean-Kernel die gerundeten 52 Bilanzen sowie die Vorzeichen und Determinanten der gerundeten Referenzwerte.</p>
+<p>Python prüft die Zuordnung der konkreten Kopplungen, die rationalen Intervalle, die neuen Newton-Lösungen und die strengeren Zahlenschranken. Die allgemeine Inversion der drei Gewichte und die Elternargumente stammen aus #537. Der vollständige numerische Rechenweg ist nicht im Lean-Kernel formalisiert.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s8"><h2>8 · Konsequenz für die nächste Messung</h2>
+<p><strong>Der benötigte Nettostrom ist innerhalb der alten stationären Geschichten bestimmt. Seine mikroskopische Quelle bleibt ungeklärt.</strong> Die Gegenbilanz benutzt keine Zielgewichte. Die frühen Werte selbst können aber bereits von der stationären Lösung der gesamten Geschichte abhängen. Aus der Möglichkeit, eine Last auszulesen, folgt kein Gesetz, das diese Last vorab erzeugt.</p>
+<p>Für die unveränderten Referenzen ist der engste nächste Test eine dritte unabhängige Grösse direkt an 8, 9 und 10. Ein Kandidat h muss für einen linearen Zusatz über die bisherigen beiden Kraftspalten hinausreichen. Dafür muss das Skalarprodukt (f × g) · h von null verschieden sein. Die Grösse h müsste aus einer eigenen X6-Gleichung folgen und vor der Auswertung von d* feststehen. Das blosse Setzen von h = d* wäre zirkulär.</p>
+<p>Die andere Möglichkeit ist eine eigenständige Anfangsdynamik, in der sich die Vorgeschichte unter Rückwirkung ändern darf. Die Ergebnisse aus #536 und #537 bleiben für ihre neu gelösten Zustände bestehen. <strong>P3 bleibt auf HOLD.</strong></p>
+<details><summary>Vollständiger Prüflauf vor Ergänzung der Begleittexte</summary><pre>PASS SHA-256 22 Dateien
+PASS 52 Strombestimmungen aus frühen Daten 4f0dfcb81a96658658822890f84baa360dd649e3ce97d35af673bd1493d1e3a6
+PASS Eingaben.json bytegleich
+PASS Strom.json bytegleich
+PASS Kontrolle.json bytegleich
+PASS Quellen.json bytegleich
+PASS 2 Referenzen, 40 Nullkontrollen, 8 Lasten und 2 Hilfsuhren
+PASS unabhängige Schnittvariation und Prüfung der beiden Kopplungsdeterminanten
+PASS SHA-256 35 Dateien
+PASS 12 Quelllösungen und separate frühe Messpakete
+PASS 12 Rekonstruktionen und Prognosen festgehalten 3967c35c20bb59177a0939bf990fce159af50be69c75b760cf98ad51bc194d18
+PASS Vorstudie.json bytegleich
+PASS Fruehdaten.json bytegleich
+PASS Prognosen.json bytegleich
+PASS Vergleich.json bytegleich
+PASS Quellen.json bytegleich
+PASS Kontrollwerte.json bytegleich
+PASS 12 Übertragungsintervalle und 28 Vorzeichen, davon 16 innerhalb der Stellgrenze
+PASS Gegenbeispiele für beide Ordnungen und Quellvergleich mit der Lean-Tabelle
+PASS SHA-256 30 Dateien
+PASS Befund.json bytegleich
+PASS Zustaende.json bytegleich
+PASS 18 lokale Einschliessungen, darunter 8 verworfene Kontrollen
+PASS alle Ableitungen, 2 stetige Transferintervalle, 14 Uhren und Rekonstruktion der Trägheit
+PASS Quellvergleich der 41 + 43 Gleichungsreste
+PASS SHA-256 34 Dateien
+PASS 24 neue Lösungen, 24 veränderte Präparationen, 6 Kontrollen, ein unzulässiger Zusatzversuch
+PASS Messpakete.json bytegleich
+PASS Ergebnis.json bytegleich
+PASS Neu.json bytegleich
+PASS Transferdaten.json bytegleich
+PASS 97 verschiedene Messpakete, 88 Zeitvergleiche, ganzzahlige Zertifikate und Fehlerschranken
+PASS SHA-256 34 Dateien
+PASS Ordnungen, Zeilen, Spalten und ganzzahlige Zeitdaten aus beiden Referenzen
+PASS Referenzen.json bytegleich
+PASS Stationaer.json bytegleich
+PASS Messdaten.json bytegleich
+PASS Tausch.json bytegleich
+PASS 54 Lösungswürfel, 47 zulässige Paare, 7 verworfen, beide Rekonstruktionen und Impulskontrolle
+PASS SHA-256 29 Dateien
+PASS Ausgang.json bytegleich
+PASS Randantwort.json bytegleich
+PASS Verklebung.json bytegleich
+PASS Einfuegung.json bytegleich
+PASS 2 Ordnungen, 3 Ausgangszeilen, 4 Schur-Matrizen, 4 verschobene Lösungen, 55 Schnitte
+PASS SHA-256 17
+SHA-256 · X6_Autonomie_Schritt_5 19 Dateien
+SHA-256 · X6_Autonomie_Schritt_4 15 Dateien
+SHA-256 · X6_Autonomie_Schritt_3 28 Dateien
+SHA-256 · 15 Dateien geprüft
+SHA-256 · 28 Dateien geprüft
+Startdaten · 456 Zeilen ohne Modelldatei neu erstellt
+Gegenprobe · 8 Zertifikate mit direkten Kantenbilanzen bestätigt
+A · 456 Präparationen · 912 Paare aus Start und Ordnung ausgeschlossen
+B · 1070 stetige Familien geprüft
+PASS · Autonomie 3 · fünf Dateien bytegleich · Startregel ausgeschlossen · P3 HOLD
+PASS · 12 Zertifikate, 456 Startzeilen, 912 Kombinationen, beide Wurzeln
+PASS · Autonomie 4 · Start und drei Dateien bytegleich · P3 HOLD
+PASS · vier Zeitquader, 912 Pilotkombinationen, 76 Zweigtrennungen
+PASS · Existenz in zwei Würfeln mit freien Ausgangszeiten
+PASS · 76 negative F21-Intervalle, jeweils Länge 0,00002
+PASS · Autonomie 5 · fünf Dateien bytegleich · 37 488 Eckauswertungen · P3 HOLD
+PASS 22 + 3 F-Stellen in beiden Reihen, 100 Feldtests, 92 Lorentzsignaturen, 0 Kegeltreffer
+PASS Bernoulli-Mittel, 76 Eingabezeilen
+PASS einheitliche Schichtgewichte, 81920 Intervallboxen
+PASS vier Ergebnisdateien bytegleich. P3 HOLD.
+PASS · Datenprüfung ohne Lean · P3 HOLD
+PASS · Datenprüfung ohne Lean · P3 HOLD
+PASS · Datenprüfung ohne Lean · P3 HOLD
+PASS · Datenprüfung ohne Lean · P3 HOLD
+PASS · Datenprüfung ohne Lean · P3 HOLD
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib ohne .git, geprüftes Abhängigkeitsmanifest d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8
+PASS X6Strom/Kopplung.lean
+PASS X6Strom/Nebenast.lean
+PASS X6Strom/Schnitt.lean
+PASS X6Strom/Traeger.lean
+PASS X6Strom/Zahlen.lean
+PASS X6Strom.lean
+PASS Audit.lean 59 Sätze, verwendete Axiome Classical.choice, Quot.sound, propext
+PASS · Prüfung abgeschlossen · P3 HOLD
+</pre></details>
+<details><summary>Axiome aller 59 neuen Lean-Sätze</summary><pre>&#x27;X6Strom.Kopplung.common&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Kopplung.obstruction&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Kopplung.difference&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Kopplung.wrong_sign&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Kopplung.response&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Kopplung.order_test&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Kopplung.separation&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Kopplung.telescope&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Kopplung.set_weight&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Nebenast.difference&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Nebenast.kernel&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Nebenast.injective&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Schnitt.translate&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Schnitt.internal&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Schnitt.expansion&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Schnitt.variation&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Schnitt.central&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Schnitt.sum_nodes&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Schnitt.conservation&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Schnitt.complement&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Schnitt.point&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Schnitt.three&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Schnitt.with_seven&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Schnitt.corrected&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Schnitt.outside&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Schnitt.exterior_formula&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.required&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.reference&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.sixth&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.threshold&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.free_sum&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.free_chain&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.pair&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.shift&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.anchor&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.passive&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.no_passive&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.joint_shift&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.decomposition&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.minimum&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.inner_derivative&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.stationary&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.reduced_derivative&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.reaction&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.full_reaction&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.stored&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.energy_floor&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.generates&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.monotone&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.preload&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.bias&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.necessary_bias&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.indistinguishable&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.feasible&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.ordered&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.transfer&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Traeger.identify&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Strom.Zahlen.checks&#x27; does not depend on any axioms
+&#x27;X6Strom.Zahlen.references&#x27; does not depend on any axioms
+</pre></details>
+</section></main><footer>X6 Spectral Astrolabium · Modellprüfung v0.1 · <a href="#top">Zum Anfang ↑</a></footer>
+<script>const data={"25":{"B":-0.20103929505493914,"D":0.45089730405461365,"current":0.21296104381430522,"neutral":-0.00020207581233309767,"terms":[-0.15303505,3.40154929,0.44458061,-3.905845668531457,-0.00040415162466619534,0.0,0.00019392634181788305]},"26":{"B":-0.20175025337374858,"D":0.4508971988387159,"current":0.21366448747093048,"neutral":-0.0002148599409907666,"terms":[-0.15129794,3.39691264,0.46230185,-3.920941028621343,-0.0004297198819815332,0.0,-0.0002102889676058366]}};
+const el=id=>document.getElementById(id),fmt=(n,p=9)=>n.toFixed(p).replace('.',',').replace(/^-/,'−');
+let mode='current';
+const order=el('order'),range=el('current');
+function show(){
+ const a=data[order.value],target=a.current,threshold=-a.B;
+ const d= mode==='manual'?Number(range.value):mode==='threshold'?threshold:mode==='zero'?0:a[mode];
+ if(mode!=='manual') range.value=String(d);
+ const w=(a.B+d)/(8*a.D), diff=d-target;
+ el('d').textContent=fmt(d,12);
+ el('cut').textContent=fmt(target,12);
+ el('forced').textContent=fmt(w);
+ el('miss').textContent=fmt(diff);
+ el('mark').style.left=((threshold+0.005)/0.245*100)+'%';
+ el('point').style.left=((d+0.005)/0.245*100)+'%';
+ el('low').textContent='Nullgewicht bei δ = '+fmt(threshold);
+ el('split').textContent=mode==='current'?'Die Gegenbilanz trifft das archivierte Gewicht. Die drei lokalen Kraftgleichungen bleiben mit dem gemeinsamen linearen Gesetz unvereinbar.':w<=0?'Bei diesem Strom wäre das Gewicht bei 8 nicht positiv.': 'Das Gewicht bei 8 wäre positiv. Die Gegenbilanz verlangt bei dieser festen Vorgeschichte einen anderen Strom.';
+ el('model').textContent=mode==='neutral'?'Hier wird die ungespannte Zusatzkopplung am alten Abstand ausgewertet. Die neu gelöste Geschichte in Abschnitt 5 hat einen anderen Abstand.':mode==='current'?'Der Wert stammt aus den sieben Beiträgen der Gegenbilanz.':mode==='threshold'?'Der eingestellte Wert kompensiert den negativen Zähler gerade vollständig.':mode==='zero'?'Ohne zusätzliche Gegenreaktion folgt der Ausschluss aus der Vorstudie.':'Diese Einstellung ist eine hypothetische Änderung der sechsten Gleichung.';
+ for(const x of ['zero','neutral','threshold','current'])el('b'+x).setAttribute('aria-pressed',String(x===mode));
+ el('sum').textContent=['Anfang 0','Anfang 1','Anfang 2','Steller 3','Steller 7','Summe Z','Ende T'].map((k,i)=>k.padEnd(13,' ')+fmt(a.terms[i],12).padStart(18,' ')).join('\n')+'\n\nNettostrom δ '+fmt(target,12).padStart(18,' ');
+}
+order.onchange=show;
+range.oninput=()=>{mode='manual';show()};
+for(const x of ['zero','neutral','threshold','current'])el('b'+x).onclick=()=>{mode=x;show()};
+show();el('lab').hidden=false;
+</script></body></html>
