@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="de-CH"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Dynamischer Rand für Gewicht und Takt</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.57 system-ui,sans-serif}header{background:#102e40;color:white;border-top:6px solid #52c4a8}header>div,main,footer{max-width:860px;margin:auto;padding:clamp(20px,5vw,42px)}h1{font:500 clamp(2rem,6vw,3.15rem)/1.1 Georgia,serif;margin:.4em 0}h2{line-height:1.22;font-size:1.4rem;margin:0 0 .6em}small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}nav a{padding:.65em .85em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}nav a:hover,nav a:focus-visible{text-decoration:underline}section{padding-bottom:1em;margin-bottom:1.4em;border-bottom:1px solid #c9d8d5}section:last-child{margin-bottom:0}strong{font-weight:700}code{overflow-wrap:anywhere;font-size:.9em}footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #c58936;color:#623c11}
+</style></head>
+<body><header><div><small>X6 · CST-DUST / 15. DEZEMBER 2026</small>
+<h1>Wie gleicht ein Randfeld Gewicht und Takt zugleich aus?</h1>
+<p>An Ereignis 10 erfordern beide Gleichungen zusammen einen Impulsunterschied. Eine elastische Randwirkung mit Trägheit kann ihn auf beiden untersuchten Kausalordnungen liefern.</p>
+<nav aria-label="Bericht und Reproduktion"><a href="pruefung/X6_Randdynamik.html">Prüfbericht mit Regler öffnen</a><a href="X6_Randdynamik_Pruefpaket.zip" download>Prüfpaket · ZIP · 2,17 MB</a></nav>
+</div></header><main>
+<section><h2>Sieben Ausgangsgleichungen pro Ordnung</h2>
+<p>Das skalare Feld koppelt Uhrtakt und Gewicht. Bei einer Steifigkeit von 128 und einem Trägheitsparameter von 4 übertrifft das Gewicht bei 9 jenes bei 8 um 1,0852 % in N25 und um 1,0198 % in N26. Die Rechnung erfasst auch die Rückwirkung auf die Uhr bei 7.</p>
+<p><a href="pruefung/X6_Randdynamik.html#s3">Gemeinsame Variation</a> · <a href="pruefung/X6_Randdynamik.html#s4">Ausschluss der trägheitslosen Variante</a></p></section>
+<section><h2>Wo die Kalibrierung trägt</h2>
+<p>Verändern Sie im Bericht den Wert W am Ereignis 3. Im ganzen Intervall von 2035 bis 2061 bleiben die vier Stellerkräfte innerhalb der Grenze. Bei 2034 und 2062 überschreitet Steller 22 die Grenze.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Drei Randdaten werden je Ordnung getrennt bestimmt. Bei halbierter Steifigkeit und erneuter Kalibrierung kehrt sich die Reihenfolge der Gewichte um. Die Herleitung der Materialkonstanten und der Randdaten aus X6 bleibt offen.</p>
+<p><a href="pruefung/X6_Randdynamik.html#s5">Kalibrierung und Gegenproben</a> · <a href="pruefung/X6_Randdynamik.html#s6">Auslese aus 14 Uhren</a></p></section>
+<section><h2>Beweise und Reproduktion</h2>
+<p>Lean und Mathlib prüfen 69 neue Sätze. Der Lean-Kernel prüft alle 41 und 43 Gleichungsreste der beiden gerundeten Hauptlösungen. Die konkreten Einschliessungen werden in Python mit exakten Brüchen kontrolliert.</p>
+<p><a href="pruefung/Nachweis.md">Herleitung</a> · <a href="pruefung/X6Dynamik/">Lean-Quellen</a> · <a href="pruefung/Axiome.txt">Axiome</a> · <a href="pruefung/Prueflauf.txt">Prüflauf</a></p>
+<p><a href="pruefung/README.md">Anleitung</a> · <a href="SHA256SUMS">Prüfsummen</a></p>
+<p>SHA-256 des Prüfpakets<br><code>9ca6af674334251064e6da1719f69a69b37c7e1e7a225d8a036eeba3bf63a363</code></p></section>
+</main><footer><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse">Staubkollaps auf GitHub</a> · <a href="../p3_kausale_randmessung_v0_1/index.html">Vorstudie zur Randmessung</a></footer></body></html>

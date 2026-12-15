@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dynamischer Rand der X6-Kausalordnung</title>
+<style>
+:root{--ink:#152c3c;--teal:#006b68;--pale:#e9f3f1;--copper:#a44b22;--line:#d6dfdf;--paper:#fffefb}
+*{box-sizing:border-box}body{margin:0;background:#f0f3f3;color:var(--ink);font:17px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}header{background:#112f41;color:white;border-top:6px solid #4bc6af}main,header>div,footer{max-width:960px;margin:auto;padding:2.6rem clamp(1rem,5.6vw,4rem)}main{background:var(--paper)}header>div{padding-bottom:2.4rem}
+.eyebrow{letter-spacing:.125em;font-size:.77rem;font-weight:730;color:#85e2cc;text-transform:uppercase}
+h1,h2{font:normal 2.05rem/1.15 Georgia,"DejaVu Serif",serif;letter-spacing:-.024em;text-wrap:balance}h1{font-size:clamp(2.1rem,5.8vw,3.65rem);margin:.8rem 0 1.2rem}header p{max-width:43em;color:#e6eff4;font-size:1.1rem}
+h2{margin:0 0 1rem}h3{margin:1.8em 0 .6em;color:var(--teal);font-size:1.15rem;line-height:1.38}
+section{border-top:1px solid var(--line);padding:1.85rem 0 1.25rem}section p{max-width:76ch}p{margin:.75rem 0 1em}a{color:var(--teal);text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:3px solid #e49551}
+.re{font-size:.84rem;color:#425969}nav{display:flex;flex-wrap:wrap;gap:.44rem;padding:0 0 1.5rem}
+nav a{padding:.37rem .6rem;background:var(--pale);border-radius:5px;font-size:.86rem;text-decoration:none;font-weight:600}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:0 0 1.6rem}.tally div{border-left:3px solid #00847b;padding:.45rem 1rem;background:#f1f6f4;font-size:.87rem}.tally strong{font-size:1.3rem;display:block;color:var(--teal)}.tally div:last-child{border-color:#be6c37}.tally div:last-child strong{color:var(--copper)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#ecf4f3;border-left:3px solid #448783;padding:.9rem 1rem;color:#0a373e;font:1.04rem/1.66 "Cambria Math","DejaVu Serif",serif}
+.scroll{overflow-x:auto;padding:0 0 .6rem}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}
+tr:nth-child(even){background:#f0f5f3}td,th{border-bottom:1px solid var(--line);text-align:right;padding:.58em .67em;white-space:nowrap}th{background:#193d4e;color:white;font-weight:590}td:first-child,th:first-child{text-align:left}
+details{border:1px solid var(--line);padding:.5rem .9rem;margin:.8rem 0}summary{cursor:pointer;color:var(--teal);font-weight:650}details pre{font: .82rem/1.54 ui-monospace,monospace;max-height:32rem;overflow:auto}
+figure{padding:1rem;margin:1.4rem 0;background:#f2f5f4;border:1px solid var(--line)}svg{width:100%;height:auto;max-width:700px;display:block;margin:auto}figcaption{font-size:.93rem;margin-top:.55rem}li{margin:.45rem 0}
+footer{font-size:.86rem}strong{color:#0a5656}html{scroll-padding-top:14px}
+@media(max-width:600px){body{font-size:16px}.tally{grid-template-columns:1fr;gap:.3rem}.tally div{display:flex;align-items:baseline;gap:1rem}.tally strong{min-width:6rem;font-size:1.02rem}h2{font-size:1.64rem}pre{font-size:.94rem;padding:.6rem}figure{padding:.25rem}figcaption{padding:.3rem}main{padding-top:1.1rem}}
+@media print{body,main,header{background:white;color:black;font-size:10pt}header p,.eyebrow{color:#193d4e}header>div,main,footer{padding:8px}nav,.re,details{display:none}th{color:black;background:#e1e9e9}h2,h3{break-after:avoid}tr,figure,pre{break-inside:avoid}table{font-size:9pt}td,th{white-space:normal}pre{font-size:10pt}.scroll{overflow:visible}a{color:#152c3c}}
+
+.barline{display:grid;grid-template-columns:2.1rem 1fr 9rem;gap:.5rem;align-items:center;margin:.6rem 0;font-variant-numeric:tabular-nums}
+.barline>span:last-child{text-align:right}.track{height:14px;background:#385766;position:relative;border-radius:2px}
+.track:after{content:"";height:24px;position:absolute;top:-5px;left:89.285714%;width:2px;background:#fff}
+.fill{height:100%;border-radius:2px}#bars{padding:.8rem 0}#verdict{font-weight:bold}.controls button{flex:auto}
+#lab h2{font-size:clamp(1.55rem,3.3vw,2rem)}#lab #wv{color:#aaf3dc;font-weight:700}
+#details{overflow-wrap:anywhere}#lab .range{margin:1rem 0 .5rem}
+@media(max-width:540px){.barline{grid-template-columns:1.7rem 1fr 7rem;font-size:.83rem}.controls button{padding:0 .45rem}#lab{padding:1rem}.tally{grid-template-columns:1fr}}
+</style></head><body id="top">
+<header><div><div class="eyebrow">X6 · CST-DUST &nbsp; / &nbsp; 15. Dezember 2026</div>
+<h1>Wie ein Randfeld Gewicht und Takt zugleich ausgleicht</h1>
+<p>Am Ereignis 10 erzwingen beide Gleichungen zusammen einen Impulsunterschied. Ein elastisches Feld mit Trägheit kann ihn liefern. Für zwei Ereignisordnungen ist eine Lösung nachgewiesen, solange die Randdaten passend vorbereitet sind.</p>
+</div></header><main>
+<div class="tally"><div><strong>7 von 7</strong>Ausgangsgleichungen je Ordnung erfüllt</div><div><strong>41 + 43</strong>Gleichungsreste im Lean-Kernel geprüft</div><div><strong>3 Randdaten</strong>je Ordnung separat kalibriert</div></div>
+<nav aria-label="Kapitel">
+<a href="#s1">1 · Befund</a>
+<a href="#s2">2 · Wirkung</a>
+<a href="#s3">3 · Gleichungen</a>
+<a href="#s4">4 · Trägheit</a>
+<a href="#s5">5 · Kalibrierung</a>
+<a href="#s6">6 · Uhrentest</a>
+<a href="#s7">7 · Prüfung</a>
+<a href="#s8">8 · Ausblick</a>
+</nav>
+<aside id="lab" aria-label="Transfer bei festen Randdaten" hidden>
+<h2>Wie weit trägt die Kalibrierung?</h2>
+<p>Ändern Sie die Vorgabe W an Ereignis 3. Die drei Randdaten bleiben für jede Ordnung auf dem Stand bei W = 2048.</p>
+<div class="controls"><select id="order" aria-label="Ereignisordnung"><option value="25">N25 · 25 Ereignisse</option><option value="26">N26 · 26 Ereignisse</option></select></div>
+<div class="range"><label for="W">Vorgabe W &nbsp; <output id="wv"></output></label>
+<input id="W" type="range" min="2034" max="2062" step="1" value="2061"></div>
+<div class="controls"><button id="w2034">2034</button><button id="w2035">2035</button><button id="w2048">2048</button><button id="w2061">2061</button><button id="w2062">2062</button></div>
+<p id="details" class="minor"></p><hr>
+<p class="minor">Beträge der vier Stellerkräfte in Prozent der erlaubten Grenze. Der weisse Strich markiert 100 %. Die Balken zeigen die Obergrenzen.</p>
+<div id="bars"></div><div aria-live="polite"><div id="verdict"></div><div id="limit"></div></div>
+<details><summary>Warum werden Intervalle angezeigt?</summary>
+<p>Die Schranken berücksichtigen die Abweichung der Lösung vom linearen Verlauf und einen Fehler bis 10⁻¹² in jeder der drei Vorgaben. Die Anzeige rundet nach aussen auf Hundertstel Prozent. Sie wertet den geprüften Einschluss aus Abschnitt 7 aus. Die direkte Nachrechnung im Paket hat an den vier Randpunkten engere Grenzen.</p></details></aside>
+<noscript>Alle Ergebnisse sind im Text enthalten. Der Regler benötigt JavaScript.</noscript>
+<section id="s1"><h2>1 · Welche Frage jetzt beantwortet ist</h2>
+<p><strong>Ein skalares Randfeld kann in beiden untersuchten Ordnungen alle sieben offenen Ausgangsgleichungen gleichzeitig erfüllen.</strong> Wir lösen dabei auch die bisherigen inneren Gleichungen mit der Rückwirkung auf Uhr 7 und die vier neuen Feldgleichungen. Die Lösung liegt in beiden Fällen im Bereich positiver Gewichte ausserhalb der vorgegebenen Nullstellen, streng geordneter Zeiten und zulässiger Stellerkräfte. Bei Ereignis 10 lässt sich sogar beweisen, warum die trägheitslose Variante des gewählten Gesetzes scheitert.</p>
+<p>Die Rechnung beantwortet eine Existenzfrage. Wir führen ein elastisches Materialgesetz als neue Hypothese ein. Dieselben Materialkonstanten funktionieren bei N25 und N26. Drei Randdaten werden je Ordnung getrennt aus Stellerbedingungen bestimmt. Ein Vertauschen dieser Daten verletzt die Stellergrenze auf den gefundenen Lösungszweigen. Damit fehlt weiterhin eine eigenständige Herleitung der Präparation aus X6.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Neu berechnete Grösse bei W = 2048</th><th>N25</th><th>N26</th></tr>
+<tr><td>Zahl freier Variablen und Gleichungen</td><td>41</td><td>43</td></tr>
+<tr><td>w₈</td><td>0,0038722835</td><td>0,0038737983</td></tr>
+<tr><td>w₉</td><td>0,0039143039</td><td>0,0039133021</td></tr>
+<tr><td>w₁₀</td><td>0,0040677105</td><td>0,0040641859</td></tr>
+<tr><td>Mehrgewicht von 9 gegenüber 8</td><td>1,0852 %</td><td>1,0198 %</td></tr>
+<tr><td>Tauschsteigung der bisherigen Wirkung</td><td>+430,022076</td><td>+430,079123</td></tr>
+<tr><td>Tauschsteigung des Felds</td><td>−430,022076</td><td>−430,079123</td></tr>
+<tr><td>Impulsunterschied P₁₁−P₁₀</td><td>1,600354</td><td>1,599468</td></tr>
+</table></div>
+<p>Die früheren Referenzwerte für das Mehrgewicht betrugen 21,68 % und 24,78 %. Dort waren die sieben Ausgangsgleichungen offen. Die neue Lösung verändert die Geschichte erheblich. Sie erklärt die früheren Zahlen daher nicht nachträglich. Sämtliche Werte sind dimensionslose Modellgrössen. Eine Messung am physikalischen Staubball und die Identifikation mit Ruhemasse stehen aus.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s2"><h2>2 · Vom elastischen Ansatz zur Wirkung</h2>
+<p>In der markierten Kausalordnung bilden 7, 8, 9 und 10 eine unverzweigte Folge von Links. Der zweite Ausgang T = N−1 ist mit diesen vier Stellen kausal unvergleichbar. Die längste Kette von 0 bis T hat acht Links. Das Prüfprogramm kontrolliert dies aus beiden Ordnungen. Wir koppeln die Zweige über ihre gemeinsame Vorgeschichte. Ein direkter Kraftterm zwischen 10 und T würde eine zusätzliche Verbindung erfordern.</p>
+<p>Für jede Stelle i = 8, 9, 10 beschreibt qᵢ eine dimensionslose Deformation. Die Zeiteinheit ist t₁−t₀ = 1 und das Vergleichsgewicht ist s = w₇ ≈ 0,003931808594. Beide sind bei der Variation der freien Variablen fest. Die Uhr liefert die relative Änderung des Linktaktes e, das Gewicht die relative Abweichung r. Die beiden Angaben dürfen voneinander abweichen.</p>
+<pre>eᵢ = tᵢ−tᵢ₋₁−1                 rᵢ = wᵢ/s−1
+Eᵢ = κ/2 [(qᵢ−eᵢ)² + (qᵢ−rᵢ)²]
+Kᵢ = κm/2 (qᵢ−qᵢ₋₁)²          Lᵢ = Kᵢ−Eᵢ</pre>
+<p><strong>Physikalische Annahmen.</strong> Im entspannten Zustand stimmen die drei Abweichungen überein. Für zwei unabhängige elastische Beiträge mit Minimum bei null verschwinden die linearen Terme ihrer Taylorentwicklung. Die ersten nichttrivialen Terme sind bei positiver zweiter Ableitung quadratisch. Wir setzen gleiche Steifigkeit κ an, vernachlässigen eine Kreuzkopplung und verwenden diese quadratische Form im Modell exakt. Eine positive Trägheit mit Änderung pro Link liefert Kᵢ. Der Entwicklungsschritt ist hier der Linkindex. Die Ersetzung durch eine variable Eigenzeit im Nenner ergäbe zusätzliche Zeitkräfte. Der Ansatz leitet sich aus diesen Annahmen ab. Die bisherige X6-Wirkung allein bestimmt sie nicht.</p>
+<p>Am Nebenast gibt es eine einzige zusammengefasste Stufe. Sie sieht den mittleren Takt entlang der Höhe acht. Das vorgegebene Endgewicht w_T = 2⁻²⁰ ist sein eigener Bezug. Dort gilt e_T = (t_T−t₀)/8−1 und r_T = 0. Wir übernehmen das gleiche Glied mit q_T und dem vorbereiteten Wert c als Vorgänger. Das ist eine zusätzliche Modellwahl für diesen Ast. Es gibt insgesamt einen Feldtyp mit vier freien Werten. Nur auf der Dreierkette lässt sich seine Fortpflanzung über mehrere Stufen prüfen.</p>
+<pre>q₇ = a                         P₁₁ = κm b
+S_R = L₈ + L₉ + L₁₀ − κm b q₁₀ + L_T
+S = I − V + S_R</pre>
+<p>a legt den Eingangswert fest. Der lineare Endterm verrichtet die Arbeit einer vorgegebenen Impulsbelastung. b bezeichnet die zugehörige Endsteigung. Der Index 11 an P₁₁ ist ein formaler Ausgang der Kette und hat keine Verbindung zum früheren X6-Ereignis 11. a, b und c bleiben bei der Variation fest. Die Hauptrechnung verwendet κ = 128 und m = 4. Die Wahl erfolgte explorativ. Als Gegenprobe untersuchen wir κ = 64.</p>
+<h3>Übernommene Volumenwirkung und Steller</h3>
+<p>Die Kopplung Cᵢⱼ folgt für i ≺ j aus der Zahl der strikt dazwischenliegenden Ereignisse mit den Werten 1, −9, 16, −8 und ab vier mit null. Die sechs Korrekturen aus #533 bleiben erhalten. Auf (15,16), (16,18), (17,18) und (18,7) werden je 10⁻¹¹ abgezogen, auf (22,7) wird 89/8 abgezogen und auf (22,21) wird 19969/256 addiert. Ihre mikroskopische Herkunft bleibt offen. Bei fester Ordnung hat der rein geometrische Anteil keine Variation in t oder w.</p>
+<pre>Fⱼ = 19 + Σᵢ Cᵢⱼ (tⱼ−tᵢ)²
+I = −½ Σⱼ wⱼ Fⱼ               Aⱼ = ∂I/∂wⱼ = −Fⱼ/2
+Jᵢ = ∂(I−V)/∂tᵢ</pre>
+<p>J enthält hier bereits die bisherigen Stellerkräfte. Die Rechnung verwendet die Reihe H mit Index 32, t₀ = 0, t₁ = 1, t₂ = 2+32/K und K = 2²¹. Die Gewichte von 0 bis 3 sind 1/8. Auf Z = {15,17,20,22} sind sie null. Mit den archivierten Sollzeiten τ, zᵢ = tᵢ−τᵢ und u = Σᵢ∈Z zᵢ/5 gilt</p>
+<pre>V = K/2 [(t₃−19/6)² + (t₇−7)² + u² + Σᵢ∈Z (zᵢ−u)²]
+    − (W−2048)(t₃−19/6)
+pᵢ = K(zᵢ−u)                  |pᵢ| ≤ 10⁻⁷</pre>
+<p>W beeinflusst die Kraft an 3. Alle drei Anfangszeiten bleiben vorgegeben. Ihre Reaktionen dürfen sich ändern. Die Gleichung bei 7 erhält die Rückwirkung des ersten Randglieds. Auch die bisher frei gewählten Ausgangszeiten und Gewichte werden neu bestimmt. Der Nebenast hat nur eine freie Zeit und einen freien Feldwert. Sein Gewicht bleibt wie bisher vorgegeben.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s3"><h2>3 · Drei Gleichungen aus derselben Variation</h2>
+<p>Die Ableitung eines einzigen Glieds hat drei Beiträge. Pᵢ ist der Impuls des Felds. fᵢ und gᵢ sind seine Kopplungskräfte an Takt und Gewicht.</p>
+<pre>Pᵢ = κm(qᵢ−qᵢ₋₁)     fᵢ = κ(qᵢ−eᵢ)     gᵢ = κ(qᵢ−rᵢ)
+δLᵢ = Pᵢ(δqᵢ−δqᵢ₋₁) − fᵢ(δqᵢ−δeᵢ) − gᵢ(δqᵢ−δrᵢ)</pre>
+<p>Nach Summation und Gruppierung nach unabhängigen Variationen folgen für i = 8, 9, 10 die Gleichungen</p>
+<pre>Zeit       Jᵢ + fᵢ − fᵢ₊₁ = 0       mit f₁₁ = 0
+Gewicht    Aᵢ + gᵢ/s = 0
+Feld       Pᵢ − Pᵢ₊₁ = fᵢ + gᵢ
+Eingang    J₇ − f₈ = 0</pre>
+<p>Insbesondere ist f₈ = −(J₈+J₉+J₁₀). Ohne die Änderung bei 7 bliebe eine Kraft von rund 0,2214 unberücksichtigt. Die gesamte Tauschsteigung für w₈ → w₈+λ und w₉ → w₉−λ verschwindet, weil beide Einzelgleichungen gelten. Die Kompensation wird am stationären Zustand erreicht. Eine Identität über ein frei gewähltes Tauschintervall, wie sie der Satz aus #535 untersucht, ist damit nicht vorausgesetzt.</p>
+<pre>J_T + f_T/8 = 0                κm(q_T−c) = f_T + g_T
+m = 4  ⇒  q_T = e_T−8J_T/κ,   κ(3e_T−4c) = 16J_T</pre>
+<p>An 0 tritt die entgegengesetzte Reaktion −f_T/8 auf. Der Nebenast erhält keine Kopplung an eine spätere Zeit der Hauptkette. Seine zwei Gleichungen bestimmen bei festen Vorgängerzeiten und den geprüften Koeffizienten die beiden Endwerte eindeutig.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Hauptrechnung</th><th>N25</th><th>N26</th></tr>
+<tr><td>t₈, t₉, t₁₀</td><td>7,982108 · 8,985612 · 10,015144</td><td>7,982492 · 8,985739 · 10,014373</td></tr>
+<tr><td>t_T</td><td>10,910515</td><td>8,389573</td></tr>
+<tr><td>q₈, q₉, q₁₀</td><td>−0,019622 · 0,004274 · 0,025797</td><td>−0,019238 · 0,004020 · 0,024903</td></tr>
+<tr><td>q_T</td><td>0,363802</td><td>0,048710</td></tr>
+<tr><td>J₇ = f₈</td><td>−0,221442</td><td>−0,221372</td></tr>
+<tr><td>J₈, J₉, J₁₀</td><td>0,320031 · −0,576628 · 0,478040</td><td>0,320340 · −0,576505 · 0,477537</td></tr>
+<tr><td>J_T</td><td>0,000192316</td><td>−0,000208169</td></tr>
+<tr><td>A₈, A₉, A₁₀</td><td>145,929956 · −284,092120 · 285,444730</td><td>145,968640 · −284,110483 · 285,347243</td></tr>
+<tr><td>Reaktionen an 0, 1, 2 einschliesslich Rand</td><td>0,047223 · 3,109766 · 0,497651</td><td>0,061557 · 3,088529 · 0,504856</td></tr>
+</table></div>
+<h3>In welchem Sinn ist das Feld dynamisch?</h3>
+<p>Für m &gt; 0 bestimmt das innere Glied den nächsten Wert aus zwei aufeinanderfolgenden Feldwerten und der gegenwärtigen Anregung.</p>
+<pre>qᵢ₊₁ = 2qᵢ−qᵢ₋₁ + (eᵢ+rᵢ−2qᵢ)/m</pre>
+<p>Für die Differenz zweier Bahnen bei identisch vorgegebenen e und r bleibt E(x,y) = m(y−x)²+2xy erhalten. Es gilt mE = [my−(m−1)x]²+(2m−1)x². Für m &gt; 1/2 sind solche Abweichungen gleichmässig beschränkt. Bei 0 &lt; m ≤ 1/2 gibt es eine freie Lösung mit mindestens linearem Wachstum. Diese Aussage betrifft vorgegebene Anregungen. In der gekoppelten Rechnung sind die Zeiten und Gewichte selbst unbekannt. Sie ist eine stationäre Randwertaufgabe. Die Stabilität ihrer vollständigen zeitlichen Entwicklung bleibt offen.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s4"><h2>4 · Warum Trägheit in diesem Modell nötig ist</h2>
+<p>Bei 10 endet die Kette. Für dⱼ = t₁₀−tⱼ und H = {14,18,19,22} liefern die tatsächlichen Kopplungen der Spalte 10</p>
+<pre>G₁₀ = d₉ − 9d₈ + 16d₇ − 8 Σⱼ∈H dⱼ
+F₁₀ = 19 + d₉² − 9d₈² + 16d₇² − 8 Σⱼ∈H dⱼ².</pre>
+<p>Es genügen die kausale Reihenfolge und t₇−t₁₉ ≥ 8/5. Drei der vier Abstände in der Summe sind mindestens d₇ und der vierte mindestens d₇+8/5. Mit 0 &lt; d₉ &lt; d₈ &lt; d₇ folgt G₁₀ &lt; −12,8 und F₁₀ &lt; −1,48. Deshalb haben die beiden alten Reaktionen dasselbe positive Vorzeichen.</p>
+<pre>J₁₀ = −w₁₀ G₁₀ &gt; 12,8 w₁₀     A₁₀ = −F₁₀/2 &gt; 0,74
+P₁₁−P₁₀ = J₁₀ + s A₁₀ &gt; 12,8 w₁₀ + 0,74 s &gt; 0</pre>
+<p>Für m = 0 verschwinden beide Impulse bei beliebigen endlichen a, b und c. In der letzten Feldgleichung müssten die beiden negativen Kräfte dann zusammen null ergeben. Das ist unmöglich. Selbst wenn man bei gleichen Impulsen einen gemeinsamen absoluten Restfehler ε in den drei Endgleichungen zulässt, muss ε grösser als (12,8 w₁₀ + 0,74 s)/(2+s) sein.</p>
+<p>Der Ausschluss setzt die angegebene Kraftbilanz und die Orientierung der beiden Kopplungen voraus. Andere statische Potentiale oder ein vom Trägheitsparameter unabhängiger äusserer Endimpuls fallen ausserhalb dieses Satzes.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s5"><h2>5 · Was die Kalibrierung leistet</h2>
+<p>Die ersten Versuche mit a = b = c = 0 lösen die Gleichungen lokal, verletzen jedoch die Stellergrenze. Wir behandeln die drei Randdaten daher als unbekannte Präparation. Bei W = 2048 verlangen wir zusätzlich p₁₅ = p₂₂ = p₁₇+p₂₀ = 0. Wegen des Stellergesetzes fixiert dies t₁₅, t₂₂ und die Summe t₁₇+t₂₀. Alle vier Stellerzeilen bleiben Teil der Rechnung. Die verbleibende Differenz der Stellerkräfte wird gelöst. Diese drei Bedingungen sind eine bewusste Wahl. Sie setzen weder die Zielgewichte noch die alten Restkräfte an 8, 9 und 10 als Eingaben ein.</p>
+<p>Wir runden das Ergebnis auf elf Nachkommastellen. Mit diesen drei jetzt festen Zahlen lösen wir sämtliche Gleichungen erneut, einschliesslich aller Stellerzeiten. Es gibt keine Nachführung der Randdaten im Transfer mit verändertem W.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Präparation und Prüfung</th><th>N25</th><th>N26</th></tr>
+<tr><td>a</td><td>−0,04196517983</td><td>−0,04094261177</td></tr>
+<tr><td>b</td><td>0,02464789002</td><td>0,02400695882</td></tr>
+<tr><td>c</td><td>0,27285477547</td><td>0,03652893343</td></tr>
+<tr><td>Grösster Betrag von pᵢ bei W = 2048</td><td>1,58 · 10⁻¹²</td><td>2,58 · 10⁻¹²</td></tr>
+<tr><td>Obergrenze für 2035 bis 2061</td><td>9,791 · 10⁻⁸</td><td>9,789 · 10⁻⁸</td></tr>
+<tr><td>Untergrenze für den Betrag von p₂₂ bei 2034 und 2062</td><td>1,0471 · 10⁻⁷</td><td>1,0468 · 10⁻⁷</td></tr>
+<tr><td>Grösster Betrag von pᵢ bei drei Nullen</td><td>0,01167</td><td>0,01121</td></tr>
+<tr><td>Grösster Betrag von pᵢ bei vertauschten Daten</td><td>0,00164</td><td>0,00524</td></tr>
+</table></div>
+<p><strong>Stetiger Transfer.</strong> Für jedes reelle W zwischen 2034 und 2062 existiert in einer schmalen Umgebung der berechneten Lösungskurve genau eine stationäre Lösung. Das gilt auch, wenn sich a, b und c unabhängig um bis zu 10⁻¹² von den gerundeten Werten unterscheiden. Auf dem gesamten Intervall beträgt der kleinste kausale Zeitabstand mehr als 0,09279. Alle variablen Gewichte liegen zwischen 0 und 1. Die Grenze für die vier Stellerkräfte ist auf [2035, 2061] garantiert. Die zwei benachbarten ganzzahligen Werte verletzen sie jeweils auf diesem Zweig. Die genauen reellen Übergangspunkte und andere Lösungszweige bleiben offen.</p>
+<p><strong>Abhängigkeit vom Materialgesetz.</strong> Mit κ = 64, m = 4 und erneut aus den drei Stellerbedingungen bestimmten Randdaten erhält man ebenfalls zulässige Zustände. Der Kontrast (w₈−w₉)/(w₈+w₉) wechselt von −0,005397 auf +0,019654 bei N25 und von −0,005073 auf +0,020007 bei N26. Schon das Vorzeichen ist also durch die bisherigen Bedingungen allein unbestimmt. Die Gegenprobe ändert gleichzeitig die Steifigkeit und die Präparation. Sie isoliert keinen partiellen Effekt von κ.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s6"><h2>6 · Eine überprüfbare Folgerung für die Uhren</h2>
+<p>Wenn beide Gleichungen gelten, lassen sich die Gewichte und das Feld aus Zeitdaten zurückrechnen. Bei einem Schnitt vor i heben sich die inneren Kräfte des Kettenrests i bis 10 auf. An diesem Rest gibt es keine ausgehenden Kopplungen zu anderen Stellen. Für i ≤ j ≤ 10 gilt daher mit einer Summe über alle Vorgänger ausser den schon im Kettenrest liegenden</p>
+<pre>Dᵢⱼ = Σ_{l ≺ j, l ∉ {i,…,j−1}} C_lj (tⱼ−t_l)
+fᵢ = −Σ_{h=i}¹⁰ J_h = Σ_{j=i}¹⁰ Dᵢⱼ wⱼ.</pre>
+<p>Die Differenz der beiden Kopplungskräfte eliminiert qᵢ. Damit folgen drei Gleichungen, die sich in der Reihenfolge 10, 9, 8 lösen lassen.</p>
+<pre>(κ/s − Dᵢᵢ) wᵢ = κ(tᵢ−tᵢ₋₁) + s Aᵢ + Σ_{j&gt;i}¹⁰ Dᵢⱼ wⱼ
+qᵢ = wᵢ/s − 1 − s Aᵢ/κ
+m = [2q₉ − e₉ − r₉] / [2q₉ − q₈ − q₁₀]</pre>
+<p>Die mittlere Feldgleichung benötigt weder die Eingangsdeformation noch den Endimpuls. Ist ihr Nenner null, muss auch der Zähler verschwinden und diese Gleichung identifiziert m nicht. In beiden Hauptfällen sind die drei Diagonalen grösser als 30 000 und der letzte Nenner ist grösser als 0,00237.</p>
+<p><strong>Test ohne Eingabe von m.</strong> Verwendet werden nur die 14 Uhren an 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20 und 22 sowie die Kopplungen, κ und s. Eine gemeinsame Verschiebung der Uhren hat keinen Einfluss. Bei einem unabhängigen absoluten Fehler von höchstens 10⁻⁸ pro Uhr liegen die folgenden konservativen Schranken für die zwei Hauptfälle vor.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Ergebnis der Intervallrechnung</th><th>Gemeinsame Grenze</th></tr>
+<tr><td>Absoluter Fehler je rekonstruiertem Gewicht</td><td>&lt; 8,05 · 10⁻¹¹</td></tr>
+<tr><td>Absoluter Fehler je Feldwert der Dreierkette</td><td>&lt; 2,07 · 10⁻⁸</td></tr>
+<tr><td>Absoluter Fehler des Kontrasts</td><td>&lt; 2,08 · 10⁻⁸</td></tr>
+<tr><td>Rekonstruierter Trägheitsparameter</td><td>3,999827 bis 4,000173</td></tr>
+</table></div>
+<p>Die Zeiten stammen aus Lösungen des neuen Modells. Dies ist eine interne Konsistenzprüfung und liefert einen Test für künftige unabhängige Uhrdaten. Er setzt bekannte Steifigkeit und Gewichtsnormalisierung voraus. Er benötigt die Zeit bei 10 und ist damit eine rückblickende Auswertung.</p>
+<h3>Was sich an der früheren Messung ändert</h3>
+<p>Das geometrische Schichtgesetz aus #535 ergibt weiterhin exakt A₈−A₉. Auch der Leser bei 8 mit fünf früheren Gewichten rekonstruiert den Kontrast, weil die Zeilen 11, 12 und 13 unverändert bleiben. Der alte Leser bei 7 müsste die zusätzliche Kraft f₈ kennen. Für die aktive Vierpunktmessung aus #534 liefert das neue Potential bei festgehaltenem q auf jedem der zwei Links einen Beitrag +κ. Die gemischte Differenz geteilt durch 4h² misst daher wᵢ+κ. Vor der Bestimmung der Widerstandslänge ist κ abzuziehen. Bei N25 ergäbe die unkorrigierte Messung einen Kontrast von nur etwa −1,64 · 10⁻⁷ anstelle von −0,005397. Bei einem während der Messung mitbewegten Feld wäre die Antwort neu herzuleiten.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s7"><h2>7 · Wie die Lösungen abgesichert sind</h2>
+<p>Die unbekannten inneren Zeiten sind 3, 7, die vier Stellerzeiten und die Zeiten an 4, 5, 6, 11, 12, 13, 14, 16, 18, 19, 21, 23 sowie zusätzlich 24 bei N26. Zu dieser letzten Liste kommen die zugehörigen Gewichte hinzu. Damit ergeben sich 30 beziehungsweise 32 innere Unbekannte. Die vier Ausgangszeiten, drei neuen freien Gewichte und vier Feldwerte ergänzen sie zu 41 beziehungsweise 43. Bei der Kalibrierung treten a, b und c an die Stelle der drei festgehaltenen Zeitkombinationen. Die Jacobi-Matrix ist dann im Allgemeinen unsymmetrisch.</p>
+<p><strong>Punktweise Kontrolle.</strong> Python schlägt mit gerundeten Newton-Schritten einen Mittelpunkt x und eine Näherungsinverse M vor. Alle abschliessenden Ungleichungen werden mit exakten Brüchen geprüft. Für das Gleichungssystem G, die Jacobi-Matrix H, die Maximumsnorm und den Radius ρ = 10⁻⁴⁰ sind dies</p>
+<pre>q = ‖1−M H(x)‖ + ‖M‖ L ρ &lt; 10⁻¹⁸
+‖M G(x)‖ + qρ &lt; ρ.</pre>
+<p>Die quadratischen Randglieder haben konstante zweite Ableitungen. Die Lipschitzgrenze L der Jacobi-Matrix folgt aus dem kubischen Volumenterm. Pro betroffener Zeile und Kante genügt 4 mal der Betrag des Kopplungskoeffizienten. Es ergeben sich 40481/64 und 40737/64. Auch bei der inversen Kalibrierung vergrössert die Ersetzung δt₂₀ = −δt₁₇ die Maximumsnorm nicht. Die übrigen neuen Spalten sind konstant. Zentrale Differenzen prüfen alle Koordinaten der Wirkung, des Gradienten und die Spalten des inversen Problems. Die Reihenfolge und die Vorzeichen werden mit dem Einschlussradius kontrolliert.</p>
+<p><strong>Stetige Kontrolle.</strong> Für die gerundete feste Präparation und λ = (W−2048)/14 verwenden wir Mittelpunkte x+λv, wobei v das −14-Fache der Spalte von M zur Gleichung an 3 ist. Die Röhre hat Radius 10⁻⁹. H ist affin und M G entlang der Geraden höchstens quadratisch in λ. Die Auswertungen bei −1, 0 und 1 bestimmen alle Koeffizienten. Die Summe ihrer Beträge begrenzt jede Komponente des Schritts. Hinzu kommt der lineare Einfluss der drei Präparationsfehler. Für jede Zeile i wird die Summe der Absolutwerte des Defekts am Zentrum zur entsprechenden Summe der linearen Änderung entlang v und zum Beitrag ‖Mᵢ‖₁ L · 10⁻⁹ addiert.</p>
+<p>In beiden Fällen ist die Kontraktionszahl kleiner als 0,036 und der Schritt kleiner als 5,14 · 10⁻¹⁰. Damit bildet die Iteration die Röhre bei festem λ in sich ab. Ein weiterer komponentenweiser Einschluss am Fixpunkt begrenzt den Fehler an jeder Stellerzeit. Für pᵢ wird der zugehörige Fehler plus ein Fünftel der Summe der vier Fehler mit K multipliziert. An den vier Werten 2034, 2035, 2061, 2062 wird die Lösung zusätzlich in einem engen Einzelwürfel vom alten Referenzzustand aus neu bestimmt und der Röhre zugeordnet. Insgesamt sind 18 lokale Lösungen eingeschlossen. Acht davon verletzen die Stellergrenze und sind als Gegenproben gekennzeichnet.</p>
+<p><strong>Lean und Mathlib.</strong> Lean 4.24.0 prüft 69 neue Sätze in acht Modulen. Glied und Kette behandeln die erste Variation. Seite prüft den zweiten Ausgang und die Mischantwort. Impuls untersucht die Rekursion. Ende liefert den Ausschluss bei 10. Auslese beweist die Rückwärtsformeln. Einschluss beweist das allgemeine lokale Existenz- und Eindeutigkeitskriterium mit dem Banachschen Fixpunktsatz. Zertifikat summiert im Lean-Kernel für zwei gerundete Zeugen alle 41 und 43 Gleichungsreste in ganzzahliger Skalierung erneut. Jeder absolute Rest ist kleiner als 10⁻³⁰. Diese beiden Rechnungen kommen ohne Axiome aus.</p>
+<p>Die konkrete Übertragung aus den Archiven, die Matrixabschätzungen und die Fehlerintervalle erfolgen separat in Python. Die allgemeine Schlussregel und die gerundeten Residuen sind formal geprüft. Die vollständige numerische Beweiskette ist damit noch keine durchgehende Lean-Formalisierung. Eine stationäre Lösung liefert auch keinen Nachweis eines Wirkungsminimums.</p>
+<p class="re"><a href="#top">Zum Anfang ↑</a></p></section>
+<section id="s8"><h2>8 · Konsequenz für die weitere Forschung</h2>
+<p><strong>P3 bleibt auf HOLD.</strong> Nachgewiesen ist ein möglicher dynamischer Ausgleich auf zwei endlichen, markierten Ordnungen. Die Randdaten hängen von der betrachteten Ordnung ab. Die Ausgangsbelastung b und die zusammengefasste Stufe bei T stammen aus dem Modellansatz. Die Gleichsetzung dieses Randes mit der räumlichen Staubballoberfläche, eine globale Raumzeitmetrik und ein Grenzübergang sind offen.</p>
+<p>Der nächste aussagekräftige Test wäre eine Vorschrift für a, b und c allein aus zugänglichen früheren Daten, mit unabhängig festgelegter Steifigkeit. Die Vorschrift müsste vor der Auswertung der neuen Geschichte feststehen. Entscheidend sind die Vorhersage des Gewichtsvorzeichens, die Schranke an den vier Stellern und die Übereinstimmung der aus Uhren bestimmten Trägheit. Ein direktes Übertragen der drei Zahlen auf die andere Ordnung scheitert bereits in dieser Studie.</p>
+<ul><li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/527">Autonomie 5 und zulässige Stellerkräfte, #527</a></li><li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/533">Endliche Randwirkung und X6-Variation, #533</a></li><li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/534">Uhrenkontrast und Widerstandsmetrik, #534</a></li><li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/8d8df8edcf9b0b9aba93345da6bcf0f04e617166/research/rax_cqg/dust_collapse/p3_kausale_randmessung_v0_1">Kausale Randmessung, eingefrorener Eingabestand #535</a></li></ul>
+<details><summary>Vollständiger Prüflauf</summary><pre>PASS SHA-256 30 Dateien
+PASS Befund.json bytegleich
+PASS Zustaende.json bytegleich
+PASS 18 lokale Einschliessungen, darunter 8 verworfene Kontrollen
+PASS alle Ableitungen, 2 stetige Transferintervalle, 14 Uhren und Rekonstruktion der Trägheit
+PASS Quellvergleich der 41 + 43 Gleichungsreste
+PASS SHA-256 34 Dateien
+PASS 24 neue Lösungen, 24 veränderte Präparationen, 6 Kontrollen, ein unzulässiger Zusatzversuch
+PASS Messpakete.json bytegleich
+PASS Ergebnis.json bytegleich
+PASS Neu.json bytegleich
+PASS Transferdaten.json bytegleich
+PASS 97 verschiedene Messpakete, 88 Zeitvergleiche, ganzzahlige Zertifikate und Fehlerschranken
+PASS SHA-256 34 Dateien
+PASS Ordnungen, Zeilen, Spalten und ganzzahlige Zeitdaten aus beiden Referenzen
+PASS Referenzen.json bytegleich
+PASS Stationaer.json bytegleich
+PASS Messdaten.json bytegleich
+PASS Tausch.json bytegleich
+PASS 54 Lösungswürfel, 47 zulässige Paare, 7 verworfen, beide Rekonstruktionen und Impulskontrolle
+PASS SHA-256 29 Dateien
+PASS Ausgang.json bytegleich
+PASS Randantwort.json bytegleich
+PASS Verklebung.json bytegleich
+PASS Einfuegung.json bytegleich
+PASS 2 Ordnungen, 3 Ausgangszeilen, 4 Schur-Matrizen, 4 verschobene Lösungen, 55 Schnitte
+PASS SHA-256 17
+SHA-256 · X6_Autonomie_Schritt_5 19 Dateien
+SHA-256 · X6_Autonomie_Schritt_4 15 Dateien
+SHA-256 · X6_Autonomie_Schritt_3 28 Dateien
+SHA-256 · 15 Dateien geprüft
+SHA-256 · 28 Dateien geprüft
+Startdaten · 456 Zeilen ohne Modelldatei neu erstellt
+Gegenprobe · 8 Zertifikate mit direkten Kantenbilanzen bestätigt
+A · 456 Präparationen · 912 Paare aus Start und Ordnung ausgeschlossen
+B · 1070 stetige Familien geprüft
+PASS · Autonomie 3 · fünf Dateien bytegleich · Startregel ausgeschlossen · P3 HOLD
+PASS · 12 Zertifikate, 456 Startzeilen, 912 Kombinationen, beide Wurzeln
+PASS · Autonomie 4 · Start und drei Dateien bytegleich · P3 HOLD
+PASS · vier Zeitquader, 912 Pilotkombinationen, 76 Zweigtrennungen
+PASS · Existenz in zwei Würfeln mit freien Ausgangszeiten
+PASS · 76 negative F21-Intervalle, jeweils Länge 0,00002
+PASS · Autonomie 5 · fünf Dateien bytegleich · 37 488 Eckauswertungen · P3 HOLD
+PASS 22 + 3 F-Stellen in beiden Reihen, 100 Feldtests, 92 Lorentzsignaturen, 0 Kegeltreffer
+PASS Bernoulli-Mittel, 76 Eingabezeilen
+PASS einheitliche Schichtgewichte, 81920 Intervallboxen
+PASS vier Ergebnisdateien bytegleich. P3 HOLD.
+PASS · Datenprüfung ohne Lean · P3 HOLD
+PASS · Datenprüfung ohne Lean · P3 HOLD
+PASS · Datenprüfung ohne Lean · P3 HOLD
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib ohne .git, geprüftes Abhängigkeitsmanifest d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8
+PASS X6Dynamik/Einschluss.lean
+PASS X6Dynamik/Glied.lean
+PASS X6Dynamik/Impuls.lean
+PASS X6Dynamik/Zertifikat.lean
+PASS X6Rand/Variation.lean
+PASS X6Dynamik/Kette.lean
+PASS X6Dynamik/Seite.lean
+PASS X6Dynamik/Auslese.lean
+PASS X6Dynamik/Ende.lean
+PASS X6Dynamik.lean
+PASS Audit.lean 69 Sätze, verwendete Axiome Classical.choice, Quot.sound, propext
+PASS · Prüfung abgeschlossen · P3 HOLD
+</pre></details>
+<details><summary>Axiome aller 69 neuen Lean-Sätze</summary><pre>&#x27;X6Dynamik.Auslese.translation&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Auslese.eliminate&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Auslese.triangular&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Auslese.field_value&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Auslese.reconstruct&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Auslese.middle&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Auslese.identify&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Auslese.degenerate&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Einschluss.distance&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Einschluss.fixed_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Einschluss.invariant&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Einschluss.error_bound&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Einschluss.convergence&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Einschluss.unique_zero&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Einschluss.differential&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Einschluss.lipschitz&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Einschluss.uniform_defect&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Einschluss.injective_of_defect&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Einschluss.certificate&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Ende.linear_bound&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Ende.quadratic_bound&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Ende.column_bounds&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Ende.reactions&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Ende.forces&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Ende.jump&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Ende.magnitude&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Ende.terminal&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Ende.required&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Ende.static_impossible&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Ende.no_stationarity&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Ende.residual_floor&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Ende.free_end&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Glied.variation&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Glied.balance&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Glied.stationary&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Glied.finite_step&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Glied.second_difference&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Glied.shift&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Impuls.inner_derivative&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Impuls.stationary_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Impuls.algebraic&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Impuls.solve&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Impuls.evolution&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Impuls.causal&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Impuls.initial_value&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Impuls.difference&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Impuls.wronski&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Impuls.balance&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Impuls.conserved&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Impuls.square&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Impuls.positive&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Impuls.sharp&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Impuls.amplitude&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Impuls.unstable&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Kette.regroup&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Kette.link_variation&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Kette.variation&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Kette.stationary_iff&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Kette.telescope&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Kette.weights&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Kette.entrance&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Seite.same_step&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Seite.variation&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Seite.simultaneous&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Seite.eliminate&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Seite.time&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Seite.pulse&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;X6Dynamik.Zertifikat.residual25&#x27; does not depend on any axioms
+&#x27;X6Dynamik.Zertifikat.residual26&#x27; does not depend on any axioms
+</pre></details>
+</section></main><footer>X6 Spectral Astrolabium · Modellprüfung v0.1 · <a href="#top">Zum Anfang ↑</a></footer>
+<script>const rows={"25":{"prep":["-0.04196517983","0.02464789002","0.27285477547"],"tube":{"accepted":[2035,2061],"contraction":"0.034643578918558743891204","domain":[2034,2062],"error":"0.000000000513790457528289","p22_abs_min_out":"0.00000010471001887027845","p_abs_max_safe":"0.000000097903128896809755","p_center":["0.00000000000053535612881354","0.00000000000050912300162946","0.00000000000052886962073882","-0.00000000000157878884642239"],"p_error":["0.000000000479985465771260","0.000000000314870412955947","0.000000000314870412955946","0.000000000347071553439379"],"p_slope":["0.00000000128847395631309963","0.00000000372066145517827972","0.00000000372066145517548599","-0.00000000750419065804030413"],"preparation_error":"1/1000000000000","radius":"1/1000000000","step":"0.000000000513518758434441","time_min":"0.092797949878331659","weight_min":"0.000000214224770541"}},"26":{"prep":["-0.04094261177","0.02400695882","0.03652893343"],"tube":{"accepted":[2035,2061],"contraction":"0.035142973658314179239620","domain":[2034,2062],"error":"0.000000000513790484734427","p22_abs_min_out":"0.00000010468568692825350","p_abs_max_safe":"0.000000097887946681053477","p_center":["-0.00000000000027238342384740","0.00000000000211310108010185","0.00000000000213273188471425","-0.00000000000257627030612937"],"p_error":["0.000000000483930526914955","0.000000000317470135651852","0.000000000317470135651851","0.000000000349917191451395"],"p_slope":["0.00000000129280957950618178","0.00000000372089474019149716","0.00000000372089474018870328","-0.00000000750272717071507330"],"preparation_error":"1/1000000000000","radius":"1/1000000000","step":"0.000000000513518759477271","time_min":"0.092926015446973454","weight_min":"0.000000093078286822"}}};
+const get=id=>document.getElementById(id), names=["15","17","20","22"];
+function show(){
+ const n=get("order").value,W=+get("W").value,r=rows[n],tube=r.tube;
+ get("wv").textContent=String(W);
+ const result=names.map((name,i)=>{
+  let raw=(Number(tube.p_center[i])+(W-2048)*Number(tube.p_slope[i]))*1e9;
+  let width=Number(tube.p_error[i])*1e9+1e-10;
+  let lo=Math.max(0,Math.floor((Math.abs(raw)-width)*100)/100);
+  let hi=Math.ceil((Math.abs(raw)+width)*100)/100;
+  return {name,lo,hi};
+ });
+ const dec=v=>v.toFixed(2).replace(".",",");
+ get("bars").innerHTML=result.map(t=>'<div class="barline"><span>p<sub>'+t.name+'</sub></span><div class="track"><div class="fill" style="width:'+Math.min(100,t.hi/1.12)+'%;background:'+(t.lo>100?'#ffbd80':'#7de0ca')+'"></div></div><span>'+dec(t.lo)+' – '+dec(t.hi)+'</span></div>').join("");
+ let max=Math.max(...result.map(t=>t.hi)), min=Math.max(...result.map(t=>t.lo));
+ let good=max<=100,bad=min>100;
+ get("verdict").textContent=good?"Alle vier Steller bleiben im zulässigen Bereich.":bad?"Steller 22 überschreitet die zulässige Grenze.":"Die Schranken lassen beide Fälle zu.";
+ get("verdict").style.color=bad?"#ffbd80":"#89edda";
+ get("details").textContent="N"+n+"  ·  a = "+r.prep[0]+"  ·  b = "+r.prep[1]+"  ·  c = "+r.prep[2];
+ get("limit").textContent=good?"Höchstens "+dec(max)+" % der erlaubten Kraft.":"Mindestens "+dec(min)+" % der erlaubten Kraft.";
+}
+get("order").onchange=show;get("W").oninput=show;
+for(let v of [2034,2035,2048,2061,2062])get("w"+v).onclick=()=>{get("W").value=v;show()};
+show();get("lab").hidden=false;
+</script></body></html>
