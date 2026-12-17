@@ -1,0 +1,582 @@
+<!doctype html><html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X6 · Vorwärtsmarke an Ereignis 16</title>
+<style>
+:root{color-scheme:light;--teal:#00665d;--warm:#934619;--ink:#112e41;--muted:#446273;--bd:#d5dedc;--cream:#f6f7f3;--blue:#21558a}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--cream);font:17px/1.57 system-ui,-apple-system,sans-serif}
+main,header>div,footer{width:min(95%,960px);margin:0 auto}header{background:#102e40;color:#fff;padding:22px 0 38px}header>div{padding:0 22px}
+.mast,.plotcap,.axis,.flex{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mast{font-size:13px;letter-spacing:.08em;color:#c4e9de;font-weight:650;border-bottom:1px solid #ffffff40;padding-bottom:18px}
+.hold{border:1px solid #c59164;padding:4px 10px;border-radius:3px;color:#ffd8a8;white-space:nowrap}
+h1,h2,h3,p{margin:0 0 .68em}h1,h2,h3{line-height:1.17;letter-spacing:-.028em}
+h1{margin:28px 0 14px;font:normal clamp(37px,6.4vw,63px)/1.04 Georgia,serif;letter-spacing:-.034em}
+.lead{font-size:clamp(17px,2.5vw,21px);line-height:1.47;max-width:780px;color:#e4f0f3}
+.meta{font-size:14px;color:#b6d6de;margin-top:23px}
+article{padding:26px 28px;margin:20px 0;background:white;border-radius:10px;border:1px solid var(--bd)}
+h2{font-size:clamp(24px,3.5vw,31px)}h3{font-size:21px;margin-top:.5em}p{max-width:83ch}
+.cap{color:var(--teal);font-size:13px;font-weight:750;letter-spacing:.115em;text-transform:uppercase;margin-bottom:10px}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0;gap:13px}
+.badges>div{padding:12px 15px 15px;background:#ecf5f2;border-top:3px solid var(--teal);font-size:15px;line-height:1.38}
+.badges b{display:block;font-size:32px;letter-spacing:-.04em}
+.notice{padding:15px 17px;background:#f9f3e8;border-left:4px solid #be7a39;color:#583a17}
+.small,footer{font-size:15px;color:var(--muted)}
+.pick{padding:5px;display:inline-flex;background:#e9eeef;border-radius:8px}
+button{appearance:none;background:none;color:var(--ink);font:700 16px system-ui;cursor:pointer;padding:12px 22px;border:0;border-radius:5px;min-height:44px}
+button[aria-pressed=true]{color:white;background:var(--ink)}button:focus-visible,summary:focus-visible{outline:3px solid #c77823}
+.pane{margin-top:18px}.axis{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;position:relative;padding-top:7px}.axis span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.plot{margin:4px 0 13px;padding:7px 0 0;border-top:1px solid #dbe3e5;font-size:15px}
+.plotcap{font-weight:600;align-items:baseline}.plotcap b{color:var(--bar);white-space:nowrap}
+.neg{--bar:var(--blue)}.pos{--bar:var(--teal)}.both{--bar:var(--warm)}
+.track{height:25px;position:relative;margin:6px 0;background:repeating-linear-gradient(90deg,#dae3e2 0 1px,transparent 1px 10%),#f1f5f4}
+.track::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:2px solid #0c293a}
+.track span{position:absolute;top:6px;height:13px;border-radius:2px;background:var(--bar)}
+.extent{font-variant-numeric:tabular-nums;text-align:center;font-size:14px}
+.rule{border-top:1px solid var(--bd);padding-top:23px;margin-top:25px}
+details{margin:14px 0 0;border-top:1px solid var(--bd);overflow-wrap:anywhere}
+summary{font-weight:650;color:var(--teal);padding:14px 0;cursor:pointer}
+details p,details li{font-size:16px}details h3{margin-top:1.3em}
+pre,.formula{font-family:ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;font-size:15px;background:#f0f5f5;padding:14px;border-radius:5px}
+.wide{max-width:100%;overflow:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{border-bottom:1px solid var(--bd);padding:10px;text-align:left;vertical-align:top}th{background:#ecf2f1}.archive td{white-space:nowrap}
+footer{padding:12px 20px 45px}a{color:var(--teal)}sup{line-height:0}
+@media(max-width:610px){body{font-size:16px}header{padding:15px 0 25px}header>div{padding:0 9px}.mast{font-size:11px}.meta{font-size:12px}article{padding:20px 15px;margin:12px 0}.badges{gap:5px}.badges>div{padding:7px;font-size:13px;overflow-wrap:anywhere}.badges b{font-size:26px}.plotcap{font-size:14px}.flex{flex-wrap:wrap}th,td{padding:8px 5px;font-size:14px}button{padding:10px 19px}}
+@media print{body{background:white;color:#111;font-size:11pt}article{break-inside:auto;border:0;padding:0}header{color:#142f40;background:#fff;padding:0}.mast,.hold,.lead,.meta{color:#142f40}button,.pick{display:none}.pane[hidden]{display:block!important}.pane{break-before:page}.plot,.badges,table{break-inside:avoid}.track,.track span{print-color-adjust:exact}h2,h3,.cap{break-after:avoid}}
+
+[hidden]{display:none!important}
+nav{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:20px}nav a{color:#c7f8e8;font-size:15px;text-underline-offset:4px}
+select{display:block;margin-top:5px;padding:9px 8px;background:#fff;color:var(--ink);font:600 16px system-ui;border:1px solid #91aaa7;border-radius:5px;min-height:44px;width:100%}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}label{font-size:14px;font-weight:600}
+svg{width:100%;height:auto;display:block;margin:12px auto}svg text{font-size:17px;text-anchor:middle;fill:var(--ink);font-weight:600}svg .data{font-size:22px;font-weight:750;fill:var(--teal)}svg .hint{font-size:14px;font-weight:500;fill:#4c6570}
+svg .later{fill:#f4f6f5;stroke:#bbcdc9;stroke-width:1.4}svg .past{fill:#e5f3ef;stroke:#94bbae;stroke-width:1.4}svg .side{fill:#fff7ea;stroke:#ddbe90;stroke-width:1.4}
+#receipt,code{overflow-wrap:anywhere}#receipt{background:#edf5f2;border:1px solid #d2e7e0;padding:11px 14px;font-size:15px;border-radius:6px}
+.delta{font-variant-numeric:tabular-nums;font-weight:700}.line{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin:16px 0}.pick{display:flex;max-width:100%;gap:2px}button{padding:11px 16px}
+figure{margin:16px 0}.small{margin-bottom:0}.line output{font-weight:650;color:var(--teal)}.pos{--bar:#007168}.zero{--bar:#617987}
+#pause{background:#f1f5f6;padding:14px}.rails{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center;margin:12px 0}
+.rails div{padding:14px 6px;border-top:3px solid var(--teal);background:#ebf5f2;font-size:14px}.rails b{display:block;color:var(--teal);font-size:24px;line-height:1.12}
+.rails .locked{background:#f0f3f5;border-color:#738996}.rails .locked b{font-size:17px;line-height:1.55;color:#466074}
+@media(max-width:620px){.controls{grid-template-columns:1fr 1fr;gap:8px}.controls label:first-child{grid-column:span 2}.pick{width:100%}button{flex:1 1 auto;padding:10px 4px;font-size:14px}svg .hint{font-size:16px}svg text{font-size:18px}figure{margin:12px -7px}.rails{gap:5px}.rails b{font-size:20px}.rails .locked b{font-size:14px}.rails div{font-size:13px}.plotcap{font-size:14px}.badges b{font-size:23px}}
+@media print{nav,.controls,.pick{display:none}.rails div{print-color-adjust:exact}figure{break-inside:avoid}}
+</style></head><body>
+<header><div><div class="mast"><span>X6 &nbsp; / &nbsp; CST-DUST &nbsp; / &nbsp; MATERIALTRANSPORT</span><span class="hold">P3 HOLD</span></div>
+<h1>Die Entscheidung an 16<br>bleibt bestehen</h1>
+<p class="lead">Eine Materialmarke lässt sich auf zwei Wege verteilen, bevor feststeht, welcher Weg später ausgelesen wird. Die Aufteilung bleibt erhalten. Eine aktive Messung mit Rückwirkung braucht in diesem Versuch eine geänderte Feldgleichung.</p>
+<div class="meta">17. Dezember 2026 &nbsp; · &nbsp; N25 und N26 &nbsp; · &nbsp; Anschluss an #549</div>
+<nav><a href="#versuch">Aufteilung ausprobieren</a><a href="#last">Späte Last testen</a><a href="#grenze">Gültigkeit</a><a href="#nachweis">Beweise und Prüfung</a></nav></div></header>
+<main>
+<article>
+<div class="cap">01 &nbsp; Passive Markierung</div>
+<h2>Auf beiden Wegen reicht der vorhandene Strom</h2>
+<p>Wir färben an Ereignis 2 eine Menge von <b>1/16</b>. Bei 16 werden zwei Anteile festgeschrieben. Bei 7 kommen beide wieder zusammen. Ihre Summe kann auf den vier unveränderten Stromlösungen ohne Leser aus <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/549">#549</a> weiterlaufen.</p>
+<div class="badges"><div><b>1/32</b>je Weg bei gleicher Teilung</div><div><b>0</b>Änderung an 16 beim Leserwechsel</div><div><b>976</b>kausal mögliche Zwischenstände in beiden Ordnungen zusammen</div></div>
+<p>Jeder Weg trägt mehr als 0,08604. Selbst die vollständige Marke von 0,0625 passt auf einen einzigen Weg. Diese Prüfung belegt die Kapazität für eine zusätzliche passive Farbe. Wie die Marke physikalisch entsteht, bleibt offen.</p>
+<p class="notice">Im früheren stationären Modell änderte ein Leserwechsel den Anteil an 16 um rund 1,04123 Prozentpunkte. Die neue Regel legt die Anteile im Voraus fest. Das bisherige Mischgesetz bleibt im passiven Vergleich als eigene Grösse bestehen.</p>
+</article>
+<article id="versuch">
+<div class="cap">02 &nbsp; Lokaler Transport</div>
+<h2>Was ist bei 16 schon bekannt?</h2>
+<p>Die Vergangenheit von 16 enthält nur 0, 1, 2, 15 und 16. Die zwei Ausgänge sind vorbereitet. Wer welchen Anteil abholt, entscheidet sich erst am Empfang anhand der direkten Vorgänger. Bleibt ein Empfang aus, bleibt ein offener Bestand.</p>
+<div id="settings" hidden><div class="controls">
+<label>Feld bis 7<select id="prep"><option value="25_2042">N25 · W 2042</option><option value="25_2054">N25 · W 2054</option><option value="26_2042">N26 · W 2042</option><option value="26_2054">N26 · W 2054</option></select></label>
+<label>Anteil für 18<select id="split"><option value="0">0 %</option><option value="1/4">25 %</option><option value="1/2" selected>50 %</option><option value="3/4">75 %</option><option value="1">100 %</option></select></label>
+<label>Von 19 nach 21<select id="leak"><option value="0">0 %</option><option value="1/2">50 %</option></select></label>
+</div></div>
+<figure>
+<svg viewBox="0 0 540 300" role="img" aria-labelledby="scheme caption">
+<title id="scheme">Marke von 16 über 18 und 19 nach 7 sowie zum Seitenort 21</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#466573"/></marker></defs>
+<g fill="none" stroke="#466573" stroke-width="2.6" marker-end="url(#arrow)">
+<path d="M119 135 C168 135 130 54 190 54"/><path d="M119 151 C168 151 130 185 190 185"/>
+<path d="M320 54 C363 54 355 102 405 102"/><path d="M320 185 C369 185 358 139 405 139"/>
+<path d="M320 202 C368 202 365 248 405 248" stroke-dasharray="5 4"/></g>
+<rect class="past" x="4" y="86" width="115" height="116" rx="10"/><text x="61" y="116">Ort 16</text><text class="data" x="61" y="147">1/16</text><text class="hint" x="61" y="179">fixiert</text>
+<rect class="later" x="195" y="11" width="125" height="86" rx="10"/><text x="258" y="40">über 18</text><text class="data" id="left" x="258" y="72">1/32</text>
+<rect class="later" x="195" y="141" width="125" height="86" rx="10"/><text x="258" y="170">über 19</text><text class="data" id="right" x="258" y="202">1/32</text>
+<rect class="past" x="410" y="75" width="125" height="94" rx="10"/><text x="472" y="109">bei 7</text><text class="data" id="main" x="472" y="140">1/16</text>
+<rect class="side" x="410" y="207" width="125" height="83" rx="10"/><text x="472" y="236">bei 21</text><text class="data" id="side" x="472" y="268">0</text>
+<text class="hint" x="196" y="264">Seitenweg im Zusatzversuch</text></svg>
+<figcaption id="caption" class="small">Die Beträge über 18 und 19 zeigen die Reservierung vor einer möglichen Abzweigung. Von 7 aus erreicht der dortige Betrag auch 8, 9 und 10.</figcaption></figure>
+<div id="receipt"><b id="sum">1/16 + 0 = 1/16</b> &nbsp; · &nbsp; Stand bis 16 &nbsp; <code id="digest">45f5fbe54ccdd66a…</code></div>
+<p id="context" class="small" style="margin-top:12px">Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.</p>
+<h3 class="rule">Jetzt den Leser bei 7 wählen</h3>
+<p>Der aktive Versuch verwendet einen eigens präparierten Träger von 3/4 durch 16. Leser 18 gibt einen positiven Antrieb, Leser 19 einen negativen. „Aus“ registriert den Eingang ohne Antrieb. Die Balken zeigen die Zeitänderung gegenüber „Aus“ in Milliardsteln einer Modellzeiteinheit.</p>
+<div class="line"><div class="pick" id="picker" hidden role="group" aria-label="Lesereinstellung">
+<button id="off" aria-pressed="false">Aus</button><button id="A" aria-pressed="true">Leser 18</button><button id="B" aria-pressed="false">Leser 19</button></div>
+<output id="setting" aria-live="polite">N25 · W 2042 · Leser 18</output></div>
+<div id="plots"><div class="plot pos" id="plot8"><div class="plotcap"><span>Δt · Ort 8</span><b id="v8">+3,5688</b></div><div class="track"><span id="bar8" style="left:50%;width:22.30492846225805%"></span></div></div><div class="plot pos" id="plot9"><div class="plotcap"><span>Δt · Ort 9</span><b id="v9">+2,3805</b></div><div class="track"><span id="bar9" style="left:50%;width:14.878035836333103%"></span></div></div><div class="plot pos" id="plot10"><div class="plotcap"><span>Δt · Ort 10</span><b id="v10">+1,1843</b></div><div class="track"><span id="bar10" style="left:50%;width:7.401760918466878%"></span></div></div></div>
+<div class="axis"><span>−8</span><span>0</span><span>+8</span></div>
+<p id="detail" class="small">Am Paarort trifft auf jedem Weg 1/32 ein. Der Vergleich verwendet die gleiche Präparation bis 7.</p>
+<noscript>Die Abbildung zeigt den Leitfall ohne Seitenabfluss bei gleicher Teilung mit Leser 18. Alle vier Ausgangszustände stehen in der Tabelle.</noscript>
+</article>
+<article id="last"><div class="cap">03 &nbsp; Gegenversuch</div>
+<h2>Kann eine Last an 10 die Uhr an 8 verändern?</h2>
+<p>Bei gemeinsamer stationärer Neulösung der neun späteren Variablen reagiert die Uhr an 8 auf eine Last an 10. Die neue Regel berechnet 8, 9 und 10 einzeln. Eine spätere Last hat damit keinen Zugriff auf ein früheres Ergebnis.</p>
+<div class="line"><strong>Einzelne Last von +10⁻⁶</strong><div id="kicks" class="pick" hidden role="group" aria-label="Ort der Last"><button id="k8" aria-pressed="false">an 8</button><button id="k9" aria-pressed="false">an 9</button><button id="k10" aria-pressed="true">an 10</button></div></div>
+<div id="feedback" class="rails" aria-live="polite"><div id="cell8" class="locked">Zeit an 8<b id="time8">unverändert</b></div><div id="cell9" class="locked">Zeit an 9<b id="time9">unverändert</b></div><div id="cell10" class="">Zeit an 10<b id="time10">+7,1336</b></div></div>
+<p class="small" id="kdesc">N25 · W 2042 · Leser aus, kein Seitenabfluss. Werte in Milliardsteln einer Modellzeiteinheit.</p>
+<p style="margin-top:16px">Alle 24 Lastversuche mit beiden Vorzeichen bestätigen die gerichtete Antwort. Jeder frühere Eintrag bleibt bytegleich. An den betroffenen Orten ist jeweils genau eine der drei rechnerischen Lösungen zeitlich vorwärts gerichtet und mit einem Gewicht zwischen 0 und 1 verträglich.</p>
+</article>
+<article id="grenze"><div class="cap">04 &nbsp; Vergleich mit der Vorstudie</div>
+<h2>Der Wechsel der Gleichung dominiert das Signal</h2>
+<p>Bei gleicher Teilung ohne Seitenabfluss verschiebt der Wechsel von Leser 19 zu Leser 18 die Zeit an 8 um etwa 7,14 · 10⁻⁹ im Leitfall. Der Wechsel zur gerichteten Dynamik allein verschiebt sie bereits um rund −0,0149.</p>
+<div class="wide"><table id="results"><thead><tr><th>Präparation</th><th>Δt₈ der Leser<br>in 10⁻⁹</th><th>Δt₈ ohne Leser<br>neu − alt</th><th>Δt₁₀ ohne Leser<br>neu − alt</th></tr></thead><tbody><tr><td>N25 · W 2042</td><td>+7,13758</td><td>−0,0148907</td><td>−0,0763982</td></tr><tr><td>N25 · W 2054</td><td>+7,13758</td><td>−0,0148907</td><td>−0,0763982</td></tr><tr><td>N26 · W 2042</td><td>+7,05985</td><td>−0,0147308</td><td>−0,0755858</td></tr><tr><td>N26 · W 2054</td><td>+7,05985</td><td>−0,0147308</td><td>−0,0755858</td></tr></tbody></table></div>
+<p class="small">Die letzte Spalte vergleicht dieselbe Endzeit unter den beiden Gesetzen. Die Zahlen beschreiben Modellunterschiede. Sie erlauben keine Aussage über die erreichbare Messgenauigkeit.</p>
+<h3 class="rule">Wo die lokale Regel scheitert</h3>
+<p>Bei allen 80 geprüften Einzelausfällen bleibt die Bilanz geschlossen. Fehlen an 7 gleichzeitig die Eingänge von 14 und 18, können bei aktivem Seitenweg zwei Orte denselben Anteil beanspruchen. Alle zehn solchen Fälle werden durch die gemeinsame Kontrolle abgewiesen. Eine örtliche Entscheidung für beliebige Fortsetzungen ist damit offen.</p>
+<div class="notice"><b>P3 bleibt gesperrt.</b> Die aktive Antwort setzt den früheren Zustand aus #549 voraus und verändert die Dynamik ab 7. Als Nächstes muss die Randantwort aus früheren Daten die unbelasteten Zeiten an 8, 9 und 10 vorhersagen. Dazu dürfen diese Zielwerte nicht zur Anpassung verwendet werden.</div>
+</article>
+<article id="nachweis"><div class="cap">05 &nbsp; Reproduktion</div><h2>Rechenweg und Grenzen</h2>
+<p>Die Rechnung umfasst 120 Leserfälle und 24 gezielte Lasttests. Gleiche Eingaben werden gemeinsam ausgewertet. Es verbleiben 88 verschiedene Feldläufe mit 264 einzeln geprüften Schritten.</p>
+<details><summary>Herleitung, Gegenbeispiele und Intervallnachweis</summary><h3 id="proof-1--welche-vergangenheit-bleibt-fest">1 · Welche
+Vergangenheit bleibt fest?</h3>
+<p>Sei J(i) die Menge aller Vorgänger von i einschliesslich i selbst.
+Eine lokale Fortschreibung erzeugt einen neuen Eintrag aus der örtlichen
+Rolle, den bereits gelieferten Vorgängerdaten und gegebenenfalls einem
+<strong>jetzt</strong> gewählten Eingriff. Präpariert man dieselben
+Daten auf einem abgeschlossenen früheren Teil, müssen alle in diesem
+Teil erzeugten Einträge für jede zulässige Fortsetzung gleich sein. Eine
+vorab neu optimierte Gesamthistorie erfüllt diese Bedingung im
+Allgemeinen nicht.</p>
+<p>Für N25 und N26 ist J(16) = {0, 1, 2, 15, 16}. Ereignisse 17 und 20,
+beide Empfänger sowie Ort 7 fehlen. J(7) enthält 19 Orte. Der Leser wird
+erst nach Ablage des Eingangs bei 7 gewählt. Die Zeitwerte des Feldes
+bis 7 stammen aus den vorbereiteten Lösungen von #549 ohne Leser. Diese
+Vorgabe kann Information aus der früheren stationären Randwertaufgabe
+tragen. Die neue <strong>Markierungsregel</strong> liest keinen dieser
+Feldwerte. Der <strong>Feldtest</strong> ist ein bedingter
+Anfangswertversuch ab 7.</p>
+<p>Der lokale Transport sieht eine Quellenrolle bei 2 und das örtliche
+Merkmal „Leerort“ für 15, 17, 20 und 22. Es ist eine mitgelieferte
+Eigenschaft der Präparation. Ein Leerort kann ein Paket weiterleiten.
+Die Markierung ist teilbar. Weder eine materielle Identität des Staubes
+noch ein elementares Teilchen wird daraus gefolgert.</p>
+<h3 id="proof-2--weshalb-zwei-reservierte-anteile">2 · Weshalb zwei
+reservierte Anteile?</h3>
+<p>Nehmen wir an, an der Gabel sei die positive Menge q vollständig und
+sofort zuzuteilen. Keine Reserve, keine spätere Korrektur, keine
+weiteren Empfänger. Betrachte die beiden ursprünglichen Fortsetzungen
+mit beiden Empfängern auf N25 und N26 und jeweils zwei Varianten.</p>
+<ul>
+<li>Wird die Kante von 16 nach 18 entfernt, bleibt die gesamte
+Vergangenheit von 19 gleich.</li>
+<li>Ersetzt man die Kante von 16 nach 19 durch eine von 17 nach 19,
+bleibt die gesamte Vergangenheit von 18 gleich.</li>
+</ul>
+<p>Die Transitivität und die direkten Kanten werden nach den Änderungen
+geprüft. In allen Fällen bleibt J(16) gleich. Die Mengen x bei 18 und y
+bei 19 müssen bei unveränderter örtlicher Information gleich bleiben.
+Die drei Anforderungen x = q, y = q und x + y = q widersprechen sich.
+Für den grössten absoluten Bilanzfehler E gilt</p>
+<pre><code>q = (q−x) + (q−y) + (x+y−q) ≤ 3E.</code></pre>
+<p>Die Schranke q/3 ist scharf bei x = y = 2q/3. Dann erhält das Paar
+zusammen zu viel. Verlangt man x+y ≤ q, ist mindestens eine der
+Einzelmengen höchstens q/2. Gleiche Hälften erreichen die scharfe
+Fehlerschranke q/2. Für q = 1/16 ergeben sich 1/48 und 1/32. Das ist ein
+Satz über die geprüfte Klasse möglicher Ordnungsfortsetzungen. Die
+geänderten Graphen sind keine nachgewiesenen Lösungen der
+X6-Feldgleichungen.</p>
+<p>Auch die Beschränkung auf Wege zu einer später gewählten Senke hilft
+nicht. Eine neue Kante von 21 nach 8 lässt die Vergangenheiten von 16,
+18, 19, 7 und 21 gleich. Sie ändert bei 19 die Menge der direkten
+Nachfolger, die später 10 erreichen, von {7} auf {7, 21}.</p>
+<h3 id="proof-3--lokaler-algorithmus-und-erhaltung">3 · Lokaler
+Algorithmus und Erhaltung</h3>
+<p>Der Versuchsaufbau stellt zwei getrennte Ausgänge sowie die spätere
+Paarquittung bereit. Damit ist die Anzahl der Konten vorab festgelegt.
+Die Anzahl real eintreffender Empfänger bleibt offen. Im symmetrischen
+Aufbau erzwingt die Invarianz unter Austausch zweier gleich behandelter
+Konten zusammen mit Erhaltung gleiche Hälften. Die austauschbare
+Behandlung ist eine Zusatzannahme. Die Ordnung allein erzwingt sie
+nicht.</p>
+<ol type="1">
+<li>Die Quelle bei 2 markiert a = 1/16 und liefert den Anteil r sowie
+die Seitenquote b. Die zusätzliche Trägermenge im Transportversuch ist Q
+= 3/4. Der erste leere direkte Empfänger in den geprüften Ordnungen ist
+15. Er leitet an den nichtleeren Ort 16 weiter. Die Eindeutigkeit gilt
+auf den beiden geprüften Graphen.</li>
+<li>An der Gabel entstehen die beiden festen Ansprüche ar und a(1−r).
+Beide Konten erhalten im Trägerversuch Q/2. Der Eingangswert r wird aus
+dem weitergereichten Paket entfernt. Die Ereignisnummern 18 und 19
+kommen in dieser Regel nicht vor.</li>
+<li>Ein nichtleerer direkter Empfänger der Gabel prüft, ob er einen
+leeren direkten Vorgänger besitzt. Das trifft auf 18 wegen 17 und 20 zu,
+auf 19 nicht. Er übernimmt nur den passenden Anspruch. Ort 19 reserviert
+gegebenenfalls den Bruchteil b für einen Seitenempfänger. Die
+Seitenquittung verlangt genau einen nichtleeren direkten Vorgänger und
+keinen Eingang der ersten Farbe. Bei 21 sind die direkten Vorgänger 19
+und der Leerort 22. Bei 7 kommt auch der nichtleere Ort 14 hinzu.</li>
+<li>Nur ein vollständiges Paar erlaubt eine Lesung. Das Fehlen eines
+Eingangs ist von einer eingetroffenen Nullmenge unterscheidbar. Die
+Hauptmenge a[1−b(1−r)] läuft ab 7 drei Schritte weiter. Der
+Seitenbestand ab(1−r) liegt bei 21. Die entsprechenden Trägermengen sind
+Q(1−b/2) und Qb/2. Diese Weiterleitungsdauer gehört zum
+Versuchsaufbau.</li>
+</ol>
+<p>Auf einem nach unten abgeschlossenen Zwischenstand zählen sämtliche
+erzeugten Ansprüche, deren Einlösung noch nicht erfolgt ist,
+einschliesslich der Endbestände. Ein Schritt ersetzt genau die
+eingelösten Beträge durch gleich grosse Summen. Deshalb bleibt der
+Bestand nach Ereignis 2 gleich (Q,a), falls jeder Anspruch höchstens
+einmal eingelöst wird. Davor ist er null. Der Lesewert ist Information
+und wird nicht als zweite Materialmenge gezählt.</p>
+<p>Wichtig ist die Eindeutigkeit. Zwei unvergleichbare Bewerber mit
+derselben lokalen Rolle können den Konflikt nicht allein erkennen. Die
+externe Prüfung verwirft einen doppelten Bezug, sie verteilt nichts
+nachträglich um. Ausfälle hinterlassen offene Ansprüche. Die
+Konstruktion garantiert keinen Abschluss für andere Graphen. Bei einer
+vollständigen Paarung mit b = 0 bleibt die Summe für jedes r zwischen 0
+und 1 exakt gleich a.</p>
+<h3 id="proof-4--passive-farbe-im-unveränderten-materialstrom">4 ·
+Passive Farbe im unveränderten Materialstrom</h3>
+<p>In der Lösung ohne Leser von #549 bezeichnen y₆ und y₇ die beiden
+Wegmengen über 15 und 16, mit Fortsetzung über 18 bzw. 19. Die Indizes
+beginnen bei null. Alle vier zertifizierten Lösungen erfüllen y₆, y₇
+&gt; 0,08604. Die Markierung benötigt nur die Abschnitte ab 2. Auf den
+zwei Wegen wird dort die jeweilige Teilmenge ar und a(1−r) eingefärbt.
+Der ungefärbte Rest ist nichtnegativ. Jeder der beiden Wege hat selbst
+bei einseitiger Färbung noch mehr als 0,02354 Reserve. Die obere Grenze
+für die gesamte färbbare Menge bei festem r ist</p>
+<pre><code>min(y₆/r, y₇/(1−r))   mit Auslassung eines Terms bei Nenner null.</code></pre>
+<p>Die Rechnung verwendet die Wegintervalle mit Radius 10⁻⁴⁸. Jeder
+farbige Kantenbetrag wird mit den tatsächlich lokal erzeugten Ansprüchen
+verglichen. Die Wegzerlegung wird ausschliesslich im nachgelagerten
+Kapazitätsnachweis benötigt. Der Farbanteil hat nur bei 2 eine Quelle
+und bei 10 einen Abgang. Die Färbung ändert die Gesamtmenge an 2 nicht.
+Sie kann als zusätzliche passive Eigenschaft auf dem bereits
+vorliegenden Material geführt werden.</p>
+<p>Die primäre Mischvariable z aus #549 bleibt separat bestehen. Schon
+ohne Leser liegt sie um etwa 1,9 · 10⁻¹⁴ über 1/2. Die neue Marke wird
+als zusätzlicher passiver Anteil modelliert. Die im Trägerversuch
+verwendete Aufteilung von 3/4 über 16 wird bei diesem Vergleich nicht
+übernommen. Auf der Kante von 19 nach 21 ist die alte Kapazität null.
+Eine positive Seitenströmung benötigt deshalb eine eigene
+Präparation.</p>
+<h3 id="proof-5--prüfung-aller-zwischenstände">5 · Prüfung aller
+Zwischenstände</h3>
+<p>Die beiden Ordnungen umfassen 40 und 45 direkte Kanten. Ein
+Zwischenstand ist eine nach unten abgeschlossene Ereignismenge.
+Beginnend mit der leeren Menge ergänzt der Prüfer jeden möglichen
+nächsten Ort. Der lokale Schritt erhält nur seine direkten Vorgänger.
+Stimmen sein Resultat und die eingelösten Konten bei jeder Erweiterung
+mit dem Referenzlauf überein, folgt die Unabhängigkeit von der
+Reihenfolge durch Induktion. Die Anzahl der Abläufe wird durch Addition
+der Anzahlen auf allen eingehenden Übergängen bestimmt.</p>
+<div class="wide"><table>
+<thead>
+<tr class="header">
+<th>Ordnung</th>
+<th style="text-align: right;">Zwischenstände</th>
+<th style="text-align: right;">Übergänge</th>
+<th style="text-align: right;">Zulässige Reihenfolgen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N25</td>
+<td style="text-align: right;">470</td>
+<td style="text-align: right;">1 455</td>
+<td style="text-align: right;">2 139 988 236</td>
+</tr>
+<tr class="even">
+<td>N26</td>
+<td style="text-align: right;">506</td>
+<td style="text-align: right;">1 563</td>
+<td style="text-align: right;">11 713 528 128</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Zahlen gelten jeweils für jedes der zehn Programme. Es sind fünf
+Werte r ∈ {0, 1/4, 1/2, 3/4, 1} und zwei Werte b ∈ {0, 1/2}. Zusätzlich
+prüft der Lauf pro Ordnung 16 feste Umnummerierungen für jedes Programm,
+die umgekehrte Reihenfolge gleichzeitiger Möglichkeiten und die
+umgekehrte Reihenfolge der Eingänge.</p>
+<p>Für jedes Programm erzeugt ein getrennter Prozess aus nur fünf Orten
+den Stand bis 16. Dessen serialisierte Ausgabe wird byteweise
+verglichen, eingelesen und mit zwei Reihenfolgen fortgesetzt. Beide
+Ordnungen liefern für das gleiche Programm denselben Stand. Vor Wahl des
+Lesers werden ausserdem die bis 7 vorhandenen Stromdaten, die
+vorbereiteten Zeiten und die benötigten Anfangsparameter festgehalten.
+Ihre Bytes müssen nach der Rechnung übereinstimmen. Der SHA-256-Wert
+dient als Kennung für diesen Vergleich.</p>
+<p>Bei 80 Einzelausfällen entfällt jeweils eine der Verbindungen 16→18,
+16→19, 18→7 oder 19→7. Im zweiten Fall tritt 17→19 hinzu. Bei allen
+bleibt die Summe erhalten und die Paarlesung gesperrt. Eine frühere
+Regel für 21 prüfte nur die Abwesenheit des ersten Paareingangs. Fiel 18
+aus, konnte auch 7 die Seitenmenge beanspruchen. Die oben angegebene
+Bedingung behebt diesen Einzelfehler. Entfernt man gleichzeitig 14→7 und
+18→7, reicht auch diese lokale Bedingung nicht mehr. Die zehn Fälle mit
+aktiviertem Seitenweg werden wegen doppelter Inanspruchnahme verworfen.
+Dasselbe Problem zeigt ein zusätzlicher Empfänger mit der Rolle von 19.
+Ein allgemeines Verfahren zur eindeutigen Vergabe in beliebigen
+wachsenden Ordnungen bleibt offen.</p>
+<h3
+id="proof-6--warum-eine-blosse-neulösung-des-späteren-blocks-scheitert">6
+· Warum eine blosse Neulösung des späteren Blocks scheitert</h3>
+<p>Zwei Gegenrechnungen betreffen die alte Wirkung. Alle früheren
+Feldwerte, Seitenwerte, Wegmengen und übrigen Eingriffe bleiben jeweils
+fest.</p>
+<p><strong>Alle früheren Gleichungen weiter verlangen.</strong> Zwei
+Lösungen sollen sich nur in den Zeiten, Gewichten und drei Randvariablen
+der Orte 8, 9, 10 unterscheiden, bei zusätzlicher reiner Zeitlast dort.
+Für den früheren Ort i lautet die Differenz seiner Zeitgleichung</p>
+<pre><code>Σⱼ Cᵢⱼ [Δ(wⱼ tⱼ) − tᵢ Δwⱼ] = 0,     j ∈ {8, 9, 10}.</code></pre>
+<p>Die folgenden Paare haben dieselbe Zeile für diese drei späteren Orte
+und keine direkte Stromkopplung dorthin. Die unteren Schranken der
+Zeitabstände gelten in allen vier Ausgangsboxen.</p>
+<div class="wide"><table>
+<thead>
+<tr class="header">
+<th>Paar</th>
+<th>Zeile</th>
+<th style="text-align: right;">Betrag des Zeitabstands</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>11 und 16</td>
+<td>(−8, 0, 0)</td>
+<td style="text-align: right;">&gt; 0,73</td>
+</tr>
+<tr class="even">
+<td>12 und 13</td>
+<td>(16, −8, 0)</td>
+<td style="text-align: right;">&gt; 0,115</td>
+</tr>
+<tr class="odd">
+<td>18 und 19</td>
+<td>(−9, 16, −8)</td>
+<td style="text-align: right;">&gt; 0,021</td>
+</tr>
+</tbody>
+</table></div>
+<p>Subtraktion der beiden Gleichungen eines Paars erzwingt nacheinander
+Δw₈ = Δw₉ = Δw₁₀ = 0. Wiedereinsetzen und Positivität der Gewichte
+fixieren die Zeiten. Aus den drei Gewichtsgleichungen folgen dann
+unveränderte Randvariablen, weil κ/S positiv ist. Eine zusätzliche
+unkompensierte Zeitlast verbleibt im Gleichungssystem. Diese Sperre gilt
+unter den genannten Fixierungen. Sie schliesst andere Freiheitsgrade
+oder eine erweiterte Dynamik nicht aus.</p>
+<p><strong>Nur neun spätere Gleichungen gemeinsam lösen.</strong> Die
+Inverse des Jacobi-Blocks für t, w und U an 8 bis 10 ergibt in allen
+vier Fällen ∂t₈/∂L₁₀ &gt; 0,00236 bei verschwindender Zusatzlast. Eine
+nachträgliche Last an 10 beeinflusst also 8. Das Vorzeichen entspricht
+einer addierten Last in der Zeitgleichung. Für die rationale
+Näherungsinverse R und die Matrix D am alten Zentrum wird die maximale
+absolute Zeilensumme verwendet. Aus dem Ableitungsrahmen von #549
+folgt</p>
+<pre><code>δ = ‖I−RD‖ + ‖R‖ 10⁶ (10⁻⁴⁸ + 10⁻⁶²) &lt; 1,
+‖Dₑₓₐₖₜ⁻¹−R‖ ≤ ‖R‖ δ/(1−δ) &lt; 10⁻⁴⁴.</code></pre>
+<p>Das ist eine partielle Antwort des neunstelligen Blocks. Das
+vollständige System reagiert anders. In #549 verschiebt der alte aktive
+Leser die Aufteilung um rund 1,04123 Prozentpunkte zwischen beiden
+Einstellungen.</p>
+<h3 id="proof-7--ein-gerichteter-versuch-ab-7">7 · Ein gerichteter
+Versuch ab 7</h3>
+<p>Pro Schritt i = 8, 9, 10 werden ausschliesslich die eingehenden Terme
+der bisherigen Feldgleichungen und die hier eintreffende Last verwendet.
+Ausgehende Terme und die erneute Variation der Vergangenheit entfallen.
+Das ist ein neues dynamisches Gesetz. Die Reaktion des Lesers ist
+ebenfalls neu. Der Leser kann die beiden bei 7 eingetroffenen Marken A
+und B getrennt erfassen. Die drei Einstellungen führen zu h = 0, A/a
+oder −B/a. Auch bei ausgeschaltetem Antrieb liegt die Paarquittung vor.
+Die Last ist L₈ = 10⁻⁶ h, L₉ = L₁₀ = 0. Die Polarität und die
+Verstärkung sind Modellannahmen. Der Lesereffekt ist somit eine bewusst
+erzeugte Antwort.</p>
+<p>Sei Q₇ die weitergeleitete Trägermenge, S = w₇, k = κ, H = κm. Die
+früheren Randparameter heissen hier α und β zur Unterscheidung von Marke
+und Seitenquote. Der Start ist U₇ = Hα/H. Die zusätzliche Endlast Bᵢ ist
+Hβ an 10 und sonst null. Der Rechenschritt an 8 oder 9 empfängt den Wert
+Hβ nicht. Für p vor i sei nₚ die Zahl der Ereignisse strikt zwischen p
+und i. Die Reihenfolge p = i−1 bezeichnet hier den jeweiligen direkten
+Trägervorgänger.</p>
+<pre><code>cₚ = C(nₚ) + 2⁻³⁸ Q₇ · 1[p = i−1]
+C(0), C(1), C(2), C(3) = 1, −9, 16, −8, danach null
+Pⱼ = Σₚ cₚ (tᵢ − tₚ)ʲ      für j = 1, 2
+d = tᵢ − tᵢ₋₁,    e = d−1,    v = wᵢ/S−1</code></pre>
+<p>Die drei örtlichen Gleichungen für tᵢ, wᵢ und Uᵢ sind</p>
+<pre><code>0 = −wᵢ P₁ + k(Uᵢ−e) + Lᵢ
+0 = −(19+P₂)/2 + k(Uᵢ−v)/S
+0 = H(Uᵢ−Uᵢ₋₁) − k(Uᵢ−e) − k(Uᵢ−v) − Bᵢ.</code></pre>
+<p>Elimination der zweiten und dritten Gleichung ergibt</p>
+<pre><code>D = S(19+P₂)/(2k)
+Uᵢ = [H Uᵢ₋₁ + Bᵢ + k(D−e)]/(H−k)
+wᵢ = S(1+Uᵢ−D).</code></pre>
+<p>H−k ist strikt positiv. Die Zeitgleichung ist folglich kubisch in d.
+Für jede der 264 untersuchten Zellen werden drei getrennte
+Vorzeichenwechsel innerhalb (−5000, 0), (0, 2) und (2, 5000)
+eingeschlossen. Der Leitkoeffizient ist strikt positiv. Damit sind alle
+reellen Nullstellen erfasst. Die erste läuft rückwärts, die dritte
+verletzt 0 &lt; wᵢ &lt; 1. Die zweite ergibt einen zulässigen Wert nach
+allen Vorgängerzeiten. Sie ist unter diesen Bedingungen eindeutig.</p>
+<p>Die Rechnung erfolgt mit ganzzahligen Intervallgrenzen in Schritten
+von 10⁻⁶⁸ und Rundung nach aussen. Die vorgegebenen Zeiten und S werden
+um 10⁻⁴⁸ aufgeweitet, die vier skalierten Parameter um 10⁻⁶². Eine
+Mittelpunktsrechnung wählt nur die zu prüfenden Grenzen. Beide
+Vorzeichen werden anschliessend am gesamten Koeffizientenintervall
+geprüft. Einsetzen der Lösung in die drei ursprünglichen örtlichen
+Gleichungen muss jeweils ein Intervall mit null ergeben. Der
+Existenznachweis beruht auf den Vorzeichenwechseln.</p>
+<h3 id="proof-8--was-sich-aus-dem-test-schliessen-lässt">8 · Was sich
+aus dem Test schliessen lässt</h3>
+<p>Vier Ausgangszustände, zehn Präparationen und drei Leser ergeben 120
+Fälle. Für 24 weitere Gegenversuche wird bei unverzweigter Fortsetzung
+ab 7 eine einzelne Last von ±10⁻⁶ an 8, 9 oder 10 angelegt. Frühere
+Zellprotokolle bleiben bytegleich. Die Zeit im belasteten Ort und an
+allen folgenden Orten reagiert mit dem Vorzeichen der Last. Zusammen
+ergeben sich 88 verschiedene Feldläufe. Ein zweiter Prozess erhält pro
+Schritt nur eine Eingabezeile mit den vorliegenden Zahlen. Alle
+Zellprotokolle müssen mit der direkten Rechnung übereinstimmen.</p>
+<p>Im Leitfall N25, W = 2042, r = 1/2 und b = 0 bewirkt die positive
+Leserstellung gegenüber „Aus“ an 8, 9 und 10 rund +3,569, +2,380 und
++1,184 in Einheiten von 10⁻⁹. Die Änderung der alten Zeitgleichung bei
+16 wäre dabei −8 Δ[w₈(t₈−t₁₆)] ≈ +3,857 · 10⁻¹¹. Sie ist bei jeder von
+null verschiedenen Leselast von null getrennt. Der Wert an 16 bleibt
+also nur fest, weil diese frühere Gleichung nicht erneut gefordert
+wird.</p>
+<p>Bereits ohne Leser weichen die Zeiten um −0,014891, −0,047752 und
+−0,076398 von der stationären Referenz ab. Dieser Unterschied ist eine
+Folge des Dynamikwechsels. Weder eine Messgenauigkeit noch eine
+experimentell beobachtete Kraft folgt daraus. Die Marke ist auch keine
+Eichung von Masse, Eigenzeit oder Arealradius.</p>
+<p>Der nächste entscheidende Test ist die Herleitung einer gerichteten
+Randantwort aus dem lokalen früheren Zustand und die Vorhersage der
+unbelasteten Zeiten 8 bis 10 ohne Nachjustieren an diesen Zeiten. Dazu
+sollten die Zustände getrennt zur Herleitung und zur blinden Prüfung
+verwendet werden. Die bisherigen stationären Zeiten dienen als
+Beziehungstest zur Vorstudie. Sie sind kein unabhängiger physikalischer
+Messstandard.</p>
+</details>
+<details><summary>Prüfpaket, Datenformate und Reproduktion</summary><p><strong>17. Dezember 2026 · CST-DUST · Anschluss an <a
+href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/549">#549</a>
+· P3 HOLD</strong></p>
+<h3 id="readme-ergebnis">Ergebnis</h3>
+<p>An Ereignis 2 wird eine Materialmenge von 1/16 markiert. Die Marke
+läuft über 15 nach 16. Dort werden zwei Anteile dauerhaft reserviert.
+Der einzelne Empfänger kann erst beim Eintreffen feststellen, welcher
+Anteil ihm zusteht. Der erste vollständige gemeinsame Empfang erfolgt
+bei 7. Über 8 und 9 erreicht die volle Marke den Ort 10, sofern keine
+Abzweigung eingestellt wurde. Eine spätere Leserwahl lässt die frühe
+Aufteilung exakt gleich. Die Nummern sind Ereignisnamen, ihre numerische
+Reihenfolge ist keine Zeitordnung.</p>
+<p>Diese Konstruktion hat drei getrennte Prüfungen.</p>
+<ol type="1">
+<li><strong>Passive Markierung.</strong> Auf allen vier vorbereiteten
+Stromlösungen ohne Leser aus #549 reicht die Kapazität beider Wege sogar
+für eine einseitige Markierung aus. Die neue Farbe wird separat geführt.
+Das ursprüngliche Feld, der ganze Strom und die ursprüngliche
+Mischvariable bleiben erhalten.</li>
+<li><strong>Transportversuch.</strong> Ein eigens präparierter Träger
+von 3/4 durchläuft die Gabel. Seine Bilanz und die der Marke stimmen auf
+jedem kausal möglichen Zwischenstand von N25 und N26. Diese
+Zusatzpräparation ermöglicht auch einen Seitenversuch bei 21. Die
+unveränderte Lösung aus #549 führt dorthin keinen Strom.</li>
+<li><strong>Aktiver Leser.</strong> Ab dem festgehaltenen Zustand bei 7
+lässt sich eine gerichtete Antwort für 8, 9 und 10 konstruieren. Im
+Leitfall ist die Zeitdifferenz an 8 zwischen den beiden Lesern rund 7,14
+· 10⁻⁹. Schon ohne Leser ändert die neue Dynamik die Zeit bei 10 um rund
+−0,0764 gegenüber #549. Die vollständige stationäre Wirkung von #549
+wird damit verlassen.</li>
+</ol>
+<p>Die frühere Feldpräparation ist vorgegeben. Offen bleiben die
+Erzeugung von Träger, Markierung und gerichteter Feldantwort aus einer
+gemeinsamen X6-Dynamik sowie die unabhängige Auswertung von Masse,
+Eigenzeit und Arealradius auf einem Zustand.</p>
+<h3 id="readme-nachrechnen">Nachrechnen</h3>
+<p>Paket entpacken. Im Ordner X6_Vorwaertsmarke mit CPython 3.12 und
+Standardbibliothek ausführen.</p>
+<pre><code>python3 -I -B -S verify.py --with-base --jobs 4</code></pre>
+<p>Der Aufruf prüft die Dateien, wiederholt die Fachprüfung von #549 und
+rechnet die neuen Ergebnisse nach. Ohne <code>--with-base</code> wird
+für #549 nur die Integrität des Pakets geprüft. Die vier
+Ausgangslösungen ohne Leser werden in beiden Varianten erneut
+zertifiziert. Mit <code>--hash-only</code> entfällt die Rechnung. Die
+Programme benötigen ein beschreibbares temporäres Verzeichnis und keinen
+Netzzugang. Prüfen im unveränderten Paket, keine eigenen Dateien darin
+ablegen.</p>
+<h3 id="readme-leseschlüssel">Leseschlüssel</h3>
+<ul>
+<li>X6_Vorwaertsmarke.html enthält die interaktive Auswertung.
+Nachweis.md erläutert die Beweise und die Grenzen. Prueflauf.txt
+dokumentiert eine getrennte Nachrechnung.</li>
+<li>strom.py implementiert die örtliche Regel und den Leser. vorlauf.py
+kennt nur Eingaben bis 16. kausal.py untersucht alle erreichbaren
+Zwischenstände, die Umnummerierungen und die geänderten Ordnungen.</li>
+<li>schritt.py löst die Gleichungen für eine einzelne neue Zelle.
+nachlauf.py erhält jeweils nur eine Zelle. feld.py bereitet die
+Ausgangsintervalle auf. ruecktest.py prüft die alte stationäre Lösung,
+die passive Kapazität und den getrennten Neustart. lauf.py führt die
+Prüfungen zusammen.</li>
+<li>daten/Frueh.json enthält die Ein- und Ausgaben bis 16.
+daten/Transport.json beschreibt beide Ordnungen, die Programme und
+Ausfälle. daten/Leser.json enthält 120 Fälle mit den Änderungen von
+Zeit, Gewicht und Randvariable gegenüber „Aus“ bei gleicher
+Präparation.</li>
+<li>Die vier Dateien daten/Feld_*.json enthalten Startwerte, passive
+Kapazitäten, Lastversuche, Gegenrechnungen und alle verschiedenen
+Zelllösungen. laeufe ist nach Trägermenge und den Antrieben bei 8, 9, 10
+geordnet. Gleiche Eingaben werden einmal gelöst. zeiten sind drei
+Intervalle für den <strong>Zeitschritt</strong>. werte enthält die
+absolute Zeit, das Gewicht und die Randvariable. residual bezieht sich
+auf die drei neuen lokalen Gleichungen.</li>
+<li>Alle Grössen sind dimensionslos. Brüche stehen als Zeichenketten.
+Ganzzahlige Intervallgrenzen in Feldlösungen, Änderungen, Startwerten
+und stationären Ableitungen haben Einheit 10⁻⁶⁸. Die passiven
+Kapazitätsgrenzen sind direkt als Brüche angegeben. SHA-256 für einen
+Datensatz wird über die Funktion raw in kausal.py vor der Umwandlung
+numerischer Ereignisschlüssel in JSON-Text berechnet.</li>
+<li>vorstudie enthält das unveränderte Prüfverzeichnis von <a
+href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/07915878d4cfb1f938b7cd98e32975c8036832da">#549</a>.
+SHA-256 des ursprünglichen Archivs X6_Materialmarke_Pruefpaket.zip ist
+<code>4155adbcdbd2e7166cbbbd808ab5121158f46997b554f1db66bad371b0d44621</code>.</li>
+</ul>
+</details>
+<details><summary>Protokoll der internen Nachrechnung</summary><pre>X6 · Vorwärtsmarke an Ereignis 16 · 17. Dezember 2026
+Interne Nachrechnung mit CPython 3.12.16 und Standardbibliothek
+python3 -I -B -S verify.py --with-base --jobs 4
+
+Protokoll vor dem Hinzufügen von Nachweis, Bericht und Protokoll.
+Die endgültige äussere Prüfliste enthält drei weitere Dateien.
+Die inneren Listen und die Rechendaten bleiben identisch.
+
+PASS SHA-256 286
+PASS SHA-256 265
+PASS SHA-256 243
+PASS  V25- | späteres Lastpaar 7,10 | 6 getrennte Anzeigen
+PASS 4 lineare und 36 gekoppelte Zustände, 4 stetige Parameterbereiche, 396 Schnitte je Ordnung
+PASS interne Reproduktion · 4 Überlastfälle wie erwartet · P3 HOLD
+PASS 10 Programme je Ordnung · 470 + 506 Ideale · 1 455 + 1 563 Schritte je Programm · 320 Umnummerierungstests
+PASS 20 getrennte Vorläufe bis 16 · Wiederaufnahme aus den Ausgaben · 80 Einzelausfälle bilanziert · 10 Doppelausfälle mit Konflikt verworfen
+PASS 20 passive Markierungen auf den unveränderten Strömen · Reserve auf beiden Wegen &gt; 0,02354
+PASS 120 Lesefälle · 24 örtliche Lasttests · 4 stationäre Gegenrechnungen
+PASS 88 verschiedene Feldläufe · 264 Zellen mit je 3 getrennten Nullstellen und genau 1 zulässigen Lösung
+PASS alle sieben Datendateien bytegleich
+PASS interne Reproduktion · Transport und gerichtete Feldantwort · P3 HOLD
+</pre></details>
+</article></main><footer>X6 Spectral Astrolabium · CST-DUST · 17. Dezember 2026 · Alle Rechnungen verwenden dimensionslose Modellgrössen. Die interaktive Ansicht funktioniert offline.</footer>
+<script>
+"use strict";
+const data={"25_2042":{"name":"N25 · W 2042","cases":{"0|0|aus":{"left":"0","right":"1/16","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"1338008ee4c435b9…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/16 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung c7ad485ff04f…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"0|0|A":{"left":"0","right":"1/16","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"1338008ee4c435b9…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/16 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung c7ad485ff04f…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"0|0|B":{"left":"0","right":"1/16","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"1338008ee4c435b9…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/16 an. Der Antrieb beträgt −1 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung c7ad485ff04f…","responses":[["−7,1376",-7.137577107959823],["−4,7610",-4.760971467643104],["−2,3686",-2.3685634939319136]]},"0|1/2|aus":{"left":"0","right":"1/16","main":"1/32","side":"1/32","sum":"1/32 + 1/32 = 1/16","digest":"2ab0910480e2054a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/32 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung c6f741754784…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"0|1/2|A":{"left":"0","right":"1/16","main":"1/32","side":"1/32","sum":"1/32 + 1/32 = 1/16","digest":"2ab0910480e2054a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/32 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung c6f741754784…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"0|1/2|B":{"left":"0","right":"1/16","main":"1/32","side":"1/32","sum":"1/32 + 1/32 = 1/16","digest":"2ab0910480e2054a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/32 an. Der Antrieb beträgt −1/2 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung c6f741754784…","responses":[["−3,5688",-3.568788553973704],["−2,3805",-2.3804857338188],["−1,1843",-1.1842817469622045]]},"1/4|0|aus":{"left":"1/64","right":"3/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"032a99ac37eb981d…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/64 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung d0fa78b2fb76…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1/4|0|A":{"left":"1/64","right":"3/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"032a99ac37eb981d…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/64 an. Der Antrieb beträgt 1/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung d0fa78b2fb76…","responses":[["+1,7844",1.784394276982196],["+1,1902",1.1902428669073364],["+0,5921",0.5921408734782881]]},"1/4|0|B":{"left":"1/64","right":"3/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"032a99ac37eb981d…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/64 an. Der Antrieb beträgt −3/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung d0fa78b2fb76…","responses":[["−5,3532",-5.353182830965211],["−3,5707",-3.5707286007302645],["−1,7764",-1.776422620446121]]},"1/4|1/2|aus":{"left":"1/64","right":"3/64","main":"5/128","side":"3/128","sum":"5/128 + 3/128 = 1/16","digest":"342874887ba2e0b3…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/128 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung ad5af57a3ee8…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1/4|1/2|A":{"left":"1/64","right":"3/64","main":"5/128","side":"3/128","sum":"5/128 + 3/128 = 1/16","digest":"342874887ba2e0b3…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/128 an. Der Antrieb beträgt 1/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung ad5af57a3ee8…","responses":[["+1,7844",1.784394276982196],["+1,1902",1.1902428669073364],["+0,5921",0.5921408734782881]]},"1/4|1/2|B":{"left":"1/64","right":"3/64","main":"5/128","side":"3/128","sum":"5/128 + 3/128 = 1/16","digest":"342874887ba2e0b3…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/128 an. Der Antrieb beträgt −3/8 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung ad5af57a3ee8…","responses":[["−2,6766",-2.6765914154791135],["−1,7854",-1.7853643003635842],["−0,8882",-0.8882113102209498]]},"1/2|0|aus":{"left":"1/32","right":"1/32","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"45f5fbe54ccdd66a…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/32 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 39a0b5b94540…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1/2|0|A":{"left":"1/32","right":"1/32","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"45f5fbe54ccdd66a…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/32 an. Der Antrieb beträgt 1/2 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 39a0b5b94540…","responses":[["+3,5688",3.568788553961288],["+2,3805",2.3804857338132965],["+1,1843",1.1842817469547005]]},"1/2|0|B":{"left":"1/32","right":"1/32","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"45f5fbe54ccdd66a…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/32 an. Der Antrieb beträgt −1/2 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 39a0b5b94540…","responses":[["−3,5688",-3.568788553973704],["−2,3805",-2.3804857338188],["−1,1843",-1.1842817469622045]]},"1/2|1/2|aus":{"left":"1/32","right":"1/32","main":"3/64","side":"1/64","sum":"3/64 + 1/64 = 1/16","digest":"a4182903afd9a857…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/64 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 5b68cf82839b…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1/2|1/2|A":{"left":"1/32","right":"1/32","main":"3/64","side":"1/64","sum":"3/64 + 1/64 = 1/16","digest":"a4182903afd9a857…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/64 an. Der Antrieb beträgt 1/2 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 5b68cf82839b…","responses":[["+3,5688",3.568788553961288],["+2,3805",2.3804857338132965],["+1,1843",1.1842817469547002]]},"1/2|1/2|B":{"left":"1/32","right":"1/32","main":"3/64","side":"1/64","sum":"3/64 + 1/64 = 1/16","digest":"a4182903afd9a857…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/64 an. Der Antrieb beträgt −1/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 5b68cf82839b…","responses":[["−1,7844",-1.7843942769852998],["−1,1902",-1.1902428669087122],["−0,5921",-0.5921408734801642]]},"3/4|0|aus":{"left":"3/64","right":"1/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"fb613f5761c7d8b4…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/64 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung b2e9beb3821e…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"3/4|0|A":{"left":"3/64","right":"1/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"fb613f5761c7d8b4…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/64 an. Der Antrieb beträgt 3/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung b2e9beb3821e…","responses":[["+5,3532",5.353182830937276],["+3,5707",3.5707286007178807],["+1,7764",1.7764226204292362]]},"3/4|0|B":{"left":"3/64","right":"1/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"fb613f5761c7d8b4…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/64 an. Der Antrieb beträgt −1/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung b2e9beb3821e…","responses":[["−1,7844",-1.7843942769852998],["−1,1902",-1.1902428669087122],["−0,5921",-0.5921408734801643]]},"3/4|1/2|aus":{"left":"3/64","right":"1/64","main":"7/128","side":"1/128","sum":"7/128 + 1/128 = 1/16","digest":"64d6cab81c71011a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/128 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 0f12f715a578…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"3/4|1/2|A":{"left":"3/64","right":"1/64","main":"7/128","side":"1/128","sum":"7/128 + 1/128 = 1/16","digest":"64d6cab81c71011a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/128 an. Der Antrieb beträgt 3/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 0f12f715a578…","responses":[["+5,3532",5.353182830937276],["+3,5707",3.5707286007178807],["+1,7764",1.7764226204292362]]},"3/4|1/2|B":{"left":"3/64","right":"1/64","main":"7/128","side":"1/128","sum":"7/128 + 1/128 = 1/16","digest":"64d6cab81c71011a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/128 an. Der Antrieb beträgt −1/8 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 0f12f715a578…","responses":[["−0,8922",-0.8921971384922619],["−0,5951",-0.5951214334541841],["−0,2961",-0.2960704367398476]]},"1|0|aus":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"934107fd8f695461…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 86476c74053a…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1|0|A":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"934107fd8f695461…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 1 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 86476c74053a…","responses":[["+7,1376",7.137577107910161],["+4,7610",4.760971467621089],["+2,3686",2.3685634939018962]]},"1|0|B":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"934107fd8f695461…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 86476c74053a…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1|1/2|aus":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"39ff9277e0b8d4bb…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 11e86d917d09…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1|1/2|A":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"39ff9277e0b8d4bb…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 1 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 11e86d917d09…","responses":[["+7,1376",7.137577107910161],["+4,7610",4.760971467621089],["+2,3686",2.3685634939018962]]},"1|1/2|B":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"39ff9277e0b8d4bb…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 11e86d917d09…","responses":[["0",0.0],["0",0.0],["0",0.0]]}},"kicks":{"8":["+7,1376","+4,7610","+2,3686"],"9":["0","+7,1561","+4,7745"],"10":["0","0","+7,1336"]}},"25_2054":{"name":"N25 · W 2054","cases":{"0|0|aus":{"left":"0","right":"1/16","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"1338008ee4c435b9…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/16 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 829a54bdc2e5…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"0|0|A":{"left":"0","right":"1/16","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"1338008ee4c435b9…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/16 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 829a54bdc2e5…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"0|0|B":{"left":"0","right":"1/16","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"1338008ee4c435b9…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/16 an. Der Antrieb beträgt −1 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 829a54bdc2e5…","responses":[["−7,1376",-7.137577168943085],["−4,7610",-4.760971491011686],["−2,3686",-2.3685635513075565]]},"0|1/2|aus":{"left":"0","right":"1/16","main":"1/32","side":"1/32","sum":"1/32 + 1/32 = 1/16","digest":"2ab0910480e2054a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/32 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 7b2cd1c271a0…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"0|1/2|A":{"left":"0","right":"1/16","main":"1/32","side":"1/32","sum":"1/32 + 1/32 = 1/16","digest":"2ab0910480e2054a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/32 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 7b2cd1c271a0…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"0|1/2|B":{"left":"0","right":"1/16","main":"1/32","side":"1/32","sum":"1/32 + 1/32 = 1/16","digest":"2ab0910480e2054a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/32 an. Der Antrieb beträgt −1/2 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 7b2cd1c271a0…","responses":[["−3,5688",-3.568788584465335],["−2,3805",-2.380485745503091],["−1,1843",-1.184281775650026]]},"1/4|0|aus":{"left":"1/64","right":"3/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"032a99ac37eb981d…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/64 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung f375db4eb6d2…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1/4|0|A":{"left":"1/64","right":"3/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"032a99ac37eb981d…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/64 an. Der Antrieb beträgt 1/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung f375db4eb6d2…","responses":[["+1,7844",1.7843942922280118],["+1,1902",1.1902428727494816],["+0,5921",0.5921408878221988]]},"1/4|0|B":{"left":"1/64","right":"3/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"032a99ac37eb981d…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/64 an. Der Antrieb beträgt −3/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung f375db4eb6d2…","responses":[["−5,3532",-5.353182876702657],["−3,5707",-3.5707286182567004],["−1,7764",-1.7764226634778533]]},"1/4|1/2|aus":{"left":"1/64","right":"3/64","main":"5/128","side":"3/128","sum":"5/128 + 3/128 = 1/16","digest":"342874887ba2e0b3…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/128 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 122ce99e49b1…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1/4|1/2|A":{"left":"1/64","right":"3/64","main":"5/128","side":"3/128","sum":"5/128 + 3/128 = 1/16","digest":"342874887ba2e0b3…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/128 an. Der Antrieb beträgt 1/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 122ce99e49b1…","responses":[["+1,7844",1.7843942922280118],["+1,1902",1.1902428727494814],["+0,5921",0.5921408878221988]]},"1/4|1/2|B":{"left":"1/64","right":"3/64","main":"5/128","side":"3/128","sum":"5/128 + 3/128 = 1/16","digest":"342874887ba2e0b3…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/128 an. Der Antrieb beträgt −3/8 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 122ce99e49b1…","responses":[["−2,6766",-2.6765914383478373],["−1,7854",-1.7853643091268023],["−0,8882",-0.8882113317368159]]},"1/2|0|aus":{"left":"1/32","right":"1/32","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"45f5fbe54ccdd66a…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/32 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 473e792af955…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1/2|0|A":{"left":"1/32","right":"1/32","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"45f5fbe54ccdd66a…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/32 an. Der Antrieb beträgt 1/2 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 473e792af955…","responses":[["+3,5688",3.5687885844529195],["+2,3805",2.3804857454975874],["+1,1843",1.1842817756425217]]},"1/2|0|B":{"left":"1/32","right":"1/32","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"45f5fbe54ccdd66a…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/32 an. Der Antrieb beträgt −1/2 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 473e792af955…","responses":[["−3,5688",-3.568788584465335],["−2,3805",-2.380485745503091],["−1,1843",-1.184281775650026]]},"1/2|1/2|aus":{"left":"1/32","right":"1/32","main":"3/64","side":"1/64","sum":"3/64 + 1/64 = 1/16","digest":"a4182903afd9a857…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/64 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 551b65644871…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1/2|1/2|A":{"left":"1/32","right":"1/32","main":"3/64","side":"1/64","sum":"3/64 + 1/64 = 1/16","digest":"a4182903afd9a857…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/64 an. Der Antrieb beträgt 1/2 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 551b65644871…","responses":[["+3,5688",3.5687885844529195],["+2,3805",2.3804857454975865],["+1,1843",1.1842817756425215]]},"1/2|1/2|B":{"left":"1/32","right":"1/32","main":"3/64","side":"1/64","sum":"3/64 + 1/64 = 1/16","digest":"a4182903afd9a857…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/64 an. Der Antrieb beträgt −1/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 551b65644871…","responses":[["−1,7844",-1.7843942922311156],["−1,1902",-1.1902428727508576],["−0,5921",-0.5921408878240748]]},"3/4|0|aus":{"left":"3/64","right":"1/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"fb613f5761c7d8b4…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/64 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 78e953fb8465…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"3/4|0|A":{"left":"3/64","right":"1/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"fb613f5761c7d8b4…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/64 an. Der Antrieb beträgt 3/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 78e953fb8465…","responses":[["+5,3532",5.353182876674723],["+3,5707",3.570728618244317],["+1,7764",1.776422663460968]]},"3/4|0|B":{"left":"3/64","right":"1/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"fb613f5761c7d8b4…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/64 an. Der Antrieb beträgt −1/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 78e953fb8465…","responses":[["−1,7844",-1.7843942922311156],["−1,1902",-1.1902428727508576],["−0,5921",-0.5921408878240749]]},"3/4|1/2|aus":{"left":"3/64","right":"1/64","main":"7/128","side":"1/128","sum":"7/128 + 1/128 = 1/16","digest":"64d6cab81c71011a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/128 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung b73688a2d2cc…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"3/4|1/2|A":{"left":"3/64","right":"1/64","main":"7/128","side":"1/128","sum":"7/128 + 1/128 = 1/16","digest":"64d6cab81c71011a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/128 an. Der Antrieb beträgt 3/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung b73688a2d2cc…","responses":[["+5,3532",5.353182876674723],["+3,5707",3.5707286182443165],["+1,7764",1.776422663460968]]},"3/4|1/2|B":{"left":"3/64","right":"1/64","main":"7/128","side":"1/128","sum":"7/128 + 1/128 = 1/16","digest":"64d6cab81c71011a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/128 an. Der Antrieb beträgt −1/8 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung b73688a2d2cc…","responses":[["−0,8922",-0.8921971461151698],["−0,5951",-0.5951214363752567],["−0,2961",-0.2960704439118029]]},"1|0|aus":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"934107fd8f695461…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 0c61b3590fd0…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1|0|A":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"934107fd8f695461…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 1 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 0c61b3590fd0…","responses":[["+7,1376",7.137577168893424],["+4,7610",4.76097149098967],["+2,3686",2.3685635512775387]]},"1|0|B":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"934107fd8f695461…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 0c61b3590fd0…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1|1/2|aus":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"39ff9277e0b8d4bb…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung e0c2ee7b69b3…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1|1/2|A":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"39ff9277e0b8d4bb…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 1 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung e0c2ee7b69b3…","responses":[["+7,1376",7.137577168893424],["+4,7610",4.76097149098967],["+2,3686",2.3685635512775387]]},"1|1/2|B":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"39ff9277e0b8d4bb…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung e0c2ee7b69b3…","responses":[["0",0.0],["0",0.0],["0",0.0]]}},"kicks":{"8":["+7,1376","+4,7610","+2,3686"],"9":["0","+7,1561","+4,7745"],"10":["0","0","+7,1336"]}},"26_2042":{"name":"N26 · W 2042","cases":{"0|0|aus":{"left":"0","right":"1/16","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"1338008ee4c435b9…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/16 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung ae43db4bfba0…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"0|0|A":{"left":"0","right":"1/16","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"1338008ee4c435b9…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/16 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung ae43db4bfba0…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"0|0|B":{"left":"0","right":"1/16","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"1338008ee4c435b9…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/16 an. Der Antrieb beträgt −1 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung ae43db4bfba0…","responses":[["−7,0599",-7.059852271854203],["−4,7094",-4.709372067999485],["−2,3434",-2.3434344145385833]]},"0|1/2|aus":{"left":"0","right":"1/16","main":"1/32","side":"1/32","sum":"1/32 + 1/32 = 1/16","digest":"2ab0910480e2054a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/32 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 81ae839bd7ce…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"0|1/2|A":{"left":"0","right":"1/16","main":"1/32","side":"1/32","sum":"1/32 + 1/32 = 1/16","digest":"2ab0910480e2054a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/32 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 81ae839bd7ce…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"0|1/2|B":{"left":"0","right":"1/16","main":"1/32","side":"1/32","sum":"1/32 + 1/32 = 1/16","digest":"2ab0910480e2054a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/32 an. Der Antrieb beträgt −1/2 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 81ae839bd7ce…","responses":[["−3,5299",-3.5299261359210954],["−2,3547",-2.354686033997079],["−1,1717",-1.17171720726566]]},"1/4|0|aus":{"left":"1/64","right":"3/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"032a99ac37eb981d…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/64 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung da9729f1d542…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1/4|0|A":{"left":"1/64","right":"3/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"032a99ac37eb981d…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/64 an. Der Antrieb beträgt 1/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung da9729f1d542…","responses":[["+1,7650",1.7649630679560426],["+1,1773",1.1773430169965418],["+0,5859",0.5858586036301067]]},"1/4|0|B":{"left":"1/64","right":"3/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"032a99ac37eb981d…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/64 an. Der Antrieb beträgt −3/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung da9729f1d542…","responses":[["−5,2949",-5.294889203886148],["−3,5320",-3.5320290509976155],["−1,7576",-1.7575758109012138]]},"1/4|1/2|aus":{"left":"1/64","right":"3/64","main":"5/128","side":"3/128","sum":"5/128 + 3/128 = 1/16","digest":"342874887ba2e0b3…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/128 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 37fa2f7b56ec…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1/4|1/2|A":{"left":"1/64","right":"3/64","main":"5/128","side":"3/128","sum":"5/128 + 3/128 = 1/16","digest":"342874887ba2e0b3…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/128 an. Der Antrieb beträgt 1/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 37fa2f7b56ec…","responses":[["+1,7650",1.7649630679560426],["+1,1773",1.1773430169965418],["+0,5859",0.5858586036301066]]},"1/4|1/2|B":{"left":"1/64","right":"3/64","main":"5/128","side":"3/128","sum":"5/128 + 3/128 = 1/16","digest":"342874887ba2e0b3…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/128 an. Der Antrieb beträgt −3/8 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 37fa2f7b56ec…","responses":[["−2,6474",-2.647444601939695],["−1,7660",-1.7660145254973096],["−0,8788",-0.8787879054485643]]},"1/2|0|aus":{"left":"1/32","right":"1/32","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"45f5fbe54ccdd66a…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/32 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung ab7775c7ac22…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1/2|0|A":{"left":"1/32","right":"1/32","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"45f5fbe54ccdd66a…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/32 an. Der Antrieb beträgt 1/2 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung ab7775c7ac22…","responses":[["+3,5299",3.529926135909082],["+2,3547",2.3546860339917517],["+1,1717",1.1717172072583977]]},"1/2|0|B":{"left":"1/32","right":"1/32","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"45f5fbe54ccdd66a…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/32 an. Der Antrieb beträgt −1/2 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung ab7775c7ac22…","responses":[["−3,5299",-3.5299261359210954],["−2,3547",-2.354686033997079],["−1,1717",-1.1717172072656603]]},"1/2|1/2|aus":{"left":"1/32","right":"1/32","main":"3/64","side":"1/64","sum":"3/64 + 1/64 = 1/16","digest":"a4182903afd9a857…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/64 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung e7113b24cc0d…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1/2|1/2|A":{"left":"1/32","right":"1/32","main":"3/64","side":"1/64","sum":"3/64 + 1/64 = 1/16","digest":"a4182903afd9a857…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/64 an. Der Antrieb beträgt 1/2 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung e7113b24cc0d…","responses":[["+3,5299",3.529926135909082],["+2,3547",2.3546860339917517],["+1,1717",1.1717172072583975]]},"1/2|1/2|B":{"left":"1/32","right":"1/32","main":"3/64","side":"1/64","sum":"3/64 + 1/64 = 1/16","digest":"a4182903afd9a857…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/64 an. Der Antrieb beträgt −1/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung e7113b24cc0d…","responses":[["−1,7650",-1.7649630679590458],["−1,1773",-1.1773430169978736],["−0,5859",-0.5858586036319223]]},"3/4|0|aus":{"left":"3/64","right":"1/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"fb613f5761c7d8b4…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/64 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 8c27f4695384…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"3/4|0|A":{"left":"3/64","right":"1/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"fb613f5761c7d8b4…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/64 an. Der Antrieb beträgt 3/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 8c27f4695384…","responses":[["+5,2949",5.2948892038591175],["+3,5320",3.53202905098563],["+1,7576",1.757575810884873]]},"3/4|0|B":{"left":"3/64","right":"1/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"fb613f5761c7d8b4…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/64 an. Der Antrieb beträgt −1/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 8c27f4695384…","responses":[["−1,7650",-1.7649630679590458],["−1,1773",-1.1773430169978736],["−0,5859",-0.5858586036319223]]},"3/4|1/2|aus":{"left":"3/64","right":"1/64","main":"7/128","side":"1/128","sum":"7/128 + 1/128 = 1/16","digest":"64d6cab81c71011a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/128 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 14b4e0fba500…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"3/4|1/2|A":{"left":"3/64","right":"1/64","main":"7/128","side":"1/128","sum":"7/128 + 1/128 = 1/16","digest":"64d6cab81c71011a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/128 an. Der Antrieb beträgt 3/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 14b4e0fba500…","responses":[["+5,2949",5.2948892038591175],["+3,5320",3.53202905098563],["+1,7576",1.7575758108848727]]},"3/4|1/2|B":{"left":"3/64","right":"1/64","main":"7/128","side":"1/128","sum":"7/128 + 1/128 = 1/16","digest":"64d6cab81c71011a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/128 an. Der Antrieb beträgt −1/8 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 14b4e0fba500…","responses":[["−0,8825",-0.8824815339791475],["−0,5887",-0.5886715084987703],["−0,2929",-0.2929293018157342]]},"1|0|aus":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"934107fd8f695461…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 615765614abb…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1|0|A":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"934107fd8f695461…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 1 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 615765614abb…","responses":[["+7,0599",7.059852271806149],["+4,7094",4.709372067978176],["+2,3434",2.3434344145095323]]},"1|0|B":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"934107fd8f695461…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 615765614abb…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1|1/2|aus":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"39ff9277e0b8d4bb…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 5ef20b40372c…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1|1/2|A":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"39ff9277e0b8d4bb…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 1 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 5ef20b40372c…","responses":[["+7,0599",7.059852271806149],["+4,7094",4.709372067978175],["+2,3434",2.3434344145095323]]},"1|1/2|B":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"39ff9277e0b8d4bb…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 5ef20b40372c…","responses":[["0",0.0],["0",0.0],["0",0.0]]}},"kicks":{"8":["+7,0599","+4,7094","+2,3434"],"9":["0","+7,0780","+4,7226"],"10":["0","0","+7,0559"]}},"26_2054":{"name":"N26 · W 2054","cases":{"0|0|aus":{"left":"0","right":"1/16","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"1338008ee4c435b9…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/16 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 0b347186aebd…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"0|0|A":{"left":"0","right":"1/16","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"1338008ee4c435b9…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/16 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 0b347186aebd…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"0|0|B":{"left":"0","right":"1/16","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"1338008ee4c435b9…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/16 an. Der Antrieb beträgt −1 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 0b347186aebd…","responses":[["−7,0599",-7.059852331515952],["−4,7094",-4.7093720908747585],["−2,3434",-2.3434344706757066]]},"0|1/2|aus":{"left":"0","right":"1/16","main":"1/32","side":"1/32","sum":"1/32 + 1/32 = 1/16","digest":"2ab0910480e2054a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/32 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 8aba9423ea8d…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"0|1/2|A":{"left":"0","right":"1/16","main":"1/32","side":"1/32","sum":"1/32 + 1/32 = 1/16","digest":"2ab0910480e2054a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/32 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 8aba9423ea8d…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"0|1/2|B":{"left":"0","right":"1/16","main":"1/32","side":"1/32","sum":"1/32 + 1/32 = 1/16","digest":"2ab0910480e2054a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 0 und 1/32 an. Der Antrieb beträgt −1/2 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 8aba9423ea8d…","responses":[["−3,5299",-3.529926165751969],["−2,3547",-2.3546860454347156],["−1,1717",-1.1717172353342218]]},"1/4|0|aus":{"left":"1/64","right":"3/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"032a99ac37eb981d…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/64 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 3c6e5b8c058c…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1/4|0|A":{"left":"1/64","right":"3/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"032a99ac37eb981d…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/64 an. Der Antrieb beträgt 1/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 3c6e5b8c058c…","responses":[["+1,7650",1.7649630828714793],["+1,1773",1.17734302271536],["+0,5859",0.5858586176643875]]},"1/4|0|B":{"left":"1/64","right":"3/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"032a99ac37eb981d…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/64 an. Der Antrieb beträgt −3/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 3c6e5b8c058c…","responses":[["−5,2949",-5.294889248632458],["−3,5320",-3.5320290681540714],["−1,7576",-1.7575758530040564]]},"1/4|1/2|aus":{"left":"1/64","right":"3/64","main":"5/128","side":"3/128","sum":"5/128 + 3/128 = 1/16","digest":"342874887ba2e0b3…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/128 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 79ff5f15d706…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1/4|1/2|A":{"left":"1/64","right":"3/64","main":"5/128","side":"3/128","sum":"5/128 + 3/128 = 1/16","digest":"342874887ba2e0b3…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/128 an. Der Antrieb beträgt 1/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 79ff5f15d706…","responses":[["+1,7650",1.7649630828714793],["+1,1773",1.17734302271536],["+0,5859",0.5858586176643874]]},"1/4|1/2|B":{"left":"1/64","right":"3/64","main":"5/128","side":"3/128","sum":"5/128 + 3/128 = 1/16","digest":"342874887ba2e0b3…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/64 und 3/128 an. Der Antrieb beträgt −3/8 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 79ff5f15d706…","responses":[["−2,6474",-2.6474446243128504],["−1,7660",-1.766014534075537],["−0,8788",-0.8787879264999856]]},"1/2|0|aus":{"left":"1/32","right":"1/32","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"45f5fbe54ccdd66a…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/32 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung e00a843837d1…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1/2|0|A":{"left":"1/32","right":"1/32","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"45f5fbe54ccdd66a…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/32 an. Der Antrieb beträgt 1/2 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung e00a843837d1…","responses":[["+3,5299",3.529926165739955],["+2,3547",2.3546860454293883],["+1,1717",1.1717172353269594]]},"1/2|0|B":{"left":"1/32","right":"1/32","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"45f5fbe54ccdd66a…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/32 an. Der Antrieb beträgt −1/2 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung e00a843837d1…","responses":[["−3,5299",-3.529926165751969],["−2,3547",-2.3546860454347156],["−1,1717",-1.171717235334222]]},"1/2|1/2|aus":{"left":"1/32","right":"1/32","main":"3/64","side":"1/64","sum":"3/64 + 1/64 = 1/16","digest":"a4182903afd9a857…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/64 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung df22065bf473…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1/2|1/2|A":{"left":"1/32","right":"1/32","main":"3/64","side":"1/64","sum":"3/64 + 1/64 = 1/16","digest":"a4182903afd9a857…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/64 an. Der Antrieb beträgt 1/2 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung df22065bf473…","responses":[["+3,5299",3.529926165739955],["+2,3547",2.3546860454293883],["+1,1717",1.1717172353269592]]},"1/2|1/2|B":{"left":"1/32","right":"1/32","main":"3/64","side":"1/64","sum":"3/64 + 1/64 = 1/16","digest":"a4182903afd9a857…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/32 und 1/64 an. Der Antrieb beträgt −1/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung df22065bf473…","responses":[["−1,7650",-1.7649630828744827],["−1,1773",-1.177343022716692],["−0,5859",-0.5858586176662032]]},"3/4|0|aus":{"left":"3/64","right":"1/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"fb613f5761c7d8b4…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/64 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 0935f732a510…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"3/4|0|A":{"left":"3/64","right":"1/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"fb613f5761c7d8b4…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/64 an. Der Antrieb beträgt 3/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 0935f732a510…","responses":[["+5,2949",5.294889248605428],["+3,5320",3.5320290681420845],["+1,7576",1.7575758529877155]]},"3/4|0|B":{"left":"3/64","right":"1/64","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"fb613f5761c7d8b4…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/64 an. Der Antrieb beträgt −1/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 0935f732a510…","responses":[["−1,7650",-1.7649630828744827],["−1,1773",-1.177343022716692],["−0,5859",-0.5858586176662032]]},"3/4|1/2|aus":{"left":"3/64","right":"1/64","main":"7/128","side":"1/128","sum":"7/128 + 1/128 = 1/16","digest":"64d6cab81c71011a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/128 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 438cbf4f7b44…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"3/4|1/2|A":{"left":"3/64","right":"1/64","main":"7/128","side":"1/128","sum":"7/128 + 1/128 = 1/16","digest":"64d6cab81c71011a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/128 an. Der Antrieb beträgt 3/4 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 438cbf4f7b44…","responses":[["+5,2949",5.294889248605428],["+3,5320",3.5320290681420845],["+1,7576",1.7575758529877152]]},"3/4|1/2|B":{"left":"3/64","right":"1/64","main":"7/128","side":"1/128","sum":"7/128 + 1/128 = 1/16","digest":"64d6cab81c71011a…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 3/64 und 1/128 an. Der Antrieb beträgt −1/8 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung 438cbf4f7b44…","responses":[["−0,8825",-0.882481541436866],["−0,5887",-0.5886715113581795],["−0,2929",-0.29292930883287466]]},"1|0|aus":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"934107fd8f695461…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung b9d89c2e659e…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1|0|A":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"934107fd8f695461…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 1 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung b9d89c2e659e…","responses":[["+7,0599",7.059852331467898],["+4,7094",4.709372090853449],["+2,3434",2.3434344706466557]]},"1|0|B":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"934107fd8f695461…","context":"Ohne Seitenabfluss passt die Markierung auch auf die vorbereitete Stromlösung aus #549.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung b9d89c2e659e…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1|1/2|aus":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"39ff9277e0b8d4bb…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung d59ed0cb7acf…","responses":[["0",0.0],["0",0.0],["0",0.0]]},"1|1/2|A":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"39ff9277e0b8d4bb…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 1 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung d59ed0cb7acf…","responses":[["+7,0599",7.059852331467898],["+4,7094",4.709372090853449],["+2,3434",2.3434344706466557]]},"1|1/2|B":{"left":"1/16","right":"0","main":"1/16","side":"0","sum":"1/16 + 0 = 1/16","digest":"39ff9277e0b8d4bb…","context":"Der Seitenweg erfordert einen neu präparierten Träger. In #549 fliesst von 19 nach 21 kein Material.","detail":"Bei 7 kommen über 18 und 19 die Mengen 1/16 und 0 an. Der Antrieb beträgt 0 × 10⁻⁶. Der Stand vor der Leserwahl hat die Kennung d59ed0cb7acf…","responses":[["0",0.0],["0",0.0],["0",0.0]]}},"kicks":{"8":["+7,0599","+4,7094","+2,3434"],"9":["0","+7,0780","+4,7226"],"10":["0","0","+7,0559"]}}}, el=id=>document.getElementById(id);
+let mode='A',loc=10;
+function show(){
+ const k=el('prep').value,r=el('split').value,b=el('leak').value, row=data[k].cases[[r,b,mode].join('|')];
+ const fill=(id,v)=>{el(id).textContent=v};
+ for(let id of ['left','right','main','side','sum','digest','context','detail'])fill(id,row[id]);
+ fill('setting',data[k].name+' · '+({aus:'Aus',A:'Leser 18',B:'Leser 19'})[mode]);
+ for(let i of [8,9,10]){
+   let d=row.responses[i-8],val=d[1],bar=el('bar'+i);
+   fill('v'+i,d[0]);el('plot'+i).className='plot '+(val>0?'pos':val<0?'neg':'zero');
+   bar.style.left=(50+Math.min(0,val)*6.25)+'%';bar.style.width=(Math.abs(val)*6.25)+'%';
+   let fixed=i<loc;
+   el('cell'+i).className=fixed?'locked':'';
+   fill('time'+i,fixed?'unverändert':data[k].kicks[loc][i-8]);
+   el('k'+i).setAttribute('aria-pressed',String(i===loc));
+ }
+ fill('kdesc',data[k].name+' · Last an '+loc+' · Leser aus, kein Seitenabfluss. Werte in Milliardsteln einer Modellzeiteinheit.');
+ for(let i of ['aus','A','B'])el(i==='aus'?'off':i).setAttribute('aria-pressed',String(i===mode));
+}
+for(let i of ['aus','A','B'])el(i==='aus'?'off':i).addEventListener('click',()=>{mode=i;show()});
+for(let i of [8,9,10])el('k'+i).addEventListener('click',()=>{loc=i;show()});
+for(let i of ['prep','split','leak'])el(i).addEventListener('change',show);
+show();
+for(let i of ['settings','picker','kicks'])el(i).hidden=false;
+</script></body></html>
