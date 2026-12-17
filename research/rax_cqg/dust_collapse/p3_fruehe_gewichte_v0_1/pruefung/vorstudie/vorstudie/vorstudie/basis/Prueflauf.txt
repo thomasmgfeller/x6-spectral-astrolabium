@@ -1,0 +1,22 @@
+X6 CST-DUST · 17. Dezember 2026 · Interne Prüfung · CPython 3.12.16
+Quellstand 77451e86cc9cb36eb8c6c73848074194baef3551 (#541)
+Vollständiger Lauf des Rechenpakets in einem separaten entpackten Verzeichnis
+python3 -I -B -S verify.py --full --jobs 4
+
+SHA-256 PASS 49 Dateien
+Erstversuch abgeschlossen
+Nachtests abgeschlossen
+Reproduktion PASS 19 Dateien bytegleich
+Treffer mit Kräften / mit Gewicht 4: 28 31 von 31
+PASS 4 parameter vectors reconstructed
+PASS 2 pairs, 4 histories, 16 certified roots
+PASS 31 + 4 | w4, reziproke Sonde, Rundung und Freigabe von t3
+fixed.json bytegleich
+boxen.json bytegleich
+intervalle.json bytegleich
+audit.json bytegleich
+PASS · 39 Geschichten · 47 Messmeldungen · 66 Boxen · 262 Richtungen · P3 HOLD
+
+Das äussere Manifest wird nach Ergänzung des Berichtes und dieses Protokolls erstellt.
+Es deckt die Nutzdateien einschliesslich des inneren Manifests ab. Das aktuelle
+Ergebnis der Integritätsprüfung erscheint beim Aufruf von verify.py --hash-only.
