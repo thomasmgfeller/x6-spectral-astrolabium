@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de-CH"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Mechanische Laufzeit und X6-Feldzeit</title>
+<meta name="description" content="Wie sich die mechanische Uhr auf demselben Materialweg prüfen lässt. Zwei mögliche Uhrengänge, eine fehlende Phasenmessung und ein getrennter Vergleich am Vorratsrad.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.57 system-ui,sans-serif}header{background:#102e40;color:white;border-top:6px solid #52c4a8}header>div,main,footer{max-width:860px;margin:auto;padding:clamp(20px,5vw,42px)}h1{font:500 clamp(2rem,6vw,3.15rem)/1.1 Georgia,serif;margin:.4em 0}h2{line-height:1.22;font-size:1.4rem;margin:0 0 .6em}small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}nav a{padding:.65em .85em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}nav a:hover,nav a:focus-visible{text-decoration:underline}section{padding-bottom:1em;margin-bottom:1.4em;border-bottom:1px solid #c9d8d5}section:last-child{margin-bottom:0}strong{font-weight:700}code{overflow-wrap:anywhere;font-size:.9em}footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #c58936;color:#623c11}
+
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:.5rem .2rem;border-bottom:1px solid #d0dfdc;text-align:right}td:first-child,th:first-child{text-align:left}@media(max-width:520px){table{font-size:.85rem}}
+td:first-child,th:first-child{width:41%} nav a:focus-visible{outline:3px solid white}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.7rem;text-align:right;border-bottom:1px solid #d4dfdf}th{background:#eaf3ef}td:first-child,th:first-child{text-align:left}.scroll{overflow-x:auto}.numbers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}.numbers div{padding:15px;background:#e6f1ee;border-top:3px solid #05675e;line-height:1.45}.numbers b{display:block;font-size:1.22em;margin-bottom:.25em}.numbers div+div{background:#e8eef1;border-color:#3d6583}@media(max-width:510px){.numbers{grid-template-columns:1fr}.numbers div{font-size:.94em;padding:12px}th,td{padding:.5rem .3rem;font-size:.88rem}}
+
+td:last-child{white-space:nowrap}th,td{vertical-align:top}.small{font-size:.9em;color:#415c68}
+
+td:first-child,th:first-child{width:auto}th{vertical-align:bottom}td{white-space:nowrap}.notice{color:#415c68;font-size:.93em}
+
+th:first-child,td:first-child{width:auto}.scroll:focus-visible{outline:2px solid #005a52}.numbers b{font-variant-numeric:tabular-nums}
+
+h1,h2{overflow-wrap:anywhere}.scroll table{min-width:380px}.scroll th{vertical-align:bottom}
+
+td:first-child,th:first-child{width:58%}.scroll table{min-width:345px}.scroll th{vertical-align:bottom}
+
+.scroll th:first-child,.scroll td:first-child{width:32%}.scroll table{min-width:315px}
+.scroll th,.scroll td{padding:.62rem .55rem}
+.numbers div{overflow-wrap:anywhere}code{overflow-wrap:anywhere}
+</style></head><body>
+<header><div><small>X6 · CST-DUST / 17. DEZEMBER 2026</small>
+<h1>Wie schnell läuft die mechanische Uhr?</h1>
+<p>Die Rotoren speichern ihre Impulse. Wie weit sie sich zwischen den Ereignissen 8, 9 und 10 gedreht haben, wurde bisher nicht aufgezeichnet. Deshalb passen mehrere Uhrengänge zu denselben Daten.</p>
+<nav aria-label="Studie und Nachrechnung"><a href="X6_Zeiteichung.html">Uhrengänge vergleichen</a><a href="X6_Zeiteichung_Pruefpaket.zip" download>Prüfpaket · ZIP · 13,73 MB</a></nav>
+</div></header><main>
+<section><h2>Ein Materialweg für zwei Uhren</h2>
+<p>In der <a href="../p3_impulsuebergabe_v0_1/index.html">Vorstudie zur Impulsübergabe</a> war offen, ob die Zeit für zwei Schaltperioden reicht. Dafür muss bekannt sein, wie viele X6-Zeiteinheiten während einer mechanischen Zeiteinheit verstreichen. Dieses Verhältnis heisst hier ρ.</p>
+<p>Der Versuch verfolgt denselben Materialträger von 7 über 8 und 9 bis 10. Die Mechanik läuft auch dann weiter, wenn die Kupplung offen ist. Die bisher erfassten Kontakte geben nur die Dauer der aktiven Abschnitte an.</p>
+<div class="numbers"><div><b>56 von 56</b>In jedem Lastbereich überschätzt der aus Kontakt 8 allein abgeleitete Gang die beiden späteren Zeitabstände. Auch eine gleich lange Pause pro Kontakt scheidet aus.</div><div><b>0,05 und 0,10</b>Mit veränderlichen Pausen ergeben beide Gänge dieselben gespeicherten Feldwerte, Impulse und Wärmestände. Die unbekannten Drehwinkel unterscheiden sich.</div></div></section>
+<section><h2>Wie viel Zeit bleibt für zwei Perioden?</h2>
+<p>Von 280 untersuchten Fortsetzungen sind 276 zeitlich geordnet. Die Tabelle zeigt, wie viele davon für beide Perioden ausreichen würden, falls der jeweils angenommene Gang gilt. H und 4H sind die beiden Gewichtungen des Feldanteils der Wirkung.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Freigaben je angenommenem Gang"><table><thead><tr><th scope="col">Gang ρ</th><th scope="col">Bei H</th><th scope="col">Bei 4H</th></tr></thead><tbody>
+<tr><td>0,05</td><td>276</td><td>276</td></tr>
+<tr><td>0,10</td><td>276</td><td>276</td></tr>
+<tr><td>1,00</td><td>252</td><td>224</td></tr>
+<tr><td>1,50</td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<p class="small">Die Anzahlen sind bedingte Modellvorhersagen. Sie werden bei der Eichung nicht als Messdaten verwendet. Bei mehreren direkten Vorgängern beginnt das Zeitfenster am spätesten von ihnen.</p></section>
+<section><h2>Welche Ablesung fehlt?</h2>
+<p>Ab dem Ende von Kontakt 8 drehen sich vier mitgeführte Rotoren frei. Ihre relative Winkeldrehung einschliesslich ganzer Umdrehungen liefert bei bekannter mechanischer Impulsskala die verstrichene Zeit. Das erste Paar 16 und 17 misst von 8 bis 9. Das zweite Paar 11 und 20 prüft den Gang von 9 bis 10.</p>
+<p>Ein gemeinsamer Skalenfehler kann beide Paare gleich verschieben. Eine getrennte Messung am Vorratsrad prüft die Laufzeit anhand von sieben Impulswerten und den freien Winkelwegen vor und nach dem Kontakt. Im Modell erkennt sie in allen 15 120 simulierten Vergleichen den eingebauten Fehler von einem Prozent, sofern die Radskala stimmt.</p>
+<p class="note"><strong>Die Eichung bleibt offen.</strong> Die Simulation prüft das Messverfahren. Für eine Bestimmung am Träger fehlen synchrone Winkelablesungen. Auch die Deutung der X6-Feldzeit als physikalische Staubeigenzeit und die gemeinsame Messung von Masse, Eigenzeit und Arealradius bleiben offen.</p></section>
+<section><h2>Herleitung und Nachrechnung</h2>
+<p>Der Bericht enthält den Vergleich der 56 Lastbereiche, einen Regler für die Zeitfenster und fünf Beispiele zur Auswertung der Anzeigen. Zur vollständigen Nachrechnung das ZIP entpacken und im Ordner X6_Zeiteichung mit CPython 3.12 ausführen.</p>
+<p><code>python3 -I -B -S verify.py --with-base --jobs 4</code></p>
+<p><a href="pruefung/README.md">Anleitung</a> · <a href="pruefung/Nachweis.md">Herleitung</a> · <a href="pruefung/Plan.json">Versuchsplan</a> · <a href="pruefung/Zusatz.json">Zusatzversuch</a> · <a href="pruefung/daten/Kontakte.json">Kontaktdaten</a> · <a href="pruefung/daten/Fenster.json">Zeitfenster</a> · <a href="pruefung/Prueflauf.txt">Prüfprotokoll</a> · <a href="SHA256SUMS">Prüfsummen der Quelldateien</a></p>
+<p>SHA-256 des vollständigen Archivs<br><code>aaf989791ad731483ecb04a9f80510e3df45d537d03c735ccaa543a35a43d2b3</code></p></section>
+</main><footer><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/p3_zeiteichung_v0_1">Studienordner auf GitHub</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse">Staubkollaps auf GitHub</a></footer></body></html>
