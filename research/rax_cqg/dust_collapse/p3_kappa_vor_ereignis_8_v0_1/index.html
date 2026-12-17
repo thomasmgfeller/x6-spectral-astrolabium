@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de-CH"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Eichung der Materialsteifigkeit κ vor Ereignis 8</title>
+<meta name="description" content="Frühe Zeiten und Gewichte liefern in 63 stationären Modellfällen ein Intervall für die Steifigkeit κ. Der Bericht zeigt die benötigte Auflösung und die Rolle der Rückwirkung.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.57 system-ui,sans-serif}header{background:#102e40;color:white;border-top:6px solid #52c4a8}header>div,main,footer{max-width:860px;margin:auto;padding:clamp(20px,5vw,42px)}h1{font:500 clamp(2rem,6vw,3.15rem)/1.1 Georgia,serif;margin:.4em 0}h2{line-height:1.22;font-size:1.4rem;margin:0 0 .6em}small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}nav a{padding:.65em .85em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}nav a:hover,nav a:focus-visible{text-decoration:underline}section{padding-bottom:1em;margin-bottom:1.4em;border-bottom:1px solid #c9d8d5}section:last-child{margin-bottom:0}strong{font-weight:700}code{overflow-wrap:anywhere;font-size:.9em}footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #c58936;color:#623c11}
+
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:.5rem .2rem;border-bottom:1px solid #d0dfdc;text-align:right}td:first-child,th:first-child{text-align:left}@media(max-width:520px){table{font-size:.85rem}}
+td:first-child,th:first-child{width:60%} nav a:focus-visible{outline:3px solid white}
+td:first-child,th:first-child{width:44%}th{vertical-align:bottom}a:focus-visible{outline:3px solid #ae641c}.scroll{overflow-x:auto}table{min-width:420px}.result{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.result div{padding:14px;background:#e6f1ee;border-top:3px solid #05675e;line-height:1.4}.result b{display:block;font-size:1.8em}.result div:first-child{background:#e8eef1;border-color:#3d6583}@media(max-width:480px){.result div{font-size:.87em;padding:10px}.result b{font-size:1.45em}}
+</style></head><body>
+<header><div><small>X6 · CST-DUST / 17. DEZEMBER 2026</small>
+<h1>Lässt sich κ vor Ereignis 8 eichen?</h1>
+<p>In 63 stationären Modellfällen genügt eine Messung an strikten Vorgängern von Ereignis 8, um die Materialsteifigkeit einzugrenzen. Die Information stammt aus der Rückwirkung des vollständigen Systems.</p>
+<nav aria-label="Studie und Reproduktion"><a href="pruefung/X6_Kappa.html">Bericht und interaktiver Vergleich</a><a href="X6_Kappa_Pruefpaket.zip" download>Prüfpaket · ZIP · 1,94 MB</a></nav>
+</div></header><main>
+<section><h2>Was die frühe Eichung ermöglicht</h2>
+<p>In der <a href="../p3_gewicht_und_uhr_v0_1/index.html">Vorstudie zur Gewichtsfolge</a> war κ vorgegeben. Jetzt ermitteln wir für jedes Material ein eigenes Intervall bei der Last W = 2042. Die Eichung verwendet ausschliesslich Messwerte aus der kausalen Vergangenheit von 8. Bei W = 2054 wiederholen wir sie zur Kontrolle.</p>
+<p>Im Zielzustand bei W = 2051 vergleichen wir die Gewichte w₈ und w₉ mit denselben 14 Zeitmarken in beiden Auswertungen. Die Zahl eindeutiger Vorzeichen von w₉ − w₈ steigt deutlich.</p>
+<div class="result"><div><b>2 von 63</b>mit dem Ausgangsbereich 50 ≤ κ ≤ 160</div><div><b>63 von 63</b>mit dem früh ermittelten κ-Intervall</div></div>
+<p>Die spätere Auslese benötigt auch die Zeiten an 8, 9 und 10. Diese Werte sind für die Eichung gesperrt.</p>
+</section>
+<section><h2>Welche Auflösung reicht?</h2>
+<p>In beiden Verfahren liegt die Breite des κ-Intervalls für alle 63 Fälle unter 10⁻¹⁵. Die Stellenzahlen bezeichnen getestete Nachkommastellen in Modelleinheiten. Die Zeitmarken im Zielzustand haben jeweils 19 Nachkommastellen.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Frühe Anzeigen</th><th scope="col">Stellen</th><th scope="col">Grösste κ-Breite ≤</th></tr></thead>
+<tbody><tr><td>16 Zeiten und 8 Gewichte</td><td>30</td><td>2,511 · 10⁻¹⁶</td></tr>
+<tr><td>Zusätzlich 3 Kraftanzeigen</td><td>26</td><td>4,121 · 10⁻¹⁶</td></tr></tbody></table></div>
+<p>Die simulierten Kräfte werden vor der Zeitrundung bestimmt und separat gerundet. Bei 17 Nachkommastellen liefern zwei Paare jeweils dieselben frühen Anzeigen trotz unterschiedlicher Steifigkeiten. Auch die drei zusätzlichen Kräfte lösen diese Mehrdeutigkeit in den beiden Paaren nicht auf.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Die Studie setzt ein festes Endgewicht und stationäre Rückwirkung voraus. Beschränkt man die Gleichungen auf die 19 frühen Ereignisse, fällt κ aus der Wirkung heraus. Eine autonome Frühprognose und die physikalische Machbarkeit der geforderten Messgenauigkeit bleiben offen.</p></section>
+<section><h2>Nachweise und Reproduktion</h2>
+<p>Das Archiv enthält den interaktiven Bericht, die Eingabebeispiele, alle 63 Modellfälle und die entpackte Vorstudie. Im Ordner X6_Kappa mit Python 3.12 und Standardbibliothek ausführen.</p>
+<p><code>python3 -I -B -S verify.py --with-base --jobs 4</code></p>
+<p><a href="pruefung/Nachweis.md">Herleitung</a> · <a href="pruefung/README.md">Anleitung</a> · <a href="pruefung/Ergebnisse.json">Ergebnisse</a> · <a href="pruefung/Spielraum.json">Fehlergrenzen</a> · <a href="pruefung/Prueflauf.txt">Prüflauf</a> · <a href="SHA256SUMS">Prüfsummen</a></p>
+<p>SHA-256 des ZIP-Archivs<br><code>64e9b5465b786fb7ee913d2ec99dded903e35640f9224a427da341b2297180fa</code></p></section>
+</main><footer><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/p3_kappa_vor_ereignis_8_v0_1">Studienordner auf GitHub</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse">Staubkollaps auf GitHub</a></footer></body></html>

@@ -1,0 +1,747 @@
+<!doctype html><html lang="de-CH"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X6 · Wann zeigt die Uhr einen Gewichtsunterschied?</title>
+<style>
+
+:root{color-scheme:light;--teal:#00665d;--warm:#934619;--ink:#112e41;--muted:#446273;--bd:#d5dedc;--cream:#f6f7f3;--blue:#21558a}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--cream);font:17px/1.57 system-ui,-apple-system,sans-serif}
+main,header>div,footer{width:min(95%,960px);margin:0 auto}header{background:#102e40;color:#fff;padding:22px 0 38px}header>div{padding:0 22px}
+.mast,.plotcap,.axis,.flex{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mast{font-size:13px;letter-spacing:.08em;color:#c4e9de;font-weight:650;border-bottom:1px solid #ffffff40;padding-bottom:18px}
+.hold{border:1px solid #c59164;padding:4px 10px;border-radius:3px;color:#ffd8a8;white-space:nowrap}
+h1,h2,h3,p{margin:0 0 .68em}h1,h2,h3{line-height:1.17;letter-spacing:-.028em}
+h1{margin:28px 0 14px;font:normal clamp(37px,6.4vw,63px)/1.04 Georgia,serif;letter-spacing:-.034em}
+.lead{font-size:clamp(17px,2.5vw,21px);line-height:1.47;max-width:780px;color:#e4f0f3}
+.meta{font-size:14px;color:#b6d6de;margin-top:23px}
+article{padding:26px 28px;margin:20px 0;background:white;border-radius:10px;border:1px solid var(--bd)}
+h2{font-size:clamp(24px,3.5vw,31px)}h3{font-size:21px;margin-top:.5em}p{max-width:83ch}
+.cap{color:var(--teal);font-size:13px;font-weight:750;letter-spacing:.115em;text-transform:uppercase;margin-bottom:10px}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0;gap:13px}
+.badges>div{padding:12px 15px 15px;background:#ecf5f2;border-top:3px solid var(--teal);font-size:15px;line-height:1.38}
+.badges b{display:block;font-size:32px;letter-spacing:-.04em}
+.notice{padding:15px 17px;background:#f9f3e8;border-left:4px solid #be7a39;color:#583a17}
+.small,footer{font-size:15px;color:var(--muted)}
+.pick{padding:5px;display:inline-flex;background:#e9eeef;border-radius:8px}
+button{appearance:none;background:none;color:var(--ink);font:700 16px system-ui;cursor:pointer;padding:12px 22px;border:0;border-radius:5px;min-height:44px}
+button[aria-pressed=true]{color:white;background:var(--ink)}button:focus-visible,summary:focus-visible{outline:3px solid #c77823}
+.pane{margin-top:18px}.axis{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;position:relative;padding-top:7px}.axis span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.plot{margin:4px 0 13px;padding:7px 0 0;border-top:1px solid #dbe3e5;font-size:15px}
+.plotcap{font-weight:600;align-items:baseline}.plotcap b{color:var(--bar);white-space:nowrap}
+.neg{--bar:var(--blue)}.pos{--bar:var(--teal)}.both{--bar:var(--warm)}
+.track{height:25px;position:relative;margin:6px 0;background:repeating-linear-gradient(90deg,#dae3e2 0 1px,transparent 1px 10%),#f1f5f4}
+.track::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:2px solid #0c293a}
+.track span{position:absolute;top:6px;height:13px;border-radius:2px;background:var(--bar)}
+.extent{font-variant-numeric:tabular-nums;text-align:center;font-size:14px}
+.rule{border-top:1px solid var(--bd);padding-top:23px;margin-top:25px}
+details{margin:14px 0 0;border-top:1px solid var(--bd);overflow-wrap:anywhere}
+summary{font-weight:650;color:var(--teal);padding:14px 0;cursor:pointer}
+details p,details li{font-size:16px}details h3{margin-top:1.3em}
+pre,.formula{font-family:ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;font-size:15px;background:#f0f5f5;padding:14px;border-radius:5px}
+.wide{max-width:100%;overflow:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{border-bottom:1px solid var(--bd);padding:10px;text-align:left;vertical-align:top}th{background:#ecf2f1}.archive td{white-space:nowrap}
+footer{padding:12px 20px 45px}a{color:var(--teal)}sup{line-height:0}
+@media(max-width:610px){body{font-size:16px}header{padding:15px 0 25px}header>div{padding:0 9px}.mast{font-size:11px}.meta{font-size:12px}article{padding:20px 15px;margin:12px 0}.badges{gap:5px}.badges>div{padding:7px;font-size:13px;overflow-wrap:anywhere}.badges b{font-size:26px}.plotcap{font-size:14px}.flex{flex-wrap:wrap}th,td{padding:8px 5px;font-size:14px}button{padding:10px 19px}}
+@media print{body{background:white;color:#111;font-size:11pt}article{break-inside:auto;border:0;padding:0}header{color:#142f40;background:#fff;padding:0}.mast,.hold,.lead,.meta{color:#142f40}button,.pick{display:none}.pane[hidden]{display:block!important}.pane{break-before:page}.plot,.badges,table{break-inside:avoid}.track,.track span{print-color-adjust:exact}h2,h3,.cap{break-after:avoid}}
+
+[hidden]{display:none!important}
+.lead b{color:#a5efdf} .meta a{color:#c3e9f1}header{border-top:5px solid #68c7ae}
+.tag{font-weight:700;font-size:14px;color:var(--teal)}
+.quote{background:#edf5f5;padding:16px 20px;border-left:4px solid var(--teal)}
+details table{min-width:535px;overflow-wrap:normal}summary{line-height:1.4}
+strong,b{font-variant-numeric:tabular-nums}.wide{overscroll-behavior-inline:contain}
+#lab{margin:18px 0 22px;background:#f0f6f5;padding:20px;border-radius:9px}
+#lab label{font-size:17px;font-weight:630}#stellen{width:100%;display:block;accent-color:#00665d;min-height:44px;margin:0}
+#zahl{display:inline-block;min-width:56px;text-align:center;font-weight:750;font-size:21px;color:white;background:var(--teal);border-radius:5px;padding:3px 8px}
+.sgroup{border-top:1px solid #bccfcd;margin-top:16px;padding-top:16px}
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin:8px 0 8px}
+.dots i{height:23px;border-radius:3px;background:repeating-linear-gradient(45deg,#e4e9e7 0 3px,#fafafa 3px 6px);border:1px solid #aebdbb}
+.dots i.on{background:#007268;border-color:#007268}.dots.blue i.on{background:var(--blue);border-color:var(--blue)}
+.statrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px}.statrow b{font-size:20px;white-space:nowrap}.sgrid{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.sgrid>div{padding:15px 16px;background:#f2f6f7;border-top:3px solid var(--blue)}.sgrid>div:first-child{border-color:var(--teal)}.sgrid p{font-size:16px;margin-bottom:4px}
+#lab .sgrid>div{background:white}.sgrid h3{font-size:19px;margin:.18em 0 .58em}.value{display:block;font-size:23px;margin:4px 0 0;white-space:nowrap}
+table td:not(:first-child){white-space:nowrap}details td:not(:first-child){white-space:normal}
+.last{margin-bottom:0}.num{font-feature-settings:"tnum"}sup{font-size:72%}
+#lab .flex{flex-wrap:nowrap}input:focus-visible{outline:3px solid #b36730}
+@media(max-width:600px){#lab{padding:13px;margin-left:-4px;margin-right:-4px}#lab label{font-size:15px}.sgrid{grid-template-columns:1fr}.dots{gap:2px}.statrow{font-size:15px}.dots i{height:20px}.badges b{font-size:24px}.wide table{min-width:435px}#lab .small{font-size:14px}.value{font-size:20px}}
+@media print{.lead b,.meta a{color:#142f40}#stellen{display:none}table{break-inside:auto}tr{break-inside:avoid}.dots,.dots i,#zahl{print-color-adjust:exact}.wide{overflow:visible}.wide table{min-width:0;white-space:normal;font-size:10pt}.sgrid{break-inside:avoid}}
+</style></head><body>
+<header><div><div class="mast"><span>X6 &nbsp; / &nbsp; CST-DUST &nbsp; / &nbsp; STAUBBALL</span><span class="hold">P3 · OFFEN</span></div>
+<h1>Wann zeigt die Uhr einen Gewichtsunterschied?</h1>
+<p class="lead">Bei gleicher Präparation reagiert die Uhr im Modell auf jede noch so kleine Änderung der Gewichtsdifferenz. <b>Welche Änderung erkennbar ist, hängt vom Fehler der Zeitmessung ab.</b> Die Reihenfolge der beiden Gewichte lässt sich aus diesem einen Uhrensignal allein nicht ablesen.</p>
+<div class="meta">17. Dezember 2026 &nbsp;·&nbsp; N25 und N26 &nbsp;·&nbsp; Modellrechnung im Anschluss an <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/543">#543</a></div></div></header>
+<main><article>
+<div class="cap">01 &nbsp; Der Versuch</div>
+<h2>Zwei aufeinanderfolgende Takte vergleichen</h2>
+<p>Wir lesen die Zeit an den Ereignissen 7, 8 und 9 ab. Vom zweiten Zeitabstand ziehen wir den ersten ab. So entsteht eine Anzeige, die keines der gesuchten Gewichte als Eingabe braucht.</p>
+<div class="sgrid"><div><span class="tag">Was die Uhr anzeigt</span><h3>A = (t₉ − t₈) − (t₈ − t₇)</h3><p>Ist A positiv, dauert der zweite Takt länger als der erste.</p></div>
+<div><span class="tag">Was wir wissen wollen</span><h3>D = w₉ − w₈</h3><p>Ist D positiv, ist das Gewicht an Ereignis 9 grösser als an 8.</p></div></div>
+<p style="margin-top:18px">Für jede der 51 Modellgeschichten ändern wir nur die Last W an Ereignis 3 von 2050 bis 2052. Die Materialwerte und die drei Einstellungen der Präparation bleiben gleich. Alle freien Zeiten, Gewichte und Feldwerte reagieren mit.</p>
+<div class="badges"><div><b>51 / 51</b>A und D steigen gemeinsam mit der Last.</div><div><b>20 / 51</b>Die Gewichte tauschen ihre Reihenfolge.</div><div><b>0 / 51</b>Die beiden Takte werden gleich lang.</div></div>
+<p class="quote"><strong>Auf demselben Lastverlauf gilt für zwei verschiedene Einstellungen</strong><br>44,62 × |ΔD| &lt; |ΔA| &lt; 46,36 × |ΔD|.<br>Ändert sich D um 10⁻¹², ändert sich die Anzeige also um rund 4,5 · 10⁻¹¹ Modellzeiteinheiten.</p>
+<p class="small">Die Schranken gelten auf dem ganzen untersuchten Intervall der jeweils bestätigten Gleichgewichtslösung. W ist eine Stellgrösse. Die Rechnung beschreibt weder eine zeitliche Entwicklung noch die Wirkung eines isolierten Eingriffs in D.</p>
+</article>
+<article>
+<div class="cap">02 &nbsp; Messgrenze</div>
+<h2>Wie genau müsste die Uhr sein?</h2>
+<p>In 20 Geschichten lässt sich rechnerisch eine Last finden, bei der die Gewichte gleich sind. Wir vergleichen die Uhrenanzeige bei diesem Gleichstand mit der Anzeige bei W = 2051. Jede der drei Zeitmarken darf bei jeder Ablesung um bis zu einen halben Schritt abweichen.</p>
+<div id="lab">
+<div class="flex"><label for="stellen">Nachkommastellen je Zeitmarke</label><output id="zahl" for="stellen">17</output></div>
+<div id="bedienung" hidden><input id="stellen" type="range" min="8" max="22" value="17" step="1" aria-label="Nachkommastellen je Zeitmarke"><div class="flex small"><span>8 · gröber</span><span>22 · feiner</span></div></div>
+<div class="sgroup" aria-live="polite">
+<div class="sgrid"><div><span class="small">Maximaler Fehler je Zeitmarke</span><b class="value" id="eps">5 · 10⁻¹⁸</b></div>
+<div><span class="small">Sicher getrennt für |ΔD| über</span><b class="value" id="limit">8,965 · 10⁻¹⁹</b></div></div>
+<div class="sgroup"><div class="statrow"><span>Anzeigenbereiche getrennt</span><b id="count">16 von 20</b></div>
+<div id="segments" class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<p class="small">Die beiden Zustände können bei den erlaubten Fehlern keine gemeinsame Anzeige A liefern.</p></div>
+<div class="statrow"><span>Richtung aus zwei Messungen immer belegbar</span><b id="certain">16 von 20</b></div>
+<div id="checks" class="dots blue" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<p class="small last">Auch bei den ungünstigsten Anzeigen schliesst das berechnete Fehlerintervall für die Änderung die Null aus.</p>
+</div></div>
+<p class="notice">Die 20 Gleichstände sind aus dem Modell bekannt. Für einen realen Versuch müsste der Nullpunkt der Gewichtsdifferenz unabhängig geeicht sein. Die Zahlen sind keine Spezifikation für eine vorhandene Uhr.</p>
+<details><summary>Warum 8 und 16 mal der Zeitfehler zählen</summary><p>Im Zeitkontrast tragen die drei Zeitmarken die Faktoren 1, −2 und 1. Bei einem maximalen Fehler ε jeder Marke hat A daher einen Fehler von höchstens 4ε. Die beiden möglichen Anzeigenbereiche sind getrennt, wenn die wahre Differenz grösser als 8ε ist.</p>
+<p>Die Differenz zweier abgelesener Werte kann selbst bereits um 8ε verschoben sein. Um auch nach Hinzufügen des Fehlerintervalls sicher ausserhalb von null zu bleiben, genügt ein wahrer Abstand über 16ε. Die Schwelle über dem ersten Balken verwendet den sicheren Faktor 44,62 und ist nach oben gerundet. Die Balken verwenden die genaueren Einzelschranken.</p>
+<div class="wide"><table><thead><tr><th>Stellen</th><th>Fehler ε</th><th>Getrennt</th><th>Richtung belegt</th></tr></thead><tbody><tr><td>8</td><td>5 · 10⁻⁹</td><td>0</td><td>0</td></tr><tr><td>9</td><td>5 · 10⁻¹⁰</td><td>0</td><td>0</td></tr><tr><td>10</td><td>5 · 10⁻¹¹</td><td>4</td><td>4</td></tr><tr><td>11</td><td>5 · 10⁻¹²</td><td>8</td><td>8</td></tr><tr><td>12</td><td>5 · 10⁻¹³</td><td>8</td><td>8</td></tr><tr><td>13</td><td>5 · 10⁻¹⁴</td><td>8</td><td>8</td></tr><tr><td>14</td><td>5 · 10⁻¹⁵</td><td>12</td><td>12</td></tr><tr><td>15</td><td>5 · 10⁻¹⁶</td><td>12</td><td>12</td></tr><tr><td>16</td><td>5 · 10⁻¹⁷</td><td>16</td><td>12</td></tr><tr><td>17</td><td>5 · 10⁻¹⁸</td><td>16</td><td>16</td></tr><tr><td>18</td><td>5 · 10⁻¹⁹</td><td>16</td><td>16</td></tr><tr><td>19</td><td>5 · 10⁻²⁰</td><td>16</td><td>16</td></tr><tr><td>20</td><td>5 · 10⁻²¹</td><td>20</td><td>20</td></tr><tr><td>21</td><td>5 · 10⁻²²</td><td>20</td><td>20</td></tr><tr><td>22</td><td>5 · 10⁻²³</td><td>20</td><td>20</td></tr></tbody></table></div></details>
+<details><summary>Wo die 20 Gleichstände liegen</summary><p>W₀ ist die Last beim Gleichstand. Die Tabelle zeigt die Abweichung von 2051 und den Uhrenabstand dazu. Alle Grenzen sind nach aussen gerundet.</p><div class="wide"><table><thead><tr><th>Fall</th><th>W₀ − 2051</th><th>|A(2051) − A(W₀)|</th></tr></thead><tbody><tr><td>F25+</td><td>[−1,3540 bis −1,3536] · 10⁻¹</td><td>[1,6897 bis 1,6901] · 10⁻¹⁰</td></tr><tr><td>F25-</td><td>[1,3538 bis 1,3541] · 10⁻¹</td><td>[1,6900 bis 1,6904] · 10⁻¹⁰</td></tr><tr><td>F26+</td><td>[−1,3709 bis −1,3705] · 10⁻¹</td><td>[1,6923 bis 1,6927] · 10⁻¹⁰</td></tr><tr><td>F26-</td><td>[1,3706 bis 1,3709] · 10⁻¹</td><td>[1,6923 bis 1,6928] · 10⁻¹⁰</td></tr><tr><td>N25+</td><td>[−8,6746 bis −8,6730] · 10⁻¹</td><td>[1,0826 bis 1,0829] · 10⁻⁹</td></tr><tr><td>N25-</td><td>[8,6732 bis 8,6748] · 10⁻¹</td><td>[1,0826 bis 1,0829] · 10⁻⁹</td></tr><tr><td>N26+</td><td>[−8,7709 bis −8,7693] · 10⁻¹</td><td>[1,0828 bis 1,0831] · 10⁻⁹</td></tr><tr><td>N26-</td><td>[8,7693 bis 8,7710] · 10⁻¹</td><td>[1,0828 bis 1,0831] · 10⁻⁹</td></tr><tr><td>T25+</td><td>[−8,9752 bis −8,9735] · 10⁻⁵</td><td>[1,1201 bis 1,1204] · 10⁻¹³</td></tr><tr><td>T25-</td><td>[9,0357 bis 9,0373] · 10⁻⁵</td><td>[1,1279 bis 1,1282] · 10⁻¹³</td></tr><tr><td>T26+</td><td>[−9,0615 bis −9,0598] · 10⁻⁵</td><td>[1,1186 bis 1,1189] · 10⁻¹³</td></tr><tr><td>T26-</td><td>[8,9436 bis 8,9453] · 10⁻⁵</td><td>[1,1043 bis 1,1046] · 10⁻¹³</td></tr><tr><td>U25+</td><td>[−3,6848 bis −3,6841] · 10⁻⁷</td><td>[4,5989 bis 4,5998] · 10⁻¹⁶</td></tr><tr><td>U25-</td><td>[3,6841 bis 3,6848] · 10⁻⁷</td><td>[4,5989 bis 4,5998] · 10⁻¹⁶</td></tr><tr><td>U26+</td><td>[−3,6079 bis −3,6071] · 10⁻⁷</td><td>[4,4540 bis 4,4549] · 10⁻¹⁶</td></tr><tr><td>U26-</td><td>[3,6071 bis 3,6079] · 10⁻⁷</td><td>[4,4540 bis 4,4549] · 10⁻¹⁶</td></tr><tr><td>V25+</td><td>[−9,8493 bis −9,8475] · 10⁻¹¹</td><td>[1,2292 bis 1,2295] · 10⁻¹⁹</td></tr><tr><td>V25-</td><td>[9,8013 bis 9,8030] · 10⁻¹¹</td><td>[1,2235 bis 1,2238] · 10⁻¹⁹</td></tr><tr><td>V26+</td><td>[−9,5947 bis −9,5929] · 10⁻¹¹</td><td>[1,1845 bis 1,1848] · 10⁻¹⁹</td></tr><tr><td>V26-</td><td>[9,6453 bis 9,6470] · 10⁻¹¹</td><td>[1,1909 bis 1,1913] · 10⁻¹⁹</td></tr></tbody></table></div></details>
+</article>
+<article>
+<div class="cap">03 &nbsp; Die Gegenprobe</div>
+<h2>Dieselbe Uhranzeige trotz vertauschter Gewichte</h2>
+<p>Bei W = 2051 haben A und D in 29 der 51 bisherigen Fälle dasselbe Vorzeichen. In 22 Fällen ist der zweite Takt länger, obwohl das Gewicht an 9 kleiner ist. Lässt sich dafür wenigstens ein fester Korrekturwert finden?</p>
+<p>Wir haben für jede Ordnung zwei weitere Geschichten mit denselben Materialwerten und exakt demselben A konstruiert. Die drei Werte der Präparation dürfen sich zwischen den Geschichten unterscheiden. Auch die acht gerundeten frühen Kräfte und die Zeit an 3 stimmen je Paar nach dem feinsten Protokoll aus #543 überein.</p>
+<div class="wide"><table><thead><tr><th>Paar</th><th>A beider Fälle, gerundet</th><th>D im ersten Fall</th><th>D im zweiten Fall</th></tr></thead><tbody>
+<tr><td>C25</td><td>0,0129858860</td><td>−1,77617 · 10⁻¹⁸</td><td>+1,77618 · 10⁻¹⁸</td></tr>
+<tr><td>C26</td><td>0,0128473550</td><td>−1,86055 · 10⁻¹⁸</td><td>+1,86053 · 10⁻¹⁸</td></tr></tbody></table></div>
+<p style="margin-top:16px"><strong>Die Gleichheit von A ist eine exakt erfüllte Gleichung.</strong> Auch beliebig genaue Messungen allein dieses Zeitkontrasts trennen die beiden Partner nicht. Die Gegenprobe zeigt die Grenze der Rechnung im vorigen Abschnitt. Dort musste die Präparation gleich bleiben.</p>
+<p class="small">Bei den vier neuen Fällen sind die Gewichte fast gleich. Aus den gezielt konstruierten Beispielen folgt keine Häufigkeit solcher Fälle.</p>
+</article>
+<article><div class="cap">04 &nbsp; Was zusätzlich hilft</div>
+<h2>Zwei Wege zur Gewichtsfolge</h2>
+<p>Für beide Verfahren lesen wir zusätzliche Zeiten am Zielzustand bei W = 2051 ab. Erst nach der Rechnung vergleichen wir das Ergebnis mit den Gewichten aus dem Modell. Kann das berechnete Intervall für D die Null enthalten, bleibt der Fall offen.</p>
+<div class="sgrid"><div><span class="tag">Mit bekannter Steifigkeit κ</span><h3>14 Zeitmarken bis Ereignis 10</h3><p>Die drei Gleichungen der Kette lassen sich von 10 über 9 nach 8 auflösen. Für beide Ordnungen gilt dieselbe Rechenvorschrift. Bei 19 Nachkommastellen der Zeiten und 15 von κ gelingen 55 von 55 Entscheidungen.</p></div>
+<div><span class="tag">Ohne Angabe von κ</span><h3>22 oder 23 Zeitmarken</h3><p>Der vollständige Uhrensatz und die bekannte Ordnung liefern genügend Gleichungen, in denen die unbekannten Feldparameter wegfallen. Bei Rundung auf 26 Nachkommastellen gelingen 55 von 55 Entscheidungen.</p></div></div>
+<p class="small" style="margin-top:14px">Die Ergebnisse gelten für die gerundeten Anzeigen im Modell. Bei freier Störung jedes Zeitwerts um bis zu 5 · 10⁻²⁰ und von κ um bis zu 5 · 10⁻¹⁷ bestätigt das erste Verfahren ebenfalls alle 55 Fälle. Diese Genauigkeiten sind experimentell nicht belegt.</p>
+<details><summary>Wie sich die Auflösung auf beide Verfahren auswirkt</summary>
+<p>Die 51 bisherigen Geschichten und die vier neuen Fälle sind getrennt aufgeführt. Die Stellenzahlen bezeichnen Nachkommastellen in Modelleinheiten.</p>
+<div class="wide"><table><thead><tr><th>Verfahren</th><th>Zeit</th><th>κ</th><th>Bisherige</th><th>Neue</th></tr></thead><tbody><tr><td>14 Zeiten</td><td>17</td><td>[50,160]</td><td>2 / 51</td><td>0 / 4</td></tr><tr><td>14 Zeiten</td><td>17</td><td>6</td><td>39 / 51</td><td>0 / 4</td></tr><tr><td>14 Zeiten</td><td>17</td><td>12</td><td>47 / 51</td><td>4 / 4</td></tr><tr><td>14 Zeiten</td><td>19</td><td>14</td><td>47 / 51</td><td>4 / 4</td></tr><tr><td>14 Zeiten</td><td>19</td><td>15</td><td>51 / 51</td><td>4 / 4</td></tr><tr><td>Alle Zeiten</td><td>12</td><td>ohne</td><td>17 / 51</td><td>0 / 4</td></tr><tr><td>Alle Zeiten</td><td>15</td><td>ohne</td><td>31 / 51</td><td>0 / 4</td></tr><tr><td>Alle Zeiten</td><td>17</td><td>ohne</td><td>39 / 51</td><td>0 / 4</td></tr><tr><td>Alle Zeiten</td><td>20</td><td>ohne</td><td>43 / 51</td><td>0 / 4</td></tr><tr><td>Alle Zeiten</td><td>23</td><td>ohne</td><td>47 / 51</td><td>2 / 4</td></tr><tr><td>Alle Zeiten</td><td>24</td><td>ohne</td><td>47 / 51</td><td>4 / 4</td></tr><tr><td>Alle Zeiten</td><td>25</td><td>ohne</td><td>47 / 51</td><td>4 / 4</td></tr><tr><td>Alle Zeiten</td><td>26</td><td>ohne</td><td>51 / 51</td><td>4 / 4</td></tr></tbody></table></div></details>
+<details><summary>Alle 51 bisherigen Geschichten und die vier Zusatzfälle</summary><p>Die Spalten für A und D nennen die Vorzeichen bei W = 2051. Ein Plus steht für einen positiven Wert und ein Minus für einen negativen. Die letzten beiden Spalten zeigen die Entscheidung bei den angegebenen Auflösungen. Die vier C-Fälle am Schluss gehören zur gesonderten Gegenprobe.</p>
+<div class="wide"><table><thead><tr><th>Fall</th><th>A</th><th>D</th><th>14 Zeiten · 19 Stellen<br>κ · 15 Stellen</th><th>Alle Zeiten<br>26 Stellen</th></tr></thead><tbody><tr><td>0da45414bf7577</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>1039d7d26d4070</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>16a259ebbc0e2f</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>16be82fdaf9ffc</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>1c1caafd5b005c</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>1e91726bbd4256</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>266b2959315e9a</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>29f06a798bb0cc</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>2a47a7166e36d4</td><td>−</td><td>−</td><td>−</td><td>−</td></tr><tr><td>437e8ef67a015e</td><td>−</td><td>−</td><td>−</td><td>−</td></tr><tr><td>4faef4660b3750</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>51ad027f7344d1</td><td>−</td><td>−</td><td>−</td><td>−</td></tr><tr><td>78b2d4fdd73926</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>7cd5c0f783096f</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>80a70dc1fbc4da</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>8e39626ea0a6f8</td><td>−</td><td>−</td><td>−</td><td>−</td></tr><tr><td>975d7b73d070dc</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>990da6df2d93d8</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>F25+</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>F25-</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>F26+</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>F26-</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>N25+</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>N25-</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>N26+</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>N26-</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>T25+</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>T25-</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>T26+</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>T26-</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>U25+</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>U25-</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>U26+</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>U26-</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>V25+</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>V25-</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>V26+</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>V26-</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>a390b141f8aa25</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>b0cb50d63f80c0</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>b2426622e30b9f</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>bb92aadd9f29fc</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>c113d359675d85</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>d34a9d0dd3e7e3</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>dd7cc6f7d55370</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>df1b61c712382a</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>e20bec8e2444ee</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>e47265de411a84</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>f0d0c09390f5f6</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>f326d68d7ca1ee</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>f6706401131ceb</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>C25+</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>C25-</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>C26+</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>C26-</td><td>+</td><td>−</td><td>−</td><td>−</td></tr></tbody></table></div></details>
+</article>
+<article><div class="cap">05 &nbsp; Physikalische Bedeutung</div>
+<h2>Was für den Staubball offenbleibt</h2>
+<p class="quote"><strong>Die Rechnung liefert eine Messgrenze in Modelleinheiten.</strong> Ob sich bei einem bestimmten Gewichtsunterschied der Radius, die Masse oder die Lage eines Horizonts messbar ändert, ist weiterhin offen. P3 bleibt auf HOLD.</p>
+<p>Die Zeitmarken sind eigenständige Variablen im gleichen stationären Modell. Ein unabhängiger physischer Zeitstandard ist bisher nicht nachgewiesen. Die beiden Ausleseverfahren benötigen Zeiten am Ziel und ergeben daher keine frühe Vorhersage des Kollapses.</p>
+<p><b>Nächster sinnvoller Test</b> wäre eine eigenständige Eichung der Steifigkeit κ aus einer Reaktion vor Ereignis 8. Dabei müssten die Gewichte und die Zeitwerte der Ereignisse 8 bis 10 für die Eichung verborgen bleiben.</p>
+<details><summary>Lastverlauf, Nullstellen und Fehlerschranken</summary><h3 id="load-versuch-und-entscheidung">Versuch und Entscheidung</h3>
+<p>Wir setzen D = w₉ − w₈ und A = (t₉ − t₈) − (t₈ − t₇). Positives A
+bedeutet einen längeren zweiten Takt. Ein gemeinsamer Zeitnullpunkt
+fällt heraus. Die Einheit ist durch t₁ − t₀ = 1 gegeben. Die drei
+Zeitmarken sind im Modell eigene Variablen. Für die Auslese von A werden
+weder die Gewichte noch die Feldwerte verwendet. Dies ist eine Trennung
+der Eingaben. Statistische Unabhängigkeit, eine externe Uhr oder eine
+physikalische Interpretation als Eigenzeit folgen daraus nicht.</p>
+<p>In jeder der 51 Geschichten aus <a
+href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/543">#543</a>
+ändern wir ausschliesslich W an Ereignis 3. Wir verfolgen den um W =
+2051 eingeschlossenen stationären Zweig für W von 2050 bis 2052,
+einschliesslich beider Enden. Die Ordnung, die festen Randdaten und die
+fünf Präparations- und Materialparameter bleiben je Geschichte konstant.
+Alle 41 bzw. 43 freien Komponenten reagieren. Die 20 konstruierten und
+31 weiteren Fälle sind keine unabhängige Stichprobe. Ein Lastpfad
+parametrisiert Gleichgewichte. Aus der Rechnung folgt keine kausale
+Entwicklung in W.</p>
+<p>Für jeden Pfad und das ganze Intervall gilt in Modelleinheiten</p>
+<pre><code>2,157 · 10⁻¹¹ &lt; dD/dW &lt; 4,456 · 10⁻¹¹,
+1,000 · 10⁻⁹ &lt; dA/dW &lt; 2,043 · 10⁻⁹,
+44,62 &lt; (dA/dW)/(dD/dW) &lt; 46,36.</code></pre>
+<p>Da D streng monoton ist, liefert der Mittelwertsatz für zwei
+verschiedene Lasten derselben Geschichte</p>
+<pre><code>44,62 |ΔD| &lt; |ΔA| &lt; 46,36 |ΔD|,    sign(ΔD) = sign(ΔA).</code></pre>
+<p>Insbesondere gibt es auf diesen Pfaden keine positive Mindeständerung
+von D, bevor A überhaupt reagiert. Die Rechnung beweist eine gemeinsame
+Abhängigkeit von W. Ein eigenständiger Eingriff in D oder ein kausaler
+Einfluss der Gewichte auf die Zeiten ist damit nicht gezeigt.</p>
+<p>Bei W = 2051 stimmt das Vorzeichen von A nur in 29 Fällen mit dem von
+D überein. In den anderen 22 Fällen ist A positiv und D negativ. Bei
+genau 20 Geschichten läuft D innerhalb des geprüften Lastintervalls
+einmal durch null. A bleibt auf jedem der 51 Pfade von null getrennt.
+Die Lage des Gleichstands ist daher eine zusätzliche, von der
+Präparation abhängige Information.</p>
+<h3 id="load-rationale-einschliessung">Rationale Einschliessung</h3>
+<p>Das Modell ist in vorstudie/basis/old/Nachweis.md definiert. Die
+Gradienten F werden aus vorstudie/basis/old/modell.py mit den in
+vorstudie/basis/cells.py eingeführten Koordinaten z = (κ,H,Ha,Hb,Hc), H
+= κm, berechnet. Der Index x steht für die freien Komponenten. Der
+bekannte Grundpunkt hat Fehlerradius 10⁻⁷⁰ bei festem Material und
+festen Quellen in 35 Fällen. In den vier F- und zwölf T/U/V-Fällen
+betragen der Radius der Zustände und der Radius ε der transformierten
+Parameter je 10⁻³⁸. Für die 35 festen Fälle ist ε = 0. In den
+Einschliessungen wird der gleiche tatsächliche Parametersatz für jede
+Last verwendet.</p>
+<p>Wir verwenden die Maximumsnorm und die maximale absolute Zeilensumme.
+Sei x₀ das gespeicherte Zentrum, M₀ = Fₓ(x₀,z₀,2051), R eine dezimal
+vorgeschlagene Inverse, e der Einheitsvektor der Zeile t₃. Die
+Defektschranke ‖I−RM₀‖ &lt; 10⁻⁸⁰ wird mit rationalen Zahlen geprüft.
+Für u = W − 2051, |u| ≤ 1 wählen wir</p>
+<pre><code>v = −Re,   ΔM(y) = Fₓ(x₀+y,z₀,2051) − M₀,
+b = −R ΔM(v)v / 2,   y(u) = x₀ + uv + u²b.</code></pre>
+<p>Im Zustand ist F höchstens quadratisch und die Last additiv. Die fünf
+Koeffizienten des Residuums entlang y für z₀ sind</p>
+<pre><code>g₀ = F(x₀,z₀,2051),
+g₁ = M₀v + e,
+g₂ = M₀b + ΔM(v)v/2,
+g₃ = ΔM(v)b,
+g₄ = ΔM(b)b/2.</code></pre>
+<p>Die Koeffizientenentwicklung wird an beiden Enden mit der direkten
+Auswertung verglichen. Im Zustand gilt Lₓ &lt; 640 wie in #541. Der
+gemischte Anteil Lₓ𝓏 kann durch 10⁶ beschränkt werden. Je Feldstufe
+haben die Differenz-, Zeit- und Gewichtsterme lineare Formen mit
+Einsnormen bis 2, 3 und 256. Für die vier Stufen genügt 640 + 2 · 4 ·
+(2² + 3² + 256²) &lt; 10⁶. Die drei Quellen erscheinen in den
+transformierten Koordinaten linear.</p>
+<p>Mit ρ = 1,1 · 10⁻¹⁷, a = ‖v‖ + ‖b‖ + ρ, B₀ = F𝓏 am Ausgangszentrum
+und rᵢ = ‖Rgᵢ‖ verwenden wir</p>
+<pre><code>β = Σ rᵢ + ‖R‖ ε (‖B₀‖ + Lₓ𝓏 a),
+h = ‖R‖ (Lₓρ + Lₓ𝓏 ε),
+c = ‖I−RM₀‖ + ‖RΔM(v)‖ + ‖RΔM(b)‖ + h.</code></pre>
+<p>Geprüft werden a &lt; 0,01, β &lt; 9,171 · 10⁻¹⁸, c &lt; 0,000323 und
+β + cρ &lt; ρ. Damit kontrahiert x ↦ x − RF(x,z,W) für jedes u auf dem
+geschlossenen Würfel vom Radius ρ um y(u). R ist invertierbar. In jedem
+dieser Würfel liegt genau eine Lösung, im Inneren und mit invertierbarem
+Fₓ. Am Ausgangspunkt ist sie die bereits eingeschlossene Lösung. Die
+strikten Schranken und lokale implizite Fortsetzung verbinden diese
+Lösungen zu einem glatten Zweig. Andere Zweige ausserhalb der Würfel
+werden nicht ausgeschlossen.</p>
+<p>Die Zeitordnung und die positiven Gewichte werden komponentenweise
+mit |v| + |b| + ρ geprüft. Über alle Pfade ist der kleinste kausale
+Zeitabstand grösser als 0,09279 und jedes positive Gewicht grösser als
+9,287 · 10⁻⁸ und kleiner als eins. Jede der vier Stellkräfte bleibt im
+Betrag unter 6,822 · 10⁻⁸. Hierzu werden die Beträge der konstanten,
+linearen und quadratischen Teile der Kräfte addiert, einschliesslich
+höchstens 2Kρ für die Unsicherheit.</p>
+<h3 id="load-ableitungen-vorzeichen-und-nullstelle">Ableitungen,
+Vorzeichen und Nullstelle</h3>
+<p>Die Ableitung des tatsächlichen Zustands erfüllt Fₓ x′ + e = 0.
+Dagegen ist R(Fₓ(y,z₀,W)y′ + e) die Ableitung des oben angegebenen
+Residualpolynoms nach Multiplikation mit R. Am tatsächlichen Zustand und
+bei den tatsächlichen Parametern kommt höchstens h‖y′‖ hinzu. Aus ‖I −
+RFₓ‖ ≤ c folgt</p>
+<pre><code>‖x′ − y′‖ ≤ η = [Σ i rᵢ + h(‖v‖ + 2‖b‖)] / (1−c).</code></pre>
+<p>Das Maximum der 51 berechneten Schranken liegt unter 1,122 · 10⁻¹⁵. D
+und A sind lineare Funktionale mit Einsnormen 2 und 4. Daher betragen
+die Radien um D(v) und A(v) höchstens 2|D(b)| + 2η und 2|A(b)| + 4η.
+Beide unteren Grenzen sind positiv. Der Quotient wird durch Division
+dieser positiven Intervalle nach aussen eingeschlossen. In antwort.json
+sind die Grenzen pro Pfad angegeben.</p>
+<p>Für den Abstand W₀ − 2051 eines möglichen Gleichstands gilt nach dem
+Mittelwertsatz das Intervall −D(2051)/[D′ₘᵢₙ,D′ₘₐₓ]. Die Unsicherheit
+des Ausgangszustands geht in den Zähler ein. Für die 20 Fälle aus N, F,
+T, U und V liegt das Intervall strikt innerhalb von (−1,1), und die
+Randzeichen sind entgegengesetzt. Bei den 31 übrigen liegt das Intervall
+ganz ausserhalb. Die untere und obere Grenze für |A(2051)−A(W₀)| folgen
+aus den individuellen Quotientenschranken mal |D(2051)|. So lassen sich
+selbst sehr kleine Abstände absichern, ohne zwei fast gleiche
+Näherungswerte voneinander abzuziehen.</p>
+<h3 id="load-welche-auflösung-wäre-nötig">Welche Auflösung wäre
+nötig?</h3>
+<p>Angenommen, jede der drei Zeitmarken kann unabhängig um bis zu ε nach
+oben oder unten abweichen. Dann kann der Fehler in A jeden Wert von −4ε
+bis +4ε annehmen. Bei zwei Ablesungen sind die beiden möglichen
+Anzeigenbereiche von A genau dann disjunkt, wenn |ΔA| &gt; 8ε. Diese
+Aussage verwendet das vollständige Intervallmodell für Fehler. Eine
+feste Rundung auf einem bekannten Raster kann im Einzelfall auch
+kleinere Unterschiede trennen.</p>
+<ul>
+<li>Bei |ΔD| &gt; 8ε/44,62 sind die Bereiche auf demselben Pfad sicher
+getrennt.</li>
+<li>Bei |ΔD| ≤ 8ε/46,36 können sich die Bereiche überlappen. Bei frei
+wählbaren Fehlern im genannten Intervall gibt es dann eine gemeinsame
+Anzeige.</li>
+<li>Dazwischen kommt es auf den einzelnen Pfad an. Ein aus zwei
+konkreten Messungen gebildetes Differenzintervall hat die Halbbreite 8ε.
+Soll dieses Intervall für <strong>jede</strong> mögliche Störung null
+ausschliessen, genügt |ΔD| &gt; 16ε/44,62.</li>
+</ul>
+<p>Bei ε = 5 · 10⁻¹⁸, der halben Schrittweite bei 17 Nachkommastellen,
+genügt damit |ΔD| &gt; 8,965 · 10⁻¹⁹ für getrennte Bereiche. Bis 8,628 ·
+10⁻¹⁹ ist Überlappung möglich. Dies gilt für Änderungen bei fester
+Präparation. Um daraus eine absolute Grenze für |D| zu erhalten, muss
+ein unabhängig bekannter Gleichstand derselben Geschichte als Referenz
+verfügbar sein. Die 20 im Modell bestimmten Gleichstände sind
+rechnerische Vergleichswerte. Die Rechnung liefert keine unabhängige
+physische Eichung dieser Punkte.</p>
+<h3 id="load-kontrollen-zwischen-verschiedenen-geschichten">Kontrollen
+zwischen verschiedenen Geschichten</h3>
+<p>Für jedes der zehn Paare aus #543 werden die Änderungen zwischen den
+beiden Mitgliedern bei W = 2051 ermittelt. In den Gruppen N und F hat ΔA
+dasselbe Vorzeichen wie ΔD. In den Gruppen T, U und V haben sie
+entgegengesetzte Vorzeichen. Das widerspricht der Lastrechnung nicht, da
+die Parameter beim Wechsel der Geschichte variieren. Die Datei
+antwort.json nennt ausserdem alle Stellenzahlen von 1 bis 25, bei denen
+der Kontrast aus den drei einzeln gerundeten Zeitmarken verschieden ist.
+Die Abstände zu Rundungsgrenzen werden geprüft.</p>
+<p>Die zwei zusätzlichen C-Paare unter gegenprobe beweisen sogar ΔA = 0
+bei ΔD ≠ 0, gleicher Ordnung und gleichen Materialkonstanten. Die drei
+Quellen variieren. Diese Fälle sind gesondert konstruiert und in den 51
+Lastpfaden nicht enthalten.</p>
+<h3 id="load-nachrechnung">Nachrechnung</h3>
+<pre><code>python3 -I -B -S last/antwort.py --jobs 4</code></pre>
+<p>Die angegebenen Intervallgrenzen in antwort.json sind nach aussen
+gerundet. Das Feld correction ist der gerundete Zusatz zu A aus der
+Gleichung in rekonstruktion/Nachweis.md. Es dient dem Abgleich und
+enthält die Gewichte. Die Uhrenauswertung selbst liest diesen Wert
+nicht.</p>
+</details>
+<details><summary>Existenz der beiden neuen Gegenpaare</summary><p>Im stationären Modell aus #543 seien bei W = 2051</p>
+<pre><code>A = (t₉ − t₈) − (t₈ − t₇),    D = w₉ − w₈.</code></pre>
+<p>Für jede Ordnung gibt es zwei zulässige Geschichten mit denselben
+Materialkonstanten κ und m, identischem A und unterschiedlichem
+Vorzeichen von D. Alle acht frühen Kräfte und die Zeit an 3 liefern in
+der feinsten Stufe d dieselbe Meldung wie das V-Paar der jeweiligen
+Ordnung. Die Parameter und Anzeigen werden jeweils innerhalb einer
+Ordnung verglichen.</p>
+<div class="wide"><table>
+<thead>
+<tr class="header">
+<th>Ordnung</th>
+<th>A exakt</th>
+<th>D im Minusfall</th>
+<th>D im Plusfall</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N25</td>
+<td>0,012985886031669277825939</td>
+<td>−1,7761712 · 10⁻¹⁸</td>
+<td>+1,7761839 · 10⁻¹⁸</td>
+</tr>
+<tr class="even">
+<td>N26</td>
+<td>0,012847354999793324866985</td>
+<td>−1,8605460 · 10⁻¹⁸</td>
+<td>+1,8605318 · 10⁻¹⁸</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die beiden Spalten für D sind gerundet. Für jedes Paar gilt auf
+beiden Seiten |D| &gt; 1,776 · 10⁻¹⁸. Die drei Präparationswerte a, b, c
+unterscheiden sich. Innerhalb jeder Geschichte bleiben sie für alle vier
+Stellungen konstant.</p>
+<h3 id="pair-konstruktion">Konstruktion</h3>
+<p>Aus den gespeicherten Zentren von V⁻ und V⁺ wird je Ordnung der
+komponentenweise Mittelwert gebildet. Die auf 35 Nachkommastellen
+gerundeten Mittelwerte von κ und m werden als exakte Zahlen
+festgehalten. Aus dem mittleren Zustand stammen drei Vorgaben. A wird
+auf 24 Stellen, P₁₅ bei W = 2042 auf 17 Stellen und P₂₂ bei W = 2042 auf
+14 Stellen gerundet. Nur die Vorgabe von P₂₂ wird anschliessend
+verschoben, um +4,9 · 10⁻¹⁵ im Minusfall und −4,9 · 10⁻¹⁵ im Plusfall.
+Beide Werte bleiben in derselben Zelle. Die drei freien Quellen a, b, c
+werden diesen drei Bedingungen angepasst. Die Konstruktion ist ein
+gezielter Existenztest unter Verwendung bekannter Grenzfälle.</p>
+<h3 id="pair-einschluss">Einschluss</h3>
+<p>Das System G hat vier freie Zustandsvektoren in der Reihenfolge W =
+(2042, 2054, 2051, 2048) und die drei gemeinsamen Quellen als
+Unbekannte. Zu allen stationären Gleichungen kommen die drei exakten
+linearen Vorgaben für A, P₁₅ und P₂₂ hinzu. Die Dimension beträgt 167
+bei N25 und 175 bei N26. Nach dem Newton-Vorschlag werden in der
+Maximumsnorm und der zugehörigen Zeilensummennorm für das Zentrum x, die
+Näherungsinverse R und den Radius ρ = 10⁻³⁸ rational geprüft</p>
+<pre><code>‖I − R G′(x)‖ &lt; 10⁻⁴⁵,
+c = ‖I − R G′(x)‖ + ‖R‖ L ρ &lt; 10⁻¹²,
+‖R G(x)‖ + cρ &lt; ρ.</code></pre>
+<p>Bei festem Material treten die Quellen affin auf. Nur der
+quadratische Volumenterm trägt zur Änderung von G′ bei. Für jede
+betroffene Zeile genügt wie in #541 die Summe von 4|Cᵢⱼ| über die
+beteiligten Kanten. Die vier Zustandsblöcke haben getrennte Zeilen.
+Damit gilt L &lt; 640. Die erste Ungleichung liefert die
+Invertierbarkeit von R. Die übrigen garantieren durch Kontraktion von x
+↦ x − R G(x) genau eine Lösung im jeweiligen Würfel. A und P₁₅ sind
+deshalb <strong>exakt</strong> gleich. Die Differenz D hat einen Fehler
+von höchstens 2ρ gegenüber dem jeweiligen Zentrum.</p>
+<p>Die Zeitordnung, Gewichte, Kraftgrenzen und Zugehörigkeit zum
+Suchgebiet aus #542 werden mit Radien geprüft. Alle sechs passiven
+Stufen a, b, c, d, p und q stimmen jeweils mit den beiden V-Meldungen
+aus #543 überein. Der Abstand eines Messwerts zur nächsten Zellgrenze
+übersteigt stets 0,009 Rasterschritte. Zusätzlich stimmen die Zeiten an
+3 bei allen vier Stellungen auf 17 Nachkommastellen mit V⁻ und V⁺
+überein. Zwischen den beiden neuen Geschichten unterscheiden sich die
+ungerundeten t₃-Werte jeweils um mehr als 2,7 · 10⁻²⁰ und weniger als
+2,9 · 10⁻²⁰.</p>
+<p>Die Gegenpaare schliessen eine garantierte Vorzeichenentscheidung aus
+den genannten Anzeigen, Material, Ordnung und A allein aus. Weitere
+unabhängige Zeitwerte, ungerundete Kräfte oder bekannte Präparationen
+können zusätzliche Information liefern. Die Fälle liegen gezielt nahe D
+= 0 und erlauben keine Aussage über die Häufigkeit solcher
+Mehrdeutigkeit.</p>
+<h3 id="pair-prüfung">Prüfung</h3>
+<p>Vom Paketverzeichnis aus führt der Befehl die Konstruktion und die
+rationale Prüfung aus und vergleicht die Ergebnisdatei byteweise.</p>
+<pre><code>python3 -I -B -S gegenprobe/contrast.py</code></pre>
+<p>In contrast.json sind die Materialwerte und die drei Messvorgaben
+exakt. Die Quellen und Zustände sind Zentren der Einschliessungen. t3_17
+enthält die mit 10¹⁷ multiplizierten gerundeten Zeitangaben.</p>
+</details>
+<details><summary>Herleitung der Auslese mit 14 Zeitmarken</summary><h3 id="local-ablesung-am-ende-der-kette">Ablesung am Ende der
+Kette</h3>
+<p>Als zweite Auslesemethode verwenden wir die drei Zeit- und drei
+Gewichtszeilen der Kette bei 8, 9 und 10. Der Leser erhält die Zeiten an
+7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20 und 22. Die Nummern sind
+Kennungen in der Ordnung. Alle dreizehn anderen Ereignisse sind strikte
+Vorgänger von 10. Das Programm prüft die Übereinstimmung der beteiligten
+Koeffizienten für N25 und N26. Der Leser braucht daher keine Wahl
+zwischen den beiden Ordnungen. Er verwendet die feste Konstante s = w₇,
+die gegebene Zeiteinheit und ein Intervall für die Steifigkeit κ &gt; 0.
+Er benötigt weder die Trägheit noch die Quellen a, b und c, die
+Feldwerte oder eine Messung von w₈ bis w₁₀.</p>
+<p>Die Gleichgewichte sind bereits berechnet. Die Eingaben liegen in der
+kausalen Vergangenheit von 10 oder bei 10. Die Übertragung und
+Speicherung der Zeitmarken und die physikalische Verfügbarkeit von κ
+sind zusätzliche Voraussetzungen. Insbesondere ist die Auslese am
+Zielzustand keine Vorhersage vor Ereignis 8. Die Eingabe von κ im Test
+stammt aus dem Parametersatz der Geschichte und wird mit einer
+vorgegebenen Genauigkeit gerundet.</p>
+<h3 id="local-dreieckssystem">Dreieckssystem</h3>
+<p>Es gelten pᵢ = tᵢ − tᵢ₋₁, gₐⱼ = Cₐⱼ(tⱼ−tₐ), Uⱼ = Σₐ gₐⱼ und Eⱼ = 19 +
+Σₐ gₐⱼ(tⱼ−tₐ). Fehlende Kanten tragen null bei. Für i = 8, 9, 10
+gilt</p>
+<pre><code>Jᵢ = −Uᵢwᵢ + Σⱼ₌ᵢ₊₁…₁₀ gᵢⱼ wⱼ,
+fᵢ = κ(wᵢ/s − pᵢ) + sEᵢ/2,
+Jᵢ + fᵢ − fᵢ₊₁ = 0,   f₁₁ = 0.</code></pre>
+<p>Der letzte Index von f bezeichnet hier das Ende der Summe, keine
+Feldstufe am Ereignis mit Kennung 11. Die zweite Zeile folgt aus der
+freien Gewichtsbedingung wie in rekonstruktion/Nachweis.md. Ausserhalb
+der Kette gibt es keine ausgehende Kante von 8, 9 oder 10. Beim
+Summieren der Zeilen von i bis 10 heben sich alle inneren Kantenbeiträge
+und die inneren f-Terme auf. Es bleibt mit h = s/κ</p>
+<pre><code>(1−hUᵢ) wᵢ = s pᵢ − hs Eᵢ/2
+               + h Σⱼ₌ᵢ₊₁…₁₀ wⱼ (Uⱼ − Σₗ₌ᵢ…ⱼ₋₁ gₗⱼ).</code></pre>
+<p>Die Summe in der Klammer lässt sich direkt über die verbleibenden
+Kanten bilden. Wir bestimmen der Reihe nach w₁₀, w₉ und w₈. Ein
+gemeinsamer Zeitversatz fällt aus allen Formeln heraus. Sowohl das
+Modell als auch die Einheit der Zeitabstände bleiben vorausgesetzt.</p>
+<h3 id="local-fehler-und-entscheidungen">Fehler und Entscheidungen</h3>
+<p>Alle Grundrechenarten werden auf abgeschlossenen Intervallen mit
+rationalen Grenzen durchgeführt. Die Multiplikation bildet die Hülle der
+vier Eckprodukte. Für die Division muss der Nenner strikt positiv
+bleiben. Über alle 55 Fälle und die 37 geprüften Kombinationen
+einschliesslich κ im vollen Intervall [50,160] liegen die
+Diagonalfaktoren zwischen 0,988327 und 1,009249. Diese Regularität gilt
+für die ausgewerteten Zellen. Sie zeigt keine globale Eindeutigkeit des
+Feldmodells.</p>
+<p>Das Programm rundet die Messwerte jeder Stufe einzeln zur nächsten
+Rasterzahl. Die Fehlergrenzen der Referenzzentren sind einbezogen. Jede
+Rundungszelle hat als Radius die halbe Schrittweite. Die aktuellen
+Zeiten und das κ-Intervall genügen zur Berechnung. Erst nachher werden
+die D-Grenzen mit den gespeicherten Referenzwerten samt Radien
+verglichen. Enthält die Hülle von w₉ − w₈ null, bleibt die Entscheidung
+offen. Alle abgegebenen Entscheidungen stimmen mit der Referenz
+überein.</p>
+<div class="wide"><table>
+<thead>
+<tr class="header">
+<th>Nachkommastellen Zeiten</th>
+<th>Nachkommastellen κ</th>
+<th>Von 51 entschieden</th>
+<th>Von 4 neuen entschieden</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>17</td>
+<td>nur [50,160]</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>17</td>
+<td>6</td>
+<td>39</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>12</td>
+<td>47</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>19</td>
+<td>14</td>
+<td>47</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>15</td>
+<td>51</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bei der Rundung auf 19 und 15 Stellen liegen alle 55 Anzeigen günstig
+genug für eine Entscheidung. Für <strong>beliebige</strong> zusätzliche
+Abweichungen von den wahren Werten ergibt sich eine eigene Rechnung.
+Wenn der Zeitfehler höchstens ε und der Fehler von κ höchstens δ
+beträgt, liegt jede um die gestörten Anzeigen gelegte Auswertungszelle
+in den doppelt so breiten Zellen um den wahren Zustand. vergleich.py
+rechnet mit den Radien 2ε bzw. 2δ zuzüglich der bekannten
+Referenzradien. Bei ε = 5 · 10⁻²⁰ und δ = 5 · 10⁻¹⁷ bleiben alle 55
+Ergebnisintervalle von null getrennt. Bei δ = 5 · 10⁻¹⁶ liefert diese
+konservative Prüfung 47 der 51 und alle vier neuen Entscheidungen.
+Fehlende Zertifikate belegen keine Unmöglichkeit.</p>
+<p>Das hier angegebene Fehlerbudget gilt für die gesamte Abweichung je
+Kanal. Ein allfälliger Rundungsfehler ist darin unterzubringen. Die
+Auflösung wurde an bekannten Fällen untersucht und ist weder ein
+allgemeines Minimum noch eine Aussage über vorhandene Uhren oder
+Messgeräte.</p>
+<h3 id="local-nachrechnung-und-einzelabfrage">Nachrechnung und
+Einzelabfrage</h3>
+<pre><code>python3 -I -B -S lokal/kette.py</code></pre>
+<p>In kette.json bedeuten die Schlüssel unter counts die
+Nachkommastellen der Zeiten und von κ. Der Zusatz frei bezeichnet
+[50,160]. Die D-Grenzen unter cases sind ganze Vielfache von 10⁻³⁵, nach
+aussen gerundet. Mit der Option --lesen erwartet das Programm JSON von
+der Standardeingabe. Die Felder zeiten, zeitfehler, kappa und
+kappafehler enthalten die 14 Werte in der oben genannten Reihenfolge und
+die absoluten Fehlergrenzen. Für hohe Präzision sind Dezimalstrings zu
+verwenden. Ein Beispiel steht im Ordner beispiele. Die Funktion prüft
+die Rechenvoraussetzungen, aber nicht die Existenz eines zugrunde
+liegenden Gleichgewichts.</p>
+</details>
+<details><summary>Herleitung der Auslese ohne Materialwerte</summary><p><strong>Ergebnis.</strong> Für die 51 Geschichten aus #543 ist die
+Reihenfolge von w₈ und w₉ aus den 22 bzw. 23 freien Zeitkoordinaten
+derselben Stellung W = 2051 bestimmbar. Bei Rundung auf 26
+Nachkommastellen entscheiden die geprüften Intervalle alle 51 Fälle
+richtig. Über die physikalische Machbarkeit einer so genauen Messung
+sagt die Rechnung nichts aus. Die Zeitwerte an 8, 9 und 10 sowie am Ende
+T gehen ein. Damit ist dies eine gleichzeitige Auslese und keine
+Prognose allein aus den früheren Stellungen.</p>
+<h3 id="full-1-was-der-einzelne-uhrenkontrast-enthält">1. Was der
+einzelne Uhrenkontrast enthält</h3>
+<p>Setze pᵢ = tᵢ−tᵢ₋₁, A = p₉−p₈, D = w₉−w₈, s = w₇ und Eᵢ = 19 + Σⱼ
+Cⱼᵢ(tᵢ−tⱼ)². Mit J₈ bezeichnen wir die zeitliche Reaktion des
+Volumenterms an 8. Die freien Gewichtszeilen und die Zeitzeile an 8
+ergeben für die beteiligten Randstufen</p>
+<pre><code>qᵢ = wᵢ/s − 1 + sEᵢ/(2κ),
+fᵢ = κ(qᵢ − pᵢ + 1) = κ(wᵢ/s − pᵢ) + sEᵢ/2,
+J₈ + f₈ − f₉ = 0,
+D = s [ A + (J₈ − s(E₉−E₈)/2)/κ ].</code></pre>
+<p>J₈ enthält noch w₈, w₉ und w₁₀. Die Gleichung erklärt, warum das
+Vorzeichen von A irreführen kann. In 25 Geschichten sind A und D
+positiv, in vier negativ. In 22 Fällen ist A positiv und D negativ. Dies
+widerlegt die direkte Vorzeichenregel. Die Zählung allein beweist keine
+allgemeine Unmöglichkeit einer Funktion D(A).</p>
+<h3 id="full-2-ein-gleichungssystem-ohne-freie-feldwerte">2. Ein
+Gleichungssystem ohne freie Feldwerte</h3>
+<p>Die Auslese setzt die bekannte Ordnung N25 oder N26, die gemeinsame
+Zeitskala, t₀ bis t₂, W und die festen Modellwerte aus #543 voraus.
+Insbesondere sind w₀ bis w₃ = 1/8, w₇ = s, w_T = 2⁻²⁰ und die
+Nullgewichte auf Z = {15,17,20,22} vorgegeben. T = N−1. Freie Gewichte,
+die vier Feldwerte, Material- und Präparationsparameter sowie ein
+Vorzeichen werden dem Leser nicht übergeben.</p>
+<p>Die frühere Arbeit <a
+href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/534">#534</a>
+nutzte bereits lineare Zeitgleichungen für die Gewichte. Deren Auswahl
+enthielt die Zeitzeile 7. Im jetzigen Modell greift dort das Randfeld
+an. Auch die Bedingungen an den Stellern haben sich geändert. Wir
+verwenden alle Zeilen i aus 3 bis T−1 ausser 7, 8, 9, 10, 20 und 21. Die
+ersten vier Auslassungen und der Verzicht auf T entfernen die Feldterme.
+Die Zeilen 20 und 21 wurden nach numerischen Vorversuchen zur
+Konditionierung weggelassen.</p>
+<p>Für jede Kante a → j schreibe in Zeile i den Beitrag</p>
+<pre><code>(δᵢₐ − δᵢⱼ) Cₐⱼ (tⱼ−tₐ) wⱼ.</code></pre>
+<p>Dazu kommen an 3 die Last W−2048−K(t₃−19/6) und an i in Z der Term
+−K(zᵢ−Σⱼ∈Z zⱼ/5) mit zᵢ = tᵢ−τᵢ. Die Summe ist null. Verschiebt man alle
+konstanten Terme einschliesslich der festen Gewichte auf die rechte
+Seite, so bleibt M(t) w = b(t) mit 15 bzw. 16 freien Gewichten. Für ℓ =
+e₉−e₈ genügt das duale System</p>
+<pre><code>M(t)ᵀ v = ℓ,      D = vᵀ b(t).</code></pre>
+<p>Die Rechnung benutzt keine Feldgleichung zur Schätzung von κ. Die
+verwendeten Zeilen gelten in jedem stationären Zustand des aktuellen
+Modells. Die Auslese setzt die Existenz eines solchen Zustands voraus
+und prüft dessen vollständige Zulässigkeit nicht selbst.</p>
+<h3 id="full-3-was-die-zeitauflösung-erlaubt">3. Was die Zeitauflösung
+erlaubt</h3>
+<p>Seien y die Anzeigen und |yᵢ−tᵢ| ≤ ε. Der Vektor v wird aus M(y)
+berechnet. Bei festem wahrem w hat jede Kante mit 0 ≤ wⱼ ≤ 1 höchstens
+den Fehler 2|Cₐⱼ| ε. Setze Lᵢ gleich der Summe von 2|Cₐⱼ| über die an i
+anliegenden Kanten, erhöht um K an 3 und 7K/5 an den verwendeten
+Stellern. Der letztere Faktor ist die absolute Zeilensumme der
+4×4-Stellermatrix. Es folgt direkt</p>
+<pre><code>|vᵀb(y)−D| = |vᵀ[b(y)−M(y)w]| ≤ ε G(y),     G(y) = Σᵢ |vᵢ| Lᵢ.</code></pre>
+<p>Diese Schranke berücksichtigt endliche Fehler. Nur bei einem
+vollständig positiven oder negativen Intervall entscheidet der Leser.
+Für jede Stellenzahl wird neu aus den Zentren gerundet und der Abstand
+zur Zellgrenze gegen den Einschlussradius aus #543 geprüft. Danach
+erfolgt die Kontrolle der D-Intervalle anhand der Referenz
+einschliesslich des doppelten Radius.</p>
+<div class="wide"><table>
+<thead>
+<tr class="header">
+<th>Nachkommastellen</th>
+<th>12</th>
+<th>13–14</th>
+<th>15</th>
+<th>16</th>
+<th>17–19</th>
+<th>20–22</th>
+<th>23–25</th>
+<th>26–27 und 30</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Entschieden von 51</td>
+<td>17</td>
+<td>18</td>
+<td>31</td>
+<td>35</td>
+<td>39</td>
+<td>43</td>
+<td>47</td>
+<td>51</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keine Entscheidung war falsch. Die 26 Stellen sind die erste
+erfolgreiche Stufe in dieser Versuchsreihe. Sie sind keine notwendige
+physikalische Auflösung.</p>
+<h3 id="full-4-beliebige-störungen">4. Beliebige Störungen</h3>
+<p>Um jeden auf zwölf Stellen gerundeten Vektor y₀ betrachten wir alle y
+mit ‖y−y₀‖∞ ≤ 10⁻¹². Der wahre Zustand liegt höchstens 5·10⁻¹³ vom Anker
+entfernt. Für V = M(y₀)⁻¹ prüft das Programm V M(y₀) = I über den
+rationalen Zahlen. Die Steller gehen in b ein, weshalb bei der Störung
+der Matrix die Kanten allein genügen. Mit η = 10⁻¹² maxᵢ Σ 2|Cₐⱼ| &lt;
+320·10⁻¹² folgt</p>
+<pre><code>‖M(y)⁻¹‖∞ ≤ H = ‖V‖∞ / (1−η‖V‖∞) &lt; 13,31,
+G(y) ≤ G(y₀) + ‖v(y₀)‖₁ η H maxᵢ Lᵢ &lt; 385000.</code></pre>
+<p>Die zweite Zeile folgt aus der Differenz der beiden Inversen. Damit
+ist die Matrix auch für die wahren Zeiten invertierbar. Bei beliebigen
+Fehlern bis 3·10⁻²⁷ pro Uhr bleiben alle 51 Vorzeichenentscheidungen
+gesichert. Denn 2·385000·3·10⁻²⁷ &lt; 2,5·10⁻²¹ &lt; |D| in jeder
+Referenz. Der Faktor zwei deckt die mögliche Verschiebung des
+Schätzwerts und die Halbbreite des ausgewiesenen Intervalls ab.</p>
+<h3 id="full-reproduktion">Reproduktion</h3>
+<p>Im Paketverzeichnis genügt
+<code>python3 -I -B -S rekonstruktion/leser.py</code>. Der Lauf
+vergleicht die Resultate byteweise mit <code>leser.json</code>. Unter
+interval_1e_minus35 stehen die nach aussen gerundeten ganzzahligen
+Grenzen in Einheiten 10⁻³⁵ und die Entscheidung. inv_upper_milli gibt
+die Inversenschranke in Tausendsteln an. Die Referenzradien stammen aus
+dem unveränderten Paket unter vorstudie.</p>
+<p>Mit der Option <code>--lesen</code> akzeptiert das Programm eine
+JSON-Eingabe über die Standardeingabe. Das Feld zeiten enthält t₃ bis
+t_T in Indexreihenfolge als Dezimalstrings, das Feld fehler die
+gemeinsame absolute Fehlerschranke als Dezimalstring. Das Programm
+erwartet die beiden festgelegten Ordnungen und eine reguläre Matrix.
+Eine singuläre Matrix wird als Fehler gemeldet.</p>
+</details>
+<details><summary>Reproduktion und Eingabebeispiele</summary><p>CST-DUST · Modellstudie vom 17. Dezember 2026 · Anschluss an <a
+href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/543">#543</a></p>
+<p>Die Datei X6_Gewicht_und_Uhr.html enthält den Bericht mit
+einstellbarer Zeitauflösung und den vier Nachweisen. Alle Berechnungen
+beruhen auf synthetischen stationären Gleichgewichten in N25 und N26. P3
+bleibt auf HOLD.</p>
+<h3 id="readme-drei-voneinander-zu-trennende-fragen">Drei voneinander zu
+trennende Fragen</h3>
+<ol type="1">
+<li><strong>Veränderung in derselben Geschichte.</strong> Auf 51
+durchgehend geprüften Zweigen von W = 2050 bis 2052 ändern sich D = w₉ −
+w₈ und der Taktunterschied A = t₉ − 2t₈ + t₇ gemeinsam. Pro Einheit
+Änderung von D verändert sich A um 44,62 bis 46,36 Einheiten. Eine
+Messgrenze folgt aus dem Fehlerbudget.</li>
+<li><strong>Vorzeichen bei unbekannter Präparation.</strong> Die
+Gleichstände hängen von der Präparation ab. Zwei konstruierte Gegenpaare
+haben pro Ordnung bei gleichem Material und gleichen gerundeten frühen
+Meldungen exakt denselben Wert von A und entgegengesetzte Vorzeichen von
+D.</li>
+<li><strong>Auslese im Zielzustand.</strong> Mit 14 Zeitmarken und
+bekanntem κ oder mit allen freien Zeiten und bekannter Ordnung lässt
+sich D im Modell rekonstruieren. Die beiden Verfahren lesen Zeitdaten
+bei W = 2051. Sie liefern keine autonome Frühprognose.</li>
+</ol>
+<p>Die beobachtbare Grösse ist ein Unterschied zweier
+Modellzeitabstände. Eine Abbildung auf Radius, Masse, einen Horizont
+oder eine beobachtete Eigenzeit fehlt weiterhin. Die Rechnungen erlauben
+keinen universellen physikalischen Grenzwert.</p>
+<h3 id="readme-reproduktion">Reproduktion</h3>
+<p>Das Archiv vollständig entpacken. Aus dem entpackten Verzeichnis
+X6_Gewicht_und_Uhr mit Python 3.12 und Standardbibliothek ausführen.
+Getestet wurde CPython 3.12.16. Es werden keine externen Dienste
+benötigt.</p>
+<pre><code>python3 -I -B -S verify.py --jobs 4</code></pre>
+<p>Der Standardlauf prüft die Prüfsummen, kontrolliert den unveränderten
+Vorgänger und berechnet sämtliche neuen Ergebnisse erneut. Die Zahl der
+Prozesse kann von 1 bis 8 gewählt werden. Wahlweise lässt sich #543
+einschliesslich seiner 102 Lastpfade und Intervallauswertung neu
+berechnen.</p>
+<pre><code>python3 -I -B -S verify.py --with-base --jobs 4</code></pre>
+<p>Nur die Integrität des Pakets prüft</p>
+<pre><code>python3 -I -B -S verify.py --hash-only</code></pre>
+<p>Das SHA-256-Verzeichnis enthält alle mitgelieferten Dateien ausser
+sich selbst. Laufprotokolle und Zusatzdaten ausserhalb des Paketordners
+speichern. Die Nachweise beruhen auf rationaler Arithmetik und
+ausgeschriebenen mathematischen Argumenten. Eine externe Begutachtung
+steht aus.</p>
+<h3 id="readme-eingabebeispiele-ohne-zielgewichte">Eingabebeispiele ohne
+Zielgewichte</h3>
+<p>Die beiden Dateien im Ordner beispiele betreffen dieselbe neue
+Geschichte C25+. Sie enthalten ausschliesslich die für das jeweilige
+Verfahren vorgesehenen Messdaten und Fehlerschranken. Die Intervalle
+sind in Einheiten von 10⁻³⁵ ausgegeben.</p>
+<pre><code>python3 -I -B -S lokal/kette.py --lesen &lt; beispiele/lokal.json
+python3 -I -B -S rekonstruktion/leser.py --lesen &lt; beispiele/voll.json</code></pre>
+<p>Beide Intervalle liegen im positiven Bereich und enthalten den
+Referenzwert von rund 1,77618 · 10⁻¹⁸.</p>
+<h3 id="readme-quellen-und-dateien">Quellen und Dateien</h3>
+<ul>
+<li>last/Nachweis.md und last/antwort.json enthalten die Lastpfade, die
+Ableitungen, die Nullstellen und den Abgleich der früheren zehn Paare.
+In den Daten bedeutet zero mit Wert null, dass kein Gleichstand auf dem
+untersuchten Pfad liegt.</li>
+<li>gegenprobe/Nachweis.md und gegenprobe/contrast.json dokumentieren
+die vier zusätzlichen Geschichten bei identischem Taktunterschied.</li>
+<li>lokal/Nachweis.md und lokal/kette.json beschreiben das
+Dreieckssystem und die Wirkung der angenommenen
+Steifigkeitsauflösung.</li>
+<li>rekonstruktion/Nachweis.md und rekonstruktion/leser.json
+dokumentieren die lineare Auslese ohne Materialparameter.</li>
+<li>vergleich.py und vergleich.json prüfen die Fehlergrenzen bei
+beliebigen Störungen für die lokale Auslese, die zweite Auslese an den
+vier Zusatzfällen und die Schwellen für die 20 Gleichstände. Das Feld
+error_1e_minus35 begrenzt den Abstand der äusseren Intervallgrenzen vom
+wahren D über die 55 Beispiele in Vielfachen von 10⁻³⁵.</li>
+<li>vorstudie enthält alle 102 Dateien des <a
+href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/03032a49071ed15586ae3a033036239519a2d5cb/research/rax_cqg/dust_collapse/p3_zeitmessung_ereignis_3_v0_1/X6_Zeitmessung_E3_Pruefpaket.zip">veröffentlichten
+Archivs</a> aus #543 bytegleich. SHA-256 des ursprünglichen ZIP-Archivs
+ist f41afe67abf30c08b0271e33ad892fed1f58abf64fab5e98324d2f6563ebda22.
+Die dort beschriebenen Versuche verwenden andere W-Werte als die neue
+Lastvariation.</li>
+<li>LICENSE und NOTICE enthalten Lizenz und Herkunft.</li>
+</ul>
+</details>
+</article></main>
+<footer>X6 · Spectral Astrolabium &nbsp; / &nbsp; 17. Dezember 2026<br>Interne mathematische Prüfung mit synthetischen Daten · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/03032a49071ed15586ae3a033036239519a2d5cb">Quellstand der Vorstudie</a></footer>
+<script>
+(function(){
+ const values={"8": ["5 · 10⁻⁹", "8,965 · 10⁻¹⁰", 0, 0], "9": ["5 · 10⁻¹⁰", "8,965 · 10⁻¹¹", 0, 0], "10": ["5 · 10⁻¹¹", "8,965 · 10⁻¹²", 4, 4], "11": ["5 · 10⁻¹²", "8,965 · 10⁻¹³", 8, 8], "12": ["5 · 10⁻¹³", "8,965 · 10⁻¹⁴", 8, 8], "13": ["5 · 10⁻¹⁴", "8,965 · 10⁻¹⁵", 8, 8], "14": ["5 · 10⁻¹⁵", "8,965 · 10⁻¹⁶", 12, 12], "15": ["5 · 10⁻¹⁶", "8,965 · 10⁻¹⁷", 12, 12], "16": ["5 · 10⁻¹⁷", "8,965 · 10⁻¹⁸", 16, 12], "17": ["5 · 10⁻¹⁸", "8,965 · 10⁻¹⁹", 16, 16], "18": ["5 · 10⁻¹⁹", "8,965 · 10⁻²⁰", 16, 16], "19": ["5 · 10⁻²⁰", "8,965 · 10⁻²¹", 16, 16], "20": ["5 · 10⁻²¹", "8,965 · 10⁻²²", 20, 20], "21": ["5 · 10⁻²²", "8,965 · 10⁻²³", 20, 20], "22": ["5 · 10⁻²³", "8,965 · 10⁻²⁴", 20, 20]};
+ const get=id=>document.getElementById(id);
+ const slider=get('stellen');
+ function plot(id,n){
+  for(let i=0;i<20;i++)get(id).children[i].className=i<n?'on':'';
+ }
+ function update(){
+  const d=slider.value;
+  const z=values[d];
+  get('zahl').textContent=d;
+  get('eps').textContent=z[0];
+  get('limit').textContent=z[1];
+  get('count').textContent=z[2]+' von 20';
+  get('certain').textContent=z[3]+' von 20';
+  plot('segments',z[2]);plot('checks',z[3]);
+ }
+ slider.addEventListener('input',update);update();get('bedienung').hidden=false;
+})();
+</script></body></html>
