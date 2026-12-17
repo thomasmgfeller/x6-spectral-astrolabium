@@ -1,0 +1,23 @@
+{
+  "name": "CST-DUST N25/N26: variationsbedingter positiver Weltlinientransport",
+  "version": "0.1",
+  "commit": "96e5a03e835e97d59dc170e9f040919b13cdba19",
+  "input_zip_sha256": "bb7963927569cb67afb45887443cf340d8b130706221ff97b82646ca26bdc82d",
+  "register_sha256": "7b3c5df7f596e95a16cc545642a8396a288c7615b3fd8a3579705fcb0d29b5a5",
+  "source": "https://zenodo.org/records/25063022",
+  "domain": "Ordinary Hasse links of the closed order interval [s,t]. s is the unique minimal event; among all maximal events t has the unique largest strict past. No material transport across its other boundary.",
+  "variables": "q_e >= 0 is integrated rest mass on a directed link (a line current), theta_v is the independent clock-valued multiplier for balance. c=1. Model link duration tau_e=ell>0; choose ell=1 as time unit, not a calibration. No field rho per four-volume or transverse shell labels are identified.",
+  "saddle": "Minimize -sum(q_e*tau_e) over nonnegative flows with div q = m(delta_s - delta_t); dual clock potential theta_s=0 and theta_v-theta_u>=tau_e. On occupied edges equality is required. Boundary term m(theta_s-theta_t). Endpoint roles and m are controls; q is not the old shift current J. No embedding coordinates, measured mass, linear combinations of old weights, or outcome fit.",
+  "mass_controls": [
+    "0",
+    "1/4",
+    "4"
+  ],
+  "tests": [
+    "Exhaustive link-path lengths, primal path decomposition and independent longest-path dynamic programming; optimal flow-set dimension for m>0; compare equal-path marker action and exact optimal value.",
+    "Enumerate every order ideal in the corridor, check cuts and inner divergence of the equal mixture of maximizing paths. This mixture is a diagnostic, not an additional selection law.",
+    "For each of 32 original rational interval boxes test both orientations of one affine conversion on each longest path: does y_i=b+i*d fit with d strictly positive or strictly negative? Exact elimination with original interval endpoints. A feasible box is at most a necessary-condition pass. Compare arbitrary-length forward paths allowing strictly monotone regrading: a certified nonincreasing (or nondecreasing) edge excludes that orientation; undecided remains unclassified.",
+    "Uniform twofold link subdivision with half-step duration and twofold subdivision with unchanged duration; relabel all endpoints and check lengths, optimal edge support, multiplicities and cut-mass covariance. Synthetic diamond with tied and untied paths; vacuum, impossibility of identifying the boundary mass from stationary potential."
+  ],
+  "limits": "Finite new conditional candidate on fixed orders. Source normalization, a dust field on the full spacetime, physical time scale, gravitational backreaction, common material preparation, independent M_phys and A_phys remain to be established. No P3, no pilot radii or checkpoints."
+}

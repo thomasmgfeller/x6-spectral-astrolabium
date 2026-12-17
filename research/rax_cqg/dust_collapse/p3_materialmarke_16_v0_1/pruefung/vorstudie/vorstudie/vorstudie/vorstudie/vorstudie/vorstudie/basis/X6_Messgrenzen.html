@@ -1,0 +1,506 @@
+<!doctype html><html lang="de-CH"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X6 · Welches Gewicht ist grösser?</title>
+<style>
+:root{color-scheme:light;--teal:#00665d;--warm:#934619;--ink:#112e41;--muted:#446273;--bd:#d5dedc;--cream:#f6f7f3;--blue:#21558a}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--cream);font:17px/1.57 system-ui,-apple-system,sans-serif}
+main,header>div,footer{width:min(95%,960px);margin:0 auto}header{background:#102e40;color:#fff;padding:22px 0 38px}header>div{padding:0 22px}
+.mast,.plotcap,.axis,.flex{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mast{font-size:13px;letter-spacing:.08em;color:#c4e9de;font-weight:650;border-bottom:1px solid #ffffff40;padding-bottom:18px}
+.hold{border:1px solid #c59164;padding:4px 10px;border-radius:3px;color:#ffd8a8;white-space:nowrap}
+h1,h2,h3,p{margin:0 0 .68em}h1,h2,h3{line-height:1.17;letter-spacing:-.028em}
+h1{margin:28px 0 14px;font:normal clamp(37px,6.4vw,63px)/1.04 Georgia,serif;letter-spacing:-.034em}
+.lead{font-size:clamp(17px,2.5vw,21px);line-height:1.47;max-width:780px;color:#e4f0f3}
+.meta{font-size:14px;color:#b6d6de;margin-top:23px}
+article{padding:26px 28px;margin:20px 0;background:white;border-radius:10px;border:1px solid var(--bd)}
+h2{font-size:clamp(24px,3.5vw,31px)}h3{font-size:21px;margin-top:.5em}p{max-width:83ch}
+.cap{color:var(--teal);font-size:13px;font-weight:750;letter-spacing:.115em;text-transform:uppercase;margin-bottom:10px}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0;gap:13px}
+.badges>div{padding:12px 15px 15px;background:#ecf5f2;border-top:3px solid var(--teal);font-size:15px;line-height:1.38}
+.badges b{display:block;font-size:32px;letter-spacing:-.04em}
+.notice{padding:15px 17px;background:#f9f3e8;border-left:4px solid #be7a39;color:#583a17}
+.small,footer{font-size:15px;color:var(--muted)}
+.pick{padding:5px;display:inline-flex;background:#e9eeef;border-radius:8px}
+button{appearance:none;background:none;color:var(--ink);font:700 16px system-ui;cursor:pointer;padding:12px 22px;border:0;border-radius:5px;min-height:44px}
+button[aria-pressed=true]{color:white;background:var(--ink)}button:focus-visible,summary:focus-visible{outline:3px solid #c77823}
+.pane{margin-top:18px}.axis{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;position:relative;padding-top:7px}.axis span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.plot{margin:4px 0 13px;padding:7px 0 0;border-top:1px solid #dbe3e5;font-size:15px}
+.plotcap{font-weight:600;align-items:baseline}.plotcap b{color:var(--bar);white-space:nowrap}
+.neg{--bar:var(--blue)}.pos{--bar:var(--teal)}.both{--bar:var(--warm)}
+.track{height:25px;position:relative;margin:6px 0;background:repeating-linear-gradient(90deg,#dae3e2 0 1px,transparent 1px 10%),#f1f5f4}
+.track::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:2px solid #0c293a}
+.track span{position:absolute;top:6px;height:13px;border-radius:2px;background:var(--bar)}
+.extent{font-variant-numeric:tabular-nums;text-align:center;font-size:14px}
+.rule{border-top:1px solid var(--bd);padding-top:23px;margin-top:25px}
+details{margin:14px 0 0;border-top:1px solid var(--bd);overflow-wrap:anywhere}
+summary{font-weight:650;color:var(--teal);padding:14px 0;cursor:pointer}
+details p,details li{font-size:16px}details h3{margin-top:1.3em}
+pre,.formula{font-family:ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;font-size:15px;background:#f0f5f5;padding:14px;border-radius:5px}
+.wide{max-width:100%;overflow:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{border-bottom:1px solid var(--bd);padding:10px;text-align:left;vertical-align:top}th{background:#ecf2f1}.archive td{white-space:nowrap}
+footer{padding:12px 20px 45px}a{color:var(--teal)}sup{line-height:0}
+@media(max-width:610px){body{font-size:16px}header{padding:15px 0 25px}header>div{padding:0 9px}.mast{font-size:11px}.meta{font-size:12px}article{padding:20px 15px;margin:12px 0}.badges{gap:5px}.badges>div{padding:7px;font-size:13px;overflow-wrap:anywhere}.badges b{font-size:26px}.plotcap{font-size:14px}.flex{flex-wrap:wrap}th,td{padding:8px 5px;font-size:14px}button{padding:10px 19px}}
+@media print{body{background:white;color:#111;font-size:11pt}article{break-inside:auto;border:0;padding:0}header{color:#142f40;background:#fff;padding:0}.mast,.hold,.lead,.meta{color:#142f40}button,.pick{display:none}.pane[hidden]{display:block!important}.pane{break-before:page}.plot,.badges,table{break-inside:avoid}.track,.track span{print-color-adjust:exact}h2,h3,.cap{break-after:avoid}}
+</style></head>
+<body><header><div>
+<div class="mast"><span>X6 &nbsp; / &nbsp; CST-DUST &nbsp; / &nbsp; STAUBBALL</span><span class="hold">P3 · HOLD</span></div>
+<h1>Welches Gewicht ist grösser?</h1>
+<p class="lead">Selbst ein exakt bekanntes Gewicht an Ereignis 4 lässt zwei entgegengesetzte Antworten zu. In den neuen Grenzfällen trennt eine genauere Messung an Ereignis 22 die beiden Geschichten.</p>
+<div class="meta">17. Dezember 2026 &nbsp; · &nbsp; Interne Modellstudie &nbsp; · &nbsp; Anschluss an #541</div>
+</div></header>
+<main><article><div class="cap">Befund</div><h2>Wann eine Entscheidung möglich ist</h2>
+<p>Gesucht ist das Vorzeichen von <strong>D = w₉ − w₈</strong> bei der zurückgehaltenen Anregung W = 2051. Bei W = 2042 und 2054 werden je vier Stellkräfte abgelesen. Dazu kommt w₄ bei 2042. Die Auswertung gibt ein Vorzeichen nur frei, wenn das gesamte berechnete Intervall oberhalb oder unterhalb von null liegt.</p>
+<div class="badges"><div><b>31</b>Archivfälle mit der bisherigen Auflösung entschieden</div><div><b>+4</b>Fälle nach genauerer Messung von w₄</div><div><b>+4</b>Fälle nach genauerer Messung von P₂₂</div></div>
+<p>Diese Aufteilung gilt für ideale, anschliessend gerundete Anzeigen. Unter den angenommenen Fehlern der Gewichtssonde können einzelne Fälle schon früher entschieden werden. Die letzte Entscheidung stimmt in allen 39 Fällen mit der jeweiligen Referenz überein.</p>
+<div class="notice"><strong>Was das Ergebnis trägt</strong><br>Die Gegenpaare widerlegen eine allgemeine Garantie bei 13 Nachkommastellen der Kräfte, selbst mit exaktem w₄. Die positiven Entscheidungen gelten für die untersuchten Bereiche. Acht Fälle wurden absichtlich nahe dem Vorzeichenwechsel konstruiert. Eine Erfolgsquote für neue Geschichten lässt sich daraus nicht schätzen.</div>
+</article>
+<article id="intervall"><div class="cap">Messversuch</div>
+<div class="flex"><h2>Wie sich die Intervalle trennen</h2><div class="pick" role="group" aria-label="Ordnung auswählen"><button type="button" aria-controls="n25" aria-pressed="false">N25</button><button type="button" aria-controls="n26" aria-pressed="true">N26</button></div></div>
+<p class="small">N gibt die Zahl der Ereignisse an. Alle Balken zeigen äussere Grenzen für D in Einheiten von <strong>10⁻¹²</strong>. Die senkrechte Linie markiert null. Links ist w₈ grösser, rechts w₉. Die Zahlen sind nach aussen gerundet. Die Skala ändert bei Stufe 3.</p>
+<noscript>Beide Ordnungen folgen direkt untereinander.</noscript>
+<section id="n25" class="pane">
+    <div class="cap">N25 &nbsp; / &nbsp; Stufe 1</div>
+    <h3>Vier Geschichten, dieselbe Anzeige</h3>
+    <p>Alle acht Kräfte haben 13 Nachkommastellen. Das Gewicht an 4 hat neun. Das Intervall für D schliesst beide Vorzeichen ein.</p>
+    <div class="axis"><span>−30</span><span>0</span><span>+30</span></div><div class="plot both"><div class="plotcap"><span>Gemeinsame Messung</span><b>offen</b></div><div class="track" aria-hidden="true"><span style="left:9.504495%;width:80.990137%"></span></div><div class="extent">[−24,30 bis 24,30]</div></div>
+    <div class="cap rule">N25 &nbsp; / &nbsp; Stufe 2</div>
+    <h3>Eine weitere Stelle bei w₄</h3>
+    <p>Das erste Paar trennt sich. Die beiden Geschichten des zweiten Paars haben exakt dasselbe w₄ von <strong>0,010668979</strong>. Auch die ungerundete Gewichtsmessung wäre hier identisch.</p>
+    <div class="axis"><span>−30</span><span>0</span><span>+30</span></div><div class="plot neg"><div class="plotcap"><span>Paar A · tiefere Anzeige</span><b>w₈ grösser</b></div><div class="track" aria-hidden="true"><span style="left:6.154339%;width:20.638508%"></span></div><div class="extent">[−26,31 bis −13,92]</div></div><div class="plot pos"><div class="plotcap"><span>Paar A · höhere Anzeige</span><b>w₉ grösser</b></div><div class="track" aria-hidden="true"><span style="left:73.204028%;width:20.643012%"></span></div><div class="extent">[13,92 bis 26,31]</div></div><div class="plot both"><div class="plotcap"><span>Paar B · identisches Gewicht</span><b>offen</b></div><div class="track" aria-hidden="true"><span style="left:39.679197%;width:20.640733%"></span></div><div class="extent">[−6,20 bis 6,20]</div></div>
+    <div class="cap rule">N25 &nbsp; / &nbsp; Stufe 3</div>
+    <h3>Zwei Kräfte genauer ablesen</h3>
+    <p>Bei W = 2042 und 2054 erhält P₂₂ jeweils 14 Nachkommastellen. w₄ bleibt auf zehn. Auf der vergrösserten Skala bleiben beide Intervalle von null getrennt.</p>
+    <div class="axis"><span>−8</span><span>0</span><span>+8</span></div><div class="plot neg"><div class="plotcap"><span>Paar B · erste Geschichte</span><b>w₈ grösser</b></div><div class="track" aria-hidden="true"><span style="left:8.968533%;width:35.553006%"></span></div><div class="extent">[−6,57 bis −0,87]</div></div><div class="plot pos"><div class="plotcap"><span>Paar B · zweite Geschichte</span><b>w₉ grösser</b></div><div class="track" aria-hidden="true"><span style="left:55.536281%;width:35.430959%"></span></div><div class="extent">[0,88 bis 6,56]</div></div>
+    <details><summary>Die zwei Kraftmessungen für Paar B</summary>
+    <p>Alle Zahlen in Einheiten von 10⁻¹⁴. Die ursprünglichen 13 Stellen stammen direkt aus der ungerundeten Kraft.</p>
+    <table><tr><th>Anzeige</th><th>2042</th><th>2054</th></tr><tr><td>13 Stellen</td><td>8418050</td><td>−2491350</td></tr><tr><td>14 Stellen · 1</td><td>8418055</td><td>−2491355</td></tr><tr><td>14 Stellen · 2</td><td>8418045</td><td>−2491345</td></tr></table></details></section><section id="n26" class="pane">
+    <div class="cap">N26 &nbsp; / &nbsp; Stufe 1</div>
+    <h3>Vier Geschichten, dieselbe Anzeige</h3>
+    <p>Alle acht Kräfte haben 13 Nachkommastellen. Das Gewicht an 4 hat neun. Das Intervall für D schliesst beide Vorzeichen ein.</p>
+    <div class="axis"><span>−30</span><span>0</span><span>+30</span></div><div class="plot both"><div class="plotcap"><span>Gemeinsame Messung</span><b>offen</b></div><div class="track" aria-hidden="true"><span style="left:9.329076%;width:81.341673%"></span></div><div class="extent">[−24,41 bis 24,41]</div></div>
+    <div class="cap rule">N26 &nbsp; / &nbsp; Stufe 2</div>
+    <h3>Eine weitere Stelle bei w₄</h3>
+    <p>Das erste Paar trennt sich. Die beiden Geschichten des zweiten Paars haben exakt dasselbe w₄ von <strong>0,010485872</strong>. Auch die ungerundete Gewichtsmessung wäre hier identisch.</p>
+    <div class="axis"><span>−30</span><span>0</span><span>+30</span></div><div class="plot neg"><div class="plotcap"><span>Paar A · tiefere Anzeige</span><b>w₈ grösser</b></div><div class="track" aria-hidden="true"><span style="left:5.984743%;width:20.978012%"></span></div><div class="extent">[−26,41 bis −13,82]</div></div><div class="plot pos"><div class="plotcap"><span>Paar A · höhere Anzeige</span><b>w₉ grösser</b></div><div class="track" aria-hidden="true"><span style="left:73.028958%;width:20.994238%"></span></div><div class="extent">[13,81 bis 26,42]</div></div><div class="plot both"><div class="plotcap"><span>Paar B · identisches Gewicht</span><b>offen</b></div><div class="track" aria-hidden="true"><span style="left:39.506874%;width:20.986078%"></span></div><div class="extent">[−6,30 bis 6,30]</div></div>
+    <div class="cap rule">N26 &nbsp; / &nbsp; Stufe 3</div>
+    <h3>Zwei Kräfte genauer ablesen</h3>
+    <p>Bei W = 2042 und 2054 erhält P₂₂ jeweils 14 Nachkommastellen. w₄ bleibt auf zehn. Auf der vergrösserten Skala bleiben beide Intervalle von null getrennt.</p>
+    <div class="axis"><span>−8</span><span>0</span><span>+8</span></div><div class="plot neg"><div class="plotcap"><span>Paar B · erste Geschichte</span><b>w₈ grösser</b></div><div class="track" aria-hidden="true"><span style="left:8.311971%;width:36.796077%"></span></div><div class="extent">[−6,68 bis −0,78]</div></div><div class="plot pos"><div class="plotcap"><span>Paar B · zweite Geschichte</span><b>w₉ grösser</b></div><div class="track" aria-hidden="true"><span style="left:55.138033%;width:36.302608%"></span></div><div class="extent">[0,82 bis 6,64]</div></div>
+    <details><summary>Die zwei Kraftmessungen für Paar B</summary>
+    <p>Alle Zahlen in Einheiten von 10⁻¹⁴. Die ursprünglichen 13 Stellen stammen direkt aus der ungerundeten Kraft.</p>
+    <table><tr><th>Anzeige</th><th>2042</th><th>2054</th></tr><tr><td>13 Stellen</td><td>8090050</td><td>−2702720</td></tr><tr><td>14 Stellen · 1</td><td>8090055</td><td>−2702725</td></tr><tr><td>14 Stellen · 2</td><td>8090045</td><td>−2702715</td></tr></table></details></section>
+</article>
+<article><div class="cap">Messweg</div><h2>Wie erhält man w₄ ohne die Zielwerte?</h2>
+<p>Eine zusätzliche Sonde misst die Reaktion an 3. Dazu wird die Zeit an 4 um ±1/16 verschoben. Eine bekannte Laständerung von ±1/128 bei W liefert die Referenz. Bei festgehaltenen übrigen Grössen ergibt sich aus den beiden Anzeigedifferenzen</p>
+<div class="formula">w₄ = (1/8) × ΔAnzeige an 3 bei Zeitänderung / ΔAnzeige an 3 bei Laständerung</div>
+<p>Der Leser benötigt keine Messung an 8, 9 oder 10. Der gemeinsame lineare Verstärkungsfaktor fällt heraus. Ein relativer Fehler der Hübe bis 10⁻¹⁰ und ein Fehler je Anzeige bis 5·10⁻¹³ in Krafteinheiten liefern unter den Modellannahmen einen Fehler von weniger als 1,117·10⁻¹¹ bei w₄.</p>
+<p><strong>Gegenprobe.</strong> Darf allein die Zeit an 3 wieder ins Gleichgewicht zurückkehren, verschwinden beide Kraftdifferenzen. Der Quotient wird 0/0. Die Sonde verlangt eine äussere Fixierung und eine getrennte Ansteuerung von Ereignis 4. Ob sie physikalisch realisierbar ist, bleibt offen.</p>
+<details><summary>Herleitung, Fehlerbudget und Kontrollen</summary><p><strong>Ergebnis.</strong> In beiden Ordnungen lässt sich das Gewicht
+an 4 durch vier Messwerte einer zusätzlichen Modellsonde bestimmen. Aus
+dem ursprünglichen stationären Beobachtungsvertrag folgt die
+Verfügbarkeit einer solchen Sonde nicht. Die Messungen und die
+Geräteeigenschaften sind synthetisch.</p>
+<h3 id="caltest-welche-eingriffe-die-sonde-benötigt">Welche Eingriffe
+die Sonde benötigt</h3>
+<p>Ausgangspunkt ist dieselbe Gleichgewichtslösung bei W = 2042 wie im
+Zusatzversuch von #541. Die Sonde verändert genau eine Grösse und hält
+den übrigen Zustand fest. Für jeden Ausschlag wird derselbe
+Ausgangszustand benötigt. Die beiden Reaktionen sind F₃ und F₄ mit Fᵢ =
+∂S/∂tᵢ. Eine gegensinnige Haltekraft kann durch ein gemeinsames
+negatives Vorzeichen im Gerätegewinn berücksichtigt werden.</p>
+<p>Der Koeffizient C₃₄ ist in N25 und N26 exakt 1. Der zugehörige
+Summand der Wirkung ist −w₄(t₄−t₃)²/2. Das Randfeld enthält weder t₃
+noch t₄. In der Wirkung steht ausserdem +(W−2048)(t₃−19/6). Bei festen
+übrigen Koordinaten gilt daher exakt</p>
+<pre><code>∂ₜ₄F₃ = ∂ₜ₃F₄ = w₄       ∂_W F₃ = 1.</code></pre>
+<p>Beide Differenzen sind für endliche Hübe exakt linear. Für die erste
+Messung wird t₄ um ±h verschoben und F₃ ausgelesen. Die zweite Messung
+variiert W um ±d und liest ebenfalls F₃. Es gelten h = 1/16 und d =
+1/128. Für ein Gerät mit y = g F + b und gleichbleibendem g ≠ 0 ist</p>
+<pre><code>w₄ = (d/h) (y₊ − y₋) / (r₊ − r₋).</code></pre>
+<p>Hier sind y und r die Ausschläge der ersten und zweiten Messung. Der
+Nullpunkt darf sich zwischen den Paaren, jedoch nicht innerhalb eines
+Paars ändern. Die Referenz kommt aus einer bekannten externen Last. Die
+Messung benötigt die Skalen von W und t sowie die Kopplung der Last an
+3. Als formale Kreuzkontrolle liefert eine Variation von t₂ um ±h
+dieselbe Referenz wegen C₂₃ = 1 und w₃ = 1/8. In der ursprünglichen
+Studie bleibt t₂ fest.</p>
+<p>Beim reziproken Versuch wird t₃ um ±h verstellt und F₄ gemessen. Der
+Referenzschritt bleibt unverändert. Dies vermeidet die Deutung einer
+Wirkung eines späteren auf ein früheres Ereignis als kausale Nachricht.
+Dafür ist ein identischer Gerätegewinn an beiden Anschlüssen nötig.
+Wegen K = 2²¹ erfordert diese Variante eine grosse zusätzliche
+Haltekraft an 3. Für die Zeitverschiebungen beträgt der kleinste
+betroffene Abstand auf den direkten Ordnungsrelationen vor dem Eingriff
+mehr als 0,70. Die geprüften Hübe respektieren die Ordnung. Die
+Reaktionen an den vier ursprünglichen Stellern P bleiben bei
+unveränderten Stellerzeiten gleich. Das begrenzt nicht die zusätzlichen
+Haltekräfte an anderen Koordinaten.</p>
+<p>Die vollständige Ausgangsgeschichte enthält die Rückwirkung des
+Randes. Die Simulation bildet die Reaktionen aus den betreffenden
+Wirkungstermen. Sie greift auf interne Gewichte einschliesslich w₄ zu,
+wie für ein synthetisches Messgerät erforderlich. In den Zeilen 3 und 4
+kommen auch Seitenäste vor. Der Leser erhält nur die vier Anzeigen an 3
+bzw. 4. Weder die Reaktionssimulation noch der Leser verwenden die
+Zustandswerte an 8 bis 10. Das Festhalten der Umgebung, die getrennte
+Adressierung von 4 und 5 sowie die Reproduzierbarkeit des
+Ausgangszustands sind zusätzliche Annahmen. Es gibt hier keinen Nachweis
+ihrer kausalen oder physikalischen Realisierbarkeit.</p>
+<h3 id="caltest-fehlerbudget">Fehlerbudget</h3>
+<p>Für die effektiven halben Hübe in beiden Paaren werden relative
+Abweichungen bis u angenommen. Der additive Anzeigefehler pro Wert,
+geteilt durch |g|, sei höchstens e in Krafteinheiten. Unterschiede der
+halben Ausschläge, nach Abzug der Idealwerte, betragen höchstens h·u·w₄
++ e bzw. d·u + e. Da die halbe Referenz im Betrag mindestens d(1−u)−e
+erreicht, folgt aus der Quotientendifferenz</p>
+<pre><code>|ŵ₄−w₄| ≤ [2u·w₄+(d/h+w₄)·e/d] / [1−u−e/d].</code></pre>
+<p>Es werden u = 10⁻¹⁰ und e = 5·10⁻¹³ angesetzt. Bei allen 35 Fällen
+gilt 0 &lt; w₄ &lt; 0,012, einschliesslich des Einschlussradius 10⁻⁷⁰
+aus den separaten Gleichgewichtsprüfungen. Der obere Fehler beträgt
+damit weniger als 1,117·10⁻¹¹. Dieses Budget ist eine bedingte
+Spezifikation und keine gemessene Geräteleistung. Unbekannte
+Querantworten durch unvollständiges Festhalten und unterschiedliche
+Verstärkungen bleiben ausserhalb dieser Schranke.</p>
+<ul>
+<li>In allen 31 Archivfällen liegt der Abstand zur nächsten
+Rundungsgrenze für neun Nachkommastellen über 1,822·10⁻¹¹. Die
+Zusatzwörter bleiben unter dem gesamten Fehlerbudget erhalten.</li>
+<li>Die vier neuen Zeugen liegen nur rund 10⁻¹² von dieser Grenze
+entfernt. Im fehlerfreien Fall stimmen die Neun-Stellen-Wörter paarweise
+überein. Bei einer zulässigen Störung der zwei ersten Anzeigen um
+entgegengesetzt gerichtete e kann das Wort wechseln. Eine konkrete
+Anzeige mit g = 3/2, b = −7/5 und zwölf Nachkommastellen reproduziert
+nur eines der vier idealen Neun-Stellen-Wörter. In diesem einen
+Gerätetest unterscheiden sich die beiden Ausgaben jedes Paars. Die
+garantierte Unterscheidung folgt daraus nicht, weil auch der fehlerfreie
+Fall erlaubt ist.</li>
+<li>Bei zehn Nachkommastellen trennt die Sonde beide konkreten Paare für
+alle Fehler im angesetzten Budget. Eine allgemeine Genauigkeitsschwelle
+lässt sich daraus nicht ableiten.</li>
+</ul>
+<h3 id="caltest-gegenkontrolle-bei-gelöster-halterung">Gegenkontrolle
+bei gelöster Halterung</h3>
+<p>Nur t₃ werde nach dem Eingriff freigegeben, die übrigen Koordinaten
+bleiben starr. Die Gleichung F₃ hängt affin von t₃ ab. Ihre Steigung ist
+−Λ mit</p>
+<pre><code>Λ = K + Σᵢ Cᵢ₃ w₃ + Σⱼ C₃ⱼ wⱼ &gt; 2·10⁶.</code></pre>
+<p>Die Korrektur δt₃ = F₃/Λ setzt F₃ exakt auf null. Damit verschwinden
+die beiden Kraftunterschiede und der Leser erhält 0/0. Eine Zeitmessung
+der vier Verschiebungen würde in diesem speziellen
+Ein-Koordinaten-Versuch den Faktor Λ herauskürzen. Die Fehlerrechnung
+oben gilt nur für die Kraftsonde. Bei vollständiger Stationarität
+verschwinden ebenfalls beide unkompensierten Reaktionen, sofern die
+betreffenden Zeiten frei sind. Die zusätzliche Sonde ersetzt keinen
+Nachweis der Prognose bei völlig freier Rückwirkung.</p>
+<h3 id="caltest-reproduktion">Reproduktion</h3>
+<p>Im Hauptverzeichnis des Pakets genügt
+<code>python3 -I -B -S caltest/eichung.py</code>. Die Rechnung benutzt
+Brüche und vergleicht die gespeicherte JSON-Datei byteweise. A_R_12 und
+B_R_12 sind Anzeigewerte in Einheiten 10⁻¹². Die letzte Zahl in w4_9 und
+w4_10 benennt die Zahl der Nachkommastellen.
+margin9_lower_units_1e_minus20 ist der konservativ abgerundete Abstand
+zur nächsten Grenze in Einheiten von 10⁻²⁰. robust9 und robust10 prüfen
+die hinreichende Fehlerschranke. Der gesonderte Störversuch im Skript
+belegt einen tatsächlich möglichen Wortwechsel bei jedem der vier neuen
+Zeugen.</p>
+</details>
+</article>
+<article><div class="cap">Beweisumfang</div><h2>Welche Lösungen erfasst sind</h2>
+<p>Für 33 Ausgangsmeldungen wurden beide Ordnungen untersucht. Die 66 Suchbereiche begrenzen die Zustände, ihre Änderungen und die Randparameter. Für jede der 47 Meldungen einschliesslich der Nachmessungen wurden alle 66 Bereiche geprüft. Die Rechnung schliesst die nichtlinearen Terme mit ein.</p>
+<p>Der kleinste Abstand eines Archivintervalls von null übersteigt 1,2405·10⁻¹⁰. Die Aussage setzt die Grenzen des Suchgebiets und der Messfehler voraus. Ausserhalb dieser Grenzen können weitere Lösungen existieren. Bei den acht Stellkräften ist nur die Rundung abgedeckt.</p>
+<details><summary>Alle 31 Archivfälle mit Intervallgrenzen</summary><p>Nach Abstand des Referenzwertes von null geordnet. Der Faktor rechts gilt für das gesamte Intervall.</p><div class="wide"><table class="archive"><thead><tr><th>Kennung</th><th>Gruppe</th><th>N</th><th>Bereich für D</th></tr></thead><tbody><tr><td>990da6df2d93d8</td><td>Kollision</td><td>26</td><td>[−1,72859835 bis −1,24054815] × 10<sup>−10</sup></td></tr><tr><td>16a259ebbc0e2f</td><td>Grenzfall</td><td>26</td><td>[−2,62100954 bis −2,13394637] × 10<sup>−10</sup></td></tr><tr><td>e20bec8e2444ee</td><td>Grenzfall</td><td>25</td><td>[−2,46592871 bis −1,97998795] × 10<sup>−10</sup></td></tr><tr><td>d34a9d0dd3e7e3</td><td>Zusatzfall</td><td>26</td><td>[−3,01832160 bis −2,53239076] × 10<sup>−10</sup></td></tr><tr><td>1039d7d26d4070</td><td>Zusatzfall</td><td>25</td><td>[−2,99672796 bis −2,51091971] × 10<sup>−10</sup></td></tr><tr><td>c113d359675d85</td><td>Zusatzfall</td><td>26</td><td>[−3,29855986 bis −2,81243280] × 10<sup>−10</sup></td></tr><tr><td>1c1caafd5b005c</td><td>Zusatzfall</td><td>25</td><td>[−3,29952894 bis −2,81352242] × 10<sup>−10</sup></td></tr><tr><td>29f06a798bb0cc</td><td>Grenzfall</td><td>26</td><td>[3,50202341 bis 3,98899318] × 10<sup>−10</sup></td></tr><tr><td>e47265de411a84</td><td>Grenzfall</td><td>25</td><td>[3,51127204 bis 3,99718590] × 10<sup>−10</sup></td></tr><tr><td>7cd5c0f783096f</td><td>Zusatzfall</td><td>26</td><td>[4,23515684 bis 4,72108780] × 10<sup>−10</sup></td></tr><tr><td>4faef4660b3750</td><td>Zusatzfall</td><td>25</td><td>[4,25500019 bis 4,74080856] × 10<sup>−10</sup></td></tr><tr><td>16be82fdaf9ffc</td><td>Zusatzfall</td><td>26</td><td>[4,35935106 bis 4,84547825] × 10<sup>−10</sup></td></tr><tr><td>df1b61c712382a</td><td>Zusatzfall</td><td>25</td><td>[4,35665807 bis 4,84266472] × 10<sup>−10</sup></td></tr><tr><td>f0d0c09390f5f6</td><td>Archiv</td><td>25</td><td>[3,95777088 bis 3,96262824] × 10<sup>−8</sup></td></tr><tr><td>975d7b73d070dc</td><td>Transfer</td><td>25</td><td>[1,66542887 bis 1,66591462] × 10<sup>−7</sup></td></tr><tr><td>80a70dc1fbc4da</td><td>Transfer</td><td>25</td><td>[1,83975434 bis 1,84024002] × 10<sup>−7</sup></td></tr><tr><td>0da45414bf7577</td><td>Transfer</td><td>26</td><td>[−2,36944483 bis −2,36939621] × 10<sup>−6</sup></td></tr><tr><td>f326d68d7ca1ee</td><td>Transfer</td><td>26</td><td>[−2,38603862 bis −2,38598998] × 10<sup>−6</sup></td></tr><tr><td>dd7cc6f7d55370</td><td>Archiv</td><td>26</td><td>[−2,51339457 bis −2,51334594] × 10<sup>−6</sup></td></tr><tr><td>b0cb50d63f80c0</td><td>Transfer</td><td>26</td><td>[1,55947833 bis 1,55948317] × 10<sup>−5</sup></td></tr><tr><td>78b2d4fdd73926</td><td>Transfer</td><td>25</td><td>[1,81310599 bis 1,81311083] × 10<sup>−5</sup></td></tr><tr><td>b2426622e30b9f</td><td>Transfer</td><td>25</td><td>[−2,16586568 bis −2,16586078] × 10<sup>−5</sup></td></tr><tr><td>1e91726bbd4256</td><td>Transfer</td><td>26</td><td>[−2,42322500 bis −2,42322009] × 10<sup>−5</sup></td></tr><tr><td>266b2959315e9a</td><td>Archiv</td><td>26</td><td>[3,95037864 bis 3,95038345] × 10<sup>−5</sup></td></tr><tr><td>f6706401131ceb</td><td>Archiv</td><td>25</td><td>[4,20204090 bis 4,20204571] × 10<sup>−5</sup></td></tr><tr><td>bb92aadd9f29fc</td><td>Transfer</td><td>26</td><td>[4,58163262 bis 4,58163743] × 10<sup>−5</sup></td></tr><tr><td>a390b141f8aa25</td><td>Transfer</td><td>25</td><td>[4,83288918 bis 4,83289398] × 10<sup>−5</sup></td></tr><tr><td>2a47a7166e36d4</td><td>Transfer</td><td>25</td><td>[−7,34859457 bis −7,34858959] × 10<sup>−5</sup></td></tr><tr><td>51ad027f7344d1</td><td>Transfer</td><td>26</td><td>[−7,61025852 bis −7,61025354] × 10<sup>−5</sup></td></tr><tr><td>437e8ef67a015e</td><td>Archiv</td><td>25</td><td>[−1,49431529 bis −1,49431477] × 10<sup>−4</sup></td></tr><tr><td>8e39626ea0a6f8</td><td>Archiv</td><td>26</td><td>[−1,52122483 bis −1,52122432] × 10<sup>−4</sup></td></tr></tbody></table></div></details>
+<details><summary>Beweis für exakt gleiches Gewicht und Intervallrechnung</summary><h3 id="X6_Messgrenzen-1-zwei-unterschiedliche-aussagen">1. Zwei
+unterschiedliche Aussagen</h3>
+<p>Es gelten die stationären Gleichungen, die festen Daten, die
+Ordnungen und die Nebenbedingungen aus old/Nachweis.md. Die Parameter θ
+= (κ,m,a,b,c) bleiben innerhalb jeder Geschichte über W konstant. Ziel
+ist D = w₉−w₈ bei W = 2051. Es geht um die Reihenfolge der Gewichte,
+nicht um eine gemessene Masse.</p>
+<p><strong>Unmöglichkeitsaussage.</strong> Bereits bei bekanntem N gibt
+es für N25 und N26 je zwei zulässige Geschichten mit gleichem exaktem w₄
+bei 2042, denselben acht auf 13 Nachkommastellen gerundeten Kräften und
+verschiedenen Zielvorzeichen. Die Zeugen reichen zur Widerlegung der
+allgemeinen Garantie im Modell. Dafür braucht man keine Vollständigkeit
+der unten verwendeten Suchgebiete.</p>
+<p><strong>Bedingte Entscheidung.</strong> In einem ausdrücklich
+begrenzten Gebiet G liefern wir für jede der 47 untersuchten Meldungen
+äussere Intervalle für θ und D. Sie umfassen jede kompatible Lösung in
+G, unabhängig von der Anzahl der dortigen Zweige. Ein Intervall mit null
+führt zur Enthaltung. Die Existenz wird anhand getrennter Zeugen
+geprüft. Leere Mengen können beim Ausschlussverfahren als Kandidaten
+verbleiben. Die Rechnung setzt keine Eindeutigkeit der Anpassung
+voraus.</p>
+<h3
+id="X6_Messgrenzen-2-konstruktiver-gegenbeweis-bei-exakt-gleichem-gewicht">2.
+Konstruktiver Gegenbeweis bei exakt gleichem Gewicht</h3>
+<p>Im Folgenden sind − und + an den Kräften die Stellungen W = 2042 und
+2054. Kraftreihenfolge je Stellung ist 15, 17, 20, 22. Die acht
+gemeinsamen Rundungen in Einheiten von 10⁻¹³ sind</p>
+<div class="wide"><table>
+<thead>
+<tr class="header">
+<th>Ordnung</th>
+<th>vier Werte bei 2042</th>
+<th>vier Werte bei 2054</th>
+<th>exaktes w₄</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N25</td>
+<td>−148608, −413071, −413071, 841805</td>
+<td>38558, 128007, 128007, −249135</td>
+<td>0,010668979</td>
+</tr>
+<tr class="even">
+<td>N26</td>
+<td>−147329, −408741, −408741, 809005</td>
+<td>38401, 126660, 126660, −270272</td>
+<td>0,010485872</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sei s = ±0,499. Aus diesen Mittelpunkten erhält man die fünf exakten
+Vorgaben P₁₅⁻, P₁₇⁻, P₂₂⁻, P₂₂⁺ und w₄⁻. P₁₅⁻ und w₄⁻ bleiben
+unverändert. In den obigen Krafteinheiten ändert sich P₁₇⁻ um
+−0,06+0,71s für N25 bzw. −0,10+0,71s für N26. P₂₂⁻ ändert sich um −s und
+P₂₂⁺ um +s. Die volle Rechnung prüft auch die vier übrigen Rundungen.
+Das kleinste abgesicherte Distanzmass zu einer Kraftzellengrenze ist
+grösser als 9,99·10⁻¹⁷ in absoluten Krafteinheiten.</p>
+<p>Die Zustände bei vier Stellungen und der gemeinsame transformierte
+Parametervektor z = (κ,H,Ha,Hb,Hc) mit H = κm bilden zusammen 169 bzw.
+177 Variablen. Die vier Gleichgewichtssysteme und fünf exakten Vorgaben
+bilden ebenso viele Gleichungen F = 0. Die Umparametrisierung ist bei
+positivem κ,H invertierbar. In ihr hat F Grad höchstens zwei, da die
+Quellen linear und die übrigen Feldkräfte Produkte aus κ oder H und
+einer affinen Form sind.</p>
+<p>Sei R eine gerundete Inverse der Matrix A am vorgeschlagenen Zentrum.
+Die Maximumsnorm und die maximale absolute Zeilensumme werden benutzt.
+Als Lipschitzkonstante der Jacobi-Matrix genügt L = 10⁶. Der
+Volumenanteil liefert weniger als 640 wie in #541. Jede der vier
+Feldstufen hat drei lineare Formen mit Einsnormen bis 2, 3 und 256. Die
+Produkte mit κ oder H tragen je Zeile höchstens 2·4·(2²+3²+256²) bei.
+Die linearen Messzeilen ändern sich nicht. Die Zustandsblöcke teilen die
+Parameter, die einzelnen Zeilen eines Blocks beziehen sich jeweils auf
+genau einen Zustand.</p>
+<p>Für ρ = 10⁻³⁸ prüft fixed.py über den rationalen Zahlen</p>
+<pre><code>‖I−RA‖ &lt; 10⁻⁴⁵
+c = ‖I−RA‖ + ‖R‖ L ρ &lt; 10⁻¹²
+‖R F(Zentrum)‖ + c ρ &lt; ρ.</code></pre>
+<p>Damit hat die Abbildung X ↦ X−R F(X) in der abgeschlossenen Kugel
+genau einen Fixpunkt. R ist invertierbar, denn ‖I−RA‖ &lt; 1. Folglich
+ist der Fixpunkt eine Nullstelle. Insbesondere ist die Gleichheit von w₄
+eine der gelösten Gleichungen. Das Überlappen zweier Näherungsintervalle
+hätte dafür nicht genügt. Die Eingabewerte aus fixed.json sind Zentren,
+keine Definition zweier exakt fixierter Originalparametervektoren.
+Einschliesslich des Radius gelten die Zeitordnung, alle
+Gewichtsvorgaben, 50 &lt; κ &lt; 160, 2 &lt; m &lt; 6 und die
+Kraftgrenze 10⁻⁷ an allen vier Stellungen. D hat Fehler höchstens 2ρ
+gegenüber dem ungerundeten Zentrum. Für die Stellkräfte genügt 2Kρ mit K
+= 2²¹.</p>
+<p>Die Zielwerte haben jeweils das Vorzeichen von s und |D| &gt;
+3,712·10⁻¹². Ein Leser, der stets ein Vorzeichen aus den acht Rundungen
+und exaktem w₄ ausgibt, muss pro Paar mindestens eine Fehlentscheidung
+treffen. Die idealen vier Rohwerte der starren Sonde stimmen innerhalb
+des Paars ebenfalls exakt überein. Am Ausgangspunkt sind die freien
+Kraftgleichungen erfüllt. Die beiden Kraftpaare sind also ±h w₄ und ±d.
+Die Aussage umfasst nicht beliebige andere Messungen.</p>
+<p>Die älteren, getrennt konstruierten Gegenpaare in pair/Nachweis.md
+liefern für nur auf neun Stellen gerundetes w₄ den stärkeren
+Fehlerbetrag |D| &gt; 2,378·10⁻¹¹. Sie benutzen in jeder Ordnung
+dieselbe Anfangsmeldung wie die beiden neuen Zeugen. Damit teilen sich
+vier verschiedene Geschichten pro Ordnung die Ausgangsmeldung.</p>
+<h3 id="X6_Messgrenzen-3-suchgebiet-für-die-bedingte-entscheidung">3.
+Suchgebiet für die bedingte Entscheidung</h3>
+<p>Die 31 ursprünglichen Meldungen plus zwei neue Ausgangsmeldungen
+werden jeweils für beide Ordnungen angepasst. Newton startet wie in #541
+bei der Kalibrierung (105,4) und benutzt nur die fünf beobachteten
+Komponenten aus Abschnitt 2. Die Lösung für 2051 wird anschliessend mit
+den vorgeschlagenen Parametern berechnet. Referenzwerte für D gehen in
+keinen Fit ein. Die Wahl der beiden neuen Messungen erfolgte in Kenntnis
+des Modellverhaltens.</p>
+<p>x bezeichnet jeweils nur freie Zustandskomponenten. G ist die
+Vereinigung der 66 in boxen.json definierten abgeschlossenen Quader,
+geschnitten mit 50 &lt; κ &lt; 160 und 2 &lt; m &lt; 6. Um jedes
+gespeicherte Zentrum gelten folgende Radien.</p>
+<div class="wide"><table>
+<thead>
+<tr class="header">
+<th>Koordinaten</th>
+<th>Radius je Komponente</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>x⁻, x⁺−x⁻, x bei 2051 minus x⁻</td>
+<td>10⁻⁵</td>
+</tr>
+<tr class="even">
+<td>κ</td>
+<td>0,1</td>
+</tr>
+<tr class="odd">
+<td>H, Ha, Hb, Hc</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ein zusätzlicher Gleichgewichtszustand bei 2048 kann die kompatible
+Menge nur verkleinern. Er ist in den Zeugen überprüft und für die
+Aussenschranke weggelassen. G ist aus den Messfällen konstruiert und
+beschränkt auch unbeobachtete Zustandskomponenten. Ein unbekannter
+Versuch liegt daher nicht schon wegen passender Anzeigen in G. Es gibt
+keine Erschöpfung des gesamten physikalisch zulässigen Bereichs. Die
+Zahl 66 zählt Suchbereiche, keine voneinander isolierten Zweige.</p>
+<h3 id="X6_Messgrenzen-4-exakte-quadratische-auswertung">4. Exakte
+quadratische Auswertung</h3>
+<p>Der erste Block des Systems enthält F⁻, der zweite F⁺−F⁻, der dritte
+F bei 2051 minus F⁻. Die restlichen fünf Zeilen sind die
+Messgleichungen. Die Differenzkoordinaten erhalten die Korrelation der
+nahe beieinanderliegenden Antworten. Für die Verschiebung v um ein
+gespeichertes Zentrum gilt exakt</p>
+<pre><code>g + A v + Σ Bᵢⱼ vᵢvⱼ = E(δ+e).</code></pre>
+<p>E setzt fünf Einträge an das Ende. δ ist die Verschiebung vom
+Messmittelpunkt des jeweiligen Quaders zum geprüften Mittelpunkt. e
+umfasst Rundung und den zugelassenen Messfehler. Alle Kräfte haben nur
+den halben Rasterschritt als Unsicherheit. Für w₄ kommt der absolute
+Sondenfehler 1,117·10⁻¹¹ hinzu. Die Kalibrierannahmen und die Gegenprobe
+bei gelöster Halterung stehen in caltest/Nachweis.md. Der ganze
+Suchbereich erfüllt 0 &lt; w₄ &lt; 0,012. Die Hebel verschieben die
+betroffenen Zeiten innerhalb der Ordnungsgrenzen. Die physische
+Verfügbarkeit des Eingriffs ist offen.</p>
+<p>cells.py berechnet die Koeffizienten der Volumenprodukte direkt und
+die Feldprodukte über Differenzen der Hesse-Matrizen bei (κ,H) =
+(0,0),(1,0),(1,1). Diese Hilfswerte dienen allein der
+Koeffizientenbestimmung. audit.py vergleicht an beiden Ordnungen die
+Änderungen des gesamten Jacobis und des Residuals bei Verschiebung
+entlang jeder der 128 bzw. 134 Koordinaten mit der direkten
+Modellrechnung. Dies erfasst auch die gemischten Terme. Zwei weitere
+rationale Richtungen pro aktivem Quader und die linearen Zielfunktionale
+werden gesondert geprüft.</p>
+<p>Für eine angenäherte Inverse R gilt ‖I−RA‖ &lt; 10⁻⁵⁰. Jede
+kompatible Lösung erfüllt</p>
+<pre><code>v = RE(δ+e) − Rg + (I−RA)v − Σ RBᵢⱼ vᵢvⱼ.</code></pre>
+<p>Für jede Koordinate sowie D und die vier Kontrollkräfte wird zuerst
+die entsprechende Zeile l mit R kombiniert. Mit |vᵢ| ≤ tᵢ und |e| ≤ b
+lautet die äussere Schranke</p>
+<pre><code>|lv − lREδ| ≤ |lRE| b + 10⁻³⁴ + Σ |lRBᵢⱼ| tᵢ tⱼ.</code></pre>
+<p>Der konstante Zuschlag deckt |lRg| &lt; 10⁻⁴⁰ und den Defekt mit ‖l‖₁
+&lt; 10⁷ und ‖v‖∞ ≤ 2. Die absoluten Koeffizienten werden auf Vielfache
+von 10⁻²⁶ aufgerundet, alle äusseren Intervallgrenzen auf 10⁻³⁴ nach
+aussen. Der nächste Radius ist das Minimum aus dem bisherigen Radius und
+der Summe aus Betrag der Verschiebung und Fehlerschranke. Bei disjunkten
+Koordinaten- oder Kontrollintervallen darf der Quader für die
+betreffende Meldung verworfen werden. Nach höchstens 15 Schritten bleibt
+die Aussage auch ohne Konvergenznachweis gültig, weil jeder Schritt eine
+notwendige Bedingung verwendet. Bei der Rücktransformation der Parameter
+werden alle vier Endpunktquotienten mit positiven Nennern
+eingeschlossen.</p>
+<p>Die Intervallhülle aller verbleibenden Quader einer Meldung ist in
+intervalle.json gespeichert. Unter 47·66 = 3102 Vergleichen entfallen
+752 wegen der Materialgrenzen, 1904 wegen w₄, 203 wegen disjunkter
+Koordinaten und 135 wegen einer Kontrollkraft. Es verbleiben 108
+Kombinationen. Überlappende Bereiche zählen mehrfach. Bei allen
+Meldungen verbleibt jeweils eine Ordnung. Für die 31 Archivmeldungen
+liegt die kleinste Distanz der D-Intervalle zur Null über 1,2405·10⁻¹⁰,
+die grösste halbe Breite unter 2,548·10⁻¹¹.</p>
+<h3 id="X6_Messgrenzen-5-prüfung-der-entscheidungsfolge">5. Prüfung der
+Entscheidungsfolge</h3>
+<p>Die 47 Meldungen umfassen 31 Archivmessungen, zwei gemeinsame
+Anfangsmeldungen, vier mögliche benachbarte Rundungen der ersten
+Gegenpaare, sechs Verfeinerungen von w₄ und vier Verfeinerungen beider
+P₂₂. Bei fehlerfreier Auslese und Rundung liegen 31 Entscheidungen auf
+der ersten, vier auf der zweiten und vier auf der dritten Stufe. Bei
+zulässigem Sondenfehler können die ersten Gegenpaare bereits
+unterschiedliche Neun-Stellen-Meldungen erzeugen. Auch diese vier
+Nachbarfälle wurden abgedeckt. Die Prüfungen schliessen die Referenzen
+mit ihrem gesamten jeweiligen Einschlussradius ein. Die zusätzlichen
+vier Fälle mit exakt gleichem w₄ benötigen für die Sondenfehlerrechnung
+nur die analytische Formel und die bewiesene Gebietsschranke.</p>
+<p>Die Zuordnung der 39 Prüffälle ist eine interne Kontrolle. Sie
+liefert keine statistische Erfolgswahrscheinlichkeit und keine
+allgemeine Mindestauflösung. Für beliebige neue Meldungen oder
+Modellzweige ausserhalb von G bleibt der Entscheid offen. Zur Freigabe
+von P3 fehlen insbesondere eine vom Ziel unabhängige Begründung der
+Gebietsabdeckung und ein kausal realisierbarer Messweg ohne äussere
+Fixierung. Die Arbeit leitet keine Materialkonstanten her und simuliert
+keinen dynamischen Kollaps.</p>
+</details>
+<details><summary>Konstruktion der Paare mit gerundet gleichem Gewicht</summary><p>Die vier Parametersätze sind gezielte Konstruktionen im unveränderten
+<strong>stationären</strong> Modell aus #541. Sie dienen als
+Existenzzeugen. Die 31 früheren Versuche bleiben unverändert. Aus den
+neuen Paaren folgt keine Häufigkeit in einer Grundgesamtheit.</p>
+<h3 id="pair-konstruktion">Konstruktion</h3>
+<p>Das Raster für jede Kraft hat Schrittweite 10⁻¹³, das für w₄ hat
+Schrittweite 10⁻⁹. In Rasterschritten sei der Auszug aus den Messungen
+gleich</p>
+<pre><code>y = (P₁₅⁻, P₁₇⁻, P₂₂⁻, P₂₂⁺, w₄⁻).</code></pre>
+<p>Dabei gilt W⁻ = 2042 und W⁺ = 2054. Für jede Ordnung wurden nahe
+einem Vorzeichenwechsel des Ziels zwei Eingaben der Form y = y₀ + s (0,
+0.71, −1, 1, 1) mit s = ±0.499 gewählt. Die Richtung nutzt die grossen
+lokalen Beiträge von w₄ und den beiden P₂₂ zum Zielgradienten in diesen
+Koordinaten. Die Änderung von P₁₇⁻ begrenzt die Verschiebung der nicht
+angepassten Kräfte. Durch diskrete Verschiebungen der beiden
+P₂₂-Einträge des Mittelpunkts wurde der Zielwert nahe null und die
+Rundung der vier übrigen Kräfte paarweise gleich gehalten. Die
+Mittelpunkte stehen in construct.py. Eine Optimalaussage über die
+Richtung oder die Wahl der Messzelle ist damit nicht verbunden.</p>
+<p>Die fünf zugehörigen Parameter κ, m, a, b, c bestimmt construct.py
+per Newton aus fünf Signalen. Der Ausgangspunkt (105,4) mit Kalibrierung
+dient als Startwert. Die endgültigen Parameter erfüllen ausschliesslich
+die Freiheiten aus #541, ohne zusätzliche Kalibrierbedingung im Fit.
+Ihre Dezimaldarstellungen mit 50 Nachkommastellen in params.json sind
+für die Prüfung als exakte rationale Werte definiert. Dieselben fünf
+Parameter eines Falls gelten für alle vier W-Werte. Die Konstruktion
+setzt Kenntnis des Zielverhaltens voraus und ist kein Blindversuch.</p>
+<h3 id="pair-prüfung-ab-den-exakten-eingaben">Prüfung ab den exakten
+Eingaben</h3>
+<p>certify.py berechnet alle 16 Zustände erneut. Wie in #541 prüft
+zertifikat.one mit rationaler Arithmetik eine Kontraktion im Radius ρ =
+10⁻⁷⁰ der Maximumsnorm mit lokaler Existenz, Eindeutigkeit, zulässigen
+Zeiten und Gewichten. Die linearen Messfunktionen haben entsprechende
+Fehlerschranken. Für Kräfte reicht 2Kρ wegen der Zeilensumme 7K/5 bei K
+= 2²¹. Für w₄ reicht ρ und für D = w₉−w₈ reichen 2ρ. Der Prüfer
+schliesst |P| ≥ 10⁻⁷ bei allen vier W-Werten aus.</p>
+<p>Für jeden der neun Messwerte mit Zentrum y, Fehlerschranke e und
+Schrittweite h wird rational geprüft</p>
+<pre><code>1/2 − |y/h − round(y/h)| − e/h &gt; 0.000999.</code></pre>
+<p>Damit betreffen die Rundungen jeweils auch die eingeschlossenen
+Lösungen. Die gerundeten Ganzzahlen in packet listen P₁₅, P₁₇, P₂₀, P₂₂
+für W⁻ und W⁺ in dieser Reihenfolge und anschliessend w₄⁻. Zusätzlich
+wird w₄⁻ mit acht Nachkommastellen direkt aus dem ungerundeten Zentrum
+geprüft. Die Vorzeichen der Ziele bei W = 2051 sind paarweise
+verschieden mit |D| &gt; 2.378·10⁻¹¹. Das gilt bei bekanntem N bereits
+getrennt für jede Ordnung.</p>
+<p>Ein immer entscheidender Leser mit genau diesen Eingaben muss auf
+jedem Paar mindestens einmal irren. Ein Leser mit Enthaltung kann beide
+Fälle offenlassen. Jede reelle Schätzung von D, die nur von den neun
+Rundungen und N abhängt, hat auf mindestens einem Fall des jeweiligen
+Paares einen absoluten Fehler grösser als 2.378·10⁻¹¹, da der Abstand
+der Ziele mehr als das Doppelte beträgt. Weder globale Mehrdeutigkeit
+bei exakten ungerundeten Signalen noch allgemeine Grenzen für andere
+Raster folgen daraus.</p>
+<h3 id="pair-ausführung">Ausführung</h3>
+<p>Im Ordner pair neben den entpackten Quellen von #541 in ../old,
+Python 3.11+ und Standardbibliothek.</p>
+<pre><code>python3 -I -B -S construct.py
+python3 -I -B -S certify.py</code></pre>
+<p>Der erste Lauf rekonstruiert die Eingabeparameter, der zweite prüft
+die endlichen Parameter unabhängig von der Suche und vergleicht
+Ergebnisdateien byteweise. witness.json enthält die vollständigen
+Zentren in der Reihenfolge W = 2048, 2042, 2054, 2051. certificate.json
+enthält die Prüfwerte. Die Option --generate bei certify.py schreibt
+diese beiden Dateien neu.</p>
+</details>
+</article>
+<article><div class="cap">Konsequenz für P3</div><h2>Der offene Versuch</h2><p>Der nächste Schritt ist eine Zeitmessung an Ereignis 3 bei gelöster Halterung. Zuerst muss geprüft werden, ob sich das Verhältnis der Zeitverschiebungen auch bei mitreagierenden Nachbarn erhält. Erst dann lässt sich beurteilen, ob die künstliche Fixierung entfallen kann.</p>
+<p>Die Gleichgewichte enthalten bereits die Rückwirkung des Randes. Die Rechnung belegt weder autonomen Staubkollaps noch eine physische Masse. Pilotradien und physische Prüfpunkte bleiben gesperrt.</p></article></main>
+<footer>X6 Spectral Astrolabium · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/541">Vorstudie #541</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/77451e86cc9cb36eb8c6c73848074194baef3551">Quellstand 77451e8</a><br>Offline lesbar. Im Prüfarchiv stehen die vollständigen Zahlen, die Python-Programme und die SHA-256-Prüfsummen.</footer>
+<script>
+const buttons=document.querySelectorAll('.pick button');
+function show(id){for(const b of buttons){const k=b.getAttribute('aria-controls');document.getElementById(k).hidden=k!==id;b.setAttribute('aria-pressed',String(k===id));}}
+for(const b of buttons)b.onclick=()=>show(b.getAttribute('aria-controls'));
+show('n26');
+</script></body></html>
