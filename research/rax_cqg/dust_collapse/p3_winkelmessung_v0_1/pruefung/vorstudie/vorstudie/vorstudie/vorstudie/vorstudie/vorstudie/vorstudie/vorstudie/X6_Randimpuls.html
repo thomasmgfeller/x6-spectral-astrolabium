@@ -1,0 +1,597 @@
+<!doctype html><html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Randimpuls und Antwort der Trägerkette</title>
+<style>
+:root{color-scheme:light;--teal:#00665d;--warm:#934619;--ink:#112e41;--muted:#446273;--bd:#d5dedc;--cream:#f6f7f3;--blue:#21558a}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--cream);font:17px/1.57 system-ui,-apple-system,sans-serif}
+main,header>div,footer{width:min(95%,960px);margin:0 auto}header{background:#102e40;color:#fff;padding:22px 0 38px}header>div{padding:0 22px}
+.mast,.plotcap,.axis,.flex{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mast{font-size:13px;letter-spacing:.08em;color:#c4e9de;font-weight:650;border-bottom:1px solid #ffffff40;padding-bottom:18px}
+.hold{border:1px solid #c59164;padding:4px 10px;border-radius:3px;color:#ffd8a8;white-space:nowrap}
+h1,h2,h3,p{margin:0 0 .68em}h1,h2,h3{line-height:1.17;letter-spacing:-.028em}
+h1{margin:28px 0 14px;font:normal clamp(37px,6.4vw,63px)/1.04 Georgia,serif;letter-spacing:-.034em}
+.lead{font-size:clamp(17px,2.5vw,21px);line-height:1.47;max-width:780px;color:#e4f0f3}
+.meta{font-size:14px;color:#b6d6de;margin-top:23px}
+article{padding:26px 28px;margin:20px 0;background:white;border-radius:10px;border:1px solid var(--bd)}
+h2{font-size:clamp(24px,3.5vw,31px)}h3{font-size:21px;margin-top:.5em}p{max-width:83ch}
+.cap{color:var(--teal);font-size:13px;font-weight:750;letter-spacing:.115em;text-transform:uppercase;margin-bottom:10px}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0;gap:13px}
+.badges>div{padding:12px 15px 15px;background:#ecf5f2;border-top:3px solid var(--teal);font-size:15px;line-height:1.38}
+.badges b{display:block;font-size:32px;letter-spacing:-.04em}
+.notice{padding:15px 17px;background:#f9f3e8;border-left:4px solid #be7a39;color:#583a17}
+.small,footer{font-size:15px;color:var(--muted)}
+.pick{padding:5px;display:inline-flex;background:#e9eeef;border-radius:8px}
+button{appearance:none;background:none;color:var(--ink);font:700 16px system-ui;cursor:pointer;padding:12px 22px;border:0;border-radius:5px;min-height:44px}
+button[aria-pressed=true]{color:white;background:var(--ink)}button:focus-visible,summary:focus-visible{outline:3px solid #c77823}
+.pane{margin-top:18px}.axis{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;position:relative;padding-top:7px}.axis span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.plot{margin:4px 0 13px;padding:7px 0 0;border-top:1px solid #dbe3e5;font-size:15px}
+.plotcap{font-weight:600;align-items:baseline}.plotcap b{color:var(--bar);white-space:nowrap}
+.neg{--bar:var(--blue)}.pos{--bar:var(--teal)}.both{--bar:var(--warm)}
+.track{height:25px;position:relative;margin:6px 0;background:repeating-linear-gradient(90deg,#dae3e2 0 1px,transparent 1px 10%),#f1f5f4}
+.track::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:2px solid #0c293a}
+.track span{position:absolute;top:6px;height:13px;border-radius:2px;background:var(--bar)}
+.extent{font-variant-numeric:tabular-nums;text-align:center;font-size:14px}
+.rule{border-top:1px solid var(--bd);padding-top:23px;margin-top:25px}
+details{margin:14px 0 0;border-top:1px solid var(--bd);overflow-wrap:anywhere}
+summary{font-weight:650;color:var(--teal);padding:14px 0;cursor:pointer}
+details p,details li{font-size:16px}details h3{margin-top:1.3em}
+pre,.formula{font-family:ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;font-size:15px;background:#f0f5f5;padding:14px;border-radius:5px}
+.wide{max-width:100%;overflow:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{border-bottom:1px solid var(--bd);padding:10px;text-align:left;vertical-align:top}th{background:#ecf2f1}.archive td{white-space:nowrap}
+footer{padding:12px 20px 45px}a{color:var(--teal)}sup{line-height:0}
+@media(max-width:610px){body{font-size:16px}header{padding:15px 0 25px}header>div{padding:0 9px}.mast{font-size:11px}.meta{font-size:12px}article{padding:20px 15px;margin:12px 0}.badges{gap:5px}.badges>div{padding:7px;font-size:13px;overflow-wrap:anywhere}.badges b{font-size:26px}.plotcap{font-size:14px}.flex{flex-wrap:wrap}th,td{padding:8px 5px;font-size:14px}button{padding:10px 19px}}
+@media print{body{background:white;color:#111;font-size:11pt}article{break-inside:auto;border:0;padding:0}header{color:#142f40;background:#fff;padding:0}.mast,.hold,.lead,.meta{color:#142f40}button,.pick{display:none}.pane[hidden]{display:block!important}.pane{break-before:page}.plot,.badges,table{break-inside:avoid}.track,.track span{print-color-adjust:exact}h2,h3,.cap{break-after:avoid}}
+
+[hidden]{display:none!important}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px}
+nav a{font-size:15px;color:#d0f9e9;text-underline-offset:4px}
+header{border-top:6px solid #6dd5b0}
+.shell{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.shell>div{padding:16px;background:#e8f4ef;border-top:3px solid #00665d;border-radius:3px}
+.shell>div+div{background:#eaf1fa;border-color:#21558a}
+.shell h3{margin-top:0}.shell p{margin:4px 0;font-size:16px}
+select{display:block;font:600 16px system-ui;padding:12px;color:var(--ink);border:1px solid #88a1a9;border-radius:6px;background:white;min-height:46px;max-width:100%}
+label,.lab{font-size:14px;font-weight:600;color:var(--muted)}.lab{display:block;margin-bottom:5px}
+.controls{display:flex;align-items:flex-end;gap:12px 18px;flex-wrap:wrap;margin:17px 0}
+.pick{max-width:100%;padding:4px}button{padding:10px 15px;min-height:42px}
+select:focus-visible{outline:3px solid #c77823}
+body{font-variant-numeric:tabular-nums}
+.readout{margin:12px 0;font-size:15px;background:#f2f6f5;padding:10px 12px}
+.readout b{color:#00665d}
+.tbl{display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:5px}
+.tbl>div{padding:14px 10px;min-width:0;font-size:16px;display:flex;flex-direction:column;justify-content:center}
+.tbl strong{display:block;letter-spacing:-.02em;font-size:clamp(16px,2.5vw,23px);white-space:nowrap}
+.tbl .lab0{background:#f2f5f5;color:#17374b}.tbl .head{padding:9px;font-size:15px;font-weight:700}
+.tbl .a{background:#e4f3ed;color:#00594e}.tbl .b{background:#e9f1fb;color:#184e85}
+.tbl .lock{background:#f3f4f5;color:#556872}.tbl small{font-size:14px}
+sup{font-size:.72em}#press{font-weight:700}
+.barline{height:10px;background:#fff9;position:relative;margin:12px 0 4px}
+.barline:after{content:"";position:absolute;left:50%;top:-3px;height:16px;border-left:1px solid #567485}
+.barline span{position:absolute;height:10px;background:currentColor}
+figcaption{margin:9px 0 16px;font-size:14px;color:#486374}
+figure{margin:15px 0}.response{border-left:4px solid #00665d;background:#f1f8f5;padding:13px 16px;font-size:16px}
+#digits{display:inline-block;min-width:85px;margin-left:12px}
+.pair{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:16px 0}
+.mono{font:14px ui-monospace,monospace;word-break:break-all}
+.archive td{white-space:nowrap}.archive td:not(:first-child),.archive th:not(:first-child){text-align:right}
+@media(max-width:600px){.shell{grid-template-columns:1fr}.tbl>div{padding:11px 5px;font-size:14px}.tbl{gap:3px;grid-template-columns:.93fr 1.2fr 1.2fr}.tbl small{font-size:12px}.tbl .head{font-size:14px;padding:6px}.tbl strong{font-size:clamp(13px,3.65vw,17px)}.controls{gap:10px}.controls>label{width:100%}select{width:100%}button{padding:9px 11px}.badges b{font-size:23px}.badges>div{padding:9px}.shell>div{padding:12px}figure{margin:15px -4px}}
+@media print{.controls,nav,.pick,select{display:none}.tbl>div,.barline,.barline span{print-color-adjust:exact}.tbl{break-inside:avoid}}
+</style></head><body>
+<header><div><div class="mast"><span>X6 &nbsp; / &nbsp; CST-DUST &nbsp; / &nbsp; RANDDYNAMIK</span><span class="hold">P3 HOLD</span></div>
+<h1>Was weiss die Uhr an 7<br>über den nächsten Schritt?</h1>
+<p class="lead">Aus den frühen Uhren lässt sich die unbelastete Fortsetzung der Kette berechnen. Greift man später ein, sagen zwei mit den Ausgangsdaten vereinbare Regeln sogar verschiedene Vorzeichen voraus.</p>
+<div class="meta">17. Dezember 2026 &nbsp; · &nbsp; Anschluss an #550 &nbsp; · &nbsp; 8 Präparationen</div>
+<nav><a href="#test">Lastversuch</a><a href="#zeiten">Alle Zeitvergleiche</a><a href="#praezision">Rundung</a><a href="#beweis">Herleitung und Daten</a></nav>
+</div></header><main>
+<article><div class="cap">01 &nbsp; Befund</div>
+<h2>Ein früher Impuls ersetzt die Endkraft im unbelasteten Fall</h2>
+<p>Im <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/550">Vorversuch</a> fehlte der Beitrag der anschliessenden Kette. Die berechnete Zeit an 10 wich um rund −0,0764 ab. Jetzt bestimmen wir aus 19 früheren Zeiten, der bekannten Ordnung und dem Transportgesetz, welche Kraft die restliche Kette an 7 aufbringen muss. Diesen Wert nennen wir Randimpuls.</p>
+<div class="badges"><div><b>0,347972</b>Randimpuls im Leitfall N25 bei W = 2042</div><div><b>24 von 24</b>Zeitvergleiche ohne Zusatzlast bestätigt</div><div><b>48 von 48</b>Lastpaare mit entgegengesetztem Vorzeichen</div></div>
+<p>Die Rechnung verwendet vorher geeichte Materialparameter. Keine der Vergleichszeiten an 8, 9 und 10 dient zur Anpassung oder als Startwert. Vier der acht Präparationen wurden für diese Prüfung neu berechnet.</p>
+<p class="notice"><b>Reichweite des Ergebnisses.</b> Die frühen Daten stammen aus einem vollständigen stationären Gleichgewicht. Darin steckt bereits Information über die Fortsetzung. Der Test zeigt, wie sich diese Information auslesen lässt. Eine autonome Entstehung der Vergangenheit ist weiterhin offen.</p>
+</article>
+<article id="test"><div class="cap">02 &nbsp; Interaktiver Versuch</div>
+<h2>Was geschieht bei einer neuen Last?</h2>
+<div class="shell"><div><h3>Früher Impuls</h3><p>Die Zeitbilanz des letzten festen Ortes bleibt beim nächsten Schritt eine Bedingung. Die dafür benötigte Kraft am Ende ergibt sich aus der Rechnung.</p></div><div><h3>Feste Endkraft</h3><p>Die zuvor kalibrierte Endkraft bleibt vorgegeben. Die Zeitbilanz des letzten festen Ortes wird beim nächsten Schritt freigegeben.</p></div></div>
+<p>Beide Verfahren kennen die drei vorgesehenen Trägerorte. Sie rechnen für den noch offenen Teil zunächst ohne weitere Eingriffe. Nur der aktuelle Ort wird festgeschrieben. Eine neue Last kann die früher ausgegebenen Zeiten nicht mehr ändern.</p>
+<div class="controls" id="tools" hidden>
+<label><span class="lab">Präparation</span><select id="case"><option value="25_2042">N25 · W = 2042</option><option value="25_2045">N25 · W = 2045</option><option value="25_2051">N25 · W = 2051</option><option value="25_2054">N25 · W = 2054</option><option value="26_2042">N26 · W = 2042</option><option value="26_2045">N26 · W = 2045</option><option value="26_2051">N26 · W = 2051</option><option value="26_2054">N26 · W = 2054</option></select></label>
+<div><span class="lab">Ort der Einzellast</span><div class="pick" role="group" aria-label="Ort"><button id="j8" aria-pressed="true">8</button><button id="j9" aria-pressed="false">9</button><button id="j10" aria-pressed="false">10</button></div></div>
+<div><span class="lab">Last in Modellgrössen</span><div class="pick" role="group" aria-label="Stärke"><button id="minus" aria-pressed="false">−10⁻⁶</button><button id="none" aria-pressed="false">Aus</button><button id="plus" aria-pressed="true">+10⁻⁶</button></div></div>
+</div>
+<div class="readout"><b id="prep">N25 · W = 2042</b> &nbsp;·&nbsp; Randimpuls <span id="press">0,347971814405</span> &nbsp;·&nbsp; <span id="where">+10⁻⁶ an 8</span></div>
+<figure><div class="tbl" id="chart" aria-live="polite">
+<div class="head lab0">Ort<br>ohne Last</div><div class="head a">Änderung mit frühem Impuls</div><div class="head b">Änderung mit fester Endkraft</div><div class="lab0"><b>Ort 8</b><small id="t8">7,981732</small></div><div id="boxa8" class="a"><strong id="vala8">−811,732</strong><div class="barline"><span id="bara8" style="width:8.098102871815817%;left:41.90189712818418%"></span></div></div><div id="boxb8" class="b"><strong id="valb8">+7,146</strong><div class="barline"><span id="barb8" style="width:0.0712867388049148%;left:50%"></span></div></div><div class="lab0"><b>Ort 9</b><small id="t9">8,976450</small></div><div id="boxa9" class="a"><strong id="vala9">−2448,494</strong><div class="barline"><span id="bara9" style="width:24.42697437282087%;left:25.57302562717913%"></span></div></div><div id="boxb9" class="b"><strong id="valb9">+4,771</strong><div class="barline"><span id="barb9" style="width:0.04759806351085772%;left:50%"></span></div></div><div class="lab0"><b>Ort 10</b><small id="t10">9,989757</small></div><div id="boxa10" class="a"><strong id="vala10">−4911,627</strong><div class="barline"><span id="bara10" style="width:49.0%;left:1.0%"></span></div></div><div id="boxb10" class="b"><strong id="valb10">+2,391</strong><div class="barline"><span id="barb10" style="width:0.023857770160734322%;left:50%"></span></div></div>
+</div><figcaption>Änderungen in <b>10⁻⁹ Modellzeiteinheiten</b>. Beide Spalten teilen dieselbe lineare Skala. Ein Strich in der Mitte steht für null. Die Werte links sind die unbelasteten Zeiten in ganzen Modelleinheiten.</figcaption></figure>
+<p class="response" id="finding">Bei gleichem Eingriff an 8 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −3,4563 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null.</p>
+<noscript>Die statische Darstellung zeigt den Leitfall N25 bei W = 2042 und eine Last von +10⁻⁶ an 8. Alle unbelasteten Präparationen stehen in der Tabelle.</noscript>
+<p>Die Vorzeichen sind für alle geprüften Einzelstörungen eindeutig. Trotzdem braucht die erste Regel eine geänderte Endkraft. Bei beiden Regeln bleibt nach dem Eingriff mindestens eine frühere Zeitgleichung der alten stationären Wirkung unerfüllt.</p>
+</article>
+<article id="zeiten"><div class="cap">03 &nbsp; Prüfung ohne Zusatzlast</div><h2>Die acht Ausgangszustände</h2>
+<p>Die Tabelle zeigt die mit dem frühen Impuls berechneten Zeiten. Die alte stationäre Referenz, die Rechnung mit vorgegebener Endkraft und eine separate Rekonstruktion aus zwölf frühen Gleichungen stimmen in den angezeigten Stellen überein.</p>
+<div class="wide"><table class="archive" id="results"><thead><tr><th>Fall</th><th>Randimpuls</th><th>t₈</th><th>t₉</th><th>t₁₀</th></tr></thead><tbody><tr><td>N25 · W = 2042</td><td>0,347971814</td><td>7,98173228158</td><td>8,97645035193</td><td>9,98975669851</td></tr><tr><td>N25 · W = 2045 *</td><td>0,347971576</td><td>7,98173228169</td><td>8,97645035589</td><td>9,98975670467</td></tr><tr><td>N25 · W = 2051 *</td><td>0,347971099</td><td>7,98173228191</td><td>8,97645036383</td><td>9,98975671699</td></tr><tr><td>N25 · W = 2054</td><td>0,347970860</td><td>7,98173228202</td><td>8,97645036779</td><td>9,98975672315</td></tr><tr><td>N26 · W = 2042</td><td>0,347910697</td><td>7,98213833283</td><td>8,97712392355</td><td>9,99050157370</td></tr><tr><td>N26 · W = 2045 *</td><td>0,347910458</td><td>7,98213833294</td><td>8,97712392748</td><td>9,99050157979</td></tr><tr><td>N26 · W = 2051 *</td><td>0,347909982</td><td>7,98213833316</td><td>8,97712393532</td><td>9,99050159197</td></tr><tr><td>N26 · W = 2054</td><td>0,347909743</td><td>7,98213833327</td><td>8,97712393925</td><td>9,99050159806</td></tr></tbody></table></div>
+<p class="small">* Neue Präparation bei W = 2045 oder 2051. Die vier anderen Fälle stammen aus <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/549">#549</a>. Die Zahlen sind gerundet. Alle Grössen sind dimensionslos.</p>
+<h3 class="rule">Welche Gegenkräfte fehlten bisher?</h3>
+<p>Für den unbelasteten Leitfall ergeben sich aus der früheren Wirkung die folgenden Beiträge. Sie ergänzen die rein eingehenden Gleichungen aus #550. Die Kraft in der Materialgleichung bei 10 ist das Negative der benötigten Endkraft.</p>
+<div class="wide"><table class="archive"><thead><tr><th>Ort</th><th>Zeitgleichung</th><th>Materialgleichung</th></tr></thead><tbody><tr><td>8</td><td>−0,169240860</td><td>−6,741348192</td></tr><tr><td>9</td><td>+0,472639531</td><td>−5,529029978</td></tr><tr><td>10</td><td>0</td><td>−7,108214245</td></tr></tbody></table></div>
+</article>
+<article id="praezision"><div class="cap">04 &nbsp; Empfindlichkeit</div>
+<h2>Wie genau müssen die frühen Uhren sein?</h2>
+<p>Die beiden Rechnungen reagieren unterschiedlich auf das Runden der Eingangsdaten. Der Impuls enthält die mit 2²¹ verstärkte Abweichung der Uhr an 7. Die feste Endkraft bringt eine weitere sehr genau bekannte Grösse ein.</p>
+<div class="pair"><label id="resolution" hidden>Nachkommastellen aller frühen Uhren <select id="digits"><option>12</option><option>16</option><option>20</option><option selected>24</option><option>30</option><option>40</option></select></label></div>
+<div class="shell" aria-live="polite"><div><h3>Früher Impuls</h3><b id="precA">≤ 4,200 · 10⁻¹⁰</b></div><div><h3>Feste Endkraft</h3><b id="precB">≤ 4,982 · 10⁻²³</b></div></div>
+<p id="precision" class="small">Grösste Intervallbreite über alle Orte und acht Ausgangszustände bei 24 Nachkommastellen. Ein offener Nachweis bedeutet, dass die angewandte Abschätzung keine sichere Lösung mehr garantiert.</p>
+<p class="notice" style="margin-top:17px">Die kleinen Zahlen bezeichnen Rechenschranken im synthetischen Modell. Sie sagen nichts über die Präzision realer Uhren aus.</p>
+</article>
+<article id="beweis"><div class="cap">05 &nbsp; Schluss und Nachweis</div><h2>Welche Randbedingung gilt beim Eingriff?</h2>
+<p>Um zwischen den beiden Regeln zu entscheiden, muss unabhängig geklärt werden, ob die Endkraft bei einem Eingriff fest bleibt oder sich ändert. Eine einzelne positive Last an 8 liefert bereits einen klaren Vorzeichentest.</p>
+<p><strong>P3 bleibt auf HOLD.</strong> Die eindeutige Dynamik der Randkräfte und die gemeinsame Auswertung von Masse, Eigenzeit und Arealradius auf einem Zustand bleiben offen.</p>
+<details><summary>Herleitung, Kausalität und Intervallbeweise</summary><h3 id="proof-1--fragestellung-und-zulässige-daten">1 · Fragestellung
+und zulässige Daten</h3>
+<p>Bei der reinen Vorwärtsregel aus #550 fehlten die Wirkungsbeiträge
+der noch nicht festgeschriebenen Kette. Ohne Leser wich im Leitfall die
+Zeit an 10 um −0,076398… von der früheren Lösung ab. Gesucht ist deshalb
+die Reaktion dieser Kette auf den bereits erreichten Zustand. Zwei
+Fragen müssen getrennt werden. Was lässt sich für die unbelastete
+Fortsetzung aus der Vorbereitung rekonstruieren? Welche Kräfte gelten
+bei einem neu gewählten Eingriff?</p>
+<p>P ist die einschliessliche Vergangenheit von 7. In beiden Ordnungen
+gilt</p>
+<pre><code>P = {0,1,2,3,4,5,6,7,11,12,13,14,15,16,17,18,19,20,22}.</code></pre>
+<p>Die Nummern sind Kennungen. 21 liegt ausserhalb von P. Die
+Haupteingabe enthält genau die 19 Zeitintervalle, κ, H = κm und A = Hα.
+Ihre übrigen Voraussetzungen sind das frühere X6-Gesetz, die Anschlüsse
+der drei vorgesehenen Trägerorte, K = 2²¹, das feste Gewicht S = w₇, die
+Trägermenge M = 3/4 und g = 2⁻³⁸. Der Hauptleser bekommt weder N noch
+die historische Last W, keine gemessenen Gewichte, keine Wege, keine
+Endkraft und keine Vergleichszeiten. Der zweite Leser erhält zusätzlich
+die zuvor festgelegte Endkraft B = Hβ. Die lineare Kontrolle hat einen
+eigenen Datensatz.</p>
+<p>Die Materialgrössen stammen aus der früheren stationären Eichung der
+Fälle V25− und V26− in t3pair/edge.json. Die skalierten Parameter werden
+um 10⁻⁶² aufgeweitet. Die verwendete Eichung basiert auf frühen Kraft-
+und Zeitanzeigen in einem älteren Modell. Sie ist keine neue Bestimmung
+anhand der Orte 8 bis 10. In der vollständig auf P beschränkten Wirkung
+treten diese Materialparameter gar nicht auf. Deshalb ist die Kenntnis
+des Materials eine ausdrückliche Voraussetzung.</p>
+<p>Die vier vollständigen Ausgangszustände ohne Leser aus #549 haben W =
+2042 oder 2054. Für W = 2045 und 2051 wurden nach Festlegung des
+Rechenkerns vier zusätzliche Gleichgewichte mit derselben Wirkung und
+denselben Materialparametern erzeugt. Der Referenzlöser darf dazu einen
+älteren Gesamtzustand als Newtonstart benutzen. Der Vorhersagelauf hat
+hiervon getrennte Daten und beginnt mit gleich langen Schritten. Alle
+acht Zustände werden in Boxen mit Radius 10⁻⁴⁸ erneut geprüft. Sie sind
+synthetische stationäre Gleichgewichte. Auch in einem frühen Messwert
+kann die alte Randwertaufgabe schon Information über den weiteren
+Verlauf enthalten.</p>
+<h3 id="proof-2--der-gesamte-impuls-an-7">2 · Der gesamte Impuls an
+7</h3>
+<p>Cᵢⱼ bezeichnet den alten X6-Koeffizienten einschliesslich der
+archivierten Korrekturen. Für den Trägerstrom qᵢⱼ sei φᵢⱼ = gqᵢⱼ. In der
+stationären Lösung ohne Leser lautet die frühe freie
+Gewichtsgleichung</p>
+<pre><code>Eⱼ = 19 + Σᵢ Cᵢⱼ (tⱼ−tᵢ)²,
+Eⱼ + Σᵢ φᵢⱼ (tⱼ−tᵢ)² = 0.</code></pre>
+<p>Bei den fünf Empfängern 4, 5, 6, 16, 19 ist jeweils nur eine
+eingehende Trägerkante möglich. Ihre Sender sind 3, 3, 3, 15, 16. Daher
+gilt exakt φᵢⱼ = −Eⱼ/(tⱼ−tᵢ)². Die Beiträge werden mit [0,gM]
+geschnitten. Alle hier benötigten Zeiten liegen in P.</p>
+<p>Erhaltung an den Verzweigungen gibt a₁₄ = φ₃₄+φ₃₅+φ₃₆, a₁₆ = φ₁₅,₁₆
+und a₁₉ = φ₁₆,₁₉. Mit Dⱼ = t₇−tⱼ und δ = gM−a₁₄−a₁₆ ≥ 0 liegt der
+Stromeintrag bei 7 im Intervall</p>
+<pre><code>F₇ = a₁₄ D₁₄ + a₁₉ D₁₉ + (a₁₆−a₁₉) D₁₈
+     + δ · Hülle(D₁₈,D₂₂).</code></pre>
+<p>Denn die übrigen Wege enden am Paarort über 18 oder 22. Die
+unabhängige Schranke gM mal die Hülle aller vier letzten Zeitdifferenzen
+verschärft dieses Intervall. Die Eigenschaften der 13 Wege werden im
+Quellprüfer kontrolliert. Es muss kein Materialweg nach seiner
+zukünftigen Zeit ausgewählt werden.</p>
+<p>Im Vorzeichen der X6-Zeitgleichung ist die gesamte aus der
+Fortsetzung benötigte Reaktion</p>
+<pre><code>R₇ = K(t₇−7) + S [Σᵢ Cᵢ₇ Dᵢ + F₇].</code></pre>
+<p>Die Summe läuft über frühere Orte. Der Beitrag der bereits
+festgehaltenen Seite zur Zeitgleichung an 7 ist −R₇. Im Leitfall ergibt
+sich R₇ ≈ 0,3479718144046045. Das ist eine dimensionslose
+verallgemeinerte Kraft. Sie enthält mehr als den reinen Materialterm
+κ(U₈−e₈). Die Herleitung setzt die bekannte Rolle der Trägerkanten und
+ein vollständig vorbereitetes Gleichgewicht voraus.</p>
+<h3 id="proof-3--randgleichungen-der-verbleibenden-kette">3 ·
+Randgleichungen der verbleibenden Kette</h3>
+<p>Für i aus {8,9,10} seien dᵢ = tᵢ−tᵢ₋₁, eᵢ = dᵢ−1, vᵢ = wᵢ/S−1, Uᵢ das
+frühere Randfeld, HU₇ = A. An der Kette gilt cₚᵢ = Cₚᵢ + gM für den
+direkten Trägervorgänger und cₚᵢ = Cₚᵢ sonst. Lᵢ ist eine bei i
+eintreffende additive Zeitlast. Mit Pᵣᵢ = Σₚ cₚᵢ(tᵢ−tₚ)ʳ für strikte
+Vorgänger und pᵢ = κ(Uᵢ−eᵢ) sind die rein eingehenden Terme</p>
+<pre><code>fᵢ = −wᵢ P₁ᵢ + pᵢ + Lᵢ,
+gᵢ = −S(19+P₂ᵢ)/2 + κ(Uᵢ−vᵢ),
+hᵢ = H(Uᵢ−Uᵢ₋₁) − pᵢ − κ(Uᵢ−vᵢ).</code></pre>
+<p>Die vollständige alte Zeitzeile ergänzt bis vor 10 den ausgehenden
+Beitrag Tᵢ. Die Materialzeile ergänzt entsprechend Vᵢ. Die Vorzeichen
+ergeben sich durch Ableiten der Verbindungsterme −cᵢⱼwⱼ(tⱼ−tᵢ)²/2,
+−κ(Uⱼ−eⱼ)²/2 und H(Uⱼ−Uᵢ)²/2.</p>
+<pre><code>Tᵢ = Σⱼ&gt;ᵢ cᵢⱼ wⱼ(tⱼ−tᵢ) − pᵢ₊₁,     Vᵢ = H(Uᵢ−Uᵢ₊₁),
+T₁₀ = 0,                                V₁₀ = −B.</code></pre>
+<p>Hier läuft die ausgehende Summe ausschliesslich über die weiteren
+Trägerorte. Die Gleichungen lauten fᵢ+Tᵢ = 0, gᵢ = 0 und hᵢ+Vᵢ = 0. Für
+7 ist die Zeitbilanz −R₇+T₇ = 0. Damit kann man die fehlenden
+Randantworten auch direkt als −fᵢ und −hᵢ aus dem neu entschiedenen Ort
+ausgeben. Die beiden Formeln werden gegeneinander geprüft.</p>
+<h3 id="proof-4--zwei-mögliche-randbedingungen">4 · Zwei mögliche
+Randbedingungen</h3>
+<p>Die Vorwärtsrechnung besteht aus drei Entscheidungen bei i = 8, 9,
+10. Zum jeweiligen Zeitpunkt bleiben alle bereits ausgegebenen Werte
+fest. Der Rechner kennt die Länge und die Kopplungen der Restkette. Er
+bestimmt ihre interne, unbelastete Fortsetzung gleichzeitig mit der
+neuen Zelle. Für spätere Orte stehen die äusseren Zusatzlasten dabei auf
+null. Nur der aktuelle Ort wird gespeichert. Die übrigen Hilfswerte
+werden verworfen. Bei der nächsten Entscheidung wird die nun kürzere
+Restaufgabe mit der jetzt eintreffenden Last neu gelöst.</p>
+<p><strong>Früher Impuls.</strong> Die Zeitbilanz des letzten
+festgeschriebenen Ortes i−1 wird als Eingangsbedingung verwendet. Am
+ersten Schritt ist das T₇ = R₇. Hinzu kommen die Zeit- und
+Gewichtszeilen von i bis 10 sowie die Materialzeilen von i bis 9. Die
+letzte Materialzeile ist frei. Die am Ende benötigte Kraft B folgt als
+Ausgabe h₁₀. Das ergibt nacheinander 9, 6 und 3 skalare Gleichungen für
+ebenso viele Unbekannte. Eine Endkraft wird hier zu keinem Zeitpunkt
+eingelesen.</p>
+<p><strong>Feste Endkraft.</strong> Hier gilt bereits vor Beginn die
+frühere Materialvorgabe B. Die letzte Materialzeile h₁₀−B = 0 ersetzt
+die Zeitbilanz des letzten festen Ortes. Das übrige System bleibt
+gleich. Die Endkraft wird weder aus den Zielzeiten bestimmt noch
+nachträglich verändert. Diese Regel hält einen anderen Teil der alten
+Bedingungen fest. Sie braucht R₇ nicht zur Lösung.</p>
+<p>Die stationäre Ausgangslösung erfüllt unbelastet beide Systeme. Mit
+neu eintreffenden Lasten sind es zwei verschiedene Entscheidungen
+darüber, welche Randgleichung weiter gelten soll. Die erste kann eine
+andere Kraft am Ende erfordern. Die zweite kann die Bilanz am
+unmittelbar vorherigen Ort ändern. Die Regeln sind gegenüber neu
+eintreffenden Eingriffen kausal, weil identische bisherige Eingaben und
+die feste Auswahlregel induktiv zu denselben Ausgaben führen. Eine
+unbekannte spätere Last kommt in keiner früheren Eingabe vor. Die
+Existenz der Restkette ist dagegen vorgegeben. Dies ist keine rein
+lokale Vorschrift für eine beliebig wachsende Kausalordnung.</p>
+<h3 id="proof-5--zweite-herleitung-über-zwölf-frühe-gleichungen">5 ·
+Zweite Herleitung über zwölf frühe Gleichungen</h3>
+<p>Eine getrennte Kontrolle erhält die frühen Zeiten, Gewichte und auf
+frühen Kanten zusammengefassten Ströme, W und die Ordnung. Sie erhält
+weder κ noch H, A, B oder das Endgewicht. Seien Jᵢ die auf P
+beschränkten Zeitzeilen einschliesslich der Strom-, Last- und
+Stellerterme. Für die frühen Zeilen</p>
+<pre><code>3, 4, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22</code></pre>
+<p>gibt es keine direkten Materialterme und keinen zusätzlichen
+ausgehenden Trägerstrom über den Schnitt. Fasse die späteren Orte in die
+sechs Gruppen 8, 9, 10, 21, die Gruppe von 23 bis vor N−1 und den
+letzten Ort N−1 zusammen. Die beiden Zwillinge in N26 haben auf den
+gewählten Zeilen dieselben Spalten. Mit Yⱼ = Σ wₚtₚ, Wⱼ = Σ wₚ je Gruppe
+ergeben sich zwölf lineare Gleichungen</p>
+<pre><code>Σⱼ Cᵢⱼ (Yⱼ−tᵢ Wⱼ) = −Jᵢ.</code></pre>
+<p>Der zusätzliche bekannte Antrieb an 3 liefert gegenüber der
+elfzeiligen Eichung aus #545 die zwölfte Zeile. Das Endgewicht ist jetzt
+selbst eine Ausgabe. Ein Defekt kleiner als 1 sichert die
+Invertierbarkeit. Aus den ersten drei Paaren folgen die Zeiten Yⱼ/Wⱼ.
+Alle 24 Zeitintervalle sind mit den Referenzen verträglich. Der direkte
+Vergleich von −J₇ mit dem aus Zeiten abgeleiteten R₇ bestätigt den
+Impuls in allen Fällen. Diese Kontrolle nutzt die stationäre Rückwirkung
+über die Schnittfläche. Ihre Ausgaben gelangen zu keinem Zeitpunkt in
+die beiden Vorwärtsverfahren.</p>
+<p>Warum die Seitenbeiträge wichtig sind, zeigt eine einfachere
+Rechnung. Nur die Zeilen 11, 12, 13, 14, 18 sind unter diesen frühen
+Zeilen frei von Seitentermen. Ihre drei Hauptspalten lauten (−8,0,0),
+zweimal (16,−8,0) und zweimal (−9,16,−8). Die beiden Zeitabstände
+innerhalb der Paare sind ungleich null. Es bleibt genau die freie
+Richtung</p>
+<pre><code>ΔW = λ(1,2,23/8),     ΔY = t₁₁ ΔW.</code></pre>
+<p>Die zusätzlichen Zeilen dürfen daher nur zusammen mit den ebenfalls
+unbekannten Seitenmomenten ausgewertet werden.</p>
+<h3 id="proof-6--schutz-vor-anpassung-an-die-zielzeiten">6 · Schutz vor
+Anpassung an die Zielzeiten</h3>
+<p>Der frühe Datensatz wird im vorbereitenden Prozess erzeugt. Ein
+zweiter Python-Prozess erhält nur die drei Module für die
+Fortschreibung, die gemeinsamen Koeffizienten und die Eingaben über die
+Standardeingabe. Er hat weder eine Falltabelle noch die Daten der
+Vorstudie in seinem Arbeitsordner. Erst nach seiner Antwort auf eine
+Zelle wird der nächste Eingriff übermittelt. Der Hilfsstart für Ort j
+ist immer t₇+j−7, vⱼ = 0, Uⱼ = 0. Im Hauptverfahren stehen keine
+früheren Schätzwerte der späteren Zeiten als Startwerte zur Verfügung.
+Die neue Kette wird aus den Gleichungen berechnet.</p>
+<p>Der Vorbereitungstest ersetzt sämtliche Zeiten und Gewichte
+ausserhalb von P sowie die späten Feldwerte in einer Kopie durch
+nichtnumerische Sperrwerte. Die erzeugten Eingaben müssen unverändert
+bleiben. Der Hauptleser weist die Felder N, W, Endkraft sowie
+zusätzliche Zeitangaben an 8, 9, 10 und 21 ab. Die lineare Kontrolle
+läuft getrennt und erst nach beiden Vorwärtsverfahren. Die Ausgabe wird
+vor dem Zielvergleich mit SHA-256 festgehalten.</p>
+<p>Die vier alten Referenzfälle waren aus früheren Untersuchungen
+bekannt. Vor der Erzeugung der vier zusätzlichen Fälle wurden Methoden
+und Versuchsplan lokal mit SHA-256 erfasst. Bei der ersten Ausführung
+fiel ein vertauschtes Vorzeichen in der separaten Prüfung von Vᵢ auf.
+Die Prüfung verwendet jetzt H(Uᵢ−Uᵢ₊₁). Die Gleichungen, Startwerte und
+Lösungswahl blieben gleich. Der Prüfer rekonstruiert den älteren
+Dateistand durch Rücknahme dieser einen Änderung und vergleicht beide
+Prüfsummenlisten. Es gab keine externe Verblindung, unabhängige
+Replikation oder öffentliche Zeitstempelung.</p>
+<h3 id="proof-7--existenz-und-genauigkeit">7 · Existenz und
+Genauigkeit</h3>
+<p>Die Intervallarithmetik rechnet mit nach aussen gerundeten
+ganzzahligen Grenzen in Schritten von 10⁻⁷². Für jeden Restblock seien F
+die Gleichungen, x das numerische Zentrum und D die auf diesem Gitter
+berechnete Näherungsinverse. Die Maximumsnorm und die maximale absolute
+Zeilensumme liefern für den Würfel X vom Radius r</p>
+<pre><code>b = ‖D F(x)‖∞,
+a = sup auf X ‖I − D F′(X)‖∞,
+a &lt; 1,     b + ar &lt; r.</code></pre>
+<p>Die Parameterintervalle und die bereits festgeschriebenen
+Eingangsintervalle sind dabei eingeschlossen. Die Abbildung y ↦ y−D F(y)
+ist für jede zulässige Belegung kontrahierend und selbstabbildend. D ist
+invertierbar, weil der Defekt strikt kleiner als eins ist. Deshalb
+existiert in diesem Würfel genau eine Lösung. Für alle 336 Hauptschritte
+gilt die Prüfung sowohl im grossen Würfel mit r = 0,01 und a &lt; 0,149
+als auch in einer engeren Box. Alle neuen Gewichte liegen zwischen 0 und
+1, alle Zeiten liegen nach den Vorgängern. Es gibt keine Aussage über
+weitere Lösungen ausserhalb der Würfel.</p>
+<p>Nach der Vorhersage werden die vollständigen Referenzboxen in den
+Koordinaten (t, w/S−1, U) mit den grossen Würfeln verglichen. Alle 48
+unbelasteten Restaufgaben enthalten die zugehörige Referenzbox im
+Eindeutigkeitsbereich. Die stationäre Referenz löst die unbelasteten
+Gleichungen mit ihren wahren Eingaben. Die Aussage folgt schrittweise
+auch für die nächsten Orte. Für den Ableitungsvergleich werden je
+Ausgangsfall zwei künstliche Störungen aller neun Variablen vorgenommen.
+Der vollständige frühere Gradient und seine Matrix liefern in den 96
+Systemen die gleichen Zeilen und 4 032 kompatible Matrixeinträge. Die
+Skalierung von Zeilen und Spalten der Gewichte wird berücksichtigt.</p>
+<p>Die Differenzintervalle zwischen Rechnung und Referenz sind für die
+Zeit beim Impulsverfahren betragsmässig kleiner als 4,21 · 10⁻³⁴ und bei
+fester Endkraft kleiner als 5,09 · 10⁻⁴⁷. Das sind Einschlussgrenzen der
+synthetischen Modellrechnung. Sie geben keine physikalische
+Messgenauigkeit an.</p>
+<h3 id="proof-8--empfindlichkeit-und-entscheidungstest">8 ·
+Empfindlichkeit und Entscheidungstest</h3>
+<p>Jede frühe Zeit wurde gesondert auf d Dezimalstellen gerundet. Die
+Eingabe erhält den Radius 0,5 · 10⁻ᵈ + 10⁻⁴⁸. Die Materialparameter
+bleiben gleich genau. Die Tabelle zeigt konservativ aufgerundete
+<strong>Intervallbreiten</strong> über alle acht Präparationen und drei
+Schritte.</p>
+<div class="wide"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Dezimalstellen</th>
+<th style="text-align: right;">Früher Impuls</th>
+<th style="text-align: right;">Feste Endkraft</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">Nachweis ab 9 offen</td>
+<td style="text-align: right;">≤ 4,99 · 10⁻¹¹</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">Nachweis ab 10 offen</td>
+<td style="text-align: right;">≤ 4,99 · 10⁻¹⁵</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">≤ 4,20 · 10⁻⁶</td>
+<td style="text-align: right;">≤ 4,99 · 10⁻¹⁹</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">≤ 4,20 · 10⁻¹⁰</td>
+<td style="text-align: right;">≤ 4,99 · 10⁻²³</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">≤ 4,20 · 10⁻¹⁶</td>
+<td style="text-align: right;">≤ 4,99 · 10⁻²⁹</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">≤ 4,20 · 10⁻²⁶</td>
+<td style="text-align: right;">≤ 4,99 · 10⁻³⁹</td>
+</tr>
+</tbody>
+</table></div>
+<p>Der frühe Impuls enthält den stark verstärkten Term K(t₇−7). Im
+Impulsverfahren kommt die wiederholte Weitergabe von Intervallgrenzen
+hinzu. Die festen Eingangsmengen können dabei Abhängigkeiten verlieren.
+Offene Fälle sind Grenzen dieses Nachweises, kein Beweis für die
+Nichtexistenz einer Lösung oder eine notwendige Stellenzahl. Die zweite
+Regel verfügt über eine zusätzliche sehr genau vorgegebene Randgrösse.
+Ihre engen Schranken setzen diese Information voraus.</p>
+<p>Im Leitfall N25 bei W = 2042 ergeben sich bei einer positiven
+Einzelstörung L₈ = 10⁻⁶ die folgenden Änderungen gegenüber dem
+jeweiligen unbelasteten Lauf.</p>
+<div class="wide"><table>
+<thead>
+<tr class="header">
+<th>Bedingung</th>
+<th style="text-align: right;">Δt₈</th>
+<th style="text-align: right;">Δt₉</th>
+<th style="text-align: right;">Δt₁₀</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Früher Impuls</td>
+<td style="text-align: right;">−8,11732 · 10⁻⁷</td>
+<td style="text-align: right;">−2,44849 · 10⁻⁶</td>
+<td style="text-align: right;">−4,91163 · 10⁻⁶</td>
+</tr>
+<tr class="even">
+<td>Feste Endkraft</td>
+<td style="text-align: right;">+7,14559 · 10⁻⁹</td>
+<td style="text-align: right;">+4,77110 · 10⁻⁹</td>
+<td style="text-align: right;">+2,39144 · 10⁻⁹</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bei der ersten Wahl ändert sich die benötigte Endkraft um rund
+−3,45630 · 10⁻⁴. Bei der zweiten ist ihre Änderung exakt null. In allen
+48 Paarvergleichen haben die Reaktionen ab dem Belastungsort
+entgegengesetzte Vorzeichen. Frühere Ausgaben sind bytegleich. Im
+unbelasteten Leitfall sind die in Abschnitt 3 definierten zusätzlichen
+Kräfte (Tᵢ,Vᵢ) an 8 etwa (−0,169241, −6,741348), an 9 etwa (+0,472640,
+−5,529030) und an 10 etwa (0, −7,108214).</p>
+<p>Für eine Einzelstörung erstmals an j wird die ältere Zeitzeile i =
+16, 12 oder 18 für j = 8, 9 oder 10 kontrolliert. Bei festgehaltenem
+Seitenzustand und unverändertem Strom ist die Änderung dort jeweils</p>
+<pre><code>ΔFᵢ = −8 Δ[wⱼ(tⱼ−tᵢ)].</code></pre>
+<p>Spätere Orte haben in der gewählten Zeile den Koeffizienten null.
+Alle vorherigen Beiträge sind gleich. Das Intervall schliesst bei allen
+96 Einzelstörungen null aus. Für eine volle stationäre Fortsetzung mit
+denselben früheren Werten wären daher zusätzliche Ausgleichskräfte
+nötig. Dass die früheren gespeicherten Werte fest bleiben, beweist keine
+vollständige dynamische Schliessung.</p>
+<p>Die Vorzeichen trennen die Regeln in diesem Versuch klar. Die frühe
+Vorbereitung und das unbelastete Ergebnis allein wählen keine davon aus.
+Die vollständige alte Wirkung ist ein Randwertmodell. Ein zeitlich
+gerichtetes Gesetz für den Umgang mit einer überraschenden Last folgt
+daraus bisher nicht eindeutig. Ein entscheidender weiterer Test wäre
+eine unabhängig bestimmte Beziehung zwischen Endkraft und Randbewegung
+unter einer vorher festgelegten Einzelstörung. Die zu prüfende Antwort
+darf dafür nicht als Kalibrierwert dienen.</p>
+</details>
+<details><summary>Prüfpaket und Reproduktion</summary><p><strong>17. Dezember 2026 · CST-DUST · Anschluss an <a
+href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/550">#550</a>
+· P3 HOLD</strong></p>
+<h3 id="readme-was-bestimmt-ist">Was bestimmt ist</h3>
+<p>Die 19 Zeitwerte bis einschliesslich Ereignis 7 bestimmen im
+vorbereiteten stationären Zustand zusammen mit der bekannten Geometrie
+und dem Transportgesetz den gesamten Randimpuls. Mit den vorher
+geeichten Materialgrössen κ, H und A lässt sich die unbelastete
+Fortsetzung zu 8, 9 und 10 ohne vorgegebene Endkraft berechnen. Die
+resultierenden Intervalle sind bei allen 24 Zeitvergleichen mit den
+Referenzen verträglich. Der grösste eingeschlossene Betrag der Differenz
+beträgt weniger als 4,21 · 10⁻³⁴ in Modellzeit. Das ist eine numerische
+Überprüfung der stationären Vorbereitung.</p>
+<h3 id="readme-was-offen-bleibt">Was offen bleibt</h3>
+<p>Zwei Regeln reagieren auf eine neue Last mit entgegengesetztem
+Vorzeichen. Die erste erhält bei jedem Schritt die Zeitbilanz des
+jeweils letzten festen Ortes und lässt die benötigte Kraft am Ende
+offen. Die zweite hält die zuvor kalibrierte Endkraft fest. Die frühe
+Bilanz von 7 ist in der zweiten Regel keine zusätzliche Bedingung. Beide
+speichern ihre Entscheidungen unwiderruflich. Für die Änderung einer
+bereits feststehenden Vergangenheit liefern sie bei jeder späteren Last
+exakt null. Beide verwenden die vorab bekannte restliche Kette und
+setzen noch unbekannte Lasten im jeweiligen Rechenschritt auf null.</p>
+<p>Damit ist die unbelastete Fortsetzung in diesen Präparationen
+gelungen. Die kausale Antwort auf einen neuen Eingriff ist durch diese
+Übereinstimmung allein nicht festgelegt. Alle 96 Einzelstörungen
+verletzen mindestens eine frühe Gleichung der vollständigen stationären
+Theorie. Die Untersuchung liefert weder eine autonome Erzeugung der
+Präparation noch eine Freigabe für die gemeinsame Messung von Masse,
+Eigenzeit und Arealradius.</p>
+<h3 id="readme-nachrechnen">Nachrechnen</h3>
+<p>Das Archiv vollständig entpacken und in X6_Randimpuls mit CPython
+3.12 und Standardbibliothek ausführen.</p>
+<pre><code>python3 -I -B -S verify.py --with-base --jobs 4</code></pre>
+<p>Diese Variante prüft die aktuellen Rechnungen und wiederholt die
+Vorstudien #550 und #549. Der Standardlauf ohne <code>--with-base</code>
+prüft deren Integrität und rechnet die aktuelle Studie einschliesslich
+der acht Quellzertifikate nach. <code>--hash-only</code> prüft
+ausschliesslich das Manifest. Es sind ein beschreibbarer temporärer
+Ordner und kein Netzwerkzugriff erforderlich. Eigene Ausgaben ausserhalb
+des entpackten Ordners speichern.</p>
+<h3 id="readme-dateien">Dateien</h3>
+<ul>
+<li>X6_Randimpuls.html ist der interaktive Offline-Bericht. Nachweis.md
+enthält Formeln, Annahmen und Prüfgrenzen. Prueflauf.txt dokumentiert
+einen Kontrolllauf.</li>
+<li>Plan.json verzeichnet die Lasten und Kontrollen.
+Methodenstand_vor_Kontrolle.sha256 und Methodenstand.sha256 halten die
+erste und die geprüfte Version des mathematischen Kerns fest. Der
+einzige Unterschied betrifft das Vorzeichen einer nachgelagerten
+Kontrollgleichung. Die Einordnung steht im Nachweis.</li>
+<li>aufbau.py erzeugt die neuen Vergleichsfälle und filtert die frühen
+Eingaben. kern/leser.py führt die Eingaben schrittweise zu. kern/rand.py
+berechnet Impuls, Zellantwort und Einschluss. kern/momente.py ist die
+getrennte lineare Rekonstruktion aus zusätzlichen frühen Kanälen.
+kern/intervall.py stammt unverändert aus #546.</li>
+<li>lauf.py vergleicht Eingaben und Ausgaben, prüft den kausalen Ablauf
+und öffnet die zugehörigen Referenzzeiten für den abschliessenden
+Vergleich. abgleich.py prüft die Quellzertifikate, Eindeutigkeitsgebiete
+und Ableitungen separat.</li>
+<li>daten/Eingaben.json enthält für jeden Fall die
+<strong>getrennten</strong> Nachrichten. Nur das Feld start wird beim
+Impulsverfahren als Vorbereitung gesendet. endkraft ist dem
+Vergleichsverfahren vorbehalten. kontrolle gehört ausschliesslich zur
+linearen Gegenrechnung. rundung enthält neue Präparationen mit
+reduzierter Auflösung.</li>
+<li>daten/Vorhersagen.json enthält beide Verfahren und die linearen
+Kontrollen. Pro Schritt ist x die Folge (t, w/S−1, U). reaktion enthält
+die zur lokalen Zeit- und Materialgleichung zu addierenden Kräfte.
+Einträge in zertifikat sind Radius, grosser Radius, Defektnormen und
+Korrekturschranke. vorher sichert alle vorangegangenen Ausgaben des
+Durchgangs.</li>
+<li>daten/Siegel.json enthält die SHA-256-Werte der Eingaben und
+Vorhersagen. daten/Vergleich.json enthält Referenzzeiten, Fehlergrenzen
+und Lastdifferenzen. daten/Zusatz.json enthält die vier neu berechneten
+vollständigen Gleichgewichte.</li>
+<li>Die Grössen sind dimensionslos. Die ganzzahligen Grenzen von
+Intervallen und die Einträge der numerischen Zertifikate haben Einheit
+10⁻⁷². Die Eingriffsstärken und die Werte der ursprünglichen Referenzen
+sind als Bruchzeichenketten angegeben. 25_2042 steht für N25 bei W =
+2042. Die Kennung 9− bezeichnet eine negative Einzelstörung an 9.</li>
+<li>vorstudie enthält alle 289 Dateien aus dem unveränderten Prüfarchiv
+von <a
+href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/281a47598be79138ea96b9706da888284f1f6d43">#550</a>.
+SHA-256 des ursprünglichen Archivs ist
+<code>e5cce395f70ed70c34c598b9a1938a1eee3a925c62ebef33290f48bfe6c61a4a</code>.</li>
+</ul>
+</details>
+<details><summary>Protokoll und SHA-256 der Vorhersagen</summary><p class="mono">c3f83314d7da0a0148c5c4600f07ac8d792194c8de2da23d4fc417dce2730015</p><pre>X6 · Randimpuls · 17. Dezember 2026
+Interne Reproduktion auf CPython 3.12.16 mit der Standardbibliothek
+python3 -I -B -S verify.py --with-base --jobs 4
+
+Der folgende Lauf umfasst den vollständigen Rechenkern. Zum äusseren
+Manifest kommen danach README.md, Nachweis.md, Prueflauf.txt und der
+HTML-Bericht hinzu. Die inneren Prüfsummen bleiben unverändert.
+
+PASS SHA-256 309
+PASS SHA-256 288
+PASS SHA-256 265
+PASS SHA-256 243
+PASS  V25- | späteres Lastpaar 7,10 | 6 getrennte Anzeigen
+PASS 4 lineare und 36 gekoppelte Zustände, 4 stetige Parameterbereiche, 396 Schnitte je Ordnung
+PASS interne Reproduktion · 4 Überlastfälle wie erwartet · P3 HOLD
+PASS 10 Programme je Ordnung · 470 + 506 Ideale · 1 455 + 1 563 Schritte je Programm · 320 Umnummerierungstests
+PASS 20 getrennte Vorläufe bis 16 · Wiederaufnahme aus den Ausgaben · 80 Einzelausfälle bilanziert · 10 Doppelausfälle mit Konflikt verworfen
+PASS 20 passive Markierungen auf den unveränderten Strömen · Reserve auf beiden Wegen &gt; 0,02354
+PASS 120 Lesefälle · 24 örtliche Lasttests · 4 stationäre Gegenrechnungen
+PASS 88 verschiedene Feldläufe · 264 Zellen mit je 3 getrennten Nullstellen und genau 1 zulässigen Lösung
+PASS alle sieben Datendateien bytegleich
+PASS interne Reproduktion · Transport und gerichtete Feldantwort · P3 HOLD
+PASS 4 Archivfälle und 4 zusätzliche Gleichgewichte · 8 Zielmaskierungen und 56 abgewiesene Zusatzfelder
+PASS 112 zeitlich gestaffelte Versuche · 336 Schritte · 96 Einzelstörungen · 8 unabhängige lineare Kontrollen
+PASS 24 Referenzzeiten in je 3 Verfahren · Gewichte und Randfelder geprüft · 96 Verletzungen früherer Stationarität nachgewiesen
+PASS 5 Datendateien bytegleich · P3 HOLD
+PASS 8 Quellzertifikate · 48 Referenzboxen in Eindeutigkeitsgebieten · 96 Gradientenproben mit 4032 Jacobi-Einträgen
+PASS interne Reproduktion · Früher Randimpuls und Lastversuche · P3 HOLD
+</pre></details>
+</article></main><footer>X6 Spectral Astrolabium · CST-DUST · 17. Dezember 2026 · Interne Modellrechnung · Alle Steuerelemente funktionieren offline.</footer>
+<script>
+"use strict";
+const D={"25_2042":{"name":"N25 · W = 2042","press":"0,347971814405","time":["7,981732","8,976450","9,989757"],"r":{"frei":{"text":"Ohne Zusatzlast sind beide Verfahren mit derselben Referenz vereinbar. An keiner Uhr gibt es eine Lastdifferenz.","a":[["0",0],["0",0],["0",0]],"b":[["0",0],["0",0],["0",0]]},"8+":{"a":[["−811,732",-8.098102871815817],["−2448,494",-24.42697437282087],["−4911,627",-49.0]],"b":[["+7,146",0.0712867388049148],["+4,771",0.04759806351085772],["+2,391",0.023857770160734322]],"text":"Bei gleichem Eingriff an 8 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −3,4563 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"8-":{"a":[["+811,730",8.098102735079577],["+2448,489",24.42697426996642],["+4911,619",49.0]],"b":[["−7,146",-0.07128686407720347],["−4,771",-0.04759814715495347],["−2,391",-0.0238578120862926]],"text":"Bei gleichem Eingriff an 8 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 3,4563 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"9+":{"a":[["fest",0.0],["−3899,945",-16.299967392477832],["−11723,784",-49.0]],"b":[["fest",0.0],["+7,148",0.02987496258983547],["+4,764",0.019910913924028044]],"text":"Bei gleichem Eingriff an 9 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −1,6428 · 10⁻³. Bei fester Endkraft beträgt diese Änderung null."},"9-":{"a":[["fest",0.0],["+3899,918",16.29996731551589],["+11723,702",49.0]],"b":[["fest",0.0],["−7,148",-0.02987517096633224],["−4,764",-0.01991105280172309]],"text":"Bei gleichem Eingriff an 9 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 1,6428 · 10⁻³. Bei fester Endkraft beträgt diese Änderung null."},"10+":{"a":[["fest",0.0],["fest",0.0],["−1767,083",-49.0]],"b":[["fest",0.0],["fest",0.0],["+7,133",0.1978068372980042]],"text":"Bei gleichem Eingriff an 10 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −7,4293 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"10-":{"a":[["fest",0.0],["fest",0.0],["+1767,082",49.0]],"b":[["fest",0.0],["fest",0.0],["−7,133",-0.1978069595464619]],"text":"Bei gleichem Eingriff an 10 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 7,4293 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."}}},"25_2045":{"name":"N25 · W = 2045","press":"0,347971575903","time":["7,981732","8,976450","9,989757"],"r":{"frei":{"text":"Ohne Zusatzlast sind beide Verfahren mit derselben Referenz vereinbar. An keiner Uhr gibt es eine Lastdifferenz.","a":[["0",0],["0",0],["0",0]],"b":[["0",0],["0",0],["0",0]]},"8+":{"a":[["−811,732",-8.098102879602996],["−2448,494",-24.426974399363754],["−4911,628",-49.0]],"b":[["+7,146",0.07128672147870259],["+4,771",0.047598051887983106],["+2,391",0.023857764371186224]],"text":"Bei gleichem Eingriff an 8 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −3,4563 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"8-":{"a":[["+811,731",8.098102742866722],["+2448,490",24.42697429650928],["+4911,620",49.0]],"b":[["−7,146",-0.07128684675101951],["−4,771",-0.04759813553209763],["−2,391",-0.02385780629675397]],"text":"Bei gleichem Eingriff an 8 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 3,4563 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"9+":{"a":[["fest",0.0],["−3899,946",-16.299967414099395],["−11723,786",-49.0]],"b":[["fest",0.0],["+7,148",0.029874956820953077],["+4,764",0.019910910071520314]],"text":"Bei gleichem Eingriff an 9 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −1,6428 · 10⁻³. Bei fester Endkraft beträgt diese Änderung null."},"9-":{"a":[["fest",0.0],["+3899,918",16.29996733713744],["+11723,705",49.0]],"b":[["fest",0.0],["−7,148",-0.02987516519748636],["−4,764",-0.019911048949239642]],"text":"Bei gleichem Eingriff an 9 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 1,6428 · 10⁻³. Bei fester Endkraft beträgt diese Änderung null."},"10+":{"a":[["fest",0.0],["fest",0.0],["−1767,084",-49.0]],"b":[["fest",0.0],["fest",0.0],["+7,133",0.19780674228710274]],"text":"Bei gleichem Eingriff an 10 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −7,4293 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"10-":{"a":[["fest",0.0],["fest",0.0],["+1767,083",49.0]],"b":[["fest",0.0],["fest",0.0],["−7,133",-0.19780686453561902]],"text":"Bei gleichem Eingriff an 10 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 7,4293 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."}}},"25_2051":{"name":"N25 · W = 2051","press":"0,347971098907","time":["7,981732","8,976450","9,989757"],"r":{"frei":{"text":"Ohne Zusatzlast sind beide Verfahren mit derselben Referenz vereinbar. An keiner Uhr gibt es eine Lastdifferenz.","a":[["0",0],["0",0],["0",0]],"b":[["0",0],["0",0],["0",0]]},"8+":{"a":[["−811,732",-8.098102895177245],["−2448,495",-24.426974452449016],["−4911,631",-49.0]],"b":[["+7,146",0.07128668682661382],["+4,771",0.04759802864245873],["+2,391",0.023857752792201356]],"text":"Bei gleichem Eingriff an 8 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −3,4563 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"8-":{"a":[["+811,731",8.098102758440907],["+2448,491",24.426974349594488],["+4911,622",49.0]],"b":[["−7,146",-0.07128681209898725],["−4,771",-0.04759811228661079],["−2,391",-0.023857794717788046]],"text":"Bei gleichem Eingriff an 8 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 3,4563 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"9+":{"a":[["fest",0.0],["−3899,947",-16.299967457342184],["−11723,791",-49.0]],"b":[["fest",0.0],["+7,148",0.029874945283126612],["+4,764",0.019910902366464027]],"text":"Bei gleichem Eingriff an 9 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −1,6428 · 10⁻³. Bei fester Endkraft beträgt diese Änderung null."},"9-":{"a":[["fest",0.0],["+3899,920",16.299967380380195],["+11723,709",49.0]],"b":[["fest",0.0],["−7,148",-0.029875153659732923],["−4,764",-0.01991104124423192]],"text":"Bei gleichem Eingriff an 9 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 1,6428 · 10⁻³. Bei fester Endkraft beträgt diese Änderung null."},"10+":{"a":[["fest",0.0],["fest",0.0],["−1767,086",-49.0]],"b":[["fest",0.0],["fest",0.0],["+7,133",0.1978065522668661]],"text":"Bei gleichem Eingriff an 10 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −7,4293 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"10-":{"a":[["fest",0.0],["fest",0.0],["+1767,085",49.0]],"b":[["fest",0.0],["fest",0.0],["−7,133",-0.19780667451549952]],"text":"Bei gleichem Eingriff an 10 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 7,4293 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."}}},"25_2054":{"name":"N25 · W = 2054","press":"0,347970860411","time":["7,981732","8,976450","9,989757"],"r":{"frei":{"text":"Ohne Zusatzlast sind beide Verfahren mit derselben Referenz vereinbar. An keiner Uhr gibt es eine Lastdifferenz.","a":[["0",0],["0",0],["0",0]],"b":[["0",0],["0",0],["0",0]]},"8+":{"a":[["−811,733",-8.098102902964316],["−2448,496",-24.426974478991394],["−4911,632",-49.0]],"b":[["+7,146",0.07128666950073725],["+4,771",0.04759801701980896],["+2,391",0.023857747002764582]],"text":"Bei gleichem Eingriff an 8 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −3,4563 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"8-":{"a":[["+811,731",8.098102766227946],["+2448,492",24.42697437613684],["+4911,623",49.0]],"b":[["−7,146",-0.07128679477313894],["−4,771",-0.04759810066397978],["−2,391",-0.023857788928360744]],"text":"Bei gleichem Eingriff an 8 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 3,4563 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"9+":{"a":[["fest",0.0],["−3899,948",-16.29996747896341],["−11723,793",-49.0]],"b":[["fest",0.0],["+7,148",0.029874939514182547],["+4,764",0.01991089851391547]],"text":"Bei gleichem Eingriff an 9 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −1,6428 · 10⁻³. Bei fester Endkraft beträgt diese Änderung null."},"9-":{"a":[["fest",0.0],["+3899,921",16.299967402001407],["+11723,711",49.0]],"b":[["fest",0.0],["−7,148",-0.02987514789082537],["−4,764",-0.01991103739170764]],"text":"Bei gleichem Eingriff an 9 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 1,6428 · 10⁻³. Bei fester Endkraft beträgt diese Änderung null."},"10+":{"a":[["fest",0.0],["fest",0.0],["−1767,087",-49.0]],"b":[["fest",0.0],["fest",0.0],["+7,133",0.19780645725753093]],"text":"Bei gleichem Eingriff an 10 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −7,4293 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"10-":{"a":[["fest",0.0],["fest",0.0],["+1767,086",49.0]],"b":[["fest",0.0],["fest",0.0],["−7,133",-0.19780657950622288]],"text":"Bei gleichem Eingriff an 10 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 7,4293 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."}}},"26_2042":{"name":"N26 · W = 2042","press":"0,347910696606","time":["7,982138","8,977124","9,990502"],"r":{"frei":{"text":"Ohne Zusatzlast sind beide Verfahren mit derselben Referenz vereinbar. An keiner Uhr gibt es eine Lastdifferenz.","a":[["0",0],["0",0],["0",0]],"b":[["0",0],["0",0],["0",0]]},"8+":{"a":[["−812,021",-8.098856851687502],["−2449,217",-24.427757320684172],["−4912,920",-49.0]],"b":[["+7,068",0.07049101294997313],["+4,719",0.04706869423139393],["+2,366",0.023595913673555558]],"text":"Bei gleichem Eingriff an 8 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −3,4955 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"8-":{"a":[["+812,020",8.09885671643143],["+2449,213",24.42775721892391],["+4912,912",49.0]],"b":[["−7,068",-0.07049113685145157],["−4,719",-0.047068776963605695],["−2,366",-0.02359595514815626]],"text":"Bei gleichem Eingriff an 8 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 3,4955 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"9+":{"a":[["fest",0.0],["−3902,232",-16.30032965467657],["−11730,399",-49.0]],"b":[["fest",0.0],["+7,070",0.029532484446545465],["+4,712",0.019683869244813794]],"text":"Bei gleichem Eingriff an 9 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −1,6620 · 10⁻³. Bei fester Endkraft beträgt diese Änderung null."},"9-":{"a":[["fest",0.0],["+3902,205",16.300329578514592],["+11730,317",49.0]],"b":[["fest",0.0],["−7,070",-0.029532690625587308],["−4,712",-0.019684006666397334]],"text":"Bei gleichem Eingriff an 9 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 1,6620 · 10⁻³. Bei fester Endkraft beträgt diese Änderung null."},"10+":{"a":[["fest",0.0],["fest",0.0],["−1766,966",-49.0]],"b":[["fest",0.0],["fest",0.0],["+7,056",0.19566690419121907]],"text":"Bei gleichem Eingriff an 10 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −7,5115 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"10-":{"a":[["fest",0.0],["fest",0.0],["+1766,965",49.0]],"b":[["fest",0.0],["fest",0.0],["−7,056",-0.1956670250923635]],"text":"Bei gleichem Eingriff an 10 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 7,5115 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."}}},"26_2045":{"name":"N26 · W = 2045","press":"0,347910458272","time":["7,982138","8,977124","9,990502"],"r":{"frei":{"text":"Ohne Zusatzlast sind beide Verfahren mit derselben Referenz vereinbar. An keiner Uhr gibt es eine Lastdifferenz.","a":[["0",0],["0",0],["0",0]],"b":[["0",0],["0",0],["0",0]]},"8+":{"a":[["−812,021",-8.098856859378952],["−2449,217",-24.427757346943515],["−4912,922",-49.0]],"b":[["+7,068",0.07049099583959575],["+4,719",0.04706868275336973],["+2,366",0.023595907954956908]],"text":"Bei gleichem Eingriff an 8 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −3,4955 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"8-":{"a":[["+812,020",8.098856724122848],["+2449,213",24.427757245183226],["+4912,913",49.0]],"b":[["−7,068",-0.07049111974110212],["−4,719",-0.047068765485600045],["−2,366",-0.023595949429566974]],"text":"Bei gleichem Eingriff an 8 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 3,4955 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"9+":{"a":[["fest",0.0],["−3902,233",-16.300329676060926],["−11730,401",-49.0]],"b":[["fest",0.0],["+7,070",0.029532478758489644],["+4,712",0.019683865446121274]],"text":"Bei gleichem Eingriff an 9 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −1,6620 · 10⁻³. Bei fester Endkraft beträgt diese Änderung null."},"9-":{"a":[["fest",0.0],["+3902,205",16.300329599898934],["+11730,319",49.0]],"b":[["fest",0.0],["−7,070",-0.02953268493756755],["−4,712",-0.0196840028677288]],"text":"Bei gleichem Eingriff an 9 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 1,6620 · 10⁻³. Bei fester Endkraft beträgt diese Änderung null."},"10+":{"a":[["fest",0.0],["fest",0.0],["−1766,967",-49.0]],"b":[["fest",0.0],["fest",0.0],["+7,056",0.19566681021987167]],"text":"Bei gleichem Eingriff an 10 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −7,5115 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"10-":{"a":[["fest",0.0],["fest",0.0],["+1766,966",49.0]],"b":[["fest",0.0],["fest",0.0],["−7,056",-0.19566693112107403]],"text":"Bei gleichem Eingriff an 10 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 7,5115 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."}}},"26_2051":{"name":"N26 · W = 2051","press":"0,347909981610","time":["7,982138","8,977124","9,990502"],"r":{"frei":{"text":"Ohne Zusatzlast sind beide Verfahren mit derselben Referenz vereinbar. An keiner Uhr gibt es eine Lastdifferenz.","a":[["0",0],["0",0],["0",0]],"b":[["0",0],["0",0],["0",0]]},"8+":{"a":[["−812,022",-8.098856874761745],["−2449,219",-24.42775739946169],["−4912,924",-49.0]],"b":[["+7,068",0.07049096161917234],["+4,719",0.04706865979754328],["+2,366",0.023595896517869544]],"text":"Bei gleichem Eingriff an 8 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −3,4955 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"8-":{"a":[["+812,020",8.098856739505578],["+2449,214",24.427757297701355],["+4912,915",49.0]],"b":[["−7,068",-0.07049108552073456],["−4,719",-0.047068742529810706],["−2,366",-0.023595937992498338]],"text":"Bei gleichem Eingriff an 8 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 3,4955 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"9+":{"a":[["fest",0.0],["−3902,234",-16.300329718829303],["−11730,405",-49.0]],"b":[["fest",0.0],["+7,070",0.029532467382316598],["+4,712",0.019683857848695575]],"text":"Bei gleichem Eingriff an 9 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −1,6620 · 10⁻³. Bei fester Endkraft beträgt diese Änderung null."},"9-":{"a":[["fest",0.0],["+3902,207",16.300329642667286],["+11730,323",49.0]],"b":[["fest",0.0],["−7,070",-0.02953267356146664],["−4,712",-0.019683995270351074]],"text":"Bei gleichem Eingriff an 9 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 1,6620 · 10⁻³. Bei fester Endkraft beträgt diese Änderung null."},"10+":{"a":[["fest",0.0],["fest",0.0],["−1766,969",-49.0]],"b":[["fest",0.0],["fest",0.0],["+7,056",0.19566662227872603]],"text":"Bei gleichem Eingriff an 10 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −7,5115 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"10-":{"a":[["fest",0.0],["fest",0.0],["+1766,968",49.0]],"b":[["fest",0.0],["fest",0.0],["−7,056",-0.19566674318004418]],"text":"Bei gleichem Eingriff an 10 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 7,5115 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."}}},"26_2054":{"name":"N26 · W = 2054","press":"0,347909743282","time":["7,982138","8,977124","9,990502"],"r":{"frei":{"text":"Ohne Zusatzlast sind beide Verfahren mit derselben Referenz vereinbar. An keiner Uhr gibt es eine Lastdifferenz.","a":[["0",0],["0",0],["0",0]],"b":[["0",0],["0",0],["0",0]]},"8+":{"a":[["−812,022",-8.09885688245309],["−2449,219",-24.42775742572053],["−4912,925",-49.0]],"b":[["+7,068",0.07049094450912632],["+4,719",0.04706864831974104],["+2,366",0.023595890799380827]],"text":"Bei gleichem Eingriff an 8 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −3,4955 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"8-":{"a":[["+812,021",8.09885674719689],["+2449,215",24.427757323960165],["+4912,917",49.0]],"b":[["−7,068",-0.07049106841071646],["−4,719",-0.04706873105202702],["−2,366",-0.023595932274018985]],"text":"Bei gleichem Eingriff an 8 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 3,4955 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"9+":{"a":[["fest",0.0],["−3902,235",-16.30032974021333],["−11730,407",-49.0]],"b":[["fest",0.0],["+7,070",0.029532461694199378],["+4,712",0.0196838540499624]],"text":"Bei gleichem Eingriff an 9 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −1,6620 · 10⁻³. Bei fester Endkraft beträgt diese Änderung null."},"9-":{"a":[["fest",0.0],["+3902,208",16.300329664051294],["+11730,326",49.0]],"b":[["fest",0.0],["−7,070",-0.029532667873385484],["−4,712",-0.019683991471641883]],"text":"Bei gleichem Eingriff an 9 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 1,6620 · 10⁻³. Bei fester Endkraft beträgt diese Änderung null."},"10+":{"a":[["fest",0.0],["fest",0.0],["−1766,970",-49.0]],"b":[["fest",0.0],["fest",0.0],["+7,056",0.19566652830892775]],"text":"Bei gleichem Eingriff an 10 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um −7,5115 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."},"10-":{"a":[["fest",0.0],["fest",0.0],["+1766,969",49.0]],"b":[["fest",0.0],["fest",0.0],["−7,056",-0.19566664921030383]],"text":"Bei gleichem Eingriff an 10 unterscheiden sich bereits dort die Vorzeichen. Die Impulsregel erfordert eine Änderung der Endkraft um 7,5115 · 10⁻⁴. Bei fester Endkraft beträgt diese Änderung null."}}}}, Q={"12":["Nachweis ab Ort 9 offen","≤ 4,982 · 10⁻¹¹"],"16":["Nachweis ab Ort 10 offen","≤ 4,982 · 10⁻¹⁵"],"20":["≤ 4,200 · 10⁻⁶","≤ 4,982 · 10⁻¹⁹"],"24":["≤ 4,200 · 10⁻¹⁰","≤ 4,982 · 10⁻²³"],"30":["≤ 4,200 · 10⁻¹⁶","≤ 4,982 · 10⁻²⁹"],"40":["≤ 4,200 · 10⁻²⁶","≤ 4,982 · 10⁻³⁹"]}, el=k=>document.getElementById(k), put=(k,v)=>{el(k).textContent=v};
+let j=8,s='plus';
+function show(){
+ const a=D[el('case').value], v=a.r[s==='none'?'frei':String(j)+(s==='plus'?'+':'-')];
+ put('prep',a.name);put('press',a.press);put('where',s==='none'?'ohne Zusatzlast':(s==='plus'?'+':'−')+'10⁻⁶ an '+j);
+ put('finding',v.text);
+ for(const b of ['minus','none','plus'])el(b).setAttribute('aria-pressed',String(s===b));
+ for(const i of [8,9,10]){
+  el('j'+i).setAttribute('aria-pressed',String(i===j));put('t'+i,a.time[i-8]);
+  for(const key of ['a','b']){
+   const [txt,p]=v[key][i-8], id=key+i;
+   put('val'+id,txt);el('box'+id).className=p===0?'lock':key;
+   const bar=el('bar'+id);bar.style.width=Math.abs(p)+'%';bar.style.left=50+Math.min(p,0)+'%';
+  }
+ }
+}
+function prec(){let d=el('digits').value;put('precA',Q[d][0]);put('precB',Q[d][1]);put('precision','Grösste Intervallbreite über alle Orte und acht Ausgangszustände bei '+d+' Nachkommastellen. Ein offener Nachweis bedeutet, dass die angewandte Abschätzung keine sichere Lösung mehr garantiert.')}
+el('digits').addEventListener('change',prec);el('case').addEventListener('change',show);
+for(const b of ['minus','none','plus'])el(b).addEventListener('click',()=>{s=b;show()});
+for(const i of [8,9,10])el('j'+i).addEventListener('click',()=>{j=i;show()});
+show();prec();el('tools').hidden=false;el('resolution').hidden=false;
+</script></body></html>
