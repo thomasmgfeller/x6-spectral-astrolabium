@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de-CH"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Gegenkräfte am kausalen Schnitt</title>
+<meta name="description" content="Wie bleibt die Vergangenheit bei einer neuen Last unverändert? Der X6-Modellversuch zeigt die Gegenkräfte nach jedem Schritt an 8, 9 und 10.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.57 system-ui,sans-serif}header{background:#102e40;color:white;border-top:6px solid #52c4a8}header>div,main,footer{max-width:860px;margin:auto;padding:clamp(20px,5vw,42px)}h1{font:500 clamp(2rem,6vw,3.15rem)/1.1 Georgia,serif;margin:.4em 0}h2{line-height:1.22;font-size:1.4rem;margin:0 0 .6em}small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}nav a{padding:.65em .85em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}nav a:hover,nav a:focus-visible{text-decoration:underline}section{padding-bottom:1em;margin-bottom:1.4em;border-bottom:1px solid #c9d8d5}section:last-child{margin-bottom:0}strong{font-weight:700}code{overflow-wrap:anywhere;font-size:.9em}footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #c58936;color:#623c11}
+
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:.5rem .2rem;border-bottom:1px solid #d0dfdc;text-align:right}td:first-child,th:first-child{text-align:left}@media(max-width:520px){table{font-size:.85rem}}
+td:first-child,th:first-child{width:41%} nav a:focus-visible{outline:3px solid white}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.7rem;text-align:right;border-bottom:1px solid #d4dfdf}th{background:#eaf3ef}td:first-child,th:first-child{text-align:left}.scroll{overflow-x:auto}.numbers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}.numbers div{padding:15px;background:#e6f1ee;border-top:3px solid #05675e;line-height:1.45}.numbers b{display:block;font-size:1.22em;margin-bottom:.25em}.numbers div+div{background:#e8eef1;border-color:#3d6583}@media(max-width:510px){.numbers{grid-template-columns:1fr}.numbers div{font-size:.94em;padding:12px}th,td{padding:.5rem .3rem;font-size:.88rem}}
+
+td:last-child{white-space:nowrap}th,td{vertical-align:top}.small{font-size:.9em;color:#415c68}
+</style></head><body>
+<header><div><small>X6 · CST-DUST / 17. DEZEMBER 2026</small>
+<h1>Wo bleibt die Gegenkraft?</h1>
+<p>Eine Last trifft an Ereignis 8 ein. Die dazu nötige Reaktion gehört teilweise zu einem früheren Kontakt mit Ereignis 16. Wie kann sie entstehen, wenn der Eintrag bei 16 schon feststeht?</p>
+<nav aria-label="Studie und Reproduktion"><a href="pruefung/X6_Gegenkraft.html">Lasten im Bericht verändern</a><a href="X6_Gegenkraft_Pruefpaket.zip" download>Prüfpaket · ZIP · 7,23 MB</a></nav>
+</div></header><main>
+<section><h2>Die Reaktion entsteht am Empfänger</h2>
+<p>Die <a href="../p3_endkraft_v0_1/index.html">Vorstudie zur Endkraft</a> hat die benötigten Gegenkräfte berechnet. Für die aktuelle Untersuchung erhält der Empfänger eine Kopie des früheren Zeitwerts. Eine Feder mit endlicher Steifigkeit nimmt die Reaktion auf. Ein Speicher trägt den Impuls zum nächsten Ereignis weiter. Der alte Zeitwert und die passive Materialmarkierung an 16 bleiben unverändert.</p>
+<p class="small">Die Nummern sind Kennungen. In beiden untersuchten Kausalordnungen liegt Ereignis 16 vor 7 und damit vor 8.</p>
+<div class="numbers"><div><b>96 Reaktionsvektoren</b>Für die Felder der Vorstudie stimmen alle 832 Zeit- und 64 Materialkomponenten mit den früheren Reaktionsintervallen überein.</div><div><b>624 lokale Lösungen</b>Für die rein eingehende Feldregel wurden die Felder und alle Federwege mit zwei Steifigkeiten gemeinsam berechnet.</div></div>
+</section>
+<section><h2>Was bleibt, wenn sich die Lasten aufheben?</h2>
+<p>Im Beispiel N25 mit W = 2042 bleibt die Endkraft fest. Die Last an 8 beträgt +10⁻⁶, die an 9 beträgt −10⁻⁶. An 10 kommt keine Last hinzu. Die Tabelle zeigt Änderungen gegenüber dem unbelasteten Lauf in dimensionslosen Modellgrössen.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Stand nach Ereignis</th><th scope="col">Summe der Zeitimpulse</th><th scope="col">Beitrag zu 16</th></tr></thead><tbody>
+<tr><td>8</td><td>−10⁻⁶</td><td>−7,31595 · 10⁻¹¹</td></tr>
+<tr><td>9</td><td>0</td><td>−7,31595 · 10⁻¹¹</td></tr>
+<tr><td>10</td><td>0</td><td>−7,31595 · 10⁻¹¹</td></tr>
+</tbody></table></div>
+<p>Der Kontakt zu 16 endet an 8. Sein Beitrag bleibt erhalten, während die Gesamtsumme auf null zurückkehrt. Für die drei untersuchten Reaktionen zu 16, 12 und 14 braucht ein differenzierbarer Speicher mindestens drei reelle Grössen, wenn die Auslese allein aus diesem Speicher erfolgt. Das gilt nahe dem unbelasteten Zustand für beide bisherigen Feldregeln.</p></section>
+<section><h2>Wie weit reicht die lokale Regel?</h2>
+<p>Die Aufnahme der Gegenkräfte gelingt für vorliegende Felder. Erzeugt eine Zelle ihre Felder allein aus den eingehenden Beiträgen, weicht die Zeit an 10 im unbelasteten Leitfall um rund −0,076398 von der stationären Referenz ab. Eine vorab aus der bekannten Kette berechnete quadratische Näherung verringert die maximalen Fehler gegenüber der linearen Näherung im geprüften Lastgitter um mehr als den Faktor 100 000.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Feder und Impulsträger sind neue Modellannahmen. Die Energieversorgung und die Kapazität des Speichers unter wiederholten Lasten bleiben offen. Die gemeinsame Messung von Masse, Eigenzeit und Arealradius ist weiterhin zu prüfen.</p></section>
+<section><h2>Nachweise und Reproduktion</h2>
+<p>Im entpackten Ordner X6_Gegenkraft mit CPython 3.12 und der Standardbibliothek ausführen. Der vollständige Lauf umfasst auch die Vorstudien #552 bis #549.</p>
+<p><code>python3 -I -B -S verify.py --with-base --jobs 4</code></p>
+<p><a href="pruefung/README.md">Anleitung</a> · <a href="pruefung/Nachweis.md">Herleitung</a> · <a href="pruefung/Plan.json">Versuchsplan</a> · <a href="pruefung/daten/Einzellasten.json">Einzellasten</a> · <a href="pruefung/daten/Vergleich.json">Vergleich</a> · <a href="pruefung/daten/Rang.json">Rangprüfung</a> · <a href="pruefung/Prueflauf.txt">Prüflauf</a> · <a href="SHA256SUMS">Prüfsummen</a></p>
+<p>SHA-256 des ZIP-Archivs<br><code>3ce269d85522e4f134c673e14d221e1d8549158dfe5e7846fc12386c003e5655</code></p></section>
+</main><footer><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/p3_gegenkraft_v0_1">Studienordner auf GitHub</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse">Staubkollaps auf GitHub</a></footer></body></html>
