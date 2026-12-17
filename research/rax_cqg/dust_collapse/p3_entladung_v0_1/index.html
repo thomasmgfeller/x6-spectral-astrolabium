@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de-CH"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Freie Fortsetzung und Entladung an Ereignis 10</title>
+<meta name="description" content="Ein neuer Kontakt verstärkt den Materialimpuls an 10, während der Vorrat Energie zurückgewinnt. Herleitung, interaktiver Versuch und Reproduktion.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.57 system-ui,sans-serif}header{background:#102e40;color:white;border-top:6px solid #52c4a8}header>div,main,footer{max-width:860px;margin:auto;padding:clamp(20px,5vw,42px)}h1{font:500 clamp(2rem,6vw,3.15rem)/1.1 Georgia,serif;margin:.4em 0}h2{line-height:1.22;font-size:1.4rem;margin:0 0 .6em}small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}nav a{padding:.65em .85em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}nav a:hover,nav a:focus-visible{text-decoration:underline}section{padding-bottom:1em;margin-bottom:1.4em;border-bottom:1px solid #c9d8d5}section:last-child{margin-bottom:0}strong{font-weight:700}code{overflow-wrap:anywhere;font-size:.9em}footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #c58936;color:#623c11}
+
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:.5rem .2rem;border-bottom:1px solid #d0dfdc;text-align:right}td:first-child,th:first-child{text-align:left}@media(max-width:520px){table{font-size:.85rem}}
+td:first-child,th:first-child{width:41%} nav a:focus-visible{outline:3px solid white}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.7rem;text-align:right;border-bottom:1px solid #d4dfdf}th{background:#eaf3ef}td:first-child,th:first-child{text-align:left}.scroll{overflow-x:auto}.numbers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}.numbers div{padding:15px;background:#e6f1ee;border-top:3px solid #05675e;line-height:1.45}.numbers b{display:block;font-size:1.22em;margin-bottom:.25em}.numbers div+div{background:#e8eef1;border-color:#3d6583}@media(max-width:510px){.numbers{grid-template-columns:1fr}.numbers div{font-size:.94em;padding:12px}th,td{padding:.5rem .3rem;font-size:.88rem}}
+
+td:last-child{white-space:nowrap}th,td{vertical-align:top}.small{font-size:.9em;color:#415c68}
+
+td:first-child,th:first-child{width:auto}th{vertical-align:bottom}td{white-space:nowrap}.notice{color:#415c68;font-size:.93em}
+
+th:first-child,td:first-child{width:auto}.scroll:focus-visible{outline:2px solid #005a52}.numbers b{font-variant-numeric:tabular-nums}
+</style></head><body>
+<header><div><small>X6 · CST-DUST / 17. DEZEMBER 2026</small>
+<h1>Entlädt der nächste Kontakt den Materialkanal 10?</h1>
+<p>Der Energievorrat wächst, obwohl der Materialimpuls an 10 stärker negativ wird. Den Unterschied liefern die Zeitrotoren.</p>
+<nav aria-label="Versuch und Reproduktion"><a href="X6_Entladung.html">Lasten im Bericht verändern</a><a href="X6_Entladung_Pruefpaket.zip" download>Prüfpaket · ZIP · 12,39 MB</a></nav>
+</div></header><main>
+<section><h2>Die Vergangenheit bleibt fest</h2>
+<p>Im <a href="../p3_impulsspeicher_v0_1/index.html">bisherigen Speicherversuch</a> blieb nach den Ereignissen 8, 9 und 10 ein negativer Materialimpuls an 10 zurück. In beiden untersuchten Kausalordnungen hat 10 bisher keinen Nachfolger. Wir fügen einen neuen Ort X mit 10 als einzigem direktem Vorgänger hinzu. X erhält keine Zeitlast und keine Endkraft. Seine Zeit, sein Gewicht und sein Materialwert werden gemeinsam berechnet.</p>
+<div class="numbers"><div><b>1 512 Lastfolgen</b>In jeder Rechnung wächst der Betrag des Materialimpulses an 10.</div><div><b>56 stetige Lastbereiche</b>Der Vorzeichenbeweis schliesst auch alle Zwischenwerte der drei früheren Lasten im Bereich von −10⁻⁶ bis +10⁻⁶ ein.</div></div>
+<p>Der Befund gilt für die gewählte Fortsetzung. Zusätzliche direkte Vorgänger würden die Gleichungen ändern.</p></section>
+<section><h2>Warum der Vorrat trotzdem wächst</h2>
+<p>Im Beispiel N25 mit W = 2042 liegt an 8 eine Last von +10⁻⁶ und an 9 eine Last von −10⁻⁶ an. Ereignis 10 ist frei von Zeitlast. Die drei Zeilen vergleichen unterschiedliche Regeln für die Vorgeschichte. Am neuen Ort X gilt jeweils dieselbe freie Regel.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Energieänderungen in Modelleinheiten"><table><thead><tr><th scope="col">Frühere Feldregel</th><th scope="col">Materialenergie</th><th scope="col">Zeitenergie</th><th scope="col">Vorrat</th></tr></thead><tbody>
+<tr><td>Feste Quelle</td><td>+0,014725413</td><td>−0,015138879</td><td>+0,000411308</td></tr>
+<tr><td>Impulsregel</td><td>+0,014725691</td><td>−0,015138618</td><td>+0,000410769</td></tr>
+<tr><td>Nur Eingang</td><td>+0,015978729</td><td>−0,176151148</td><td>+0,160170496</td></tr>
+</tbody></table></div>
+<p class="notice">Änderungen in Modelleinheiten bei gleichen Trägheiten. Beim Entspannen wird 1/16 der Federenergie zu Wärme. Der Vorrat erhält die verbleibende Differenz. Bei anderen Trägheiten kann sich die Richtung des Energieflusses umkehren.</p></section>
+<section><h2>Welche Entladung gelingt?</h2>
+<p>Eine passend gewählte Endkraft könnte den Kanal an 10 leeren. Am neuen Ort X entstünde dadurch ein noch grösserer negativer Impuls. Auch die zusätzliche mechanische Kopplung allein an den Gegenrotor lässt zu viel Energie auf der Bank. Eine zweite vollständige Dreierfolge würde in allen 3 136 Kombinationen den Vorrat von 64 Einheiten übersteigen.</p>
+<p>Ein zweites mechanisches Modell koppelt jeweils zwei gegenläufige Rotoren desselben Sektors bis zum ersten Stillstand. Mit höchstens 18 solchen Kopplungen lassen sich alle Impulsträger anhalten. Bei 1/16 Entspannverlust reichen 64 Einheiten je nach Rasterfall für <strong>4 608 bis 14 754 vollständige Zyklen</strong>. Ein Zyklus umfasst vier Feldkontakte und die anschliessende paarweise Rückgewinnung.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Die paarweise Rückgewinnung setzt ideale Schalter voraus. Der Energieaufwand des Schaltens, seine Rückwirkung auf die Felder und die Herleitung dieser Regel aus der X6-Wirkung sind offen. Die Zyklenzahlen beziehen sich auf einen wiederverwendeten Prüfstand.</p></section>
+<section><h2>Nachweise und Reproduktion</h2>
+<p>Nach dem Entpacken im Ordner X6_Entladung unter CPython 3.12 mit der Standardbibliothek ausführen. Die vollständige Nachrechnung umfasst die Vorstudien #554 bis #549.</p>
+<p><code>python3 -I -B -S verify.py --with-base --jobs 4</code></p>
+<p><a href="pruefung/README.md">Anleitung</a> · <a href="pruefung/Nachweis.md">Herleitung</a> · <a href="pruefung/Plan.json">Versuchsplan</a> · <a href="pruefung/Zusatz.json">Zusatzversuche</a> · <a href="pruefung/daten/Ordnung.json">Fortsetzungen</a> · <a href="pruefung/daten/Grenzen.json">Grenzen</a> · <a href="pruefung/daten/Lastbereiche.json">Lastbereiche</a> · <a href="pruefung/Prueflauf.txt">Prüflauf</a> · <a href="SHA256SUMS">Prüfsummen</a></p>
+<p>SHA-256 des Prüfarchivs<br><code>049282d291a5bd93f9ab74db556a724780219d2c52ff5fcf04f450a389dacc87</code></p></section>
+</main><footer><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/p3_entladung_v0_1">Studienordner auf GitHub</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse">Staubkollaps auf GitHub</a></footer></body></html>
