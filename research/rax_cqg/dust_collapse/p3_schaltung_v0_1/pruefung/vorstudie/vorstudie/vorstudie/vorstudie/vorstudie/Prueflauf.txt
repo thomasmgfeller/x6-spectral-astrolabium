@@ -1,0 +1,28 @@
+X6 · Randimpuls · 17. Dezember 2026
+Interne Reproduktion auf CPython 3.12.16 mit der Standardbibliothek
+python3 -I -B -S verify.py --with-base --jobs 4
+
+Der folgende Lauf umfasst den vollständigen Rechenkern. Zum äusseren
+Manifest kommen danach README.md, Nachweis.md, Prueflauf.txt und der
+HTML-Bericht hinzu. Die inneren Prüfsummen bleiben unverändert.
+
+PASS SHA-256 309
+PASS SHA-256 288
+PASS SHA-256 265
+PASS SHA-256 243
+PASS  V25- | späteres Lastpaar 7,10 | 6 getrennte Anzeigen
+PASS 4 lineare und 36 gekoppelte Zustände, 4 stetige Parameterbereiche, 396 Schnitte je Ordnung
+PASS interne Reproduktion · 4 Überlastfälle wie erwartet · P3 HOLD
+PASS 10 Programme je Ordnung · 470 + 506 Ideale · 1 455 + 1 563 Schritte je Programm · 320 Umnummerierungstests
+PASS 20 getrennte Vorläufe bis 16 · Wiederaufnahme aus den Ausgaben · 80 Einzelausfälle bilanziert · 10 Doppelausfälle mit Konflikt verworfen
+PASS 20 passive Markierungen auf den unveränderten Strömen · Reserve auf beiden Wegen > 0,02354
+PASS 120 Lesefälle · 24 örtliche Lasttests · 4 stationäre Gegenrechnungen
+PASS 88 verschiedene Feldläufe · 264 Zellen mit je 3 getrennten Nullstellen und genau 1 zulässigen Lösung
+PASS alle sieben Datendateien bytegleich
+PASS interne Reproduktion · Transport und gerichtete Feldantwort · P3 HOLD
+PASS 4 Archivfälle und 4 zusätzliche Gleichgewichte · 8 Zielmaskierungen und 56 abgewiesene Zusatzfelder
+PASS 112 zeitlich gestaffelte Versuche · 336 Schritte · 96 Einzelstörungen · 8 unabhängige lineare Kontrollen
+PASS 24 Referenzzeiten in je 3 Verfahren · Gewichte und Randfelder geprüft · 96 Verletzungen früherer Stationarität nachgewiesen
+PASS 5 Datendateien bytegleich · P3 HOLD
+PASS 8 Quellzertifikate · 48 Referenzboxen in Eindeutigkeitsgebieten · 96 Gradientenproben mit 4032 Jacobi-Einträgen
+PASS interne Reproduktion · Früher Randimpuls und Lastversuche · P3 HOLD
