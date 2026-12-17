@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de-CH"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Materialmarke an Ereignis 16 und Rückwirkung des Lesers</title>
+<meta name="description" content="Die markierte Menge bleibt in der erweiterten stationären Rechnung erhalten. Die Einstellung des Lesers bei 7 verschiebt die Verteilung an 16 um rund 1,0412 Prozentpunkte.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.57 system-ui,sans-serif}header{background:#102e40;color:white;border-top:6px solid #52c4a8}header>div,main,footer{max-width:860px;margin:auto;padding:clamp(20px,5vw,42px)}h1{font:500 clamp(2rem,6vw,3.15rem)/1.1 Georgia,serif;margin:.4em 0}h2{line-height:1.22;font-size:1.4rem;margin:0 0 .6em}small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}nav a{padding:.65em .85em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}nav a:hover,nav a:focus-visible{text-decoration:underline}section{padding-bottom:1em;margin-bottom:1.4em;border-bottom:1px solid #c9d8d5}section:last-child{margin-bottom:0}strong{font-weight:700}code{overflow-wrap:anywhere;font-size:.9em}footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #c58936;color:#623c11}
+
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:.5rem .2rem;border-bottom:1px solid #d0dfdc;text-align:right}td:first-child,th:first-child{text-align:left}@media(max-width:520px){table{font-size:.85rem}}
+td:first-child,th:first-child{width:60%} nav a:focus-visible{outline:3px solid white}
+th,td{vertical-align:top}td:first-child,th:first-child{width:34%}.scroll{overflow-x:auto}.numbers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}.numbers div{padding:15px;background:#e6f1ee;border-top:3px solid #05675e;line-height:1.45}.numbers b{display:block;font-size:1.3em;margin-bottom:.25em}.numbers div+div{background:#e8eef1;border-color:#3d6583}@media(max-width:510px){.numbers{grid-template-columns:1fr}.numbers div{font-size:.94em;padding:12px}th,td{padding:.5rem .25rem}}
+</style></head><body>
+<header><div><small>X6 · CST-DUST / 17. DEZEMBER 2026</small>
+<h1>Wie verändert der Leser die Materialmarke an Ereignis 16?</h1>
+<p>Eine markierte Staubportion teilt sich an 16 auf zwei Wege auf. Im erweiterten Modell bleibt ihre Gesamtmenge erhalten. Die Verteilung an der Gabel hängt im stationären Gleichgewicht auch davon ab, wie das Messgerät am späteren Ereignis 7 eingestellt ist.</p>
+<nav aria-label="Studie und Reproduktion"><a href="pruefung/X6_Materialmarke.html">Leser im Bericht umstellen</a><a href="X6_Materialmarke_Pruefpaket.zip" download>Prüfpaket · ZIP · 5,35 MB</a></nav>
+</div></header><main>
+<section><h2>Welche Annahmen den Durchgang ermöglichen</h2>
+<p>Die <a href="../p3_gemeinsame_historie_v0_1/index.html">Vorstudie zur gemeinsamen Historie</a> zeigt, dass gleiche Gesamtströme verschiedene Zuordnungen einer Marke erlauben. Die bisherige lineare Transportregel bevorzugt die beiden längsten Wege. Beide umgehen Ereignis 16.</p>
+<p>In der Erweiterung verteuert ein quadratischer Term die Konzentration des Stroms auf wenige Verbindungen. Eine teilbare Marke der Grösse 1/16 wird auf dem gemeinsamen Zulauf über 15 präpariert. Eine zusätzliche Mischregel legt fest, wie sie sich ohne Messgerät auf die Äste verteilt. Freie Zeiten, Gewichte, Randvariablen, Transport und Leser werden gemeinsam berechnet.</p>
+<div class="numbers"><div><b>396 Schnitte je Ordnung</b>Auf jedem geprüften Schnitt zwischen Quelle und Senke beträgt die markierte Menge 1/16. Auch der unmarkierte Rest bleibt erhalten.</div><div><b>1,0412 Prozentpunkte</b>Um diesen Betrag verschiebt sich der über 18 laufende Anteil beim Wechsel zwischen den beiden Lesereinstellungen.</div></div>
+</section>
+<section><h2>Die Aufteilung im Fall V25−</h2>
+<p>Bei gleicher Anfangslast W = 2042 treffen die beiden Äste über 18 und 19 wieder bei 7 zusammen. Die Prozentwerte beziehen sich auf die markierte Menge.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Leser bei 7</th><th scope="col">Anteil über 18</th><th scope="col">Anteil über 19</th></tr></thead><tbody>
+<tr><td>Aus</td><td>50,000000 %</td><td>50,000000 %</td></tr>
+<tr><td>Auf 18 eingestellt</td><td>50,520613 %</td><td>49,479387 %</td></tr>
+<tr><td>Auf 19 eingestellt</td><td>49,479387 %</td><td>50,520613 %</td></tr>
+</tbody></table></div>
+<p>Die Rechnung umfasst V25− und V26− bei zwei Lasten. Unter den 36 gekoppelten Versuchen sind vier Überlastkontrollen. Bei verdoppelter Feldkopplung überschreiten alle vier die bisherige Stellgrenze. Die Ergebnisse vergleichen stationäre Lösungen, bei denen sich auch frühere Feldwerte neu einstellen dürfen.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Die Herkunft der präparierten Marke als äussere Staubschale ist offen. Für eine rein vorwärts bestimmte Aufteilung muss die Entscheidung an 16 bereits vor der späteren Messung feststehen. Aus den stationären Unterschieden folgt keine Nachricht in die Vergangenheit.</p></section>
+<section><h2>Nachweise und Reproduktion</h2>
+<p>Nach dem Entpacken im Ordner X6_Materialmarke mit CPython 3.12 und der Standardbibliothek ausführen. Die Option <code>--with-base</code> wiederholt auch die Prüfungen der Vorstudie.</p>
+<p><code>python3 -I -B -S verify.py --jobs 4 --with-base</code></p>
+<p><a href="pruefung/README.md">Anleitung</a> · <a href="pruefung/Nachweis.md">Herleitung</a> · <a href="pruefung/daten/Versuchsplan.json">Versuchsplan</a> · <a href="pruefung/daten/Netz.json">Wegnetz</a> · <a href="pruefung/lasttest/Gegenversuch.md">Lastprobe</a> · <a href="pruefung/Prueflauf.txt">Prüflauf</a> · <a href="SHA256SUMS">Prüfsummen</a></p>
+<p>SHA-256 des ZIP-Archivs<br><code>4155adbcdbd2e7166cbbbd808ab5121158f46997b554f1db66bad371b0d44621</code></p></section>
+</main><footer><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/p3_materialmarke_16_v0_1">Studienordner auf GitHub</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse">Staubkollaps auf GitHub</a></footer></body></html>
