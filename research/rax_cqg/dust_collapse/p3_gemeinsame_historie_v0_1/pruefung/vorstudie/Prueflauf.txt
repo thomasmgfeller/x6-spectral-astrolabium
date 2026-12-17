@@ -1,0 +1,35 @@
+X6 · Federstärken und Rückwirkung · 17. Dezember 2026
+Interne Nachrechnung · CPython 3.12.16 · Linux · Standardbibliothek
+
+Zwei Durchgänge aus frisch entpackten Arbeitsarchiven. Die erste Nachrechnung
+umfasst #546 und das vollständige Raster. Die zweite ergänzt die Kontrollen
+nach der Auswahl. Die Ergebnisdateien und Fachprogramme wurden nach den
+Durchgängen byteweise mit der Endfassung verglichen. Der abschliessende
+Bericht, dieses Protokoll und das äussere Verzeichnis der Prüfsummen
+sind getrennt von den Rechendaten.
+
+1. Hauptrechnung mit Vorstudie, 7 Prozesse
+PASS 179 entpackte Dateien stimmen byteweise mit dem Archiv von #546 überein.
+PASS verify.py der Vorstudie, 1 323 Auswertungen und 3 Einzelabfragen.
+PASS varianten.py, 13 104 Gleichgewichte und 13 104 verschiedene Zeitpakete.
+PASS 104 832 Referenzgewichte eingeschlossen, vier Zweige je Paket geprüft.
+PASS Alle bisherigen Steller unter der Kraftgrenze.
+PASS ergaenzung.py, Empfindlichkeiten, 32 rationale Kontrollen und Zusatztests.
+PASS vergleich.py, fallweise Vergleiche, Maxima und linearer Ausgleich.
+
+2. Ergänzungen, 8 Prozesse
+PASS vergleich.py, unabhängige Aggregation aus den Einzelzeilen.
+PASS kandidat.py, 8 weitere rationale Kontrollen, Phasen, Differenzuhr,
+     Unsicherheit der Federkonstanten, Eichung und spätere Auslese.
+PASS phasen.py, 7 Paare und Basis bei je 7 Rundungen für 126 Referenzen.
+PASS verify.examples(), 5 Einzelabfragen und 12 Negativtests.
+
+3. Bericht
+PASS HTML-Struktur und JavaScript-Steuerung mit simulierten Bedienelementen.
+PASS 104 Einstellungen, 54 Schaltflächen, 624 Kennzahlen mit Vergleichswerten.
+Die Darstellung auf einem physischen Tablet wurde nicht geprüft.
+
+Reproduktion im entpackten Paket
+python3 -I -B -S verify.py --with-base --jobs 4
+
+Status P3 HOLD · synthetische Modellrechnungen
