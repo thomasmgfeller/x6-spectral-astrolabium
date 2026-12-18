@@ -76,6 +76,8 @@ RUNTIME_FILES = {
 BINARY_DOWNLOADS = {'.zip', '.gz', '.tgz', '.tar', '.7z', '.npz', '.npy', '.bin'}
 # Only these downloads are assembled on Pages. Parts stay in the repository.
 SPLIT_DOWNLOADS = {
+    'research/rax_cqg/dust_collapse/p3_eingangsregel_v0_1/X6_Eingangsregel_Pruefpaket.zip':
+        (3, '48b66c6a76881923e43d2033c6de0ac0ab69a2d643198226e3c3ce00ce36a80b'),
     'research/rax_cqg/dust_collapse/p3_federausloeser_v0_1/X6_Federausloeser_Pruefpaket.zip':
         (3, '54afdf0e1b8215b9111bcd9f5295f1c88655a072de009bf07bf51106dfefd825'),
     'research/rax_cqg/dust_collapse/p3_winkelmessung_v0_1/X6_Winkelmessung_Pruefpaket.zip':
