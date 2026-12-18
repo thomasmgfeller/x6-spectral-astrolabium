@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## CST-DUST · Can N25 and N26 share all three initial reactions?
+
+**18 December 2026.** In the open variant A of Autonomy 5, no triple of initial reactions works for both orders under identical preparation data. Whenever both orders admit solutions, at least one reaction differs by more than 0.00018962. The proof covers 76 input rows and 1,408 closed intervals spanning the full real range of W. The physical preparation law remains open. **P3 HOLD.**
+
+[Study and downloads (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_anfangsreaktionen_v0_1/) · [Interactive report (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_anfangsreaktionen_v0_1/X6_Anfangsreaktionen.html) · [Proof and reproducibility (DE)](research/rax_cqg/dust_collapse/p3_anfangsreaktionen_v0_1/README.md)
+
 ## CST-DUST · The local clock at event 21
 
 **13 December 2026.** On a free Google Colab CPU, the four studies reproduced all 59 output files byte for byte. The forward calculation requires four calibrated time values and a choice of root. All 4,608 residual intervals for the omitted equations exclude zero. The origin of the clock remains open. **P3 HOLD.** Independent replication is pending.

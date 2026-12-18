@@ -3,6 +3,8 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
+**18 December 2026** · [Dust ball · Initial reactions in N25 and N26](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_anfangsreaktionen_v0_1/)
+
 [Open photonics lab notebook (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
 [Wiki: X6 explained simply](https://thomasmgfeller.github.io/x6-spectral-astrolabium/wiki/en/)
@@ -56,7 +58,7 @@ Choose “03 · Daten-Replay” in the German notebook, then select “Synthetis
 
 [Explore the design and schematic →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/experiments/photonic-two-qubit/README.md)
 
-## RAX-CQG · NEW · CAUSAL-SET BENCHMARK 0.2.0 · 16 OCT 2026
+## RAX-CQG · CAUSAL-SET BENCHMARK 0.2.0 · 16 OCT 2026
 
 Repaired research lab for finite causal orders: computed spectra, interval counts, raw data and reproducible reference checks.
 
@@ -79,6 +81,17 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 
 A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
 
+### Can N25 and N26 start with the same reactions?
+
+18 December 2026
+
+In the open variant A of Autonomy 5, identical preparation data allow no common triple. If both orders have solutions, at least one of the three initial reactions differs by more than 0.00018962.
+
+**P3 HOLD · The physical preparation law remains open.**
+
+- [Study and reproduction package (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_anfangsreaktionen_v0_1/index.html)
+- [Interactive report (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_anfangsreaktionen_v0_1/X6_Anfangsreaktionen.html)
+
 ### The local clock at event 21
 
 Colab run · 13 December 2026
@@ -89,6 +102,8 @@ All 59 output files from the four studies on Google Colab match the archived fil
 
 - [Report and downloads (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/colab/index.html)
 - [Four studies (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/index.html)
+
+[Review of the clock at event 21 (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_uhr_21_gutachten_v0_1/)
 
 ### Complete C-matrix rank under y4 = y5
 
