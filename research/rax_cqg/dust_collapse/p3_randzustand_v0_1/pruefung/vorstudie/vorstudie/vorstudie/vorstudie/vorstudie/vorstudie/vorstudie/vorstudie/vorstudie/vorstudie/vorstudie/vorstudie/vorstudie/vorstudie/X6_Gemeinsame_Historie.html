@@ -1,0 +1,597 @@
+<!doctype html><html lang="de-CH"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X6 · Welche Staubportion kommt an?</title>
+<style>
+
+:root{color-scheme:light;--teal:#00665d;--warm:#934619;--ink:#112e41;--muted:#446273;--bd:#d5dedc;--cream:#f6f7f3;--blue:#21558a}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--cream);font:17px/1.57 system-ui,-apple-system,sans-serif}
+main,header>div,footer{width:min(95%,960px);margin:0 auto}header{background:#102e40;color:#fff;padding:22px 0 38px}header>div{padding:0 22px}
+.mast,.plotcap,.axis,.flex{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mast{font-size:13px;letter-spacing:.08em;color:#c4e9de;font-weight:650;border-bottom:1px solid #ffffff40;padding-bottom:18px}
+.hold{border:1px solid #c59164;padding:4px 10px;border-radius:3px;color:#ffd8a8;white-space:nowrap}
+h1,h2,h3,p{margin:0 0 .68em}h1,h2,h3{line-height:1.17;letter-spacing:-.028em}
+h1{margin:28px 0 14px;font:normal clamp(37px,6.4vw,63px)/1.04 Georgia,serif;letter-spacing:-.034em}
+.lead{font-size:clamp(17px,2.5vw,21px);line-height:1.47;max-width:780px;color:#e4f0f3}
+.meta{font-size:14px;color:#b6d6de;margin-top:23px}
+article{padding:26px 28px;margin:20px 0;background:white;border-radius:10px;border:1px solid var(--bd)}
+h2{font-size:clamp(24px,3.5vw,31px)}h3{font-size:21px;margin-top:.5em}p{max-width:83ch}
+.cap{color:var(--teal);font-size:13px;font-weight:750;letter-spacing:.115em;text-transform:uppercase;margin-bottom:10px}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0;gap:13px}
+.badges>div{padding:12px 15px 15px;background:#ecf5f2;border-top:3px solid var(--teal);font-size:15px;line-height:1.38}
+.badges b{display:block;font-size:32px;letter-spacing:-.04em}
+.notice{padding:15px 17px;background:#f9f3e8;border-left:4px solid #be7a39;color:#583a17}
+.small,footer{font-size:15px;color:var(--muted)}
+.pick{padding:5px;display:inline-flex;background:#e9eeef;border-radius:8px}
+button{appearance:none;background:none;color:var(--ink);font:700 16px system-ui;cursor:pointer;padding:12px 22px;border:0;border-radius:5px;min-height:44px}
+button[aria-pressed=true]{color:white;background:var(--ink)}button:focus-visible,summary:focus-visible{outline:3px solid #c77823}
+.pane{margin-top:18px}.axis{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;position:relative;padding-top:7px}.axis span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.plot{margin:4px 0 13px;padding:7px 0 0;border-top:1px solid #dbe3e5;font-size:15px}
+.plotcap{font-weight:600;align-items:baseline}.plotcap b{color:var(--bar);white-space:nowrap}
+.neg{--bar:var(--blue)}.pos{--bar:var(--teal)}.both{--bar:var(--warm)}
+.track{height:25px;position:relative;margin:6px 0;background:repeating-linear-gradient(90deg,#dae3e2 0 1px,transparent 1px 10%),#f1f5f4}
+.track::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:2px solid #0c293a}
+.track span{position:absolute;top:6px;height:13px;border-radius:2px;background:var(--bar)}
+.extent{font-variant-numeric:tabular-nums;text-align:center;font-size:14px}
+.rule{border-top:1px solid var(--bd);padding-top:23px;margin-top:25px}
+details{margin:14px 0 0;border-top:1px solid var(--bd);overflow-wrap:anywhere}
+summary{font-weight:650;color:var(--teal);padding:14px 0;cursor:pointer}
+details p,details li{font-size:16px}details h3{margin-top:1.3em}
+pre,.formula{font-family:ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;font-size:15px;background:#f0f5f5;padding:14px;border-radius:5px}
+.wide{max-width:100%;overflow:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{border-bottom:1px solid var(--bd);padding:10px;text-align:left;vertical-align:top}th{background:#ecf2f1}.archive td{white-space:nowrap}
+footer{padding:12px 20px 45px}a{color:var(--teal)}sup{line-height:0}
+@media(max-width:610px){body{font-size:16px}header{padding:15px 0 25px}header>div{padding:0 9px}.mast{font-size:11px}.meta{font-size:12px}article{padding:20px 15px;margin:12px 0}.badges{gap:5px}.badges>div{padding:7px;font-size:13px;overflow-wrap:anywhere}.badges b{font-size:26px}.plotcap{font-size:14px}.flex{flex-wrap:wrap}th,td{padding:8px 5px;font-size:14px}button{padding:10px 19px}}
+@media print{body{background:white;color:#111;font-size:11pt}article{break-inside:auto;border:0;padding:0}header{color:#142f40;background:#fff;padding:0}.mast,.hold,.lead,.meta{color:#142f40}button,.pick{display:none}.pane[hidden]{display:block!important}.pane{break-before:page}.plot,.badges,table{break-inside:avoid}.track,.track span{print-color-adjust:exact}h2,h3,.cap{break-after:avoid}}
+
+[hidden]{display:none!important}
+nav{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:22px;font-size:15px}nav a{color:#e1f4ef;text-underline-offset:4px}
+h1{max-width:790px}article{scroll-margin-top:10px}h2{max-width:840px}
+figure{margin:18px 0}svg{width:100%;display:block}svg text{font:650 21px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
+svg .ico{fill:#fff;stroke:#738994;stroke-width:2}svg .line{fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .edge{stroke:#ccdadd;stroke-width:16}svg .tag{stroke:#00665d;stroke-width:7}svg .label{font-size:17px}
+.diagram{border:1px solid #d8e4e4;border-radius:9px;background:#f5f9f9;padding:10px 14px 15px}
+.tagged{border-left:4px solid var(--teal);background:#e2f1ee;padding:12px 15px;margin-top:12px;font-variant-numeric:tabular-nums}
+.key{display:inline-block;vertical-align:middle;height:8px;border-radius:4px;width:22px;background:#00665d;margin-right:5px}
+.key.other{background:#ccdadd;margin-left:16px}figcaption{margin-top:10px}
+.archive td{white-space:normal}.archive td:nth-child(n+3),.archive th:nth-child(n+3){text-align:center}
+.archive tbody tr:last-child{background:#edf7f3;font-weight:650}
+.cat details{padding:0}.cat summary{display:list-item}.cat section{padding:5px 7px 10px}
+.cat section+section{border-top:1px dashed var(--bd);padding-top:15px}
+.cat h3{margin:0 0 7px;font-size:18px}.cat strong{font-size:14px;color:var(--warm)}
+.big{color:var(--teal);font:normal 29px/1.2 Georgia,serif}
+.num{font-variant-numeric:tabular-nums}.inset{border:1px solid #d9e0dd;border-radius:5px;padding:14px 16px;margin:16px 0}
+section p:last-child,.notice p:last-child{margin-bottom:0}
+ol li{margin-bottom:10px}pre{overflow-wrap:anywhere}a{overflow-wrap:anywhere}
+@media(max-width:610px){.diagram{padding:5px 5px 10px}.pick{width:100%}.pick button{font-size:14px;flex:1;padding:8px 3px}.small{font-size:14px}ol{padding-left:24px}.archive{min-width:505px}nav{font-size:14px}.key.other{margin-left:5px}}
+@media print{figure,.diagram,.inset{break-inside:avoid}nav{display:none}a{text-decoration:none}summary{color:var(--ink)}}
+</style></head><body>
+<header><div>
+<div class="mast"><span>X6　/　CST-DUST　·　STAUBBALL</span><span class="hold">P3 · HOLD</span></div>
+<h1>Welche Staubportion kommt an?</h1>
+<p class="lead">Zwei Wege führen durch dasselbe Zeitfenster. Im geprüften Transportmodell kann eine markierte Hälfte den Weg wechseln, während jeder Gesamtstrom gleich bleibt. Für eine mitbewegte Grenze müssen wir die Herkunft der Portion messen können.</p>
+<div class="meta">17. Dezember 2026　·　N15 bis N26　·　Leitfall V25−　·　Interne Modellprüfung</div>
+<nav aria-label="Im Bericht"><a href="#wechsel">Marke tauschen</a><a href="#pruefung">Ordnungen vergleichen</a><a href="#plan">Arbeitsplan</a><a href="#belege">Quellen und Beweise</a></nav>
+</div></header>
+<main>
+<article>
+<div class="cap">01　Gemeinsame Historie</div>
+<h2>Ein Feldzustand ist reproduziert. Die materielle Grenze bleibt offen.</h2>
+<p>Wir haben den Fall <b>V25− mit W = 2042</b> aus der <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/547">Federstudie #547</a> erneut berechnet. Das Messpaket stimmt mit der hinterlegten Referenz überein. Von den beiden besetzten Orten im Zeitfenster führt nur von <b>18</b> jede maximale Fortsetzung zur Hauptkette. Von <b>19</b> ist auch der Seitenrand erreichbar.</p>
+<p>Damit lässt sich ein Messort auswählen. Ob dort die zuvor markierte äussere Schale ankommt, entscheidet die Erreichbarkeit allein noch nicht.</p>
+<div class="badges"><div><b>32</b>ältere Gleichgewichte neu eingeschlossen</div><div><b>13 356</b>neuere Modellkonfigurationen geprüft</div><div><b>2</b>mögliche Wege der ungeteilten Marke</div></div>
+<p class="notice"><b>Entscheidung für P3</b><br>Gravitationsmasse, Staubeigenzeit und Arealradius sind auf diesem Zustand noch nicht unabhängig bestimmt. Alle 60 physikalischen Prüfpunkte bleiben offen, darunter die acht frühen Radiuswerte.</p>
+</article>
+<article id="wechsel">
+<div class="cap">02　Gegenversuch auf V25−</div>
+<h2>Was beim Tausch der Marke gleich bleibt</h2>
+<p>Wir ergänzen das Feld versuchsweise um eine passive Strömung. Von Ereignis 2 kommt eine Einheit an 16 an. Je eine Hälfte läuft über 18 und 19. Bei 7 treffen beide wieder zusammen. Nur eine Hälfte ist markiert.</p>
+<div class="pick" id="pick" role="group" aria-label="Weg der markierten Hälfte" hidden><button type="button" id="a18" aria-pressed="true">Marke über 18</button><button type="button" id="a19" aria-pressed="false">Marke über 19</button></div>
+<figure>
+<div class="diagram">
+<svg viewBox="0 0 650 254" role="img" aria-labelledby="svgt svgdesc">
+<title id="svgt">Zwei gleich grosse Teilströme von 16 nach 7</title>
+<desc id="svgdesc">Die markierte Hälfte läuft über 18. Über jeden Zweig fliesst eine halbe Einheit.</desc>
+<g class="line edge"><path d="M42 125H166L325 49L484 125H608"/><path d="M166 125L325 201L484 125"/></g>
+<g class="line tag"><path d="M42 125H166M484 125H608"/><path id="markpath" d="M166 125L325 49L484 125"/></g>
+<g class="ico"><circle cx="42" cy="125" r="25"/><circle cx="166" cy="125" r="25"/><circle cx="325" cy="49" r="25"/><circle cx="325" cy="201" r="25"/><circle cx="484" cy="125" r="25"/><circle cx="608" cy="125" r="25"/></g>
+<g><text x="42" y="133">2</text><text x="166" y="133">16</text><text x="325" y="57">18</text><text x="325" y="209">19</text><text x="484" y="133">7</text><text x="608" y="133">10</text></g>
+<g><text x="101" y="103">1 →</text><text x="547" y="103">1 →</text><text x="225" y="63">½</text><text x="225" y="202">½</text><text x="423" y="63">½</text><text x="423" y="202">½</text><text class="label" x="101" y="170">über 15 hinweg</text><text class="label" x="550" y="170">über 8, 9</text></g>
+</svg>
+<div class="small"><i class="key"></i>Markierter Anteil <i class="key other"></i>Gesamtstrom</div>
+<div class="tagged" aria-live="polite"><b id="route">2 → 16 → 18 → 7 → 8 → 9 → 10</b><br><span id="detail">An 18 kämen zwei Links von unbesetzten Stellen an. Die markierte Hälfte ergäbe K = 1.</span></div>
+</div>
+<figcaption class="small">Die Zahlen in den Kreisen sind Ereignisnummern. Die Zeichnung zeigt die Flussrichtung von links nach rechts. Der zusätzliche Transportschritt 2 → 16 überspannt die unbesetzte Stelle 15. Im ursprünglichen Modell ist die Kopplung dieses Paars negativ.</figcaption>
+</figure>
+<div class="wide"><table><thead><tr><th>Beobachtung</th><th>Marke über 18</th><th>Marke über 19</th></tr></thead><tbody>
+<tr><td>Gesamtstrom je Ast</td><td>½</td><td>½</td></tr>
+<tr><td>Marke am Anfang und Ende</td><td>½</td><td>½</td></tr>
+<tr><td>Zeitdifferenz bis 7</td><td>t₇ − t₂</td><td>t₇ − t₂</td></tr>
+<tr><td>Uhrenpaar (18, 19)</td><td colspan="2">in beiden Fällen (0,4835893 / 0,4780745)</td></tr>
+<tr><td>Hypothetische Anzeige K</td><td><b>1</b></td><td><b>0</b></td></tr>
+</tbody></table></div>
+<p class="small" style="margin-top:12px">Die ergänzte Strömung erfüllt ihre eigene Erhaltungsgleichung. Eine physische Kopplung der Marke, ihre Rückwirkung und die Identifikation mit der äusseren Staubschale sind offen.</p>
+<div class="rule"><h3>Was sich am Durchgang lokal zählen liesse</h3>
+<p>In der Ordnung der besetzten Orte haben 18 und 19 genau dieselben Vorgänger. In der vollen Ordnung führen zusätzlich zwei direkte Links von den unbesetzten Orten 17 und 20 zu 18. An 19 gibt es keinen solchen Link. Die beiden Orte 17 und 20 sind mit 16 kausal unvergleichbar. Deshalb kann die Verzweigung bei 16 diese Information noch nicht verwenden.</p>
+<div class="inset"><p class="big">K = 2z</p><p>Sei z die über 18 laufende markierte Menge. Gewichtet man die Zahl der eingehenden Links von unbesetzten Orten mit der markierten Menge am jeweiligen Ast und summiert, erhält man K. Ohne die Marke beträgt die entsprechende Summe in beiden Fällen 1.</p></div>
+<p>Die vier bekannten Summen für die beiden Äste und die beiden Stoffanteile liefern drei unabhängige Gleichungen. Eine echte Messung von K würde die vierte liefern. Ein Bit reicht, wenn die Marke ungeteilt bleibt. Für eine Mischung muss K quantitativ ausgelesen werden.</p>
+<p class="notice"><b>Alternative über die Modellzeit</b><br>Ein Zeitstempel der markierten Portion könnte die beiden ungeteilten Fälle bei einem normierten Gesamtfehler von höchstens 1/512 trennen. Die Schwelle 0,481 wurde nach Sichtung der Daten gewählt. Die beiden gewöhnlichen Uhren allein verraten den Weg der Marke nicht.</p>
+</div>
+</article>
+<article id="pruefung">
+<div class="cap">03　Wege und Bilanzen</div>
+<h2>Welche Wege führen durch das Messfenster?</h2>
+<p>Das Fenster reicht von 15/32 bis 17/32 der normierten Modellzeit. Auf N25 und N26 sind die Uhren 3 und 7 die Anker. Eine Eichung auf die Eigenzeit der Staubschale fehlt. Die Tabelle zählt Wege mit Fenstertreffer unter allen Wegen zur Hauptkette.</p>
+<div class="wide"><table class="archive" id="wege"><thead><tr><th>Fall</th><th>Besetzte Orte</th><th>Streng</th><th>Reduziert</th><th>Kausal</th></tr></thead><tbody><tr><td>N19</td><td>16, 18</td><td>0 / 6</td><td>1 / 7</td><td>36 / 596</td></tr><tr><td>N22</td><td>18, 19</td><td>0 / 6</td><td>2 / 8</td><td>48 / 620</td></tr><tr><td>N23</td><td>21</td><td>0 / 6</td><td>0 / 8</td><td>0 / 620</td></tr><tr><td>N25 / N26 · älter</td><td>21</td><td>0 / 6</td><td>0 / 8</td><td>0 / 620</td></tr><tr><td>N25 / N26 · #547</td><td>18, 19</td><td>0 / 6</td><td>2 / 8</td><td>48 / 620</td></tr></tbody></table></div>
+<p class="small" style="margin-top:12px">Die Wege beginnen in 0 bis 3, haben mindestens einen positiven Innenort und enden beim ersten Eintritt in 7 bis 10. Gezählt wird pro Ordnung. Die Brüche sind Häufigkeiten von Wegen, keine Wahrscheinlichkeiten.</p>
+<p><b>Streng</b> erlaubt direkte Links der vollständigen Ordnung zwischen besetzten Orten. <b>Reduziert</b> berechnet die Links nach Entfernen der Nullorte neu. <b>Kausal</b> erlaubt jedes geordnete Paar besetzter Orte.</p>
+<p>In den 32 älteren Lösungen erreicht 21 nur den Seitenrand. In den 252 eingespannten und 13 104 gefederten Konfigurationen liegen 18 und 19 im Fenster. Die 126 ausgewählten Federfälle sind bereits enthalten. Zwischen den beiden Studien haben sich auch die Modellgleichungen geändert. Die Verschiebung lässt sich den Federn allein nicht zurechnen.</p>
+<div class="rule"><h3>Warum ein eigener Materiestrom erforderlich ist</h3>
+<p>Die Mengen {10} und {9, 10} sind zukunftsabgeschlossen. Aus ihnen führt keine kausale Verbindung heraus. Für einen positiven Vorwärtsstrom muss die Summe aus Eingang minus Ausgang in beiden Mengen mindestens null sein.</p>
+<div class="inset"><p class="big">b₁₀ &gt; 0　und　b₉ + b₁₀ &lt; 0</p><p>Diese entgegengesetzten Vorzeichen treten bei sämtlichen 32 älteren und 13 356 neueren Fällen auf. Auch eine einheitliche Vorzeichenumkehr löst den Widerspruch nicht.</p></div>
+<p>Dieser Test schliesst die direkte Übernahme aller einzelnen Rohbilanzen als positiven Staubstrom aus. Die Randreaktionen können aber gesondert behandelt werden. Werden nur Gruppensummen vorgegeben, ist auf den älteren N25-Fällen ein positiver Teststrom möglich. Über 21 kann dann zwischen null und höchstens 0,823 % der Gesamtmenge laufen. Das sagt noch nichts über die Fläche aus.</p>
+</div></article>
+<article id="plan">
+<div class="cap">04　Prioritäten</div>
+<h2>Was der nächste Versuch zeigen muss</h2>
+<p>Vorrang hat eine präparierte Randportion, die sich bis zum Messort wiedererkennen lässt. Die Markierung muss die Verzweigung bei 16 überstehen. Ihre Weitergabe muss ohne Wissen um das spätere Ende feststehen. Weitere Optimierungen der Federn sind zurückgestellt.</p>
+<ol>
+<li><b>Gemeinsamen Zustand festlegen.</b> Der reproduzierte V25−-Fall ist die Arbeitsgrundlage. Seine Feldlösung und die vorgeschlagene Ergänzung um einen Stoffstrom bleiben unterscheidbar.</li>
+<li><b>Materielle Grenze prüfen.</b> Die Randkräfte vom Materiestrom trennen, den Transport über die Stelle 15 begründen und K mit einer unabhängig präparierten Marke an beiden Ästen testen. Die Zugehörigkeit zur äusseren Schale eigens prüfen.</li>
+<li><b>Drei Grössen getrennt eichen.</b> Für die Gravitationsmasse eine unabhängige positive Referenz verwenden. Die Eigenzeit an der mitbewegten Portion ab dem Anfangsanker auslesen. An derselben Grenze die Fläche A bestimmen und daraus R = √(A/4π) bilden.</li>
+<li><b>Gemeinsame Rückwirkung berechnen.</b> Mit allen Messgeräten die Feldgleichungen und die Randbilanz erneut lösen. Die Abweichung zum Zustand ohne Geräte bestimmen.</li>
+<li><b>Ein zweites Beispiel zurückhalten.</b> Alle Regeln vor der Prüfung festlegen. Die bereits gesichteten Konfigurationen gelten nicht als blinder Test.</li>
+<li><b>Kollapsverlauf vergleichen.</b> Nach den übrigen P3-Prüfungen dieselbe Schale zu mehreren Eigenzeiten auswerten. Die klassische Vergleichskurve darf die Eichung nicht vorgeben.</li>
+</ol>
+<div class="notice"><b>Warum die Fläche eine eigene Messung braucht</b><br>Im N15-Gegenpaar sind Ordnung, Uhren und Dichten gleich, die Radien betragen aber 8,5 und 9,9. Der bestmögliche gemeinsame Schätzwert verfehlt mindestens einen Radius um mindestens 7,61 % gerundet. Selbst die sichere Wiedererkennung einer Staubportion würde diese Mehrdeutigkeit allein nicht beseitigen.</div>
+</article>
+<article id="belege">
+<div class="cap">05　Prüfunterlagen</div>
+<h2>Quellen und Herleitung</h2>
+<p>Die Sichtung umfasst zwölf Grössen von N15 bis N26. Aus 339 Verzeichnisnamen und 2 272 Zeilen der Projektübersicht wurden 26 Hinweise zur näheren Prüfung ausgewählt. Die Auswahl ist explorativ. Die Quellenlinks führen zum <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md">festgehaltenen Stand ab1a535</a> auf GitHub.</p>
+<details><summary>Katalog der 26 Hinweise nach Grösse</summary><div class="cat"><details><summary>N15 · Dichte und Strom</summary><section><strong>Teilbefund</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/n15_materie_vakuum_und_masseneichung_v0_1/README.md">Dichte und Strom</a></h3><p>Auf Typ 1767356 tragen stationäre Ereignisse mit Dichte null gegenläufige Kantenströme.</p><p class="small">Eine Nullstelle der Dichte allein begründet keinen Vakuumrand. Die erfolgreiche Eichung gehört zur separaten klassischen Kontrolle.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L846">846</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L848">848</a></p></section><section><strong>Gegenbeispiel</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/n15_arealradius_und_schalenauslese_v0_1/README.md">Mehrdeutige Fläche</a></h3><p>Bei identischer Ordnung, gleichen Uhren und Dichten haben zwei Vergleichsgeometrien bei halber Eigenzeit die Radien 8,5 und 9,9. Zwei lokale Schalenvolumina trennen sie.</p><p class="small">Das kinematische Paar widerlegt die Eindeutigkeit für diese Eingaben. Es ist kein Ausschluss der vollständigen Dynamik.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L858">858</a></p></section></details><details><summary>N16 · Leere Aussenstation</summary><section><strong>Begrenzter Ausschluss</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/schalenvolumen_und_seitenfluss_v0_1/README.md">Leere Aussenstation</a></h3><p>Auf dem positiven N15-Zweig 1767356 erfüllt keine der 182 beidseitig angebundenen Einfügungen einer einzelnen Vakuumuhr alle freien Gleichungen in den drei geprüften Fenstern.</p><p class="small">Geprüft sind diese Einfügungen mit den übernommenen Kragenfeldern. Der Erfolg der Schalenmessung stammt aus einer separaten klassischen Kontrolle.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L829">829</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L831">831</a></p></section><section><strong>Evidenzlücke</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/n16_quellenfreier_anschluss_v0_1/README.md">Quellenfreier Anschluss</a></h3><p>Beim Anschluss über die gesamte innere Viererkette bleibt der Anfangsstrom jeder Feinhistorie erhalten.</p><p class="small">Die physikalische Herleitung der positiven Randpaarung fehlt. Stromerhaltung allein bestimmt weder die Masse noch die mitbewegte Fläche.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L1025">1025</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L1027">1027</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L1029">1029</a></p></section></details><details><summary>N17 · Stationäre Materialmarke</summary><section><strong>Teilbefund</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/zwei_positive_vorfahren_und_freie_vakuumuhr_v0_1/README.md">Stationäre Materialmarke</a></h3><p>Eine gemischte Ordnung mit einem leeren Vorfahren trägt eine stationäre positive Marke bei normierter Zeit 11/23.</p><p class="small">Die Positivkontrolle liegt ausserhalb des geforderten Bandes von 0,4995 bis 0,5005.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L794">794</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L800">800</a></p></section><section><strong>Teilbefund</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/vakuumrand_sendemarke_und_empfangstest_v0_1/README.md">Sendemarke am Halbschnitt</a></h3><p>Die gemischte N17-Ordnung erreicht eine positive Sendemarke bei x = 1/2 nach Abstimmung eines zukünftigen Randgewichts.</p><p class="small">Die Zielzeit bestimmte das Gewicht. Auf dieser Historie fehlt die positive Empfangsmarke im vorgesehenen Fenster.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L783">783</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L789">789</a></p></section></details><details><summary>N18 · Ein weiterer Empfänger</summary><section><strong>Begrenzter Ausschluss</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/vakuumrand_sendemarke_und_empfangstest_v0_1/README.md">Ein weiterer Empfänger</a></h3><p>Bei unveränderter induzierter N17-Ordnung verfehlen alle 20 zulässigen Vergangenheiten eines zusätzlichen positiven Empfängers das Empfangsfenster.</p><p class="small">Geprüft ist nur ein zusätzlicher positiver Empfänger nach dieser Sendemarke. Andere Erweiterungen oder eine neue Präparation bleiben offen.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L783">783</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L789">789</a></p></section></details><details><summary>N19 · Gemeinsames Sender-Empfänger-Paar</summary><section><strong>Teilbefund</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/n19_stationaeres_sende_und_empfangspaar_v0_1/README.md">Gemeinsames Sender-Empfänger-Paar</a></h3><p>Ein stationärer Zweig verbindet zwei positive Marken bei x ≈ 0,500000 und x ≈ 0,500268 auf derselben Ordnung über einen unmittelbaren Kausallink.</p><p class="small">Zwei Randgewichte wurden an die Zielzeiten angepasst. Die Marken sind kausal geordnet und belegen keine geschlossene Materialoberfläche.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L781">781</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L785">785</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L790">790</a></p></section><section><strong>Begrenzter Ausschluss</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/zeitblock_schalenflaeche_und_n19_verfeinerung_v0_1/README.md">Besetzung am Schnitt</a></h3><p>Im betrachteten Fenster liegen nur 16 und 18. Bei beibehaltenen früheren Feldern scheitern beide Vergangenheiten eines zusätzlichen positiven Zwischenereignisses.</p><p class="small">Die Radiusgenauigkeit von 2,04 % gehört zu den klassischen Kontrollen. Das Einfügeergebnis setzt eingefrorene Felder voraus.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L670">670</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L672">672</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L674">674</a></p></section></details><details><summary>N20 · Versetzte zeitliche Anker</summary><section><strong>Begrenzter Ausschluss</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/versetzte_anker_n20_und_n21_v0_1/README.md">Versetzte zeitliche Anker</a></h3><p>Die verlinkte Vorstudie schliesst alle 570 Anbindungen eines neuen leeren Messpunkts mit materiellem Partner 16 oder 18 im Zielfenster aus, auch bei frei variierenden Innenfeldern.</p><p class="small">Der Test übernimmt die N19-Ordnung, Randvorgaben und Gerätekopplungen und verlangt das Fenster x = 1/2 ± 1/64.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L658">658</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L660">660</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L662">662</a></p></section></details><details><summary>N21 · Zwei Punkte zwischen 16 und 18</summary><section><strong>Begrenzter Ausschluss</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/n21_gemeinsame_stationaritaet_im_zielfenster_v0_1/README.md">Zwei Punkte zwischen 16 und 18</a></h3><p>Auf vier Erweiterungen scheitert die gemeinsame Stationarität im Zielfenster bei frei variierenden Innenfeldern.</p><p class="small">Der Test verwendet die veröffentlichten Randdaten und Gerätekopplungen für die festgelegten Anker.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L664">664</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L666">666</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L668">668</a></p></section><section><strong>Begrenzter Ausschluss</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/n21_vollstaendige_pruefung_des_messpaars_v0_1/README.md">Unvergleichbares Messpaar</a></h3><p>Von 406 142 Anbindungen eines positiven und eines leeren Ereignisses erreichen 42 716 die Feldprüfung. Keine trägt das geforderte Paar bei x = 1/2 ± 1/64.</p><p class="small">Die Suche ist auf eine N19-Basis, gemeinsame alte positive Anker und die übernommenen Rand- und Gerätebedingungen beschränkt.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L652">652</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L654">654</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L656">656</a></p></section></details><details><summary>N22 · Modellladung</summary><section><strong>Evidenzlücke</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/p3_schritt_2_unabhaengige_masseneichung_v0_1/README.md">Modellladung</a></h3><p>Die an der leichten N22-Präparation geeichte Wirkungsladung ergibt am schweren Referenzzweig nominell 0,997307.</p><p class="small">Eine unabhängig gemessene positive Masse auf derselben Historie fehlt. Der Transfer auf den geprüften N23-Zweig liefert 0,934594 statt 1.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L435">435</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L437">437</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L439">439</a></p></section><section><strong>Teilbefund</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/p3_schritt_3_flaeche_der_stauboberflaeche_v0_1/README.md">Materialweg zum Fenster</a></h3><p>Die positiven Ereignisse im Fenster sind 18 und 19. Bei unmittelbaren Links treffen 0 von 6 durchgehenden positiven Pfaden das Fenster, nach Entfernen leerer Ereignisse 2 von 8. Nur 19 hat dort einen unvergleichbaren leeren Partner mit positiven gemeinsamen Ankern.</p><p class="small">Der Durchgang hängt von der Transportregel ab. Die Zuordnung zur äussersten Materie und die Eichung des Modellfensters auf die physische Eigenzeit bleiben offen.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L429">429</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L431">431</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L433">433</a></p></section><section><strong>Gegenbeispiel</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/n22_quantenpixel_und_radiusinformation_v0_1/README.md">Radiusunempfindlicher Zeiger</a></h3><p>Bei gleicher Präparation liefert der untersuchte Zeiger an 17→18 für die Vergleichsradien 1 und 1,785 dasselbe Signal, obwohl er schwere und leichte Präparation trennt.</p><p class="small">Das Beispiel begrenzt die konkrete Auslese. Andere geometrische Informationen sind nicht ausgeschlossen.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L526">526</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L528">528</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L530">530</a></p></section></details><details><summary>N23 · Endpunkt im Fenster</summary><section><strong>Teilbefund</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/p3_schritt_3_flaeche_der_stauboberflaeche_v0_1/README.md">Endpunkt im Fenster</a></h3><p>Auf den beiden stationären Präparationen ist 21 das einzige positive Ereignis im Fenster und hat keinen Nachfolger. Zwei leere Empfangsorte sind in einer Erweiterung kausal erreichbar.</p><p class="small">Die Erreichbarkeit eines Empfängers belegt weder die materielle Fortsetzung noch die Fläche der Staubgrenze.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L429">429</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L431">431</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L433">433</a></p></section><section><strong>Begrenzter Ausschluss</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/p3_ereignis_21_fortsetzung_und_materialgrenze_v0_1/README.md">Positive Fortsetzung</a></h3><p>Auf beiden Zweigen scheitern je 36 einzelne und 495 paarweise Fortsetzungen ausschliesslich nach Ereignis 21 innerhalb der geprüften Uhrbereiche.</p><p class="small">Der Ausschluss gilt für ein oder zwei neue positive Ereignisse mit den archivierten Kopplungen in den untersuchten Umgebungen.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L423">423</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L425">425</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L427">427</a></p></section><section><strong>Gegenbeispiel</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/n23_einbettung_und_radiusauslese_v0_1/README.md">Zentrum und Geometrie</a></h3><p>Bei frei wählbarem Zentrum gibt es flache Vergleichseinbettungen mit gleichen geprüften Signalen für jeden Radius ab 1024.</p><p class="small">Eine vorgegebene Ortskarte und ein unabhängig bekanntes Zentrum ändern die Fragestellung. Ein intrinsischer Arealradius ist mit diesen Signalen nicht belegt.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L502">502</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L504">504</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L506">506</a></p></section></details><details><summary>N24 · Zukunftskontakt der leeren Sonde</summary><section><strong>Begrenzter Ausschluss</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/n24_n25_zukunftsanker_terminaler_sonden_v0_1/README.md">Zukunftskontakt der leeren Sonde</a></h3><p>Für die terminale leere N23-Sonde scheitert ein einzelner positiver Nachfolger in allen 23 356 Anbindungen an der Uhrgleichung.</p><p class="small">Der Befund gilt für die betrachtete Grundordnung mit schwerer und leichter Präparation und betrifft die leere Sonde. Er ist vom Materialereignis 21 der anderen N23-Studie zu trennen.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L546">546</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L548">548</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L550">550</a></p></section><section><strong>Begrenzter Ausschluss</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/n22_n24_sondengeometrie_und_vakuumkontrolle_v0_1/README.md">Drei Sondenbahnen</a></h3><p>Im Halbschnitt scheitern für die drei untersuchten Sonden alle 1 514 Kombinationen aus Ordnung und Präparation mit genau einem neuen positiven Nachfolger.</p><p class="small">Der Befund gilt für die untersuchte Sondenfamilie. Die Messung in sechs Richtungen gehört zum flachen synthetischen Kontrollmodell.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L532">532</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L534">534</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L536">536</a></p></section></details><details><summary>N25 · Archivierte Randbilanz</summary><section><strong>Teilbefund</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/p3_ereignis_7_und_strombilanz_v0_1/README.md">Archivierte Randbilanz</a></h3><p>Alle 16 Archivfälle lassen bei zusammengefassten Randlasten einen positiven Vorwärtsstrom mit eigener Seitensenke zu.</p><p class="small">Der Befund gilt für die ursprüngliche Wirkung mit ihren archivierten Randdaten. Die Feldstudie #547 ändert die Gleichungen.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L97">97</a></p></section><section><strong>Evidenzlücke</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/n25_n26_weltlinien_und_referenzuhren_v0_1/README.md">Referenzzeit</a></h3><p>An Quelle, Ereignis 12 und Senke ist keine unabhängig abgelesene gemeinsame Zeitreihe für die Archivfälle belegt.</p><p class="small">Eine normierte Modellzeit reicht zur Vorauswahl von Orten. Die Gleichsetzung mit Staubeigenzeit bleibt offen.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L121">121</a></p></section><section><strong>Teilbefund</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/p3_federstaerken_v0_1/README.md">Veränderte Randdynamik</a></h3><p>Für die neuere Modellerweiterung sind alle frühen Gewichte und die Reaktion auf die Messfedern mit Fehlergrenzen verfügbar.</p><p class="small">Die Gewichte sind Feldvariablen. Ein positives Gewicht weist keine bestimmte Staubportion aus.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L3">3</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L5">5</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L7">7</a></p></section></details><details><summary>N26 · Archivierte Randbilanz</summary><section><strong>Teilbefund</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/p3_ereignis_7_und_strombilanz_v0_1/README.md">Archivierte Randbilanz</a></h3><p>In allen 16 Archivfällen hat die Seitenbilanz das falsche Vorzeichen für eine separate positive Senke.</p><p class="small">Der Befund gilt für die ursprüngliche Wirkung mit ihren archivierten Randdaten. Die Feldstudie #547 ändert die Gleichungen.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L97">97</a></p></section><section><strong>Evidenzlücke</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/n25_n26_weltlinien_und_referenzuhren_v0_1/README.md">Referenzzeit</a></h3><p>An Quelle, Ereignis 12 und Senke ist keine unabhängig abgelesene gemeinsame Zeitreihe für die Archivfälle belegt.</p><p class="small">Eine normierte Modellzeit reicht zur Vorauswahl von Orten. Die Gleichsetzung mit Staubeigenzeit bleibt offen.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L121">121</a></p></section><section><strong>Teilbefund</strong><h3><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/p3_federstaerken_v0_1/README.md">Veränderte Randdynamik</a></h3><p>Für die neuere Modellerweiterung sind alle frühen Gewichte und die Reaktion auf die Messfedern mit Fehlergrenzen verfügbar.</p><p class="small">Die Gewichte sind Feldvariablen. Ein positives Gewicht weist keine bestimmte Staubportion aus.</p><p class="small">Projektübersicht · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L3">3</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L5">5</a>, <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/ab1a535d220f4b196c5d4df5af423fcff136b145/research/rax_cqg/dust_collapse/README.md#L7">7</a></p></section></details></div></details>
+<details><summary>Mathematische Herleitung und Grenzen der Aussagen</summary><h3 id="proof-1-was-als-gemeinsame-auswertung-zählt">1. Was als
+gemeinsame Auswertung zählt</h3>
+<p>Für dieselbe präparierte Historie müssen die materielle Grenze, ein
+früher Zeitanker, die verfolgte Randportion und der Auswerteschnitt
+gemeinsam bezeichnet sein. Ein späteres Zusammenstellen passender Zahlen
+aus unterschiedlichen Modellen wäre kein gemeinsamer Zustand. Für den
+Arealradius gilt R = √(A/4π). A muss an dieser Grenze ermittelt werden.
+Der Transport einer positiven Ladung weist weder eine Flächenmetrik noch
+ihre Umrechnung in Gravitationsmasse nach. Die drei Kanäle dürfen
+physikalisch korrelieren. Keine Eichung darf den gesuchten Zielradius
+oder das zu prüfende Kollapsgesetz benutzen.</p>
+<p>Wir prüfen eine notwendige Frage für eine direkte, mitbewegte
+Markierung. Welches positive Ereignis kann die Herkunft einer zuvor
+gekennzeichneten Portion bis zum vorgegebenen Hauptende belegen? Eine
+aus mehreren Ereignissen oder aus Schnitten gewonnene Fläche wäre eine
+andere Messvorschrift. Eine einzelne Markierung ist selbst im
+Erfolgsfall noch keine geschlossene Oberfläche.</p>
+<p>Die Auswahl der Kandidaten ist explorativ. Der Quellenstand ist
+ab1a535d220f4b196c5d4df5af423fcff136b145. Alle zwölf Grössen N15 bis N26
+wurden anhand der Projektübersicht gesichtet. Die mechanische Suche nach
+ausdrücklichen N-Bezeichnungen umfasst 339 Verzeichnisnamen und 2 272
+Textzeilen. Sie findet 114 Verzeichnisse und 301 Zeilen. Einträge ohne
+N-Kennung können weitere Fälle enthalten. 26 Hinweise wurden inhaltlich
+ausgewählt. Die Ordnungsrechnung erfasst ausgewählte N19-, N22-, N23-,
+N25- und N26-Familien. Für N15 wird zusätzlich ein veröffentlichter
+Fehlernachweis geprüft. Ein globaler Ausschluss aller kleinen Ordnungen
+folgt daraus nicht.</p>
+<h3 id="proof-2-welche-zeit-verglichen-wird">2. Welche Zeit verglichen
+wird</h3>
+<p>Die normierte Modellanzeige ist xᵢ = (tᵢ−t₃)/(t₇−t₃) für die N25- und
+N26-Rechnungen. Die Übernahme des früheren Fensters 15/32 ≤ x ≤ 17/32
+auch für #547 dient einem Strukturvergleich. Sie ist keine Eichung auf
+die physische Staubeigenzeit T* = 5√5/6. Die Zeit der Hauptkette legt
+auch keine Weltlinie der seitlichen Orte fest. Insbesondere sind 3 und
+21 sowie 7 und 21 jeweils kausal unvergleichbar.</p>
+<p>In den 32 älteren Fällen enthält das Fenster die positive Stelle 21
+und die unbesetzte Stelle 22. In den 13 356 neueren Konfigurationen sind
+nur 18 und 19 positiv im Fenster. Beide liegen vor dessen Mitte.
+Ereignis 21 liegt jenseits der oberen Schwelle. Für die neueren Daten
+wird die Zugehörigkeit mit dem Vorzeichen von 32(tᵢ−t₃)−m(t₇−t₃) für m =
+15 und 17 getestet. Bei Einzelradien r ist 64r eine gemeinsame
+Fehlerschranke. Das Einbeziehen aller 252 eingespannten Fälle trennt
+dieses Ergebnis von der Wirkung der beiden zusätzlichen Federn. Zwischen
+den beiden Modellgenerationen haben sich mehrere Vorgaben und
+Gleichungen geändert. Es ist keine Zeitentwicklung von 21 nach 18 oder
+19.</p>
+<p>Für N19 gilt die archivierte Normalisierung (Y−e+2)/(4−e) mit e = 1/6
+± 2⁻²². Geprüft wird das ganze Rechteck der Zeit- und e-Grenzen aus der
+Vorwärtsrechnung nach Rundung der zwei angepassten Randgewichte. Für N22
+und N23 gelten die archivierten normierten Intervalle. Für N23 sind
+Nennpunkt und Parameterrechteck je Präparation eingeschlossen.</p>
+<h3 id="proof-3-existenz-der-32-älteren-feldlösungen">3. Existenz der 32
+älteren Feldlösungen</h3>
+<p>Für jeden Fall aus dem ursprünglichen Register fixieren wir die
+Zentren der vorgegebenen Randintervalle. Das ergibt konkrete
+Modellpräparationen. Die Aussage gilt je gewähltem Randpunkt und
+beansprucht keine globale Eindeutigkeit. T = N−1 bezeichnet hier den
+seitlichen Endort, nicht die Eigenzeit. Die freien Uhren sind alle
+ausser 0 bis 3, 7 bis 10 und T. Die positiven Gewichte an denselben
+freien Plätzen ausser 15, 17, 20 und 22 werden mitgelöst. Die vier
+genannten Nullgewichte bleiben fest.</p>
+<p>Sei Cᵢⱼ der archivierte Koeffizient. station.py rekonstruiert ihn aus
+der Anzahl der Zwischenereignisse mit den Schichtwerten 1, −9, 16, −8,
+danach null und den sechs im Programm angegebenen Kopplungsänderungen.
+Jeder Koeffizient muss mit dem Register übereinstimmen. Mit dᵢⱼ = tⱼ−tᵢ
+gilt</p>
+<pre><code>Jᵢⱼ = Cᵢⱼ wⱼ dᵢⱼ
+bᵢ = Σⱼ Jᵢⱼ − Σₐ Jₐᵢ
+Dⱼ = 19 + Σₐ Cₐⱼ dₐⱼ².</code></pre>
+<p>Der Residualvektor F besteht aus b für die freien Uhren und −D/2 für
+die freien positiven Gewichte. Der Jacobi-Block ist symmetrisch. Eine
+aus Dezimalarithmetik gewonnene Inverse H wird rational gerundet. Alle
+einschliessenden Vergleiche laufen als Bruchrechnung. Für die
+Maximumsnorm und die maximale Zeilensumme setzen wir</p>
+<pre><code>ρ = 10⁻⁵⁵,   L = 4 Σᵢⱼ |Cᵢⱼ|
+α = ‖I−H F′(z)‖ + ‖H‖ Lρ
+β = ‖H F(z)‖.</code></pre>
+<p>Für eine Kante ändert sich die Summe der Beträge der
+Ableitungsänderungen je Zeile um höchstens 4|Cᵢⱼ| mal den
+Zustandsabstand. Das liefert L. Geprüft werden α &lt; 1 und β + αρ &lt;
+ρ. Die Abbildung u ↦ u−HF(u) ist damit kontrahierend und selbstabbildend
+in der Box um z. Ihre Lösung liegt innerhalb der ursprünglichen Feldbox.
+Alle 32 Fälle haben α &lt; 2,34 · 10⁻⁴⁷ und β &lt; 8,56 · 10⁻⁷⁰.
+Positivität, Ordnung und die freien Zeilen werden zusätzlich direkt
+geprüft.</p>
+<p>Für jede Teilmenge fallen die inneren Kanten aus der Summe der
+b-Werte heraus. Bei |t| &lt; 6, w &lt; 1 und Σ|C| &lt; 2 000 ist 10⁵ρ
+eine sichere gemeinsame Fehlerreserve je Schnitt. Aus den freien Zeilen
+folgt Q = B + S mit Q = −Σ₀…₃ bᵢ, B = Σ₇…₁₀ bᵢ und S = b_T. Das sind
+dimensionslose Modellbilanzen. In der neueren Studie #547 gelten andere
+Rand- und Stellerterme. Dort wird diese Dreiteilung ausdrücklich nicht
+angenommen.</p>
+<h3 id="proof-4-zwei-schnitte-prüfen-die-lokale-stromdeutung">4. Zwei
+Schnitte prüfen die lokale Stromdeutung</h3>
+<p>Für eine zukunftsabgeschlossene Menge U kann ein kausaler
+nichtnegativer Strom nur hineinlaufen. Wenn er an jedem Ort die
+vorgegebenen Werte bᵢ als Eingang minus Ausgang hat, muss Σᵢ∈U bᵢ ≥ 0
+sein. Das gilt auch für Sprünge über mehrere Links. Eine einheitlich
+umgekehrte Vorzeichenkonvention verlangt das entgegengesetzte Vorzeichen
+für jede solche Menge.</p>
+<p>Sowohl {10} als auch {9,10} sind zukunftsabgeschlossen. An allen 32
+neu eingeschlossenen älteren Lösungen sowie den 13 356 neueren
+Konfigurationen gilt</p>
+<pre><code>b₁₀ &gt; 0    und    b₉ + b₁₀ &lt; 0.</code></pre>
+<p>Die ältere Rechnung stellt die Zeilen einzeln auf. Für #547 werden
+nur die von aussen einlaufenden Terme mit rationalen Intervallgrenzen
+addiert. In der neueren Gruppe gilt sogar b₁₀ &gt; 0,43465 und b₉+b₁₀
+&lt; −0,09828. Kein einheitliches Vorzeichen der rohen Zeitbilanzen
+liefert so einen positiven Strom mit exakt denselben Einzelbilanzen. Die
+kritischen Zeilen liegen am Rand. Äussere Kräfte, ein begründeter
+anderer Materiestrom oder die Zusammenfassung von Randwerten können die
+Fragestellung ändern. Die Feldlösungen selbst bleiben gültig.</p>
+<h3 id="proof-5-stoffwege-bis-zum-vorgegebenen-ende">5. Stoffwege bis
+zum vorgegebenen Ende</h3>
+<p>Ein Weg beginnt in der frühen Gruppe 0 bis 3. Er geht über mindestens
+einen positiven Innenort und stoppt beim ersten Kontakt mit der späten
+Gruppe 7 bis 10 oder, wo ausgewiesen, dem getrennten Seitenende T.
+Zwischenstationen innerhalb der frühen Gruppe sind ausgeschlossen. Wir
+unterscheiden drei Regeln.</p>
+<ol type="1">
+<li>Streng. Nur unmittelbare Links der vollen Ordnung mit zwei positiv
+besetzten Endpunkten.</li>
+<li>Reduziert. Nullorte werden entfernt, anschliessend werden die
+unmittelbaren Links der positiven Ordnung berechnet.</li>
+<li>Kausal. Jedes geordnete positive Paar darf aufeinanderfolgen.</li>
+</ol>
+<p>Die vollständigen Weglisten und eine getrennte Rückwärtszählung mit
+und ohne Fensterorte liefern dieselben Zahlen. Ein Weg mit zwei Treffern
+wird einmal gezählt. Die Häufigkeit ist keine Wahrscheinlichkeit. Die
+zeitliche Reihenfolge der Nummern ist für die Wegsuche
+bedeutungslos.</p>
+<p>Auf N25 und N26 unterscheidet genau der Schritt 2→16 die reduzierten
+von den strengen Links. Er überspannt den Nullort 15. Es existiert
+bereits ein Term C₂,₁₆ = −9 in der Wirkung. Das begründet noch keine
+eigene positive Transportregel für diesen Schritt. Alle Wege vom Anfang
+durch 18 oder 19 brauchen ihn bei der reduzierten Regel. Die zwei
+Hauptwege durch das neue Fenster sind 2→16→18→7 und 2→16→19→7. Die
+vollständige Zukunft von 18 ist genau {7,8,9,10}. Von 19 kann man
+zusätzlich über 21 zum Seitenende gelangen. Das Kriterium, dass alle
+maximalen Fortsetzungen zum Hauptende führen, ist eine gezielte
+strukturelle Auswahl. Es kennzeichnet keine äussere Fläche.</p>
+<p>Im alten Fenster erreicht 21 die Hauptgruppe selbst mit beliebigen
+kausalen Sprüngen nie. Auf N25 gilt 0 &lt; S &lt; B. Bei Zusammenfassung
+der Randgruppen und positiven reduzierten Wegen ist die Menge der
+möglichen Durchsätze über 21 genau [0,S]. Die obere Grenze folgt, weil
+jede solche Fortsetzung zum Seitenende führt. Für jedes z zwischen 0 und
+S liefern folgende Anteile eine Konstruktion.</p>
+<div class="wide"><table>
+<thead>
+<tr class="header">
+<th>Weg</th>
+<th style="text-align: right;">Anteil</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2→16→19→21→23→24</td>
+<td style="text-align: right;">z</td>
+</tr>
+<tr class="even">
+<td>2→16→19→7</td>
+<td style="text-align: right;">S−z</td>
+</tr>
+<tr class="odd">
+<td>3→4→11→12→14→7</td>
+<td style="text-align: right;">B−S+z</td>
+</tr>
+<tr class="even">
+<td>3→4→23→24</td>
+<td style="text-align: right;">S−z</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bei festem B und S sind die Anfangsströme auf 2→16 und 3→4 und die
+Endbilanzen unverändert. Die Prüfung benutzt die beiden Kegelrichtungen
+(B,S) = (1,0), (1,1) und jeweils z = 0, S. Linearität liefert das ganze
+Intervall. Der grösste obere Anteil S/Q bleibt unter 0,823 %. Das ist
+eine Grenze für den Durchsatz an 21, keine Schranke für die Fläche der
+Schale. Auf N26 ist S negativ. Bei getrennter reiner Seitensenke ist
+dort bereits die zusammengefasste Bilanz unmöglich.</p>
+<h3 id="proof-6-dieselbe-präparation-und-zwei-herkunftszuordnungen">6.
+Dieselbe Präparation und zwei Herkunftszuordnungen</h3>
+<p>Im Leitfall V25− aus #547 gelten W = 2042 und die Federstärken
+144115188075855872 und 11437713339353641. Das erneut berechnete
+Messpaket stimmt vollständig mit dem gespeicherten Beispiel überein. Die
+normierten Modellzeiten sind gerundet x₁₈ = 0,483589307 und x₁₉ =
+0,478074481. Der Ort 21 hat x₂₁ = 0,537511228.</p>
+<p>Auf genau diesem Feldzustand legen wir einen zusätzlichen passiven
+Transport mit Gesamtmenge 1 fest. Er verwendet den reduzierten Schritt
+2→16. Zwei gleiche Portionen laufen von 16 über 18 bzw. 19 nach 7 und
+weiter über 8 und 9 nach 10. Diese letzte Fortsetzung nach dem ersten
+Kontakt bei 7 gehört nur zum Tauschversuch. Die Bilanz ist −1 an 2 und
++1 an 10, sonst null. Dieser Teststrom ist keine Lösungsvorgabe für die
+Rohbilanzen aus Abschnitt 4. Er ändert keine einzige Modellvariable und
+enthält keine Rückwirkung einer realen Marke.</p>
+<p>Eine Hälfte trägt eine Marke. Die beiden möglichen ungeteilten
+Zuordnungen tauschen die Marke und lassen jeden Gesamtstrom, den
+markierten Eingang und den markierten Ausgang unverändert. Die Summe der
+Zeitdifferenzen bis 7 ist auf beiden Wegen t₇−t₂. Auch die Anzahl der
+Schritte ist gleich. Uhren an beiden Zwischenorten ohne Zuordnung zur
+Portion liefern ebenfalls dasselbe Datenpaar.</p>
+<p>Seien m₁₈, m₁₉ die markierten und u₁₈, u₁₉ die übrigen Anteile. Die
+beiden Astsummen und die beiden Summen nach Markierung sind jeweils 1/2.
+Die vier Gleichungen haben Rang 3 und die Lösungsmenge</p>
+<pre><code>(m₁₈, m₁₉, u₁₈, u₁₉) = (z, 1/2−z, 1/2−z, z),    0 ≤ z ≤ 1/2.</code></pre>
+<p>Der Kern wird von (1,−1,−1,1) aufgespannt. Die beiden ungeteilten
+Möglichkeiten sind die Enden dieses Intervalls. Ein unabhängig
+gemessener Kontrast D = m₁₈−m₁₉ hebt den Rang auf 4 und gibt z =
+(D+1/2)/2. Diese Rechnung zeigt, welche Information fehlt. Sie belegt
+keine vorhandene Kopplung an ein solches Messgerät.</p>
+<h3 id="proof-7-zwei-unterscheidbare-messvorschriften">7. Zwei
+unterscheidbare Messvorschriften</h3>
+<p><strong>Vergangenheit am Durchgang.</strong> Für N25 und N26 besteht
+die positive Vergangenheit beider Ereignisse aus {0,1,2,16}. In der auf
+die beiden Vergangenheiten samt 18 und 19 beschränkten positiven Ordnung
+ist deren Austausch ein Automorphismus, der jeden früheren Ort fest
+lässt. Wer nur diese Ordnung und die frühere Markierung benutzt, kann
+keinen der Äste eindeutig und invariant auswählen. Die Aussage setzt
+voraus, dass Uhren, Gewichtshöhen, Kopplungswerte und spätere Ereignisse
+nicht benutzt werden.</p>
+<p>Die vollständige Vergangenheit von 19 enthält zusätzlich 15,
+diejenige von 18 zusätzlich 15, 17 und 20. Die Zahl k der unmittelbar
+eingehenden Links von Nullorten ist daher k₁₈ = 2 und k₁₉ = 0. Auch mit
+nur einer der beiden zusätzlichen Stellen wären die Vergangenheiten
+verschieden. Beide Stellen sind mit 16 unvergleichbar. Ihre Existenz
+darf an 16 nicht als bereits beobachtete Eingabe dienen. Erst am
+Durchgang kann ein örtlicher Leser diese Information aus der vollen
+Ordnung verwenden.</p>
+<p>Bei gleicher Aufteilung ist die unmarkierte Summe ½ k₁₈ + ½ k₁₉ = 1
+in beiden Fällen. Wäre die Anzeige an den markierten Anteil gekoppelt,
+ergäbe sich K = k₁₈ m₁₈ + k₁₉ m₁₉ = 2z. Für die Endpunkte liefert K die
+Werte 0 und 1. Für gemischte Anteile reicht der quantitative Wert K zur
+Inversion. Auch hier bestätigt die Rangrechnung 4. K und D sind
+äquivalent, da K = D + 1/2. Ein solches Register wäre eine mögliche
+Messvorschrift. Bislang fehlen seine materielle Realisierung und eine
+Dynamik der Weitergabe.</p>
+<p><strong>Zeit am Durchgang.</strong> Über alle 13 356 neueren
+Konfigurationen gelten die eingeschlossenen Grenzen</p>
+<pre><code>x₁₉ ≤ 0,478074480981436
+x₁₈ ≥ 0,483588535926843.</code></pre>
+<p>Ihr Abstand beträgt mindestens 0,005514054945407. Die nachträglich
+gewählte Schwelle 0,481 hat eine Reserve von mindestens
+0,002588535926843. Ein einziger markengebundener Zeitstempel mit
+absolutem Gesamtfehler höchstens 1/512 in der normierten Anzeige würde
+daher die zwei ungeteilten Alternativen trennen. Ein Bit reicht genau
+für diese beiden Fälle. Für einen beliebig geteilten Anteil ist ein Bit
+unzureichend. Es wurde kein Zeitstempel einer realen Marke erzeugt. Der
+Test benutzt die Modellnormierung mit t₇ und ist keine Vorschrift zur
+lokalen Entscheidung an 16.</p>
+<h3 id="proof-8-gegenkontrolle-am-radius-und-konsequenz">8.
+Gegenkontrolle am Radius und Konsequenz</h3>
+<p>Für das archivierte kinematische Gegenpaar auf Typ 1767356 liefern
+dieselben Ordnungs-, Uhren- und Dichtedaten zwei Radien r = 17/2 und s =
+99/10. Ein Verfahren mit diesen Eingaben muss denselben Schätzwert a
+liefern. Zwischen r und s minimiert der Schnitt der beiden relativen
+Fehler a/r−1 und 1−a/s deren Maximum. Ausserhalb verschlechtert sich
+mindestens der grössere Fehler. Somit gilt</p>
+<pre><code>a = 2rs/(r+s) = 1683/184
+kleinstmöglicher grösster relativer Fehler = (s−r)/(s+r) = 7/92 ≈ 7,61 %.</code></pre>
+<p>Die Bruchrechnung prüft diese Konsequenz aus den hinterlegten Radien.
+Sie simuliert die Vergleichsgeometrien nicht neu. Die Grenze betrifft
+nur diese Eingaben und lässt zusätzliche Flächendaten ausdrücklich zu.
+Auch eine erfolgreiche Wiedererkennung der markierten Portion löst die
+Flächenfrage noch nicht.</p>
+<p>Für den nächsten Versuch ist zuerst ein eigenständiger Materiestrom
+samt Herkunftsregister zu spezifizieren. Er muss die Randreaktionen
+berücksichtigen, den Übergang 2→16 erklären oder einen anderen
+zulässigen Weg liefern und die Marke ohne Kenntnis des Endorts erhalten.
+Dann kann an 18 und 19 die vorab festgelegte Anzeige K geprüft werden.
+Eine eigene Referenz muss die Randportion mit der äusseren Schale
+verbinden. Die Auswertung von Masse, Staubeigenzeit und Fläche und der
+Test ihrer gemeinsamen Rückwirkung stehen aus.</p>
+</details>
+<details><summary>Arbeitsplan, Dateiverzeichnis und Reproduktion</summary><ol start="17" type="1">
+<li>Dezember 2026 · CST-DUST · Anschluss an <a
+href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/547">#547</a>
+· P3 HOLD</li>
+</ol>
+<h3 id="readme-welcher-zustand-trägt-die-messung">Welcher Zustand trägt
+die Messung?</h3>
+<p>Der untersuchte Leitfall ist V25− mit W = 2042 und dem ausgewählten
+Federpaar aus #547. Auf diesem reproduzierten Feldzustand sind die
+positiven Stellen 18 und 19 zur Untersuchung der Stoffwege geeignet. Nur
+von 18 führen alle maximalen Fortsetzungen zur Hauptkette. Ein Nachweis,
+dass 18 die markierte äussere Staubschale trägt, fehlt. Die
+Modellgleichungen und die hypothetischen Stromzuordnungen sind getrennt
+ausgewiesen.</p>
+<p>Die präziseste neue Aussage betrifft die Herkunft. Ein markierter
+Anteil kann zwei verschiedene Wege über 18 oder 19 nehmen, obwohl sich
+an keinem Link der gesamte ergänzte Transport ändert. Das Gegenpaar gilt
+im angegebenen konservativen Zusatzmodell. Für eine zusätzliche
+ungeteilte Marke reicht in diesem Beispiel ein Bit zur Unterscheidung.
+Der Nachweis einer solchen mitgeführten Anzeige aus der X6-Dynamik steht
+aus.</p>
+<h3 id="readme-prioritäten-für-den-weiteren-versuch">Prioritäten für den
+weiteren Versuch</h3>
+<div class="wide"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Rang</th>
+<th>Aufgabe</th>
+<th>Kriterium und Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td>Eine zulässige gemeinsame Historie finden</td>
+<td>Ein referenzierter Feldzustand und 32 neu eingeschlossene Lösungen
+liegen vor. Der vollständige Zustand mit physisch begründeter Grenze
+fehlt.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td>Dieselbe materielle Grenze wiedererkennen</td>
+<td>Herkunft der Randportion bis zum Schnitt samt Seitenbilanz
+ausweisen. Die Vertauschung bei 16 ist ein konkreter Gegenversuch.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td>Masse, Eigenzeit und Arealradius getrennt eichen</td>
+<td>Eine positive Gravitationsmassenreferenz, eine mitbewegte Uhr ab
+Anfangsanker und eine Flächenauslese an dieser Grenze benötigen eigene
+Nachweise.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td>Gemeinsame Messung mit Rückwirkung prüfen</td>
+<td>Für den Aufbau mit Messgeräten alle freien Gleichungen und die
+Bilanz neu lösen. Restfehler gegen den Aufbau ohne Messgeräte
+begrenzen.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td>Unveränderte Regeln übertragen</td>
+<td>Eine zurückgehaltene zweite Präparation ohne Nachjustieren und ohne
+Wahl des günstigeren Zweigs prüfen.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td>Den klassischen Kollapsvergleich öffnen</td>
+<td>Erst nach Erfüllung der übrigen P3-Bedingungen dieselbe Schale zu
+mehreren Eigenzeiten auslesen. Die acht frühen Radiuswerte gehören zu
+den 60 offenen Prüfpunkten.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Als Nächstes wird eine vor der Verzweigung präparierte Stoffmarke
+benötigt. Die Frage lautet, ob ihre Weitergabe nach 18 bzw. 19 aus einer
+lokalen Gleichung oder einem eigenen messbaren Register folgt. Das
+Identifizieren eines Messereignisses mit der gesamten Aussenfläche
+bleibt eine eigene Aufgabe. Die Federoptimierung ist zurückgestellt.</p>
+<h3 id="readme-lokale-reproduktion">Lokale Reproduktion</h3>
+<p>Das vollständige Paket entpacken und im Ordner X6_Gemeinsame_Historie
+mit CPython 3.12 und der Standardbibliothek ausführen. Der Standardlauf
+benötigt keinen Netzwerkzugriff.</p>
+<pre><code>python3 -I -B -S verify.py --jobs 4
+python3 -I -B -S verify.py --hash-only
+python3 -I -B -S verify.py --with-base --jobs 4</code></pre>
+<p>Der erste Befehl kontrolliert alle Prüfsummen und wiederholt die
+neuen Rechnungen, einschliesslich sämtlicher Federzustände. Der zweite
+prüft ausschliesslich die Integrität. Der dritte wiederholt zusätzlich
+die Rechenläufe von #547 und #546. Keine Ausgaben in den Prüfordner
+schreiben. Ein bis acht Prozesse sind zulässig. Die Leseansicht
+X6_Gemeinsame_Historie.html funktioniert offline. Die verlinkten
+GitHub-Quellen benötigen eine Verbindung.</p>
+<h3 id="readme-dateien">Dateien</h3>
+<ul>
+<li>Katalog.json enthält 26 fachlich ausgewählte Hinweise. register.py
+gleicht die Fundstellen mit der auf den Commit ab1a535 festgelegten
+Übersicht ab. daten/Fundstellen.json erfasst die expliziten
+N-Bezeichnungen in Übersichtszeilen und Ordnernamen. Die Suchliste ist
+kein Verzeichnis aller möglichen Zustände.</li>
+<li>quellen/Herkunft.json ordnet die Eingaben den Dateien auf GitHub zu.
+Archiv.md ist die unveränderte Projektübersicht. Ihre relativen Links
+beziehen sich auf den Ursprungsordner im Repository. Ordner.json ist der
+Auszug der unmittelbaren Verzeichnisse aus dem Lizenzmanifest für den
+Staubkollaps.</li>
+<li>quellen/Strombilanz.zip enthält die ursprünglichen Eingaben der 32
+älteren Zustände. station.py liest das verschachtelte Register als
+Daten, löst die stationären Gleichungen an den Randmittelpunkten neu und
+schliesst die Lösungen ein. daten/Stationaer.json nennt je Fall das
+Referenzsiegel und die rationalen Zentren. sol enthält erst alle Zeiten
+und dann alle Gewichte in Ereignisreihenfolge. Q, B, S, S_Q, die
+b-Summen und x sind ganzzahlige Intervallgrenzen in Einheiten von
+10⁻²⁴.</li>
+<li>pfade.py rekonstruiert die Ordnungen und schreibt im Prüflauf keine
+Dateien. daten/Pfade.json enthält Pfadzahlen, Beispiele und erreichbare
+Maximalereignisse. Die Kontrolle für N15 benutzt die Radien des
+archivierten Gegenpaars und rechnet die untere Fehlerschranke nach.</li>
+<li>vorstudie enthält die 216 unveränderten Einträge aus dem entpackten
+Archiv von #547. h_modern.py prüft 252 eingespannte und 13 104
+Federkonfigurationen. Die 126 Zeilen der Auswahl sind Teil der
+Federgruppe. Die Grenzen in daten/Neu.json haben den Faktor 10⁻¹⁵. Die
+Konfigurationen sind voneinander abhängig.</li>
+<li>identitaet.py prüft den Leitfall, zwei Stromkonstruktionen, die
+lokalen Vergangenheiten, den Rang der Markengleichungen sowie die Zeit-
+und Radiusgrenzen. daten/Identitaet.json enthält die vollständigen
+Eingaben des Markentauschs und das Feldzentrum. Nicht gemessene
+physische Grössen bleiben null im Sinne von JSON null, also ohne
+Zahlenwert.</li>
+<li>Nachweis.md erläutert Voraussetzungen und Beweise. Prueflauf.txt
+dokumentiert die interne Kontrolle. SHA256SUMS erfasst alle übrigen
+Dateien. Die Prüfung belegt Reproduzierbarkeit innerhalb der
+Modellannahmen.</li>
+</ul>
+</details>
+<details><summary>Protokoll der internen Nachrechnung</summary><pre>X6 · Interne Reproduktion vom 17. Dezember 2026
+CPython 3.12.16, Standardbibliothek, 6 Prozesse
+python3 -I -B -S verify.py --jobs 6
+
+Ergebnis aus einem neu entpackten Arbeitsarchiv.
+Die äussere Prüfsummenzahl steigt nach Beifügung dieses Protokolls
+und der HTML-Leseansicht um zwei. Die innere Prüfsumme bezieht
+sich auf die unverändert entpackte Vorstudie zu #547.
+
+PASS SHA-256 241
+PASS SHA-256 215
+PASS Herkunft, Textsuche, Belegstellen N15 bis N26
+PASS 32 eingeschlossene stationäre Lösungen und Randbilanzen
+PASS N19, N22, N23, N25, N26 · Pfadlisten und unabhängige Rückwärtszählung
+PASS 252 Referenzkonfigurationen + 13 104 Federkonfigurationen, Orientierung und Fenster
+PASS V25−, Flussgrenzen, beide Tauschzeugen, lokale Vergangenheiten, Rang, Modellzeiten und N15-Fehler
+PASS gemeinsame Historie · interne Gegenproben · P3 HOLD
+</pre></details>
+</article></main>
+<footer>X6 Spectral Astrolabium　·　CST-DUST　·　17. Dezember 2026<br>Die vollständigen Rechnungen und Eingaben stehen im Paket X6_Gemeinsame_Historie_Pruefpaket.zip. Dieser Bericht funktioniert offline. Für die Originalquellen auf GitHub ist eine Verbindung erforderlich.</footer>
+<script>
+(()=>{
+const get=id=>document.getElementById(id);
+function pick(n){
+ const upper=n===18;
+ get('a18').setAttribute('aria-pressed',String(upper));
+ get('a19').setAttribute('aria-pressed',String(!upper));
+ get('route').textContent='2 → 16 → '+n+' → 7 → 8 → 9 → 10';
+ get('detail').textContent=upper?'An 18 kommen zwei Links von unbesetzten Stellen an. Die markierte Hälfte ergäbe K = 1.':'An 19 kommt kein Link von einer unbesetzten Stelle an. Die markierte Hälfte ergäbe K = 0.';
+ get('markpath').setAttribute('d','M166 125L325 '+(upper?'49':'201')+'L484 125');
+ get('svgdesc').textContent='Die markierte Hälfte läuft über '+n+'. Über jeden Zweig fliesst eine halbe Einheit.';
+}
+for(const n of [18,19]) get('a'+n).addEventListener('click',()=>pick(n));
+pick(18);get('pick').hidden=false;
+})();
+</script>
+</body></html>
