@@ -57,8 +57,30 @@ async function main() {
       assert.equal(await weights.locator('time').getAttribute('datetime'), published);
       assert.match(await weights.innerText(), lang ? /eine von elf/ : /one of eleven/);
       assert.match(await weights.innerText(), /P3 HOLD/);
+      const scaleS1 = page.locator('article[aria-labelledby="dust-scale-s1-title"]');
+      assert.equal(await scaleS1.locator('time').getAttribute('datetime'), published);
+      assert.match(await scaleS1.innerText(), /P3 HOLD/);
       assert.equal(await page.locator('.hub-update a').getAttribute('href'),
-                   await weights.locator('a').first().getAttribute('href'));
+                   await scaleS1.locator('a').first().getAttribute('href'));
+      const scaleReport = await scaleS1.locator('a').last().evaluate(a => a.href);
+      await page.locator('.hub-update a').click();
+      assert.equal(await page.locator('header time').getAttribute('datetime'), published);
+      for (const [name, expectedDigest] of [
+        ['X6_SCALE_S1_Wirkung.html', 'c34c3304037c4e1500090e51ae205d18306e78cb978cc44cdc9e5efd240ad1a9'],
+        ['X6_SCALE_S1_Wirkung.pdf', '278da2e5b962fd0a6e0f77bff0476a1aa19a05c3e046df64286f7233ac72f91f'],
+        ['X6_SCALE_S1_Pruefpaket.zip', '3518c2ac8af60a24ff6b7ab437f92137a4d7d844bc946514a6b03b30d2883206']
+      ]) {
+        const url = await page.locator('nav a[href="' + name + '"]').evaluate(a => a.href);
+        const response = await page.request.get(url);
+        assert.equal(response.status(), 200);
+        assert.equal(require('node:crypto').createHash('sha256').update(await response.body()).digest('hex'),
+                     expectedDigest, name);
+      }
+      await page.locator('nav a').first().click();
+      assert.equal(page.url(), scaleReport);
+      assert.equal(await page.locator('section[id^="s"]').count(), 12);
+      assert.match(await page.locator('h1').innerText(), /Wirkung des diskreten Staubmodells/);
+      await page.goto(base + lang);
       const weightsReview = await weights.locator('a').last().evaluate(a => a.href);
       await weights.locator('a').first().click();
       assert.equal(await page.locator('header time').getAttribute('datetime'), published);
