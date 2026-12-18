@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE S2 · Markings and couplings
+
+**18 December 2026.** With the other layers fixed, three full stationary solutions per order recover all six modified direct couplings. Two detector rules agree on all 22 archived solutions. At half the smallest positive archived momentum difference, selecting the earlier clock rules out a solution in both orders. A detector with a finite response width calibrated on the archive admits one in each. Independent calibration remains open. **P3 HOLD.**
+
+[Study and downloads (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_s2_v1_0/) · [Interactive report (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_s2_v1_0/X6_SCALE_S2_Kopplungen.html) · [PDF](research/rax_cqg/dust_collapse/x6_scale_s2_v1_0/X6_SCALE_S2_Kopplungen.pdf) · [Reproduction package](research/rax_cqg/dust_collapse/x6_scale_s2_v1_0/X6_SCALE_S2_Pruefpaket.zip) · [Verification](research/rax_cqg/dust_collapse/x6_scale_s2_v1_0/README.md)
+
 ## X6-SCALE S1 · The action for the discrete dust model
 
 **18 December 2026.** A single action on a fixed, marked causal order yields the interior equations of Autonomy 7. Exchanging events 17 and 20 preserves the order but changes the required couplings. The unmarked order alone therefore cannot determine the fixed coupling matrix through a deterministic, relabelling-covariant rule. Two internal calculations agree on all 1,210 first derivatives across 22 solutions. **P3 HOLD.**

@@ -57,13 +57,44 @@ async function main() {
       assert.equal(await weights.locator('time').getAttribute('datetime'), published);
       assert.match(await weights.innerText(), lang ? /eine von elf/ : /one of eleven/);
       assert.match(await weights.innerText(), /P3 HOLD/);
+      const scaleS2 = page.locator('article[aria-labelledby="dust-scale-s2-title"]');
+      assert.equal(await scaleS2.locator('time').getAttribute('datetime'), published);
+      assert.match(await scaleS2.innerText(), /P3 HOLD/);
+      assert.equal(await page.locator('.hub-update a').getAttribute('href'),
+                   await scaleS2.locator('a').first().getAttribute('href'));
+      const s2Report = await scaleS2.locator('a').last().evaluate(a => a.href);
+      await page.locator('.hub-update a').click();
+      assert.equal(await page.locator('header time').getAttribute('datetime'), published);
+      for (const [name, expectedDigest] of [
+        ['X6_SCALE_S2_Kopplungen.html', 'b36869d7dd569b3bd08f82b6bee812c2d295f331280720723d9f48329bb2ccd0'],
+        ['X6_SCALE_S2_Kopplungen.pdf', '26d3b104b1f30851e01d32cf35b6a6ec42fa6b1ea025d2baa1ba8809349742a7'],
+        ['X6_SCALE_S2_Pruefpaket.zip', '607086f17af33d1f4b932c64d0d356497bd9a6164554669da82ad70b012e8bd7']
+      ]) {
+        const url = await page.locator('nav a[href="' + name + '"]').evaluate(a => a.href);
+        const response = await page.request.get(url);
+        assert.equal(response.status(), 200);
+        assert.equal(require('node:crypto').createHash('sha256').update(await response.body()).digest('hex'),
+                     expectedDigest, name);
+      }
+      await page.locator('nav a').first().click();
+      assert.equal(page.url(), s2Report);
+      assert.equal(await page.locator('section[id^="s"]').count(), 11);
+      assert.match(await page.locator('h1').innerText(), /Kopplungen/);
+      assert.match(await page.locator('#aa').innerText(), /75 %/);
+      assert.match(await page.locator('#bb').innerText(), /25 %/);
+      assert.match(await page.locator('#hard').innerText(), /Keine Lösung/);
+      await page.locator('button[data-z="0"]').click();
+      assert.match(await page.locator('#hard').innerText(), /Knick/);
+      assert.match(await page.locator('#bb').innerText(), /50 %/);
+      assert.match(await page.locator('#soft').innerText(), /eindimensionale Familie/);
+      await page.locator('button[data-z="100"]').click();
+      assert.match(await page.locator('#hard').innerText(), /beiden Ordnungen/);
+      await page.goto(base + lang);
       const scaleS1 = page.locator('article[aria-labelledby="dust-scale-s1-title"]');
       assert.equal(await scaleS1.locator('time').getAttribute('datetime'), published);
       assert.match(await scaleS1.innerText(), /P3 HOLD/);
-      assert.equal(await page.locator('.hub-update a').getAttribute('href'),
-                   await scaleS1.locator('a').first().getAttribute('href'));
       const scaleReport = await scaleS1.locator('a').last().evaluate(a => a.href);
-      await page.locator('.hub-update a').click();
+      await scaleS1.locator('a').first().click();
       assert.equal(await page.locator('header time').getAttribute('datetime'), published);
       for (const [name, expectedDigest] of [
         ['X6_SCALE_S1_Wirkung.html', 'c34c3304037c4e1500090e51ae205d18306e78cb978cc44cdc9e5efd240ad1a9'],
