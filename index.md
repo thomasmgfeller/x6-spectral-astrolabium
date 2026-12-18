@@ -3,7 +3,7 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
-**18 December 2026** · [Dust ball · Autonomy 6 before event 21](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_autonomie_6_v0_1/)
+**18 December 2026** · [Dust ball · Autonomy 7 at events 16 and 19](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_autonomie_7_v0_1/)
 
 [Open photonics lab notebook (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,17 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 ## CST-DUST · Dust ball · How does classical, dynamical spacetime with matter emerge from discrete events?
 
 A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
+
+### What determines the weights at 16 and 19?
+
+18 December 2026
+
+Predecessor data determine the times. In open variant A, a deterministic local rule for the weights can cover at most one of eleven tested preparations when the impulse difference at 17 and 20 is unavailable in advance.
+
+**P3 HOLD · A common source in the initial state remains possible.**
+
+- [Study and reproduction package (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_autonomie_7_v0_1/index.html)
+- [Read the review (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_autonomie_7_v0_1/X6_Autonomie_7_Gutachten.html)
 
 ### What can we know before event 21?
 

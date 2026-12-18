@@ -121,6 +121,11 @@ def home(path, data, content, lang):
     dust_app = 'app/staubball/index.html?lang=' + lang
     dust_path = 'research/rax_cqg/dust_collapse/'
     inventory = dust.get('inventory')
+    weights = dust['autonomy7']
+    weights_base = dust_path + 'p3_autonomie_7_v0_1/'
+    weights_time = '<time datetime="2026-12-18">' + E(weights['date']) + '</time>'
+    weights_links = [(weights_base + 'index.html', weights['study']),
+                      (weights_base + 'X6_Autonomie_7_Gutachten.html', weights['report'])]
     autonomy = dust['autonomy6']
     autonomy_base = dust_path + 'p3_autonomie_6_v0_1/'
     autonomy_time = '<time datetime="2026-12-18">' + E(autonomy['date']) + '</time>'
@@ -184,8 +189,8 @@ def home(path, data, content, lang):
     eigenzeit = t['eigenzeit_results']
     stability = t['stability_lab']
     body = '<section class="hero hero-visual"><div class="hero-copy"><p class="eyebrow">OPEN RESEARCH · PUBLIC PREVIEW</p><h1>' + E(t['headline']) + '</h1>' + p(t['lead'])
-    body += ('<p class="hub-update"><strong>' + autonomy_time + '</strong> · '
-             + link(rel(path, autonomy_links[0][0]), autonomy['brief']) + '</p>')
+    body += ('<p class="hub-update"><strong>' + weights_time + '</strong> · '
+             + link(rel(path, weights_links[0][0]), weights['brief']) + '</p>')
     body += '<div class="actions">' + link(rel(path, PHOTONICS_NOTEBOOK), visual['launch'], **{'class': 'button photonics-launch'})
     body += link('#cst-dust-collapse', dust['jump'], **{'class': 'button secondary'})
     body += link(rel(path, 'app/causal-stability/index.html'), stability['launch'], **{'class': 'button stability-launch'}) + link(rel(path, dust_app), dust['launch'], **{'class': 'button dust-launch'}) + link(rel(path, gauge_app), gauge['launch'], **{'class': 'button gauge-launch'}) + link(rel(path, 'app/index.html'), t['launch_astrolabium'], **{'class': 'button'}) + link(rel(path, 'app/signal-lab.html'), t['launch'], **{'class': 'button secondary'}) + link(rel(path, 'app/proper-time.html'), t['launch_proper_time'], **{'class': 'button'}) + link(rel(path, 'modules/index.html'), t['browse'], **{'class': 'button secondary'}) + link(rel(path, 'wiki/' + lang + '/index.html'), 'X6 verständlich erklärt →' if lang == 'de' else 'X6 explained simply →', **{'class': 'button secondary'}) + link('#eigenzeit-results', eigenzeit['jump'], **{'class': 'button secondary'}) + '</div></div>'
@@ -223,7 +228,13 @@ def home(path, data, content, lang):
         + link(rel(path, dust_methods), dust['paper'], **{'class': 'feature-link' if inventory else 'button'})
         + link(dust_proof, dust['proof'], **{'class': 'feature-link'}) + '</div>'
         + '<p class="feature-status">' + E(dust['scope']) + '</p></div>'
-        + '<div><div class="dust-cases"><article class="dust-case" aria-labelledby="dust-autonomy-title">'
+        + '<div><div class="dust-cases"><article class="dust-case" aria-labelledby="dust-weights-title">'
+        + '<p>' + weights_time + '</p><h3 id="dust-weights-title">' + E(weights['title']) + '</h3>'
+        + p(weights['text']) + '<p><strong>' + E(weights['status']) + '</strong></p>'
+        + '<div class="feature-links">'
+        + ''.join(link(rel(path, target), label, **({'class': 'button'} if i == 0 else {}))
+                  for i, (target, label) in enumerate(weights_links))
+        + '</div></article><article class="dust-case" aria-labelledby="dust-autonomy-title">'
         + '<p>' + autonomy_time + '</p><h3 id="dust-autonomy-title">' + E(autonomy['title']) + '</h3>'
         + p(autonomy['text']) + '<p><strong>' + E(autonomy['status']) + '</strong></p>'
         + '<div class="feature-links">'
@@ -315,7 +326,7 @@ def home(path, data, content, lang):
     body += '<p>' + link(rel(path, 'docs/MODULE_REGISTRY.md'), t['register']) + ' · ' + link(rel(path, 'MODULE_REGISTRY.json'), 'JSON') + '</p>'
     body += p(t['window']) + '<p><time datetime="' + data['agent_window']['stop_local'] + '">19 October 2026, 00:00 Europe/Zurich</time> · <code>' + data['agent_window']['stop_utc'] + '</code></p></section>'
     md = '# ' + t['headline'] + '\n\n' + t['lead'] + '\n\n'
-    md += '**' + autonomy['date'] + '** · [' + autonomy['brief'] + '](' + canonical(autonomy_links[0][0]) + ')\n\n'
+    md += '**' + weights['date'] + '** · [' + weights['brief'] + '](' + canonical(weights_links[0][0]) + ')\n\n'
     md += '[' + visual['launch'] + '](' + canonical(PHOTONICS_NOTEBOOK) + ')\n\n'
     md += '[' + ('Wiki: X6 verständlich erklärt' if lang == 'de' else 'Wiki: X6 explained simply') + '](' + canonical('wiki/' + lang + '/index.html') + ')\n\n'
     md += '## Causal Stability Lab\n\n' + stability['text'] + '\n\n' + stability['scope'] + '\n\n[' + stability['launch'] + '](' + canonical('app/causal-stability/index.html') + ') · [' + stability['docs'] + '](' + REPO + '/blob/main/docs/research/cspp/causal-stability-lab/README.md)\n\n'
@@ -331,6 +342,9 @@ def home(path, data, content, lang):
            + '[' + gauge['report'] + '](' + BASE + gauge_report + ') · '
            + '[' + gauge['archive'] + '](' + BASE + gauge_archive + ')\n')
     md += ('\n## ' + dust['label'] + ' · ' + dust['title'] + '\n\n' + dust['text'] + '\n\n'
+           + '### ' + weights['title'] + '\n\n' + weights['date'] + '\n\n'
+           + weights['text'] + '\n\n**' + weights['status'] + '**\n\n'
+           + ''.join('- [' + label + '](' + BASE + target + ')\n' for target, label in weights_links) + '\n'
            + '### ' + autonomy['title'] + '\n\n' + autonomy['date'] + '\n\n'
            + autonomy['text'] + '\n\n**' + autonomy['status'] + '**\n\n'
            + ''.join('- [' + label + '](' + BASE + target + ')\n' for target, label in autonomy_links) + '\n'

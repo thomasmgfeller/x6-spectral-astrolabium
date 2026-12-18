@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**18. Dezember 2026** · [Staubball · Autonomie 6 vor Ereignis 21](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_autonomie_6_v0_1/)
+**18. Dezember 2026** · [Staubball · Autonomie 7 an den Ereignissen 16 und 19](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_autonomie_7_v0_1/)
 
 [Photonik-Laborbuch öffnen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,17 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 ## CST-DUST · Staubball · Wie lässt sich der Radius eines Staubballs aus Kausaldaten bestimmen?
 
 Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
+
+### Wie entstehen die Gewichte an 16 und 19?
+
+18. Dezember 2026
+
+Die Vorgängerdaten bestimmen die Zeiten. Für die Gewichte kann eine deterministische lokale Regel in der offenen Variante A höchstens eine von elf geprüften Präparationen abdecken. Dabei wird die Impulsdifferenz an 17 und 20 nicht vorab übermittelt.
+
+**P3 HOLD · Eine gemeinsame Anfangsquelle bleibt möglich.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_autonomie_7_v0_1/index.html)
+- [Gutachten lesen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_autonomie_7_v0_1/X6_Autonomie_7_Gutachten.html)
 
 ### Was wissen wir vor Ereignis 21?
 

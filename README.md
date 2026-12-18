@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## CST-DUST · Autonomy 7 · Can earlier events determine the weights at 16 and 19?
+
+**18 December 2026.** In open variant A, even a fixed preparation admits multiple weights when the initial reactions are free. In a separate test the impulses at 17 and 20 vary across eleven preparations. Unless their difference is supplied in advance, a deterministic rule using only the allowed predecessor data can cover at most one of the eleven. Both N25 and N26 admit solutions in every case. **P3 HOLD.**
+
+[Study and downloads (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_autonomie_7_v0_1/) · [Review (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_autonomie_7_v0_1/X6_Autonomie_7_Gutachten.html) · [Proof and reproducibility (DE)](research/rax_cqg/dust_collapse/p3_autonomie_7_v0_1/README.md)
+
 ## CST-DUST · Autonomy 6 · What can be known before event 21?
 
 **18 December 2026.** With the same preparation data, admissible N25 and N26 solutions differ in at least one of the weights at events 16 and 19 by more than 0.00001227. Within each order, two solutions can share all times and weights in the strict causal past of event 21 while differing in all three initial reactions. The physical preparation of the weights remains open. **P3 HOLD.**

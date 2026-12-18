@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Autonomie 7 · Die Gewichte an 16 und 19</title>
+<meta name="description" content="Eine deterministische Regel aus den Vorgängerdaten bei 16 und 19 kann in der offenen Variante A höchstens eine von elf geprüften Präparationen abdecken.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_autonomie_7_v0_1/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1{font:500 clamp(2.2rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font-size:1.45rem;line-height:1.22;margin:0 0 .55em}
+small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.9em}
+footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #bd7439;color:#623c11}
+table{width:100%;border-collapse:collapse;font-size:1rem}
+th,td{padding:.65rem .5rem;text-align:right;border-bottom:1px solid #d4dfdf}
+th{background:#eaf3ef;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left}
+.scroll{overflow-x:auto}.scroll:focus-visible{outline:2px solid #005a52}
+.small{font-size:.92em;color:#415c68}
+@media(max-width:510px){th,td{font-size:.9em;padding:.55rem .3rem}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div><small>X6 · CST-DUST &nbsp;/&nbsp; <time datetime="2026-12-18">18. Dezember 2026</time></small>
+<h1>Wie entstehen die Gewichte an 16 und 19?</h1>
+<p>Die Zeiten lassen sich aus den Vorgängerdaten berechnen. Für die Gewichte reichen diese Daten in der offenen Variante A nicht aus. Das gilt auch dann, wenn die Regel zwischen N25 und N26 frei wählen darf.</p>
+<nav aria-label="Gutachten und Daten"><a href="X6_Autonomie_7_Gutachten.html">Gutachten lesen</a><a href="X6_Autonomie_7_Pruefpaket.zip" download>Prüfpaket · ZIP · 1,07 MB</a></nav>
+</div></header>
+<main>
+<section><h2>Autonomie 7 · Die Grenzen lokaler Auswahl</h2>
+<p><a href="../p3_autonomie_6_v0_1/index.html">Autonomie 6</a> zeigte, wie sich die beiden Fortsetzungen vor Ereignis 21 anhand früherer Gewichte unterscheiden lassen. Wir haben geprüft, ob diese Gewichte selbst rechtzeitig aus den Vorgängerdaten folgen.</p>
+<p>Bei gleicher vollständiger Präparation und frei bleibenden Anfangsreaktionen lassen sich beide Gewichte unabhängig verändern. Anschliessend haben wir elf verschiedene Präparationen verglichen. Die Impulse an 17 und 20 unterscheiden sich, ihre Differenz wird den Ereignissen 16 und 19 aber nicht vorab mitgeteilt.</p>
+<h2>Warum scheitert eine gemeinsame Regel?</h2>
+<p><strong>Bei 16</strong> stimmen die Daten der Vorgänger 0, 1, 2 und 15 überein. In einem der beiden äusseren Fälle muss das Gewicht kleiner als 0,045879 sein, im anderen grösser als 0,059621.</p>
+<p><strong>Bei 19</strong> darf die Regel zusätzlich das tatsächliche Gewicht an 16 verwenden. Wir halten es für neun Präparationen exakt bei 0,048. Für die beiden Ordnungen ergeben sich 18 voneinander getrennte Intervalle. Das Gutachten zeigt alle Intervalle mit ihren Grenzen.</p>
+<p>Für jede gemeinsame Wahl des ersten Gewichts kann eine deterministische Regel aus den zugelassenen Daten höchstens eine der elf Präparationen abdecken. Ein zusätzliches Register als einzige neue Quelle müsste mindestens elf Zustände unterscheiden.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Eine gemeinsame Quelle, die die Impulsdifferenz schon am Anfang bereitstellt, bleibt möglich. Die Untersuchung belegt keine physikalische Rückwirkung aus der Zukunft.</p></section>
+<section><h2>Die Rechnung prüfen</h2>
+<p>Das Archiv enthält das Gutachten, die Daten, die mathematischen Nachweise und zwei interne Kontrollwege für die 22 Lösungen. Eine externe Replikation steht aus. Im entpackten Ordner X6_Autonomie_7 genügt Python 3.12 mit der Standardbibliothek.</p>
+<p><code>python3 -IBS verify.py</code></p>
+<p><a href="pruefung/README.md">Anleitung</a> · <a href="pruefung/Nachweis.md">Nachweis</a> · <a href="pruefung/Nachweis_Gewichte.md">Festes Anfangstripel</a> · <a href="pruefung/Grenzen.csv">Intervallgrenzen</a> · <a href="pruefung/verify.py">Prüfcode</a> · <a href="SHA256SUMS">Prüfsummen</a></p>
+<p>SHA-256 des ZIP-Archivs<br><code>de367444dafedece54f220f36855201f91d3da81c71ed98c1097424971d13616</code></p></section>
+</main>
+<footer><a href="../../../../de/index.html#cst-dust-collapse">Zurück zum Staubball</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/p3_autonomie_7_v0_1">Studienordner auf GitHub</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse">Staubkollaps auf GitHub</a></footer>
+</body></html>
