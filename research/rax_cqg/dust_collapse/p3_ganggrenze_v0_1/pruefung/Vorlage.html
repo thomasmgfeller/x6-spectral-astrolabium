@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Ganggrenze und unterscheidbare Feldzeiten</title>
+<style>
+:root{--ink:#132f3a;--sea:#006b62;--rule:#c8d6d4;--dim:#49626b;--red:#a8391b;--light:#edfaf5;--amber:#ffb353}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#f4f6f3;font:17px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap,main,footer{width:min(100%,970px);margin:auto;padding:0 clamp(16px,4.5vw,50px)}
+header{background:#102f3c;color:white;border-top:5px solid #52d4ba}header .wrap{padding-top:30px;padding-bottom:29px}.tag,.over{font-size:.78rem;font-weight:750;letter-spacing:.105em;text-transform:uppercase;color:var(--sea)}
+.tag{color:#8ee3cd;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem}
+h1,h2,h3,p{margin:0 0 .78rem}h1,h2{font:500 clamp(1.9rem,4.5vw,2.65rem)/1.13 Georgia,serif;letter-spacing:-.018em}h1{font-size:clamp(2.4rem,6.3vw,4rem);margin:.36em 0 .29em}header p{font-size:clamp(1.03rem,2.5vw,1.24rem);color:#deebe9;max-width:720px}
+h3{line-height:1.23;font-size:1.15em}header strong{color:#a6f5dc}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #54717c;margin:24px 0 6px;padding-top:18px;gap:12px}.stats b{display:block;color:#f9e7bd;font:500 clamp(1.52rem,4.6vw,2.4rem)/1.2 Georgia,serif}.stats span{font-size:.91rem;color:#d3e4e5}
+nav{display:flex;flex-wrap:wrap;gap:8px 19px;padding:15px 0 10px}a{color:var(--sea);text-underline-offset:4px}nav a{font-weight:650;font-size:.94rem}
+section{padding:28px 0;border-top:1px solid var(--rule)}.over{margin:0 0 9px}.muted,figcaption,footer{font-size:.93rem;color:var(--dim)}
+.plate{border:1px solid var(--rule);background:white;border-radius:14px;padding:clamp(13px,3.3vw,26px);margin:18px 0 8px}
+figure{margin:12px 0}table{width:100%;border-collapse:collapse;font-size:.97rem}td,th{text-align:right;padding:10px 8px;border-bottom:1px solid #dae2df}th{font-weight:650;color:#27434e}td:first-child,th:first-child{text-align:left}
+.hit{background:#e1f5ee;color:#005c52;font-weight:700}.wide{overflow:auto}select,button{font:inherit;font-size:.93rem;color:var(--ink);border:1px solid #97adae;background:#fff;min-height:44px;padding:8px;border-radius:7px}select{display:block;width:100%;max-width:100%}button{cursor:pointer;font-weight:650;color:var(--sea);background:#f4faf7}
+button:hover{background:#dbf4ed}:focus-visible{outline:3px solid #017eac;outline-offset:3px}
+label{font-size:.91rem;font-weight:650;display:block;min-width:0}label select{font-size:1rem;margin-top:5px;font-weight:500}.opts{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}.quick{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0}
+svg{display:block;width:100%;overflow:visible}.key{display:flex;gap:7px 20px;align-items:center;flex-wrap:wrap;font-size:.9rem}.key span:before{content:'';display:inline-block;vertical-align:middle;height:3px;width:21px;background:var(--sea);margin-right:6px}.key span:nth-child(2):before{background:#52689b}.key span:nth-child(3):before{background:var(--red)}.key span:nth-child(4):before{background:#967123}
+input[type=range]{width:100%;accent-color:var(--sea);height:34px;margin:4px 0;cursor:pointer}.limits{display:flex;justify-content:space-between}
+.output,.note,.caution{background:var(--light);padding:13px 16px;border-left:4px solid var(--sea);margin:12px 0 0}
+.caution{background:#fff1dd;border-left-color:#bc6c16;color:#6a3806}.output p:last-child,.note p:last-child{margin:0}
+.overrun{color:var(--red);font-weight:650}.in{color:var(--sea);font-weight:650}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.step{font-size:1.03rem}.pair{display:flex;flex-wrap:wrap;gap:9px;justify-content:space-between;margin-bottom:10px}.pair strong{color:var(--sea)}.pair>span{font-weight:650}
+.light{background:#e7eeed;border-radius:8px;height:17px;overflow:hidden}.light i{display:block;background:#608191;height:100%}details{border-bottom:1px solid var(--rule);padding:4px 0}summary{cursor:pointer;font-weight:660;padding:13px 0;color:#154c51;line-height:1.35}details p{margin-bottom:1em}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e5edeb;padding:15px;border-radius:7px;font:.94rem/1.65 ui-monospace,monospace}
+footer{padding-bottom:32px}footer p{margin-top:10px}code{overflow-wrap:anywhere}strong{font-weight:700}.eq{font:normal 1.35rem/1.55 Georgia,serif;background:#163944;color:#fff;padding:14px 17px;border-radius:9px;margin:16px 0}
+@media(max-width:640px){.opts,.grid2{grid-template-columns:1fr}.grid2{gap:12px}.stats span{font-size:.82rem}body{font-size:16px}.plate{border-radius:10px}td,th{font-size:.86rem;padding:8px 4px}#detail td,#entscheidung td{font-size:clamp(.74rem,3.1vw,.86rem)}#detail table,#entscheidung table{table-layout:fixed}#detail td:first-child,#detail th:first-child,#entscheidung th:first-child{width:26%}#detail td:last-child,#detail th:last-child,#entscheidung th:last-child{width:28%}header .wrap{padding-top:20px}button{font-size:.83rem}section{padding:22px 0}.stats{gap:9px}.key{font-size:.8rem}.tag{font-size:.72rem}.stats b{font-size:clamp(1.17rem,5.3vw,1.68rem)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:white;font-size:10.5pt}header{background:white}header,header p,header strong,.tag,.stats span,.stats b{color:var(--ink)}.stats b{font-size:20pt}h1{font-size:30pt}nav,.quick,input{display:none}.plate,figure,table,.output{break-inside:avoid}.eq{background:#fff;color:var(--ink);border:1px solid #999}details{display:block}summary{break-after:avoid}}
+.hero{padding:18px 0 0}.kpi{font:500 clamp(1.6rem,4vw,2.15rem)/1.2 Georgia,serif;margin:.4em 0}
+.em{color:var(--sea);font-weight:680}.muted{font-size:.9rem}
+.stack{display:flex;border-radius:4px;overflow:hidden;min-width:70px;height:15px;background:#ecf0f0}
+.stack i{height:100%}.closed{background:#037566}.open{background:#efa340}.fail{background:#ab3c20}.stop{background:#8da0a8}
+.legend{display:flex;gap:7px 15px;flex-wrap:wrap;font-size:.83rem}.legend span:before{display:inline-block;content:"";height:.68em;width:.68em;background:var(--c);margin-right:5px;border-radius:2px}
+#counts td,#counts th{padding:9px 5px;font-size:.9rem}#counts th:first-child{width:29%}#counts td:nth-child(2){width:34%}#counts th:not(:first-child){text-align:center}#counts td:not(:first-child){text-align:center}
+#counts td:nth-child(3){color:#00584f;font-weight:700}#counts th:nth-child(2){text-align:left}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#signals td,#signals th{font-size:.93rem;padding:7px 5px}#signals th{white-space:nowrap}
+.strong{font-size:1.08rem;line-height:1.45;font-weight:650}
+@media(max-width:520px){#counts td,#counts th{font-size:.77rem;padding:8px 3px}#counts td:nth-child(2),#counts th:nth-child(2){display:none}#counts th:first-child{width:auto}#signals td,#signals th{font-size:.78rem} .stats b{font-size:1.32rem}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="tag"><span>X6 · CST-DUST</span><span>18. Dezember 2026</span></div>
+<h1>Was verrät die Uhr nach der Eichung?</h1>
+<p>Die korrigierte Radmessung hält die geforderten ±2 % bis X₄₈ ein. Doch wer einfach den ersten Zeitabstand wiederholt, liegt ab X₁ <strong>bei jedem Vergleich näher am Ziel</strong>.</p>
+<div class="stats"><div><b>63 Fälle</b><span>51 bekannte und zwölf neue</span></div><div><b>3 024</b><span>Vergleiche von X₁ bis X₄₈</span></div><div><b>72 Paare</b><span>Verschiedene Zeiten, gleiche Anzeigen</span></div></div></div></header>
+<main>
+<nav aria-label="Abschnitte"><a href="#nutzen">Gegenprobe</a><a href="#reichweite">Reichweite</a><a href="#paar">Paarversuch</a><a href="#nachweis">Herleitung</a></nav>
+<section id="nutzen"><div class="over">01 &nbsp;·&nbsp; Der Nutzen der Anzeige</div>
+<h2>Der erste Kontakt ist die Ausnahme</h2>
+<p>Die Uhr wird am Abstand zwischen Kontakt 8 und 9 geeicht. Am nächsten Kontakt 10 ist die korrigierte Radmessung in allen 63 Fällen genauer. Dann beginnen die Kontakte X₁ bis X₄₈. Dort liegen die tatsächlichen Zeitabstände so nahe am Eichwert, dass die unveränderte Wiederholung jedes Mal besser abschneidet.</p>
+<div class="plate"><div class="over">Grösster absoluter Fehler · alle 63 Fälle</div>
+<div class="wide"><table><thead><tr><th>Schätzung</th><th>Ab 10</th><th>Ab X₁</th></tr></thead><tbody>
+<tr><td>Rad ohne Korrektur</td><td>2,175 %</td><td>2,175 %</td></tr>
+<tr><td>Rad korrigiert</td><td>1,725 %</td><td>1,725 %</td></tr>
+<tr class="hit"><td>Eichwert wiederholt</td><td>0,685 %</td><td>0,215 %</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin:12px 0 0">Obere Grenzen bis einschliesslich X₄₈, auf drei Dezimalstellen aufgerundet. Die Korrektur rechnet aus den Radimpulsen den Energieaustausch mit dem Messgerät heraus.</p></div>
+<p class="note"><strong>Folgerung für P3</strong><br>Ein Test mit ±2 % allein kann hier keinen Nutzen laufender Messungen belegen. Selbst die Vergleichsregel ohne neue Signale besteht ihn. Diese Regel könnte für sich genommen keinen Kontakt erkennen.</p>
+</section>
+<section id="reichweite"><div class="over">02 &nbsp;·&nbsp; Alle 63 Verläufe</div>
+<h2>Was begrenzt die Reichweite?</h2>
+<p>Der feste Winkelabgriff würde die Zeiger bei 58 Fällen an X₄₁ und bei fünf an X₄₂ umkehren. Die Regel schützt die Zeiger bis X₄₈. Dafür wird die Anzeige unsicherer. Ab X₃₃ sind die ersten fünf Fälle offen.</p>
+<div class="plate">
+<div class="line"><label for="horizon">Verläufe ab 10 bis zum gewählten Kontakt</label><strong id="until">X42</strong></div>
+<input id="horizon" type="range" min="0" max="48" value="42" step="1">
+<div class="quick"><button type="button" id="early">X₃₃</button><button type="button" id="fixed">X₄₀</button><button type="button" id="goal">X₄₂</button><button type="button" id="end">X₄₈</button></div>
+<div class="legend"><span style="--c:#037566">Bestanden</span><span style="--c:#efa340">Offen</span><span style="--c:#ab3c20">Ausserhalb</span><span style="--c:#8da0a8">Sperre</span></div>
+<div class="wide" aria-live="polite"><table id="counts"><thead><tr><th>Verfahren</th><th>Anteile</th><th>Gut</th><th>Offen</th><th>Ausserh.</th><th>Stopp</th></tr></thead><tbody id="stats"></tbody></table></div>
+<p class="muted">„Gut“ verlangt, dass jeder Kontakt bestanden ist. „Offen“ bedeutet, dass die Fehlergrenze geschnitten wird. Ein sicherer Verstoss hat Vorrang vor „offen“, die mechanische Sperre vor beiden. Die letzte Zeile verwendet interne Modellzeiten zur Diagnose.</p><div id="finding" class="output" aria-live="polite"></div>
+<label style="margin-top:17px">Einzelfall am gewählten Kontakt<select id="einzeln">@@EINZEL@@</select></label>
+<div class="wide"><table><thead><tr><th>Verfahren</th><th>Fehler in Prozent</th></tr></thead><tbody id="vergleich"></tbody></table></div>
+<p class="muted">Die Fehlerintervalle dieser Tabelle gelten nur für den gewählten Kontakt. Die drei Werte mit Trennstrichen sind κ, H/κ und U₇. W2053 kennzeichnet die zwölf zusätzlichen Präparationen.</p>
+</div>
+<p>Ab 10 benötigt die Radvariante keine Winkelabgriffe mehr. Sie verwendet sieben Impulse pro Kontakt und den einmal ermittelten Rücklauf der Feder. Dessen konstante Dauer ist eine Annahme des freien Modells.</p>
+</section>
+<section id="paar">
+<div class="over">03 &nbsp;·&nbsp; Gleiche Vergangenheit, andere Last</div>
+<h2>Welche Zeitunterschiede bleiben unsichtbar?</h2>
+<p>Für jeden Fall werden zwei identische Vorgeschichten am gewählten Kontakt unterschiedlich fortgesetzt. Die letzte Last ist einmal −10⁻⁶ und einmal +10⁻⁶. Die Feldzeiten sind nachweislich verschieden. Kann man das an den sieben Radimpulsen erkennen?</p>
+<div class="plate">
+<div class="opts">
+<label>Präparation<select id="fall">@@CASES@@</select></label>
+<label>Letzter Kontakt<select id="pos"><option value="0">X₁</option><option value="1" selected>X₂₄</option><option value="2">X₄₈</option></select></label>
+</div>
+<div class="quick"><button type="button" id="example">Beispiel P · X₂₄</button><button type="button" id="zoom">100-mal feiner</button></div>
+<div id="spans" class="output" aria-live="polite"></div>
+<div class="line" style="margin-top:22px"><label for="precision">Raster der Radimpulse</label><strong id="unit">10⁻¹¹</strong></div>
+<input id="precision" type="range" min="11" max="16" step="1" value="11">
+<div class="limits muted"><span>10⁻¹¹ · bisher</span><span>10⁻¹⁶ · fein</span></div>
+<div id="result" class="strong" aria-live="polite"></div>
+<div class="wide"><table id="signals"><thead><tr><th>Impuls</th><th>Last −</th><th>Last +</th><th>Abstand</th></tr></thead><tbody id="sig"></tbody></table></div>
+<p class="muted">Alle Zahlen in Rasterschritten. Bei einer Leseunsicherheit von ±1 Schritt sind die Bereiche ab drei Schritten Abstand getrennt. Der letzte Kontakt entscheidet, weil die Vorgeschichte gleich ist.</p>
+<div id="scope" class="note" aria-live="polite"></div>
+</div>
+<p>Im bisherigen Raster stimmen 72 vollständige Anzeigefolgen paarweise exakt überein. Bei den übrigen 117 Paaren überlappen die Lesebereiche. Ein zehnmal feineres Raster trennt 165 Paare, ein hundertmal feineres alle 189. Das betrifft die vorgegebenen Alternativen im Modell. Ob ein reales Gerät so genau messen kann, bleibt offen.</p>
+<noscript>Für die Auswahl einzelner Fälle bitte JavaScript aktivieren. Die Herleitung enthält auch ein vollständig ausgerechnetes Beispiel.</noscript>
+</section>
+<section id="nachweis"><div class="over">04 &nbsp;·&nbsp; Methoden und Grenzen</div><h2>Wie der Befund geprüft wurde</h2>
+<p>Die Rechnungen umfassen 189 Messfolgen und 8 762 Vergleichskontakte. Ein separater Leser reproduzierte die Anzeigen ohne Kenntnis der späteren Feldzeiten. Der zusätzliche Paarversuch vergleicht 189 Paare mit jeweils gemeinsamer Vorgeschichte.</p>
+<p class="caution"><strong>P3 bleibt offen.</strong> Die identischen Anzeigen widerlegen eine exakte Rekonstruktion aus diesen Signalen bis zum Prüfkontakt. Der nachgewiesene Unterschied ist viel kleiner als 2 %.</p>
+@@METHOD@@</section>
+</main>
+<footer><p>X6 Spectral Astrolabium · Ganggrenze und unterscheidbare Feldzeiten</p><p>Aufbauend auf der <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/566">Winkelregel aus #566</a>. Die Ansicht funktioniert offline. Das zugehörige Prüfarchiv enthält die Rechenprogramme, Eingangsdaten und Prüfsummen.</p></footer>
+<script>
+'use strict';
+const data=@@VALUES@@, table=@@TABLE@@, grid=@@GRID@@;
+const el=k=>document.getElementById(k), p0=el('fall').value;
+const methods=['Winkel geregelt','Winkel fest','Rad ohne Korrektur','Rad korrigiert','Eichwert wiederholt','Regel intern'];
+const classes=['closed','open','fail','stop'];
+function fmt(x,upper){
+ let value=(upper?Math.ceil(x/10):Math.floor(x/10))/10000;
+ return value.toFixed(4).replace('.',',').replace('-','−');
+}
+function horizon(){
+ let i=+el('horizon').value, label=i?'X'+i:'10';
+ el('until').textContent=label;el('horizon').setAttribute('aria-valuetext',label);
+ el('stats').innerHTML=methods.map((label,k)=>{
+  const a=table[k][i];
+  return '<tr><td>'+label+'</td><td><div class="stack" aria-hidden="true">'+a.map((x,h)=>'<i class="'+classes[h]+'" style="width:'+x*100/63+'%"></i>').join('')+'</div></td>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+ }).join('');
+ const trial=data[+el('einzeln').value][0];
+ el('vergleich').innerHTML=methods.map((method,k)=>{
+  const x=trial[k][i];
+  return '<tr><td>'+method+'</td><td>'+(x?fmt(x[0],false)+' bis '+fmt(x[1],true):'mechanisch gesperrt')+'</td></tr>';
+ }).join('');
+ el('finding').textContent='Bis '+label+' sind mit der Winkelregel '+table[0][i][0]+' von 63 Verläufen bestätigt. Bei direkter Kenntnis der mechanischen Dauer sind es '+table[5][i][0]+'.';
+}
+function pair(){
+ const entry=data[+el('fall').value][1][+el('pos').value];
+ const idx=+el('precision').value-11;
+ const a=entry[2][0][idx],b=entry[2][1][idx];
+ const delta=a.map((x,i)=>Math.abs(x-b[i])), n=Math.max(...delta);
+ const times=entry.slice(0,2).map(x=>(Number(x)/1e12).toFixed(11).replace('.',','));
+ el('spans').innerHTML='Feldspanne bei Last − &nbsp;<strong>'+times[0]+'</strong><br>Feldspanne bei Last + &nbsp;<strong>'+times[1]+'</strong>';
+ el('unit').textContent='10⁻¹'+'¹²³⁴⁵⁶'[idx];
+ el('precision').setAttribute('aria-valuetext','10 hoch minus '+(idx+11));
+ el('sig').innerHTML=a.map((x,i)=>'<tr'+(delta[i]>2?' class="hit"':'')+'><td>'+(i+1)+'</td><td>'+x+'</td><td>'+b[i]+'</td><td>'+delta[i]+'</td></tr>').join('');
+ el('result').textContent=n===0?'Die sieben Messwerte stimmen exakt überein.':n<3?'Verschiedene Messwerte, überlappende Lesebereiche.':'Getrennte Lesebereiche in '+delta.filter(x=>x>2).length+' von sieben Kanälen.';
+ el('scope').innerHTML='<strong>Alle 189 Paare bei diesem Raster</strong><br>'+grid[idx][1]+' sicher getrennt · '+(189-grid[idx][1])+' mit Überlappung, davon '+grid[idx][0]+' mit exakt gleichen Messwerten.';
+}
+for(const [id,value] of [['early',33],['fixed',40],['goal',42],['end',48]])el(id).onclick=()=>{el('horizon').value=value;horizon()};
+for(const k of ['horizon','einzeln'])el(k).addEventListener('input',horizon);
+for(const k of ['precision','pos','fall'])el(k).addEventListener('input',pair);
+el('zoom').onclick=()=>{el('precision').value=13;pair()};
+el('example').onclick=()=>{el('fall').value=p0;el('pos').value=1;el('precision').value=11;pair()};
+horizon();pair();
+</script></body></html>

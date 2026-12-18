@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Ganggrenze und unterscheidbare Feldzeiten</title>
+<meta name="description" content="X6 vergleicht Modelluhren mit der Wiederholung des Eichabstands. 63 Fälle, 189 Paare, interaktiver Bericht und reproduzierbare Daten.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1{font:500 clamp(2.2rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font-size:1.45rem;line-height:1.22;margin:0 0 .55em}
+small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.9em}
+footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #bd7439;color:#623c11}
+table{width:100%;border-collapse:collapse;font-size:1rem}
+th,td{padding:.65rem .5rem;text-align:right;border-bottom:1px solid #d4dfdf}
+th{background:#eaf3ef;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left}
+.scroll{overflow-x:auto}.scroll:focus-visible{outline:2px solid #005a52}
+.small{font-size:.92em;color:#415c68}
+@media(max-width:510px){th,td{font-size:.9em;padding:.55rem .3rem}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div><small>X6 · CST-DUST &nbsp;/&nbsp; 18. DEZEMBER 2026</small>
+<h1>Was verrät die Uhr nach der Eichung?</h1>
+<p>Die korrigierte Radmessung hält die Toleranz von ±2 % in allen 63 Fällen bis X₄₈ ein. Doch ab X₁ liefert die blosse Wiederholung des Eichabstands bei allen 3 024 Vergleichen den kleineren Fehler.</p>
+<nav aria-label="Bericht und Daten"><a href="X6_Ganggrenze.html">Fälle und Messwerte vergleichen</a><a href="X6_Ganggrenze_Pruefpaket.zip" download>Prüfpaket · ZIP · 9,77 MB</a></nav>
+</div></header>
+<main>
+<section><h2>Die Gegenprobe mit dem Eichabstand</h2>
+<p>Zur <a href="../p3_winkelregel_v0_1/index.html">Vorstudie mit 51 Präparationen</a> kommen zwölf neue Fälle. Die Modelluhr wird bei Kontakt 9 einmal geeicht. Am ersten Prüfkontakt 10 ist die korrigierte Radmessung in allen Fällen genauer. Ab X₁ kehrt sich das Ergebnis um.</p>
+<p>Die Radmessung bleibt nach der Korrektur bis X₄₈ unter 1,725 % absolutem Fehler. Wer bei jedem Kontakt nur den Eichwert wiederholt, bleibt unter 0,685 %. Die Vergleichsregel kann selbst keinen Kontakt erkennen. Sie zeigt, dass die bisherige Fehlertoleranz allein den Nutzen der laufenden Messungen nicht belegt.</p>
+<p>Bei festem Winkelabgriff würde der Kontakt an X₄₁ oder X₄₂ die Zeiger umkehren. Die geregelten Zeiger laufen bis X₄₈ weiter. Am Ziel X₄₂ sind sechs Zeitfolgen vollständig bestätigt. Die übrigen 57 bleiben offen.</p></section>
+<section><h2>Welche Zeitunterschiede bleiben unsichtbar?</h2>
+<p>An drei Kontakten erhält jede Präparation zwei Fortsetzungen. Nur die letzte Last unterscheidet sich. Die Feldspannen sind immer verschieden. Beim bisherigen Raster stimmen die sichtbaren Anzeigen in 72 von 189 Paaren exakt überein.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Auflösung und unterscheidbare Lastpaare">
+<table><thead><tr><th scope="col">Messraster</th><th scope="col">Identische Anzeigen</th><th scope="col">Sicher getrennte Paare</th></tr></thead><tbody>
+<tr><td>10⁻¹¹</td><td>72</td><td>0/189</td></tr>
+<tr><td>10⁻¹²</td><td>0</td><td>165/189</td></tr>
+<tr><td>10⁻¹³</td><td>0</td><td>189/189</td></tr>
+</tbody></table></div>
+<p class="small">Die letzte Spalte verlangt disjunkte Lesebereiche bei ±1 Schritt. Das feinere Raster wurde nachträglich an denselben Modellimpulsen geprüft.</p>
+<p class="note"><strong>P3 bleibt offen.</strong> Die Trennung der gewählten Lastpaare belegt keine allgemeine Zeitrekonstruktion. Eine unabhängige physikalische Messung der Eigenzeit des Staubballs steht aus.</p></section>
+<section><h2>Die Rechnung wiederholen</h2>
+<p>Das Archiv enthält 189 Dateien. Im entpackten Ordner X6_Ganggrenze prüft dieser Befehl mit CPython 3.12 die Verläufe, die Ablesung ohne spätere Feldziele, die Paarprobe und den Bericht.</p>
+<p><code>python3 -I -B -S verify.py</code></p>
+<p><a href="pruefung/README.md">Anleitung</a> · <a href="pruefung/Nachweis.md">Herleitung</a> · <a href="pruefung/Plan.json">Versuchsplan</a> · <a href="pruefung/Paarplan.json">Paarprobe</a> · <a href="pruefung/Aufloesung.json">Auflösung</a> · <a href="pruefung/daten/Bilanz.json">Bilanz</a> · <a href="SHA256SUMS">Prüfsummen</a></p>
+<p>SHA-256 des vollständigen Archivs<br><code>1354b7fbc1ecafb68332a9427daae4083aa1378c5cfd1523f8c1923d3783986c</code></p></section>
+</main>
+<footer><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/p3_ganggrenze_v0_1">Studienordner auf GitHub</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse">Staubkollaps auf GitHub</a></footer>
+</body></html>
