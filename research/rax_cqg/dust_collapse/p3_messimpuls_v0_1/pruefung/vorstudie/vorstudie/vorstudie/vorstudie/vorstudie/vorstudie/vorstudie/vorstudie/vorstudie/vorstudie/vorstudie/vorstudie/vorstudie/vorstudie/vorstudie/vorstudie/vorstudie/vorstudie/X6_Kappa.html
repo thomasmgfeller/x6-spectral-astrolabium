@@ -1,0 +1,482 @@
+<!doctype html><html lang="de-CH"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X6 · Eichung der Materialsteifigkeit κ vor Ereignis 8</title>
+<style>
+
+:root{color-scheme:light;--teal:#00665d;--warm:#934619;--ink:#112e41;--muted:#446273;--bd:#d5dedc;--cream:#f6f7f3;--blue:#21558a}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--cream);font:17px/1.57 system-ui,-apple-system,sans-serif}
+main,header>div,footer{width:min(95%,960px);margin:0 auto}header{background:#102e40;color:#fff;padding:22px 0 38px}header>div{padding:0 22px}
+.mast,.plotcap,.axis,.flex{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mast{font-size:13px;letter-spacing:.08em;color:#c4e9de;font-weight:650;border-bottom:1px solid #ffffff40;padding-bottom:18px}
+.hold{border:1px solid #c59164;padding:4px 10px;border-radius:3px;color:#ffd8a8;white-space:nowrap}
+h1,h2,h3,p{margin:0 0 .68em}h1,h2,h3{line-height:1.17;letter-spacing:-.028em}
+h1{margin:28px 0 14px;font:normal clamp(37px,6.4vw,63px)/1.04 Georgia,serif;letter-spacing:-.034em}
+.lead{font-size:clamp(17px,2.5vw,21px);line-height:1.47;max-width:780px;color:#e4f0f3}
+.meta{font-size:14px;color:#b6d6de;margin-top:23px}
+article{padding:26px 28px;margin:20px 0;background:white;border-radius:10px;border:1px solid var(--bd)}
+h2{font-size:clamp(24px,3.5vw,31px)}h3{font-size:21px;margin-top:.5em}p{max-width:83ch}
+.cap{color:var(--teal);font-size:13px;font-weight:750;letter-spacing:.115em;text-transform:uppercase;margin-bottom:10px}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0;gap:13px}
+.badges>div{padding:12px 15px 15px;background:#ecf5f2;border-top:3px solid var(--teal);font-size:15px;line-height:1.38}
+.badges b{display:block;font-size:32px;letter-spacing:-.04em}
+.notice{padding:15px 17px;background:#f9f3e8;border-left:4px solid #be7a39;color:#583a17}
+.small,footer{font-size:15px;color:var(--muted)}
+.pick{padding:5px;display:inline-flex;background:#e9eeef;border-radius:8px}
+button{appearance:none;background:none;color:var(--ink);font:700 16px system-ui;cursor:pointer;padding:12px 22px;border:0;border-radius:5px;min-height:44px}
+button[aria-pressed=true]{color:white;background:var(--ink)}button:focus-visible,summary:focus-visible{outline:3px solid #c77823}
+.pane{margin-top:18px}.axis{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;position:relative;padding-top:7px}.axis span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.plot{margin:4px 0 13px;padding:7px 0 0;border-top:1px solid #dbe3e5;font-size:15px}
+.plotcap{font-weight:600;align-items:baseline}.plotcap b{color:var(--bar);white-space:nowrap}
+.neg{--bar:var(--blue)}.pos{--bar:var(--teal)}.both{--bar:var(--warm)}
+.track{height:25px;position:relative;margin:6px 0;background:repeating-linear-gradient(90deg,#dae3e2 0 1px,transparent 1px 10%),#f1f5f4}
+.track::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:2px solid #0c293a}
+.track span{position:absolute;top:6px;height:13px;border-radius:2px;background:var(--bar)}
+.extent{font-variant-numeric:tabular-nums;text-align:center;font-size:14px}
+.rule{border-top:1px solid var(--bd);padding-top:23px;margin-top:25px}
+details{margin:14px 0 0;border-top:1px solid var(--bd);overflow-wrap:anywhere}
+summary{font-weight:650;color:var(--teal);padding:14px 0;cursor:pointer}
+details p,details li{font-size:16px}details h3{margin-top:1.3em}
+pre,.formula{font-family:ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;font-size:15px;background:#f0f5f5;padding:14px;border-radius:5px}
+.wide{max-width:100%;overflow:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{border-bottom:1px solid var(--bd);padding:10px;text-align:left;vertical-align:top}th{background:#ecf2f1}.archive td{white-space:nowrap}
+footer{padding:12px 20px 45px}a{color:var(--teal)}sup{line-height:0}
+@media(max-width:610px){body{font-size:16px}header{padding:15px 0 25px}header>div{padding:0 9px}.mast{font-size:11px}.meta{font-size:12px}article{padding:20px 15px;margin:12px 0}.badges{gap:5px}.badges>div{padding:7px;font-size:13px;overflow-wrap:anywhere}.badges b{font-size:26px}.plotcap{font-size:14px}.flex{flex-wrap:wrap}th,td{padding:8px 5px;font-size:14px}button{padding:10px 19px}}
+@media print{body{background:white;color:#111;font-size:11pt}article{break-inside:auto;border:0;padding:0}header{color:#142f40;background:#fff;padding:0}.mast,.hold,.lead,.meta{color:#142f40}button,.pick{display:none}.pane[hidden]{display:block!important}.pane{break-before:page}.plot,.badges,table{break-inside:avoid}.track,.track span{print-color-adjust:exact}h2,h3,.cap{break-after:avoid}}
+
+[hidden]{display:none!important}header{border-top:5px solid #7bdcc5}.meta a{color:#c4e9de}
+.lead b{color:#a8eedc}.wide table{min-width:490px}main{padding-top:1px}
+summary{line-height:1.4}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}
+.grid>div{border-top:3px solid var(--teal);padding:14px 10px 0}.grid>div+div{border-color:#b57737}
+.grid h3{margin-top:0}.flow{padding:0;list-style:none;counter-reset:step}
+.flow li{padding:1px 0 18px 48px;position:relative}.flow li:before{content:counter(step);counter-increment:step;position:absolute;top:0;left:0;width:33px;height:33px;background:#143a4a;color:white;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.box{background:#f1f6f6;border-radius:8px;padding:18px;margin:18px 0}
+select{font:inherit;color:var(--ink);background:#fff;border:1px solid #81999d;border-radius:6px;min-height:48px;padding:7px 12px;width:100%;display:block;cursor:pointer}
+select:focus-visible{outline:3px solid #d58222}
+#profile{font-variant-numeric:tabular-nums}.bar{background:#d8e4e4;height:17px;border-radius:3px;overflow:hidden;margin:6px 0 15px}
+.bar div{height:100%;background:var(--teal)}#which{background:var(--blue)}
+#width{color:var(--ink);font-weight:750;white-space:nowrap}.plotcap span+span{white-space:nowrap}
+.archive th{white-space:nowrap}.archive td{font-size:14px}.grid p{font-size:16px}.strong{font-size:18px}
+.panel{padding:13px 17px;background:#eaf5f2;border-left:4px solid var(--teal)}
+.formula{overflow-wrap:anywhere}.figure{font-style:normal;color:var(--teal);font-weight:750}
+@media(max-width:630px){.grid{grid-template-columns:1fr;gap:12px}.box{padding:14px 11px}.bar{height:14px}.flow li{padding-left:42px}.plotcap{align-items:flex-start}.mast{flex-wrap:wrap}select{font-size:16px}}
+@media print{.box{break-inside:avoid}.bar,.bar div{print-color-adjust:exact}#profile{display:none}header a,.lead b,.meta a{color:var(--ink)}}
+</style></head>
+<body><header><div>
+<div class="mast"><span>X6 &nbsp; / &nbsp; CST-DUST &nbsp; / &nbsp; STAUBBALL</span><span class="hold">P3 · HOLD</span></div>
+<h1>Lässt sich κ vor<br>Ereignis 8 eichen?</h1>
+<p class="lead"><b>Ja, im vollständigen Gleichgewicht.</b> Frühe Zeiten und Gewichte reichen in allen 63 Modellfällen für die Eichung. Die Information über die Steifigkeit kommt jedoch aus der Rückwirkung späterer Ereignisse.</p>
+<div class="meta">17. Dezember 2026 &nbsp; · &nbsp; Interne Modellstudie &nbsp; · &nbsp; Anschluss an <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/544">GitHub #544</a></div>
+</div></header>
+<main>
+<article>
+<div class="cap">01 &nbsp; / &nbsp; Ergebnis</div>
+<h2>Was die frühe Messung ersetzt</h2>
+<p>Die bisherige Auslese bekam die Steifigkeit κ aus den bekannten Materialparametern. Diesmal erhält sie ein Intervall, das allein aus den frühen Messwerten eines eigenen Eichversuchs berechnet wurde. Für jedes Material gilt ein eigener Wert von κ.</p>
+<div class="badges"><div><b>63 / 63</b>Referenzwerte im Eichintervall</div><div><b>2 / 63</b>Vorzeichen bestimmt ohne genaue Eichung</div><div><b>63 / 63</b>Vorzeichen bestimmt mit früher Eichung</div></div>
+<p>Das Vorzeichen sagt, welches der beiden Modellgewichte w₈ und w₉ grösser ist. Bei derselben Auflösung der späteren Uhren ermöglicht die Eichung 61 zusätzliche Entscheidungen. Alle stimmen mit dem jeweiligen Referenzzustand überein.</p>
+<div class="grid"><div><h3>Frühe Messdaten</h3><p>Beide Ordnungen haben 19 strikte Vorgänger von 8. An diesen Ereignissen genügen im Modell 16 Zeitmarken und acht Gewichte. Die Eichung braucht weder die Materialparameter noch Messwerte an 8, 9, 10 oder am Ende.</p></div>
+<div><h3>Vollständige Gleichungen</h3><p>Streicht man alle Terme, die über diese 19 Ereignisse hinausreichen, verschwindet κ aus der Wirkung. Eine eigenständige frühe Dynamik dieses Ausschnitts kann κ deshalb nicht offenlegen.</p></div></div>
+<div class="notice"><strong>Die Grenze des Ergebnisses</strong><br>Die Messungen sind simuliert. Das Modell setzt ein festes Endgewicht und ein gemeinsames stationäres Gleichgewicht voraus. Die frühe Eichung allein liefert noch keine Vorhersage des späteren Gewichtsunterschieds.</div>
+</article>
+<article>
+<div class="cap">02 &nbsp; / &nbsp; Messauflösung</div>
+<h2>Wie viele Stellen reichen?</h2>
+<p><strong>A</strong> verwendet die 16 Zeiten und acht Gewichte. <strong>B</strong> ergänzt drei separat gerundete Kraftanzeigen an 15, 17 und 22. Die Kräfte werden aus dem hochgenauen Zustand simuliert. Eine Berechnung aus schon gerundeten Zeitmarken würde diesen Vorteil verlieren.</p>
+<p>Das Ziel ist ein κ-Intervall mit höchstens 10⁻¹⁵ Breite. Sein Mittelpunkt weicht dann um höchstens 5 · 10⁻¹⁶ vom wahren Modellwert ab. Für einige Vorzeichen genügt bereits eine gröbere Eichung.</p>
+<div class="box" id="demo" hidden>
+<label for="profile"><strong>Verfahren und Nachkommastellen wählen</strong></label>
+<select id="profile"><option value="A12">A · 12 Nachkommastellen</option><option value="A15">A · 15 Nachkommastellen</option><option value="A17">A · 17 Nachkommastellen</option><option value="A19">A · 19 Nachkommastellen</option><option value="A21">A · 21 Nachkommastellen</option><option value="A23">A · 23 Nachkommastellen</option><option value="A25">A · 25 Nachkommastellen</option><option value="A27">A · 27 Nachkommastellen</option><option value="A28">A · 28 Nachkommastellen</option><option value="A29">A · 29 Nachkommastellen</option><option value="A30">A · 30 Nachkommastellen</option><option value="A31">A · 31 Nachkommastellen</option><option value="B12">B · 12 Nachkommastellen</option><option value="B15">B · 15 Nachkommastellen</option><option value="B17">B · 17 Nachkommastellen</option><option value="B19">B · 19 Nachkommastellen</option><option value="B21">B · 21 Nachkommastellen</option><option value="B23">B · 23 Nachkommastellen</option><option value="B24">B · 24 Nachkommastellen</option><option value="B25">B · 25 Nachkommastellen</option><option value="B26" selected>B · 26 Nachkommastellen</option><option value="B27">B · 27 Nachkommastellen</option><option value="RA30">Kontrolle A · 30 Nachkommastellen</option><option value="RB26">Kontrolle B · 26 Nachkommastellen</option></select>
+<div aria-live="polite" aria-atomic="true">
+<p class="small" id="note"></p>
+<div class="plotcap"><span>κ mit Zielgenauigkeit bestimmt</span><span id="hits"></span></div>
+<div class="bar" aria-hidden="true"><div id="precision"></div></div>
+<div class="plotcap"><span>Spätere Vorzeichen entschieden</span><span id="answers"></span></div>
+<div class="bar" aria-hidden="true"><div id="which"></div></div>
+<div class="plotcap"><span>Grösste κ-Breite, aufgerundet</span><span id="width"></span></div>
+<p class="small" style="margin:12px 0 0" id="breakdown"></p></div></div>
+<div class="wide"><table><thead><tr><th>Verfahren</th><th>Frühe Stellen</th><th>Grösste κ-Breite ≤</th><th>Zielbreite</th><th>Vorzeichen</th></tr></thead>
+<tbody><tr><td>A</td><td>17</td><td>2,662 · 10⁻³</td><td>0 / 63</td><td>26 / 63</td></tr><tr><td>B</td><td>17</td><td>4,121 · 10⁻⁷</td><td>0 / 63</td><td>47 / 63</td></tr><tr><td>A</td><td>29</td><td>2,599 · 10⁻¹⁵</td><td>5 / 63</td><td>63 / 63</td></tr><tr><td>A</td><td>30</td><td>2,511 · 10⁻¹⁶</td><td>63 / 63</td><td>63 / 63</td></tr><tr><td>B</td><td>25</td><td>4,121 · 10⁻¹⁵</td><td>2 / 63</td><td>61 / 63</td></tr><tr><td>B</td><td>26</td><td>4,121 · 10⁻¹⁶</td><td>63 / 63</td><td>63 / 63</td></tr></tbody></table></div>
+<p class="small">Die Angaben gelten für gerundete Modellwerte bei W = 2042. Die Zielzeiten bei W = 2051 haben stets 19 Nachkommastellen. Die Werte belegen hinreichende Auflösungen für diese Fälle. Ein allgemeines Minimum ist unbekannt.</p>
+<h3 class="rule">Wo die Auflösung nachweislich fehlt</h3>
+<p>Bei 17 Nachkommastellen gibt es in jeder der beiden Ordnungen ein Paar mit identischen frühen Anzeigen. Das gilt selbst mit den drei zusätzlichen Kräften. Trotzdem liegen die Steifigkeiten der beiden Partner in N25 um mehr als 2,1858 · 10⁻¹⁴ und in N26 um mehr als 2,6989 · 10⁻¹⁴ auseinander.</p>
+<p>Ein Programm müsste für beide Partner dieselbe Schätzung liefern. Damit verfehlt es in mindestens einem Fall je Paar das geforderte Fehlerziel. Diese Grenze folgt aus den Anzeigen selbst.</p>
+<details><summary>Alle 22 Auflösungen und zwei gesonderte Kontrollen</summary><p>A und B sind die beiden Verfahren. R kennzeichnet die Kontrolle bei W = 2054. Die letzte Spalte zählt entschiedene Vorzeichen.</p>
+<div class="wide"><table class="archive" id="all"><thead><tr><th>Versuch</th><th>Stellen</th><th>Grösste κ-Breite ≤</th><th>Zielbreite</th><th>Vorzeichen</th></tr></thead><tbody><tr><td>A</td><td>12</td><td>110</td><td>0 / 63</td><td>2 / 63</td></tr><tr><td>A</td><td>15</td><td>2,721 · 10⁻¹</td><td>0 / 63</td><td>25 / 63</td></tr><tr><td>A</td><td>17</td><td>2,662 · 10⁻³</td><td>0 / 63</td><td>26 / 63</td></tr><tr><td>A</td><td>19</td><td>2,748 · 10⁻⁵</td><td>0 / 63</td><td>43 / 63</td></tr><tr><td>A</td><td>21</td><td>2,486 · 10⁻⁷</td><td>0 / 63</td><td>47 / 63</td></tr><tr><td>A</td><td>23</td><td>2,748 · 10⁻⁹</td><td>0 / 63</td><td>51 / 63</td></tr><tr><td>A</td><td>25</td><td>2,472 · 10⁻¹¹</td><td>0 / 63</td><td>53 / 63</td></tr><tr><td>A</td><td>27</td><td>2,642 · 10⁻¹³</td><td>0 / 63</td><td>59 / 63</td></tr><tr><td>A</td><td>28</td><td>2,729 · 10⁻¹⁴</td><td>0 / 63</td><td>59 / 63</td></tr><tr><td>A</td><td>29</td><td>2,599 · 10⁻¹⁵</td><td>5 / 63</td><td>63 / 63</td></tr><tr><td>A</td><td>30</td><td>2,511 · 10⁻¹⁶</td><td>63 / 63</td><td>63 / 63</td></tr><tr><td>A</td><td>31</td><td>2,492 · 10⁻¹⁷</td><td>63 / 63</td><td>63 / 63</td></tr><tr><td>B</td><td>12</td><td>4,121 · 10⁻²</td><td>0 / 63</td><td>26 / 63</td></tr><tr><td>B</td><td>15</td><td>4,121 · 10⁻⁵</td><td>0 / 63</td><td>43 / 63</td></tr><tr><td>B</td><td>17</td><td>4,121 · 10⁻⁷</td><td>0 / 63</td><td>47 / 63</td></tr><tr><td>B</td><td>19</td><td>4,121 · 10⁻⁹</td><td>0 / 63</td><td>51 / 63</td></tr><tr><td>B</td><td>21</td><td>4,121 · 10⁻¹¹</td><td>0 / 63</td><td>51 / 63</td></tr><tr><td>B</td><td>23</td><td>4,121 · 10⁻¹³</td><td>0 / 63</td><td>59 / 63</td></tr><tr><td>B</td><td>24</td><td>4,121 · 10⁻¹⁴</td><td>0 / 63</td><td>59 / 63</td></tr><tr><td>B</td><td>25</td><td>4,121 · 10⁻¹⁵</td><td>2 / 63</td><td>61 / 63</td></tr><tr><td>B</td><td>26</td><td>4,121 · 10⁻¹⁶</td><td>63 / 63</td><td>63 / 63</td></tr><tr><td>B</td><td>27</td><td>4,121 · 10⁻¹⁷</td><td>63 / 63</td><td>63 / 63</td></tr><tr><td>RA</td><td>30</td><td>2,748 · 10⁻¹⁶</td><td>63 / 63</td><td>63 / 63</td></tr><tr><td>RB</td><td>26</td><td>4,121 · 10⁻¹⁶</td><td>63 / 63</td><td>63 / 63</td></tr></tbody></table></div></details>
+</article>
+<article>
+<div class="cap">03 &nbsp; / &nbsp; Messweg</div>
+<h2>Welche Daten gehen wann ein?</h2>
+<ol class="flow"><li><strong>Bei W = 2042 eichen</strong><br>Das Auswerteprogramm bekommt ausschliesslich frühe Anzeigen und die Struktur beider möglichen Ordnungen. Elf frühe Gleichungen liefern elf Summen über die unbekannten späteren Zustände. Aus diesen Summen rekonstruiert es die Werte an 8 bis 10 im Eichversuch und berechnet κ.</li>
+<li><strong>Bei W = 2054 getrennt kontrollieren</strong><br>Mit anderen frühen Anzeigen wird erneut geeicht. In allen 63 Fällen überlappen die beiden Intervalle bei A30 und B26. Der zweite Versuch verengt das Hauptergebnis nicht.</li>
+<li><strong>Bei W = 2051 das Gewicht auslesen</strong><br>Das κ-Intervall aus dem ersten Versuch bleibt unverändert. Zusammen mit 14 Zeitmarken des Zielzustands, darunter die Zeiten an 8, 9 und 10, legt es das Vorzeichen von w₉ − w₈ fest. Die Zielgewichte dienen erst der anschliessenden Kontrolle.</li></ol>
+<p class="small">W ist eine Last am Ereignis 3. Die Reihenfolge der drei Rechnungen beschreibt unterschiedliche Versuche am gleichen Modellmaterial.</p>
+<h3>Ein konkretes Beispiel aus N25</h3>
+<p>Im Fall V25− liefern die frühen Zeit- und Gewichtsanzeigen bei 30 Nachkommastellen die folgenden nach aussen gerundeten Grenzen.</p>
+<div class="formula">104,982441196539691784 ≤ κ ≤ 104,982441196539691909</div>
+<p>Die zweite mögliche Ordnung scheidet aus, weil dort die rekonstruierte Endzeit die Bedingung t<sub>T</sub> &gt; t₂₂ verletzt. Die spätere Auslese ergibt w₉ &lt; w₈.</p>
+<details><summary>Messkanäle und 63 Einzelergebnisse</summary>
+<p>Gemessen werden die Zeiten an 3 bis 7, 11 bis 20 und 22 sowie die Gewichte an 4, 11, 12, 13, 14, 16, 18 und 19. Die Zeiten an 0, 1 und 2 sind festgelegt. Ereignis 21 ist kein Vorgänger von 8. Die angenommene Struktur legt auch das Endgewicht w<sub>T</sub> = 2⁻²⁰ fest.</p>
+<p>S51 bezeichnet die bisherigen 51 Fälle, C4 vier Gegenbeispiele der Vorstudie und H8 acht neu erzeugte Fälle. Ein Plus bedeutet w₉ &gt; w₈, ein Minus w₉ &lt; w₈. Ein Fragezeichen lässt die Entscheidung offen. Die Spalten A30 und B26 geben das Ergebnis der anschliessenden Gewichtsauslese an.</p>
+<div class="wide"><table class="archive" id="cases"><thead><tr><th>Fall</th><th>Gruppe</th><th>N</th><th>Nur [50,160]</th><th>A30</th><th>B26</th><th>Referenz</th></tr></thead><tbody><tr><td>1039d7d26d4070</td><td>S51</td><td>25</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>1c1caafd5b005c</td><td>S51</td><td>25</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>2a47a7166e36d4</td><td>S51</td><td>25</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>437e8ef67a015e</td><td>S51</td><td>25</td><td>−</td><td>−</td><td>−</td><td>−</td></tr><tr><td>4faef4660b3750</td><td>S51</td><td>25</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>78b2d4fdd73926</td><td>S51</td><td>25</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>80a70dc1fbc4da</td><td>S51</td><td>25</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>975d7b73d070dc</td><td>S51</td><td>25</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>F25+</td><td>S51</td><td>25</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>F25-</td><td>S51</td><td>25</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>N25+</td><td>S51</td><td>25</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>N25-</td><td>S51</td><td>25</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>T25+</td><td>S51</td><td>25</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>T25-</td><td>S51</td><td>25</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>U25+</td><td>S51</td><td>25</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>U25-</td><td>S51</td><td>25</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>V25+</td><td>S51</td><td>25</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>V25-</td><td>S51</td><td>25</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>a390b141f8aa25</td><td>S51</td><td>25</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>b2426622e30b9f</td><td>S51</td><td>25</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>df1b61c712382a</td><td>S51</td><td>25</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>e20bec8e2444ee</td><td>S51</td><td>25</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>e47265de411a84</td><td>S51</td><td>25</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>f0d0c09390f5f6</td><td>S51</td><td>25</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>f6706401131ceb</td><td>S51</td><td>25</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>0da45414bf7577</td><td>S51</td><td>26</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>16a259ebbc0e2f</td><td>S51</td><td>26</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>16be82fdaf9ffc</td><td>S51</td><td>26</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>1e91726bbd4256</td><td>S51</td><td>26</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>266b2959315e9a</td><td>S51</td><td>26</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>29f06a798bb0cc</td><td>S51</td><td>26</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>51ad027f7344d1</td><td>S51</td><td>26</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>7cd5c0f783096f</td><td>S51</td><td>26</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>8e39626ea0a6f8</td><td>S51</td><td>26</td><td>−</td><td>−</td><td>−</td><td>−</td></tr><tr><td>990da6df2d93d8</td><td>S51</td><td>26</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>F26+</td><td>S51</td><td>26</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>F26-</td><td>S51</td><td>26</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>N26+</td><td>S51</td><td>26</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>N26-</td><td>S51</td><td>26</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>T26+</td><td>S51</td><td>26</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>T26-</td><td>S51</td><td>26</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>U26+</td><td>S51</td><td>26</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>U26-</td><td>S51</td><td>26</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>V26+</td><td>S51</td><td>26</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>V26-</td><td>S51</td><td>26</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>b0cb50d63f80c0</td><td>S51</td><td>26</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>bb92aadd9f29fc</td><td>S51</td><td>26</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>c113d359675d85</td><td>S51</td><td>26</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>d34a9d0dd3e7e3</td><td>S51</td><td>26</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>dd7cc6f7d55370</td><td>S51</td><td>26</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>f326d68d7ca1ee</td><td>S51</td><td>26</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>C25+</td><td>C4</td><td>25</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>C25-</td><td>C4</td><td>25</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>C26+</td><td>C4</td><td>26</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>C26-</td><td>C4</td><td>26</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>H25a</td><td>H8</td><td>25</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>H25b</td><td>H8</td><td>25</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>H25c</td><td>H8</td><td>25</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>H25d</td><td>H8</td><td>25</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>H26a</td><td>H8</td><td>26</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>H26b</td><td>H8</td><td>26</td><td>?</td><td>−</td><td>−</td><td>−</td></tr><tr><td>H26c</td><td>H8</td><td>26</td><td>?</td><td>+</td><td>+</td><td>+</td></tr><tr><td>H26d</td><td>H8</td><td>26</td><td>?</td><td>+</td><td>+</td><td>+</td></tr></tbody></table></div></details>
+</article>
+<article>
+<div class="cap">04 &nbsp; / &nbsp; Fehler und Reichweite</div>
+<h2>Wenn Messfehler ungünstig ausfallen</h2>
+<p>Erklären zwei Zustände dieselbe fehlerbehaftete Anzeige, so dürfen ihre tatsächlichen Werte höchstens zwei Fehlerradien auseinanderliegen. Mit dieser Schranke wurde für jeden Referenzfall nach Zuständen mit entgegengesetztem Vorzeichen gesucht.</p>
+<div class="wide"><table><thead><tr><th>Verfahren</th><th>Bei konkreter Rundung entschieden</th><th>Bei beliebiger Abweichung im Budget getrennt</th></tr></thead><tbody><tr><td>A29</td><td>63 / 63</td><td>59 / 63</td></tr><tr><td>A30</td><td>63 / 63</td><td>63 / 63</td></tr><tr><td>B25</td><td>61 / 63</td><td>59 / 63</td></tr><tr><td>B26</td><td>63 / 63</td><td>63 / 63</td></tr></tbody></table></div>
+<p>Bei A30 und B26 bleibt in allen 63 Fällen nur das richtige Vorzeichen mit den Messdaten vereinbar. Wenn der Test bei gröberer Auflösung offen bleibt, könnte eine genauere Rechnung noch entscheiden.</p>
+<details><summary>Fehlerbudgets für Zeiten, Gewichte und Kräfte variieren</summary>
+<p>Jede Stellenzahl d steht für den zulässigen absoluten Gesamtfehler ½ · 10⁻ᵈ. Die zusätzliche Anzeige entfällt bei einem Strich. Der Test setzt bei den bekannten Modellzuständen an. Er zeigt, wo Zustände mit anderem Vorzeichen ausgeschlossen sind. Er garantiert keine Antwort des konkreten Programms für jede verschobene Anzeige.</p>
+<div class="wide"><table id="budgets"><thead><tr><th>Zeiten</th><th>Gewichte</th><th>Kräfte</th><th>κ-Zielbreite</th><th>Vorzeichen getrennt</th></tr></thead><tbody><tr><td>29</td><td>29</td><td>–</td><td>1 / 63</td><td>59 / 63</td></tr><tr><td>30</td><td>30</td><td>–</td><td>63 / 63</td><td>63 / 63</td></tr><tr><td>31</td><td>31</td><td>–</td><td>63 / 63</td><td>63 / 63</td></tr><tr><td>25</td><td>25</td><td>25</td><td>0 / 63</td><td>59 / 63</td></tr><tr><td>26</td><td>26</td><td>26</td><td>63 / 63</td><td>63 / 63</td></tr><tr><td>27</td><td>27</td><td>27</td><td>63 / 63</td><td>63 / 63</td></tr><tr><td>31</td><td>24</td><td>–</td><td>0 / 63</td><td>59 / 63</td></tr><tr><td>31</td><td>25</td><td>–</td><td>0 / 63</td><td>59 / 63</td></tr><tr><td>31</td><td>26</td><td>–</td><td>63 / 63</td><td>63 / 63</td></tr><tr><td>31</td><td>27</td><td>–</td><td>63 / 63</td><td>63 / 63</td></tr><tr><td>31</td><td>28</td><td>–</td><td>63 / 63</td><td>63 / 63</td></tr><tr><td>27</td><td>27</td><td>19</td><td>0 / 63</td><td>55 / 63</td></tr><tr><td>27</td><td>27</td><td>20</td><td>0 / 63</td><td>59 / 63</td></tr><tr><td>27</td><td>27</td><td>21</td><td>0 / 63</td><td>59 / 63</td></tr><tr><td>27</td><td>27</td><td>22</td><td>0 / 63</td><td>59 / 63</td></tr><tr><td>27</td><td>27</td><td>23</td><td>30 / 63</td><td>63 / 63</td></tr><tr><td>27</td><td>27</td><td>24</td><td>63 / 63</td><td>63 / 63</td></tr></tbody></table></div></details>
+<h3 class="rule">Was als Nächstes zu prüfen ist</h3>
+<div class="panel">Die grösste offene Frage betrifft die acht frühen Gewichte. Ein weiterer Versuch sollte klären, ob sie sich aus früheren Uhren und bekannten Eingriffen unabhängig messen lassen. Für eine rein vorwärts gerichtete Eichung wäre zusätzlich ein nachweisbarer Materialeinfluss vor 8 erforderlich.</div>
+<p class="small" style="margin-top:14px">Die 63 Fälle stammen aus derselben Modellfamilie. Auch die acht Zusatzfälle sind intern erzeugt. Die verlangte Messgenauigkeit und die Verfügbarkeit der Sensoren sind physikalisch ungeklärt. P3 bleibt auf HOLD.</p>
+</article>
+<article>
+<div class="cap">05 &nbsp; / &nbsp; Prüfunterlagen</div>
+<h2>Herleitung und Reproduktion</h2>
+<p>Der isolierte Leser verarbeitete 1 478 verschiedene Anzeigen für 1 512 Auswertungen. Der direkte Vergleich mit den Modellgleichungen umfasste 126 Gleichgewichte und 126 gezielt gestörte Zustände.</p>
+<details><summary>Mathematischer Nachweis mit Annahmen und Fehlergrenzen</summary><h3 id="proof-1-was-unabhängig-ist">1. Was unabhängig ist</h3>
+<p>Das Experiment trennt drei Fragen. Kann ein Beobachter mit
+ausschliesslich frühen Messkanälen die Materialsteifigkeit im
+vollständigen Gleichgewicht bestimmen? Ist das auch in einem
+abgeschnittenen Anfangswertmodell möglich? Und reicht die gewonnene
+Genauigkeit bei einer anderen Last für die Gewichtsablesung aus?</p>
+<p>Als früh gilt die strikte kausale Vergangenheit P von 8. Beide
+Ordnungen geben nach transitivem Abschluss dieselben 19 Ereignisse und
+dieselben 71 gewichteten Terme innerhalb von P. Es gilt</p>
+<pre><code>P = {0,1,2,3,4,5,6,7,11,12,13,14,15,16,17,18,19,20,22}.</code></pre>
+<p>Insbesondere gehört 22 dazu und 21 fehlt. Die Kennung allein sagt
+nichts über die zeitliche Reihenfolge. Kausale Zugehörigkeit ist noch
+kein Nachweis, dass ein Sensor seine Meldung rechtzeitig an einen
+gemeinsamen früheren Empfänger übertragen kann.</p>
+<p><strong>Satz zum Schnitt.</strong> Beschränkt man die Wirkung auf
+Terme mit vollständigem Träger in P, hält die frühe Präparation fest und
+fügt keine neue Endbedingung ein, dann ist die so erhaltene Wirkung
+unabhängig von κ. In modell.py tritt κ nur in den vier Feldstufen an 8,
+9, 10 und T = N−1 einschliesslich ihrer Quellen auf. Auch der von t₇
+abhängige erste Feldterm enthält die Stufe 8 und fällt weg. Die
+Volumenterme in P, die Last an 3 und die frühen Steller enthalten kein
+κ. Damit sind die Gleichungen für jede Wahl von κ identisch. Bei
+κ-unabhängiger Auswahl des Zustands kann auch eine Folge rein interner
+Eingriffe κ nicht unterscheiden. Der Satz behauptet weder die Existenz
+eines abgeschnittenen Gleichgewichts noch eine Unmöglichkeit für Modelle
+mit einem zusätzlichen frühen Materialgesetz.</p>
+<p>Die folgende Inversion verwendet dagegen die frühen Zeilen des
+<strong>vollständigen stationären Systems</strong>. Darin hängen frühe
+Zeilen auch von ausgehenden Kanten ab. Diese Rückwirkung liefert die
+Information. Eine dynamische Signalübertragung in die Vergangenheit
+folgt daraus nicht.</p>
+<h3 id="proof-2-zugelassene-messungen-und-annahmen">2. Zugelassene
+Messungen und Annahmen</h3>
+<p>Die Eichung erhält bei W = 2042 nur 16 freie Zeitmarken aus P, die
+acht Gewichte an 4, 11, 12, 13, 14, 16, 18 und 19 sowie die
+Fehlergrenzen. Verfahren B ergänzt drei Anzeigen der Stellerkräfte an
+15, 17 und 22. Die Last W, das Fallkennzeichen, N, κ, der
+Trägheitsparameter m, die Quellen, die Feldvariablen und sämtliche
+Messungen ausserhalb von P fehlen in der Eingabe. Die bekannten
+Alternativen N25 und N26 werden beide geprüft.</p>
+<p>Vorausgesetzt sind die korrekten Kantenkoeffizienten C, der
+gemeinsame Zeitmassstab und die Bezugswerte t₀ = 0, t₁ = 1, t₂ = 2 +
+32/K. Für die Gewichte gelten w₀ bis w₃ = 1/8, w₇ = s, wᵢ = 0 an den
+vier Stellern Z = {15,17,20,22}, sonst 0 &lt; wᵢ &lt; 1. Auch das
+vorgegebene Endgewicht w_T = 2⁻²⁰ ist Teil des Modells. Es ist eine
+späte Randannahme. Die Aussage ist nicht auf eine unbekannte
+Endbedingung übertragbar. Es gilt 50 ≤ κ ≤ 160. Die festen Konstanten s
+und τ stehen als exakte Brüche in eichung/struktur.json.</p>
+<p>Mit K = 2²¹ und vⱼ = tⱼ − τⱼ gilt für die Stellerkraft</p>
+<pre><code>Pᵢ = K [vᵢ − (Σⱼ∈Z vⱼ)/5]   für i in Z,
+Pᵢ = 0                         sonst.</code></pre>
+<p>Verfahren A bildet diese Kräfte aus den Messintervallen der Zeiten.
+Ein gemeinsamer Zeitfehlerradius ε verursacht pro Steller eine
+Unsicherheit bis (7/5)Kε. Bei B wird die Kraft vor der Zeitrundung aus
+dem hochgenauen Gleichgewicht gebildet und separat gerundet. Das
+modelliert ein zusätzliches Instrument. Aus den bereits gerundeten Uhren
+lässt sich dieser Auflösungsgewinn nicht ableiten. Die vierte Kraft an
+20 wird nicht als Messkanal gebraucht.</p>
+<h3 id="proof-3-elf-verborgene-momente-aus-elf-frühen-zeilen">3. Elf
+verborgene Momente aus elf frühen Zeilen</h3>
+<p>Für Zeilen i in R = {4,11,12,13,14,15,16,17,18,19,22} entfällt der
+direkte Feld- und Lastterm. Zeile 3 mit externer Last und Zeile 7 mit
+direktem Randfeld sind ausgeschlossen. Die internen Beiträge sind</p>
+<pre><code>Jᵢ(P) = Σₐ,ⱼ∈P (δᵢₐ − δᵢⱼ) Cₐⱼ wⱼ (tⱼ − tₐ).</code></pre>
+<p>Da P nach unten abgeschlossen ist, können fehlende Beiträge nur über
+ausgehende Kanten eintreten. Die fünf Gruppen G sind die einzelnen
+Ereignisse 8, 9, 10, 21 und die Gruppe ab 23 bis vor T. Letztere enthält
+bei N26 die beiden Ereignisse 23 und 24 mit identischen Spalten auf R.
+Pro Gruppe bezeichnen u_g die Gewichtssumme und z_g die Summe von wⱼtⱼ.
+Weiter sei z_T = w_T t_T. Jede Zeile erfüllt damit</p>
+<pre><code>Σ_g Cᵢg z_g + CᵢT z_T − tᵢ Σ_g Cᵢg u_g
+    = Pᵢ − Jᵢ(P) + CᵢT w_T tᵢ.</code></pre>
+<p>Das ist ein lineares System in sechs Zeitmomenten und fünf
+Gewichtssummen. Unsichere Zeiten erscheinen auf beiden Seiten. Sei B die
+exakte Inverse der Koeffizientenmatrix im Mittelpunkt der
+Zeitintervalle, b die Mitte der rechten Seite und r deren
+komponentenweiser Radius. Mit Zeitradien εᵢ und sicheren Obergrenzen L_g
+für u_g gilt für jede kompatible Lösung y</p>
+<pre><code>|y − B b| ≤ |B| h,
+hᵢ = rᵢ + εᵢ Σ_g |Cᵢg| L_g.</code></pre>
+<p>Einsetzen der wahren Gleichung in die Mittelpunktgleichung und die
+Dreiecksungleichung liefern die Schranke. Im ersten Durchgang ist L_g
+die Anzahl der Gruppenmitglieder. Im zweiten wird sie mit der ersten
+Obergrenze für die Gewichtssumme verkleinert. Es wird keine
+Invertierbarkeit beliebiger gestörter Matrizen vorausgesetzt. Ein
+singulärer Mittelpunkt lässt die ganze κ-Spanne offen.</p>
+<p>Aus 22 ≺ T folgt zwingend z_T &gt; w_T t₂₂. Selbst der obere Rand für
+z_T liegt bei der jeweils anderen Ordnung unter oder auf der unteren
+Grenze der rechten Seite. Damit ist diese Ordnung in sämtlichen
+ausgewerteten Messpaketen ausgeschlossen. Eine gemessene Endzeit war
+dafür nicht nötig.</p>
+<h3 id="proof-4-materialgleichung-ohne-vorgegebenes-κ">4.
+Materialgleichung ohne vorgegebenes κ</h3>
+<p>Die ersten drei Gruppen liefern am Eichzustand wⱼ = uⱼ und tⱼ = zⱼ/uⱼ
+für j = 8, 9, 10. Diese Grössen werden intern rekonstruiert. Setze</p>
+<pre><code>pᵢ = tᵢ − tᵢ₋₁,    dᵢ = wᵢ/s − pᵢ,
+Eᵢ = 19 + Σₐ Cₐᵢ(tᵢ − tₐ)².</code></pre>
+<p>Die freie Gewichtszeile eliminiert die Feldvariable qᵢ. Sie ergibt
+κ(qᵢ − pᵢ + 1) = κdᵢ + sEᵢ/2. Summiert man die Zeitzeilen von i bis 10,
+heben sich die internen Kanten und benachbarten Feldreaktionen auf. Von
+der Kette geht keine Kante nach aussen. Für i = 8, 9, 10 bleibt</p>
+<pre><code>κdᵢ = Σⱼ₌ᵢ…₁₀ wⱼ Σₐ ausserhalb {i,…,j−1} Cₐⱼ(tⱼ−tₐ) − sEᵢ/2.</code></pre>
+<p>Eine Division erfolgt nur für ein von null getrenntes dᵢ. Alle
+nutzbaren Intervalle werden mit [50,160] geschnitten, verbliebene
+Alternativen durch ihre Hülle zusammengefasst. Ist keine Division
+möglich, bleibt das Ausgangsintervall bestehen. Bei widersprüchlichen
+Bedingungen wird die Alternative verworfen. Die Lösung ist eine
+notwendige Schranke für alle kompatiblen Gleichgewichte. Sie behauptet
+keine Existenz für beliebige Eingaben und keine globale Eindeutigkeit
+sämtlicher Felder.</p>
+<p><strong>Rechenkontrolle.</strong> schnitt.py setzt die
+Originalgleichungen an den 126 Zentren der beiden Eichlasten und an 126
+absichtlich verschobenen Punkten ein. Ausserhalb des Gleichgewichts ist
+die Differenz zwischen linker und rechter Seite der letzten Formel genau
+die Summe der Zeitreste ab i bis 10 abzüglich s mal dem Gewichtsrest an
+i. Das Programm prüft diese Identität rational und vergleicht die frühen
+Gleichungen ebenfalls mit dem vollen Gradienten. Der maximale
+Gleichgewichtsrest der Zentren liegt unter 2 · 10⁻⁶⁷. Mit den
+Referenzradien gilt dort |d₁₀| ≥ 0,004792590398. Bei A30 und B26
+umfassen alle 252 geprüften Momentenvektoren die jeweiligen
+Referenzzentren.</p>
+<h3 id="proof-5-trennung-der-lasten-und-fehlerprüfung">5. Trennung der
+Lasten und Fehlerprüfung</h3>
+<p>Für jeden Fall bleibt das Material bei allen Lasten gleich. Die
+Eichung bei W = 2042 wird vor der Auslese bei W = 2051 abgeschlossen.
+Bei W = 2054 wird separat neu geeicht. Beide Eichintervalle überlappen
+in jedem Fall für A30 und B26. Die Kontrolle verbessert das
+Hauptintervall nicht. Die Lasten sind verschiedene stationäre Stellungen
+und keine Zeitpunkte.</p>
+<p>Bei W = 2051 verwendet das unveränderte Verfahren aus #544 das
+eingefrorene κ-Intervall und die 14 Zeitmarken an 7, 8, 9, 10, 11, 12,
+13, 14, 16, 17, 18, 19, 20, 22 mit 19 Nachkommastellen. Es löst die drei
+obigen Bilanzen diesmal nach w₁₀, w₉ und w₈ auf. Nur wenn das Intervall
+für w₉ − w₈ null ausschliesst, wird sein Vorzeichen gemeldet. Die
+Zielgewichte prüfen das Resultat anschliessend. Die Auslese benötigt
+insbesondere Zeitdaten an 8 bis 10. Sie ist keine Vorhersage vor 8.</p>
+<p><strong>Rundung.</strong> Alle Angaben d bedeuten Nachkommastellen in
+Modellgrössen. Der Fehlerradius ist ½ · 10⁻ᵈ. Die Referenzradien müssen
+vollständig in die Zelle passen. Nur beim groben Zusatztest B12 berühren
+acht Fälle eine halbe Kraftzelle. Für B12 erhalten deshalb alle
+Kraftanzeigen einheitlich 5 · 10⁻³² zusätzlichen Spielraum. Diese
+nachträgliche Reserve betrifft keine der beiden Hauptauswertungen. Die
+Rechnungen verwenden exakte Brüche, nach aussen gerundete
+Zwischengrenzen auf dem Raster 10⁻⁵² und ausgegebene κ-Grenzen auf dem
+Raster 10⁻³⁷.</p>
+<p><strong>Beliebige Abweichungen.</strong> Wenn zwei zulässige Zustände
+dieselbe fehlerbehaftete Anzeige erklären, liegen ihre wahren Kanalwerte
+höchstens zwei Fehlerradien auseinander. spielraum.py zentriert daher
+erst nach dem Hauptversuch die Intervalle auf den Referenzen und addiert
+jeweils den doppelten Fehler sowie den Referenzradius. Für Kraftwerte
+wird der Referenzradius mit 2K multipliziert. Der gleiche Test umfasst
+die 14 Zielzeiten. Bei A30 und B26 bleibt für jeden der 63 Referenzfälle
+das Vorzeichen aller so kompatiblen Zustände eindeutig. Dies ist eine
+Aussage über unterscheidbare Zustände. Ein konservatives Programm könnte
+für einzelne verschobene Anzeigen trotzdem offen melden. Ein offenes
+Intervall belegt umgekehrt noch keine echte Mehrdeutigkeit.</p>
+<p><strong>Echte Mehrdeutigkeit bei 17 Stellen.</strong> Bei W = 2042
+liefern V25− und V25+ identische A17- und B17-Pakete. Dasselbe gilt für
+V26− und V26+. Die mit Referenzradien abgesicherten κ-Abstände
+übersteigen 2,1858 · 10⁻¹⁴ bzw. 2,6989 · 10⁻¹⁴. Jeder Punktschätzer aus
+genau diesen Anzeigen muss in mindestens einem Fall des jeweiligen Paars
+um mindestens die Hälfte des Abstands irren. Damit ist das Fehlerziel 5
+· 10⁻¹⁶ auf diesen Paketen unmöglich. Das Argument gilt auch bei
+bekannter Ordnung, aber nicht pauschal für andere Sensoren, mehrere
+Lasten oder eine feinere Auflösung.</p>
+</details>
+<details><summary>Prüfpaket, Eingabeformate und Rechenbefehle</summary><p>CST-DUST · 17. Dezember 2026 · Interne Modellstudie im Anschluss an
+<a
+href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/544">#544</a>
+· P3 HOLD</p>
+<p>X6_Kappa.html ist der vollständige, offline nutzbare Bericht.
+Nachweis.md gibt die Herleitung und die Grenzen der Aussage an. Alle
+Daten stammen aus synthetischen stationären Gleichgewichten. Es gibt
+keinen einzigen universellen Messwert von κ für alle Materialien.</p>
+<h3 id="readme-ergebnis-und-vergleich">Ergebnis und Vergleich</h3>
+<p>Im vollständigen Gleichgewicht reichen bei W = 2042 Messungen an
+strikten Vorgängern von 8. Bei allen 63 Fällen enthält das Eichintervall
+den vorgegebenen Referenzwert einschliesslich seiner Unsicherheit. Für
+das Genauigkeitsziel aus der gerundeten κ-Vorgabe von #544 verwenden wir
+eine Intervallbreite von höchstens 10⁻¹⁵. Der Mittelpunkt hat damit
+einen Fehler von höchstens 5 · 10⁻¹⁶. Das Vorzeichen von w₉ − w₈ wird
+gesondert bei W = 2051 mit 14 Zielzeiten geprüft.</p>
+<div class="wide"><table>
+<thead>
+<tr class="header">
+<th>Frühe Meldung</th>
+<th>Grösste κ-Breite, obere Grenze</th>
+<th>Zielbreite erreicht</th>
+<th>Vorzeichen entschieden</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nur κ in [50,160]</td>
+<td>110</td>
+<td>0/63</td>
+<td>2/63</td>
+</tr>
+<tr class="even">
+<td>A17</td>
+<td>2,662 · 10⁻³</td>
+<td>0/63</td>
+<td>26/63</td>
+</tr>
+<tr class="odd">
+<td>B17</td>
+<td>4,121 · 10⁻⁷</td>
+<td>0/63</td>
+<td>47/63</td>
+</tr>
+<tr class="even">
+<td>A29</td>
+<td>2,599 · 10⁻¹⁵</td>
+<td>5/63</td>
+<td>63/63</td>
+</tr>
+<tr class="odd">
+<td>A30</td>
+<td>2,511 · 10⁻¹⁶</td>
+<td>63/63</td>
+<td>63/63</td>
+</tr>
+<tr class="even">
+<td>B25</td>
+<td>4,121 · 10⁻¹⁵</td>
+<td>2/63</td>
+<td>61/63</td>
+</tr>
+<tr class="odd">
+<td>B26</td>
+<td>4,121 · 10⁻¹⁶</td>
+<td>63/63</td>
+<td>63/63</td>
+</tr>
+</tbody>
+</table></div>
+<p>A verwendet 16 Zeiten und acht Gewichte. B ergänzt drei separat
+gerundete simulierte Kraftwerte. Die Zahl nach dem Buchstaben gibt die
+Nachkommastellen der frühen Anzeigen an. Kein gemeldetes Vorzeichen war
+falsch. Der Genauigkeitsvergleich ist eine hinreichende Zielgrösse,
+keine notwendige Schwelle. Für A30 und B26 erreicht die gesonderte
+Kontrolle bei W = 2054 ebenfalls jeweils beide Ziele in 63 Fällen. Die
+frühere Studie musste κ aus den Referenzparametern vorgeben. Jetzt
+werden die Intervalle allein aus den erlaubten Messwerten berechnet. Die
+Rückwirkung und das vorgegebene Endgewicht bleiben unverzichtbare
+Annahmen der Herleitung.</p>
+<h3 id="readme-herkunft-und-versuchsablauf">Herkunft und
+Versuchsablauf</h3>
+<ul>
+<li>Der Ordner vorstudie enthält alle 125 Dateien aus dem <a
+href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/64270e4c890aaf1372f925c1c0da94c3ea5c0533/research/rax_cqg/dust_collapse/p3_gewicht_und_uhr_v0_1/X6_Gewicht_und_Uhr_Pruefpaket.zip">Archiv
+in #544</a> unter einem kürzeren Ordnernamen. Die Originaldateien wurden
+byteweise verglichen. SHA-256 des Quellarchivs ist
+1a045d69ac744469526e4136c191a9033632daf89c6b459b9a1cc5c8406cb664.</li>
+<li>S51 bezeichnet die 51 bisherigen Fälle, C4 die vier Gegenbeispiele
+aus #544 und H8 acht weitere interne Fälle. Die 63 Geschichten umfassen
+31 Fälle N25 und 32 Fälle N26. Die κ-Zentren liegen zwischen 64 und
+134,5. Es gibt 31 positive und 32 negative Zielunterschiede.</li>
+<li>Die Auswertung wurde an bekannten Fällen entwickelt.
+Methodenstand.sha256 hält die drei Auswertedateien und Plan.json vor der
+Erzeugung von H8 fest. Diese interne Festlegung ist keine externe
+Verblindung oder unabhängige Zeitstempelung. Die zusätzlichen
+Untersuchungen in schnitt.py und spielraum.py erfolgten nach der Auswahl
+der Hauptverfahren.</li>
+<li>zusatz.py berechnet vier weitere Materialpaare in beiden Ordnungen.
+Zur nominalen Präparation bei W = 2048 kommen die in Plan.json
+angegebenen kleinen Quellenverschiebungen. Danach bleiben alle Parameter
+über vier Lasten fest. Die numerischen Zentren werden mit 108
+Dezimalstellen Rechenpräzision erzeugt. Für alle 32 Gleichgewichte prüft
+das Programm mit rationalen Zahlen den Radius r = 10⁻⁷⁰. Bei Rest F,
+Jacobi-Matrix J, Näherungsinverser R und Lipschitz-Schranke L aus dem
+Modell gilt in der Maximumsnorm α = ‖I−RJ‖ + ‖R‖Lr &lt; 10⁻³⁵ und ‖RF‖ +
+αr &lt; r. Die Abbildung x ↦ x−RF(x) ist in der jeweiligen Box
+kontrahierend und selbstabbildend. Positivität der freien Gewichte,
+kausale Reihenfolge und die Kraftgrenze 10⁻⁷ werden einschliesslich des
+Radius geprüft.</li>
+<li>struktur.py exportiert die beiden Kantenlisten und gemeinsame
+Konstanten. versuch.py bildet die Messpakete, entfernt Wiederholungen
+und übergibt 1 478 verschiedene Meldungen in Hash-Reihenfolge. Die 1 512
+Auswertungen ergeben sich aus 63 Fällen mit je 22 Haupt- und zwei
+Kontrollmessungen. Ein gesonderter Python-Prozess erhält im
+Arbeitsordner nur die drei Dateien aus eichung und über die
+Standardeingabe nur die Messungen. Er liest keine Falltabellen. Dies ist
+eine Trennung des Datenflusses innerhalb desselben Rechners.</li>
+<li>Erst nach Rückgabe der Eichintervalle werden die Referenzen
+verglichen und die Zielzeiten verwendet. Acht negative Eingabetests
+prüfen, dass unerlaubte Felder zurückgewiesen werden.</li>
+</ul>
+<h3 id="readme-reproduktion-und-einzelabfragen">Reproduktion und
+Einzelabfragen</h3>
+<p>Im entpackten Ordner X6_Kappa mit CPython 3.12 und Standardbibliothek
+ausführen. Getestet mit CPython 3.12.16 unter Linux. Der Rechner
+benötigt keinen Netzzugang. Ausgaben ausserhalb des geprüften Ordners
+speichern.</p>
+<pre><code>python3 -I -B -S verify.py --jobs 4</code></pre>
+<p>Der Lauf prüft alle Dateien gegen SHA256SUMS, verifiziert den
+Vorgänger über seine Prüfsummen und berechnet die neue Studie erneut.
+Mit der folgenden Option werden zusätzlich die Berechnungen aus #544
+wiederholt. Die noch älteren Archive prüft der Lauf über ihre
+gespeicherten Inhalte. Die Zahl der Prozesse ist von 1 bis 8
+einstellbar.</p>
+<pre><code>python3 -I -B -S verify.py --with-base --jobs 4</code></pre>
+<p>Für die reine Integritätsprüfung und für ein einzelnes Beispiel sind
+diese Aufrufe vorgesehen.</p>
+<pre><code>python3 -I -B -S verify.py --hash-only
+python3 -I -B -S eichung/lesen.py &lt; beispiele/A30.json</code></pre>
+<p>Die Beispiele A17, A30 und B26 gehören zu V25−. Dezimalwerte als
+Zeichenketten übergeben. Die beiden ausgegebenen ganzen Zahlen sind mit
+10⁻³⁷ zu multiplizieren. Einheiten und absolute Fehlerradien der Eingabe
+müssen zu den Modellgrössen passen. Der Status Ordnung bedeutet, dass
+die betreffende Alternative die Kausalbedingung am Ende verletzt.
+Kandidat bezeichnet eine verbleibende Möglichkeit.</p>
+<p>Ergebnisse.json enthält die Intervalle, Zielvorzeichen und
+identischen Meldungen. Ein vorangestelltes R kennzeichnet die separate
+Last 2054. Das Fragezeichen steht für ein nicht entschiedenes
+Vorzeichen. Schnitt.json fasst die direkten Kontrollen zusammen.
+Spielraum.json umfasst die nachträglichen Fehlerprüfungen. Dort bedeutet
+d_force = 0 eine Auswertung ohne separate Kraftanzeige. Prueflauf.txt
+dokumentiert einen Lauf aus einem frisch entpackten Archiv. Das Manifest
+umfasst alle Paketdateien ausser sich selbst.</p>
+</details>
+</article>
+</main>
+<footer>X6 Spectral Astrolabium &nbsp; · &nbsp; CST-DUST &nbsp; · &nbsp; Modellstudie vom 17. Dezember 2026<br>Die Tabellen und der vollständige Nachweis sind ohne Netzwerk und ohne JavaScript lesbar.</footer>
+<script>
+(function(){
+ const data={"A12": [0, 2, "110", [2, 0, 0]], "A15": [0, 25, "2,721 · 10⁻¹", [17, 0, 8]], "A17": [0, 26, "2,662 · 10⁻³", [18, 0, 8]], "A19": [0, 43, "2,748 · 10⁻⁵", [35, 0, 8]], "A21": [0, 47, "2,486 · 10⁻⁷", [39, 0, 8]], "A23": [0, 51, "2,748 · 10⁻⁹", [43, 0, 8]], "A25": [0, 53, "2,472 · 10⁻¹¹", [45, 0, 8]], "A27": [0, 59, "2,642 · 10⁻¹³", [47, 4, 8]], "A28": [0, 59, "2,729 · 10⁻¹⁴", [47, 4, 8]], "A29": [5, 63, "2,599 · 10⁻¹⁵", [51, 4, 8]], "A30": [63, 63, "2,511 · 10⁻¹⁶", [51, 4, 8]], "A31": [63, 63, "2,492 · 10⁻¹⁷", [51, 4, 8]], "B12": [0, 26, "4,121 · 10⁻²", [18, 0, 8]], "B15": [0, 43, "4,121 · 10⁻⁵", [35, 0, 8]], "B17": [0, 47, "4,121 · 10⁻⁷", [39, 0, 8]], "B19": [0, 51, "4,121 · 10⁻⁹", [43, 0, 8]], "B21": [0, 51, "4,121 · 10⁻¹¹", [43, 0, 8]], "B23": [0, 59, "4,121 · 10⁻¹³", [47, 4, 8]], "B24": [0, 59, "4,121 · 10⁻¹⁴", [47, 4, 8]], "B25": [2, 61, "4,121 · 10⁻¹⁵", [49, 4, 8]], "B26": [63, 63, "4,121 · 10⁻¹⁶", [51, 4, 8]], "B27": [63, 63, "4,121 · 10⁻¹⁷", [51, 4, 8]], "RA30": [63, 63, "2,748 · 10⁻¹⁶", [51, 4, 8]], "RB26": [63, 63, "4,121 · 10⁻¹⁶", [51, 4, 8]]};
+ const el=id=>document.getElementById(id);
+ function draw(){
+  const key=el('profile').value;
+  const [c,d,w,s]=data[key];
+  el('hits').textContent=c+' / 63';
+  el('answers').textContent=d+' / 63';
+  el('which').style.width=(100*d/63)+'%';
+  el('precision').style.width=(100*c/63)+'%';
+  el('width').textContent=w;
+  el('note').textContent=(key.startsWith('R')?'Kontrolle bei W = 2054':'Eichung bei W = 2042')+' · '+(key.includes('B')?'mit drei zusätzlichen Kraftanzeigen':'mit Zeiten und Gewichten');
+  el('breakdown').textContent='Ein eindeutiges Vorzeichen haben '+s[0]+' von 51 bisherigen Fällen, '+s[1]+' von 4 Gegenbeispielen und '+s[2]+' von 8 Zusatzfällen.';
+ }
+ el('profile').addEventListener('change',draw);draw();el('demo').hidden=false;
+})();
+</script></body></html>
