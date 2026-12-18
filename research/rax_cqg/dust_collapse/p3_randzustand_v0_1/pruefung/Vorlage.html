@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Randzustand und Reichweite der Modelluhr</title>
+<style>
+:root{--ink:#122d3e;--teal:#006b61;--orange:#a0451d;--paper:#f5f5ef;--line:#d4dedb;--muted:#486171;--blue:#284965}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;margin:0}
+header{color:#fff;background:#102d40;border-top:6px solid #61d2ba}
+main,header>div,footer{width:min(94%,960px);margin:auto}header>div{padding:21px 23px 28px}
+.mast,.legend,.line,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mast{font-size:13px;font-weight:650;letter-spacing:.08em;color:#bbe5dc;border-bottom:1px solid #ffffff42;padding-bottom:16px}
+.mast span+span{border:1px solid #ca916c;color:#ffddae;padding:4px 10px;border-radius:4px}
+h1,h2,h3,p,figure{margin:0 0 .75em}h1,h2,h3{line-height:1.12;letter-spacing:-.025em}
+h1{font:normal clamp(38px,6.3vw,63px)/1.07 Georgia,serif;letter-spacing:-.035em;margin:28px 0 14px}
+.lead{font-size:clamp(18px,2.5vw,21px);color:#e2f2f5;max-width:73ch;line-height:1.45}
+.meta{color:#bed5db;font-size:14px;margin:16px 0}nav{justify-content:start;gap:10px 24px;font-size:15px}nav a{color:#a3f3dc}a{color:var(--teal);text-underline-offset:4px}
+article{padding:25px 29px;border-radius:11px;background:white;border:1px solid var(--line);margin:18px 0;scroll-margin:8px}
+.cap{font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-size:13px;margin-bottom:12px}
+h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:14px}h3{font-size:20px;margin:23px 0 12px}p{max-width:84ch}
+.small,figcaption,footer{font-size:15px;color:var(--muted)}
+.steps,.split{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.steps div,.split div{border-top:3px solid var(--teal);background:#edf6f3;padding:13px 15px;font-size:16px}
+.steps b,.split b{display:block;font-size:19px;margin-bottom:4px}.steps div:last-child,.split div:last-child{background:#ecf2fa;border-color:var(--blue)}
+.note{padding:14px 16px;background:#fcf3e6;border-left:4px solid #b76a33;color:#603919;margin:15px 0 3px}
+.table{overflow:auto;margin:16px 0}table{border-collapse:collapse;width:100%;font-size:16px}td,th{border-bottom:1px solid var(--line);padding:11px 10px;text-align:right}th{font-size:14px;background:#edf3f3}td:first-child,th:first-child{text-align:left}td:not(:first-child){white-space:nowrap}
+.barrow{display:grid;grid-template-columns:54px 1fr 103px 72px;gap:13px;align-items:center;font-size:16px;padding:8px 0;border-bottom:1px solid #e3ebee}
+.bhd{color:var(--muted);font-size:13px}.barrow b,.barrow>span:last-child{text-align:right}.barrow.out b,.barrow.out span:last-child{color:var(--orange);font-weight:750}
+.track{position:relative;height:21px;background:#eff3f4}.track:after{content:'';position:absolute;left:83.333333%;top:-9px;bottom:-9px;width:2px;background:#162f3e}
+.track i{display:block;height:100%;background:#178678}.out .track i{background:#ba5d2b}
+.tick{position:relative;height:20px}.tick b{position:absolute;left:83.333333%;transform:translateX(-50%);white-space:nowrap}
+figcaption{margin:14px 0}
+.split{grid-template-columns:1fr 1fr}.split b{font-size:22px}.jump{font-weight:660;color:var(--teal)}
+form{display:grid;grid-template-columns:1.3fr 1.6fr repeat(3,.75fr);gap:12px;margin:17px 0}label{display:grid;gap:4px;min-width:0;color:var(--muted);font-weight:620;font-size:14px}
+select,button{font:600 16px system-ui;color:var(--ink);background:#fff;border:1px solid #9baeb2;border-radius:6px;padding:10px 8px;min-height:45px}
+button{cursor:pointer}select{width:100%;min-width:0}.buttons{display:flex;gap:7px;flex-wrap:wrap}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #c77e39;outline-offset:2px}
+.legend{font-size:14px;justify-content:start;gap:16px;color:var(--muted);margin:14px 0 9px}.legend i{display:inline-block;width:12px;height:12px;background:var(--blue);margin-right:5px}
+.legend span+span i{background:#0c9480}.line{margin-top:12px;font-size:16px}.dur{height:22px;display:flex;margin:7px 0;background:#edf1f3;border-radius:4px;overflow:hidden}.dur i{background:var(--blue)}.dur em{background:#0c9480}
+.answer{background:#edf5f1;padding:14px 16px;margin:14px 0 0;border-left:4px solid var(--teal)}.answer b{color:var(--teal)}
+details{border-top:1px solid var(--line);overflow-wrap:anywhere}summary{cursor:pointer;color:var(--teal);font-weight:670;padding:14px 0}details p{font-size:16px}pre{white-space:pre-wrap;word-break:break-word;background:#f1f5f5;padding:13px 15px;font:15px/1.6 ui-monospace,monospace;border-radius:4px}
+footer{padding:6px 15px 45px}.thin{margin-top:8px;font-size:14px;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:700px){.steps{grid-template-columns:1fr;gap:8px}.steps b{font-size:17px}.steps div{padding:11px 13px}.barrow{grid-template-columns:43px 1fr 78px 52px;gap:9px;font-size:14px}.bhd{font-size:12px}body{font-size:16px}header>div{padding:16px 10px 22px}.mast{font-size:11px}article{padding:20px 15px;margin:12px 0}nav{gap:10px 15px}form{grid-template-columns:repeat(6,1fr);gap:10px}label{grid-column:span 2}label:nth-child(-n+2){grid-column:span 3}td,th{padding:9px 6px;font-size:14px}.split{grid-template-columns:1fr;gap:8px}.tick b{font-size:12px}.buttons button{font-size:14px;padding:8px 9px}.line{font-size:15px}}
+@media(max-width:450px){.barrow{grid-template-columns:35px 1fr 67px 44px;gap:6px;font-size:13px}.bhd{font-size:11px}.tick b{left:80%}.mast{letter-spacing:.04em}td,th{font-size:13px}td:not(:first-child){white-space:normal}select{padding:9px 3px}}
+.barrow{grid-template-columns:112px 1fr 110px;gap:12px;font-size:16px}.tick b,.track:after{left:50%}.barrow b{color:var(--teal)}.barrow span:last-child{color:var(--ink)}.barrow:nth-of-type(even){border:0}
+.top{padding-top:16px}.faint{color:var(--muted);font-size:14px}.hero{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:670px;margin:22px 0}
+.hero>div{border-top:2px solid #7ccfc3;padding:12px 0;color:#cce3ee;font-size:15px}.hero>div+div{border-color:#f2b37b}.hero b{font-size:clamp(25px,5.8vw,42px);display:block;letter-spacing:-.03em;color:#96e5cc}.hero>div+div b{color:#ffcc99}
+form{grid-template-columns:1.5fr 1fr 1.4fr}.answer.bad{background:#fff2e8;border-color:var(--orange)}.answer.bad b{color:var(--orange)}.buttons{margin:10px 0}button{padding:10px 16px}
+.answer b{font-size:21px}.line strong{font-size:17px}.line span{color:var(--muted)}.dur{height:27px}th[scope=row]{background:transparent}
+@media(max-width:700px){.barrow{grid-template-columns:76px 1fr 79px;gap:7px;font-size:14px}form{grid-template-columns:1fr 1fr}form label:nth-child(n){grid-column:span 1}form label:nth-child(1){grid-column:span 2}.line{font-size:14px}.hero>div{font-size:13px}.line strong{font-size:15px}}
+@media print{body{background:white;font-size:11pt}nav,.buttons,form{display:none}section,figure,tr,details{break-inside:avoid}article{border:0;padding:8px 0}header,header *{background:white!important;color:#153645!important}details>p,details>pre{display:block}*{print-color-adjust:exact}}
+.barrow{grid-template-columns:50px minmax(0,1fr) 85px 68px;gap:10px;border-bottom:1px solid #e3ebee}
+.track:after,.tick b{left:90.909091%}.tick b{color:var(--ink)}
+.barrow.bhd{font-size:13px;color:var(--muted)}.barrow.bhd b{color:var(--ink)}
+.barrow.out b,.barrow.out span:last-child{color:var(--orange)}
+.barrow span:last-child{font-size:.94em}.track i{border-radius:0 4px 4px 0}
+.track{height:17px;border-radius:0 4px 4px 0}.out .track i{background:#b45828}
+.stopline{display:flex;align-items:center;gap:1em;margin:8px 0 10px;background:#f4efe8;color:#703717;padding:10px 14px;border-radius:4px;font-size:15px}
+.stopline strong{white-space:nowrap}.stopline span{flex:1}.stopline b{white-space:nowrap}
+.hero b{line-height:1.25}.hero>div{padding-bottom:0}.lead{max-width:70ch}
+form{grid-template-columns:1.15fr 1fr;gap:15px}
+table strong{color:var(--teal)}.highlight{background:#ecf8f3}
+#werte td,#werte th{font-size:15px;padding-inline:6px}
+.mainfig{margin-top:20px}summary{font-size:16px}details:last-of-type{border-bottom:1px solid var(--line)}
+header .tag{color:#a6d9d5;letter-spacing:.1em;font-size:13px;font-weight:600}
+small{font-size:.88em}.panel{border-radius:7px;background:#f2f6f6;padding:12px 16px;margin-top:12px}.panel p:last-child{margin:0}.hero{margin-bottom:16px}
+#einzelfall{margin-top:16px}.answer b{font-size:18px}
+@media(max-width:700px){.barrow{grid-template-columns:32px 1fr 70px 46px;gap:6px;font-size:14px}.barrow.bhd{font-size:12px}.hero{gap:16px}.hero b{font-size:29px}form{grid-template-columns:1fr;gap:9px}form label:nth-child(n){grid-column:span 1}#werte td,#werte th{font-size:14px}table{font-size:14px}}
+@media(max-width:470px){.barrow{grid-template-columns:25px 1fr 59px 40px;gap:5px;font-size:12.5px}.barrow.bhd,.tick b{font-size:11px}.tick b{left:90.9%}.stopline{font-size:13px;gap:8px;padding:10px}.stopline b{font-size:12px}.hero>div{font-size:13px}td,th,#werte td,#werte th{font-size:12.5px;padding:9px 4px}.table{margin-inline:-4px}.answer{padding:12px}h1{font-size:36px}.panel{padding:12px}summary{font-size:15px}}
+@media print{.hero{display:flex;gap:40px}.mainfig, .panel, .table{break-inside:avoid}.mast{border-color:#888}.table{overflow:visible}h2,h3,summary{break-after:avoid}details{break-inside:auto}.interactive{display:none}}
+</style>
+</head>
+<body>
+<header id="oben"><div>
+<div class="mast"><span>X6 &nbsp; / &nbsp; SPECTRAL ASTROLABIUM</span><span>P3 OFFEN</span></div>
+<h1>Wie lange bleibt die Uhr<br>im 2-%-Band?</h1>
+<p class="lead">Ohne Endkraft und ohne Zusatzträgheit hält die Modelluhr ihre Eichung über sechs zusätzliche Ereignisse in allen 15 Fällen. Beim siebten wird die erste Abweichung zu gross. Beim achten würde der Messimpuls beide Zeigerpaare umkehren.</p>
+<div class="hero"><div><b>15 von 15</b>bis X₆ im Band</div><div><b>14 von 15</b>bei X₇ im Band</div></div>
+<p class="meta">CST-DUST &nbsp;·&nbsp; Randzustand und Reichweite &nbsp;·&nbsp; 18. Dezember 2026</p>
+<nav aria-label="Kapitel"><a href="#verlauf">Reichweite</a><a href="#kraft">Endkraft</a><a href="#vergleich">Vergleich</a><a href="#labor">Fälle prüfen</a><a href="#belege">Nachweis</a></nav>
+</div></header>
+<main>
+<article id="verlauf">
+<div class="cap">01 &nbsp; / &nbsp; Dauerprüfung</div>
+<h2>Eine Eichung für die ganze Folge</h2>
+<p>Die Uhr wird bei Ereignis 9 für jeden Verlauf einmal geeicht. Ab 10 schätzt sie die jeweilige Zeitspanne aus den mechanischen Signalen. Erst danach wird der Feldwert zum Vergleich aufgedeckt. X₁ bis X₈ sind acht zusätzlich angenommene Ereignisse nach 10.</p>
+<figure class="mainfig">
+<h3>Grösste obere Fehlergrenze je Ereignis</h3>
+@@GRAPH@@
+<div class="stopline"><strong>X₈</strong><span>Messimpuls würde die Zeiger umkehren</span><b>15 gesperrt</b></div>
+<figcaption>Balken ab null für die freie Regel mit I = 0. Die senkrechte Linie markiert 2 %. Die rechte Spalte zählt die Fälle innerhalb des Bands. Die Hüllen decken unabhängig wechselnde Lasten von −10⁻⁶ bis +10⁻⁶ je Kontakt ab.</figcaption>
+</figure>
+<p><strong>Der knappe Fall Z.</strong> Hier startet das Material bei U₇ = 0. Bei X₇ liegt die Abweichung zwischen 2,0058 und 2,0110 %. Bereits die untere Grenze liegt über 2 %. Auch mit den gerundeten Anzeigen bei Nulllast bleibt der Befund bestehen.</p>
+<div class="note"><strong>Warum der achte Messwert fehlt.</strong> Jeder Abgriff bremst die Zeiger. Bei X₈ wäre die verbleibende Vorwärtsgeschwindigkeit nach dem Stoss in beiden Paaren negativ. Die Rechnung stoppt vorher. Am Rad sind noch über 58 von 64 Energieeinheiten verfügbar. Die Feldzeit läuft weiter.</div>
+</article>
+<article id="kraft">
+<div class="cap">02 &nbsp; / &nbsp; Randbedingung</div>
+<h2>Kann die Vorgeschichte die Endkraft liefern?</h2>
+<p>Die alte Wirkung lässt den Wert der Endkraft offen. Sind 8 und 9 bereits allein aus ihren Eingängen berechnet, bleibt in der früheren freien Zeitgleichung an 9 eine Reaktion von mehr als 0,002286. Das gilt für die vier geprüften Ausgangszustände P, Z, N25 und N26 bei jeder zulässigen Wahl der Endkraft an 10.</p>
+<p>Eine Feder, die den Materialwert an 10 zum Startwert U₇ zurückzieht, hat am bisherigen Kraftanschluss ebenfalls eine klare Grenze. In den sechs Grundfällen liegt der Fehler bei der bisherigen Zusatzträgheit stets über 3,209 %. Der Nachweis umfasst auch nichtlineare Rückstellkräfte.</p>
+<h3>Eine neue lokale Regel mit zwei Speicherplätzen</h3>
+<div class="steps"><div><b>8 und 9</b>Das Register nimmt die beiden Materialwerte auf.</div><div><b>10</b>Die Feder bezieht sich auf U₈. Das Register rückt weiter.</div><div><b>X₁</b>Die Feder bezieht sich jetzt auf U₉. Die Steifigkeit bleibt gleich.</div></div>
+<p>Mit vierfacher Federsteifigkeit 4H und der bisherigen Zusatzträgheit liefert die Regel bei 10 alle 15 Treffer. Im lokalen Fall P beträgt ihre Kraft etwa −0,1007. Die frühere Vorgabe lag bei +7,1. Der Erfolg beim Uhrvergleich lässt also verschiedene Kräfte zu.</p>
+<p class="small">Die Speicherregel entstand nach Vorversuchen. Die Kontakte übertragen Kraft und Gegenkraft. Das Kopieren der Materialwerte wird als Modellregel vorausgesetzt.</p>
+</article>
+<article id="vergleich">
+<div class="cap">03 &nbsp; / &nbsp; Übertragung</div>
+<h2>Was am ersten Zusatzereignis passiert</h2>
+<p>Bei X₁ überschreitet die 4H-Regel in allen 15 Fällen das Band. Selbst die günstigste zulässige konstante Zusatzträgheit lässt mehr als 2,592 % Fehler. Die freie Variante mit I = 0 wurde anschliessend als Kontrolle geprüft.</p>
+<div class="table"><table><thead><tr><th scope="col">Feder · Trägheit</th><th scope="col">Fehler bei 10</th><th scope="col">Fehler bei X₁</th></tr></thead><tbody>@@RESULTS@@</tbody></table></div>
+<p class="small">Gezeigt sind die nach aussen gerundeten Prozentbereiche über alle 15 Fälle. H bezeichnet die Materialsteifigkeit. I⋆ = 1,45 · 10⁻⁶ ist die bisherige Zusatzträgheit. Bei I = 0 bleibt die Masse des Federmechanismus erhalten.</p>
+<div class="panel"><h3 style="margin-top:0">Warum die Zusatzträgheit so viel ausmacht</h3>
+<p>Ein schwach gespannter Kontakt verlängert den Federrücklauf besonders stark, wenn das Gerät eine zusätzliche Trägheit bewegen muss. Im freien Fall P mit I⋆ wächst der Rücklauf von rund 0,1345 bei 9 auf rund 0,998 bei X₁. Ohne Zusatzträgheit dauert er dort jeweils rund 0,054 Modellzeiteinheiten.</p></div>
+</article>
+<article id="labor">
+<div class="cap">04 &nbsp; / &nbsp; Einzelprüfung</div>
+<h2>Die 15 Fälle im Detail</h2>
+<p>Vergleiche die sechs Varianten bei 10 und X₁. Die lange Folge unten gehört jeweils zur freien Regel ohne Zusatzträgheit.</p>
+<div class="interactive" hidden id="ui">
+<form id="wahl"><label>Präparation<select id="fall">@@CASES@@</select></label><label>Feder und Zusatzträgheit<select id="geraet">@@DEVICES@@</select></label></form>
+<div class="buttons"><button type="button" id="reset">Fall Z · frei · I = 0</button><button type="button" id="probe">Fall P · 4H · I⋆</button></div>
+<div aria-live="polite" id="einzelfall">
+<p id="beschreibung" class="small"></p><div class="answer" id="urteil"></div>
+<div class="table"><table id="werte"><thead><tr><th scope="col">Kontakt</th><th scope="col">Aktive Zeit</th><th scope="col">Rücklauf</th><th scope="col">Fehler</th></tr></thead><tbody id="output"></tbody></table></div>
+<p id="rech" class="small"></p>
+<h3 id="serie"></h3><div id="einzel"></div>
+</div>
+<p class="small">Zeiten und Kräfte sind gerundete Intervallmitten zur Orientierung. Für Fehler zeigt die Tabelle äussere Grenzen und die Grafik die obere Grenze. Die beiden X₁-Rechnungen verwenden getrennte Löser. Ihre Hüllen können geringfügig voneinander abweichen.</p>
+</div>
+<details><summary>Alle Fälle bei X₆ und X₇ als Tabelle</summary><div class="table"><table><thead><tr><th scope="col">Fall</th><th scope="col">Fehler bei X₆</th><th scope="col">Fehler bei X₇</th></tr></thead><tbody>@@LONG@@</tbody></table></div><p class="small">Bei den neun zusätzlichen lokalen Fällen geben die beiden Zahlen κ und H/κ an. W = 2050 und U₇ = −1/32 gelten für alle neun.</p></details>
+</article>
+<article id="belege">
+<div class="cap">05 &nbsp; / &nbsp; Prüfbericht</div>
+<h2>Nachweis und Grenzen</h2>
+<p>Die 15 Varianten sind interne Modellfälle. Die Auswertung verwendet Signale des jeweils erfolgten Kontakts. Ein unabhängiger Nachweis physikalischer Eigenzeit und die Freigabe der P3-Prüfpunkte bleiben offen.</p>
+<p>Die Hauptrechnung wurde mit einem zweiten Feldlöser, einer numerischen Gegenrechnung der Mechanik und getrennten Messdaten geprüft. Bei den 13 lokalen Fällen blieb das Ergebnis auch ohne frühere Messdateien bytegleich.</p>
+@@PROOF@@
+<h3>Nächster Versuch</h3>
+<p>Den Messimpuls schrittweise verkleinern und dabei die Auflösung der Anzeige, die Eichung und das Energiebudget festhalten. Entscheidend ist, ob sich die Reichweite verlängert, ohne dass die schwächeren Signale die Zeitmessung zu ungenau machen. Fall Z bei X₇ und die Zeigersperre bei X₈ sind getrennt zu prüfen.</p>
+</article>
+</main>
+<footer>Ausgangspunkt ist <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/561">X6 · Vorstudie #561</a> auf <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/74cd0c5c9f00d3789c541768681dab9ea82218be">74cd0c5</a>. Der Bericht funktioniert offline. Reproduktion im entpackten Prüfpaket mit <code>python3 -IBS verify.py</code>. &nbsp; <a href="#oben">Nach oben ↑</a></footer>
+<script>
+'use strict';
+const daten=@@DATA@@;
+const el=id=>document.getElementById(id);
+function zeigen(){
+ const tag=el('fall').value, device=el('geraet').value, fall=daten[tag], s=fall.runs[device];
+ el('beschreibung').textContent=fall.text;
+ const a=el('urteil');
+ a.className='answer'+(s.ok?'':' bad');
+ a.innerHTML='<b>'+s.titel+'</b><br>'+s.befund;
+ el('output').innerHTML=s.rows;
+ el('rech').textContent=s.info;
+ el('serie').textContent=fall.label+' · frei mit I = 0';
+ el('einzel').innerHTML=fall.chart;
+}
+function setze(tag,d){el('fall').value=tag; el('geraet').value=d; zeigen()}
+el('wahl').addEventListener('change',zeigen);
+el('reset').addEventListener('click',()=>setze('Z','0_0'));
+el('probe').addEventListener('click',()=>setze('P','4_I'));
+setze('Z','0_0');el('ui').hidden=false;
+</script>
+</body>
+</html>
