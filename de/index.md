@@ -3,6 +3,8 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
+**18. Dezember 2026** · [Staubball · Anfangsreaktionen von N25 und N26](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_anfangsreaktionen_v0_1/)
+
 [Photonik-Laborbuch öffnen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
 [Wiki: X6 verständlich erklärt](https://thomasmgfeller.github.io/x6-spectral-astrolabium/wiki/de/)
@@ -56,7 +58,7 @@ Im Laborbuch „03 · Daten-Replay“ wählen und „Synthetisches Beispiel lade
 
 [Versuchsplanung und Prinzipschema ansehen →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/experiments/photonic-two-qubit/README.md)
 
-## RAX-CQG · NEU · CAUSAL-SET BENCHMARK 0.2.0 · 16.10.2026
+## RAX-CQG · CAUSAL-SET BENCHMARK 0.2.0 · 16.10.2026
 
 Repariertes Forschungslabor für endliche kausale Ordnungen: echte Spektren, Intervallzählung, Rohdaten und reproduzierbare Gegenprüfungen.
 
@@ -79,6 +81,17 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 
 Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
 
+### Können N25 und N26 mit denselben Reaktionen beginnen?
+
+18. Dezember 2026
+
+In der offenen Variante A von Autonomie 5 gibt es bei identischer Präparation kein gemeinsames Tripel. Wenn beide Ordnungen Lösungen haben, unterscheidet sich mindestens eine der drei Anfangsreaktionen um mehr als 0,00018962.
+
+**P3 HOLD · Die physikalische Anfangsregel bleibt offen.**
+
+- [Studie und Reproduktionspaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_anfangsreaktionen_v0_1/index.html)
+- [Interaktiven Prüfbericht lesen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_anfangsreaktionen_v0_1/X6_Anfangsreaktionen.html)
+
 **Wissenschaftlicher Gesamtbericht · 11. Dezember 2026**
 
 P3 bleibt auf HOLD. Die acht frühen Radiuswerte sind Teil der 60 noch nicht ausgeführten Prüfpunkte. Der Gesamtbericht verbindet 43 Einträge und zeigt, welche Voraussetzungen fehlen.
@@ -95,6 +108,8 @@ Auf Google Colab stimmen alle 59 Ergebnisdateien der vier Studien bytegenau mit 
 
 - [Prüfbericht und Downloads →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/colab/index.html)
 - [Die vier Studien →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/index.html)
+
+[Gutachten zur Uhr bei 21 →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_uhr_21_gutachten_v0_1/)
 
 ### Vollständiger C-Rang unter y4 = y5
 

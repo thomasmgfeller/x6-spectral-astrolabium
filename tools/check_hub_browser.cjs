@@ -44,6 +44,24 @@ async function main() {
     checks.push('English entry has three routes and a keyboard-accessible skip link');
     for (const lang of ['', 'de/']) {
       await page.goto(base + lang);
+      const reactions = page.locator('article[aria-labelledby="dust-reactions-title"]');
+      const published = '2026-12-18';
+      assert.equal(await page.locator('.hub-update time').getAttribute('datetime'), published);
+      assert.equal(await reactions.locator('time').getAttribute('datetime'), published);
+      assert.match(await reactions.innerText(), lang ? /0,00018962/ : /0\.00018962/);
+      assert.equal(await page.locator('.hub-update a').getAttribute('href'),
+                   await reactions.locator('a').first().getAttribute('href'));
+      await reactions.locator('a').first().click();
+      assert.equal(await page.locator('header time').getAttribute('datetime'), published);
+      const archive = await page.request.get(await page.locator('a[download]').evaluate(a => a.href));
+      assert.equal(archive.status(), 200);
+      assert.equal(require('node:crypto').createHash('sha256').update(await archive.body()).digest('hex'),
+                   '299a6467a866db5e50ebf7407d716b514597c4d175e04512169a9e0728f13515');
+      await page.locator('nav a').first().click();
+      assert.equal(await page.locator('#grenze').innerText(), '> 0,00085763');
+      await page.locator('#minimum').click();
+      assert.equal(await page.locator('#grenze').innerText(), '> 0,00018962');
+      await page.goto(base + lang);
       const clock = page.locator('article[aria-labelledby="dust-clock-title"]');
       assert.equal(await clock.locator('time').getAttribute('datetime'), '2026-12-13');
       assert.match(await clock.innerText(), /59/);
@@ -70,6 +88,7 @@ async function main() {
       assert.match(await page.locator('h1').innerText(), /Vollständiger C-Rang/);
       assert.equal(await page.locator('#faelle tbody tr').count(), 32);
     }
+    checks.push('Both homepages date the N25/N26 result and open the checked archive and interactive bounds');
     checks.push('Both homepages open the clock report, all six downloads and the archived 32-case C-rank report');
     await page.goto(base + 'app/signal-lab.html');
     await page.locator('#sl-run').click();
