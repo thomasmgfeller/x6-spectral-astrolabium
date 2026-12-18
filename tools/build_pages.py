@@ -33,6 +33,9 @@ ROOT_FILES = {
 # These two applications construct some data URLs dynamically. Keep the complete
 # app/ tree above and these external payloads; do not depend on JS string parsing.
 RUNTIME_FILES = {
+    # CST-DUST Autonomy 6, causal past of event 21.
+    'research/rax_cqg/dust_collapse/p3_autonomie_6_v0_1/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/p3_autonomie_6_v0_1/X6_Autonomie_6_Pruefpaket.zip',
     # CST-DUST initial reactions in N25 and N26.
     'research/rax_cqg/dust_collapse/p3_anfangsreaktionen_v0_1/SHA256SUMS',
     'research/rax_cqg/dust_collapse/p3_anfangsreaktionen_v0_1/X6_Anfangsreaktionen_Pruefpaket.zip',

@@ -3,7 +3,7 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
-**18 December 2026** · [Dust ball · Initial reactions in N25 and N26](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_anfangsreaktionen_v0_1/)
+**18 December 2026** · [Dust ball · Autonomy 6 before event 21](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_autonomie_6_v0_1/)
 
 [Open photonics lab notebook (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,17 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 ## CST-DUST · Dust ball · How does classical, dynamical spacetime with matter emerge from discrete events?
 
 A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
+
+### What can we know before event 21?
+
+18 December 2026
+
+Given the same preparation data, admissible N25 and N26 solutions differ in at least one weight at events 16 and 19 by more than 0.00001227. Within either order, all three initial reactions can differ even when all times and weights in the causal past of 21 agree.
+
+**P3 HOLD · How to prepare the weights causally remains open.**
+
+- [Study and reproduction package (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_autonomie_6_v0_1/index.html)
+- [Read the review (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_autonomie_6_v0_1/X6_Autonomie_6_Gutachten.html)
 
 ### Can N25 and N26 start with the same reactions?
 

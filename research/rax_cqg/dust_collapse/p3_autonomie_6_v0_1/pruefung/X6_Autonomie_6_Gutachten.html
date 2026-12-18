@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Was wissen wir vor Ereignis 21? | Autonomie 6</title>
+<style>
+:root{color-scheme:light;--ink:#132f3b;--sea:#006856;--muted:#44606a;--line:#cedddc;--tealbg:#e6f4ee;--paper:#fbfaf6;--brown:#87490d}
+*{box-sizing:border-box}
+body{overflow-wrap:anywhere;margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#103541;color:#f9fbf7}
+.wrap,main,footer{max-width:880px;margin:auto;padding:36px clamp(17px,5vw,56px)}
+header .wrap{padding-top:27px;padding-bottom:35px}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.78rem;letter-spacing:.105em;font-weight:750;text-transform:uppercase;color:#a8e1ce}
+.flag{display:inline-block;letter-spacing:.06em;font-weight:800;background:#ffdfad;color:#673400;border-radius:5px;padding:4px 10px}
+h1,h2,h3{line-height:1.16;letter-spacing:-.022em;margin:0 0 .55em}
+h1,h2{font-family:Georgia,serif;font-weight:500;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6.4vw,3.7rem);margin:32px 0 18px}
+h2{font-size:clamp(1.6rem,4vw,2.1rem)}
+h3{font-size:1.1rem;margin-top:1.45rem}
+p{margin:.8em 0}header p{font-size:1.15rem;line-height:1.55;max-width:66ch}
+.meta{font-size:.87rem;color:#c1dadd;margin:24px 0 0}
+main{padding-top:0;padding-bottom:0}
+section{padding:32px 0;border-bottom:1px solid var(--line)}
+.k{display:block;font-size:.76rem;color:var(--sea);font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+a{color:#005e64;text-decoration-thickness:1px;text-underline-offset:.17em}
+nav{display:flex;gap:7px 24px;flex-wrap:wrap;padding:17px 0;font-weight:650;font-size:.93rem;border-bottom:1px solid var(--line)}
+nav a{padding:4px 0}
+.note,.criterion{padding:15px 19px;border-left:4px solid var(--sea);background:var(--tealbg);margin:20px 0}
+.criterion{background:#fff1dc;border-color:#a25b13}
+.eq{font-family:Georgia,serif;text-align:center;font-size:clamp(1.1rem,3.2vw,1.38rem);background:#fff;padding:16px 6px;margin:17px 0;border-block:1px solid var(--line)}
+small,.sm,figcaption{display:block;font-size:.89rem;line-height:1.55;color:var(--muted)}
+sub,sup{line-height:0;font-size:.74em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:16px 0}
+.card{padding:16px;border:1px solid var(--line);background:white;border-radius:9px}
+.card strong{display:block;font-size:1.13rem;color:var(--sea);margin-bottom:7px}
+table{border-collapse:collapse;width:100%;font-size:.94rem;text-align:right;margin:15px 0 7px}
+th,td{padding:.56rem .48rem;border-block:1px solid var(--line)}
+th{color:var(--muted);font-weight:650}
+th:first-child,td:first-child{text-align:left}
+tbody tr:nth-child(odd){background:#f0f4ef}
+caption{text-align:left;margin:.4em 0;font-weight:700}
+details{margin:18px 0;background:white;border:1px solid var(--line);border-radius:7px;padding:0 16px}
+summary{cursor:pointer;font-weight:700;padding:14px 0;color:var(--sea)}
+details[open]{padding-bottom:10px}
+details p{font-size:.96rem}
+li{padding:3px 0}ol,ul{padding-left:23px}
+figure{margin:1.2em 0;padding:17px;background:white;border:1px solid var(--line);border-radius:9px}
+.axis{position:relative;height:87px;margin:22px 6px 8px}
+.axis span{position:absolute;text-align:center;font-size:.81rem;line-height:1.3;font-weight:650;transform:translateX(-50%);white-space:nowrap}
+.track{position:absolute;inset:39px 0 auto 0;height:4px;background:#c3d6d6}
+.pin{position:absolute;top:34px;border-radius:50%;height:14px;width:14px;margin-left:-7px;background:var(--sea)}
+.cut{position:absolute;top:9px;bottom:26px;width:2px;left:50%;background:#965211}
+.band{position:absolute;top:27px;height:28px;left:47.01%;width:5.98%;background:#ffe7bf}
+.foot{font-size:.86rem;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #bc6920;outline-offset:3px}
+@media(max-width:600px){body{font-size:16px}.row{grid-template-columns:1fr}table{font-size:clamp(.74rem,3.5vw,.91rem)}th,td{padding:.54rem .15rem}figure{padding:12px}.axis span{font-size:.75rem}.wrap,main,footer{padding-inline:15px}.top{font-size:.71rem}details{padding:0 12px}header p{font-size:1.05rem}section{padding-block:26px}}
+@media(max-width:375px){table{font-size:.705rem;letter-spacing:-.02em}.axis span{font-size:.69rem}th,td{padding:.5rem .09rem}}
+@media screen and (max-width:480px){
+table,tbody,caption,tr,td,th{display:block;width:100%;text-align:left;font-size:.945rem;letter-spacing:normal}
+table{margin-top:15px}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+tbody tr{padding:6px 11px;border-top:1px solid var(--line)}
+tbody tr th,tbody tr td{border:none;padding:.18rem 0}
+tbody tr td{display:flex;gap:.5rem;justify-content:space-between;text-align:right}
+tbody tr td::before{content:attr(data-spalte);text-align:left;color:var(--muted)}
+}
+@media print{body{font-size:11pt;background:white}header,.top,.meta{color:var(--ink);background:none}h1{font-size:26pt}h2{font-size:19pt}nav{display:none}.wrap,main,footer{max-width:none;padding:10px}section{padding:15px 0}table,figure,.note,.row,.criterion{break-inside:avoid}h2,h3{break-after:avoid}a{color:inherit}details{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top"><span>X6 &nbsp; / &nbsp; CST-DUST &nbsp; / &nbsp; Autonomie 6</span><span class="flag">P3 · HOLD</span></div>
+<h1>Was wissen wir vor Ereignis 21?</h1>
+<p>Die Gewichte an 16 und 19 unterscheiden die beiden Fortsetzungen, wenn die Präparationsdaten bekannt sind. Selbst bei gleicher Ordnung reichen diese Gewichte und alle früheren Zeiten im kausalen Vergangenheitsbereich von 21 für die drei Anfangsreaktionen nicht aus.</p>
+<div class="meta">Internes mathematisches Gutachten &nbsp; · &nbsp; 18. Dezember 2026 &nbsp; · &nbsp; Offene Variante A</div>
+</div></header>
+<main>
+<nav aria-label="Abschnitte"><a href="#urteil">Urteil</a><a href="#reaktion">Randwirkung</a><a href="#gewichte">Gewichte</a><a href="#paare">Gegenpaare</a><a href="#stabil">Stabilität</a><a href="#weiter">Nächster Test</a></nav>
+<section id="urteil">
+<span class="k">01 &nbsp; Geprüfter Satz</span>
+<h2>Welche gemeinsame Vorgabe scheitert?</h2>
+<p>Das Artefakt grenzt den Ausschluss im Kern richtig ein. Seien Reihe, Tabellenzeile, Stellwort, Steifigkeit und die vier Impulse für N25 und N26 gleich. Wenn beide Ordnungen eine zulässige stationäre Lösung haben, unterscheiden sich ihre Reaktionen <strong>in mindestens einer der drei Komponenten</strong> um mehr als 0,00018962.</p>
+<div class="eq">‖J<sup>(25)</sup> − J<sup>(26)</sup>‖<sub>∞</sub> &gt; 0,00018962</div>
+<p>Ein vorgegebenes gemeinsames Tripel kann daher höchstens zu einer Ordnung passen. Es kann auch zu keiner passen. Ob die Reaktion an jeder einzelnen Stelle verschieden sein muss, bleibt offen.</p>
+<div class="note"><strong>Beide Fälle kommen tatsächlich vor.</strong> Beim bekannten Beispiel H mit k = 32, W = 2048, K = 2²¹ und p = (0, −10⁻¹⁴, 10⁻¹⁴, 0) existiert je eine Lösung mit eigenem Tripel. Der Abstand dieser beiden Tripel ist 0,01772124. Dieses Beispiel belegt keine Existenz an jedem anderen Punkt.</div>
+<details><summary>Wie weit reicht die Nachrechnung?</summary>
+<p>Wir haben den Originalprüfer wiederholt und die Zeitbereiche und Trennzertifikate mit einer getrennt implementierten Rechnung kontrolliert. Diese verwendet Vorzeichen der ursprünglichen Polynome und rationale Grenzen. Alle 1’408 Intervalle, 2’816 Zeitquader, 43’648 freien Gewichtsspalten und 11’264 Ausgangssteigungen bestanden die Kontrolle.</p>
+<p>Die 76 Zeilen umfassen H mit 1 ≤ |k| ≤ 32 und G mit 1 ≤ |k| ≤ 6. Für ganzzahliges k werden alle reellen W von 0 bis 4096, K ≥ 2²¹ und |p<sub>i</sub>| ≤ 10⁻⁷ abgedeckt. Die offenen Ausgänge und sechs Kopplungsänderungen bleiben wie in der veröffentlichten Variante A.</p>
+<p>Beide Wege teilen die Modelldaten und die veröffentlichten Multiplikatoren. Eine externe Replikation steht aus. Der eingereichte Ausschnitt beginnt mitten im Satz. Die Bewertung bezieht sich auf die sichtbaren Aussagen und den veröffentlichten Originalsatz.</p></details>
+</section>
+<section id="reaktion">
+<span class="k">02 &nbsp; Die zentrale Frage</span>
+<h2>Welche Rolle spielen die Anfangsreaktionen?</h2>
+<p>Die Uhrzeiten an 0, 1 und 2 sind festgehalten. Für die stationäre Lösung ergeben sich die Reaktionen aus der Ableitung der Kantenwirkung nach diesen Zeiten. Die zulässigen Variationen der festgehaltenen Zeiten verschwinden. Daraus folgt keine Vorschrift, die drei Reaktionen vorab einzustellen.</p>
+<div class="row"><div class="card"><strong>Offene Randaufgabe</strong>Die Lösung liefert ein Tripel. Mehrere Lösungen zu denselben Vorgaben dürfen verschiedene Antworten haben.</div><div class="card"><strong>Zusätzliches Anfangsgesetz</strong>Eine unabhängige Quelle könnte ein Tripel fordern. Dann muss die vollständige Lösung diese Vorgabe erfüllen. Erst hier greift der Ausschluss einer gemeinsamen Last.</div></div>
+<p>Beide Rollen sind mathematisch vereinbar. Eine berechnete Antwort lässt sich durch ein zusätzliches Randgesetz einschränken. Ob ein physikalisches System dieses Gesetz realisiert, muss gesondert gezeigt werden.</p>
+<details><summary>Wie entsteht die Abhängigkeit von der Lösung?</summary>
+<p>Eine Relation von i nach j trägt den Fluss f<sub>ij</sub> = c<sub>ij</sub> w<sub>j</sub> (t<sub>j</sub> − t<sub>i</sub>). Die Reaktion an i ist die Summe der ausgehenden Flüsse abzüglich der eingehenden. Für einen nach unten abgeschlossenen Anfang D gilt</p>
+<div class="eq">J<sub>i</sub> − J<sub>i</sub><sup>D</sup> = ∑<sub>j ausserhalb D, i ≺ j</sub> f<sub>ij</sub>.</div>
+<p>Alle Vorgänger sind schon in D. Die Differenz besteht aus ausgehenden Beiträgen über den Schnitt. Ein globales Randwertproblem kann solche Beiträge enthalten, ohne eine physikalische Signalübertragung in die Vergangenheit zu beschreiben. Auch die offenen Ausgänge tragen zur Randvariation bei.</p></details>
+<h3>A6.1 · Eine einfache Quellenregel scheitert</h3>
+<p>Ziehe von J die Reaktion der isolierten Anfangskette ab und nenne den Rest δ. Könnte überall dieselbe Formel δ<sub>i</sub> = u + v t<sub>i</sub> gelten? Das würde die mittlere Reaktion auf die Gerade durch die beiden äusseren Werte legen. Tatsächlich liegt sie in jeder zulässigen Lösung um <strong>mehr als 0,155424</strong> darüber.</p>
+<p>Selbst die beste solche Gerade verfehlt mindestens einen der drei Werte um mehr als 0,077712. Dieser Ausschluss betrifft die Zusatzreaktion an allen drei Stellen. Andere Quellen, etwa unterschiedliche Kopplungen je Ereignis, bleiben offen.</p>
+</section>
+<section id="gewichte">
+<span class="k">03 &nbsp; A6.2 · Bedingte Erkennung</span>
+<h2>Welche Information trennt N25 und N26?</h2>
+<p>Zur strikten kausalen Vergangenheit von 21 gehören in beiden Ordnungen genau die Ereignisse <strong>0, 1, 2, 15, 16, 17, 19, 20 und 22</strong>. Die Nummern geben die zeitliche Reihenfolge nicht an. Bei gleichen Vorgaben stimmen dort alle Zeiten überein. Als freie Gewichte bleiben nur w<sub>16</sub> und w<sub>19</sub>.</p>
+<p>Bei zwei Lösungen unterschiedlicher Ordnung mit denselben Vorgaben unterscheidet sich mindestens eines dieser Gewichte um mehr als <strong>0,00001227</strong>. Zur Zuordnung einer zulässigen Lösung reicht die folgende Kombination.</p>
+<div class="eq">R = a w<sub>16</sub> − w<sub>19</sub> + m d<br><small>d = (p<sub>20</sub> − p<sub>17</sub>) / 10⁻¹¹</small></div>
+<table><caption>Feste Schwellen für jede Reihe</caption><thead><tr><th>Reihe</th><th>a</th><th>m</th><th>Schwelle h</th><th>Abstand &gt;</th></tr></thead>
+<tbody><tr><th>H</th><td data-spalte="a">0,0252</td><td data-spalte="m">0</td><td data-spalte="Schwelle h">−0,005476</td><td data-spalte="Abstand &gt;">0,00000299</td></tr><tr><th>G</th><td data-spalte="a">0,0368</td><td data-spalte="m">−1,91</td><td data-spalte="Schwelle h">−0,009059</td><td data-spalte="Abstand &gt;">0,00000192</td></tr></tbody></table>
+<div class="note"><strong>R &gt; h ergibt N25</strong> mit der kleineren Wurzel an 21. <strong>R &lt; h ergibt N26</strong> mit der grösseren. Bei unzureichender Auflösung bleibt das Urteil offen. Die Regel setzt voraus, dass die Daten zu einer zulässigen Modelllösung gehören.</div>
+<figure>
+<figcaption><strong>Beide Lösungen der Reihe H bei k = 32</strong><br>Abstand R − h in Millionsteln. Die schattierte Zone um null ist für exakte zulässige H-Lösungen ausgeschlossen.</figcaption>
+<div class="axis" aria-hidden="true"><div class="track"></div><div class="band"></div><div class="cut"></div><div class="pin" style="left:18.64545%"></div><div class="pin" style="left:81.87666%"></div><span style="left:18.64545%;top:0">N26<br>−31,35</span><span style="left:81.87666%;top:0">N25<br>+31,88</span><span style="left:50%;top:62px">0</span></div>
+<table><thead><tr><th>Ordnung</th><th>w<sub>16</sub></th><th>w<sub>19</sub></th><th>R</th></tr></thead><tbody>
+<tr><th>N25</th><td data-spalte="w₁₆">0,04828262</td><td data-spalte="w₁₉">0,00666085</td><td data-spalte="R">−0,00544412</td></tr>
+<tr><th>N26</th><td data-spalte="w₁₆">0,04842353</td><td data-spalte="w₁₉">0,00672763</td><td data-spalte="R">−0,00550735</td></tr>
+</tbody></table><small>Gerundete Werte. Die Rechnung verwendet die ungerundeten Daten. Der Leser erhält keine Ordnungskennung.</small>
+</figure>
+<details><summary>Wie zuverlässig ist diese Zuordnung?</summary>
+<p>Bei bekannter Reihe genügt a e<sub>16</sub> + e<sub>19</sub> + |m| e<sub>d</sub> unterhalb der angegebenen Abstandsschranke. Dabei sind e absolute Fehlergrenzen. H braucht keinen Impulswert. Für G und fehlerfreie Gewichte reicht zum Beispiel ein Fehler unter 5 · 10⁻¹⁸ je Impuls. Die praktische Erreichbarkeit dieser Auflösung bleibt offen.</p>
+<p>Die Reihe ist vorgegeben oder im Modell am Vergleich von t<sub>17</sub> mit 4,86 erkennbar. Der Wert ist für H grösser und für G kleiner. Zur Kontrolle der Schwellen wurden die 152 Zeitquader über das volle W-Intervall mit zwei Rechenwegen geprüft. Alle 2’356 freien Spalten und 608 Steigungen sind positiv. Die drei Anfangsreaktionen haben in diesen Zertifikaten den Multiplikator null.</p></details>
+<div class="criterion"><strong>Grenze der Aussage.</strong> Wir haben die Formel anhand beider bekannten Modellklassen entwickelt. Die Auswertung braucht weder die spätere Wurzel noch die Kennung der Ordnung. Wie die beiden Gewichte vor der Verzweigung entstehen, ist weiterhin offen. Eine neue, vorab festgelegte Vorhersage wurde damit noch nicht geprüft.</div>
+</section>
+<section id="paare">
+<span class="k">04 &nbsp; Gegenbeispiele</span>
+<h2>Warum lässt sich das Tripel trotzdem nicht ablesen?</h2>
+<p>Für jede Ordnung haben wir zwei vollständige Lösungen konstruiert. Vergleiche jeweils a mit b innerhalb derselben Ordnung. Die Vorgaben, die Ordnung sowie sämtliche Zeiten und Gewichte in der strikten Vergangenheit von 21 sind innerhalb des Paars <strong>exakt gleich</strong>. Alle drei Reaktionen ändern sich.</p>
+<table><caption>Stationäre Antworten im Beispiel H mit k = 32</caption><thead><tr><th>Fall</th><th>J₀</th><th>J₁</th><th>J₂</th></tr></thead><tbody>
+<tr><th>N25 a</th><td data-spalte="J₀">−0,16303505</td><td data-spalte="J₁">3,41638035</td><td data-spalte="J₂">0,43912037</td></tr>
+<tr><th>N25 b</th><td data-spalte="J₀">−0,14303505</td><td data-spalte="J₁">3,38671823</td><td data-spalte="J₂">0,45004085</td></tr>
+<tr><th>N26 a</th><td data-spalte="J₀">−0,16129794</td><td data-spalte="J₁">3,41174370</td><td data-spalte="J₂">0,45684161</td></tr>
+<tr><th>N26 b</th><td data-spalte="J₀">−0,14129794</td><td data-spalte="J₁">3,38208158</td><td data-spalte="J₂">0,46776209</td></tr>
+</tbody></table>
+<small>Gerundet auf acht Stellen. Zwischen den Ordnungen ändern sich die Gewichte. Innerhalb eines Paars bleiben sie fest.</small>
+<p>Von a nach b wächst J₀ um genau 0,02. J₁ fällt um mehr als 0,02966 und J₂ steigt um mehr als 0,01092. Wer aus diesen identischen Eingangsdaten jeweils ein einziges Tripel für beide Fälle angibt, verfehlt mindestens eine Antwort um mehr als 0,01483 in der Maximumsnorm.</p>
+<details><summary>Wie wurde die Existenz der vier Lösungen gesichert?</summary>
+<p>Die freien Variablen bilden Systeme der Dimension 33 bzw. 35. Ohne Vorgabe der drei Anfangsreaktionen bleiben lokal drei Freiheitsgrade. Eine Rangprüfung zeigt, dass auch w<sub>16</sub>, w<sub>19</sub> und je eine der drei Reaktionen lokale Koordinaten sind. Nach Fixierung der beiden Gewichte bleibt ein Freiheitsgrad.</p>
+<p>Für die konkreten Paare wurde J₀ um ±0,01 gegenüber dem jeweiligen Anker verschoben. Eine rationale Kontraktionsprüfung mit Radius 10⁻²⁸ und Faktor unter 0,000024 sichert je eine Lösung in jedem der vier Quader. Die vorgegebene Verschiebung dient zum Nachweis der Mehrdeutigkeit. Sie ist keine Vorhersage einer Quelle.</p></details>
+</section>
+<section id="stabil">
+<span class="k">05 &nbsp; A6.3 · Stabilität</span>
+<h2>Was bleibt bei kleinen Änderungen erhalten?</h2>
+<p>Im Ausschnitt fehlen die Bezeichnungen der drei Grössen. Für die Prüfung haben wir W, K und den Impulsvektor p gewählt. Bei H mit k = 32 haben wir die beiden <strong>verschiedenen</strong> Tripel der Ausgangslösungen je für sich festgehalten.</p>
+<table><thead><tr><th>Grösse</th><th>Gemeinsam geprüfter Bereich</th></tr></thead><tbody>
+<tr><th>W</th><td data-spalte="Bereich">2047,9 bis 2048,1</td></tr><tr><th>K</th><td data-spalte="Bereich">2²¹ bis (10/9) · 2²¹</td></tr>
+<tr><th>p</th><td data-spalte="Bereich">Je Komponente höchstens 10⁻²¹ vom Ausgangswert</td></tr></tbody></table>
+<p>Für alle gleichzeitigen Änderungen in diesem Bereich gibt es in jedem der beiden geprüften Quader genau eine Lösung. Die Zeiten an 21 bleiben um mehr als 0,000127 getrennt. Die Impulsänderung ist sehr klein. Bei ganzzahligem W wäre nur 2048 erfasst.</p>
+<p>Die Rechnung belegt die lokale Fortsetzbarkeit zweier stationärer Lösungen. Eine dynamische Stabilität oder eine physikalische Entscheidung zwischen den beiden Quellen ist weiterhin offen.</p>
+</section>
+<section id="weiter">
+<span class="k">06 &nbsp; Forschungsentscheidung</span>
+<h2>Wie kann die nächste Prüfung eine Vorhersage testen?</h2>
+<ol>
+<li><strong>Erzeugung der Gewichte festlegen.</strong> Für 16 und 19 einzeln bestimmen, welche Informationen am jeweiligen Ereignis verfügbar sind. Eine Erzeugungsregel vor dem Test mit Prüfsumme festhalten.</li>
+<li><strong>Neue Präparationen zurückhalten.</strong> Die bekannten Lösungen als Entwicklungsdaten behandeln. Bei der Vorhersage den Zugriff auf die Gesamtordnung, spätere Wurzeln und aus der vollständigen Rechnung gewonnene Werte ausschliessen.</li>
+<li><strong>Erst danach beide Fortsetzungen rechnen.</strong> Festhalten, ob keine, eine oder beide Ordnungen mit den vorhergesagten Gewichten vereinbar sind. Ungeklärte Fälle separat ausweisen. Fehlende numerische Konvergenz genügt für einen Ausschluss nicht.</li>
+</ol>
+<p>Ein einziger Vergleich genügt hier zur Unterscheidung zulässiger Lösungen. Welche physikalischen Anfangsdaten minimal sind, bleibt von der Aufgabe und den zugelassenen Messungen abhängig.</p>
+<div class="note"><strong>P3 bleibt auf HOLD.</strong> Die Ergebnisse belegen weder eine Rückwirkung aus der Zukunft noch die Unmöglichkeit kausaler CST-Dynamik. Sie verwerfen keine der Ordnungen generell und entscheiden nicht über eine gemeinsame quantenmechanische Präparation. Ein Bezug zur Eigenzeit des Staubs bleibt nachzuweisen.</div>
+</section>
+</main>
+<footer class="foot">
+<span class="k">Reproduzierbarkeit</span>
+<p>Das Prüfarchiv enthält den Originalnachweis, getrennte Kontrollprogramme, die neuen Zertifikate, die Herleitungen und den Leser. Der vollständige Offline-Test läuft mit Python 3.12 und <code>python3 -IBS verify.py</code>.</p>
+<p>Geprüfter Stand auf GitHub · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/569">Zusammenführung #569</a></p>
+<ul id="refs"><li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/dda0600d41e3be7c0f91e504462531322928a253/research/rax_cqg/dust_collapse/p3_autonomie_randbilanz_v0_1/Nachweis.md">Autonomie 2, Randform</a></li><li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/dda0600d41e3be7c0f91e504462531322928a253/research/rax_cqg/dust_collapse/p3_autonomie_startregel_v0_1/Nachweis.md">Autonomie 3, Zusatzvorgabe am Anfang</a></li><li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/dda0600d41e3be7c0f91e504462531322928a253/research/rax_cqg/dust_collapse/p3_autonomie_ereignis_21_v0_1/Nachweis.md">Autonomie 5, Variante A und die beiden Lösungspunkte</a></li><li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/dda0600d41e3be7c0f91e504462531322928a253/research/rax_cqg/dust_collapse/p3_anfangsreaktionen_v0_1/pruefung/Nachweis.md">Schnitt der Reaktionsmengen, #569</a></li></ul>
+</footer>
+</body>
+</html>
