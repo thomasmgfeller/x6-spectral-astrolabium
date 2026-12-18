@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE S1 · The action for the discrete dust model
+
+**18 December 2026.** A single action on a fixed, marked causal order yields the interior equations of Autonomy 7. Exchanging events 17 and 20 preserves the order but changes the required couplings. The unmarked order alone therefore cannot determine the fixed coupling matrix through a deterministic, relabelling-covariant rule. Two internal calculations agree on all 1,210 first derivatives across 22 solutions. **P3 HOLD.**
+
+[Study and downloads (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_s1_v1_0/) · [Report (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_s1_v1_0/X6_SCALE_S1_Wirkung.html) · [PDF](research/rax_cqg/dust_collapse/x6_scale_s1_v1_0/X6_SCALE_S1_Wirkung.pdf) · [Reproduction package](research/rax_cqg/dust_collapse/x6_scale_s1_v1_0/X6_SCALE_S1_Pruefpaket.zip) · [Verification](research/rax_cqg/dust_collapse/x6_scale_s1_v1_0/README.md)
+
 ## CST-DUST · Autonomy 7 · Can earlier events determine the weights at 16 and 19?
 
 **18 December 2026.** In open variant A, even a fixed preparation admits multiple weights when the initial reactions are free. In a separate test the impulses at 17 and 20 vary across eleven preparations. Unless their difference is supplied in advance, a deterministic rule using only the allowed predecessor data can cover at most one of the eleven. Both N25 and N26 admit solutions in every case. **P3 HOLD.**
