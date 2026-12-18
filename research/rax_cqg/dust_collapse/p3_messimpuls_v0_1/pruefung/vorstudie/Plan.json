@@ -1,0 +1,15 @@
+{
+  "Stand":"2026-12-18",
+  "Basis":"thomasmgfeller/x6-spectral-astrolabium 74cd0c5c9f00d3789c541768681dab9ea82218be #561",
+  "SHA256":"48b66c6a76881923e43d2033c6de0ac0ab69a2d643198226e3c3ce00ce36a80b",
+  "Fragestellung":"Lässt sich der freie Quellwert an 10 durch den Zustand eines mitgeführten Materialkontakts ersetzen? Was fordert die alte Stationarität?",
+  "Vorwissen":"Intern festgelegt nach #561. Freie und vorbelastete Referenzen, Feldantworten auf B=0 und 7,1 und grobe Kraftgrössen bekannt. Der Wert von minus H mal U7 geteilt durch zwei liegt bereits nahe dem älteren Kraftbetrag. Keine externe Präregistrierung. Vor dieser Festlegung keine Uhrfehler der neuen Federabschlüsse gerechnet.",
+  "Ansatz":"Q7=H(U7−r), Q_i=Q_vor+H(U_i−U_vor). Beim Schliessen gilt B_i=−Q_i. Kontaktwirkung H(U_i−r)^2/2. Steifigkeit H wie auf einer weiteren Materialkante, keine Anpassung an Uhrfehler.",
+  "Varianten":{"frei":"B=0","mit":"r=U7, entspannt an 7, Kontakt an 10","null":"r=0, Referenz des undeformierten Materials, Kontakt an 10","immer":"r=0, Kontakt ab 8 bei jedem Schritt","folgend":"r=U7, Kontakt ab 8 bei jedem Schritt"},
+  "Vergleich":"Bisherige Eingangsregel seit 8, Feld ohne spätere Lasten und ohne den alten Wert von B. Die zwei Regeln mit Schlusskontakt kennen den Zeitpunkt der Schliessung. Die zwei Dauerregeln benötigen dieses Signal nicht.",
+  "Herkunft":["lokal U7=-17/500","lokal U7=0","25_2048","26_2048"],
+  "Zusatz":[[2047,104,416,"-1/32"],[2049,108,432,"-1/32"]],
+  "Uhr":"I=145/100000000 aus #560 unverändert. Gang d9/S9 wie #561, geschätztes d10 ist (d9/S9) S10. ±2 % interne Diagnose. Freigabe von P3 ausgeschlossen.",
+  "Lasten":"[-1e-6,1e-6]^3 kontinuierlich. Nulllast und acht Ecken mit Ablesungen. Energiebudget 64 unverändert. Gesperrte Geräte separat von Feldlösungen zählen.",
+  "Pruefungen":"Unveränderliche Präfixe, Reaktionsbilanz und Potential der zusätzlichen Randfeder, frühere Zeitzeilen, unabhängige Dezimalrechnung. Prüfen, ob ein mitbewegter rückstellender Rand ohne Vorlast überhaupt die alten positiven Kräfte erreichen kann."
+}
