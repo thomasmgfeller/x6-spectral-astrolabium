@@ -39,11 +39,11 @@ copied source bytes did not change during the build.
 The build checks the final TAR estimate, including headers and the build
 record. One MB is 1,000,000 bytes.
 
-- Below **400 MB** the build proceeds without a size warning.
-- From **400 MB through 500 MB** each build reports the estimated size and
+- Below **700 MB** the build proceeds without a size warning.
+- From **700 MB through 800 MB** each build reports the estimated size and
   remaining bytes. GitHub Actions shows a warning annotation and a job summary.
   Local builds print the warning to standard error. Publication can proceed.
-- Above **500 MB** the build stops before writing the output directory.
+- Above **800 MB** the build stops before writing the output directory.
 
 The deployed `site-build.json` records the source commit, runtime files,
 `tar_upper_estimate_bytes`, `warning_bytes` and `maximum_bytes`.
