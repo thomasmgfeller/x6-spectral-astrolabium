@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## CST-DUST · Autonomy 6 · What can be known before event 21?
+
+**18 December 2026.** With the same preparation data, admissible N25 and N26 solutions differ in at least one of the weights at events 16 and 19 by more than 0.00001227. Within each order, two solutions can share all times and weights in the strict causal past of event 21 while differing in all three initial reactions. The physical preparation of the weights remains open. **P3 HOLD.**
+
+[Study and downloads (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_autonomie_6_v0_1/) · [Review (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/p3_autonomie_6_v0_1/X6_Autonomie_6_Gutachten.html) · [Proof and reproducibility (DE)](research/rax_cqg/dust_collapse/p3_autonomie_6_v0_1/README.md)
+
 ## CST-DUST · Can N25 and N26 share all three initial reactions?
 
 **18 December 2026.** In the open variant A of Autonomy 5, no triple of initial reactions works for both orders under identical preparation data. Whenever both orders admit solutions, at least one reaction differs by more than 0.00018962. The proof covers 76 input rows and 1,408 closed intervals spanning the full real range of W. The physical preparation law remains open. **P3 HOLD.**

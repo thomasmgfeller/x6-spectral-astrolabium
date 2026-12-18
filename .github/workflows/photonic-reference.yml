@@ -47,6 +47,7 @@ jobs:
           printf '%s  %s\n' "$ghdl_sha256" "$ghdl_archive" | sha256sum --check --strict
           mkdir -p "$ghdl_install_dir"
           tar -xzf "$ghdl_archive" -C "$ghdl_install_dir" --strip-components=1
+          sudo apt-get -o Acquire::Retries=3 update
           sudo apt-get install -y --no-install-recommends libgnat-13
           "$ghdl_install_dir/bin/ghdl" --version | tee "$RUNNER_TEMP/ghdl-version.txt"
           grep -Eq '^GHDL 5\.0\.1 ' "$RUNNER_TEMP/ghdl-version.txt"

@@ -49,8 +49,26 @@ async function main() {
       assert.equal(await page.locator('.hub-update time').getAttribute('datetime'), published);
       assert.equal(await reactions.locator('time').getAttribute('datetime'), published);
       assert.match(await reactions.innerText(), lang ? /0,00018962/ : /0\.00018962/);
+      const autonomy = page.locator('article[aria-labelledby="dust-autonomy-title"]');
+      assert.equal(await autonomy.locator('time').getAttribute('datetime'), published);
+      assert.match(await autonomy.innerText(), lang ? /0,00001227/ : /0\.00001227/);
+      assert.match(await autonomy.innerText(), /P3 HOLD/);
       assert.equal(await page.locator('.hub-update a').getAttribute('href'),
-                   await reactions.locator('a').first().getAttribute('href'));
+                   await autonomy.locator('a').first().getAttribute('href'));
+      const reviewUrl = await autonomy.locator('a').last().evaluate(a => a.href);
+      await autonomy.locator('a').first().click();
+      assert.equal(await page.locator('header time').getAttribute('datetime'), published);
+      const a6Archive = await page.request.get(await page.locator('a[download]').evaluate(a => a.href));
+      assert.equal(a6Archive.status(), 200);
+      assert.equal(require('node:crypto').createHash('sha256').update(await a6Archive.body()).digest('hex'),
+                   '6cd0f0f7aed28f83ef7806d59384fedbf42b8ea14a3bed1aa957258627362c3c');
+      await page.locator('nav a').first().click();
+      assert.equal(page.url(), reviewUrl);
+      assert.match(await page.locator('h1').innerText(), /Ereignis 21/);
+      assert.equal(await page.locator('#paare tbody tr').count(), 4);
+      await page.locator('#gewichte summary').click();
+      assert.equal(await page.locator('#gewichte details').evaluate(el => el.open), true);
+      await page.goto(base + lang);
       await reactions.locator('a').first().click();
       assert.equal(await page.locator('header time').getAttribute('datetime'), published);
       const archive = await page.request.get(await page.locator('a[download]').evaluate(a => a.href));
@@ -88,6 +106,7 @@ async function main() {
       assert.match(await page.locator('h1').innerText(), /Vollständiger C-Rang/);
       assert.equal(await page.locator('#faelle tbody tr').count(), 32);
     }
+    checks.push('Autonomy 6 links both homepages to the verified ZIP, thresholds and four examples');
     checks.push('Both homepages date the N25/N26 result and open the checked archive and interactive bounds');
     checks.push('Both homepages open the clock report, all six downloads and the archived 32-case C-rank report');
     await page.goto(base + 'app/signal-lab.html');
