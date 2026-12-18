@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Radbilanz und Zeigergrenze</title>
+<meta name="description" content="X6 prüft die Reichweite einer Modelluhr in 39 Fällen. Interaktiver Bericht, Herleitung der Vorwarnung und überprüfbares Datenarchiv.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1{font:500 clamp(2.2rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font-size:1.45rem;line-height:1.22;margin:0 0 .55em}
+small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.9em}
+footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #bd7439;color:#623c11}
+table{width:100%;border-collapse:collapse;font-size:1rem}
+th,td{padding:.65rem .5rem;text-align:right;border-bottom:1px solid #d4dfdf}
+th{background:#eaf3ef;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left}
+.scroll{overflow-x:auto}.scroll:focus-visible{outline:2px solid #005a52}
+.small{font-size:.92em;color:#415c68}
+@media(max-width:510px){th,td{font-size:.9em;padding:.55rem .3rem}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div><small>X6 · CST-DUST &nbsp;/&nbsp; 18. DEZEMBER 2026</small>
+<h1>Wann warnt die Uhr vor dem nächsten Abgriff?</h1>
+<p>Bei halbierter Radkopplung bleiben alle 39 Modellfälle bis X₁₈ innerhalb von ±2 %. Danach zeigen die bisherigen Messwerte in 38 Fällen, dass der nächste volle Abgriff beide Zeigerpaare umkehren würde.</p>
+<nav aria-label="Bericht und Daten"><a href="X6_Radbilanz.html">39 Fälle vergleichen</a><a href="X6_Radbilanz_Pruefpaket.zip" download>Prüfpaket · ZIP · 2,75 MB</a></nav>
+</div></header>
+<main>
+<section><h2>Eine Eichung bei Ereignis 9</h2>
+<p>Jeder der 39 Verläufe wird einmal geeicht. Das Gerät schätzt ab Ereignis 10 die jeweilige Zeitspanne aus mechanischen Signalen. Erst danach erfolgt der Vergleich mit der Feldzeit.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Anzahl der Fälle mit durchgehend höchstens zwei Prozent Zeitfehler">
+<table><thead><tr><th scope="col">Radkopplung</th><th scope="col">Bis X₁₂</th><th scope="col">Bis X₁₄</th><th scope="col">Bis X₁₇</th><th scope="col">Bis X₁₈</th></tr></thead><tbody>
+<tr><td>1/16384</td><td>38/39</td><td>27/39</td><td>19/39</td><td>–</td></tr>
+<tr><td><strong>1/32768</strong></td><td>39/39</td><td>39/39</td><td>39/39</td><td>39/39</td></tr>
+<tr><td>1/65536</td><td>39/39</td><td>39/39</td><td>39/39</td><td>39/39</td></tr>
+</tbody></table></div>
+<p class="small">Gezählt sind alle durchgehend bestandenen Ablesungen je Verlauf. Der Strich bezeichnet einen ungeprüften Kontakt. Bei 1/16384 liegen bis X₁₇ zusätzlich 19 Fälle sicher ausserhalb des Bands. Für einen bleibt das Urteil offen.</p>
+<p>Zu den 27 Fällen der <a href="../p3_messimpuls_v0_1/index.html">Vorstudie</a> kommen zwölf neue Fälle. Das vorab gesetzte Ziel X₁₄ erreichen bei 1/32768 alle 39. Die anschliessende Verlängerung bis X₁₈ ergibt eine maximale obere Fehlergrenze unter 1,9114 %.</p></section>
+<section><h2>Was den nächsten Kontakt begrenzt</h2>
+<p>Der neue Leser nutzt die gemeinsame Federenergie beim Spannen und Entladen. Damit lassen sich alle 765 archivierten Radmessungen auswerten. Die Kopplung an den Zeigern bleibt unverändert.</p>
+<p>Für die Warnung genügt der Vergleich der aktuellen Differenzgeschwindigkeit eines Zeigerpaars mit dem doppelten letzten Impuls. Nur der Fall mit κ = 116 und H/κ = 17/4 erreicht X₁₉. Seine Warnung gilt für X₂₀.</p>
+<p class="note"><strong>P3 bleibt offen.</strong> Der Test betrifft die gewählte Modellmechanik. Eine unabhängige physikalische Eigenzeitmessung steht aus.</p></section>
+<section><h2>Die Rechnung wiederholen</h2>
+<p>Das ZIP enthält alle 134 Dateien. Im entpackten Ordner X6_Radbilanz prüft dieser Befehl mit CPython 3.12 die 156 Reihen und 2 888 Zeitvergleiche.</p>
+<p><code>python3 -I -B -S verify.py</code></p>
+<p><a href="pruefung/README.md">Anleitung</a> · <a href="pruefung/Nachweis.md">Herleitung</a> · <a href="pruefung/Plan.json">Versuchsplan</a> · <a href="pruefung/Fortsetzung.json">Fortsetzung</a> · <a href="pruefung/daten/Bilanz.json">Bilanz</a> · <a href="pruefung/Prueflauf.txt">Prüfprotokoll</a> · <a href="SHA256SUMS">Prüfsummen</a></p>
+<p>SHA-256 des vollständigen Archivs<br><code>823d3f83b722d9efb7d2e5d85b28fd7a6b0daaaefad3e6210835e1f8601ea3e8</code></p></section>
+</main>
+<footer><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/p3_radbilanz_v0_1">Studienordner auf GitHub</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse">Staubkollaps auf GitHub</a></footer>
+</body></html>
