@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Radbilanz und Zeigergrenze</title>
+<style>
+:root{--ink:#132f3a;--sea:#006b62;--rule:#c8d6d4;--dim:#49626b;--red:#a8391b;--light:#edfaf5;--amber:#ffb353}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#f4f6f3;font:17px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap,main,footer{width:min(100%,970px);margin:auto;padding:0 clamp(16px,4.5vw,50px)}
+header{background:#102f3c;color:white;border-top:5px solid #52d4ba}header .wrap{padding-top:30px;padding-bottom:29px}.tag,.over{font-size:.78rem;font-weight:750;letter-spacing:.105em;text-transform:uppercase;color:var(--sea)}
+.tag{color:#8ee3cd;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem}
+h1,h2,h3,p{margin:0 0 .78rem}h1,h2{font:500 clamp(1.9rem,4.5vw,2.65rem)/1.13 Georgia,serif;letter-spacing:-.018em}h1{font-size:clamp(2.4rem,6.3vw,4rem);margin:.36em 0 .29em}header p{font-size:clamp(1.03rem,2.5vw,1.24rem);color:#deebe9;max-width:720px}
+h3{line-height:1.23;font-size:1.15em}header strong{color:#a6f5dc}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #54717c;margin:24px 0 6px;padding-top:18px;gap:12px}.stats b{display:block;color:#f9e7bd;font:500 clamp(1.52rem,4.6vw,2.4rem)/1.2 Georgia,serif}.stats span{font-size:.91rem;color:#d3e4e5}
+nav{display:flex;flex-wrap:wrap;gap:8px 19px;padding:15px 0 10px}a{color:var(--sea);text-underline-offset:4px}nav a{font-weight:650;font-size:.94rem}
+section{padding:28px 0;border-top:1px solid var(--rule)}.over{margin:0 0 9px}.muted,figcaption,footer{font-size:.93rem;color:var(--dim)}
+.plate{border:1px solid var(--rule);background:white;border-radius:14px;padding:clamp(13px,3.3vw,26px);margin:18px 0 8px}
+figure{margin:12px 0}table{width:100%;border-collapse:collapse;font-size:.97rem}td,th{text-align:right;padding:10px 8px;border-bottom:1px solid #dae2df}th{font-weight:650;color:#27434e}td:first-child,th:first-child{text-align:left}
+.hit{background:#e1f5ee;color:#005c52;font-weight:700}.wide{overflow:auto}select,button{font:inherit;font-size:.93rem;color:var(--ink);border:1px solid #97adae;background:#fff;min-height:44px;padding:8px;border-radius:7px}select{display:block;width:100%;max-width:100%}button{cursor:pointer;font-weight:650;color:var(--sea);background:#f4faf7}
+button:hover{background:#dbf4ed}:focus-visible{outline:3px solid #017eac;outline-offset:3px}
+label{font-size:.91rem;font-weight:650;display:block;min-width:0}label select{font-size:1rem;margin-top:5px;font-weight:500}.opts{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}.quick{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0}
+svg{display:block;width:100%;overflow:visible}.key{display:flex;gap:7px 20px;align-items:center;flex-wrap:wrap;font-size:.9rem}.key span:before{content:'';display:inline-block;vertical-align:middle;height:3px;width:21px;background:var(--sea);margin-right:6px}.key span:nth-child(2):before{background:#52689b}.key span:nth-child(3):before{background:var(--red)}.key span:nth-child(4):before{background:#967123}
+input[type=range]{width:100%;accent-color:var(--sea);height:34px;margin:4px 0;cursor:pointer}.limits{display:flex;justify-content:space-between}
+.output,.note,.caution{background:var(--light);padding:13px 16px;border-left:4px solid var(--sea);margin:12px 0 0}
+.caution{background:#fff1dd;border-left-color:#bc6c16;color:#6a3806}.output p:last-child,.note p:last-child{margin:0}
+.overrun{color:var(--red);font-weight:650}.in{color:var(--sea);font-weight:650}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.step{font-size:1.03rem}.pair{display:flex;flex-wrap:wrap;gap:9px;justify-content:space-between;margin-bottom:10px}.pair strong{color:var(--sea)}.pair>span{font-weight:650}
+.light{background:#e7eeed;border-radius:8px;height:17px;overflow:hidden}.light i{display:block;background:#608191;height:100%}details{border-bottom:1px solid var(--rule);padding:4px 0}summary{cursor:pointer;font-weight:660;padding:13px 0;color:#154c51;line-height:1.35}details p{margin-bottom:1em}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e5edeb;padding:15px;border-radius:7px;font:.94rem/1.65 ui-monospace,monospace}
+footer{padding-bottom:32px}footer p{margin-top:10px}code{overflow-wrap:anywhere}strong{font-weight:700}.eq{font:normal 1.35rem/1.55 Georgia,serif;background:#163944;color:#fff;padding:14px 17px;border-radius:9px;margin:16px 0}
+@media(max-width:640px){.opts,.grid2{grid-template-columns:1fr}.grid2{gap:12px}.stats span{font-size:.82rem}body{font-size:16px}.plate{border-radius:10px}td,th{font-size:.86rem;padding:8px 4px}#detail td,#entscheidung td{font-size:clamp(.74rem,3.1vw,.86rem)}#detail table,#entscheidung table{table-layout:fixed}#detail td:first-child,#detail th:first-child,#entscheidung th:first-child{width:26%}#detail td:last-child,#detail th:last-child,#entscheidung th:last-child{width:28%}header .wrap{padding-top:20px}button{font-size:.83rem}section{padding:22px 0}.stats{gap:9px}.key{font-size:.8rem}.tag{font-size:.72rem}.stats b{font-size:clamp(1.17rem,5.3vw,1.68rem)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:white;font-size:10.5pt}header{background:white}header,header p,header strong,.tag,.stats span,.stats b{color:var(--ink)}.stats b{font-size:20pt}h1{font-size:30pt}nav,.quick,input{display:none}.plate,figure,table,.output{break-inside:avoid}.eq{background:#fff;color:var(--ink);border:1px solid #999}details{display:block}summary{break-after:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="tag"><span>X6 &nbsp; / &nbsp; CST-DUST &nbsp; · &nbsp; Modelluhr</span><span>18. Dezember 2026</span></div>
+<h1>Wann stoppt die Modelluhr?</h1>
+<p>Bei halbierter Radkopplung bleiben <strong>alle 39 Fälle bis X₁₈</strong> innerhalb von ±2 %. Danach würde der nächste Messimpuls in 38 Fällen beide Zeigerpaare umkehren. Die Warnung lässt sich schon an den bisherigen Anzeigen ablesen.</p>
+<div class="stats"><div><b>765 / 765</b><span>alte Radmessungen auswertbar</span></div><div><b>&lt; 1,9114 %</b><span>grösster Zeitfehler im Hauptversuch</span></div><div><b>1 von 39</b><span>auch bei X₁₉ vorwärts ablesbar</span></div></div>
+</div></header>
+<main>
+<nav aria-label="Inhalt"><a href="#umfang">Reichweite</a><a href="#vergleich">Fälle vergleichen</a><a href="#wechsel">Eingriff</a><a href="#grenze">Vorwarnung</a><a href="#beleg">Herleitung</a></nav>
+<section id="umfang"><div class="over">01 &nbsp; / &nbsp; Versuch</div>
+<h2>Ein schwächerer Abgriff bremst das Rad weniger</h2>
+<p>Beim Ablesen verliert das Antriebsrad Energie. Ein leichterer Abgriff spart Energie, liefert aber ein schwächeres Signal. Der neue Leser nutzt den Umstand, dass beim Spannen und Entladen dieselbe Feder beteiligt ist. So lässt sich ihre Energie aus sieben gerundeten Radimpulsen enger eingrenzen.</p>
+<div class="plate">
+<div class="grid2">
+<div><h3>Gleiche gespeicherte Impulse</h3>
+<div class="pair"><span>Bisheriger Leser</span><strong>3 / 60</strong></div>
+<div class="light"><i style="width:5%"></i></div>
+<div class="pair" style="margin-top:12px"><span>Gemeinsame Federbilanz</span><strong>60 / 60</strong></div>
+<div class="light"><i style="width:100%;background:var(--sea)"></i></div>
+</div>
+<div><p>Die alte Auswertung brach in 57 Folgen ab. Die neue liest jede Folge bis zu ihrem gespeicherten Ende. 15 Folgen stoppen mechanisch vor X₈, 45 reichen bis X₁₂.</p><p class="muted">Die erneute Auswertung verändert keinen Messwert.</p></div>
+</div></div>
+<figure><div class="wide"><table>
+<thead><tr><th>Radkopplung η</th><th>bis X₁₂</th><th>bis X₁₄</th><th>bis X₁₇</th><th>bis X₁₈</th></tr></thead>
+<tbody><tr><td>1/16384</td><td>38</td><td>27</td><td>19</td><td>–</td></tr>
+<tr class="hit"><td>1/32768</td><td>39</td><td>39</td><td>39</td><td>39</td></tr>
+<tr><td>1/65536</td><td>39</td><td>39</td><td>39</td><td>39</td></tr>
+</tbody></table></div>
+<figcaption>Gezählt sind vollständige Verläufe von Ereignis 10 bis zur jeweiligen Marke, einschliesslich Last- und Rundungsintervallen. Ein Strich kennzeichnet einen ungeprüften Kontakt. Bei 1/16384 sind an X₁₇ zusätzlich 19 Fälle sicher ausserhalb und einer offen.</figcaption></figure>
+<p>In der Vorstudie reichte die alte Einstellung für 27 von 27 Fällen bis X₁₂. Einer der zwölf neuen Fälle verfehlt diese Marke. Der Hauptversuch mit 1/32768 erreicht auch das vorab gesetzte Ziel X₁₄ in allen zwölf neuen Fällen. Erst danach wurde die Untersuchung über X₁₇ hinaus verlängert.</p>
+</section>
+<section id="vergleich"><div class="over">02 &nbsp; / &nbsp; Interaktiv</div><h2>Vom ersten Vergleich bis zur Sperre</h2>
+<p>Jeder Fall wird bei Ereignis 9 einmal geeicht. Die Grafik zeigt die obere Fehlergrenze in Prozent. Ein Lauf zählt nur dann als bestanden, wenn jede Ablesung innerhalb des Toleranzbands bleibt.</p>
+<div class="plate">
+<div class="opts"><label>Modellfall<select id="fall">@@AUSWAHL@@</select></label><label>Eichung<select id="gang"><option value="0">Am jeweiligen Gerät</option><option value="1">Gang von 1/16384</option></select></label></div>
+<div class="quick"><button id="worst">Grösster Fehler</button><button id="early">Ausfall bei X₁₃</button><button id="late">Ausnahme an X₁₉</button></div>
+<p class="muted" id="meta"></p>
+<div class="key"><span>1/32768</span><span>1/65536</span><span>1/16384</span><span>1/131072 mit Anker</span></div>
+<svg id="plot" role="img" aria-label="Obere Fehlergrenzen der vier Radkopplungen und 2-Prozent-Linie" viewBox="0 0 660 252"></svg>
+<label for="ort" class="limits"><span>Kontakt</span><span id="position"></span></label>
+<input type="range" min="0" max="19" step="1" value="18" id="ort">
+<div id="detail" aria-live="polite"></div>
+<p class="muted">Die Tabelle zeigt Intervalle am ausgewählten Kontakt. Angegeben sind Prozentwerte mit fünf Nachkommastellen, nach aussen gerundet. X₁ bis X₁₉ folgen direkt auf Ereignis 10. Die vierte Reihe nutzt für die Energiekontrolle die Messung von 9 und zusätzliche Modellgesetze.</p>
+<noscript>Für die Fallauswahl wird JavaScript benötigt. Die Gesamtergebnisse und die Herleitung stehen auch ohne JavaScript zur Verfügung.</noscript>
+</div></section>
+<section id="wechsel"><div class="over">03 &nbsp; / &nbsp; Gleiche Vorgeschichte</div><h2>Wie spät darf man eingreifen?</h2>
+<p>Die beiden früheren Ausfälle haben κ = 112 und U₇ = 1/100. Ein einziges Mal wird die Radkopplung von 1/16384 auf 1/32768 reduziert. Alle vorherigen Kontakte laufen unverändert ab. Geprüft wird die Wirkung auf X₁₃.</p>
+<div class="plate">
+<label class="limits" for="start"><span>Schwächerer Abgriff ab</span><span id="wechselzeit">X₁₂</span></label>
+<input type="range" id="start" min="0" max="14" value="13" step="1">
+<div id="entscheidung" aria-live="polite"></div>
+<div class="quick"><button id="w11">Ab X₁₁</button><button id="w12">Ab X₁₂</button><button id="w13">Nur X₁₃</button></div>
+<p class="muted">15 mögliche Startpunkte je Fall. Der Wechsel an 9 beeinflusst bereits die Eichung. Ab Ereignis 10 bleibt auch der Zahlenwert des Gangs identisch.</p>
+</div>
+<div class="note"><strong>Bei H/κ = 31/8 ist X₁₁ der letzte sichere Start, bei 33/8 ist es X₁₂.</strong> Ein schwächerer Abgriff erst an X₁₃ kommt in beiden Fällen zu spät. Entscheidend ist auch der Energieverlust in den früheren Kontakten.</div>
+</section>
+<section id="grenze"><div class="over">04 &nbsp; / &nbsp; Mechanische Grenze</div><h2>Die letzte Anzeige warnt vor der Umkehr</h2>
+<p>Solange der Zeiger vorwärtsläuft, wächst der Winkel bis zur nächsten Ablesung. Bei unveränderter Kopplung wird der nächste Messimpuls also grösser sein als der letzte. Schon der letzte Impuls liefert damit einen Test für die Zukunft.</p>
+<div class="eq">Obergrenze für die Differenzgeschwindigkeit nach dem nächsten Abgriff<br> Bᵢ = Ωᵢ⁺ − 2Jᵢ</div>
+<p>Ωᵢ⁺ ist die Differenzgeschwindigkeit unmittelbar nach der Ablesung, Jᵢ der letzte Impuls. Liegt selbst die obere Grenze von Bᵢ unter null, müsste die nächste vollständige Ablesung das Paar umkehren. Ein positiver Wert allein lässt die Frage offen.</p>
+<p>Beide getesteten Radkopplungen zeigen dasselbe Muster. 38 Fälle warnen an X₁₈ vor X₁₉. Der Fall mit κ = 116 und H/κ = 17/4 erreicht X₁₉ und warnt dann vor X₂₀. Die Rechnung hat den unzulässigen Stoss jeweils nur probeweise ausgewertet. Im Antriebsrad bleiben mehr als 59 der ursprünglich 64 Energieeinheiten verfügbar.</p>
+<p class="muted">Der Test entstand nach ersten Rechnungen zur Sperre. Für seine Auswertung genügen die bisherigen Zeigerwerte. Es liegt keine externe Blindprüfung vor.</p>
+</section>
+<section><div class="over">05 &nbsp; / &nbsp; Grenze der Radmessung</div><h2>Wann braucht das Rad eine frühere Messung?</h2>
+<p>Bei 1/131072 ist das Signal so schwach, dass bei Nulllast nur 17 der 39 Folgen durchgehend eine positive Untergrenze der Federenergie aus den jeweils sieben Radwerten liefern. Für ein konkretes Messfenster lassen die lokalen Bilanzen beliebig kleine positive Energien zu.</p>
+<p>Speichert man die Radwerte von 9, lässt sich die Steifigkeit nach oben begrenzen. Dafür müssen das freie Kontaktgesetz gelten und das Material entlang des Verlaufs gleich bleiben. Dann gelingt die Kontrolle in allen 741 Fenstern bis X₁₇, auch über den gesamten Lastbereich.</p>
+<div class="caution"><strong>P3 bleibt offen.</strong> Untersucht werden 39 gezielt gewählte Modellfälle. Eine unabhängige physikalische Eigenzeitmessung des kollabierenden Staubballs steht aus.</div>
+</section>
+<section id="beleg"><div class="over">06 &nbsp; / &nbsp; Prüfbericht</div>
+<h2>Herleitung und Gegenproben</h2>
+<p class="muted">39 Präparationen · 156 Reihen · 2 888 Zeitvergleiche · 10 Negativtests</p>
+@@FORMELN@@
+</section>
+<section><h2>Nächster Versuch</h2><p>Die 38 gesperrten Fälle können nach X₁₈ nur weiterlaufen, wenn sich der nächste Winkelimpuls ausreichend verringert oder die Mechanik ändert. Der nächste Versuch sollte den Winkelabgriff allein aus bereits gemessenen Impulsen begrenzen und bei unveränderter Auflösung prüfen, wie lange die zwei Zeigerpaare dann noch eine eindeutige Zeit liefern.</p></section>
+</main>
+<footer><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/563">Vorstudie auf GitHub · #563</a><p>X6 Spectral Astrolabium · CST-DUST · 18. Dezember 2026<br>Ohne Netzverbindung nutzbar. Im entpackten Prüfpaket mit CPython 3.12 nachrechnen.</p><code>python3 -I -B -S verify.py</code></footer>
+<script>
+'use strict';
+const data=@@DATEN@@, sw=@@WECHSEL@@;
+const el=id=>document.getElementById(id), sub=n=>String(n).split('').map(x=>'₀₁₂₃₄₅₆₇₈₉'[Number(x)]).join(''), X=n=>n?'X'+sub(n):'10';
+const number=x=>(x/100000).toFixed(5).replace('.',','), span=r=>number(r[0])+' – '+number(r[1])+' %';
+const cls=r=>r[1]<=200000&&r[0]>=-200000?'in':r[0]>200000||r[1]<-200000?'overrun':'';
+const outcome=r=>cls(r)==='in'?'Im Band':cls(r)==='overrun'?'Ausserhalb':'Offen';
+const keys=['32768','65536','16384','131072'], tones=['#006b62','#52689b','#a8391b','#967123'];
+function chart(){
+ const label=el('fall').value,tab=data[label],at=+el('ort').value,mode=+el('gang').value;
+ el('position').textContent=X(at);
+ el('meta').textContent=label.includes(' | ')?'W = '+(['98','114'].includes(label.split(' ')[0])?'2051':'2046')+' · κ = '+label.split(' | ')[0]+' · H/κ = '+label.split(' | ')[1]+' · U₇ = '+label.split(' | ')[2]:label.includes('_')?'W = 2050 · κ = '+label.split('_')[0]+' · H/κ = '+label.split('_')[1]+' · U₇ = −1/32':'Grundfall '+label+' aus der Vorstudie';
+ const narrow=el('plot').clientWidth<540,W=narrow?355:660,H=narrow?235:252,dx=(W-54)/19,x=i=>36+dx*i,y=p=>H-32-p*(H-50)/240000;
+ const svg=el('plot');svg.setAttribute('viewBox','0 0 '+W+' '+H);
+ let o='<rect x="36" y="'+y(200000)+'" width="'+(W-54)+'" height="'+(y(0)-y(200000))+'" fill="#f0f8f5"/>';
+ for(const p of [0,50000,100000,150000,200000]){
+  o+='<line x1="36" y1="'+y(p)+'" x2="'+(W-18)+'" y2="'+y(p)+'" stroke="'+(p===200000?'#84381d':'#cddfdb')+'" stroke-dasharray="'+(p===200000?'5 3':'0')+'"/><text x="30" y="'+(y(p)+4)+'" fill="#385560" text-anchor="end" font-size="12">'+String(p/100000).replace('.',',')+'%</text>';
+ }
+ for(const i of (narrow?[0,4,8,12,16,19]:[0,2,4,6,8,10,12,14,16,19]))o+='<text x="'+x(i)+'" y="'+(H-8)+'" font-size="13" fill="#385560" text-anchor="middle">'+X(i)+'</text>';
+ o+='<line x1="'+x(at)+'" x2="'+x(at)+'" y1="12" y2="'+y(0)+'" stroke="#183642" stroke-dasharray="3 4"/>';
+ let rows='';
+ keys.forEach((k,j)=>{
+  const v=tab[k],r=v[at]?.[mode];
+  o+='<polyline points="'+v.map((a,i)=>x(i)+','+y(a[mode][1])).join(' ')+'" fill="none" stroke-width="'+(j===0?3:2)+'" stroke="'+tones[j]+'" stroke-dasharray="'+(j===3?'5 3':'0')+'"/>';
+  if(r)o+='<circle cx="'+x(at)+'" cy="'+y(r[1])+'" r="4" fill="'+tones[j]+'" stroke="white"/>';
+  const skip=v.length===18?'Nicht geprüft':'Gesperrt';
+  rows+='<tr><td>1/'+k+'</td><td>'+(r?span(r):'–')+'</td><td class="'+(r?cls(r):'')+'">'+(r?outcome(r):skip)+'</td></tr>';
+ });
+ svg.innerHTML=o;
+ el('detail').innerHTML='<div class="wide"><table><thead><tr><th>η</th><th>Fehler bei '+X(at)+'</th><th>Kontrolle</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+function adjust(){
+ const i=+el('start').value;
+ el('wechselzeit').textContent=i===0?'9':X(i-1);
+ el('entscheidung').innerHTML='<table><thead><tr><th>H/κ</th><th>Fehler bei X₁₃</th><th>Kontrolle</th></tr></thead><tbody>'+sw.map((a,k)=>'<tr><td>'+(k?'33/8':'31/8')+'</td><td>'+span(a[i])+'</td><td class="'+cls(a[i])+'">'+outcome(a[i])+'</td></tr>').join('')+'</tbody></table>';
+}
+for(const n of ['fall','gang'])el(n).addEventListener('change',chart);
+el('ort').addEventListener('input',chart);
+el('start').addEventListener('input',adjust);
+function pick(tag,i){el('fall').value=tag;el('ort').value=i;el('gang').value=0;chart()}
+el('worst').onclick=()=>pick('114 | 61/16 | 1/80',18);
+el('early').onclick=()=>pick('112 | 31/8 | 1/100',13);
+el('late').onclick=()=>pick('116_17/4',19);
+for(let i=11;i<=13;i++)el('w'+i).onclick=()=>{el('start').value=i+1;adjust()};
+window.addEventListener('resize',chart);
+chart();adjust();
+</script>
+</body>
+</html>
