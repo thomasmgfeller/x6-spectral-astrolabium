@@ -18,8 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = 'thomasmgfeller/x6-spectral-astrolabium'
 PROJECT_PATH = '/x6-spectral-astrolabium/'
 SITE_HOST = 'thomasmgfeller.github.io'
-WARNING_BYTES = 400_000_000
-MAX_BYTES = 500_000_000
+WARNING_BYTES = 700_000_000
+MAX_BYTES = 800_000_000
 WEB_SUFFIXES = {
     '.html', '.htm', '.css', '.js', '.mjs', '.svg', '.png', '.jpg', '.jpeg',
     '.gif', '.webp', '.ico', '.woff', '.woff2', '.ttf', '.otf', '.pdf',
