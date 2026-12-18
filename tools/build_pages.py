@@ -33,6 +33,9 @@ ROOT_FILES = {
 # These two applications construct some data URLs dynamically. Keep the complete
 # app/ tree above and these external payloads; do not depend on JS string parsing.
 RUNTIME_FILES = {
+    # CST-DUST angle control and wheel coupling.
+    'research/rax_cqg/dust_collapse/p3_winkelregel_v0_1/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/p3_winkelregel_v0_1/X6_Winkelregel_Pruefpaket.zip',
     # CST-DUST wheel balance and pointer limit.
     'research/rax_cqg/dust_collapse/p3_radbilanz_v0_1/SHA256SUMS',
     'research/rax_cqg/dust_collapse/p3_radbilanz_v0_1/X6_Radbilanz_Pruefpaket.zip',

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Winkelregel und Radwechsel</title>
+<meta name="description" content="X6 prüft zwei Winkelabgriffe und zwei Radkopplungen an 51 Modellfällen. Interaktiver Vergleich, Herleitung und vollständiges Prüfarchiv.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1{font:500 clamp(2.2rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font-size:1.45rem;line-height:1.22;margin:0 0 .55em}
+small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.9em}
+footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #bd7439;color:#623c11}
+table{width:100%;border-collapse:collapse;font-size:1rem}
+th,td{padding:.65rem .5rem;text-align:right;border-bottom:1px solid #d4dfdf}
+th{background:#eaf3ef;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left}
+.scroll{overflow-x:auto}.scroll:focus-visible{outline:2px solid #005a52}
+.small{font-size:.92em;color:#415c68}
+@media(max-width:510px){th,td{font-size:.9em;padding:.55rem .3rem}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div><small>X6 · CST-DUST &nbsp;/&nbsp; 18. DEZEMBER 2026</small>
+<h1>Wie lange bleibt die Modelluhr im Toleranzband?</h1>
+<p>Mit halbierter Radkopplung bleiben alle 51 Modellfälle bis X₃₀ innerhalb von ±2 %. Das gelingt auch mit einem festen Winkelabgriff. Bei der bisherigen Radkopplung erreicht die neue Regel das Ziel X₂₄ nur in 42 Fällen sicher.</p>
+<nav aria-label="Bericht und Daten"><a href="X6_Winkelregel.html">51 Fälle vergleichen</a><a href="X6_Winkelregel_Pruefpaket.zip" download>Prüfpaket · ZIP · 7,13 MB</a></nav>
+</div></header>
+<main>
+<section><h2>Die Zeiger laufen weiter, der Zeitfehler wächst</h2>
+<p>In der <a href="../p3_radbilanz_v0_1/index.html">Vorstudie</a> hätte der Abgriff an X₁₉ in 38 von 39 Fällen beide Zeigerpaare umgekehrt. Der neue Regler schwächt den nächsten Abgriff anhand der bisherigen Anzeigen ab. Damit laufen die Zeiger in allen 39 alten und zwölf zusätzlichen Fällen bis X₃₀ vorwärts.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Vollständige Folgen mit höchstens zwei Prozent Zeitfehler">
+<table><thead><tr><th scope="col">Winkel</th><th scope="col">Rad η</th><th scope="col">Bis X₂₄</th><th scope="col">Bis X₃₀</th></tr></thead><tbody>
+<tr><td>Geregelt</td><td>1/32768</td><td>42/51</td><td>26/51</td></tr>
+<tr><td>Fest</td><td>1/32768</td><td>43/51</td><td>26/51</td></tr>
+<tr><td>Geregelt</td><td>1/65536</td><td>51/51</td><td>51/51</td></tr>
+<tr><td>Fest</td><td>1/65536</td><td>51/51</td><td>51/51</td></tr>
+</tbody></table></div>
+<p class="small">Jedes Gerät wird bei Kontakt 9 einmal geeicht. Alle Ablesungen ab Kontakt 10 müssen bestehen. Der feste Abgriff verwendet K = 1/512 ab Kontakt 8.</p>
+<p>Das geregelte Gerät verfehlt mit η = 1/32768 das Hauptziel. Bis X₂₄ überschreiten sieben Folgen die Toleranz sicher, bei zwei bleibt das Ergebnis offen. Mit η = 1/65536 bestehen beide Varianten den gesamten Test.</p></section>
+<section><h2>Wie spät kann das Rad umgestellt werden?</h2>
+<p>In 1 530 zusätzlichen Verläufen wird die Radkopplung des geregelten Geräts einmal halbiert. Für X₂₄ ist X₁₈ der späteste durchgehend bestätigte Wechsel. Für X₃₀ ist es X₇. Jeweils einen Kontakt später bleiben zwei Fälle offen.</p>
+<p class="note"><strong>P3 bleibt offen.</strong> Die Studie vergleicht Modellgeräte. Eine unabhängige physikalische Messung der Eigenzeit des Staubballs steht aus.</p></section>
+<section><h2>Die Rechnung wiederholen</h2>
+<p>Das Prüfarchiv umfasst 159 Dateien. Im entpackten Ordner X6_Winkelregel prüft der folgende Befehl mit CPython 3.12 die Verläufe, die Gegenrechnungen und den Bericht.</p>
+<p><code>python3 -I -B -S verify.py</code></p>
+<p><a href="pruefung/README.md">Anleitung</a> · <a href="pruefung/Nachweis.md">Herleitung</a> · <a href="pruefung/Plan.json">Versuchsplan</a> · <a href="pruefung/Zusatz.json">Zusatzversuch</a> · <a href="pruefung/daten/Bilanz.json">Bilanz</a> · <a href="pruefung/daten/Zeitpunkt.json">Schaltzeitpunkte</a> · <a href="SHA256SUMS">Prüfsummen</a></p>
+<p>SHA-256 des vollständigen Archivs<br><code>eae65e197201cbe27f53a135b89ca5332902afe85455842ea62ddbe493e03a2d</code></p></section>
+</main>
+<footer><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/p3_winkelregel_v0_1">Studienordner auf GitHub</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse">Staubkollaps auf GitHub</a></footer>
+</body></html>
