@@ -1,0 +1,35 @@
+name: X6 finite growth lemmas
+on:
+  push:
+    branches: ['research/x6-poset-benchmark-v1']
+    paths:
+      - 'research/rax_cqg/dust_collapse/x6_poset_benchmark_v1_0/formal/**'
+      - '.github/workflows/x6-poset-lean.yml'
+  pull_request:
+    paths:
+      - 'research/rax_cqg/dust_collapse/x6_poset_benchmark_v1_0/formal/**'
+      - '.github/workflows/x6-poset-lean.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: research/rax_cqg/dust_collapse/x6_poset_benchmark_v1_0/formal
+      - name: Check six conditional lemmas and report kernel dependencies
+        working-directory: research/rax_cqg/dust_collapse/x6_poset_benchmark_v1_0/formal
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 2 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  lean.tar.zst" | sha256sum -c
+          tar --zstd -xf lean.tar.zst
+          export PATH="$RUNNER_TEMP/lean-4.24.0-linux/bin:$PATH"
+          cd -
+          python3 -IBS check_nogo.py --lean | tee "$RUNNER_TEMP/lean.log"
+          test "$(grep -cE 'depends on axioms|does not depend on any axioms' "$RUNNER_TEMP/lean.log")" = 6
+          ! grep -F 'sorryAx' "$RUNNER_TEMP/lean.log"
