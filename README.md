@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE · A disturbance at memory address 18
+
+**19 December 2026.** A protected core and a buffer preserve the earlier field equations when a force acts on the exposed port during a prepared holding interval. An isolated impulse first applied during the open handoff interval defeats exact continuation in this design. The buffer retains the disturbance energy. The added mechanism uses four times the baseline energy of the two-birth store. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_stoerung18_v1_0/) · [Interactive report (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_stoerung18_v1_0/X6_SCALE_Stoerung18.html) · [PDF](research/rax_cqg/dust_collapse/x6_scale_stoerung18_v1_0/X6_SCALE_Stoerung18.pdf) · [Reproduction package](research/rax_cqg/dust_collapse/x6_scale_stoerung18_v1_0/X6_SCALE_Stoerung18_Pruefpaket.zip) · [Verification](research/rax_cqg/dust_collapse/x6_scale_stoerung18_v1_0/README.md)
+
 ## X6-SCALE · A local reaction store for two successive births
 
 **19 December 2026.** In an extended mechanical model, one device prepared before either input is chosen can balance two successive births while preserving all earlier field equations. The added mechanism keeps a constant energy of 73/25 in model units. The exclusion theorem covers regular dynamics with a single selectable signal and a nonzero affine response coefficient. A transverse perturbation defeats compensation by weight adjustment alone. The construction assumes a new coupling and two input choices at contact. **P3 HOLD.**
