@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE S4 · Does A7 require unequal couplings?
+
+**19 December 2026.** Equal nonnegative constant couplings rule out all 22 reference cases with their original source impulses. A rule that treats the two sources symmetrically can recover the unequal response from their existing clocks. The origin of the impulse difference and the physical timing resolution remain open. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_s4_v1_0/) · [Interactive report (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_s4_v1_0/X6_SCALE_S4_A7.html) · [PDF](research/rax_cqg/dust_collapse/x6_scale_s4_v1_0/X6_SCALE_S4_A7.pdf) · [Reproduction package](research/rax_cqg/dust_collapse/x6_scale_s4_v1_0/X6_SCALE_S4_Pruefpaket.zip) · [Verification](research/rax_cqg/dust_collapse/x6_scale_s4_v1_0/README.md)
+
 ## X6-SCALE S3 · Minimal marking requirements
 
 **19 December 2026.** On N25 and N26, marks at 1 and 3 suffice to identify all event roles from their causal past and the marks present at the event. Mark 3 alone suffices for link roles when the two source inputs are treated as an unordered pair. None of the 32 subsets of the five original marks determines the fixed asymmetric A7 coupling. Both orders share the same apparatus geometry. **P3 HOLD.**

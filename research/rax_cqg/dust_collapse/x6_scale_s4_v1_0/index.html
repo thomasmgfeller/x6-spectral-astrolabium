@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de-CH"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6-SCALE S4 · Braucht A7 ungleiche Kopplungen?</title>
+<meta name="description" content="Vergleich der Quellimpulse und der zwei Eingänge am Leser 18 in N25 und N26. Alle 22 Fälle, Beweis und Reproduktion.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_s4_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1{font:500 clamp(2.2rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font-size:1.45rem;line-height:1.22;margin:0 0 .55em}
+small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.9em}
+footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #bd7439;color:#623c11}
+table{width:100%;border-collapse:collapse;font-size:1rem}
+th,td{padding:.65rem .5rem;text-align:right;border-bottom:1px solid #d4dfdf}
+th{background:#eaf3ef;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left}
+.scroll{overflow-x:auto}.scroll:focus-visible{outline:2px solid #005a52}
+.small{font-size:.92em;color:#415c68}
+@media(max-width:510px){th,td{font-size:.9em;padding:.55rem .3rem}body{font-size:16px}}
+
+nav a:not(:first-child){background:#e3eff3}
+header p{max-width:66ch}
+td,th{text-align:left}
+footer{display:flex;flex-wrap:wrap;gap:.6em 1.25em}
+
+
+th:last-child,td:last-child{text-align:right}
+</style></head><body>
+<header><div><small>X6-SCALE &nbsp; / &nbsp; S4 &nbsp; / &nbsp; <time datetime="2026-12-19">19. Dezember 2026</time></small>
+<h1>Braucht A7 ungleiche Kopplungen?</h1>
+<p>Die vorgegebenen Impulse verlangen eine ungleiche Antwort am Leser 18. Eine gemeinsame Regel für die beiden Quellen kann diese Antwort aus ihren vorhandenen Uhren bestimmen.</p>
+<nav aria-label="Bericht und Dateien"><a href="X6_SCALE_S4_A7.html">Forschungsbericht lesen</a><a href="X6_SCALE_S4_A7.pdf">PDF · 6 Seiten</a><a href="X6_SCALE_S4_Pruefpaket.zip" download>Reproduktionspaket · ZIP</a><a href="SHA256SUMS">SHA-256</a></nav></div></header>
+<main><section><h2>Die ursprünglichen Impulse bleiben fest</h2>
+<p>Die Referenzwerte für die beiden Eingänge unterscheiden sich um ε = 10<sup>−11</sup>. Die Prozentangaben beziehen sich auf diesen Abstand. Die elf Präparationen werden jeweils auf N25 und N26 geprüft.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Kopplungsunterschied</th><th scope="col">Bedingung</th><th scope="col">Fälle mit Lösung</th></tr></thead><tbody>
+<tr><td>Kein Unterschied</td><td>Gleiche, nichtnegative Konstanten</td><td>0 von 22</td></tr>
+<tr><td>99,3 %</td><td>Offene Ausgänge, w₁₆ darf wechseln</td><td>22 von 22</td></tr>
+<tr><td>99,999 %</td><td>Zusätzlich t₉, t₁₀ und w₁₆ fest</td><td>22 von 22</td></tr>
+</tbody></table></div>
+<p>Bei der grössten geprüften Impulsdifferenz müssen in N25 mehr als 98,54 % und in N26 mehr als 99,09 % des Referenzabstands erhalten bleiben. Diese Grenzen gelten für zwei konstante Linkwerte im Bereich [1−ε, 1].</p>
+<p><a href="X6_SCALE_S4_A7.html#test">Die 22 Fälle vergleichen</a> · <a href="X6_SCALE_S4_A7.html#starke">Schranken nachvollziehen</a> · <a href="X6_SCALE_S4_A7.html#matrix">Endreaktionen ansehen</a></p></section>
+<section><h2>Was ändert sich bei gleichen Impulsen?</h2>
+<p>Setzt man die Impulse auf null, sind Lösungen mit zwei gleichen Grundkopplungen möglich. Dann fallen zwei Quellengleichungen zusammen. Damit bleibt eine weitere Richtung in der Lösungsmenge frei.</p>
+<p><a href="X6_SCALE_S4_A7.html#null">Kontrollversuch bei Nullimpulsen</a></p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Die physikalische Herkunft des Impulsunterschieds und die erreichbare Zeitauflösung bleiben offen. Eine externe Replikation steht aus.</p></section>
+<section><h2>Prüfung wiederholen</h2><p>Das ZIP entpacken und im Ordner X6_SCALE_S4 mit Python 3.12 den Befehl <code>python3 -IBS verify.py</code> ausführen. Die Prüfung arbeitet offline.</p>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_s4_v1_0/pruefung">Quellcode, Tabellen und Nachweise auf GitHub</a></p></section></main>
+<footer><a href="../../../../de/index.html">X6-Startseite</a><a href="../x6_scale_s1_v1_0/">S1 · Wirkung</a><a href="../x6_scale_s2_v1_0/">S2 · Kopplungen</a><a href="../x6_scale_s3_v1_0/">S3 · Minimalstruktur</a></footer></body></html>
