@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6-SCALE · Störung an Speicheradresse 18</title>
+<meta name="description" content="Ein Kraftstoss am Reaktionsspeicher für zwei Geburten. Exakter Schutz im Halt, Ausschluss während der Übergabe und ein reproduzierbarer Test.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_stoerung18_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1{font:500 clamp(2.2rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font-size:1.45rem;line-height:1.22;margin:0 0 .55em}
+small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.9em}
+footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #bd7439;color:#623c11}
+table{width:100%;border-collapse:collapse;font-size:1rem}
+th,td{padding:.65rem .5rem;text-align:right;border-bottom:1px solid #d4dfdf}
+th{background:#eaf3ef;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left}
+.scroll{overflow-x:auto}.scroll:focus-visible{outline:2px solid #005a52}
+.small{font-size:.92em;color:#415c68}
+@media(max-width:510px){th,td{font-size:.9em;padding:.55rem .3rem}body{font-size:16px}}
+
+nav a:not(:first-child){background:#e3eff3}
+header p{max-width:66ch}
+td,th{text-align:left}
+footer{display:flex;flex-wrap:wrap;gap:.6em 1.25em}
+.hash{display:block;overflow-wrap:anywhere;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+caption{text-align:left;margin:.6rem 0;font-size:.94em}
+th,td{text-align:right}th:first-child,td:first-child{text-align:left}
+td{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header><div>
+<small>X6-SCALE · CST-DUST · 19. DEZEMBER 2026</small>
+<h1>Störung an Speicheradresse 18</h1>
+<p>Ein Kraftstoss trifft den Speicher zwischen zwei Einträgen. Kann das Gerät die Störung aufnehmen, während alle früheren Uhren unverändert bleiben?</p>
+<nav aria-label="Forschungsunterlagen">
+<a href="X6_SCALE_Stoerung18.html">Interaktiver Bericht</a>
+<a href="X6_SCALE_Stoerung18.pdf">PDF · 10 Seiten</a>
+<a href="X6_SCALE_Stoerung18_Pruefpaket.zip">Prüfpaket · 1,31 MB</a>
+</nav>
+</div></header>
+<main>
+<section>
+<h2>Wann der Schutz greift</h2>
+<p><strong>Im Halt</strong> trägt ein geschützter Kern die Reaktion auf das Feld. Der exponierte Anschluss ist bereits entkoppelt, wenn ihn die Kraft trifft. Beim anschliessenden Umschalten übernimmt ein Puffer die Abweichung und ihre Energie. Die früheren Feldgleichungen bleiben auf der konstruierten Bahn zu jedem Zeitpunkt erfüllt.</p>
+<p class="note"><strong>Grenze des Nachweises.</strong> Trifft ein idealer Einzelstoss erstmals während der laufenden Übergabe ein, scheitert der exakte Schutz für jede Schalterstellung zwischen 2 und 3. Auch der Kern selbst ist im Halt gegen einen direkten Stoss ungeschützt.</p>
+</section>
+<section>
+<h2>Wohin die Abweichung geht</h2>
+<p>Der Testpuls wirkt ausschliesslich im Halt. Im <a href="X6_SCALE_Stoerung18.html#time">interaktiven Versuch</a> lassen sich seine Stärke, sein Vorzeichen und der Ablesezeitpunkt ändern.</p>
+<table>
+<caption>Glatte Störung mit Impuls 1/128. Die Pufferänderung ist relativ zum ungestörten Lauf angegeben.</caption>
+<thead><tr><th scope="col">Schalter</th><th scope="col">Fehler an 18</th><th scope="col">Pufferänderung</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>0</td><td>0</td></tr>
+<tr><th scope="row">2</th><td>1/16</td><td>0</td></tr>
+<tr><th scope="row">5/2</th><td>1/32</td><td>1/16</td></tr>
+<tr><th scope="row">3</th><td>0</td><td>3/16</td></tr>
+</tbody></table>
+<p>Bei Schalterstellung 3 stimmen Lage und Geschwindigkeit des Anschlusses wieder mit dem geschützten Kern überein. Der Puffer bewegt sich weiter und enthält die Störenergie 1/2048.</p>
+</section>
+<section>
+<h2>Zusätzlicher Aufwand</h2>
+<p>Gegenüber dem <a href="../x6_scale_reaktionsspeicher_v1_0/">Reaktionsspeicher für zwei Geburten</a> braucht das Modell zwei zusätzliche skalare Freiheitsgrade und eine Haltestufe. Seine dimensionslose Grundenergie steigt von 73/25 auf 292/25. Eine verlustfreie Rückstellung des Puffers und die physikalische Ableitung aus S1 bleiben offen.</p>
+</section>
+<section>
+<h2>Selbst nachrechnen</h2>
+<p>Das ZIP enthält den vollständigen Offline-Test und das unveränderte Vorgängerarchiv. Nach dem Entpacken im Ordner <code>X6_SCALE_Stoerung18</code> mit Python 3.12 ausführen.</p>
+<p><code>python3 -IBS verify.py</code></p>
+<p>Der Prüfer berechnet vier Ergebnisdateien neu. Er kontrolliert unter anderem 288 Variationen und 98 Einheitsimpulse. Die 832 Kombinationen beruhen auf 52 übernommenen Ausgangsboxen, vier zweiten Anschlüssen und vier Lastpaaren.</p>
+<p class="small">SHA-256 des Prüfarchivs</p>
+<code class="hash">f9523e545f6af6ad33866048957ce9e7baad9cf8ebc4f4136b2c3debf0e699db</code>
+<p class="small">Interne Modellprüfung · Fassung 1.0 · P3 HOLD. Die externe Replikation steht aus.</p>
+</section>
+</main>
+<footer>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_stoerung18_v1_0/">Quellen auf GitHub</a>
+<a href="SHA256SUMS">Prüfsummen</a>
+<a href="pruefung/SHA256SUMS">Prüfsummen im Archiv</a>
+</footer>
+</body></html>
