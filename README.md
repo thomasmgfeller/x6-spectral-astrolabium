@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE · A local reaction store for two successive births
+
+**19 December 2026.** In an extended mechanical model, one device prepared before either input is chosen can balance two successive births while preserving all earlier field equations. The added mechanism keeps a constant energy of 73/25 in model units. The exclusion theorem covers regular dynamics with a single selectable signal and a nonzero affine response coefficient. A transverse perturbation defeats compensation by weight adjustment alone. The construction assumes a new coupling and two input choices at contact. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_reaktionsspeicher_v1_0/) · [Existence proof (DE)](research/rax_cqg/dust_collapse/x6_scale_reaktionsspeicher_v1_0/pruefung/Register.md) · [Exclusion theorem (DE)](research/rax_cqg/dust_collapse/x6_scale_reaktionsspeicher_v1_0/pruefung/Ausschluss.md) · [Report (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_reaktionsspeicher_v1_0/X6_SCALE_Reaktionsspeicher.html) · [PDF](research/rax_cqg/dust_collapse/x6_scale_reaktionsspeicher_v1_0/X6_SCALE_Reaktionsspeicher.pdf) · [Reproduction package](research/rax_cqg/dust_collapse/x6_scale_reaktionsspeicher_v1_0/X6_SCALE_Reaktionsspeicher_Pruefpaket.zip) · [Verification](research/rax_cqg/dust_collapse/x6_scale_reaktionsspeicher_v1_0/README.md)
+
 ## X6-SCALE · Balancing reactions when a new event is born
 
 **19 December 2026.** Under the ordinary S1 extension rule, no finite nonempty block with free positive weights and free clocks can preserve the old fields and equations if every new event has the same old past containing event 18. With prescribed clocks, one N26 example admits a joint balance of all 19 old interior equations using 20 parallel events. The second connection of probe 22 then becomes ambiguous under a global S2 role check. Autonomous growth remains open. **P3 HOLD.**
