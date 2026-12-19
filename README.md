@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE · Local origin of the A7 asymmetry at event 18
+
+**19 December 2026.** With the source impulse difference left free, the S2 comparison rule admits both an equal response and two mirror solutions with the full A7 asymmetry in each of ten boundary problems on N25 and N26. The two orientations are related by exchanging the sources. The stationary equations leave the causal choice of a branch open. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_a7_lokale_dynamik_v1_0/) · [Existence proof (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_a7_lokale_dynamik_v1_0/X6_SCALE_A7_Lokale_Dynamik.html#satz) · [Research report (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_a7_lokale_dynamik_v1_0/X6_SCALE_A7_Lokale_Dynamik.html) · [PDF](research/rax_cqg/dust_collapse/x6_scale_a7_lokale_dynamik_v1_0/X6_SCALE_A7_Lokale_Dynamik.pdf) · [Reproduction package](research/rax_cqg/dust_collapse/x6_scale_a7_lokale_dynamik_v1_0/X6_SCALE_A7_Lokale_Dynamik_Pruefpaket.zip) · [Verification](research/rax_cqg/dust_collapse/x6_scale_a7_lokale_dynamik_v1_0/README.md)
+
 ## X6-SCALE · Axiom review and exclusion theorem for the proposed tanh coupling
 
 **19 December 2026.** Replacing only the two active incoming links at reader 18 in the stationary S1 action by the proposed tanh law rules out all 22 original preparations, for every fixed positive response width. The proof includes the variation of both time-dependent couplings. The S1–S4 checks reproduce. The proposed S5–S6 predictions remain unverified. **P3 HOLD.**
