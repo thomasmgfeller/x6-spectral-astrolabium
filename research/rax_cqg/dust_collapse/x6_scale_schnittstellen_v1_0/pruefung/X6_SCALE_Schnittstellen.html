@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X6-SCALE · Kausalmengen und Skalierung</title>
+<style>
+:root{--ink:#162c3b;--accent:#08635e;--sub:#49616e;--line:#c4d6d7;--tint:#eff7f6;--paper:white}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4f4;color:var(--ink);font:18px/1.65 Georgia, 'Liberation Serif',serif}
+main{margin:auto;max-width:955px;padding:2.2rem clamp(1.2rem,6vw,5.3rem) 4rem;background:var(--paper);border-top:7px solid var(--accent)}
+header, nav, h2,h3,table, .finding,.up,footer{font-family:system-ui,Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap;letter-spacing:.09em;font-size:.73rem;font-weight:750;color:var(--accent);text-transform:uppercase}
+header time{font-weight:500;letter-spacing:.03em;color:var(--sub)}
+h1{font-weight:500;font-size:clamp(2.28rem,5.2vw,3.4rem);letter-spacing:-.038em;line-height:1.08;margin:2.2rem 0 1.3rem;max-width:25ch;text-wrap:balance}
+.lead{font-size:1.18em;line-height:1.45;color:#324d61}
+.finding{margin:1.5rem 0 1.8rem;font-size:1rem;border-left:4px solid var(--accent);background:var(--tint);padding:1.05rem 1.25rem}
+.finding p{margin:0}.finding p+p{margin-top:.3em}.finding strong{color:var(--accent)}
+a{color:var(--accent);text-underline-offset:.16em;text-decoration-thickness:1px}
+nav{font-size:.88rem;line-height:1.45;display:grid;grid-template-columns:repeat(2,1fr);gap:0 1.3em}
+nav a{text-decoration:none;display:block;border-bottom:1px solid var(--line);padding:.65em .15em;font-weight:580}
+nav a:hover, nav a:focus{background:var(--tint)}
+h2{color:#104d50;font-size:1.52rem;line-height:1.25;margin:2.8rem 0 1rem;letter-spacing:-.025em;padding:1.3rem 1.5rem 0 0;border-top:2px solid var(--line);scroll-margin-top:.45rem}
+h3{font-size:1.16rem;line-height:1.4;letter-spacing:-.012em;margin:1.65rem 0 .6rem;color:#24465d}
+p{margin:.83em 0}li{padding:0 0 .6em .2em}ul,ol{padding-left:1.45em}
+strong{font-weight:700}
+.up{float:right;margin-top:1.05rem;width:1.65em;text-align:center;text-decoration:none;font-size:1.03em}
+.scroll,.eq{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll{margin:1.4rem 0}
+table{border-collapse:collapse;width:100%;font-size:.89rem;line-height:1.5}
+th,td{padding:.75em .8em;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600}tr.even{background:#f3f7f8}
+th{background:#194253;color:white;text-align:left}
+math{font-family:'Latin Modern Math','STIX Two Math','Cambria Math','Noto Sans Math', math;font-size:1.04em}
+.eq{background:#f5f8fa;border-radius:3px;padding:.95em .65em;margin:1.15rem 0;color:#0d364f}
+math[display=block]{min-width:max-content;margin:0 auto}
+footer{font-size:.8rem;padding-top:1em;margin-top:2em;border-top:1px solid var(--line);color:var(--sub)}
+#quellen ~ ol{font-size:.93em}
+@media(max-width:540px){body{font-size:17px}main{padding:1.15rem 1.1rem 2rem}nav{font-size:.79rem;gap:0 .6rem}h2{font-size:1.3rem}table{min-width:430px;font-size:.84rem}.eq{font-size:.94em}.finding{font-size:.93rem}}
+@page{margin:16mm 17mm;size:A4}
+@media print{body{font-size:11pt;line-height:1.43;background:#fff}main{padding:0;border:0}nav,.up{display:none}h2,h3{break-after:avoid}h2{margin-top:1.4rem}p,li{widows:3;orphans:3}.finding,.eq,table,tr{break-inside:avoid}th{color:var(--ink);background:#e2eded}a{color:#164f50}.eq,.scroll{overflow:visible}.eq{font-size:10pt}table{font-size:9pt}}
+
+details{margin:.4em 0;border-bottom:1px solid var(--line);padding: .15em 0 .55em}
+summary{cursor:pointer;font-size:1rem;color:var(--accent);font-weight:650;line-height:1.5;padding:.42em .2em}
+summary:hover{background:var(--tint)}
+details[open] summary{background:var(--tint)}
+aside{margin-top:1.3rem;background:#f6f9f9;padding:.7rem 1.05rem 1.1rem;font-family:system-ui,sans-serif;font-size:.9rem}
+aside strong{font-weight:650}aside h3{margin-top:.6em}aside small{display:block}
+aside .scroll{margin:.6rem 0}aside table{font-size:.89rem}aside td,aside th{padding:.55em .45em}
+aside th{background:#135451}
+aside p{font-variant-numeric:tabular-nums}
+@media print{aside{display:none}}
+</style></head><body><main id="top"><header><span>X6-SCALE &nbsp; / &nbsp; CST &nbsp; · &nbsp; Schnittstellen</span><time datetime="2026-12-19">19. Dezember 2026</time></header>
+<h1 id="was-bringt-die-verbindung-von-x6-und-kausalmengen-software">Was bringt die Verbindung von X6 und Kausalmengen-Software?</h1>
+<div class="lead">
+<p>Lässt sich die Asymmetrie an Ereignis 18 in grösseren Ordnungen untersuchen, ohne die Ursache im Rechenverfahren vorwegzunehmen? Wir haben den Datenaustausch praktisch getestet, sämtliche Einzelerweiterungen beider Referenzordnungen geprüft und das lokale Lesermuster in einem unabhängigen Vergleichsmodell bis <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>100</mn><mspace width="0.167em"></mspace><mn>000</mn></mrow><annotation encoding="application/x-tex">N=100\,000</annotation></semantics></math> gezählt.</p>
+</div>
+<div class="finding">
+<p><strong>Ergebnis der gemeinsamen Prüfung</strong></p>
+<p>Die Verbindung zu Python-causets funktioniert. Beim Vergrössern entsteht die erste Hürde bereits beim nächsten Ereignis. Eine einzelne positive Ergänzung oberhalb von Leser 18 verletzt unter dem getesteten Wirkungsgesetz stets mindestens eine alte innere Gleichung, wenn alle bisherigen Felder fest bleiben. Zusätzliche Rechenleistung würde diese Unvereinbarkeit nicht beseitigen.</p>
+</div>
+<nav aria-label="Inhalt">
+<a href="#daten">01 · Datenaustausch</a> <a href="#anbau">02 · Ein neues Ereignis</a> <a href="#rand">03 · Grenzen und Gegenproben</a> <a href="#zahlen">04 · Präzision</a> <a href="#motiv">05 · Bis 100’000</a> <a href="#mass">06 · Statistik und Symmetrie</a> <a href="#software">07 · Werkzeuge und Beweise</a> <a href="#pruefung">08 · Forschungsentscheid und Quellen</a>
+</nav>
+<h3 id="was-der-versuch-entscheidet">Was der Versuch entscheidet</h3>
+<div class="scroll"><table>
+
+<thead>
+<tr class="header">
+<th style="text-align: left;">Prüffrage</th>
+<th style="text-align: left;">Befund</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Bleiben die archivierten Beziehungen erhalten?</td>
+<td style="text-align: left;">Alle 395 Relationen und 85 Links stimmen nach dem Rückimport.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kann ein weiterer Leser die gleichen Quellen ohne Rückwirkung nutzen?</td>
+<td style="text-align: left;">Für die vier möglichen passenden Vergangenheiten je Archiv ändern sich beide Quellenreaktionen.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Muss eine kleine Asymmetrie im Rechner verschwinden?</td>
+<td style="text-align: left;">Nur bestimmte Rechenwege verlieren sie. Der direkte Vergleich der separat gerundeten Uhren versagt in allen 20 asymmetrischen Fällen.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wie häufig ist die lokale Form von 18?</td>
+<td style="text-align: left;">Im flachen 1+1-Diamanten haben rund 0,487 Prozent der Ordnungen mit 100’000 Punkten mindestens einen solchen Leser.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Wählt X6 den Zweig damit selbst?</td>
+<td style="text-align: left;">Offen. Der Ausschluss für eindeutige symmetrische Vorwärtsregeln bleibt bestehen.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Stand und Reichweite.</strong> Interne Prüfung mit fünf beteiligten Agenten. Lokale CPU, keine kostenpflichtigen Dienste, keine neue Veröffentlichung. Wir verwenden die endliche Variante A aus <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/579">#579</a>. Die Ergänzungsregel in Abschnitt 02 und das Vergleichsensemble in Abschnitt 05 sind explizite Annahmen dieser Studie. P3 bleibt auf HOLD.</p>
+<a class="up" href="#top" aria-label="Zum Anfang">↑</a><h2 id="daten">01 · Der Datenaustausch funktioniert</h2>
+<p>Für X6 sind Ereignisnummern Bezeichner. In jedem Archiv gibt es 46 Relationen, die von einer höheren Nummer zu einer niedrigeren laufen, etwa <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>≺</mo><mn>18</mn><mo>≺</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">20\prec18\prec7</annotation></semantics></math>. Wir sortieren nach Anzahl der Vorgänger und lösen Gleichstände mit der Archivnummer auf. Diese Wahl dient nur dem Transport der Daten.</p>
+<p>Für jedes Archiv liegen drei CSV-Dateien vor. Die Indexdatei ordnet jeder Matrixposition die alte Nummer zu. In <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> bedeutet eine Eins in Zeile <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>, Spalte <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> die strikte Beziehung <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>≺</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i\prec j</annotation></semantics></math>. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> enthält nur direkte Verbindungen. Beide Matrizen sind strikt oberdreieckig. Eine unabhängige Berechnung der transitiven Hülle von <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> ergibt <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>.</p>
+<h3 id="zwei-wege-durch-die-bibliothek">Zwei Wege durch die Bibliothek</h3>
+<p>Wir haben zwei unveränderte Module von <a href="https://github.com/c-minz/Python-causets/commit/0bad894fc868e803f648165e89c26d088ce93d4f">Christoph Minz</a> lokal ausgeführt. Der erste Weg baut die Ordnung aus den direkten Eltern auf, mit zwei verschiedenen Beschriftungen und Einfügereihenfolgen. Der zweite Weg liest die vollständige Matrix ein. Die Gegenrechnung prüft jedes Paar und jede offene Intervallgrösse gegen die X6-Relation. Auch der Export über CSV mit Rückübersetzung in die alten Nummern stimmt.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Archiv</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>N</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R/\binom N2</annotation></semantics></math></th>
+<th style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>N</mi><mn>0</mn></msub><mo>,</mo><msub><mi>N</mi><mn>1</mn></msub><mo>,</mo><msub><mi>N</mi><mn>2</mn></msub><mo>,</mo><msub><mi>N</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(N_0,N_1,N_2,N_3)</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">N25</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>19</mn><mi>/</mi><mn>30</mn></mrow><annotation encoding="application/x-tex">19/30</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>40</mn><mo>,</mo><mn>29</mn><mo>,</mo><mn>27</mn><mo>,</mo><mn>29</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(40,29,27,29)</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>46</mn><annotation encoding="application/x-tex">46</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">N26</td>
+<td style="text-align: right;">205</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>41</mn><mi>/</mi><mn>65</mn></mrow><annotation encoding="application/x-tex">41/65</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>45</mn><mo>,</mo><mn>27</mn><mo>,</mo><mn>32</mn><mo>,</mo><mn>30</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(45,27,32,30)</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>48</mn></mrow><annotation encoding="application/x-tex">-48</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> zählt vergleichbare Paare einmal. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mi>k</mi></msub><annotation encoding="application/x-tex">N_k</annotation></semantics></math> zählt Paare mit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> inneren Ereignissen. Wir bilden die dimensionslose Klammer der lokalen vierdimensionalen Benincasa-Dowker-Glaser-Wirkung</p>
+<p class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>N</mi><mo>−</mo><msub><mi>N</mi><mn>0</mn></msub><mo>+</mo><mn>9</mn><msub><mi>N</mi><mn>1</mn></msub><mo>−</mo><mn>16</mn><msub><mi>N</mi><mn>2</mn></msub><mo>+</mo><mn>8</mn><msub><mi>N</mi><mn>3</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+B=N-N_0+9N_1-16N_2+8N_3 .
+</annotation></semantics></math></p>
+<p>Die Klammer enthält weder physikalischen Vorfaktor noch X6-Materie. Bei einer gleichmässigen Streuung mit festem <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> im flachen 4D-Diamanten ist der erwartete Ordnungsanteil <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">1/10</annotation></semantics></math>. Mit Nenner <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>N</mi><mn>2</mn></msup><annotation encoding="application/x-tex">N^2</annotation></semantics></math> ergibt sich <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>20</mn></mrow><annotation encoding="application/x-tex">(1-1/N)/20</annotation></semantics></math>. Die Archivwerte beschreiben zwei ausgewählte Ordnungen. Daraus folgt keine Raumzeitdimension oder Krümmungsmessung.</p>
+<h3 id="drei-gezielte-gegenproben">Drei gezielte Gegenproben</h3>
+<p>Beim Einlesen nur der Linkmatrix in Archivfolge erhielten wir 158 und 173 Relationen. Je 32 fehlten. Die Abfrage «isLink» allein meldete für die unvergleichbaren Quellen 17 und 20 einen Treffer. Die gerichtete Prüfung «isFutureLink» gab korrekt falsch zurück. Der Schnitt ihrer beiden Zukunftsmengen hat neun bzw. zehn Elemente. Die Sammelabfrage «FutureOf» mit Schnittoption gab jeweils die leere Menge aus. Die direkten gemeinsamen Nachfolger sind 18 und 22. Alle drei Kontrollen sind versionsgebunden und im Paket ausführbar.</p>
+<a class="up" href="#top" aria-label="Zum Anfang">↑</a><h2 id="anbau">02 · Was geschieht beim nächsten Ereignis?</h2>
+<h3 id="bedingter-satz-zur-einzelerweiterung">Bedingter Satz zur Einzelerweiterung</h3>
+<p>Wir behalten die alte Ordnung, sämtliche alten Rollen, Zeiten, Gewichte, Impulse, Parameter und Pflichtgleichungen bei. Insbesondere bleibt der alte Endort <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>N</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T=N-1</annotation></semantics></math> in seiner Rolle. Reaktionen an festgehaltenen Randzeiten dürfen sich ändern. Ein neuer maximaler Ort <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> erhält eine vorgängerabgeschlossene Menge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> alter Ereignisse als gesamte strikte Vergangenheit. Wir verlangen <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><msub><mi>w</mi><mi>z</mi></msub><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;w_z&lt;1</annotation></semantics></math> und <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>z</mi></msub><mo>&gt;</mo><msub><mi>t</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">t_z&gt;t_i</annotation></semantics></math> für <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>∈</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">i\in S</annotation></semantics></math>.</p>
+<p>Als <strong>eigene Fortsetzungshypothese</strong> ergänzen wir die alte Feldwirkung um genau einen gewöhnlichen S1-Term. Es gibt keine neuen Steller, Gegenlasten, Änderungen alter Kopplungen oder globale Neuskalierung. Für <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mo stretchy="false" form="prefix">{</mo><mi>j</mi><mo>∈</mo><mi>S</mi><mo>:</mo><mi>i</mi><mo>≺</mo><mi>j</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">k_i=|\{j\in S:i\prec j\}|</annotation></semantics></math> und <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>9</mn><mo>,</mo><mn>16</mn><mo>,</mo><mi>−</mi><mn>8</mn><mo>,</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\beta=(1,-9,16,-8,0,\ldots)</annotation></semantics></math> sei</p>
+<p class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>ℐ</mi><mo>=</mo><mi>−</mi><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msub><mi>w</mi><mi>z</mi></msub><msub><mi>F</mi><mi>z</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>F</mi><mi>z</mi></msub><mo>=</mo><mn>19</mn><mo>+</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>S</mi></mrow></munder><mi>β</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>k</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mi>z</mi></msub><mo>−</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Delta\mathcal I=-\tfrac12 w_z F_z,\qquad
+F_z=19+\sum_{i\in S}\beta(k_i)(t_z-t_i)^2 .
+</annotation></semantics></math></p>
+<p><strong>Behauptung.</strong> In N25 und N26 kann bei freiem neuen Gewicht nur <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">S=\{0,1\}</annotation></semantics></math> alle alten Pflichtgleichungen und <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>z</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">F_z=0</annotation></semantics></math> erfüllen. Dazu muss die neue Zeit als Randwert vorgegeben werden. Ist auch sie frei, gibt es keine solche Einzelerweiterung.</p>
+<h3 id="beweis-für-den-inneren-bereich">Beweis für den inneren Bereich</h3>
+<p>Die Zeitgleichungen der alten Orte <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>3</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>N</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mn>8</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>10</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">I=\{3,\ldots,N-2\}\setminus\{8,9,10\}</annotation></semantics></math> bleiben verbindlich. Für jeden Ort <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>∈</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">i\in S</annotation></semantics></math> erhält ihre linke Seite den Zusatz</p>
+<p class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>J</mi><mi>i</mi></msub><mo>=</mo><msub><mi>w</mi><mi>z</mi></msub><mi>β</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>k</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mi>z</mi></msub><mo>−</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Delta J_i=w_z\beta(k_i)(t_z-t_i).
+</annotation></semantics></math></p>
+<p>Ist <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>∩</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">S\cap I</annotation></semantics></math> nicht leer, wähle ein maximales <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> darin. Seine Nachfolger in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> können nur <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>10</mn><mo>,</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">8,9,10,T</annotation></semantics></math> sein. Liegt einer der ersten drei darüber, muss der Weg über 7 laufen, also <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">i=7</annotation></semantics></math>. Der alte Endort ist mit 7 unvergleichbar. Auf der anderen Seite führen die letzten Links zu <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> über 23, bei N26 auch über 24. Somit sind höchstens drei Nachfolger möglich. Für <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>k</mi><mi>i</mi></msub><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">0\le k_i\le3</annotation></semantics></math> ist <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>k</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta(k_i)\ne0</annotation></semantics></math>, also <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>J</mi><mi>i</mi></msub><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta J_i\ne0</annotation></semantics></math>. Die unveränderte frühere Gleichung scheitert. Das ist eine Aussage über stationäre Verträglichkeit. Daraus lässt sich kein physikalischer Signalfluss in die Vergangenheit ableiten.</p>
+<p>Ohne inneren Vorgänger sind <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>10</mn><mo>,</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">8,9,10,T</annotation></semantics></math> wegen ihrer eigenen Vorgänger ebenfalls ausgeschlossen. Es bleiben nur die vier Anfangsabschnitte der Kette <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≺</mo><mn>1</mn><mo>≺</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0\prec1\prec2</annotation></semantics></math>. Die folgende Seite löst sie vollständig.</p>
+<div class="scroll"><table>
+
+<thead>
+<tr class="header">
+<th style="text-align: left;">Archiv</th>
+<th style="text-align: right;">Alle Ideale</th>
+<th style="text-align: right;">Alte Zeitgleichung verletzt</th>
+<th style="text-align: right;">Übrige</th>
+<th style="text-align: right;">Davon mit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>z</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">F_z=0</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">N25</td>
+<td style="text-align: right;">470</td>
+<td style="text-align: right;">466</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">N26</td>
+<td style="text-align: right;">506</td>
+<td style="text-align: right;">502</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<a class="up" href="#top" aria-label="Zum Anfang">↑</a><h2 id="rand">03 · Die einzige Ausnahme und zwei Gegenproben</h2>
+<p>Setze <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><msub><mi>t</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">t=t_z</annotation></semantics></math>. Bei leerer Vergangenheit ist <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>z</mi></msub><mo>=</mo><mn>19</mn></mrow><annotation encoding="application/x-tex">F_z=19</annotation></semantics></math>. Bei <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">S=\{0\}</annotation></semantics></math> ist <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>z</mi></msub><mo>=</mo><mn>19</mn><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">F_z=19+t^2</annotation></semantics></math>. Für <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">S=\{0,1,2\}</annotation></semantics></math> gilt bei <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><msub><mi>t</mi><mn>2</mn></msub><mo>&gt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t&gt;t_2&gt;2</annotation></semantics></math> wegen <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t_0=0</annotation></semantics></math> und <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t_1=1</annotation></semantics></math></p>
+<p class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>z</mi></msub><mo>=</mo><mn>19</mn><mo>+</mo><mn>16</mn><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+F_z=19+16t^2-9(t-1)^2+(t-t_2)^2&gt;0.
+</annotation></semantics></math></p>
+<p>Nur <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">S=\{0,1\}</annotation></semantics></math> liefert <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>z</mi></msub><mo>=</mo><mn>20</mn><mo>−</mo><mn>2</mn><mi>t</mi><mo>−</mo><mn>8</mn><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">F_z=20-2t-8t^2</annotation></semantics></math>. Seine einzige Nullstelle oberhalb aller Vorgänger ist <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mo>*</mo></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mn>161</mn></msqrt><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">t_*=(\sqrt{161}-1)/8</annotation></semantics></math>. Sie ist kleiner als <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>2</mn></msub><annotation encoding="application/x-tex">t_2</annotation></semantics></math>. Der neue Ort ist mit 2 unvergleichbar. Für freie Zeit verlangt die Stationarität zusätzlich <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>z</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">J_z=0</annotation></semantics></math>. Tatsächlich gilt</p>
+<p class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>z</mi></msub><mo>=</mo><msub><mi>w</mi><mi>z</mi></msub><msqrt><mn>161</mn></msqrt><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>Δ</mi><msub><mi>J</mi><mn>0</mn></msub><mo>=</mo><mi>−</mi><mn>9</mn><msub><mi>w</mi><mi>z</mi></msub><msub><mi>t</mi><mo>*</mo></msub><mo>,</mo><mspace width="1.0em"></mspace><mi>Δ</mi><msub><mi>J</mi><mn>1</mn></msub><mo>=</mo><msub><mi>w</mi><mi>z</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mo>*</mo></msub><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+J_z=w_z\sqrt{161}&gt;0,\quad
+\Delta J_0=-9w_z t_*,\quad \Delta J_1=w_z(t_*-1).
+</annotation></semantics></math></p>
+<p>Die drei Änderungen addieren sich zu null. Eine Fixierung der beiden Anfangsreaktionen schliesst auch diese Ausnahme aus. Das beendet den Beweis. Der neue Ort hat dieselbe Vergangenheit wie 2. Seine zusätzliche Randrolle muss separat begründet werden. Die Ausnahme wäre bei einer Zeit oberhalb aller alten Uhren ausgeschlossen.</p>
+<h3 id="eine-beliebig-grosse-ordnung-mit-unverändertem-a7">Eine beliebig grosse Ordnung mit unverändertem A7</h3>
+<p>Für <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> untereinander unvergleichbare Kopien mit demselben Randwert <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mo>*</mo></msub><annotation encoding="application/x-tex">t_*</annotation></semantics></math> und <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">S=\{0,1\}</annotation></semantics></math> bleiben die alten inneren Gleichungen exakt erhalten. Jede Kopie bringt einen Link und ein Intervall mit einem inneren Punkt. Damit gilt</p>
+<p class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>′</mi><mo>=</mo><mi>N</mi><mo>+</mo><mi>m</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>R</mi><mi>′</mi><mo>=</mo><mi>R</mi><mo>+</mo><mn>2</mn><mi>m</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>B</mi><mi>′</mi><mo>=</mo><mi>B</mi><mo>+</mo><mn>9</mn><mi>m</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+N&#39;=N+m,\quad R&#39;=R+2m,\quad B&#39;=B+9m.
+</annotation></semantics></math></p>
+<p>Die Höhe bleibt zwölf, die Breite ist mindestens <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>. Der Ordnungsanteil geht gegen null. Bei <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>′</mi><mo>=</mo><mn>100</mn><mspace width="0.167em"></mspace><mn>000</mn></mrow><annotation encoding="application/x-tex">N&#39;=100\,000</annotation></semantics></math> sind die beiden Werte von <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">B&#39;</annotation></semantics></math> bereits <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>899</mn><mspace width="0.167em"></mspace><mn>821</mn></mrow><annotation encoding="application/x-tex">899\,821</annotation></semantics></math> und <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>899</mn><mspace width="0.167em"></mspace><mn>718</mn></mrow><annotation encoding="application/x-tex">899\,718</annotation></semantics></math>. Die lokale A7-Antwort wurde dabei beibehalten. Diese gezielt gewählte Familie zeigt, wie stark die Art der Vergrösserung den Vergleich bestimmt. Sie ist kein kosmologisches Wachstumsgesetz.</p>
+<h3 id="ein-echter-nachfolger-von-leser-18">Ein echter Nachfolger von Leser 18</h3>
+<p>Für <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msup><mi>J</mi><mo>−</mo></msup><mrow><mo stretchy="true" form="prefix">[</mo><mn>18</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">S=J^-[18]</annotation></semantics></math> und <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><msub><mi>t</mi><mi>z</mi></msub><mo>−</mo><msub><mi>t</mi><mn>18</mn></msub></mrow><annotation encoding="application/x-tex">d=t_z-t_{18}</annotation></semantics></math> ist <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>z</mi></msub><annotation encoding="application/x-tex">F_z</annotation></semantics></math> ein quadratisches Polynom mit Leitkoeffizient <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>18</mn></mrow><annotation encoding="application/x-tex">-18</annotation></semantics></math>. Auf allen 30 zulässigen Lösungseinschlüssen ist es für <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d\ge0</annotation></semantics></math> streng fallend, mit entgegengesetzten Vorzeichen bei <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1567876</mn></mrow><annotation encoding="application/x-tex">0{,}1567876</annotation></semantics></math> und <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1567877</mn></mrow><annotation encoding="application/x-tex">0{,}1567877</annotation></semantics></math>. Selbst wenn der neue Ort seine Gewichtsgleichung erfüllt, gilt also <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>J</mi><mn>18</mn></msub><mo>&gt;</mo><mn>0</mn><mo>,</mo><mn>1567876</mn><mspace width="0.167em"></mspace><msub><mi>w</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">\Delta J_{18}&gt;0{,}1567876\,w_z</annotation></semantics></math>. Zusätzlich ändern sich weitere frühere Gleichungen.</p>
+<p>Dagegen enthalten alle vier Vergangenheiten für einen <strong>zweiten gleich geformten Leser</strong> je Archiv beide Quellen als direkte Eltern. Jede solche Ergänzung erhöht <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>J</mi><mn>17</mn></msub><annotation encoding="application/x-tex">J_{17}</annotation></semantics></math> und <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>J</mi><mn>20</mn></msub><annotation encoding="application/x-tex">J_{20}</annotation></semantics></math> strikt. Auch viele parallele Leser dieser Art können sich darin nicht ausgleichen. Andere Mischungen, zulässige Rückwirkung und neue Randgesetze sind eigene Aufgaben.</p>
+<a class="up" href="#top" aria-label="Zum Anfang">↑</a><h2 id="zahlen">04 · Welche Information verliert die Rechnung?</h2>
+<p>An Leser 18 seien <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msub><mi>t</mi><mn>20</mn></msub><mo>−</mo><msub><mi>t</mi><mn>17</mn></msub></mrow><annotation encoding="application/x-tex">x=t_{20}-t_{17}</annotation></semantics></math> und <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msub><mi>π</mi><mn>20</mn></msub><mo>−</mo><msub><mi>π</mi><mn>17</mn></msub></mrow><annotation encoding="application/x-tex">P=\pi_{20}-\pi_{17}</annotation></semantics></math>. Die gleichen Solluhren liefern im stationären Modell <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>P</mi><mi>/</mi><mi>K</mi></mrow><annotation encoding="application/x-tex">x=P/K</annotation></semantics></math> mit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><msup><mn>2</mn><mn>22</mn></msup></mrow><annotation encoding="application/x-tex">K=2^{22}</annotation></semantics></math>. Der S2-Vergleich verwendet</p>
+<p class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>x</mi><mi>/</mi><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>h</mi><mo>=</mo><mfrac><mrow><mn>0</mn><mo>,</mo><mn>001901</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>11</mn></mrow></msup></mrow><msup><mn>2</mn><mn>22</mn></msup></mfrac><mo>≃</mo><mn>4</mn><mo>,</mo><mn>53234</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>21</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+s=\max(-1,\min(1,x/h)),\qquad
+h=\frac{0{,}001901\cdot10^{-11}}{2^{22}}
+   \simeq 4{,}53234\cdot10^{-21}.
+</annotation></semantics></math></p>
+<p>Die Stärke ist <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>11</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\varepsilon=10^{-11}</annotation></semantics></math>. Unsere Vorzeichenkonvention lautet <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mn>20</mn><mo>,</mo><mn>18</mn></mrow></msub><mo>−</mo><msub><mi>c</mi><mrow><mn>17</mn><mo>,</mo><mn>18</mn></mrow></msub><mo>=</mo><mi>ε</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">c_{20,18}-c_{17,18}=\varepsilon s</annotation></semantics></math>. Die benannte A7-Richtung entspricht <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">s=+1</annotation></semantics></math>.</p>
+<h3 id="prüfung-an-allen-vorhandenen-zentren">Prüfung an allen vorhandenen Zentren</h3>
+<p>Die <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/578">Vorstudie</a> schliesst die Lösungen durch rationale Kontraktionsrechnungen ein. Für diese 31 Zentren gilt ein Koordinatenradius von <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>58</mn></mrow></msup><annotation encoding="application/x-tex">10^{-58}</annotation></semantics></math>. Ein kleinerer Newton-Schritt oder ein kleineres Residuum hat eine andere Bedeutung. Das Zertifikat macht die Lösung weder rational noch beliebig genau.</p>
+<p>Zehn Randaufgaben liefern je einen neutralen und zwei vertauschte zulässige Zustände. Dazu kommt der ausgeschiedene positive Versuch N26 bei Endzeit 8,45 mit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>6</mn></msub><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w_6&lt;0</annotation></semantics></math>. Wir behalten ihn separat im Datensatz. Für alle 20 zulässigen asymmetrischen Boxen bestätigt die rationale Rechnung <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>0468</mn><mo>&lt;</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>/</mi><mi>h</mi><mo>&lt;</mo><mn>1</mn><mo>,</mo><mn>0608</mn></mrow><annotation encoding="application/x-tex">1{,}0468&lt;|x|/h&lt;1{,}0608</annotation></semantics></math>.</p>
+<div class="scroll"><table>
+
+<thead>
+<tr class="header">
+<th style="text-align: left;">Auswertung</th>
+<th style="text-align: left;">Befund für 20 asymmetrische Boxen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Beide absoluten Zeiten auf binary64 runden, dann subtrahieren</td>
+<td style="text-align: left;">20-mal Gleichstand, damit 20 falsche Leserurteile</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Differenz exakt bilden, dann auf binary64 runden</td>
+<td style="text-align: left;">20-mal richtige Richtung und volle Sättigung</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unabhängig aus der exakten Impulsdifferenz <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>/</mi><mi>K</mi></mrow><annotation encoding="application/x-tex">P/K</annotation></semantics></math> auslesen</td>
+<td style="text-align: left;">20-mal richtige Richtung und volle Sättigung</td>
+</tr>
+</tbody>
+</table></div>
+<p>Beide Einzeluhren liegen mit ihrem gesamten Fehlerradius innerhalb einer halben Gitterweite von <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>39</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">39/8</annotation></semantics></math>. Der Abstand zweier benachbarter binary64-Zahlen beträgt dort <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>−</mi><mn>50</mn></mrow></msup><mo>≃</mo><mn>8</mn><mo>,</mo><mn>88</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2^{-50}\simeq8{,}88\cdot10^{-16}</annotation></semantics></math>. Beide runden sicher auf denselben Wert. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> selbst bleibt als kleine Zahl darstellbar, und <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>11</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1-10^{-11}</annotation></semantics></math> unterscheidet sich in binary64 von eins. In binary32 rundet dieser letzte Wert auf eins.</p>
+<p><strong>Folgerung für Simulationen.</strong> Mittel und Differenz separat mitführen, Grenzfälle durch Intervalle prüfen und die vollständige stationäre Lösung nachrechnen. Eine nachträgliche Erhöhung der Präzision kann zwei bereits identisch gerundete Uhren nicht rekonstruieren. Die erfolgreiche Auslese zertifizierter Daten ist noch kein Nachweis für die Stabilität einer langen Gleitkommaentwicklung. Die 20 Fälle bilden zehn Spiegelpaare. Die Zählung misst den Fehler des Ausleseverfahrens auf dem Archiv und liefert keine Häufigkeit in der Natur.</p>
+<a class="up" href="#top" aria-label="Zum Anfang">↑</a><h2 id="motiv">05 · Wo taucht ein Leser wie 18 wieder auf?</h2>
+<p>Ein neuer Punkt gilt als Treffer, wenn seine <strong>gesamte</strong> strikte Vergangenheit sieben Punkte enthält. Ein Anfangspunkt trägt eine Viererkette und zwei Einzelpunkte. Die Einzelpunkte sind untereinander und mit der Kette unvergleichbar. In N25 und N26 erfüllt genau 18 das Kriterium. Die Kette ist <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≺</mo><mn>2</mn><mo>≺</mo><mn>15</mn><mo>≺</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">1\prec2\prec15\prec16</annotation></semantics></math>, das Paar <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>17</mn><mo>,</mo><mn>20</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{17,20\}</annotation></semantics></math>. Die Erkennung verwendet keine Zukunft und zeichnet keinen Arm aus.</p>
+<h3 id="ein-vollständig-spezifiziertes-vergleichsensemble">Ein vollständig spezifiziertes Vergleichsensemble</h3>
+<p>Wir wählen <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> unabhängige Punkte gleichmässig im flachen 1+1-dimensionalen Diamanten, ohne feste Spitzen. In Nullkoordinaten ist das Gebiet ein Rechteck. In der Sortierung der ersten Koordinate bilden die Ränge der zweiten eine gleichverteilte Permutation. Das Modell ist exakt zählbar. Es liefert einen Vergleich für das lokale Muster. Beide <strong>vollständigen</strong> X6-Ordnungen sind selbst keine solchen Permutationsordnungen. Der Beweis an sechs Punkten steht im Anhang.</p>
+<p>Der <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>-te Punkt hat genau sieben Vorgänger, wenn sein Einschubrang acht ist. Deren Anordnung passt in genau drei von <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi>!</mi></mrow><annotation encoding="application/x-tex">7!</annotation></semantics></math> Fällen. Damit hat die Zahl <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>N</mi></msub><annotation encoding="application/x-tex">M_N</annotation></semantics></math> der Treffer für <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≥</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">N\ge8</annotation></semantics></math> den Erwartungswert</p>
+<p class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>M</mi><mi>N</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>8</mn></mrow><mi>N</mi></munderover><mfrac><mn>1</mn><mrow><mn>1680</mn><mi>i</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbb E[M_N]=\sum_{i=8}^N\frac1{1680i}.
+</annotation></semantics></math></p>
+<p>Mehrere Leser können dieselbe Vergangenheit haben. Für die Wahrscheinlichkeit mindestens eines Treffers führen wir deshalb die Anordnung der sieben kleinsten bisherigen Ränge mit. Die 5’040 Anordnungen lassen sich für diese Frage auf 16 Klassen mit jeweils identischen Übergangszahlen je Zielklasse reduzieren.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Punkte</th>
+<th style="text-align: right;">Mindestens ein Treffer</th>
+<th style="text-align: right;">Erwartete Zahl</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">0,063868 %</td>
+<td style="text-align: right;">0,00072804</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">0,065839 %</td>
+<td style="text-align: right;">0,00075093</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0,134086 %</td>
+<td style="text-align: right;">0,00154436</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1’000</td>
+<td style="text-align: right;">0,251627 %</td>
+<td style="text-align: right;">0,00291227</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4’096</td>
+<td style="text-align: right;">0,323657 %</td>
+<td style="text-align: right;">0,00375134</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">100’000</td>
+<td style="text-align: right;">0,486726 %</td>
+<td style="text-align: right;">0,00565315</td>
+</tr>
+</tbody>
+</table></div>
+<p>Wir prüfen alle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>!</mi></mrow><annotation encoding="application/x-tex">8!</annotation></semantics></math> und <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mi>!</mi></mrow><annotation encoding="application/x-tex">9!</annotation></semantics></math> Permutationen direkt und die Klassenrekursion bis 4’096 mit ganzen Anzahlen. Bis 100’000 schliessen wir die Wahrscheinlichkeiten durch beidseitig gerichtete Ganzzahlrundung mit Nenner <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>32</mn></msup><annotation encoding="application/x-tex">10^{32}</annotation></semantics></math> ein. Die Übergänge sind nichtnegativ und verlieren Masse nur bei Treffern. Die Gesamtbreite liegt bei höchstens <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>−</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mn>10</mn><mrow><mi>−</mi><mn>32</mn></mrow></msup></mrow><annotation encoding="application/x-tex">16(N-6)10^{-32}</annotation></semantics></math>.</p>
+<p>Für <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>100</mn><mspace width="0.167em"></mspace><mn>000</mn></mrow><annotation encoding="application/x-tex">N=100\,000</annotation></semantics></math> ergibt sich <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>0048672623165273</mn><mo>&lt;</mo><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>M</mi><mi>N</mi></msub><mo>≥</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mn>0</mn><mo>,</mo><mn>0048672623165274</mn></mrow><annotation encoding="application/x-tex">0{,}0048672623165273&lt;\Pr(M_N\ge1)&lt;0{,}0048672623165274</annotation></semantics></math>. Das ist eine Rekursion über das Ensemble. Es wurde kein X6-System mit 100’000 gekoppelten Feldern gelöst.</p>
+<p>Bei fest vorgegebenen Spitzen und sechs inneren Zufallspunkten wäre die Wahrscheinlichkeit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>240</mn></mrow><annotation encoding="application/x-tex">1/240</annotation></semantics></math>. Diese andere Konditionierung ist für einen gezielten Test günstig. Keine der Zahlen misst die Wahrscheinlichkeit einer A7-Aufspaltung, einer bestimmten Markierung oder eines 4D-Universums.</p>
+<a class="up" href="#top" aria-label="Zum Anfang">↑</a><h2 id="mass">06 · Was man zählen darf</h2>
+<h3 id="lokale-symmetrie-und-ganze-geschichte">Lokale Symmetrie und ganze Geschichte</h3>
+<p>Die Vertauschung <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>17</mn><mo>↔</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">17\leftrightarrow20</annotation></semantics></math> erhält in beiden Archiven die Ordnung und die fünf paarneutralen Marken. Jede eindeutige, mit diesem Tausch verträgliche Vorwärtsregel erhält einen symmetrischen Anfangszustand. Das folgt durch Induktion. Die Differenzen <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> und <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> wechseln beim Tausch das Vorzeichen, also verschwinden sie im fixierten Zustand. Eine Menge stationärer Lösungen kann dennoch beide Spiegelbilder enthalten.</p>
+<p>In je 132 der 470 bzw. 506 Einzelerweiterungen liegt genau eine Quelle in der neuen Vergangenheit. Der Tausch ist dann bei festem neuen Punkt global ausgeschlossen. Der frühere Leser sieht weiter exakt dieselbe Vergangenheit. Ein Verfahren, das seine frühere Orientierung anhand dieser späteren Unterscheidung festlegt, hätte Zugriff auf die Zukunft.</p>
+<p>Bei ununterscheidbaren Quellen sind die zwei Spiegelbilder isomorph. Ein vorher unabhängig markierter Arm ändert die Fragestellung. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>P</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|P|</annotation></semantics></math> bleibt unter dem Tausch invariant. Schon ein von null verschiedener Betrag bei endlichem <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> beweist keine spontane Symmetriebrechung im Grenzwert. Dafür wären ein Mass, eine Folge von Modellen und die Reihenfolge von Grenzübergang und Wegnahme einer äusseren Asymmetrie festzulegen.</p>
+<h3 id="warum-das-entfernen-von-duplikaten-die-statistik-ändern-kann">Warum das Entfernen von Duplikaten die Statistik ändern kann</h3>
+<div class="scroll"><table>
+
+<thead>
+<tr class="header">
+<th style="text-align: left;">Ordnung</th>
+<th style="text-align: right;">Lineare Erweiterungen</th>
+<th style="text-align: right;">Automorphismen</th>
+<th style="text-align: right;">Natürliche Beschriftungen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">N25</td>
+<td style="text-align: right;">2’139’988’236</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">534’997’059</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">N26</td>
+<td style="text-align: right;">11’713’528’128</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1’464’191’016</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Zahl der linearen Erweiterungen ist die Summe der Zahlen nach Entfernung jeweils eines maximalen Punkts. Die leere Ordnung liefert eins. Automorphismen wirken frei auf vollständigen Aufzählungen. Division durch die Gruppengrösse zählt daher die verschiedenen natürlich beschrifteten Ordnungen. Das sind kombinatorische Vielfachheiten verschiedener Grössen, keine relativen X6-Wahrscheinlichkeiten.</p>
+<p>Klassisch summiert man die Wahrscheinlichkeiten der zu einer Klasse gehörenden Geschichten. Nur bei gleichen Einzelgewichten genügt der Faktor aus der Tabelle. In einem Quantenmass können Kreuzterme auftreten. Bei Metropolis gehört ein verworfener Vorschlag als Verweilen in der Kette zur Statistik.</p>
+<h3 id="vorab-bestimmen-was-ein-erfolg-ist">Vorab bestimmen, was ein Erfolg ist</h3>
+<p>Zwei unabhängige faire Vorzeichen <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>,</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X,Y</annotation></semantics></math> stimmen in der Hälfte der Fälle überein. Behält man nur passende Paare, erreicht man 100 Prozent Übereinstimmung ohne irgendeine Vorhersage. Für <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> belegte Erfolge, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> belegte Fehlschläge und <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> offene Fälle liegt der Erfolgsanteil der untersuchten Versuche zwischen <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">A/n</annotation></semantics></math> und <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>U</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">(A+U)/n</annotation></semantics></math> bei <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>A</mi><mo>+</mo><mi>F</mi><mo>+</mo><mi>U</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n=A+F+U&gt;0</annotation></semantics></math>. Eine einzige unzulässige Wurzel schliesst andere Wurzeln nicht aus. Ein Solverabbruch kann als verfehltes Rechenziel zählen, physikalisch bleibt der Fall offen. Die 31 Zentren bilden keine Zufallsstichprobe.</p>
+<a class="up" href="#top" aria-label="Zum Anfang">↑</a><h2 id="software">07 · Geeignete Werkzeuge und offene Prüfungen</h2>
+<h3 id="python-causets-beide-wege-ausgeführt">Python-causets · Beide Wege ausgeführt</h3>
+<p>Verwendet wurden die beiden im Paket mitgelieferten Originalmodule unter BSD-3-Clause am Stand 0bad894f. Der Aufbau aus direkten Eltern kommt ohne Zusatzinstallation aus. Für die Matrixprüfung war NumPy vorhanden. Diese zweite Implementierung prüft die Ordnung. Der X6-Code prüft weiterhin die stationären Gleichungen. Eine externe Forschungsgruppe hat die Arbeit damit noch nicht repliziert.</p>
+<h3 id="causalsetzoology-quellen-geprüft">CausalSetZoology · Quellen geprüft</h3>
+<p>Das <a href="https://github.com/causal-wagner/CausalSetZoology/tree/0eb90c289033ce8fff00a440a13c86bf6a73588e">Julia-Projekt</a> unter GPL-3.0 bietet Vergleichsordnungen. Der zugehörige <a href="https://arxiv.org/abs/2605.27514">Fachbeitrag</a> untersucht neun Klassen anhand von Linkgraden, Spektren und Intervallzahlen. Solche Daten sind als Kontrollen nützlich. Sie sind bei gleichen Ordnungen für alle drei A7-Äste gleich.</p>
+<p>Der <a href="https://github.com/causal-wagner/CausalSetZoology/blob/0eb90c289033ce8fff00a440a13c86bf6a73588e/src/data_generation/generate_dataset.jl#L76-L244">Generator</a> sucht im Modus «random» nach einer vorgegebenen Konnektivität. Daraus folgt kein X6-Wachstumsmass. Für Replikationen wären Julia, die in <a href="https://github.com/causal-wagner/CausalSetZoology/blob/0eb90c289033ce8fff00a440a13c86bf6a73588e/Project.toml">Project.toml</a> angegebenen Git-Abhängigkeiten und alle Revisionen festzuhalten. Wir haben Julia hier nicht ausgeführt. Ein systematischer Auswahlfehler der Projekte ist nicht nachgewiesen.</p>
+<h3 id="cunningham-codeprüfung-und-isolierte-typenprobe">Cunningham · Codeprüfung und isolierte Typenprobe</h3>
+<p>Die <a href="https://arxiv.org/pdf/1709.03013">publizierte Beschleunigung</a> betrifft unter anderem die Erzeugung grosser Ordnungen mit GPUs. Sie garantiert weder kostenlose Hardware noch einen X6-Feldlöser. Das <a href="https://github.com/wjcunningham7/causets/blob/25f6f090f12da79f59c44b93738d90c2b0217c22/doc/LICENSE.md">GitHub-Dokument zur Weitergabe</a> enthält eine Empfängerbeschränkung. Der <a href="https://data.mendeley.com/datasets/5k8wjrhgwh/1">Archivstand von 2018</a> nennt MIT. Wir übernehmen daraus keinen Code.</p>
+<p>In der <a href="https://github.com/wjcunningham7/causets/blob/25f6f090f12da79f59c44b93738d90c2b0217c22/inc/Operations.h#L1157-L1216">lokalen 4D-Formel</a> bei Glättungsparameter eins steht die Differenz <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>−</mo><msub><mi>N</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">N-N_0</annotation></semantics></math> vor der ersten Umwandlung in Gleitkommazahlen. Die <a href="https://github.com/wjcunningham7/causets/blob/25f6f090f12da79f59c44b93738d90c2b0217c22/src/Measurements.cu#L1892-L1967">Zähler</a> sind vorzeichenlose 64-Bit-Werte. Unsere eigene C++-Probe liefert für <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mo>−</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">25-40</annotation></semantics></math> den Wert <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>64</mn></msup><mo>−</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">2^{64}-15</annotation></semantics></math>. Deshalb immer Rohzahlen vorzeichenbehaftet gegenrechnen. Dieser statische Befund betrifft den genannten Zweig. Das Fremdprogramm wurde nicht ausgeführt.</p>
+<h3 id="lean-4-zwei-ungeprüfte-entwürfe">Lean 4 · Zwei ungeprüfte Entwürfe</h3>
+<p>Die Dateien behandeln die Symmetrieinduktion und die sechs linearen Gleichungen aus #579. SymPy bestätigte sieben algebraische Identitäten und die Determinante. Lean und Lake fehlten, der Bezug der Laufzeit gelang nicht. Es liegt kein maschinell bestätigter Lean-Beweis vor. Auch nach einer Kompilierung müsste für jedes neue Verfahren belegt werden, dass es die Hypothesen erfüllt. Umbenennungskovarianz allein garantiert weder Bell-Kausalität noch Lorentz-Invarianz.</p>
+<a class="up" href="#top" aria-label="Zum Anfang">↑</a><h2 id="pruefung">08 · Was X6 als Nächstes entscheiden sollte</h2>
+<h3 id="erste-priorität-hat-die-quellenbilanz">Erste Priorität hat die Quellenbilanz</h3>
+<p>Der Gewinn liegt in einer überprüfbaren Trennung dreier Aufgaben. Wir können den Ort eines geeigneten Lesers unabhängig von den Feldwerten erkennen. Wir können die Wirkung einer späteren Ergänzung auf jede frühere Zeitgleichung vor dem numerischen Lösen bestimmen. Und wir können unterscheiden, ob eine fehlende Asymmetrie mathematisch erzwungen oder durch Rundung verursacht wurde.</p>
+<p>Der nächste aussagekräftige Versuch ist ein vorwärts arbeitender Quellenprozess am Anfangsort 0. Bei jeder Präparation sind die beiden Zustände und eine mögliche Zufallsverteilung vor Kenntnis der Ausgänge festzulegen. Eine Änderung am Rand darf durch einen expliziten neuen Freiheitsgrad bilanziert werden. Dessen Anfangszustand, Reaktion und Energiebeitrag müssen im selben Modell erscheinen.</p>
+<ol type="1">
+<li>Die normale Präparation, den neutralen Kontrollfall und die vertauschte Eingabe vorab festlegen. Den Test mit derselben Präparation in beiden Fortsetzungen durchführen.</li>
+<li>An jeder Geburt die alten Zeitgleichungen einschliesslich der beiden Quellenreaktionen auswerten. Alte Felder nur dann verändern, wenn diese Rückwirkung ausdrücklich Teil der untersuchten Regel ist.</li>
+<li>Getrennt berichten, ob der Betrag entsteht, ob eine Orientierung relativ zu einer unabhängigen Marke vorhersagbar ist und ob der Zustand alle Bilanzen erfüllt. Sämtliche erfolglosen und offenen Versuche aufzählen.</li>
+</ol>
+<p>Die bekannte Schranke <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi>″</mi><mo>&lt;</mo><mi>−</mi><mn>4</mn><mspace width="0.167em"></mspace><mn>194</mn><mspace width="0.167em"></mspace><mn>270</mn></mrow><annotation encoding="application/x-tex">Q&#39;&#39;&lt;-4\,194\,270</annotation></semantics></math> ist eine notwendige Bedingung <strong>an mindestens einer Stelle</strong> für einen asymmetrischen Zustand mit zweimal stetig differenzierbaren, identischen, getrennten Einzelantworten und den <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/578">Annahmen aus #578</a>. Sie folgt aus dem Mittelwertsatz mit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>≥</mo><msup><mn>2</mn><mn>21</mn></msup></mrow><annotation encoding="application/x-tex">K\ge2^{21}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mo>−</mo></msub><mo>&gt;</mo><mi>−</mi><mn>17</mn></mrow><annotation encoding="application/x-tex">L_-&gt;-17</annotation></semantics></math> und <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>w</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;w&lt;1</annotation></semantics></math>. Ein gemeinsamer Vergleich beider Uhren ist eine andere Modellklasse. Der Lean-Entwurf enthält diese analytische Schranke nicht.</p>
+<h3 id="fachquellen-und-reproduktion">Fachquellen und Reproduktion</h3>
+<ul>
+<li><a href="https://arxiv.org/pdf/1212.0631">Roy, Sinha und Surya</a>, Gleichungen 11–12, erläutern die Kettenzählung für die Dimensionsdiagnostik. <a href="https://arxiv.org/pdf/2007.13192">Machet und Wang</a>, Gleichungen 1.4–1.5, behandeln die BDG-Wirkung. <a href="https://arxiv.org/pdf/1502.05388">Buck et al.</a> untersuchen Randbeiträge.</li>
+<li><a href="https://arxiv.org/pdf/gr-qc/9904062">Rideout und Sorkin</a> behandeln Wachstumswege und Vielfachheiten. <a href="https://arxiv.org/abs/gr-qc/9401003">Sorkin</a> führt das Quantenmass ein. <a href="https://arxiv.org/abs/1910.13316">Rosenthal et al.</a> untersuchen Sprungketten und Verweilzeiten.</li>
+<li>Im Prüfpaket liegen die Originalstudie #579, Programme, Zahlen, Einzelzeugnisse, die ausführliche Herleitung für den 2D-Versuch und beide Beweisentwürfe. Der Offline-Aufruf «python3 -IBS verify.py» prüft den Kern. Die Option «--extra» wiederholt zusätzlich die bereits lokal ausgeführten Bibliotheks-, Algebra- und C++-Proben.</li>
+</ul>
+<footer>X6 Spectral Astrolabium &nbsp;·&nbsp; CST-DUST &nbsp;·&nbsp; Variante A &nbsp;·&nbsp; Interne Modellprüfung &nbsp;·&nbsp; Version 1.0</footer></main></body></html>
