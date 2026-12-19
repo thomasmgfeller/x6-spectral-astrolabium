@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE S3 · Minimal marking requirements
+
+**19 December 2026.** On N25 and N26, marks at 1 and 3 suffice to identify all event roles from their causal past and the marks present at the event. Mark 3 alone suffices for link roles when the two source inputs are treated as an unordered pair. None of the 32 subsets of the five original marks determines the fixed asymmetric A7 coupling. Both orders share the same apparatus geometry. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_s3_v1_0/) · [Interactive report (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_s3_v1_0/X6_SCALE_S3_Minimalstruktur.html) · [PDF](research/rax_cqg/dust_collapse/x6_scale_s3_v1_0/X6_SCALE_S3_Minimalstruktur.pdf) · [Reproduction package](research/rax_cqg/dust_collapse/x6_scale_s3_v1_0/X6_SCALE_S3_Pruefpaket.zip) · [Verification](research/rax_cqg/dust_collapse/x6_scale_s3_v1_0/README.md)
+
 ## X6-N16 · Step 2 · Two clocks and a joint phase
 
 **19 December 2026.** Two response rules predict different signal rankings at stiffness κ = 0.25. The equilibrium model gives clock 6 a stronger phase contrast than clock 4. Sequential updates reverse that ranking. The two-qubit model assumes coherent phase transfer. Experimental verification remains open.
