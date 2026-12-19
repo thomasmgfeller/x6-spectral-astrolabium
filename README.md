@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE · Balancing reactions when a new event is born
+
+**19 December 2026.** Under the ordinary S1 extension rule, no finite nonempty block with free positive weights and free clocks can preserve the old fields and equations if every new event has the same old past containing event 18. With prescribed clocks, one N26 example admits a joint balance of all 19 old interior equations using 20 parallel events. The second connection of probe 22 then becomes ambiguous under a global S2 role check. Autonomous growth remains open. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_kompensation_v1_0/) · [Exclusion theorem (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_kompensation_v1_0/X6_SCALE_Kompensation.html#block) · [Existence proof (DE)](research/rax_cqg/dust_collapse/x6_scale_kompensation_v1_0/pruefung/Parallel.md) · [Report (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_kompensation_v1_0/X6_SCALE_Kompensation.html) · [PDF](research/rax_cqg/dust_collapse/x6_scale_kompensation_v1_0/X6_SCALE_Kompensation.pdf) · [Reproduction package](research/rax_cqg/dust_collapse/x6_scale_kompensation_v1_0/X6_SCALE_Kompensation_Pruefpaket.zip) · [Verification](research/rax_cqg/dust_collapse/x6_scale_kompensation_v1_0/README.md)
+
 ## X6-SCALE · Interface tests and a conditional exclusion theorem for causal extensions
 
 **19 December 2026.** We checked all 976 possible pasts of one new maximal event in N25 and N26. With the old fields and equations fixed and a single ordinary S1 term added, no positive-weight extension satisfies stationarity in both the new time and the new weight. The report also tests the Python-causets interface, clock precision and a separate 1+1-dimensional ensemble. The two Lean drafts remain unchecked. **P3 HOLD.**
