@@ -1,0 +1,89 @@
+name: X6 Poset Benchmark
+on:
+  pull_request:
+    paths:
+      - 'research/rax_cqg/dust_collapse/x6_poset_benchmark_v1_0/**'
+      - '.github/workflows/x6-poset-lean.yml'
+permissions:
+  contents: read
+jobs:
+  poset:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: research/rax_cqg/dust_collapse/x6_poset_benchmark_v1_0
+      - name: Check every ZIP entry and verify both local roots
+        working-directory: research/rax_cqg/dust_collapse/x6_poset_benchmark_v1_0
+        run: |
+          set -euo pipefail
+          python3 -IBS - <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          from zipfile import ZipFile
+          root = Path('.')
+          path = root / 'X6_Poset_Benchmark_v1_0.zip'
+          # The companion report cites the digest of the released ZIP.
+          report = root / 'X6_Poset_Pruefbericht.html'
+          assert sha256(path.read_bytes()).hexdigest() in report.read_text(encoding='utf-8')
+          files = {path.stem + '/' + f.as_posix(): f for f in root.rglob('*') if f.is_file() and f not in (path, report)}
+          with ZipFile(path) as z:
+              assert len(z.namelist()) == len(files) and set(z.namelist()) == set(files)
+              for name, f in files.items():
+                  assert z.read(name) == f.read_bytes(), name
+          PY
+          python3 -IBS verify.py --binary64 --cpp
+      - name: Check the published report against all reference coordinates on three screen sizes
+        working-directory: research/rax_cqg/dust_collapse/x6_poset_benchmark_v1_0
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/poset-tools" --no-save --no-package-lock --no-audit --no-fund --ignore-scripts playwright-core@1.62.1
+          NODE_PATH="$RUNNER_TEMP/poset-tools/node_modules" node <<'JS'
+          const { chromium } = require('playwright-core');
+          const { pathToFileURL } = require('node:url');
+          const assert = require('node:assert/strict');
+          const ref = require('./reference.json');
+          (async () => {
+            const browser = await chromium.launch({ channel: 'chrome' });
+            try {
+              for (const width of [360, 800, 1100]) {
+                const page = await browser.newPage({ viewport: {width, height: 1000}, offline: true });
+                await page.goto(pathToFileURL('X6_Poset_Pruefbericht.html').href);
+                const checkWidth = async () => assert.ok(await page.evaluate(
+                  () => document.documentElement.scrollWidth <= window.innerWidth));
+                await checkWidth();
+                for (const summary of await page.locator('summary').all()) await summary.click();
+                await checkWidth();
+                const tables = page.locator('table.values');
+                assert.equal(await tables.count(), ref.length);
+                for (const [i, {N, variables, center72}] of ref.entries()) {
+                  assert.ok(await tables.nth(i).isVisible());
+                  const rows = await tables.nth(i).locator('tbody tr').evaluateAll(
+                    trs => trs.map(tr => [...tr.cells].map(c => c.textContent)));
+                  assert.deepEqual(rows, variables.map((v, j) => {
+                    const z = center72[j].padStart(73, '0');
+                    return [(v < N ? 't' : 'w') + (v % N), z.slice(0, -72) + ',' + z.slice(-72)];
+                  }));
+                }
+                assert.equal(await page.locator('svg rect').count(), 446);
+                assert.equal(await page.locator('svg rect[fill="#00645d"]').count(), 85);
+                console.log('PASS', width, 'px, all 68 coordinates and both matrices');
+                await page.close();
+              }
+            } finally { await browser.close(); }
+          })().catch(e => { console.error(e); process.exitCode = 1; });
+          JS
+      - name: Check six conditional lemmas and report kernel dependencies
+        working-directory: research/rax_cqg/dust_collapse/x6_poset_benchmark_v1_0/formal
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 2 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  lean.tar.zst" | sha256sum -c
+          tar --zstd -xf lean.tar.zst
+          export PATH="$RUNNER_TEMP/lean-4.24.0-linux/bin:$PATH"
+          cd -
+          python3 -IBS check_nogo.py --lean | tee "$RUNNER_TEMP/lean.log"
+          test "$(grep -cE 'does not depend on any axioms$|depends on axioms: \[propext\]$' "$RUNNER_TEMP/lean.log")" = 6
