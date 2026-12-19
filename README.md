@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE · Axiom review and exclusion theorem for the proposed tanh coupling
+
+**19 December 2026.** Replacing only the two active incoming links at reader 18 in the stationary S1 action by the proposed tanh law rules out all 22 original preparations, for every fixed positive response width. The proof includes the variation of both time-dependent couplings. The S1–S4 checks reproduce. The proposed S5–S6 predictions remain unverified. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_axiomenpruefung_v1_0/) · [Proof (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_axiomenpruefung_v1_0/X6_SCALE_Axiomenpruefung.html#paar) · [Research report (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_axiomenpruefung_v1_0/X6_SCALE_Axiomenpruefung.html) · [PDF](research/rax_cqg/dust_collapse/x6_scale_axiomenpruefung_v1_0/X6_SCALE_Axiomenpruefung.pdf) · [Reproduction package](research/rax_cqg/dust_collapse/x6_scale_axiomenpruefung_v1_0/X6_SCALE_Axiomenpruefung.zip) · [Verification](research/rax_cqg/dust_collapse/x6_scale_axiomenpruefung_v1_0/README.md)
+
 ## X6-SCALE S4 · Does A7 require unequal couplings?
 
 **19 December 2026.** Equal nonnegative constant couplings rule out all 22 reference cases with their original source impulses. A rule that treats the two sources symmetrically can recover the unequal response from their existing clocks. The origin of the impulse difference and the physical timing resolution remain open. **P3 HOLD.**
