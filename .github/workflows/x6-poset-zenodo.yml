@@ -1,0 +1,76 @@
+name: Archive X6 Poset Benchmark 1.0
+on:
+  push:
+    branches: ['archive/x6-poset-benchmark-v1.0']
+
+permissions:
+  contents: read
+concurrency: x6-poset-benchmark-zenodo-v1
+env:
+  TAG: x6-poset-benchmark-v1.0
+  EXPORT: 89cd4dcb9fdd3c4f46273a7d4b00b3390f921ed4
+  MANIFEST: b4227c20be8234cefc877c176eb7738ae33b7dd69443dedef36246562b58c71f
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ env.EXPORT }}
+          persist-credentials: false
+      - name: Verify exact snapshot, hashes, local certificates and C++ controls
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPORT"
+          test "$(git rev-parse 'HEAD^{tree}')" = "79e01a401ea31e7610eb92fa509d5b3dddc83d3e"
+          test "$(git ls-files | wc -l)" = 35
+          echo "$MANIFEST  ARCHIVE_SHA256SUMS" | sha256sum -c -
+          sha256sum -c ARCHIVE_SHA256SUMS
+          python3 -IBS verify.py --binary64 --cpp
+
+  release:
+    needs: audit
+    if: github.event_name == 'push' && github.ref == 'refs/heads/archive/x6-poset-benchmark-v1.0' && github.repository == 'thomasmgfeller/x6-spectral-astrolabium'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ env.EXPORT }}
+          persist-credentials: false
+      - name: Publish the verified benchmark once for the Zenodo integration
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPORT"
+          echo "$MANIFEST  ARCHIVE_SHA256SUMS" | sha256sum -c -
+          sha256sum --quiet -c ARCHIVE_SHA256SUMS
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            test "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq '.object.sha')" = "$EXPORT"
+            test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = false
+            exit 0
+          fi
+          test "$(gh api "repos/$GH_REPO/git/matching-refs/tags/$TAG" --jq 'length')" = 0
+          gh release create "$TAG" --target "$EXPORT" --latest=false --notes-file RELEASE_NOTES.md \
+            --title "X6 Poset Benchmark 1.0 — Certified local solutions for N25 and N26" \
+            X6_Poset_Benchmark_v1_0.zip X6_Poset_Pruefbericht.html ARCHIVE_SHA256SUMS CITATION.cff
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq '.object.sha')" = "$EXPORT"
+
+  zenodo:
+    needs: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /.github/poset-zenodo/
+      - name: Verify public DOI and download, including all 35 files
+        run: python3 -IBS .github/poset-zenodo/verify_record.py --wait 540
