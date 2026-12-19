@@ -1,53 +1,22 @@
 cff-version: 1.2.0
-message: "Please cite this reference edition and the exact commit or release asset used. Cite third-party datasets separately."
-title: "X6 Spectral Astrolabium: Finite Reference Edition"
+message: "Please cite this release when using the N25 and N26 benchmark cases."
+title: "X6 Poset Benchmark 1.0 — Certified local solutions for N25 and N26"
 type: software
 authors:
   - family-names: Gfeller
     given-names: Thomas
-version: "2026.10.15-reference-qe1"
-date-released: "2026-10-15"
+version: "x6-poset-benchmark-v1.0"
+date-released: "2026-12-19"
 repository-code: "https://github.com/thomasmgfeller/x6-spectral-astrolabium"
-url: "https://github.com/thomasmgfeller/x6-spectral-astrolabium/releases/tag/reference-2026.10.15-qe1"
+url: "https://github.com/thomasmgfeller/x6-spectral-astrolabium/releases/tag/x6-poset-benchmark-v1.0"
 license: Apache-2.0
 abstract: >-
-  Reproducible finite mathematical and software references, including Lorentzian
-  causal-order checks, stored Wolfram counterchecks, and guarded declarative RAX
-  execution and exact graph references for spectral indistinguishability. No physical validation, industrial superiority or independent
-  person-level replication is implied. Apache-2.0 covers original project
-  contributions; separately identified data and dependencies retain their own
-  licenses as documented in LICENSE_SCOPE.md. AI-assisted implementation and
-  internal checking are distinguished from external scientific review.
+  Two finite causal orders with 25 and 26 events serve as reproducible boundary-value problems for numerical solvers. Exact rational bounds establish one real solution in each specified cube of radius 10⁻²⁸ and certify all 68 free coordinates to 72 decimal places. The time at event 16 is irrational in both cases. The two problems have different prescribed initial reaction triples. Uniqueness is local to the respective cubes. The benchmark also tests symmetries, floating-point cancellation and signed interval-count arithmetic.
 keywords:
   - causal sets
-  - Lorentzian spectral geometry
+  - partially ordered sets
+  - boundary-value problems
+  - rational arithmetic
+  - certified numerics
   - reproducibility
-  - falsification
-references:
-  - type: article
-    title: "Lorentzian Spectral Geometry with Causal Sets"
-    authors:
-      - family-names: Yazdi
-        given-names: "Yasaman K."
-      - family-names: Letizia
-        given-names: Marco
-      - family-names: Kempf
-        given-names: Achim
-    year: 2021
-    journal: "Classical and Quantum Gravity"
-    volume: "38"
-    start: "015011"
-    doi: "10.1088/1361-6382/abc3f8"
-    url: "https://arxiv.org/abs/2008.02291"
-  - type: article
-    title: "Properties Determined by the Ihara Zeta Function of a Graph"
-    authors:
-      - family-names: Cooper
-        given-names: Yaim
-    year: 2009
-    journal: "The Electronic Journal of Combinatorics"
-    volume: "16"
-    issue: "1"
-    start: "R84"
-    doi: "10.37236/173"
-    url: "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v16i1r84"
+  - Lean 4
