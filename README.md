@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE · Causal selection of the A7 branch at event 18
+
+**19 December 2026.** Symmetric inputs preserve the tie under deterministic, relabelling-equivariant forward evolution. In N25 and N26, six balance equations determine the times and weights at events 8, 9 and 10 whenever a stationary continuation exists. In five certified neighbourhoods, the required magnitude of the source impulse difference on either asymmetric branch increases strictly with the later clock at 8. The exclusion of an exact random match assumes an independent, atomless choice of this clock. An endogenous clock remains possible. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_a7_zweigwahl_v1_0/) · [Six-output theorem (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_a7_zweigwahl_v1_0/X6_SCALE_A7_Zweigwahl.html#schnitt) · [Research report (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_a7_zweigwahl_v1_0/X6_SCALE_A7_Zweigwahl.html) · [PDF](research/rax_cqg/dust_collapse/x6_scale_a7_zweigwahl_v1_0/X6_SCALE_A7_Zweigwahl.pdf) · [Reproduction package](research/rax_cqg/dust_collapse/x6_scale_a7_zweigwahl_v1_0/X6_SCALE_A7_Zweigwahl_Pruefpaket.zip) · [Verification](research/rax_cqg/dust_collapse/x6_scale_a7_zweigwahl_v1_0/README.md)
+
 ## X6-SCALE · Local origin of the A7 asymmetry at event 18
 
 **19 December 2026.** With the source impulse difference left free, the S2 comparison rule admits both an equal response and two mirror solutions with the full A7 asymmetry in each of ten boundary problems on N25 and N26. The two orientations are related by exchanging the sources. The stationary equations leave the causal choice of a branch open. **P3 HOLD.**

@@ -33,6 +33,11 @@ ROOT_FILES = {
 # These two applications construct some data URLs dynamically. Keep the complete
 # app/ tree above and these external payloads; do not depend on JS string parsing.
 RUNTIME_FILES = {
+    # X6-SCALE causal selection of the A7 branch at event 18.
+    'research/rax_cqg/dust_collapse/x6_scale_a7_zweigwahl_v1_0/README.md',
+    'research/rax_cqg/dust_collapse/x6_scale_a7_zweigwahl_v1_0/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_scale_a7_zweigwahl_v1_0/pruefung/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_scale_a7_zweigwahl_v1_0/X6_SCALE_A7_Zweigwahl_Pruefpaket.zip',
     # X6-SCALE local origin of the A7 asymmetry at event 18.
     'research/rax_cqg/dust_collapse/x6_scale_a7_lokale_dynamik_v1_0/README.md',
     'research/rax_cqg/dust_collapse/x6_scale_a7_lokale_dynamik_v1_0/SHA256SUMS',
