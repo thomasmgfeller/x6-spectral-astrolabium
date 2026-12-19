@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE · Interface tests and a conditional exclusion theorem for causal extensions
+
+**19 December 2026.** We checked all 976 possible pasts of one new maximal event in N25 and N26. With the old fields and equations fixed and a single ordinary S1 term added, no positive-weight extension satisfies stationarity in both the new time and the new weight. The report also tests the Python-causets interface, clock precision and a separate 1+1-dimensional ensemble. The two Lean drafts remain unchecked. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_schnittstellen_v1_0/) · [Theorem (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_schnittstellen_v1_0/X6_SCALE_Schnittstellen.html#anbau) · [Report (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_schnittstellen_v1_0/X6_SCALE_Schnittstellen.html) · [PDF](research/rax_cqg/dust_collapse/x6_scale_schnittstellen_v1_0/X6_SCALE_Schnittstellen.pdf) · [Reproduction package](research/rax_cqg/dust_collapse/x6_scale_schnittstellen_v1_0/X6_SCALE_Schnittstellen_Pruefpaket.zip) · [Verification](research/rax_cqg/dust_collapse/x6_scale_schnittstellen_v1_0/README.md)
+
 ## X6-SCALE · Causal selection of the A7 branch at event 18
 
 **19 December 2026.** Symmetric inputs preserve the tie under deterministic, relabelling-equivariant forward evolution. In N25 and N26, six balance equations determine the times and weights at events 8, 9 and 10 whenever a stationary continuation exists. In five certified neighbourhoods, the required magnitude of the source impulse difference on either asymmetric branch increases strictly with the later clock at 8. The exclusion of an exact random match assumes an independent, atomless choice of this clock. An endogenous clock remains possible. **P3 HOLD.**
