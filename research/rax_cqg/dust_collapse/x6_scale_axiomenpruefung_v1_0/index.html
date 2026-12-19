@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de-CH"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6-SCALE · Axiomenprüfung und Ausschlusssatz</title>
+<meta name="description" content="Wann scheitert die Tanh-Kopplung am Leser 18? Ausschlusssatz für N25 und N26, Prüfung des Entwurfs und vollständige Reproduktion von S1 bis S4.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_axiomenpruefung_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1{font:500 clamp(2.2rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font-size:1.45rem;line-height:1.22;margin:0 0 .55em}
+small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.9em}
+footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #bd7439;color:#623c11}
+table{width:100%;border-collapse:collapse;font-size:1rem}
+th,td{padding:.65rem .5rem;text-align:right;border-bottom:1px solid #d4dfdf}
+th{background:#eaf3ef;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left}
+.scroll{overflow-x:auto}.scroll:focus-visible{outline:2px solid #005a52}
+.small{font-size:.92em;color:#415c68}
+@media(max-width:510px){th,td{font-size:.9em;padding:.55rem .3rem}body{font-size:16px}}
+
+nav a:not(:first-child){background:#e3eff3}
+header p{max-width:66ch}
+td,th{text-align:left}
+footer{display:flex;flex-wrap:wrap;gap:.6em 1.25em}
+
+
+th:last-child,td:last-child{text-align:right}
+
+
+.formula{font:1.22rem/1.55 Georgia,serif;text-align:center;background:#e5f1ef;padding:1.2rem .6rem;color:#143f47}
+.zipsha{font: .87em/1.6 monospace;overflow-wrap:anywhere}
+</style></head><body>
+<header><div><small>X6-SCALE &nbsp; / &nbsp; AXIOMENPRÜFUNG &nbsp; / &nbsp; <time datetime="2026-12-19">19. Dezember 2026</time></small>
+<h1>Warum die Tanh-Kopplung an Leser 18 scheitert</h1>
+<p>Wird in der stationären S1-Wirkung allein die Kopplung der beiden aktiven Eingänge am Leser 18 durch die vorgeschlagene Zeitregel ersetzt, bleibt keine der 22 ursprünglichen Präparationen lösbar.</p>
+<nav aria-label="Forschungsdateien"><a href="X6_SCALE_Axiomenpruefung.html">Forschungsbericht lesen</a><a href="X6_SCALE_Axiomenpruefung.pdf">PDF · 14 Seiten</a><a href="X6_SCALE_Axiomenpruefung.zip" download>Reproduktionspaket · ZIP</a><a href="SHA256SUMS">SHA-256</a></nav></div></header>
+<main>
+<section><h2>Der Ausschlusssatz für N25 und N26</h2>
+<p>Die Quellen 17 und 20 haben gleiche Sollzeiten und verschiedene vorgegebene Impulse. Die neue Regel hängt für jeden Eingang einzeln vom Abstand seiner Uhr zum Leser ab. Keine feste positive Ansprechbreite erzeugt die nötige Antwort in beiden Quellgleichungen.</p>
+<p>Unter den Gewichtsbedingungen von S1, bei exakt erfüllter Impulsvariation, K ≥ 2²¹ und 0 &lt; ε(N) ≤ 10⁻¹¹ gilt für die Archivfälle die strikte Untergrenze</p>
+<p class="formula">max(|R₁₇|, |R₂₀|) &gt; 9,5049 · 10⁻¹⁵</p>
+<p>R₁₇ und R₂₀ sind die dimensionslosen Reste der Zeitgleichungen. Der Beweis schliesst die Rückwirkung der geänderten Kopplungen ein. Die Uhrenregeln aus S2 und S4 bleiben möglich.</p>
+<p><a href="X6_SCALE_Axiomenpruefung.html#paar">Voraussetzungen und Beweis</a> · <a href="X6_SCALE_Axiomenpruefung.pdf#page=4">Druckfassung auf Seite 4</a></p></section>
+<section><h2>Wie weit trägt der Entwurf?</h2>
+<p>Die Nachrechnung bestätigt die endlichen S1–S4-Ergebnisse. Die Prüfung behandelt auch das vorgeschlagene Wachstum, die Staubladung, den Kontinuumsgrenzwert, das Quantenmass und drei Messvorschläge.</p>
+<p><a href="X6_SCALE_Axiomenpruefung.html#ordnung">Markierungen und Symmetrie</a> · <a href="X6_SCALE_Axiomenpruefung.html#grenze">Geometrie und Kontinuum</a> · <a href="X6_SCALE_Axiomenpruefung.html#messung">Kosmologie, Wellen und Uhren</a></p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> S5 und S6 bezeichnen Vorschläge im geprüften Entwurf. Die Prüfung liefert keine experimentelle Bestätigung.</p></section>
+<section><h2>Die Rechnungen wiederholen</h2>
+<p>Das ZIP entpacken und im Ordner <code>X6_SCALE_Axiomenpruefung</code> mit Python 3.12 den Befehl <code>python3 -IBS verify.py --originale</code> ausführen. Die Originalarchive und die Protokolle liegen bei. Die Rechnung läuft offline.</p>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_axiomenpruefung_v1_0/pruefung">Prüfverzeichnis auf GitHub</a> · <a href="X6_SCALE_Axiomenpruefung.html#quellen">Quellenverzeichnis</a></p>
+<p class="small">SHA-256 des ZIP-Archivs<br><span class="zipsha">8455ca8cfc5c57b02d3e08af51d65b9d15bdea5e8350f8c26b416454f81aa6b7</span></p></section>
+</main>
+<footer><a href="../../../../de/index.html">X6-Startseite</a><a href="../x6_scale_s1_v1_0/">S1 · Wirkung</a><a href="../x6_scale_s2_v1_0/">S2 · Kopplungen</a><a href="../x6_scale_s3_v1_0/">S3 · Minimalstruktur</a><a href="../x6_scale_s4_v1_0/">S4 · Paarantwort</a></footer></body></html>
