@@ -1,0 +1,36 @@
+name: X6 N7 action regression
+on:
+  pull_request:
+    paths:
+      - 'research/rax_cqg/dust_collapse/x6_cunningham_n7_v1_0/**'
+      - '.github/workflows/x6-cunningham-n7.yml'
+      - 'research/rax_cqg/dust_collapse/x6_poset_benchmark_v1_0/cpp/check_action.py'
+      - 'research/rax_cqg/dust_collapse/x6_poset_benchmark_v1_0/x6/N2[56]_C.csv'
+permissions:
+  contents: read
+jobs:
+  n7:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/rax_cqg/dust_collapse/x6_cunningham_n7_v1_0
+            research/rax_cqg/dust_collapse/x6_poset_benchmark_v1_0/cpp
+            research/rax_cqg/dust_collapse/x6_poset_benchmark_v1_0/x6
+      - name: Recompute both labelled-order enumerations and verify the archive
+        working-directory: research/rax_cqg/dust_collapse/x6_cunningham_n7_v1_0
+        run: python3 -IBS verify.py
+      - name: Compare the isolated function with the proposal in causets issue 1
+        working-directory: research/rax_cqg/dust_collapse/x6_cunningham_n7_v1_0
+        run: |
+          set -euo pipefail
+          source_file="$RUNNER_TEMP/Operations.h"
+          curl -fsSL --retry 3 --max-time 45 -o "$source_file" \
+            https://raw.githubusercontent.com/wjcunningham7/causets/25f6f090f12da79f59c44b93738d90c2b0217c22/inc/Operations.h
+          echo "013d7b7a19e8b39aee96051209ed67ad94a083be0fe44447278b37449d2c3e97  $source_file" | sha256sum -c -
+          python3 -IBS check_issue.py ../x6_poset_benchmark_v1_0 "$source_file" | tee "$RUNNER_TEMP/actual.log"
+          # Compare exact counts and control outcomes across compilers.
+          diff -u <(grep -E '^(-O[02] |PASS)' test.log) <(grep -E '^(-O[02] |PASS)' "$RUNNER_TEMP/actual.log")

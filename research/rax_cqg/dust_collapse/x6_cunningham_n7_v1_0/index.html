@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>N7 · Die lokale Wirkung bei sieben Ereignissen · X6</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f5;color:#132f43;font:17px/1.55 system-ui,sans-serif}
+main{max-width:54rem;margin:auto;padding:clamp(1rem,5vw,3rem);background:white}
+header{border-top:.35rem solid #006855;padding-top:1rem}
+small{color:#006855;letter-spacing:.04em;font-weight:650}
+h1,h2{line-height:1.16;letter-spacing:-.025em}h1{font-size:clamp(1.7rem,5.5vw,2.7rem);margin:.7rem 0}
+h2{font-size:1.32rem;margin:1.6rem 0 .5rem}
+a{color:#005973;text-underline-offset:.14rem}
+nav{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.4rem 0}
+nav a{padding:.7rem 1rem;color:#005148;background:#e2f3ed;font-weight:650;border-radius:.4rem;text-decoration:none}
+nav a:first-child{background:#006855;color:white}
+table{border-collapse:collapse;width:100%;font-size:clamp(.85rem,3.3vw,1rem);font-variant-numeric:tabular-nums}
+td,th{text-align:right;border-bottom:1px solid #cddcde;padding:.5rem .25rem}
+th:first-child{text-align:left}thead{background:#eff5f5}
+footer{margin-top:1.8rem;font-size:.94rem;border-top:2px solid #006855;padding-top:.5rem}
+code{overflow-wrap:anywhere;font-size:.93em}
+</style>
+</head>
+<body><main>
+<header><small>X6 · NUMERISCHE PRÜFUNG · 19. DEZEMBER 2026</small>
+<h1>Sieben Ereignisse und mehr als sieben Links</h1>
+<p>Bei <strong>21’805 von 96’428</strong> natürlich beschrifteten Ordnungen ändert die vorgeschlagene Korrektur den Wert der lokalen Wirkung in 3D und 4D. Genau in diesen Fällen ist die Zahl der Links grösser als die Zahl der Ereignisse.</p>
+<nav aria-label="Publikation">
+<a href="X6_Cunningham_N7.html">Forschungsbericht lesen</a>
+<a href="X6_Cunningham_N7_Pruefpaket.zip">Prüfpaket laden (ZIP)</a>
+</nav></header>
+<h2>Welches Vorzeichen ist betroffen?</h2>
+<p>Bei ε = 1 bildet <code>calcAction</code> zuerst die Differenz aus Ereigniszahl und Linkzahl. Beim Rechnen mit vorzeichenlosen 64-Bit-Zahlen wird zum Beispiel aus 7 − 8 der Wert 2⁶⁴ − 1. Der <a href="https://github.com/wjcunningham7/causets/issues/1">Korrekturvorschlag</a> ergibt hier −1.</p>
+<p>Weitere Intervallzahlen bestimmen das Vorzeichen der gesamten Wirkung mit. Die Tabelle zeigt für die 21’805 betroffenen Ordnungen die Vorzeichen der exakten Referenzwerte nach der Korrektur.</p>
+<table>
+<thead><tr><th scope="col">Dimension</th><th scope="col">Negativ</th><th scope="col">Null</th><th scope="col">Positiv</th></tr></thead>
+<tbody>
+<tr><th scope="row">3D</th><td>6’816</td><td>0</td><td>14’989</td></tr>
+<tr><th scope="row">4D</th><td>9’484</td><td>386</td><td>11’935</td></tr>
+</tbody>
+</table>
+<p>Die Beschriftung respektiert die Ordnung. Isomorphe Strukturen können mehrfach vorkommen. Die Häufigkeiten gelten für diese Aufzählung. Die Prüfung betrifft die isolierte Funktion aus <a href="https://github.com/wjcunningham7/causets/blob/25f6f090f12da79f59c44b93738d90c2b0217c22/inc/Operations.h#L1203-L1210">Revision 25f6f09</a>.</p>
+<h2>Reproduzieren</h2>
+<p>Für die beiden Zählungen genügt nach dem Entpacken <code>python3 -IBS count7.py</code> mit Python ab 3.10. Für den C++-Vergleich werden zusätzlich der Originalheader, der <a href="https://doi.org/10.5281/zenodo.25429899">X6 Poset Benchmark 1.0</a> und ein C++17-Compiler benötigt. Die N7-Erweiterung ist separat veröffentlicht.</p>
+<p><a href="README.md">Anleitung</a> · <a href="count7.log">Zählprotokoll</a> · <a href="test.log">C++-Protokoll</a> · <a href="verify.py">Zusatzprüfung der Tabelle und des ZIP</a></p>
+<footer><p>SHA-256 des N7-Prüfpakets<br><code>e5adebd98a0fdeeb63ec6e5c1e1a87cf0ba1689a2f244eac58d56775f8e6a4a9</code></p></footer>
+</main></body></html>

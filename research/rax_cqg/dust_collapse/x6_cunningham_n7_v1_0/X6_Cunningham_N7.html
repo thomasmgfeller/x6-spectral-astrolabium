@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6 · Nachprüfung des Korrekturvorschlags zu causets #1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f4;color:#102d41;font:17px/1.55 system-ui,sans-serif}main{max-width:860px;margin:auto;padding:clamp(16px,4vw,48px);background:white}header{border-top:5px solid #006855;padding-top:1rem}small{font-weight:650;color:#006855}h1,h2{line-height:1.17;letter-spacing:-.025em}h1{font-size:clamp(1.75rem,5vw,2.4rem);margin:.65rem 0}h2{margin-top:1.65rem;font-size:1.34rem}a{color:#005c73;text-decoration-thickness:1px;text-underline-offset:.15rem}p{margin:.75rem 0}code{font-size:.92em;overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#eff5f5;padding:1rem;border-radius:.4rem;font-size:.92rem}.key{background:#e2f3ed;padding:1rem;border-left:4px solid #006855}table{border-collapse:collapse;width:100%;font-size:clamp(.82rem,2.4vw,1rem);font-variant-numeric:tabular-nums}td,th{text-align:right;padding:.3rem .22rem;border-bottom:1px solid #dce6e4}th:first-child{text-align:left}thead{background:#eef4f4}.bar{display:block;background:#44788d;border-radius:0 3px 3px 0;min-width:1px;height:12px}.affected{background:#b34c18}.dist td:nth-child(2){width:45%}.dist td,.dist th{padding-block:.13rem}footer{font-size:.91rem;margin-top:2rem;border-top:2px solid #006855;padding-top:.8rem}a,pre{overflow-wrap:anywhere}@media print{main{padding:0}body{background:white;font-size:11pt}table{break-inside:avoid}h2{break-after:avoid}.bar{print-color-adjust:exact}}
+</style></head><body><main>
+<header><small>X6 SPECTRAL ASTROLABIUM · 19. DEZEMBER 2026</small><h1>Wann kippt das Vorzeichen in <code>calcAction</code>?</h1>
+<p>Nachprüfung des eingereichten Codes aus <a href="https://github.com/wjcunningham7/causets/issues/1">wjcunningham7/causets #1</a> · <a href="https://github.com/wjcunningham7/causets/blob/25f6f090f12da79f59c44b93738d90c2b0217c22/inc/Operations.h#L1203-L1210">Originalstelle</a></p></header>
+<p class="key"><strong>Bei 21’805 von 96’428 Ordnungen mit sieben Ereignissen</strong> lieferte die Korrektur einen anderen Wert. In jedem dieser Fälle überstieg die Zahl der Links die Zahl der Ereignisse. Sämtliche korrigierten Ergebnisse erfüllten die festgelegte numerische Toleranz.</p>
+<h2>Was wurde geprüft?</h2>
+<p>Bei ε = 1 beginnt die lokale Wirkung in drei und vier Dimensionen mit der Differenz N − L. Ein Link ist ein vergleichbares Ereignispaar ohne dazwischenliegendes Ereignis. Beide Zähler sind vorzeichenlose 64-Bit-Ganzzahlen. Für N = 5 und L = 6 ergibt die erste Subtraktion deshalb 2⁶⁴ − 1. Mathematisch gilt 5 − 6 = −1.</p>
+<p>Der Vorschlag aus dem Issue zieht die kleinere Zahl von der grösseren ab und setzt das Vorzeichen nach der Umwandlung in <code>double</code>. Im Beispiel mit zwei vollständig verbundenen Schichten der Grössen 2 und 3 fällt der 4D-Wert von rund 3,01234 × 10¹⁹ auf −4/√6 ≈ −1,63299316.</p>
+<pre><code>const auto n = cardinalities[0], links = cardinalities[1];
+const double delta = n &gt;= links
+    ? static_cast&lt;double&gt;(n - links)
+    : -static_cast&lt;double&gt;(links - n);</code></pre>
+<h2>Ergebnisse je Dimension und Compilerlauf</h2>
+<table><thead><tr><th>Prüfsatz</th><th>Fälle</th><th>Geändert</th><th>Unverändert</th></tr></thead><tbody>
+<tr><th>Archiv 1.0</th><td>5’185</td><td>396</td><td>4’789</td></tr>
+<tr><th>Zusatz N7</th><td>96’428</td><td>21’805</td><td>74’623</td></tr>
+<tr><th>Gesamt</th><td>101’613</td><td>22’201</td><td>79’412</td></tr>
+</tbody></table>
+<p>Der Archivtest umfasst 357 Ordnungen mit fünf und 4’824 mit sechs Ereignissen sowie N25, N26 und zwei Schichtordnungen. GCC 14.2.0 lieferte bei <code>-O0</code> und <code>-O2</code> dieselben Anzahlen. Jeder Fall zählt einmal. Die Ergebnisse in 2D und 5D bei ε = 1 sowie in 2D bis 5D bei ε = 0,5 blieben unverändert.</p>
+<h2>Verteilung nach Linkzahl bei sieben Ereignissen</h2>
+<table class="dist"><thead><tr><th>Links</th><th aria-label="Balken"></th><th>Ordnungen</th><th>Geändert</th></tr></thead><tbody><tr><th scope="row">0</th><td><span class="bar " style="width:0.0037%"></span></td><td>1</td><td>nein</td></tr>
+<tr><th scope="row">1</th><td><span class="bar " style="width:0.0773%"></span></td><td>21</td><td>nein</td></tr>
+<tr><th scope="row">2</th><td><span class="bar " style="width:0.7731%"></span></td><td>210</td><td>nein</td></tr>
+<tr><th scope="row">3</th><td><span class="bar " style="width:4.7677%"></span></td><td>1’295</td><td>nein</td></tr>
+<tr><th scope="row">4</th><td><span class="bar " style="width:19.5862%"></span></td><td>5’320</td><td>nein</td></tr>
+<tr><th scope="row">5</th><td><span class="bar " style="width:53.9651%"></span></td><td>14’658</td><td>nein</td></tr>
+<tr><th scope="row">6</th><td><span class="bar " style="width:95.5600%"></span></td><td>25’956</td><td>nein</td></tr>
+<tr><th scope="row">7</th><td><span class="bar " style="width:100.0000%"></span></td><td>27’162</td><td>nein</td></tr>
+<tr><th scope="row">8</th><td><span class="bar affected" style="width:58.4235%"></span></td><td>15’869</td><td>ja</td></tr>
+<tr><th scope="row">9</th><td><span class="bar affected" style="width:18.2203%"></span></td><td>4’949</td><td>ja</td></tr>
+<tr><th scope="row">10</th><td><span class="bar affected" style="width:3.2472%"></span></td><td>882</td><td>ja</td></tr>
+<tr><th scope="row">11</th><td><span class="bar affected" style="width:0.3608%"></span></td><td>98</td><td>ja</td></tr>
+<tr><th scope="row">12</th><td><span class="bar affected" style="width:0.0258%"></span></td><td>7</td><td>ja</td></tr></tbody></table>
+<p>Die erste Zählung fügt jeweils ein maximales Ereignis hinzu. Als Vergangenheit kommt jede nach unten abgeschlossene Teilmenge infrage. Jede natürlich beschriftete Ordnung hat beim Entfernen der höchsten Nummer genau einen Vorgänger mit genau dieser Vergangenheit. Die zweite Zählung prüft alle 2²¹ = 2’097’152 möglichen strikt oberen Dreiecksmatrizen auf Transitivität. Beide Verfahren liefern dieselben Intervallhistogramme samt Häufigkeiten.</p>
+<h2>Referenz und Grenzen</h2>
+<p>Für Nₖ vergleichbare Paare mit genau k inneren Ereignissen gilt L = N₀. Die ganzzahligen Referenzwerte sind 8B₃ = 8N − 8L + 27N₁ − 18N₂ und B₄ = N − L + 9N₁ − 16N₂ + 8N₃. Die Normierung erfolgt in <code>long double</code>. Der absolute Fehler darf höchstens 10⁻¹² × (1 + |Referenzwert|) betragen.</p>
+<p>Geprüft wurde die isolierte Funktion mit Standardersatz für Gamma und Quadrieren. Ein Test der Gesamtanwendung und eine externe Replikation stehen aus. Isomorphe Ordnungen können mehrfach vorkommen. Die Häufigkeiten erlauben keine Schätzung für physikalische Simulationen.</p>
+<footer><strong>Publikationsstand</strong>
+<p><a href="https://github.com/wjcunningham7/causets/issues/1">Issue #1</a> wurde am 19. Dezember 2026 um 22:12 Uhr Schweizer Zeit eingereicht. Bei der Prüfung war es offen und ohne Antwort. Die Integration der Korrektur durch den Projektbetreiber ist offen.</p>
+<p>Der <a href="https://doi.org/10.5281/zenodo.25429899">Zenodo-Benchmark 1.0</a> enthält die ursprünglichen 5’185 Fälle. Diese Folgeprüfung mit N7 ist separat. <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/actions/runs/50539949492">Archivprüfung</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/89cd4dcb9fdd3c4f46273a7d4b00b3390f921ed4/cpp">Reproduktionscode des Benchmarks</a></p>
+<p>SHA-256 des ursprünglichen Benchmark-ZIP<br><code>4d506d568fd172ffa0d045edcc6b93b952b0e64fb0dc9df6a24485ad755164f2</code></p></footer></main></body></html>
