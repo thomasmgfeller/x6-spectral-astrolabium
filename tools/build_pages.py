@@ -33,6 +33,9 @@ ROOT_FILES = {
 # These two applications construct some data URLs dynamically. Keep the complete
 # app/ tree above and these external payloads; do not depend on JS string parsing.
 RUNTIME_FILES = {
+    # X6-SCALE S3, minimal marking requirements.
+    'research/rax_cqg/dust_collapse/x6_scale_s3_v1_0/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_scale_s3_v1_0/X6_SCALE_S3_Pruefpaket.zip',
     # X6-N16, step 2. Keep the two downloads beside the interactive study.
     'research/rax_cqg/dust_collapse/x6_n16_zwei_uhren_v1_0/SHA256SUMS',
     'research/rax_cqg/dust_collapse/x6_n16_zwei_uhren_v1_0/X6_N16_Zwei_Uhren_Pruefpaket.zip',
