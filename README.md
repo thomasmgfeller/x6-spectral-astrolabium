@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-N16 · Step 2 · Two clocks and a joint phase
+
+**19 December 2026.** Two response rules predict different signal rankings at stiffness κ = 0.25. The equilibrium model gives clock 6 a stronger phase contrast than clock 4. Sequential updates reverse that ranking. The two-qubit model assumes coherent phase transfer. Experimental verification remains open.
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_n16_zwei_uhren_v1_0/) · [Interactive report (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_n16_zwei_uhren_v1_0/X6_N16_Zwei_Uhren.html) · [Reproduction package](research/rax_cqg/dust_collapse/x6_n16_zwei_uhren_v1_0/X6_N16_Zwei_Uhren_Pruefpaket.zip) · [Verification](research/rax_cqg/dust_collapse/x6_n16_zwei_uhren_v1_0/README.md)
+
 ## X6-SCALE S2 · Markings and couplings
 
 **18 December 2026.** With the other layers fixed, three full stationary solutions per order recover all six modified direct couplings. Two detector rules agree on all 22 archived solutions. At half the smallest positive archived momentum difference, selecting the earlier clock rules out a solution in both orders. A detector with a finite response width calibrated on the archive admits one in each. Independent calibration remains open. **P3 HOLD.**
