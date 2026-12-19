@@ -1,0 +1,26 @@
+c++ (Debian 14.2.0-19) 14.2.0
+x86_64
+Python 3.12.16
+Standalone arithmetic test. No third-party source compiled.
+N=5: 357 labelled orders, 5 with more links than events.
+N=6: 4824 labelled orders, 387 with more links than events.
+N=25, links=40: unsigned=18446744073709551601, corrected=-15
+N=26, links=45: unsigned=18446744073709551597, corrected=-19
+N=10, links=25: unsigned=18446744073709551601, corrected=-15
+PASS: 5185 histograms including multiplicities, 396 negative differences.
+PASS: N=25 full interval histogram from CSV.
+PASS: N=26 full interval histogram from CSV.
+Pinned header verified: 013d7b7a19e8b39aee96051209ed67ad94a083be0fe44447278b37449d2c3e97
+N=5: 357 labelled orders, 5 with more links than events.
+N=6: 4824 labelled orders, 387 with more links than events.
+N=25, links=40: unsigned=18446744073709551601, corrected=-15
+N=25, d=3: before=1.6724901548425148e+19, after=20.059824393958401
+N=25, d=4: before=3.0123406930865287e+19, after=75.117685445350801
+N=26, links=45: unsigned=18446744073709551597, corrected=-19
+N=26, d=3: before=1.6724901548425148e+19, after=0.11333234120880452
+N=26, d=4: before=3.0123406930865287e+19, after=-78.383671769061706
+N=10, links=25: unsigned=18446744073709551601, corrected=-15
+N=10, d=3: before=1.6724901548425148e+19, after=-13.599880945056542
+N=10, d=4: before=3.0123406930865287e+19, after=-24.494897427831784
+PASS: 5185 histograms including multiplicities, 396 negative differences.
+PASS: isolated calcAction, local d=3,4 vs signed oracle, controls d=2,5 and epsilon=0.5.

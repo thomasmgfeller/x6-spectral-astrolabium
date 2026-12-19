@@ -1,25 +1,36 @@
-name: X6 finite growth lemmas
+name: X6 Poset Benchmark
 on:
-  push:
-    branches: ['research/x6-poset-benchmark-v1']
-    paths:
-      - 'research/rax_cqg/dust_collapse/x6_poset_benchmark_v1_0/formal/**'
-      - '.github/workflows/x6-poset-lean.yml'
   pull_request:
     paths:
-      - 'research/rax_cqg/dust_collapse/x6_poset_benchmark_v1_0/formal/**'
+      - 'research/rax_cqg/dust_collapse/x6_poset_benchmark_v1_0/**'
       - '.github/workflows/x6-poset-lean.yml'
 permissions:
   contents: read
 jobs:
-  lean:
+  poset:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-          sparse-checkout: research/rax_cqg/dust_collapse/x6_poset_benchmark_v1_0/formal
+          sparse-checkout: research/rax_cqg/dust_collapse/x6_poset_benchmark_v1_0
+      - name: Check every ZIP entry and verify both local roots
+        working-directory: research/rax_cqg/dust_collapse/x6_poset_benchmark_v1_0
+        run: |
+          set -euo pipefail
+          python3 -IBS - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          root = Path('.')
+          path = root / 'X6_Poset_Benchmark_v1_0.zip'
+          files = {path.stem + '/' + f.as_posix(): f for f in root.rglob('*') if f.is_file() and f != path}
+          with ZipFile(path) as z:
+              assert len(z.namelist()) == len(files) and set(z.namelist()) == set(files)
+              for name, f in files.items():
+                  assert z.read(name) == f.read_bytes(), name
+          PY
+          python3 -IBS verify.py --binary64 --cpp
       - name: Check six conditional lemmas and report kernel dependencies
         working-directory: research/rax_cqg/dust_collapse/x6_poset_benchmark_v1_0/formal
         run: |
@@ -31,5 +42,4 @@ jobs:
           export PATH="$RUNNER_TEMP/lean-4.24.0-linux/bin:$PATH"
           cd -
           python3 -IBS check_nogo.py --lean | tee "$RUNNER_TEMP/lean.log"
-          test "$(grep -cE 'depends on axioms|does not depend on any axioms' "$RUNNER_TEMP/lean.log")" = 6
-          ! grep -F 'sorryAx' "$RUNNER_TEMP/lean.log"
+          test "$(grep -cE 'does not depend on any axioms$|depends on axioms: \[propext\]$' "$RUNNER_TEMP/lean.log")" = 6
