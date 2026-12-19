@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6-SCALE · Kontinuierlich geschützte Übergabe</title>
+<meta name="description" content="Zwei mechanische Modelle schützen die früheren Feldgleichungen bei einem Stoss an Adresse 18. Beweis zur Grenze eines festen Endtermins und vollständige Reproduktion.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_uebergabe_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1{font:500 clamp(2.2rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font-size:1.45rem;line-height:1.22;margin:0 0 .55em}
+small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.9em}
+footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #bd7439;color:#623c11}
+table{width:100%;border-collapse:collapse;font-size:1rem}
+th,td{padding:.65rem .5rem;text-align:right;border-bottom:1px solid #d4dfdf}
+th{background:#eaf3ef;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left}
+.scroll{overflow-x:auto}.scroll:focus-visible{outline:2px solid #005a52}
+.small{font-size:.92em;color:#415c68}
+@media(max-width:510px){th,td{font-size:.9em;padding:.55rem .3rem}body{font-size:16px}}
+
+nav a:not(:first-child){background:#e3eff3}
+header p{max-width:66ch}
+td,th{text-align:left}
+footer{display:flex;flex-wrap:wrap;gap:.6em 1.25em}
+.hash{display:block;overflow-wrap:anywhere;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+caption{text-align:left;margin:.6rem 0;font-size:.94em}
+th,td{text-align:right}th:first-child,td:first-child{text-align:left}
+td{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header><div>
+<small>X6-SCALE · CST-DUST · 19. DEZEMBER 2026</small>
+<h1>Kontinuierlich geschützte Übergabe</h1>
+<p>Ein Stoss trifft die Speicheradresse 18 zu einem unbekannten Zeitpunkt. Können die früheren Feldgleichungen während der gesamten Übergabe erfüllt bleiben?</p>
+<nav aria-label="Forschungsunterlagen">
+<a href="X6_SCALE_Uebergabe.html">Interaktiver Bericht</a>
+<a href="X6_SCALE_Uebergabe.pdf">PDF · 12 Seiten</a>
+<a href="X6_SCALE_Uebergabe_Pruefpaket.zip">Prüfpaket · 1,47 MB</a>
+</nav>
+</div></header>
+<main>
+<section>
+<h2>Der Kern bleibt auf seiner Bahn</h2>
+<p>Im <a href="../x6_scale_stoerung18_v1_0/">vorherigen Versuch</a> konnte ein Stoss während der Übergabe den Kern erreichen. Jetzt führt eine Kopie des ersten Eintrags die exponierte Adresse. Ihre eigene mechanische Uhr nimmt einen Teil des Impulses auf. Die früheren Felder und die Bewegung des Kerns bleiben bei den zugelassenen Störungen unverändert.</p>
+<p class="note"><strong>Die Adresse selbst darf ausweichen.</strong> Bleibt ein regulärer, beweglicher Anschluss bis zum festen Endtermin störbar, kann er bei unbekannter Trefferzeit die exakte Rückkehr zum ungestörten Kern an diesem Termin nicht garantieren. Abschnitt 02 beweist diese Grenze.</p>
+</section>
+<section>
+<h2>Zwei Wege zurück zum Gleichlauf</h2>
+<p><strong>Variante A</strong> verträgt mehrere Stösse und Kräfte zwischen den Schalterstellungen 1 und 3 einschliesslich der Endpunkte. Ihr gesamter absoluter Impuls darf höchstens 1/2 betragen. Bleibt die anschliessende Rückkopplung ungestört, stimmen Lage und Geschwindigkeit bei Stellung 4 wieder mit dem Kern überein.</p>
+<p><strong>Variante B</strong> nutzt die Energie eines einzelnen Stosses im selben Fenster zur Auslösung. Für kleine Impulse dauert die Umschaltung länger. Ohne Stoss bleibt das Gerät im Gleichlauf.</p>
+<table>
+<caption>Dauer ab einem Einzelstoss mit Betrag 1/128 in mechanischen Zeiteinheiten</caption>
+<thead><tr><th scope="col">Treffer bei</th><th scope="col">A · geplant</th><th scope="col">B · selbst ausgelöst</th></tr></thead>
+<tbody>
+<tr><th scope="row">2</th><td>2,000</td><td>73,459</td></tr>
+<tr><th scope="row">2,5</th><td>1,500</td><td>103,886</td></tr>
+<tr><th scope="row">3</th><td>1,000</td><td>73,459</td></tr>
+</tbody></table>
+<p>Im <a href="X6_SCALE_Uebergabe.html#time">interaktiven Vergleich</a> lassen sich Zeitpunkt und Stärke variieren. Die Anzeige rundet. Im Prüfarchiv stehen die zugehörigen rationalen Schranken.</p>
+</section>
+<section>
+<h2>Was die Konstruktion voraussetzt</h2>
+<p>Der zweite Eintrag beginnt und endet zu den bisherigen Zeiten. Sein Bewegungsverlauf ändert sich. Zusätzliche Freiheitsgrade erhöhen die dimensionslose Grundenergie von 11,68 auf 13,68. Bei Variante A ist 29/64 eine garantierte Untergrenze der Geschwindigkeit der Hilfsuhr. Die beiden Extremwerte |y| = |d| = 1, die in diese Abschätzung eingehen, würden zusammen die Energie 4 erfordern. Zugelassen sind höchstens 2. Die Untergrenze wird daher nicht erreicht.</p>
+<p>Ein weiterer Treffer während der direkten Rückkopplung kann den Kern erreichen. Die Rückstellung des belegten Puffers, die Ableitung aus S1 und eine unabhängige externe Replikation stehen aus.</p>
+</section>
+<section>
+<h2>Offline nachrechnen</h2>
+<p>Das ZIP entpacken und im Ordner <code>X6_SCALE_Uebergabe</code> mit Python 3.12 ausführen.</p>
+<p><code>python3 -IBS verify.py</code></p>
+<p>Der Standardlauf prüft das unveränderte Vorarchiv, 57 Profilstellen, 510 Variationszeilen und 68 Impulssprünge. Er vergleicht vier neu berechnete Ergebnisdateien bytegenau mit den gespeicherten Werten.</p>
+<p class="small">SHA-256 des Reproduktionspakets</p>
+<code class="hash">0aa4c65b2c400543447c6406a9c79f6599dd2ca6ba9faffe2c26af195a1f7c30</code>
+<p class="small">Interne Modellprüfung · Fassung 1.0 · P3 HOLD</p>
+</section>
+</main>
+<footer>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_uebergabe_v1_0/">Quellen auf GitHub</a>
+<a href="SHA256SUMS">Prüfsummen</a>
+<a href="pruefung/SHA256SUMS">Prüfsummen im Archiv</a>
+</footer>
+</body></html>

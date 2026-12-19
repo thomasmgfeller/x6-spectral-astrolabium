@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE · Continuous protection during handoff
+
+**19 December 2026.** Two extended mechanical models preserve the earlier field equations throughout a handoff, even when the time of the disturbance at address 18 is unknown. The exposed port needs time to recover. One design handles bounded sequences of impulses and the other uses a single impulse to trigger recovery. A regular moving port cannot guarantee exact recovery at a deadline if disturbances remain possible until that instant. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_uebergabe_v1_0/) · [Interactive report (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_uebergabe_v1_0/X6_SCALE_Uebergabe.html) · [PDF](research/rax_cqg/dust_collapse/x6_scale_uebergabe_v1_0/X6_SCALE_Uebergabe.pdf) · [Reproduction package](research/rax_cqg/dust_collapse/x6_scale_uebergabe_v1_0/X6_SCALE_Uebergabe_Pruefpaket.zip) · [Verification](research/rax_cqg/dust_collapse/x6_scale_uebergabe_v1_0/README.md)
+
 ## X6-SCALE · A disturbance at memory address 18
 
 **19 December 2026.** A protected core and a buffer preserve the earlier field equations when a force acts on the exposed port during a prepared holding interval. An isolated impulse first applied during the open handoff interval defeats exact continuation in this design. The buffer retains the disturbance energy. The added mechanism uses four times the baseline energy of the two-birth store. **P3 HOLD.**

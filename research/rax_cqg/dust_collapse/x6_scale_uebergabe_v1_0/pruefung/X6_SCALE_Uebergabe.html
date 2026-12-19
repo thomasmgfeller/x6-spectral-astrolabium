@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6-SCALE · Durchgehender Schutz an Adresse 18</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f2;color:#142f41;font:17px/1.6 system-ui,sans-serif}
+main{max-width:920px;margin:auto;background:white;padding:clamp(16px,4.5vw,52px)}
+h1,h2,h3{font-weight:680;line-height:1.16;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(1.48rem,4vw,2.08rem);margin:2.3rem 0 .9rem;border-top:1px solid #bed1d4;padding-top:1.25rem}
+h1:first-child{margin-top:0;font-size:clamp(2rem,5vw,2.9rem);padding-top:1.4rem;border-top:5px solid #05665e}
+h1:first-child+p{color:#006459;font-size:.94rem}
+h2{font-size:1.32rem;margin:1.55rem 0 .6rem;color:#006459}
+p{margin:.6rem 0 1rem}a{color:#005873;text-underline-offset:.16em}strong{font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:clamp(.82rem,2.8vw,1rem);font-variant-numeric:tabular-nums;line-height:1.4}
+th,td{padding:.6rem .38rem;vertical-align:top;border-bottom:1px solid #cedbde;overflow-wrap:anywhere}
+thead{background:#e7f0f1}tbody tr:nth-child(even){background:#f8fafa}
+.equation{display:block;overflow-x:auto;max-width:100%;padding:.2rem 0}math{font-size:1.06em}math[display=block]{width:max-content;margin:.3rem auto}summary{font-weight:650;cursor:pointer}
+details{margin-top:1rem;border:1px solid #bfd2d4;padding:.7rem 1rem;border-radius:10px}details a{display:block;margin:.5rem 0}
+section{background:#f4f8f8;margin:1.5rem 0;padding:clamp(.75rem,2.8vw,1.6rem);border-radius:14px;border:1px solid #c7dcda}
+section h2{margin:.2rem 0 .4rem;color:#153345}section p{font-size:.94rem;line-height:1.45;margin:.65rem 0}
+svg{display:block;width:100%;height:auto}svg text{font:16px system-ui;fill:#315260}label{display:flex;justify-content:space-between;font-weight:600;gap:.8rem;font-size:.96rem}
+input{accent-color:#00655c;width:100%;min-height:30px;margin:0}output{font-variant-numeric:tabular-nums}
+.legend{font-weight:650;display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.93rem}.a{color:#00675f}.b{color:#9d4217}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:.55rem;margin:.7rem 0}
+.stats div{background:white;border-radius:9px;padding:.55rem .65rem;font-size:.83rem}
+.stats output{display:block;font-size:1.18rem;font-weight:700}
+.hint{background:#ffefda;border-left:4px solid #b6511a;padding:.65rem .8rem}
+footer{border-top:2px solid #01675a;font-size:.9rem;margin-top:2rem;padding-top:.75rem}
+@media(max-width:500px){body{font-size:16px}svg text{font-size:20px}td,th{padding:.42rem .2rem}.stats{grid-template-columns:1fr 1fr}.equation{font-size:.9rem}}
+@media print{body{background:white;font-size:11pt}main{padding:0}input,details{display:none}section,table{break-inside:avoid}h1,h2{break-after:avoid}}
+</style></head><body><main><h1 id="durchgehender-schutz-an-adresse-18">Durchgehender Schutz an
+Adresse 18</h1>
+<p><strong>X6-SCALE · Speicheradresse 18 · 19. Dezember 2026 · Interne
+Modellprüfung</strong></p>
+<details><summary>Inhalt und Herleitung</summary><a href="#was-genau-geschützt-wird">01 · Was genau geschützt wird</a><a href="#grenze-jedes-festen-endtermins">02 · Grenze jedes festen Endtermins</a><a href="#eine-uhr-die-mitreagieren-darf">03 · Eine Uhr, die mitreagieren darf</a><a href="#die-erweiterte-mechanik">04 · Die erweiterte Mechanik</a><a href="#die-zweite-geburt-bleibt-möglich">05 · Die zweite Geburt bleibt möglich</a><a href="#weshalb-die-alten-felder-geschützt-sind">06 · Weshalb die alten Felder geschützt sind</a><a href="#a-feste-rückkehr-trotz-mehrerer-stösse">07 · A · Feste Rückkehr trotz mehrerer Stösse</a><a href="#b-die-störung-löst-die-rückkehr-aus">08 · B · Die Störung löst die Rückkehr aus</a><a href="#wartezeit-und-energiebilanz">09 · Wartezeit und Energiebilanz</a><a href="#prüfung-der-zusätzlichen-mechanik">10 · Prüfung der zusätzlichen Mechanik</a><a href="#gegenproben-und-reproduktion">11 · Gegenproben und Reproduktion</a></details><h2 id="ergebnis">Ergebnis</h2>
+<p><strong>Ja, für die früheren Feldgleichungen während der ganzen
+bisher untersuchten Übergabe.</strong> Der Kern kann die erste
+Information weitergeben und die zweite Geburt pünktlich beginnen, ohne
+den Störzeitpunkt zu erfahren. Die exponierte Adresse darf dabei
+vorübergehend von ihrer Sollbahn abweichen.</p>
+<p><strong>Nein, für die exakte Rückkehr an einem bis zuletzt störbaren
+Endtermin.</strong> Selbst ein beliebig kurzer Abstand zwischen Stoss
+und Termin genügt für einen Restfehler. Dieser Ausschluss folgt aus der
+positiven mechanischen Trägheit.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Anforderung</th>
+<th style="text-align: left;">Befund</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Frühere Felder für alle Trefferzeiten von
+1 bis 3 schützen</td>
+<td style="text-align: left;">Möglich mit eigener Hilfsuhr und
+zusätzlichen Speichervariablen</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bei Stellung 3 sicher wieder synchron
+sein</td>
+<td style="text-align: left;">Unmöglich unter den Voraussetzungen in
+Abschnitt 02</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bei Stellung 4 wieder synchron sein</td>
+<td style="text-align: left;">Möglich in Variante A für eine begrenzte
+Störfolge bis einschliesslich 3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Rückkehr durch den Stoss selbst
+auslösen</td>
+<td style="text-align: left;">Möglich in Variante B für einen einzelnen
+Stoss, mit variabler Dauer</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Beliebig viele weitere Treffer bis zum
+Ende der Reparatur</td>
+<td style="text-align: left;">Kein allgemeiner Schutz nachgewiesen</td>
+</tr>
+</tbody>
+</table>
+<h2 id="konsequenz-für-x6">Konsequenz für X6</h2>
+<p>Für die nächste Prüfung ist <strong>Variante A</strong> der
+zweckmässigere Ausgangspunkt. Sie verträgt mehrere Stösse und liefert
+eine feste Frist. Variante B beantwortet zusätzlich die Frage, ob die
+Störung selbst eine Korrektur in Gang setzen kann.</p>
+<p>Die Störung trifft nur den exponierten Anschluss. Beide
+Konstruktionen setzen eine Erweiterung der Mechanik voraus. Sie ändern
+den Verlauf der zweiten Geburt bei gleichem Beginn und Ende. Der Puffer
+bleibt belegt. <strong>P3 bleibt auf HOLD.</strong></p>
+<section aria-label="Interaktiver Vergleich">
+<h2>Wann ist die Adresse wieder synchron?</h2>
+<p>Verschiebe den Treffer zwischen dem ersten Halt und dem Schluss der Übergabe. Die Kraft trifft in beiden Varianten nur die exponierte Adresse. Alle früheren Feldgleichungen bleiben erfüllt.</p>
+<label for="time">Treffer bei s <output id="when">2,50</output></label>
+<input type="range" id="time" min="1" max="3" step="0.01" value="2.5">
+<label for="power">Betrag des Impulses <output id="strength">1/128</output></label>
+<input type="range" id="power" min="1" max="7" step="1" value="7">
+<div class="stats" aria-live="polite">
+<div>A · Dauer ab Stoss<output id="fixed" class="a">1,500</output></div>
+<div>B · Dauer ab Stoss<output id="trigger" class="b">103,886</output></div>
+<div>A · Abschluss bei s<output id="endA">4,000</output></div>
+<div>B · Abschluss bei s<output id="endB">106,386</output></div>
+</div>
+<p><strong>Variante B</strong> · Dauer bis zum vollständigen Umschalten in mechanischen Zeiteinheiten</p>
+<svg viewBox="0 0 696 290" role="img" aria-label="Dauer in Variante B nach Trefferzeit. Im Halt konstant, in der Übergabe mit Maximum in der Mitte.">
+<rect x="60" y="28" width="300" height="212" fill="#dceee9"/><rect x="360" y="28" width="300" height="212" fill="#ffecd7"/>
+<g text-anchor="middle"><text x="210" y="20">Halt</text><text x="510" y="20">Übergabe</text><text x="60" y="263">1</text><text x="360" y="263">2</text><text x="510" y="263">2,5</text><text x="660" y="263">3</text><text x="360" y="286">Zeitpunkt des Stosses</text></g>
+<g stroke="#78948f"><path d="M60 28V240H660M360 28V240"/><path stroke-dasharray="3 5" d="M60 49H660M60 144.5H660"/></g>
+<g text-anchor="end"><text id="max" x="54" y="54">103,9</text><text id="half" x="54" y="150">51,9</text><text x="54" y="245">0</text></g>
+<polyline points="60,104.9426 63,104.9426 66,104.9426 69,104.9426 72,104.9426 75,104.9426 78,104.9426 81,104.9426 84,104.9426 87,104.9426 90,104.9426 93,104.9426 96,104.9426 99,104.9426 102,104.9426 105,104.9426 108,104.9426 111,104.9426 114,104.9426 117,104.9426 120,104.9426 123,104.9426 126,104.9426 129,104.9426 132,104.9426 135,104.9426 138,104.9426 141,104.9426 144,104.9426 147,104.9426 150,104.9426 153,104.9426 156,104.9426 159,104.9426 162,104.9426 165,104.9426 168,104.9426 171,104.9426 174,104.9426 177,104.9426 180,104.9426 183,104.9426 186,104.9426 189,104.9426 192,104.9426 195,104.9426 198,104.9426 201,104.9426 204,104.9426 207,104.9426 210,104.9426 213,104.9426 216,104.9426 219,104.9426 222,104.9426 225,104.9426 228,104.9426 231,104.9426 234,104.9426 237,104.9426 240,104.9426 243,104.9426 246,104.9426 249,104.9426 252,104.9426 255,104.9426 258,104.9426 261,104.9426 264,104.9426 267,104.9426 270,104.9426 273,104.9426 276,104.9426 279,104.9426 282,104.9426 285,104.9426 288,104.9426 291,104.9426 294,104.9426 297,104.9426 300,104.9426 303,104.9426 306,104.9426 309,104.9426 312,104.9426 315,104.9426 318,104.9426 321,104.9426 324,104.9426 327,104.9426 330,104.9426 333,104.9426 336,104.9426 339,104.9426 342,104.9426 345,104.9426 348,104.9426 351,104.9426 354,104.9426 357,104.9426 360,104.9426 363,104.9426 366,104.9419 369,104.9390 372,104.9316 375,104.9165 378,104.8897 381,104.8471 384,104.7836 387,104.6943 390,104.5737 393,104.4160 396,104.2155 399,103.9663 402,103.6625 405,103.2982 408,102.8675 411,102.3646 414,101.7838 417,101.1197 420,100.3670 423,99.5205 426,98.5754 429,97.5274 432,96.3724 435,95.1069 438,93.7279 441,92.2333 444,90.6217 447,88.8929 450,87.0480 453,85.0895 456,83.0218 459,80.8514 462,78.5873 465,76.2411 468,73.8279 471,71.3659 474,68.8773 477,66.3879 480,63.9276 483,61.5298 486,59.2313 489,57.0712 492,55.0899 495,53.3278 498,51.8236 501,50.6127 504,49.7247 507,49.1824 510,49.0000 513,49.1824 516,49.7247 519,50.6127 522,51.8236 525,53.3278 528,55.0899 531,57.0712 534,59.2313 537,61.5298 540,63.9276 543,66.3879 546,68.8773 549,71.3659 552,73.8279 555,76.2411 558,78.5873 561,80.8514 564,83.0218 567,85.0895 570,87.0480 573,88.8929 576,90.6217 579,92.2333 582,93.7279 585,95.1069 588,96.3724 591,97.5274 594,98.5754 597,99.5205 600,100.3670 603,101.1197 606,101.7838 609,102.3646 612,102.8675 615,103.2982 618,103.6625 621,103.9663 624,104.2155 627,104.4160 630,104.5737 633,104.6943 636,104.7836 639,104.8471 642,104.8897 645,104.9165 648,104.9316 651,104.9390 654,104.9419 657,104.9426 660,104.9426" stroke="#a24914" fill="none" stroke-width="4"/>
+<path stroke="#19384b" stroke-width="2" id="cursor" d="M510 28V240"/><circle id="dot" cx="510" cy="49" r="7" fill="#a24914"/>
+</svg>
+<p>Die Skala passt sich der Impulsstärke an. Angezeigt ist der Abschluss der Schaltung. Eine frühere, vorübergehende Übereinstimmung zählt nicht als Abschluss. Bei Impuls null ist keine Korrektur nötig.</p>
+<p id="interpretation" class="hint">In der Mitte teilen sich zwei gleich schwere Speicher den Impuls. Der Schieber erhält dann am wenigsten Antriebsenergie. Das verlängert die Rückkehr.</p>
+<p>Die Anzeige rundet. Der Rechenweg und die Energie der Hilfsuhr stehen in den Abschnitten 07 bis 09. Ein späterer Stoss während der Rückkopplung kann den Kern treffen.</p>
+<noscript>Ohne JavaScript zeigt die Grafik den Fall mit Impuls 1/128. Die Tabelle in Abschnitt 09 ist offline lesbar.</noscript>
+</section><h1 id="was-genau-geschützt-wird">01 · Was genau geschützt wird</h1>
+<p>Der <a
+href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/582">Reaktionsspeicher
+aus #582</a> hält auf seiner Sollbahn die älteren Uhren und Gewichte
+fest. Die <a
+href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/585">Störungsprüfung
+aus #585</a> schützte den exponierten Anschluss
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+während des Halts. Bei der anschliessenden Übergabe traf ein Stoss auch
+den Kern
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>.</p>
+<h2 id="drei-getrennte-anforderungen">Drei getrennte Anforderungen</h2>
+<ol type="1">
+<li><strong>Feldgleichungen.</strong> Alle früheren Feldwerte und ihre
+Gleichungen einschliesslich der Randreaktion an 2 bleiben während des
+ganzen Prozesses erhalten. Die neuen Zielgleichungen gelten bei aktivem
+Kontakt.</li>
+<li><strong>Kernbewegung.</strong> Bei gleichen Geburtsdaten verlaufen
+der mechanische Schalter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+und das vollständige Kernregister genauso wie im ungestörten Gerät
+derselben Variante.</li>
+<li><strong>Rückkehr.</strong> Ab einem ausgewiesenen Zeitpunkt gelten
+wieder
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">x=c</annotation></semantics></math>
+und
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">̇</mo></mover><mo>=</mo><mover><mi>c</mi><mo accent="true">̇</mo></mover></mrow><annotation encoding="application/x-tex">\dot x=\dot c</annotation></semantics></math>.
+Die Speicher dürfen Spuren der Störung behalten.</li>
+</ol>
+<p>Alle 52 Ausgangsboxen erfüllen
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><msub><mi>c</mi><mn>1</mn></msub><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>400</mn></mrow><annotation encoding="application/x-tex">0&lt;c_1&lt;1/400</annotation></semantics></math>
+für beide Laststärken
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>64</mn></mrow><annotation encoding="application/x-tex">1/64</annotation></semantics></math>
+und
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>32</mn></mrow><annotation encoding="application/x-tex">1/32</annotation></semantics></math>.
+Dabei ist
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mn>1</mn></msub><annotation encoding="application/x-tex">c_1</annotation></semantics></math>
+die Kernlage nach dem ersten Schreiben.</p>
+<p>Die mechanische Zeit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>
+unterscheidet sich von den Feldzeiten
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>i</mi></msub><annotation encoding="application/x-tex">t_i</annotation></semantics></math>.
+Auf der nachgewiesenen Bahn gilt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>τ</mi></mrow><annotation encoding="application/x-tex">s=\tau</annotation></semantics></math>.
+Der Störzeitpunkt ist kein Eingangsparameter des Geräts.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Stellung
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math></th>
+<th style="text-align: left;">Kernvorgang</th>
+<th style="text-align: left;">Zulässige Störung an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+bis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+<td style="text-align: left;">Erste Geburt und Schreiben der Kopie</td>
+<td style="text-align: left;">Erst ab
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+bis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math></td>
+<td style="text-align: left;">Halten</td>
+<td style="text-align: left;">Ja</td>
+</tr>
+<tr class="odd">
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+bis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math></td>
+<td style="text-align: left;">Übergabe der ersten Information an den
+internen Puffer</td>
+<td style="text-align: left;">Ja, bis einschliesslich
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>
+bis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math></td>
+<td style="text-align: left;">Zweite Geburt</td>
+<td style="text-align: left;">Nach
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>
+keine weitere Kraft im Nachweis</td>
+</tr>
+</tbody>
+</table>
+<h2 id="der-entscheidende-vergleich">Der entscheidende Vergleich</h2>
+<p>Im alten Aufbau war für eine Kombination der Zeitzeilen die
+Empfindlichkeit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝒦</mi><mi>x</mi></msub><mo>=</mo><mn>128</mn><msub><mi>η</mi><mn>1</mn></msub><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>χ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathcal K_x=128\eta_1 H(1-\chi)&gt;0</annotation></semantics></math>
+im Bereich
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>&lt;</mo><mi>s</mi><mo>&lt;</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2&lt;s&lt;3</annotation></semantics></math>.
+In der Mitte ergab sich
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>
+oder
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>.
+Hier ist die Empfindlichkeit bei jedem zulässigen Treffer
+<strong>null</strong>. Während der eigentlichen Übergabe bewegt sich
+eine Kopie des ersten Eintrags mit einer eigenen mechanischen Uhr. Der
+Kern selbst überträgt weiterhin die echte erste Wahl.</p>
+<h1 id="grenze-jedes-festen-endtermins">02 · Grenze jedes festen
+Endtermins</h1>
+<h2 id="satz">Satz</h2>
+<p>Sei
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+ein fester mechanischer Termin. Die Lage
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+sei stetig,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x(q)</annotation></semantics></math>
+eine glatte, wirksame Adresse mit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">dx\ne0</annotation></semantics></math>
+am Endpunkt. Die reguläre Kinetik sei quadratisch mit positiv definiter
+Massenmatrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝖬</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathsf M(q)</annotation></semantics></math>.
+Die Bewegung nach dem Stoss habe lokal gleichmässig beschränkte
+Beschleunigungen. Es gebe keinen weiteren unmittelbaren Gegenimpuls und
+keine impulsive Zwangsreaktion.</p>
+<p>Ein fester Impuls
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P\ne0</annotation></semantics></math>
+mit virtueller Arbeit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mspace width="0.167em"></mspace><mi>δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">P\,\delta x</annotation></semantics></math>
+sei noch bei
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>−</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">T-\varepsilon</annotation></semantics></math>
+für beliebig kleine
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon&gt;0</annotation></semantics></math>
+zugelassen. Der geforderte Endwert des Kerns sei für dasselbe
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+unabhängig vom Trefferzeitpunkt.</p>
+<p><strong>Dann kann nicht für alle diese Treffer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x(T)=c(T)</annotation></semantics></math>
+gelten.</strong> Bereits die Endlage scheitert.</p>
+<h2 id="beweis">Beweis</h2>
+<p>Beim Stoss gilt
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mover><mi>q</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>P</mi><mspace width="0.167em"></mspace><msup><mi>𝖬</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>∇</mi><mi>x</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>Δ</mi><mover><mi>x</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>P</mi><mspace width="0.167em"></mspace><mi>α</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>α</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>∇</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>𝖳</mi></msup><msup><mi>𝖬</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>∇</mi><mi>x</mi><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Delta\dot q=P\,\mathsf M^{-1}\nabla x,\qquad
+\Delta\dot x=P\,\alpha,\qquad \alpha=(\nabla x)^{\mathsf T}\mathsf M^{-1}\nabla x&gt;0.
+</annotation></semantics></math></span> Vergleiche den gestörten Lauf mit dem
+bis zum Treffer identischen ungestörten Lauf. Integration über die kurze
+Restzeit liefert
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>ε</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mspace width="0.167em"></mspace><mi>α</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>ε</mi><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mover><mi>x</mi><mo accent="true">̇</mo></mover><mi>ε</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mover><mi>x</mi><mo accent="true">̇</mo></mover><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mspace width="0.167em"></mspace><mi>α</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+x_{\varepsilon}(T)-x_0(T)=P\,\alpha(T)\varepsilon+o(\varepsilon),
+\qquad
+\dot x_{\varepsilon}(T)-\dot x_0(T)=P\,\alpha(T)+o(1).
+</annotation></semantics></math></span> Ein gemeinsamer Endwert für alle
+Treffer müsste im Grenzwert
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x_0(T)</annotation></semantics></math>
+sein. Für hinreichend kleine positive Restzeit widerspricht der erste
+Term dieser Gleichheit. Damit ist der Satz bewiesen.</p>
+<h2 id="was-offen-bleibt">Was offen bleibt</h2>
+<p>Ein nachlaufendes Gerät darf die Korrektur später abschliessen. Eine
+singuläre Führung, ein zusätzlicher Gegenimpuls oder ein am Termin
+unwirksamer Anschluss verändern die Voraussetzungen. Der Satz betrifft
+keine allgemeine Unmöglichkeit kausaler Dynamik. Er betrifft die
+bewegliche Adresse mit einer bis zuletzt zugelassenen Störung.</p>
+<h1 id="eine-uhr-die-mitreagieren-darf">03 · Eine Uhr, die mitreagieren
+darf</h1>
+<p>Der Kern benutzt seinen eigenen Schalter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>.
+Daneben läuft ein zweiter mechanischer Zeiger
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>.
+Beide starten bei null mit Geschwindigkeit eins. Nur der zweite Zeiger
+darf vom Stoss abgebremst oder beschleunigt werden.</p>
+<h2 id="zwei-invertierbare-übertragungen">Zwei invertierbare
+Übertragungen</h2>
+<p>Das Rampenprofil ist
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>35</mn><msup><mi>v</mi><mn>4</mn></msup><mo>−</mo><mn>84</mn><msup><mi>v</mi><mn>5</mn></msup><mo>+</mo><mn>70</mn><msup><mi>v</mi><mn>6</mn></msup><mo>−</mo><mn>20</mn><msup><mi>v</mi><mn>7</mn></msup></mrow><annotation encoding="application/x-tex">g(v)=35v^4-84v^5+70v^6-20v^7</annotation></semantics></math>,
+vor null konstant null, nach eins konstant eins. Benutze
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>H</mi><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>h</mi><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>k</mi><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>−</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+G=g(s),\qquad H=g(s-2),\qquad h=g(r-2),\qquad k=g(s-3).
+</annotation></semantics></math></span> Beim ersten Schreiben übernimmt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+eine Kopie des Kernwerts. Die Grössen
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>,</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">d,e</annotation></semantics></math>
+beginnen in Ruhe bei null. Die Kopie
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math>
+wird erst bei der zweiten Geburt beschrieben. Der Anschluss
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+und zwei Pufferpositionen
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><msub><mi>b</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">b_1,b_2</annotation></semantics></math>
+sind
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>y</mi><mo>−</mo><mi>h</mi><mi>d</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>b</mi><mn>1</mn></msub><mo>=</mo><mi>h</mi><mi>y</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+a=(1-h)y-hd,\qquad b_1=hy+(1-h)d,
+</annotation></semantics></math></span>
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>k</mi><mi>ξ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>−</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>b</mi><mn>2</mn></msub><mo>=</mo><mi>L</mi><mi>a</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>e</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+x=(1-L)(a+k\xi)+L(c-e),\qquad b_2=La+(1-L)e .
+</annotation></semantics></math></span> Die Grösse
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+ist die bewegte Zwischenposition. In Variante A gilt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">L=k</annotation></semantics></math>.
+In Variante B wird
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+von einem eigenen Schieber bestimmt.</p>
+<p>Halte
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>r</mi><mo>,</mo><mi>ξ</mi></mrow><annotation encoding="application/x-tex">s,c,r,\xi</annotation></semantics></math>
+und gegebenenfalls den Schieber fest. Die Abbildung von
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(y,d,e)</annotation></semantics></math>
+nach
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><msub><mi>b</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x,b_1,b_2)</annotation></semantics></math>
+hat Determinante
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mi>L</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>≥</mo><mn>1</mn><mi>/</mi><mn>4</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+[(1-h)^2+h^2]\,[(1-L)^2+L^2]\ge 1/4.
+</annotation></semantics></math></span> Beide Darstellungen sind reguläre
+Koordinaten desselben Geräts. Eine Kraft am Anschluss verrichtet die
+virtuelle Arbeit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mspace width="0.167em"></mspace><mi>δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">p\,\delta x</annotation></semantics></math>.
+Alle dabei entstehenden Kräfte auf die beweglichen Teile werden
+mitgerechnet.</p>
+<h2 id="die-ungestörte-übergabe">Die ungestörte Übergabe</h2>
+<p>Mit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>=</mo><msub><mi>η</mi><mn>1</mn></msub><msub><mi>f</mi><mrow><mn>1</mn><mo>,</mo><mn>18</mn></mrow></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">c_1=\eta_1 f_{1,18}/2</annotation></semantics></math>
+gilt nach dem ersten Schreiben
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msub><mi>c</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">y=c_1</annotation></semantics></math>
+und
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>e</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=e=0</annotation></semantics></math>.
+Ungestört ist
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">r=s</annotation></semantics></math>.
+Im Übergang folgen somit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>c</mi><mn>1</mn></msub><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">x=(1-H)c_1=c</annotation></semantics></math>
+und
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>1</mn></msub><mo>=</mo><mi>H</mi><msub><mi>c</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">b_1=Hc_1</annotation></semantics></math>.
+Die exponierte Adresse trägt den richtigen zeitabhängigen Wert. Die
+zusätzliche Kopie ist dafür wesentlich. Für das Kriterium aus #585 gilt
+bei jedem zugelassenen Treffer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝒦</mi><mi>x</mi></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>∇</mi><mi>ℛ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>𝖳</mi></msup><msup><mi>𝖬</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>∇</mi><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathcal K_x=(\nabla\mathcal R)^{\mathsf T}\mathsf M^{-1}\nabla x=0</annotation></semantics></math>.
+Hier bezeichnet
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℛ</mi><annotation encoding="application/x-tex">\mathcal R</annotation></semantics></math>
+die dort gewählte Kombination der Zeitgleichungen. Abschnitt 06 zeigt,
+weshalb der Schutz danach erhalten bleibt.</p>
+<h1 id="die-erweiterte-mechanik">04 · Die erweiterte Mechanik</h1>
+<h2 id="bezug-zur-vorarbeit">Bezug zur Vorarbeit</h2>
+<p>Es gelten die Definitionen aus Register.md in #582 und den
+Abschnitten 02 bis 04 in #585.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(c)</annotation></semantics></math>
+ist die ursprüngliche Kinetik des Kernregisters mit Schalter,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M(c)</annotation></semantics></math>
+die Summe seiner Federenergien und des Vorrats. Mit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>i</mi></msub><annotation encoding="application/x-tex">F_i</annotation></semantics></math>
+als Gewichtsgleichungen,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>i</mi></msub><mo>=</mo><mi>−</mi><msub><mi>∇</mi><mi>t</mi></msub><msub><mi>F</mi><mi>i</mi></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">f_i=-\nabla_tF_i/2</annotation></semantics></math>
+und den Rücklesewerten
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>η</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><annotation encoding="application/x-tex">\widehat\eta_i</annotation></semantics></math>
+gilt
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>∑</mo><msub><mi>w</mi><mi>i</mi></msub><msub><mi>F</mi><mi>i</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><mi>B</mi><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>∑</mo><msub><mi>h</mi><mi>i</mi></msub><msub><mover><mi>η</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><msub><mi>F</mi><mi>i</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>T</mi><mi>K</mi></msub><mo>=</mo><mn>4</mn><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>U</mi><mi>K</mi></msub><mo>=</mo><mi>W</mi><mo>+</mo><mn>4</mn><mi>M</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>3</mn><mi>B</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+W=\tfrac12\sum w_iF_i,\quad B=\tfrac12\sum h_i\widehat\eta_i F_i,\quad
+T_K=4T(c),\quad U_K=W+4M(c)+3B .
+</annotation></semantics></math></span> Die
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>i</mi></msub><annotation encoding="application/x-tex">h_i</annotation></semantics></math>
+sind die Gewichtsprofile des Kerns. Der Hilfszeiger
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+hat darauf keinen Einfluss. Für die letzte Stufe gilt die Änderung in
+Abschnitt 05.</p>
+<h2 id="neue-terme-vor-jeder-variation">Neue Terme vor jeder
+Variation</h2>
+<p>Setze
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">\mu=1/16</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">I=4</annotation></semantics></math>
+und
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mover><mi>y</mi><mo accent="true">̇</mo></mover><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mover><mi>c</mi><mo accent="true">̇</mo></mover><mo>−</mo><mi>G</mi><mi>′</mi><mi>c</mi><mover><mi>s</mi><mo accent="true">̇</mo></mover><mo>,</mo><mspace width="2.0em"></mspace><mi>ω</mi><mo>=</mo><mover><mi>ξ</mi><mo accent="true">̇</mo></mover><mo>−</mo><mi>k</mi><mi>′</mi><mover><mi>C</mi><mo accent="true">̂</mo></mover><mspace width="0.167em"></mspace><mover><mi>s</mi><mo accent="true">̇</mo></mover><mo>,</mo><mspace width="2.0em"></mspace><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>32</mn><mo>max</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>4</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\nu=\dot y-(1-G)\dot c-G&#39;c\dot s,\qquad
+\omega=\dot\xi-k&#39;\widehat C\,\dot s,\qquad
+\Phi(y)=32\max(|y|-1/2,0)^4 .
+</annotation></semantics></math></span> Striche bedeuten die Ableitung nach dem
+jeweiligen Profilargument. Im Term
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>′</mi><mover><mi>C</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">k&#39;\widehat C</annotation></semantics></math>
+wird vor dem zweiten Kontakt kein zweiter Wert abgefragt. Der gesamte
+Term ist bis dahin null. Die enger gesetzte Wand begrenzt die
+Auslenkung.</p>
+<p>Mit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>0</mn></msub><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>2</mn><msup><mi>d</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">V_0=\Phi(y)+2d^2</annotation></semantics></math>
+lautet die Lagrangefunktion
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>−</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">T-U</annotation></semantics></math>
+mit
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><msub><mi>T</mi><mi>K</mi></msub><mo>+</mo><mfrac displaystyle="false"><mi>I</mi><mn>2</mn></mfrac><msup><mover><mi>r</mi><mo accent="true">̇</mo></mover><mn>2</mn></msup><mo>+</mo><mfrac displaystyle="false"><mi>μ</mi><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ν</mi><mn>2</mn></msup><mo>+</mo><msup><mover><mi>d</mi><mo accent="true">̇</mo></mover><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msup><mover><mi>e</mi><mo accent="true">̇</mo></mover><mn>2</mn></msup><mo>+</mo><msup><mi>ω</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><msub><mi>T</mi><mi>z</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">
+T=T_K+\tfrac I2\dot r^2+
+\tfrac\mu2[D(\nu^2+\dot d^2)+\dot e^2+\omega^2]+T_z ,
+</annotation></semantics></math></span>
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><msub><mi>U</mi><mi>K</mi></msub><mo>+</mo><msub><mi>V</mi><mn>0</mn></msub><mi>/</mi><mi>D</mi><mo>+</mo><mn>2</mn><msup><mi>e</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+U=U_K+V_0/D+2e^2 .
+</annotation></semantics></math></span> Für Variante A ist
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>z</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T_z=0</annotation></semantics></math>.
+Variante B hat einen eigenen Schieber
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+mit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>z</mi></msub><mo>=</mo><msup><mover><mi>z</mi><mo accent="true">̇</mo></mover><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">T_z=\dot z^2/2</annotation></semantics></math>
+und
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D=D(z)&gt;0</annotation></semantics></math>.
+Alle Hilfskoordinaten ausser
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+starten bei null mit Geschwindigkeit null. Die Kinetik ist eine positiv
+definite Summe von Quadraten in unabhängigen Geschwindigkeitseingängen.
+Die Eingaben der Geburten kommen erst beim jeweiligen Kontakt hinzu.</p>
+<h1 id="die-zweite-geburt-bleibt-möglich">05 · Die zweite Geburt bleibt
+möglich</h1>
+<p>Die zweite Wahl muss auch dann verarbeitet werden, wenn die Korrektur
+noch läuft. Dazu bekommt das Gerät die zusätzliche Kopie
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math>.
+Der Kontakt beginnt wie bisher bei
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">s=3</annotation></semantics></math>
+und endet bei
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">s=4</annotation></semantics></math>.</p>
+<h2 id="geändertes-profil-gleiche-endwerte">Geändertes Profil, gleiche
+Endwerte</h2>
+<p>Mit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>s</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">v=s-3</annotation></semantics></math>
+und
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">k=g(v)</annotation></semantics></math>
+verwende <strong>nur für diese Geburt</strong>
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><msup><mi>k</mi><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>χ</mi><mn>2</mn></msub><mo>=</mo><mi>σ</mi><mo>+</mo><mi>σ</mi><mi>″</mi><mi>/</mi><mn>256</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>q</mi><mn>2</mn></msub><mo>=</mo><mi>σ</mi><mo>+</mo><mi>σ</mi><mi>″</mi><mi>/</mi><mn>128</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>h</mi><mn>2</mn></msub><mo>=</mo><msub><mi>χ</mi><mn>2</mn></msub><msub><mi>q</mi><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sigma=k^2,\qquad \chi_2=\sigma+\sigma&#39;&#39;/256,\qquad
+q_2=\sigma+\sigma&#39;&#39;/128,\qquad h_2=\chi_2q_2 .
+</annotation></semantics></math></span> Ersetze das bisherige Bewegungsprofil
+in der Sollkurve, Aufhängung, Vorratsenergie und Rücklesung konsistent
+durch
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>.
+Insbesondere stehen in Register.md, Abschnitt 6, jetzt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>ℓ</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>σ</mi></mrow><annotation encoding="application/x-tex">\ell_2(p)/\sigma</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>−</mo><mi>σ</mi><msub><mover><mi>η</mi><mo accent="true">̂</mo></mover><mn>2</mn></msub><msub><mi>f</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">p-\sigma\widehat\eta_2 f_2</annotation></semantics></math>
+und auf der Bahn
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>σ</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>η</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\lambda=(1-\sigma)\eta_1</annotation></semantics></math>.
+Die Schaltfunktion
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>
+und die beiden Lesebereiche bleiben gleich. Bei
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\gamma=0</annotation></semantics></math>
+entfällt die Division.</p>
+<p>Im Innern ist
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>2</mn></msub><mi>′</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q_2&#39;&gt;0</annotation></semantics></math>.
+Eine exakte Zerlegung lautet
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>2</mn></msub><mi>′</mi><mo>=</mo><mfrac displaystyle="false"><mn>35</mn><mn>8</mn></mfrac><msup><mi>v</mi><mn>5</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mn>7</mn></munderover><msub><mi>A</mi><mi>i</mi></msub><msup><mi>v</mi><mi>i</mi></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>7</mn><mo>−</mo><mi>i</mi></mrow></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">
+q_2&#39;=\tfrac{35}{8}v^5(1-v)\sum_{i=0}^7 A_i v^i(1-v)^{7-i},
+</annotation></semantics></math></span> mit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>735</mn><mo>,</mo><mn>588</mn><mo>,</mo><mn>1148</mn><mo>,</mo><mn>339</mn><mo>,</mo><mn>403</mn><mo>,</mo><mn>94</mn><mo>,</mo><mn>18</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=(735,588,1148,339,403,94,18,3)</annotation></semantics></math>.
+Es folgt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>χ</mi><mn>2</mn></msub><mi>′</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>σ</mi><mi>′</mi><mo>+</mo><msub><mi>q</mi><mn>2</mn></msub><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\chi_2&#39;=(\sigma&#39;+q_2&#39;)/2&gt;0</annotation></semantics></math>.
+Die ersten drei Ableitungen von
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>
+verschwinden an den Enden. Aus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mi>″</mi><mi>/</mi><mn>64</mn><mo>=</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>χ</mi><mn>2</mn></msub><mo>−</mo><mi>σ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sigma&#39;&#39;/64=4(\chi_2-\sigma)</annotation></semantics></math>
+und
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mo>*</mo></msub><mi>′</mi><mo>=</mo><msup><mi>R</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msub><mi>q</mi><mn>2</mn></msub><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>χ</mi><mn>2</mn></msub><mi>′</mi></mrow><annotation encoding="application/x-tex">E_*&#39;=R^2(2q_2-1)\chi_2&#39;</annotation></semantics></math>
+für
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>11</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">R=11/5</annotation></semantics></math>
+folgen die Kerngleichung und die nichtnegative Vorratsenergie wie in
+#582.</p>
+<h2 id="lokale-zweite-kopie">Lokale zweite Kopie</h2>
+<p>Nach Kontakt sei
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>C</mi><mo accent="true">̂</mo></mover><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mover><mi>η</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><msub><mi>f</mi><mrow><mn>1</mn><mo>,</mo><mn>18</mn></mrow></msub><mo>+</mo><msub><mover><mi>η</mi><mo accent="true">̂</mo></mover><mn>2</mn></msub><msub><mi>f</mi><mrow><mn>2</mn><mo>,</mo><mn>18</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\widehat C=(\widehat\eta_1 f_{1,18}+\widehat\eta_2 f_{2,18})/2</annotation></semantics></math>.
+Auf der Sollbahn ist dies der konstante Wert
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>.
+Wenn ab dem Kontakt keine weitere Kraft wirkt, bleibt der Impuls
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mi>ω</mi></mrow><annotation encoding="application/x-tex">\mu\omega</annotation></semantics></math>
+null. Integration gibt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo>=</mo><mi>k</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">\xi=kC</annotation></semantics></math>.
+Damit ist
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>ξ</mi><mo>=</mo><mi>σ</mi><mi>C</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">k\xi=\sigma C=c</annotation></semantics></math>.
+Für
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">e=0</annotation></semantics></math>
+folgt nach Kontakt exakt
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mi>c</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>a</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+x-c=(1-L)a .
+</annotation></semantics></math></span> Die zweite Last wird zur vorgesehenen
+Zeit vom Kern übernommen, selbst wenn der exponierte Anschluss noch eine
+Abweichung zeigt.</p>
+<h1 id="weshalb-die-alten-felder-geschützt-sind">06 · Weshalb die alten
+Felder geschützt sind</h1>
+<h2 id="vor-dem-treffer">Vor dem Treffer</h2>
+<p>Für
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>s</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le s\le1</annotation></semantics></math>
+setze
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mi>G</mi><msub><mi>c</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">c=Gc_1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">y=c</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>e</mi><mo>=</mo><mi>ξ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=e=\xi=0</annotation></semantics></math>
+und
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>s</mi><mo>=</mo><mi>τ</mi></mrow><annotation encoding="application/x-tex">r=s=\tau</annotation></semantics></math>.
+Damit verschwindet
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mi>G</mi><mover><mi>c</mi><mo accent="true">̇</mo></mover><mo>−</mo><mi>G</mi><mi>′</mi><mi>c</mi><mover><mi>s</mi><mo accent="true">̇</mo></mover></mrow><annotation encoding="application/x-tex">\nu=G\dot c-G&#39;c\dot s</annotation></semantics></math>.
+Die Wand ist inaktiv,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\omega=0</annotation></semantics></math>.
+Alle Beiträge dieser Quadrate zu den ersten Variationen und die
+Zeitableitungen ihrer Impulse sind null. In Variante B ruht der Schieber
+zunächst bei
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z=0</annotation></semantics></math>.</p>
+<h2 id="am-anschluss">Am Anschluss</h2>
+<p>Ab
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s=1</annotation></semantics></math>
+gilt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mover><mi>y</mi><mo accent="true">̇</mo></mover></mrow><annotation encoding="application/x-tex">\nu=\dot y</annotation></semantics></math>.
+Bei jeder für A zugelassenen Kraft sowie unmittelbar vor dem einzigen
+Treffer in B gilt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>k</mi><mi>′</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k=k&#39;=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">L=0</annotation></semantics></math>
+und
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>L</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\delta L=0</annotation></semantics></math>.
+Somit
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>δ</mi><mi>y</mi><mo>−</mo><mi>h</mi><mi>δ</mi><mi>d</mi><mo>−</mo><mi>h</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>+</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>δ</mi><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\delta x=(1-h)\delta y-h\delta d-h&#39;(y+d)\delta r .
+</annotation></semantics></math></span> Während der Übergabe kann der Zeiger
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+einen Anteil der Kraft übernehmen. Es fehlt jeder Anteil auf
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>e</mi><mo>,</mo><mi>ξ</mi></mrow><annotation encoding="application/x-tex">s,c,e,\xi</annotation></semantics></math>
+und die übrigen Registerachsen. Die ungestörte Reserve
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+bleibt wegen
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mover><mi>e</mi><mo accent="true">̈</mo></mover><mo>+</mo><mn>4</mn><mi>e</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mu\ddot e+4e=0</annotation></semantics></math>
+in Ruhe. Die Bewegungen von
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">y,d,r</annotation></semantics></math>
+und gegebenenfalls
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+sind ab dem Halt unabhängig vom Kern. Eine spätere Änderung von
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+erzeugt ohne äussere Kraft keine weitere Arbeit an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.</p>
+<h2 id="feldvariation-und-fortsetzung">Feldvariation und
+Fortsetzung</h2>
+<p>Wegen
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mi>ω</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mu\omega=0</annotation></semantics></math>
+und
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>μ</mi><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>d</mi><mi>τ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d(\mu\omega)/d\tau=0</annotation></semantics></math>
+verschwinden auch die über
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>C</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat C</annotation></semantics></math>
+laufenden Zusatzterme, einschliesslich der Schalterreaktion. Die übrigen
+neuen Terme enthalten keine Feldzeiten. Variiere zuerst die Gewichte. Es
+gilt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><msub><mi>w</mi><mi>i</mi></msub></msub><mi>U</mi><mo>=</mo><msub><mi>F</mi><mi>i</mi></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\partial_{w_i}U=F_i/2</annotation></semantics></math>.
+Erst danach setze
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">F_i=0</annotation></semantics></math>.</p>
+<p>Die Orthogonalität der Registerrichtungen aus #582 liefert auf der
+Kernbahn
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mi>t</mi></msub><mi>M</mi><mo>=</mo><mi>−</mi><msub><mi>δ</mi><mi>t</mi></msub><mi>B</mi></mrow><annotation encoding="application/x-tex">\delta_t M=-\delta_t B</annotation></semantics></math>
+auch für das neue Profil. Deshalb
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mi>t</mi></msub><mi>U</mi><mo>=</mo><msub><mi>δ</mi><mi>t</mi></msub><mi>W</mi><mo>−</mo><msub><mi>δ</mi><mi>t</mi></msub><mi>B</mi><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mi>i</mi></msub><mo>−</mo><msub><mi>h</mi><mi>i</mi></msub><msub><mover><mi>η</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msub><mi>δ</mi><mi>t</mi></msub><msub><mi>F</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\delta_t U=\delta_t W-\delta_t B
+=\tfrac12\sum_i(w_i-h_i\widehat\eta_i)\,\delta_t F_i=0 .
+</annotation></semantics></math></span> Für
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><msub><mi>h</mi><mi>i</mi></msub><msub><mover><mi>η</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">w_i=h_i\widehat\eta_i</annotation></semantics></math>
+gilt dies für jede einzelne Zeitzeile. Die alte Schaltergleichung ergibt
+weiter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>s</mi><mo accent="true">̈</mo></mover><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\ddot s=0</annotation></semantics></math>.
+Gleiche Geburtsdaten führen damit auf dieselbe konstruierte Kernbahn.
+Die Hilfsgrössen dürfen den Trefferzeitpunkt speichern. Die
+Kernvariablen brauchen ihn nie.</p>
+<h1 id="a-feste-rückkehr-trotz-mehrerer-stösse">07 · A · Feste Rückkehr
+trotz mehrerer Stösse</h1>
+<p>Wähle
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>k</mi><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>−</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L=k=g(s-3)</annotation></semantics></math>
+und
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D=1</annotation></semantics></math>.
+Erlaube stückweise stetige Kräfte
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+und endlich viele Einzelimpulse
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>j</mi></msub><annotation encoding="application/x-tex">P_j</annotation></semantics></math>
+an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+alle innerhalb des geschlossenen Intervalls
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>s</mi><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1\le s\le3</annotation></semantics></math>.
+Einschliesslich beider Randzeitpunkte gelte
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mo>∫</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>p</mi><mo stretchy="true" form="postfix">|</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>τ</mi><mo>+</mo><munder><mo>∑</mo><mi>j</mi></munder><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>P</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>1</mn><mi>/</mi><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+J=\int |p|\,d\tau+\sum_j|P_j|\le1/2 .
+</annotation></semantics></math></span> Der Schalter kennt weder Zahl, Stärke,
+Vorzeichen noch Zeitpunkt der Treffer. Die Konstruktion setzt voraus,
+dass ab dem Ende des angegebenen Fensters keine weitere Störung
+eintrifft.</p>
+<h2 id="belastung-des-zweiten-zeigers">Belastung des zweiten
+Zeigers</h2>
+<p>Zwischen den Einzelstössen lauten die Gleichungen
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mover><mi>y</mi><mo accent="true">̈</mo></mover><mo>+</mo><mi>Φ</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>μ</mi><mover><mi>d</mi><mo accent="true">̈</mo></mover><mo>+</mo><mn>4</mn><mi>d</mi><mo>=</mo><mi>−</mi><mi>h</mi><mi>p</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>I</mi><mover><mi>r</mi><mo accent="true">̈</mo></mover><mo>=</mo><mi>−</mi><mi>h</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>+</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mu\ddot y+\Phi&#39;(y)=(1-h)p,\qquad
+\mu\ddot d+4d=-hp,\qquad I\ddot r=-h&#39;(y+d)p .
+</annotation></semantics></math></span> Für einen Impuls werden die rechten
+Koeffizienten mit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>j</mi></msub><annotation encoding="application/x-tex">P_j</annotation></semantics></math>
+multipliziert und als Impulssprünge verwendet. Für
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mover><mi>y</mi><mo accent="true">̇</mo></mover><mn>2</mn></msup><mo>+</mo><msup><mover><mi>d</mi><mo accent="true">̇</mo></mover><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>+</mo><msub><mi>V</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">E=\mu(\dot y^2+\dot d^2)/2+V_0</annotation></semantics></math>
+gilt
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>E</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mover><mi>y</mi><mo accent="true">̇</mo></mover><mo>−</mo><mi>h</mi><mover><mi>d</mi><mo accent="true">̇</mo></mover><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msqrt><mi>E</mi></msqrt><mo>≤</mo><msqrt><mn>8</mn></msqrt><mspace width="0.167em"></mspace><mi>J</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\dot E=p[(1-h)\dot y-h\dot d],\qquad
+\sqrt E\le\sqrt8\,J .
+</annotation></semantics></math></span> Die Energieschranke folgt mit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(1-h)^2+h^2\le1</annotation></semantics></math>
+und Integration der Ableitung von
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mi>E</mi><mo>+</mo><mi>ϵ</mi></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{E+\epsilon}</annotation></semantics></math>
+im Grenzwert
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>↓</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\epsilon\downarrow0</annotation></semantics></math>.
+Bei einem Stoss steigt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>E</mi></msqrt><annotation encoding="application/x-tex">\sqrt E</annotation></semantics></math>
+um höchstens
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>8</mn></msqrt><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>P</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">\sqrt8\,|P_j|</annotation></semantics></math>
+nach der Dreiecksungleichung für den Vektor aus skalierter
+Geschwindigkeit und
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><msub><mi>V</mi><mn>0</mn></msub></msqrt><annotation encoding="application/x-tex">\sqrt{V_0}</annotation></semantics></math>.</p>
+<p>Daher bleiben
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">E\le2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|y|\le1</annotation></semantics></math>
+und
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>d</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|d|\le1</annotation></semantics></math>.
+Mit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>h</mi><mi>′</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>35</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">|h&#39;|\le35/16</annotation></semantics></math>
+gilt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mover><mi>r</mi><mo accent="true">̇</mo></mover><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>35</mn><mi>/</mi><mn>64</mn></mrow><annotation encoding="application/x-tex">|\dot r-1|\le35/64</annotation></semantics></math>.
+Die eigene Uhr kann auf
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>29</mn><mi>/</mi><mn>64</mn></mrow><annotation encoding="application/x-tex">29/64</annotation></semantics></math>
+ihrer Anfangsgeschwindigkeit absinken. Eine fremde Taktquelle wird hier
+nicht gebraucht.</p>
+<h2 id="abschluss-bei-stellung-4">Abschluss bei Stellung 4</h2>
+<p>Bei
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">s=4</annotation></semantics></math>
+gelten
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>′</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">L&#39;=0</annotation></semantics></math>
+und
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mover><mi>e</mi><mo accent="true">̇</mo></mover><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">e=\dot e=0</annotation></semantics></math>.
+Deshalb stimmen Anschluss und Kern in Lage und Geschwindigkeit überein.
+Dies bleibt ohne weitere Kraft dauerhaft so. Die Störung ist in die
+Hilfsbewegung übertragen, die zweite Geburt ist abgeschlossen.</p>
+<h1 id="b-die-störung-löst-die-rückkehr-aus">08 · B · Die Störung löst
+die Rückkehr aus</h1>
+<p>Für einen einzelnen idealen Impuls
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>P</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">0&lt;|P|\le1/2</annotation></semantics></math>
+zu unbekannter Zeit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><msub><mi>s</mi><mn>0</mn></msub><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1\le s_0\le3</annotation></semantics></math>
+kann auf die vorgeplante Rückschaltung verzichtet werden. Setze
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L=g(z)</annotation></semantics></math>
+und gib dem zusätzlichen Schieber die Masse eins. Seine Kopplung sei
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mi>z</mi><mo>−</mo><msubsup><mo>∫</mo><mn>0</mn><mrow><mi>z</mi><mo>−</mo><mn>1</mn></mrow></msubsup><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>v</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>z</mi><mo>&gt;</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D(z)=1+z-\int_0^{z-1}g(v)\,dv,\qquad z&gt;-1/2 .
+</annotation></semantics></math></span> Auf
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>z</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le z\le1</annotation></semantics></math>
+gilt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>1</mn><mo>+</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">D=1+z</annotation></semantics></math>.
+Ab
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">z=2</annotation></semantics></math>
+ist
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>5</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">D=5/2</annotation></semantics></math>.
+Das Gesetz ist auch links des Startpunkts definiert. Es gibt keinen
+Anschlag bei null.</p>
+<h2
+id="jede-zulässige-trefferposition-setzt-den-schieber-in-bewegung">Jede
+zulässige Trefferposition setzt den Schieber in Bewegung</h2>
+<p>Vor dem einzigen Treffer gilt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msub><mi>c</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">y=c_1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=z=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">r=s</annotation></semantics></math>
+und
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mn>0</mn></msub><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h=g(s_0-2)</annotation></semantics></math>.
+Die Impulse springen um
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>Δ</mi><msub><mi>p</mi><mi>y</mi></msub><mo>,</mo><mi>Δ</mi><msub><mi>p</mi><mi>d</mi></msub><mo>,</mo><mi>Δ</mi><msub><mi>p</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>h</mi><mo>,</mo><mi>−</mi><mi>h</mi><mo>,</mo><mi>−</mi><mi>h</mi><mi>′</mi><msub><mi>c</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(\Delta p_y,\Delta p_d,\Delta p_r)=P(1-h,-h,-h&#39;c_1).
+</annotation></semantics></math></span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>z</mi></msub><annotation encoding="application/x-tex">p_z</annotation></semantics></math>
+bleibt zunächst null. Danach ist der Ausdruck
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><msubsup><mi>p</mi><mi>y</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>p</mi><mi>d</mi><mn>2</mn></msubsup></mrow><mrow><mn>2</mn><mi>μ</mi></mrow></mfrac><mo>+</mo><msub><mi>V</mi><mn>0</mn></msub><mo>=</mo><mn>8</mn><msup><mi>P</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>4</mn><msup><mi>P</mi><mn>2</mn></msup><mo>,</mo><mn>8</mn><msup><mi>P</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">
+H_0=\frac{p_y^2+p_d^2}{2\mu}+V_0
+=8P^2[(1-h)^2+h^2]\in[4P^2,8P^2]
+</annotation></semantics></math></span> konstant, denn die zugehörige
+Hamiltonfunktion lautet
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>p</mi><mi>z</mi><mn>2</mn></msubsup><mi>/</mi><mn>2</mn><mo>+</mo><msub><mi>H</mi><mn>0</mn></msub><mi>/</mi><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_z^2/2+H_0/D(z)</annotation></semantics></math>.
+Sie enthält die Variablen von
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>,</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">y,d</annotation></semantics></math>
+allein über
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mn>0</mn></msub><annotation encoding="application/x-tex">H_0</annotation></semantics></math>.
+Für die Bewegung folgt
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>z</mi><mo accent="true">̈</mo></mover><mo>=</mo><msub><mi>H</mi><mn>0</mn></msub><mi>D</mi><mi>′</mi><mi>/</mi><msup><mi>D</mi><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><msup><mover><mi>z</mi><mo accent="true">̇</mo></mover><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo>=</mo><msub><mi>H</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\ddot z=H_0D&#39;/D^2,\qquad
+\dot z^2/2=H_0(1-1/D).
+</annotation></semantics></math></span> Damit steigt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+bei jedem solchen Treffer an. Bei
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">z=1</annotation></semantics></math>
+wird
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>c</mi><mo>−</mo><mi>e</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">x=c-e=c</annotation></semantics></math>
+mit gleicher Geschwindigkeit. Die Umschaltung bleibt abgeschlossen, auch
+wenn die zweite Geburt erst später erfolgt.</p>
+<h2 id="kein-treffer-und-kein-rücksetzen">Kein Treffer und kein
+Rücksetzen</h2>
+<p>Ohne Stoss bleibt der Schieber bei null. Die beiden Kopien geben
+trotzdem die richtige Sollbahn wieder. Nach einer Auslösung trägt der
+Schieber ab
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">z=2</annotation></semantics></math>
+die Energie
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msub><mi>H</mi><mn>0</mn></msub><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">3H_0/5</annotation></semantics></math>
+und läuft frei weiter. Der Rest
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>H</mi><mn>0</mn></msub><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">2H_0/5</annotation></semantics></math>
+bleibt in den beiden anderen Bewegungen. Die Trägheit ist begrenzt, der
+Schieberweg unbeschränkt. Eine Wiederverwendung dieses Geräts wurde
+nicht gezeigt.</p>
+<h1 id="wartezeit-und-energiebilanz">09 · Wartezeit und
+Energiebilanz</h1>
+<h2 id="der-preis-der-selbstauslösung">Der Preis der
+Selbstauslösung</h2>
+<p>In Variante B erhält man die Zeit vom Treffer bis zur abgeschlossenen
+Umschaltung durch Integration bis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">z=1</annotation></semantics></math>,
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>τ</mi><mi>B</mi></msub><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msqrt><mfrac><mrow><mn>1</mn><mo>+</mo><mi>z</mi></mrow><mrow><mn>2</mn><msub><mi>H</mi><mn>0</mn></msub><mi>z</mi></mrow></mfrac></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>z</mi><mo>=</mo><mfrac><mrow><msqrt><mn>2</mn></msqrt><mo>+</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msqrt><mn>2</mn></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msqrt><mrow><mn>2</mn><msub><mi>H</mi><mn>0</mn></msub></mrow></msqrt></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Delta\tau_B=\int_0^1\sqrt{\frac{1+z}{2H_0 z}}\,dz
+=\frac{\sqrt2+\log(1+\sqrt2)}{\sqrt{2H_0}} .
+</annotation></semantics></math></span> Die Dauer wächst wie
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>P</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">1/|P|</annotation></semantics></math>.
+Ein kleinerer Stoss bewegt den Schieber langsamer. Das ist eine
+Eigenschaft dieser Konstruktion. Über andere Regler folgt daraus keine
+allgemeine untere Schranke.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Betrag des Impulses</th>
+<th style="text-align: right;">Am Beginn oder Ende der Übergabe</th>
+<th style="text-align: right;">In der Mitte</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>128</mn></mrow><annotation encoding="application/x-tex">1/128</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>73</mn><mo>,</mo><mn>459</mn></mrow><annotation encoding="application/x-tex">73{,}459</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>103</mn><mo>,</mo><mn>886</mn></mrow><annotation encoding="application/x-tex">103{,}886</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">1/16</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>,</mo><mn>182</mn></mrow><annotation encoding="application/x-tex">9{,}182</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>,</mo><mn>986</mn></mrow><annotation encoding="application/x-tex">12{,}986</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>148</mn></mrow><annotation encoding="application/x-tex">1{,}148</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>623</mn></mrow><annotation encoding="application/x-tex">1{,}623</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>Alle Zeiten sind dimensionslos und gerundet. Bei
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P=0</annotation></semantics></math>
+besteht von Anfang an Gleichlauf. Es gibt dann keinen Umschaltvorgang.
+Variante A beendet die Umschaltung bei
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">s=4</annotation></semantics></math>,
+also eine bis drei Zeiteinheiten nach einem Treffer im zulässigen
+Fenster.</p>
+<h2 id="woher-die-energie-kommt">Woher die Energie kommt</h2>
+<p>Die Grundenergie beider Varianten beträgt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>292</mn><mi>/</mi><mn>25</mn><mo>+</mo><mi>I</mi><mi>/</mi><mn>2</mn><mo>=</mo><mn>342</mn><mi>/</mi><mn>25</mn><mo>=</mo><mn>13</mn><mo>,</mo><mn>68</mn></mrow><annotation encoding="application/x-tex">292/25+I/2=342/25=13{,}68</annotation></semantics></math>.
+Gegenüber #585 kommen zwei Einheiten für den frei laufenden Zeiger
+hinzu. Der Schieber in B startet ohne kinetische Energie. Bei einem
+Einzelstoss von der ungestörten Bahn aus ist die gesamte Arbeit
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒲</mi><mo>=</mo><mi>−</mi><mi>P</mi><mi>h</mi><mi>′</mi><msub><mi>c</mi><mn>1</mn></msub><mo>+</mo><mfrac><mrow><msup><mi>P</mi><mn>2</mn></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mi>′</mi><msub><mi>c</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>I</mi></mrow></mfrac><mo>+</mo><msub><mi>H</mi><mn>0</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathcal W=-P h&#39;c_1+\frac{P^2(h&#39;c_1)^2}{2I}+H_0 .
+</annotation></semantics></math></span> Die ersten beiden Terme sind die
+Änderung der Energie des Zeigers. Der lineare Term kann die Gesamtarbeit
+negativ machen, wenn die Quelle die bewegte Adresse abbremst.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mn>0</mn></msub><annotation encoding="application/x-tex">H_0</annotation></semantics></math>
+bleibt für jeden echten Einzelstoss positiv.</p>
+<p>Bei einer Kraftfolge in A ist die Änderung der mechanischen Energie
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>+</mo><mi>I</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mover><mi>r</mi><mo accent="true">̇</mo></mover><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">E+I(\dot r^2-1)/2</annotation></semantics></math>.
+Zwischen Impulsen beträgt die Leistung
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mover><mi>x</mi><mo accent="true">̇</mo></mover></mrow><annotation encoding="application/x-tex">p\dot x</annotation></semantics></math>.
+Es gibt keinen zusätzlichen äusseren Reglerantrieb. Die Erzeugung der
+kausalen Ordnung selbst wird wie in der Vorarbeit energetisch nicht
+bewertet.</p>
+<h1 id="prüfung-der-zusätzlichen-mechanik">10 · Prüfung der zusätzlichen
+Mechanik</h1>
+<p>Gegenüber #585 hat Variante A drei weitere skalare Freiheitsgrade
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>,</mo><mi>e</mi><mo>,</mo><mi>ξ</mi></mrow><annotation encoding="application/x-tex">r,e,\xi</annotation></semantics></math>.
+Bei B kommt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+hinzu. Als verschärfte Kontrolle vergleichen wir die Energie mit der
+ursprünglichen Mechanik
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>W</mi><mo>+</mo><mi>M</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(x),W+M(x)</annotation></semantics></math>
+aus #582 bei <strong>gleichem</strong> Halt und geändertem letzten
+Profil.</p>
+<h2 id="zusatzkinetik">Zusatzkinetik</h2>
+<p>Es genügt, den Abzug
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mn>0</mn></msub><msup><mover><mi>x</mi><mo accent="true">̇</mo></mover><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">m_0\dot x^2</annotation></semantics></math>
+mit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>64</mn></mrow><annotation encoding="application/x-tex">m_0=1/64</annotation></semantics></math>
+in der doppelten kinetischen Differenz zu kontrollieren. Für
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s\ge1</annotation></semantics></math>
+sind
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>c</mi><mo accent="true">̇</mo></mover><mo>,</mo><mover><mi>y</mi><mo accent="true">̇</mo></mover><mo>,</mo><mover><mi>d</mi><mo accent="true">̇</mo></mover><mo>,</mo><mover><mi>e</mi><mo accent="true">̇</mo></mover><mo>,</mo><mi>ω</mi><mo>,</mo><mover><mi>s</mi><mo accent="true">̇</mo></mover><mo>,</mo><mover><mi>r</mi><mo accent="true">̇</mo></mover></mrow><annotation encoding="application/x-tex">\dot c,\dot y,\dot d,\dot e,\omega,\dot s,\dot r</annotation></semantics></math>
+und in B
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>z</mi><mo accent="true">̇</mo></mover><annotation encoding="application/x-tex">\dot z</annotation></semantics></math>
+unabhängige Geschwindigkeitseingänge. Schreibe
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mo>*</mo></msub><mo>=</mo><mi>c</mi><mo>−</mo><mi>e</mi><mo>−</mo><mi>a</mi><mo>−</mo><mi>k</mi><mi>ξ</mi></mrow><annotation encoding="application/x-tex">B_*=c-e-a-k\xi</annotation></semantics></math>.
+Auf der Bahn gelten
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>B</mi><mo>*</mo></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>401</mn><mi>/</mi><mn>400</mn></mrow><annotation encoding="application/x-tex">|B_*|\le401/400</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>C</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>11</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">|C|\le11/10</annotation></semantics></math>.
+Die erste Schranke benutzt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>a</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|a|\le1</annotation></semantics></math>
+sowie
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mi>k</mi><mi>ξ</mi></mrow><annotation encoding="application/x-tex">c=k\xi</annotation></semantics></math>
+ab der zweiten Geburt.</p>
+<p>In
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">̇</mo></mover><annotation encoding="application/x-tex">\dot x</annotation></semantics></math>
+stehen vor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>c</mi><mo accent="true">̇</mo></mover><mo>,</mo><mover><mi>y</mi><mo accent="true">̇</mo></mover><mo>,</mo><mover><mi>d</mi><mo accent="true">̇</mo></mover><mo>,</mo><mover><mi>e</mi><mo accent="true">̇</mo></mover><mo>,</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">\dot c,\dot y,\dot d,\dot e,\omega</annotation></semantics></math>
+die Koeffizienten
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>h</mi><mo>,</mo><mi>−</mi><mi>L</mi><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">L,(1-L)(1-h),-(1-L)h,-L,(1-L)k</annotation></semantics></math>.
+Die Summe der Quadrate ist höchstens zwei. Die Koeffizienten der übrigen
+Geschwindigkeiten sind
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mi>r</mi></msub><mo>=</mo><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>h</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>+</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>ρ</mi><mi>s</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ξ</mi><mo>+</mo><mi>k</mi><mover><mi>C</mi><mo accent="true">̂</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>L</mi><mi>s</mi></msub><msub><mi>B</mi><mo>*</mo></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>ρ</mi><mi>z</mi></msub><mo>=</mo><msub><mi>L</mi><mi>z</mi></msub><msub><mi>B</mi><mo>*</mo></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\rho_r=-(1-L)h&#39;(y+d),\quad
+\rho_s=(1-L)k&#39;(\xi+k\widehat C)+L_s B_*,\quad
+\rho_z=L_z B_* .
+</annotation></semantics></math></span> Für A ist
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>B</mi><mo>*</mo></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|B_*|\le1</annotation></semantics></math>
+während
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>s</mi></msub><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">L_s\ne0</annotation></semantics></math>.
+Für B ist
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>s</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">L_s=0</annotation></semantics></math>.
+Somit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>ρ</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">|\rho_s|\le7</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>ρ</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>35</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">|\rho_r|\le35/8</annotation></semantics></math>
+und
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>ρ</mi><mi>z</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>35</mn><mi>/</mi><mn>16</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>401</mn><mi>/</mi><mn>400</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">|\rho_z|\le (35/16)(401/400)</annotation></semantics></math>.
+Die gewichtete Cauchy-Ungleichung liefert als hinreichende obere Grenze
+<span class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>35</mn><mi>/</mi><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mn>256</mn></mfrac><mo>+</mo><mfrac><mn>49</mn><mn>192</mn></mfrac><mo>+</mo><mfrac><msup><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>35</mn><mi>/</mi><mn>16</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>401</mn><mi>/</mi><mn>400</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mn>2</mn></msup><mn>64</mn></mfrac><mo>&lt;</mo><mn>0</mn><mo>,</mo><mn>906</mn><mo>&lt;</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\tfrac12+\frac{(35/8)^2}{256}+\frac{49}{192}
++\frac{[(35/16)(401/400)]^2}{64}&lt;0{,}906&lt;1.
+</annotation></semantics></math></span> Hier stehen vor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mover><mi>s</mi><mo accent="true">̇</mo></mover><mn>2</mn></msup><mo>,</mo><msup><mover><mi>r</mi><mo accent="true">̇</mo></mover><mn>2</mn></msup><mo>,</mo><msup><mover><mi>z</mi><mo accent="true">̇</mo></mover><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\dot s^2,\dot r^2,\dot z^2</annotation></semantics></math>
+die Reserven
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3,4,1</annotation></semantics></math>
+und vor den fünf ersten Quadraten mindestens
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msub><mi>m</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">4m_0</annotation></semantics></math>.
+Vor dem Halt gilt die einfachere Rechnung aus #585 mit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x=y</annotation></semantics></math>.
+Damit ist die kinetische Ergänzung auf den geprüften Bahnen positiv
+definit.</p>
+<h2 id="potential">Potential</h2>
+<p>Mit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mi>x</mi><mo>−</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">j=x-c</annotation></semantics></math>
+und
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><msub><mi>X</mi><mrow><mi>F</mi><mo>,</mo><mn>18</mn></mrow></msub></mrow><annotation encoding="application/x-tex">X=X_{F,18}</annotation></semantics></math>
+gilt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>U</mi><mo>≥</mo><mn>3</mn><mi>M</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>2</mn><mi>j</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>−</mo><mn>2</mn><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>2</mn><msup><mi>j</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\Delta U\ge3M(c)+2j(X-2c)-2j^2</annotation></semantics></math>.
+Aus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>g</mi><mi>″</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">|g&#39;&#39;|\le8</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>σ</mi><mi>″</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><mn>26</mn></mrow><annotation encoding="application/x-tex">|\sigma&#39;&#39;|&lt;26</annotation></semantics></math>
+und
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>σ</mi><mi>′</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>35</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">|\sigma&#39;|\le35/8</annotation></semantics></math>
+folgt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>X</mi><mo>−</mo><mn>2</mn><mi>c</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>26</mn><mi>R</mi><mi>/</mi><mn>256</mn></mrow><annotation encoding="application/x-tex">|X-2c|\le26R/256</annotation></semantics></math>
+und
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>R</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>35</mn><mi>/</mi><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>/</mi><mn>128</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">M(c)\ge(R^2/2)[1-(35/8)^2/128]</annotation></semantics></math>.
+Somit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>U</mi><mo>&gt;</mo><mn>3</mn><mo>,</mo><mn>71</mn></mrow><annotation encoding="application/x-tex">\Delta U&gt;3{,}71</annotation></semantics></math>
+bei
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>j</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>401</mn><mi>/</mi><mn>400</mn></mrow><annotation encoding="application/x-tex">|j|\le401/400</annotation></semantics></math>.
+Die Aussage betrifft das Energieniveau. Eine überall positive
+Zusatzsteifigkeit folgt daraus nicht.</p>
+<h1 id="gegenproben-und-reproduktion">11 · Gegenproben und
+Reproduktion</h1>
+<h2 id="zwei-treffer-die-den-unterschied-zeigen">Zwei Treffer, die den
+Unterschied zeigen</h2>
+<p><strong>Treffer genau bei 3.</strong> Bei
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>128</mn></mrow><annotation encoding="application/x-tex">P=1/128</annotation></semantics></math>
+gilt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mi>′</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h&#39;=0</annotation></semantics></math>.
+Die Geschwindigkeit von
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+springt um
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mi>P</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">16P=1/8</annotation></semantics></math>,
+die des Kerns bleibt unverändert. Die zusätzliche Zeitreaktion bleibt
+null. In A gilt für
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>v</mi><mo>=</mo><mi>s</mi><mo>−</mo><mn>3</mn><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le v=s-3\le1</annotation></semantics></math>
+sogar
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mi>c</mi><mo>=</mo><mn>2</mn><mi>P</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>−</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x-c=2P[1-g(v)]\sin(8v)</annotation></semantics></math>.
+Das folgt aus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>d</mi><mo accent="true">̈</mo></mover><mo>+</mo><mn>64</mn><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\ddot d+64d=0</annotation></semantics></math>
+und
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>d</mi><mo accent="true">̇</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>+</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>16</mn><mi>P</mi></mrow><annotation encoding="application/x-tex">\dot d(3+)=-16P</annotation></semantics></math>.
+Erst mit dem abgeschlossenen Umschalten ist die Rückkehr dauerhaft
+garantiert.</p>
+<p><strong>Zusätzlicher Treffer bei
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">L=1/2</annotation></semantics></math>.</strong>
+Die virtuelle Arbeit enthält jetzt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>L</mi><mspace width="0.167em"></mspace><mi>δ</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">P L\,\delta c</annotation></semantics></math>.
+Die Kerngeschwindigkeit springt auf der freien mechanischen
+Vergleichsbahn um
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mi>L</mi><mi>P</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">16LP=1/16</annotation></semantics></math>
+für den gleichen Impuls. Der Kern erfährt die Störung. Das widerlegt
+eine Ausweitung des Schutzes auf beliebige Folgetreffer bei direkter
+Rückkopplung. Die Rechnung behauptet keine neue Lösung mit unveränderten
+Feldzeiten.</p>
+<h2 id="was-überprüft-wurde">Was überprüft wurde</h2>
+<p>Das <a
+href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/585">Ausgangspaket
+#585</a> liegt unverändert bei. Darin befindet sich #582 mit
+Register.md. Der neue Prüfer startet im entpackten Ordner mit «python3
+-IBS verify.py».</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Prüfung</th>
+<th style="text-align: left;">Umfang</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Zweite Geburt</td>
+<td style="text-align: left;">57 rationale Profilstellen, 171
+Transformationsproben</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Äussere Koordinaten</td>
+<td style="text-align: left;">510 Variationszeilen an 60 Zuständen</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Impulsbilanz</td>
+<td style="text-align: left;">68 Sprünge mit beiden Vorzeichen</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Zeit bis zum Umschalten</td>
+<td style="text-align: left;">15 rationale Einschliessungen</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Negativkontrollen</td>
+<td style="text-align: left;">Weglassen der äusseren Kraft oder des
+Zeigerimpulses wird erkannt</td>
+</tr>
+</tbody>
+</table>
+<p>Die 832 übernommenen Kombinationen beruhen auf 52 Zustandsboxen, vier
+Anschlüssen und vier Lastpaaren. Die neuen Kontrollen nutzen rationale
+Testzustände. Den kontinuierlichen Nachweis liefern die Gleichungen
+unter den Modellannahmen. Eine externe Replikation und eine vollständige
+Lean-Prüfung stehen aus.</p>
+<p><strong>Nächste Frage.</strong> Kann der belastete Puffer seine
+Energie und die gespeicherte Information an einen benannten weiteren
+Freiheitsgrad übergeben, sodass die Adresse für einen neuen Stoss bereit
+ist? Eine geschlossene Energiebilanz und eine endliche Betriebsreserve
+sind dafür entscheidend.</p>
+<footer>X6-SCALE · Speicheradresse 18 · 19. Dezember 2026 · Fassung 1.0 · Interne Modellprüfung</footer></main><script>
+const elem=id=>document.getElementById(id);
+const show=(n,d=3)=>n.toFixed(d).replace('.',',');
+function calc(s,n){
+ const p=2**(-n), v=Math.max(s-2,0);
+ const h=v**4*(35+v*(-84+v*(70-20*v)));
+ const H=8*p*p*((1-h)**2+h*h);
+ const delay=(Math.SQRT2+Math.asinh(1))/Math.sqrt(2*H);
+ return [4-s,delay,H];
+}
+function update(){
+ const s=+elem('time').value,n=+elem('power').value;
+ const [a,b,H]=calc(s,n), max=calc(2.5,n)[1];
+ for(const [id,val] of Object.entries({when:show(s,2),strength:'1/'+(2**n),fixed:show(a),trigger:show(b),endA:show(s+a),endB:show(s+b),max:show(max,1),half:show(max/2,1)}))elem(id).textContent=val;
+ const x=60+300*(s-1);
+ elem('cursor').setAttribute('d','M'+x+' 28V240');
+ elem('dot').setAttribute('cx',x);elem('dot').setAttribute('cy',240-191*b/max);
+ elem('interpretation').textContent=(s<=2?'Im Halt nimmt eine einzige Speicherachse den Stoss auf. An allen diesen Stellen braucht Variante B gleich viel Zeit.':s===3?'Genau am Ende der Übergabe springt die Geschwindigkeit der Adresse. Der Kern bleibt auf seiner Bahn. Variante A hat noch eine Zeiteinheit für die Korrektur.':'In der Mitte teilen sich zwei gleich schwere Speicher den Impuls. Der Schieber erhält dann am wenigsten Antriebsenergie. Das verlängert die Rückkehr.');
+}
+for(const key of ['time','power'])elem(key).addEventListener('input',update);
+update();
+</script></body></html>
