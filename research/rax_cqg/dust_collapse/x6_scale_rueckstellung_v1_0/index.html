@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6-SCALE · Rückstellung und zweiter Einsatz von Adresse 18</title>
+<meta name="description" content="Zwei Störfolgen am selben Anschluss. Der Rangnachweis zeigt, wie viel Speicher die erste reversible Rückstellung braucht. Mit interaktivem Belastungsversuch und Prüfarchiv.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_rueckstellung_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1{font:500 clamp(2.2rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font-size:1.45rem;line-height:1.22;margin:0 0 .55em}
+small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.9em}
+footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #bd7439;color:#623c11}
+table{width:100%;border-collapse:collapse;font-size:1rem}
+th,td{padding:.65rem .5rem;text-align:right;border-bottom:1px solid #d4dfdf}
+th{background:#eaf3ef;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left}
+.scroll{overflow-x:auto}.scroll:focus-visible{outline:2px solid #005a52}
+.small{font-size:.92em;color:#415c68}
+@media(max-width:510px){th,td{font-size:.9em;padding:.55rem .3rem}body{font-size:16px}}
+
+nav a:not(:first-child){background:#e3eff3}
+header p{max-width:66ch}
+td,th{text-align:left}
+footer{display:flex;flex-wrap:wrap;gap:.6em 1.25em}
+.hash{display:block;overflow-wrap:anywhere;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+caption{text-align:left;margin:.6rem 0;font-size:.94em}
+th,td{text-align:right}th:first-child,td:first-child{text-align:left}
+td{font-variant-numeric:tabular-nums}
+
+td,th{text-align:left} th[scope="row"]{width:22%}
+</style>
+</head>
+<body>
+<header><div>
+<small>X6-SCALE · CST-DUST · 20. DEZEMBER 2026</small>
+<h1>Ein zweiter Einsatz für Adresse 18</h1>
+<p>Die Adresse läuft nach einer Störung wieder synchron mit dem Kern. Kann der Puffer seinen Zustand abgeben und dieselbe Adresse eine weitere Störfolge aufnehmen?</p>
+<nav aria-label="Forschungsunterlagen">
+<a href="X6_SCALE_Rueckstellung.html">Interaktiver Bericht</a>
+<a href="X6_SCALE_Rueckstellung.pdf">PDF · 12 Seiten</a>
+<a href="X6_SCALE_Rueckstellung_Pruefpaket.zip">Prüfpaket · 1,66 MB</a>
+</nav>
+</div></header>
+<main>
+<section>
+<h2>Das Archiv übernimmt die erste Störspur</h2>
+<p>Im erweiterten Modell gelingt die erneute Belastung. Die früheren Feldgleichungen und die Kernbewegung bleiben erhalten. Im <a href="X6_SCALE_Rueckstellung.html#s11">Versuch mit acht Stössen</a> lassen sich die beiden Folgen einzeln schalten. Die zweite Antwort bleibt gleich, wenn die erste Folge entfällt.</p>
+<table>
+<caption>Schalterstellungen im Versuch</caption>
+<thead><tr><th scope="col">Stellung</th><th scope="col">Vorgang</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 bis 3</th><td>Die erste Störfolge trifft die Adresse während Halt und Übergabe.</td></tr>
+<tr><th scope="row">4 bis 5</th><td>Bei 4 herrscht wieder Gleichlauf. Bei 5 liegt der erste Zustand im Archiv.</td></tr>
+<tr><th scope="row">6 bis 8</th><td>Eine zweite Störfolge trifft denselben Anschluss.</td></tr>
+<tr><th scope="row">9</th><td>Adresse und Kern stimmen wieder in Lage und Geschwindigkeit überein.</td></tr>
+</tbody></table>
+<p>In beiden Fenstern beträgt das absolute Impulsbudget jeweils höchstens 1/2. Die Umschaltung zwischen den Fenstern und der Nachlauf bis Stellung 9 benötigen Ruhe.</p>
+</section>
+<section>
+<h2>Wie viel Speicher ist erforderlich?</h2>
+<p>Sechs kleine Stösse zu fest gewählten Zeiten können sechs unabhängige Zustandsgrössen verändern. Der <a href="X6_SCALE_Rueckstellung.html#s8">Beweis</a> setzt eine differenzierbar reversible Entwicklung, einen festen Rückstelltermin und feste Sollwerte ausserhalb des Archivs voraus. Drei Paare aus Lage und Impuls sind dann für die erste Spur notwendig und ausreichend.</p>
+<p>Die Konstruktion nutzt die Kopie aus der <a href="../x6_scale_uebergabe_v1_0/">geschützten Übergabe</a> und ergänzt eine Federachse und einen Zeiger. Die Grundenergie steigt von 13,68 auf 15,68 in den Einheiten des Modells.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Nach zwei Folgen können zwölf unabhängige Zustandsgrössen belegt sein. Eine vollständige Entleerung des Geräts und Dauerbetrieb sind offen.</p>
+</section>
+<section>
+<h2>Offline nachrechnen</h2>
+<p>Das ZIP entpacken und im Ordner <code>X6_SCALE_Rueckstellung</code> mit Python 3.12 ausführen.</p>
+<p><code>python3 -IBS verify.py</code></p>
+<p>Der Standardlauf enthält die Vorarbeiten und vergleicht sechs neu berechnete Dateien byteweise mit den archivierten Werten. Er prüft 832 Anschlussfälle, 738 Variationszeilen, 68 Impulssprünge und fünf Gegenproben. Die Untersuchung ist eine interne Modellprüfung. Eine externe Replikation und eine vollständige Lean-Prüfung stehen aus.</p>
+<p class="small">SHA-256 des Reproduktionspakets</p>
+<code class="hash">045137648e15897b0aaca7e94ce749b4469035827006d1f89036464cdb80de11</code>
+</section>
+</main>
+<footer>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_rueckstellung_v1_0/">Quellen auf GitHub</a>
+<a href="SHA256SUMS">Prüfsummen</a>
+<a href="pruefung/SHA256SUMS">Prüfsummen im Archiv</a>
+</footer>
+</body></html>

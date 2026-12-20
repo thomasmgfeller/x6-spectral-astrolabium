@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE · Reset and reuse of address 18
+
+**20 December 2026.** In an extension of the handoff model, the first disturbance sequence leaves a record in an archive. The same port then accepts a second, independently chosen sequence while preserving the earlier field equations. Returning all other variables to prescribed states at a fixed time requires at least three position–momentum pairs for the first sequence under smooth reversible evolution. The construction attains that bound. It needs quiet switching intervals and leaves the archive occupied. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_rueckstellung_v1_0/) · [Interactive report (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_rueckstellung_v1_0/X6_SCALE_Rueckstellung.html) · [PDF](research/rax_cqg/dust_collapse/x6_scale_rueckstellung_v1_0/X6_SCALE_Rueckstellung.pdf) · [Reproduction package](research/rax_cqg/dust_collapse/x6_scale_rueckstellung_v1_0/X6_SCALE_Rueckstellung_Pruefpaket.zip) · [Verification](research/rax_cqg/dust_collapse/x6_scale_rueckstellung_v1_0/README.md)
+
 ## X6-SCALE · Continuous protection during handoff
 
 **19 December 2026.** Two extended mechanical models preserve the earlier field equations throughout a handoff, even when the time of the disturbance at address 18 is unknown. The exposed port needs time to recover. One design handles bounded sequences of impulses and the other uses a single impulse to trigger recovery. A regular moving port cannot guarantee exact recovery at a deadline if disturbances remain possible until that instant. **P3 HOLD.**
