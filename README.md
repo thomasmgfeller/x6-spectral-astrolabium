@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.3 · Shared initial reactions and branching at event 2
+
+**21 December 2026.** N25 and N26 admit the same constant J₀ and J₁ throughout 0.00193881 ≤ d ≤ 0.00194807. A fixed pair can cover at most one of the eleven reference preparations. A pair that varies with d can cover ten. At equal inputs the third reaction separates the two orders. An additional calibrated stochastic rule can supply either value at event 2. Its local energy balance leaves the full apparatus and the autonomous generation of the fields open. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_anfangsreaktionen_v1_0/) · [Interactive comparison (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_anfangsreaktionen_v1_0/X6_SCALE_I1_Anfangsreaktionen.html) · [PDF](research/rax_cqg/dust_collapse/x6_scale_i1_anfangsreaktionen_v1_0/X6_SCALE_I1_Anfangsreaktionen.pdf) · [Offline verification package](research/rax_cqg/dust_collapse/x6_scale_i1_anfangsreaktionen_v1_0/X6_SCALE_I1_Anfangsreaktionen_Pruefpaket.zip) · [Reproduction](research/rax_cqg/dust_collapse/x6_scale_i1_anfangsreaktionen_v1_0/README.md)
+
 ## X6-SCALE I1 · Local weights and the clock at event 21
 
 **21 December 2026.** A calibrated rule for the weights at 16 and 19 selects the clock at 21 for both N25 and N26. A variable split covers all 11 preparations per order and the intervening values. A fixed fraction reaches at most 9. The rule requires an early signal and a binary state that identifies the branch. The remaining fields have stationary extensions. Their autonomous dynamics and the physical energy balance remain open. **P3 HOLD.**

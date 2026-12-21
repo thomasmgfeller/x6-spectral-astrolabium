@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**21. Dezember 2026** · [X6-SCALE I1 · Lokale Gewichte und Uhr bei 21](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_materie_uhr_v1_0/)
+**21. Dezember 2026** · [X6-SCALE I1.3 · Gemeinsame Anfangsreaktionen und die Verzweigung bei 2](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_anfangsreaktionen_v1_0/)
 
 [Photonik-Laborbuch öffnen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,17 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 ## CST-DUST · Staubball · Wie lässt sich der Radius eines Staubballs aus Kausaldaten bestimmen?
 
 Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
+
+### Wann unterscheiden sich die Reaktionen von N25 und N26?
+
+21. Dezember 2026
+
+N25 und N26 können die ersten beiden Reaktionen J₀ und J₁ teilen. Ein festes Paar passt zu höchstens einer der 11 geprüften Präparationen. Ein von der Präparation abhängiges Paar erfasst 10. Die dritte Reaktion J₂ muss sich zwischen den beiden Ordnungen unterscheiden. Eine zusätzliche lokale Zufallsregel kann bei Ereignis 2 den Zweig auswählen.
+
+**P3 HOLD · Wie die gesamte Anlage autonom arbeiten könnte, bleibt offen.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_anfangsreaktionen_v1_0/index.html)
+- [Drei Schaltervarianten vergleichen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_anfangsreaktionen_v1_0/X6_SCALE_I1_Anfangsreaktionen.html)
 
 ### Wie früh fällt die Wahl der Uhr bei 21?
 
