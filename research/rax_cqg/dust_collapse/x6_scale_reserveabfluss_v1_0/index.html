@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reservefehler im Auslauf · X6-SCALE</title>
+<meta name="description" content="Eine zusätzliche Achse trägt Lage- und Tempofehler der Reserve fort. Neun Versuche zeigen, wann der Schalter dauerhaft richtig läuft und wann sein Zeitfenster zu früh endet.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_reserveabfluss_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1{font:500 clamp(2.2rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font-size:1.45rem;line-height:1.22;margin:0 0 .55em}
+small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.9em}
+footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #bd7439;color:#623c11}
+
+nav a:not(:first-child){background:#e3eff3}
+header p{max-width:66ch}
+footer{display:flex;flex-wrap:wrap;gap:.6em 1.25em}
+.hash{display:block;overflow-wrap:anywhere;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+.small{font-size:.92em;color:#415c68}
+h3{font-size:1.08em;margin-bottom:0;color:#05675e}h3+p{margin-top:.3em}
+@media(max-width:510px){body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div>
+<small>X6-SCALE · CST-DUST · <time datetime="2026-12-21">21. Dezember 2026</time></small>
+<h1>Wohin gehen die Reservefehler?</h1>
+<p>Eine zusätzliche Achse kann den Lage- und den Tempofehler einer Reserve vollständig mitnehmen. Beide Werte lassen sich später am Auslauf ablesen. Ob der Schalter dauerhaft richtig läuft, hängt davon ab, wie diese Achse beim Eintreffen vorbereitet ist.</p>
+<nav aria-label="Forschungsunterlagen">
+<a href="X6_SCALE_Reserveabfluss.html#versuch">Neun Versuche vergleichen</a>
+<a href="X6_SCALE_Reserveabfluss.html">Bericht lesen</a>
+<a href="X6_SCALE_Reserveabfluss.pdf">PDF · 15 Seiten</a>
+<a href="X6_SCALE_Reserveabfluss_Pruefpaket.zip">Prüfpaket · 4,26 MB</a>
+</nav></div></header>
+<main>
+<section>
+<h2>Was bleibt nach dem Tausch?</h2>
+<p>In der <a href="../x6_scale_reserveachse_v1_0/">Vorstudie zur ungenauen Reserveachse</a> sicherte eine impulsabhängige Korrektur 512 Übergaben. Dabei war die Beziehung zwischen Impuls und Geschwindigkeit stellenweise mehrdeutig. Die neue Mechanik dreht zwei Achsen gegeneinander. Ihre <a href="X6_SCALE_Reserveabfluss.html#seite10">Kinetik ist überall positiv und regulär</a>.</p>
+<h3>A · Die zusätzliche Achse ruht</h3>
+<p>Bei genau geparkter Achse und anfangs genauer Archivuhr stimmen Schalterstand und Tempo nach jedem Tausch. Bei Parkfehlern bis je 1/16’384 sind zwei vollständige Übergaben sicher. Ein Vorzeichenwechsel kann schon die <a href="X6_SCALE_Reserveabfluss.html#seite3">dritte Freigabe verkürzen</a>. Auch ungenaue Achsen genügen für beliebig viele vollständige Übergaben, wenn die <a href="X6_SCALE_Reserveabfluss.html#seite6">Summe ihrer Fehler</a> klein genug bleibt.</p>
+<h3>B · Der Träger bringt eine laufende Referenz mit</h3>
+<p>Wenn Phase und Tempo der <a href="X6_SCALE_Reserveabfluss.html#seite9">frischen Referenz</a> um höchstens je 1/1’024 abweichen, bleibt jede Übergabe vollständig freigegeben. Der Schalter übernimmt die aktuellen Referenzfehler. Sie summieren sich über die Einsätze hinweg nicht auf.</p>
+<p>In beiden Varianten dürfen Lage und Tempo der ursprünglichen Reserve unabhängig um je 1/256 abweichen. Die Aussagen für beliebig viele Einsätze setzen je Träger eine neu vorbereitete Achse voraus.</p>
+</section>
+<section>
+<h2>Kräfte, Energie und Information</h2>
+<p>Die Grenze von 42’523 normierten Einheiten je Kraftkomponente genügt weiterhin. Bei 48 abgeschlossenen Einsätzen mit 164 Lastpulsen blieb der Fehler der <a href="X6_SCALE_Reserveabfluss.html#seite12">Energiebilanz</a> einschliesslich der äusseren Arbeit unter 10<sup>−8</sup>. Die beiden ursprünglichen <a href="X6_SCALE_Reserveabfluss.html#seite13">Reservefehler</a> liessen sich bei bekannter Durchgangszeit auf weniger als 10<sup>−13</sup> genau zurückrechnen.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Die interne Modellprüfung reicht bis zum freien Auslauf. Die Wiederaufbereitung mit endlichem Vorrat, eine technische Realisierung und die unabhängige Replikation stehen aus.</p>
+</section>
+<section>
+<h2>Offline nachrechnen</h2>
+<p>Das ZIP enthält die Vorstudien, die Beweise, die Programme und 4’327 Einträge aus neun Vergleichsreihen. Nach dem Entpacken im Ordner <code>X6_SCALE_Reserveabfluss</code> mit CPython 3.12 ausführen.</p>
+<p><code>python3 -IBS verify.py</code></p>
+<p>Das Programm prüft die SHA-256-Liste und vergleicht zehn neu berechnete Datendateien byteweise.</p>
+<p class="small">SHA-256 des Prüfpakets</p>
+<code class="hash">b44f8e1ff354f93cf38e7b2f14abc18349733d78ea3e904515cebe930a84ea77</code>
+</section>
+</main>
+<footer>
+<a href="../../../../de/index.html#cst-dust-collapse">Zum Forschungsportal</a>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_reserveabfluss_v1_0/">Quellen auf GitHub</a>
+<a href="SHA256SUMS">Prüfsummen</a>
+<a href="pruefung/SHA256SUMS">Prüfsummen im Archiv</a>
+</footer>
+</body></html>
