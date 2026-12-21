@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6-SCALE · Selbständige Synchronisierung an Adresse 18</title>
+<meta name="description" content="Wie ein ankommender Träger seine Zeigerphase korrigiert, wo die alte Phase ablesbar bleibt und welche Energiebilanz sich daraus ergibt.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_synchronisierung_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1{font:500 clamp(2.2rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font-size:1.45rem;line-height:1.22;margin:0 0 .55em}
+small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.9em}
+footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #bd7439;color:#623c11}
+
+nav a:not(:first-child){background:#e3eff3}
+header p{max-width:66ch}
+footer{display:flex;flex-wrap:wrap;gap:.6em 1.25em}
+.hash{display:block;overflow-wrap:anywhere;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+.small{font-size:.92em;color:#415c68}
+h3{font-size:1.08em;margin-bottom:0;color:#05675e}h3+p{margin-top:.3em}
+@media(max-width:510px){body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div>
+<small>X6-SCALE · CST-DUST · 21. DEZEMBER 2026</small>
+<h1>Wie richtet sich der Zeiger selbst aus?</h1>
+<p>Ein Träger kommt mit unbekannter Zeigerphase an. Bei bekanntem Tempo kann er den Zeiger selbst ausrichten, sofern er eine verlässliche Zeitreferenz hat. Wo bleibt seine frühere Phase?</p>
+<nav aria-label="Forschungsunterlagen">
+<a href="X6_SCALE_Synchronisierung.html#versuch">Selbst ausprobieren</a>
+<a href="X6_SCALE_Synchronisierung.html">Bericht lesen</a>
+<a href="X6_SCALE_Synchronisierung.pdf">PDF · 10 Seiten</a>
+<a href="X6_SCALE_Synchronisierung_Pruefpaket.zip">Prüfpaket · 2,04 MB</a>
+</nav>
+</div></header>
+<main>
+<section>
+<h2>Wann der Flug als Uhr genügt</h2>
+<p>Im <a href="../x6_scale_auslaufkanal_v1_0/">Auslaufkanal aus #588</a> musste jeder Zeiger vor der Ankunft ausgerichtet sein. Im erweiterten Modell genügt es, sein Tempo und einen Bezug zur Sollzeit zu kennen.</p>
+<h3>Pünktlicher Flug</h3>
+<p>Eilt der Zeiger um 1/64 voraus, erreicht der korrigierte Träger den Leser um 1/16 früher. Die Ankunftszeit bewahrt die ursprüngliche Abweichung. Vier Lage-Impuls-Paare reichen aus, einschliesslich der drei Paare für die Störspur.</p>
+<h3>Unabhängiger Flugfehler</h3>
+<p>Wenn auch die Fluglage schwankt, liefert der Geräteschalter die Zeitreferenz. Ein vorbereiteter Schieber speichert die Zeigerphase. Im <a href="X6_SCALE_Synchronisierung.html#versuch">Versuch mit Variante C</a> eilt der Zeiger um 1/32 voraus und der Träger kommt um 1/16 zu spät. Nach der Korrektur zeigt der Zeiger den Sollwert. Der Schieber steht bei 1/32, die Lesezeit beträgt 13/16 statt 3/4.</p>
+<p>In diesem Fall sind fünf auslaufende Paare notwendig und ausreichend. Die <a href="X6_SCALE_Synchronisierung.html#seite7">Speichergrenze</a> setzt einen regulären Hamilton-Fluss, unabhängige Lagefehler bei festen Impulsen und vollständige lokale Rückstellung zu einem festen Termin voraus.</p>
+</section>
+<section>
+<h2>Was kostet die Korrektur?</h2>
+<p>Die <a href="X6_SCALE_Synchronisierung.html#seite6">Nettoarbeit der Synchronisierung</a> ist auf den berechneten Bahnen null. Beim anschliessenden Vierstossversuch sinkt die Energie des Trägers wie zuvor von 2,5 auf rund 2,496487 Einheiten. Die alte Phase bleibt gespeichert. Wer den Schieber erneut verwenden will, muss auch die Weitergabe dieser Information bilanzieren.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Die Rechnung setzt ein bekanntes Zeigertempo voraus. Der Aufwand für Herstellung, Auslese und Wiederaufbereitung eines realen Speichers ist offen. Eine unabhängige Replikation und ein Laborversuch stehen aus.</p>
+</section>
+<section>
+<h2>Offline nachrechnen</h2>
+<p>Das ZIP entpacken und im Ordner <code>X6_SCALE_Synchronisierung</code> mit Python 3.12 ausführen.</p>
+<p><code>python3 -IBS verify.py</code></p>
+<p>Der Standardlauf prüft die Vorgänger und vergleicht sieben neu berechnete Dateien byteweise. Die Kontrollen umfassen 833 lokale Zustände, 3’099 Variationsgleichungen, 1’188 Leseproben und 28 Durchgänge.</p>
+<p class="small">SHA-256 des Reproduktionspakets</p>
+<code class="hash">31c45cbd6ea6fffa6a6de64cb5f9ffaeb5c7456484e87a315e52253d3b2153f0</code>
+</section>
+</main>
+<footer>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_synchronisierung_v1_0/">Quellen auf GitHub</a>
+<a href="SHA256SUMS">Prüfsummen</a>
+<a href="pruefung/SHA256SUMS">Prüfsummen im Archiv</a>
+</footer>
+</body></html>
