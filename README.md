@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.3 · Weights at events 16 and 19
+
+**21 December 2026.** For a fixed device, the early preparation and the signal from event 2 determine both weights uniquely in each of the three tested modes. A convergent series gives the exact solution of all 33 prescribed equations in N25 and all 35 in N26. Both possible continuations enter the design. If W can be chosen independently at event 3, the same early inputs require different weights. The physical mechanism remains open. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_gewichte_v1_0/) · [Interactive comparison (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_gewichte_v1_0/X6_SCALE_I1_Gewichte.html) · [PDF](research/rax_cqg/dust_collapse/x6_scale_i1_gewichte_v1_0/X6_SCALE_I1_Gewichte.pdf) · [Offline verification package](research/rax_cqg/dust_collapse/x6_scale_i1_gewichte_v1_0/X6_SCALE_I1_Gewichte_Pruefpaket.zip) · [Reproduction](research/rax_cqg/dust_collapse/x6_scale_i1_gewichte_v1_0/README.md)
+
 ## X6-SCALE I1.3 · Shared initial reactions and branching at event 2
 
 **21 December 2026.** N25 and N26 admit the same constant J₀ and J₁ throughout 0.00193881 ≤ d ≤ 0.00194807. A fixed pair can cover at most one of the eleven reference preparations. A pair that varies with d can cover ten. At equal inputs the third reaction separates the two orders. An additional calibrated stochastic rule can supply either value at event 2. Its local energy balance leaves the full apparatus and the autonomous generation of the fields open. **P3 HOLD.**

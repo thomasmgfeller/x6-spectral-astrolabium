@@ -51,20 +51,68 @@ async function main() {
       const update = page.locator('.hub-update');
       assert.equal(await update.locator('time').getAttribute('datetime'), latest);
       assert.equal(await update.locator('time').innerText(), lang ? '21. Dezember 2026' : '21 December 2026');
-      const branch = page.locator('article[aria-labelledby="dust-i1-branch-title"]');
-      const branchBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_anfangsreaktionen_v1_0/';
-      const branchView = branchBase + 'X6_SCALE_I1_Anfangsreaktionen.html';
-      assert.equal(await branch.locator('time').getAttribute('datetime'), latest);
-      assert.equal(await branch.locator('time').innerText(), await update.locator('time').innerText());
-      assert.match(await branch.innerText(), /J₀.*J₁.*11.*10.*J₂/);
-      assert.match(await branch.innerText(), /P3 HOLD/);
-      assert.equal(await update.locator('a').evaluate(a => a.href), branchBase + 'index.html');
-      assert.equal(await branch.locator('a').first().evaluate(a => a.href), branchBase + 'index.html');
-      assert.equal(await branch.locator('a').last().evaluate(a => a.href), branchView);
+      const i1Weights = page.locator('article[aria-labelledby="dust-i1-weights-title"]');
+      const weightsBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_gewichte_v1_0/';
+      const weightsView = weightsBase + 'X6_SCALE_I1_Gewichte.html';
+      assert.equal(await i1Weights.locator('time').getAttribute('datetime'), latest);
+      assert.equal(await i1Weights.locator('time').innerText(), await update.locator('time').innerText());
+      assert.match(await i1Weights.locator('h3').innerText(), /16.*19/);
+      assert.match(await i1Weights.innerText(), /L, B.*U.*2.*W.*3/);
+      assert.match(await i1Weights.innerText(), /P3 HOLD/);
+      assert.equal(await update.locator('a').evaluate(a => a.href), weightsBase + 'index.html');
+      assert.equal(await i1Weights.locator('a').first().evaluate(a => a.href), weightsBase + 'index.html');
+      assert.equal(await i1Weights.locator('a').last().evaluate(a => a.href), weightsView);
       assert.equal(JSON.parse(await page.locator('script[type="application/ld+json"]').textContent()).dateModified,
                    latest);
       await update.locator('a').click();
       assert.ok(await page.locator('time[datetime="' + latest + '"]').count() > 0);
+      for (const [name, expectedDigest] of [
+        ['X6_SCALE_I1_Gewichte.html', '75b51ba7b8dacde60943c33f64e5b9882e35f4d677fdd8639bb553316eac8b88'],
+        ['X6_SCALE_I1_Gewichte.pdf', '81443e0601a8816b77226ec06e4a18ffdcb039380db1512b26b37ef6e7aee4e0'],
+        ['X6_SCALE_I1_Gewichte_Pruefpaket.zip', '233cf2e37f172b4ea97de6de0df5c9565fc351c44bed2e269ff61b2a8cb78da9']
+      ]) {
+        const url = await page.locator('a[href$="' + name + '"]').first().evaluate(a => a.href);
+        assert.equal(url, weightsBase + name);
+        const response = await page.request.get(url);
+        assert.equal(response.status(), 200);
+        assert.equal(require('node:crypto').createHash('sha256').update(await response.body()).digest('hex'),
+                     expectedDigest, name);
+      }
+      await page.goto(base + lang);
+      await i1Weights.locator('a').last().click();
+      assert.equal(page.url(), weightsView);
+      const weightPrep = page.locator('input#slider');
+      const weightPairs = () => Promise.all(['m16', 'm19', 'p16', 'p19'].map(id => page.locator('#' + id).innerText()));
+      const referenceWeights = ['0,048930732698', '0,006670968906', '0,040953465862', '0,006535910765'];
+      assert.equal(await page.locator('#L').getAttribute('aria-pressed'), 'true');
+      assert.deepEqual(await weightPairs(), referenceWeights);
+      await page.locator('#B').click();
+      await weightPrep.press('End');
+      assert.equal(await page.locator('#dval').innerText(), '0,00205');
+      assert.deepEqual(await weightPairs(), ['0,063019614698', '0,007031470396', '0,054937668158', '0,006894640100']);
+      assert.equal(await page.locator('#dw16').innerText(), '5,80 · 10⁻⁸');
+      assert.equal(await page.locator('#dw19').innerText(), '1,436 · 10⁻⁹');
+      await page.locator('#U').click();
+      const impulse = await page.locator('#msig').innerText();
+      assert.deepEqual(await weightPairs(), referenceWeights);
+      await weightPrep.press('End');
+      assert.equal(await page.locator('#dval').innerText(), '0,001941002');
+      assert.equal(await page.locator('#msig').innerText(), impulse);
+      assert.deepEqual(await weightPairs(), ['0,048928956062', '0,006670924973', '0,040951667847', '0,006535866469']);
+      await page.locator('#reset').click();
+      assert.deepEqual(await weightPairs(), referenceWeights);
+      checks.push((lang || 'en') + ' weights at 16 and 19, sensitivity to W and three file digests');
+      await page.goto(base + lang);
+      const branch = page.locator('article[aria-labelledby="dust-i1-branch-title"]');
+      const branchBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_anfangsreaktionen_v1_0/';
+      const branchView = branchBase + 'X6_SCALE_I1_Anfangsreaktionen.html';
+      assert.equal(await branch.locator('time').getAttribute('datetime'), '2026-12-21');
+      assert.match(await branch.innerText(), /J₀.*J₁.*11.*10.*J₂/);
+      assert.match(await branch.innerText(), /P3 HOLD/);
+      assert.equal(await branch.locator('a').first().evaluate(a => a.href), branchBase + 'index.html');
+      assert.equal(await branch.locator('a').last().evaluate(a => a.href), branchView);
+      await branch.locator('a').first().click();
+      assert.ok(await page.locator('time[datetime="2026-12-21"]').count() > 0);
       for (const [name, expectedDigest] of [
         ['X6_SCALE_I1_Anfangsreaktionen.html', '2af5a620e3677d54e126a3ea379d847e0012f3e673a5856fca871296e42db564'],
         ['X6_SCALE_I1_Anfangsreaktionen.pdf', '32be89b392ecb366b094166d2ab88237c4ef3bbbfa958c62f096ffab3ada1116'],
