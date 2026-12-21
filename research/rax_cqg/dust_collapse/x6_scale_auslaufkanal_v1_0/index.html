@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6-SCALE · Auslaufkanal an Adresse 18</title>
+<meta name="description" content="Wie ein vorbereiteter Träger die Störspur an Adresse 18 abholt und welche Energie eine Wiederholung benötigt. Sieben interaktive Flugversuche und ein offline prüfbarer Nachweis.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_auslaufkanal_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1{font:500 clamp(2.2rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font-size:1.45rem;line-height:1.22;margin:0 0 .55em}
+small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.9em}
+footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #bd7439;color:#623c11}
+table{width:100%;border-collapse:collapse;font-size:1rem}
+th,td{padding:.65rem .5rem;text-align:right;border-bottom:1px solid #d4dfdf}
+th{background:#eaf3ef;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left}
+.scroll{overflow-x:auto}.scroll:focus-visible{outline:2px solid #005a52}
+.small{font-size:.92em;color:#415c68}
+@media(max-width:510px){th,td{font-size:.9em;padding:.55rem .3rem}body{font-size:16px}}
+
+nav a:not(:first-child){background:#e3eff3}
+header p{max-width:66ch}
+td,th{text-align:left}
+footer{display:flex;flex-wrap:wrap;gap:.6em 1.25em}
+.hash{display:block;overflow-wrap:anywhere;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+caption{text-align:left;margin:.6rem 0;font-size:.94em}
+th,td{text-align:right}th:first-child,td:first-child{text-align:left}
+td{font-variant-numeric:tabular-nums}
+th[scope="row"]{font-weight:500;background:none}
+td{white-space:nowrap}
+</style>
+</head>
+<body>
+<header><div>
+<small>X6-SCALE · CST-DUST · 21. DEZEMBER 2026</small>
+<h1>Was verlässt Adresse 18?</h1>
+<p>Im Modell trägt ein vorbeifliegender Träger die Störspur aus dem Gerät. Die Arbeitsachsen werden am selben Anschluss wieder einsatzbereit. Was geschieht dabei mit der Energie?</p>
+<nav aria-label="Forschungsunterlagen">
+<a href="X6_SCALE_Auslaufkanal.html">Interaktiver Bericht</a>
+<a href="X6_SCALE_Auslaufkanal.pdf">PDF · 10 Seiten</a>
+<a href="X6_SCALE_Auslaufkanal_Pruefpaket.zip">Prüfpaket · 1,87 MB</a>
+</nav>
+</div></header>
+<main>
+<section>
+<h2>Ein Träger für jede Störspur</h2>
+<p>Im <a href="../x6_scale_rueckstellung_v1_0/">Versuch zur Rückstellung</a> blieben zwei belastete Speicher im Gerät. Nun übernimmt jeweils ein Träger den vollständigen Zustand eines Blocks. Drei innere Paare aus Lage und Impuls speichern die Spur. Eine zusätzliche Achse beschreibt den Flug.</p>
+<p>Beim Durchgang durch die Messfläche lässt sich der frühere Zustand zurückrechnen. Die <a href="X6_SCALE_Auslaufkanal.html#seite9">sieben Flugversuche</a> zeigen, wie der kanonische Ortsimpuls während der Übergabe variiert, während das Flugtempo konstant bleibt.</p>
+<div class="scroll" role="region" aria-label="Vergleich der Energien" tabindex="0">
+<table>
+<caption>Jeder Träger kommt mit 2,5 mechanischen Energieeinheiten an. Die Werte am Ausgang sind auf sechs Stellen gerundet.</caption>
+<thead><tr><th scope="col">Versuch</th><th scope="col">Arbeit</th><th scope="col">Ausgang</th></tr></thead>
+<tbody>
+<tr><th scope="row">Archiv, Belastung aus #587</th><td>+0,551197</td><td>3,051197</td></tr>
+<tr><th scope="row">Archiv, drei Stösse</th><td>−0,066921</td><td>2,433079</td></tr>
+<tr><th scope="row">Arbeitsblock, vier Stösse</th><td>−0,003513</td><td>2,496487</td></tr>
+</tbody></table>
+</div>
+</section>
+<section>
+<h2>Eine Grenze für den Dauerbetrieb</h2>
+<p>Mit einem vorbereiteten Träger pro Fenster gelingt jede vorab gewählte endliche Zahl von Einsätzen. Eine <a href="X6_SCALE_Auslaufkanal.html#seite7">Folge aus vier Stössen</a> entzieht dem Gerät pro Wiederholung mehr als 0,0035 Einheiten. Ein endlicher Energievorrat ohne Nachschub reicht daher bei fester Energieuntergrenze nicht für alle zulässigen Folgen über unbegrenzt viele Einsätze.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Die dritte Belastung betrifft dieselben zwei Geburten. Das Modell setzt besondere Kopplungen, vorbereitete Zeiger und störungsfreie Umschaltzeiten voraus. Eine physikalische Realisierung und eine unabhängige Replikation stehen aus.</p>
+</section>
+<section>
+<h2>Offline nachrechnen</h2>
+<p>Das ZIP entpacken und im Verzeichnis <code>X6_SCALE_Auslaufkanal</code> mit Python 3.12 ausführen.</p>
+<p><code>python3 -IBS verify.py</code></p>
+<p>Der Standardlauf prüft die Vorarbeiten und vergleicht sieben neu berechnete Dateien byteweise. Die Prüfung umfasst 832 Anschlussfälle, 1’196 Variationsgleichungen, 44 symplektische Matrizen und drei Fortsetzungen bis zur dritten Belastung.</p>
+<p class="small">SHA-256 des Reproduktionspakets</p>
+<code class="hash">76084740a4ed19c5183a6329cfeb3c3a35bbd8666cb3df4a07d9c8e9284867bf</code>
+</section>
+</main>
+<footer>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_auslaufkanal_v1_0/">Quellen auf GitHub</a>
+<a href="SHA256SUMS">Prüfsummen</a>
+<a href="pruefung/SHA256SUMS">Prüfsummen im Archiv</a>
+</footer>
+</body></html>

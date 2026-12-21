@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE · Outgoing mechanical carriers at address 18
+
+**21 December 2026.** A prepared carrier takes away the full mechanical state of a disturbed register. The carrier's outgoing energy minus its incoming energy equals the signed work at the port. The extended model supports any prescribed finite number of disturbance windows at the same two births, with one prepared carrier per window and quiet switching intervals. A repeatable four-impulse sequence extracts more than 0.0035 energy units per use. With a fixed lower energy bound, no finite reserve without replenishment can cover all allowed sequences indefinitely. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_auslaufkanal_v1_0/) · [Interactive flights (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_auslaufkanal_v1_0/X6_SCALE_Auslaufkanal.html#seite9) · [PDF](research/rax_cqg/dust_collapse/x6_scale_auslaufkanal_v1_0/X6_SCALE_Auslaufkanal.pdf) · [Reproduction package](research/rax_cqg/dust_collapse/x6_scale_auslaufkanal_v1_0/X6_SCALE_Auslaufkanal_Pruefpaket.zip) · [Verification](research/rax_cqg/dust_collapse/x6_scale_auslaufkanal_v1_0/README.md)
+
 ## X6-SCALE · Reset and reuse of address 18
 
 **20 December 2026.** In an extension of the handoff model, the first disturbance sequence leaves a record in an archive. The same port then accepts a second, independently chosen sequence while preserving the earlier field equations. Returning all other variables to prescribed states at a fixed time requires at least three position–momentum pairs for the first sequence under smooth reversible evolution. The construction attains that bound. It needs quiet switching intervals and leaves the archive occupied. **P3 HOLD.**
