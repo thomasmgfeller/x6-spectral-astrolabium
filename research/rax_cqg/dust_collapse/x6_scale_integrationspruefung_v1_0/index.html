@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Was muss eine kausale Uhr erklären? · X6-SCALE</title>
+<meta name="description" content="Integrationsprüfung von X6-SCALE auf N25 und N26. Zwei Schnitte prüfen den Materiestrom. Zwei Leserbreiten unterscheiden sich erst ausserhalb der 22 Archivfälle.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_integrationspruefung_v1_0/">
+<style>
+
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1{font:500 clamp(2.2rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font-size:1.45rem;line-height:1.22;margin:0 0 .55em}
+small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.9em}
+footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #bd7439;color:#623c11}
+
+nav a:not(:first-child){background:#e3eff3}
+header p{max-width:66ch}
+footer{display:flex;flex-wrap:wrap;gap:.6em 1.25em}
+.hash{display:block;overflow-wrap:anywhere;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+.small{font-size:.92em;color:#415c68}
+h3{font-size:1.08em;margin-bottom:0;color:#05675e}h3+p{margin-top:.3em}
+@media(max-width:510px){body{font-size:16px}}
+
+header a.back{display:inline-block;color:#bdeddf;font-size:.95rem;margin-bottom:1.3em}
+header small{display:block;letter-spacing:.04em}
+header p{max-width:65ch}
+nav a:nth-child(n+2){color:white;border:1px solid #809ca8;background:transparent}
+h2{font:600 clamp(1.45rem,4vw,1.85rem)/1.25 Georgia,serif}
+h3{font-size:1.08rem;margin:1.35em 0 .25em}
+p{margin:.55em 0 1em}
+.eyebrow{color:#08675c;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:.45em}
+#leser{scroll-margin-top:1rem}
+.lab{background:white;border:1px solid #b9ceca;border-radius:12px;padding:clamp(15px,3vw,26px);margin:1.3rem 0}
+.choices[hidden]{display:none}.choices{display:flex;gap:.4em;flex-wrap:wrap;margin:.6em 0 1.4em}
+button{border:1px solid #759794;cursor:pointer;font:600 .95rem/1.25 system-ui,sans-serif;color:#164a48;border-radius:6px;padding:.82em 1em;min-height:46px;background:#f3faf7}
+button[aria-pressed=true]{background:#0b635c;border-color:#0b635c;color:white}
+:focus-visible{outline:3px solid #dc822e;outline-offset:4px}
+.pair{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2em 1em;font-weight:650}
+.track{display:flex;overflow:hidden;border-radius:5px;height:18px;margin:.45em 0}
+.track b{width:var(--a);background:#08766c}
+.track i{flex:1;background:repeating-linear-gradient(125deg,#ba6326,#ba6326 4px,#d58a4c 4px,#d58a4c 8px)}
+.comment{font-size:.97rem}
+#befund p:last-child{margin-bottom:0}
+.conclusion{border-top:1px solid #c6d7d4;padding-top:.85em}
+.formula{display:block;color:#15374d;font:1.17rem/1.55 Georgia,serif;padding:.55em .8em;background:#e6efed;margin:.8em 0;overflow-wrap:anywhere}
+summary{font-weight:650;color:#075950;cursor:pointer}
+details{margin:1em 0}
+details p{font-size:1rem}
+details code{display:block;margin-bottom:.8em;overflow-wrap:anywhere}
+@media(max-width:470px){.choices button,nav a{width:100%}.pair span{width:100%}.lab{padding:14px}}
+@media print{header,header small,header a.back{background:white;color:#132f40}.choices,nav,.back{display:none}.lab{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div>
+<a class="back" href="../../../../de/index.html#cst-dust-collapse">← X6-Forschungsportal</a>
+<small>X6-SCALE · Integrationsprüfung · <time datetime="2026-12-21">21. Dezember 2026</time></small>
+<h1>Was muss eine kausale Uhr erklären?</h1>
+<p>In den Ordnungen N25 und N26 zeigen die früheren Uhren dieselben Zeiten. Trotzdem verlangt das stationäre Modell bei Ereignis 21 zwei verschiedene Werte. Welche Information kann den Unterschied rechtzeitig erklären?</p>
+<nav aria-label="Gutachten und Gegenprobe">
+<a href="#leser">Leser 18 vergleichen</a>
+<a href="X6_SCALE_Integrationspruefung.pdf">Gutachten · 9 Seiten</a>
+<a href="X6_SCALE_Integrationspruefung_Pruefpaket.zip" download>Prüfpaket · ZIP</a>
+</nav></div></header>
+<main>
+<section>
+<p class="eyebrow">01 · Welche Daten kommen an?</p>
+<h2>Die Entscheidung fällt vor Ereignis 21</h2>
+<p>Bei gleicher Präparation und vorhandenen Lösungen unterscheiden sich die Zeiten an 21 um mehr als 0,00002 in den Einheiten des Modells. Die früheren Gewichte an 16 und 19 können zusammen mit den zugelassenen Hilfsdaten die beiden Fälle unterscheiden. Offen bleibt, wie diese Gewichte entstehen.</p>
+<p>Ohne vorab übermittelte Impulsdifferenz oder eine andere unterscheidende Eingabe kann eine deterministische Regel aus den zugelassenen Daten höchstens eine von elf geprüften Präparationen abdecken. <a href="../p3_autonomie_7_v0_1/">Autonomie 7</a> belegt für jede der elf Präparationen eine Lösung in beiden Ordnungen.</p>
+<p><strong>18 und 21 sind kausal unvergleichbar.</strong> Der Leser 18 kann die fehlende Information nicht an 21 weiterreichen. Der <a href="X6_SCALE_Integrationspruefung.pdf#page=3">Ordnungsgraph im Gutachten</a> zeigt ihre gemeinsamen Vorgänger.</p>
+</section>
+<section id="leser" aria-labelledby="titel-leser">
+<p class="eyebrow">02 · Interaktive Gegenprobe</p>
+<h2 id="titel-leser">Zwei Leserbreiten, dieselben 22 Archivfälle</h2>
+<p>Der Leser 18 vergleicht die Uhren 17 und 20. Die Ansprechbreite bestimmt, wie er bei kleinen Zeitabständen beide Eingänge gewichtet. In den 22 Archivfällen ergeben beide Breiten dieselbe Wirkung und dieselben ersten Ableitungen. Was geschieht beim halben kleinsten Abstand?</p>
+<div class="lab">
+<strong id="gap">Zeitabstand der Uhren 17 und 20</strong>
+<div class="choices" role="group" aria-labelledby="gap" hidden>
+<button id="archiv" type="button" aria-pressed="false" aria-controls="befund">Kleinster Archivabstand</button>
+<button id="halb" type="button" aria-pressed="true" aria-controls="befund">Halber Abstand</button>
+</div>
+<div id="befund" role="status" aria-live="polite" aria-atomic="true">
+<p id="zustand">Halber Abstand · x = h∗/2</p>
+<div class="pair">Breite h∗/3 <span id="eng">17 erhält 100 % · 20 erhält 0 %</span></div>
+<div class="track" aria-hidden="true" id="balken-eng" style="--a:100%"><b></b><i></i></div>
+<p id="eng-text" class="comment">Die Regel wählt allein Uhr 17. Eine vollständige Lösung ist unter den S2-Bedingungen ausgeschlossen.</p>
+<div class="pair">Breite h∗ <span id="weit">17 erhält 75 % · 20 erhält 25 %</span></div>
+<div class="track" aria-hidden="true" id="balken-weit" style="--a:75%"><b></b><i></i></div>
+<p id="weit-text" class="comment">Für diese Aufteilung existieren Lösungen in N25 und N26.</p>
+<p class="conclusion" id="schluss">Die Anteile allein verfehlen in der Wirkungsklammer den Beitrag 3Dh∗/8. Der Unterschied beeinflusst auch die Gleichungen der Uhren.</p>
+</div></div>
+<noscript><p>Beim kleinsten Archivabstand geben beide Regeln Uhr 17 den Anteil 100 % und Uhr 20 den Anteil 0 %. Oben ist der halbe Abstand dargestellt.</p></noscript>
+<details><summary>Formel und Grenzen des Vergleichs</summary>
+<p>Der Abstand ist x = t₂₀ − t₁₇, der Versatz des Lesers D = t₁₈ − (t₁₇ + t₂₀)/2. Für eine Breite h gilt σ = max(−1, min(1, x/h)). Die Anteile von 17 und 20 sind (1 + σ)/2 und (1 − σ)/2. In der Klammer der S2-Wirkung kommt zum gewichteten Mittel der Zeitquadrate der Term Dh(1 − σ²)/2 hinzu. Die gesamte Klammer trägt den Vorfaktor εw₁₈/2.</p>
+<p>ε = 10⁻¹¹ ist die Differenz der beiden ursprünglichen A7-Linkwerte. Für H, k = 32, W = 2049 und K = 2²² ergibt der kleinste archivierte Impulsabstand die Breite h∗ = 4,532337188720703125 · 10⁻²¹. Am halben Abstand liegt x über h∗/3, sodass der Ausschluss der scharfen Auswahl greift. Bei h∗ verwendet der Existenzbeweis je Ordnung eine eigene Ausgangszeit t₉.</p>
+<p>Die Anzeige berechnet die Aufteilung. Die Aussagen über Existenz und Ausschluss stammen aus den <a href="X6_SCALE_Integrationspruefung.pdf#page=5">geprüften S2-Rechnungen</a>. Der Versuch bestimmt keine physikalische Breite.</p>
+</details>
+</section>
+<section>
+<p class="eyebrow">03 · Materietransport</p>
+<h2>Kann ein positiver Strom die Reaktionen erklären?</h2>
+<p><strong>Für die offene Variante A scheitern beide Vorzeichen.</strong> Auf den vorhandenen kausalen Verbindungen kann kein nichtnegativer Vorwärtsstrom die vollständigen Reaktionen J oder −J als Ausgang minus Eingang reproduzieren.</p>
+<h3>Am Ende der Ordnung</h3>
+<p>Am maximalen Ereignis 10 gibt es keinen Ausgang. Ein solcher Strom kann dort höchstens eine Bilanz von null haben. Die stationäre Wirkung liefert jedoch</p>
+<span class="formula">J₁₀ &gt; 15 w₁₀ (t₁₀ − t₇) &gt; 0.</span>
+<h3>Am Anfang der Ordnung</h3>
+<p>Für die Menge {0, 1} gibt es nur ausgehende Verbindungen über den Rand. Die Gegenrichtung −J liefert dort eine negative Summe. Aus den geprüften Zeitgrenzen folgt</p>
+<span class="formula">J₀ + J₁ &gt; 1,045.</span>
+<p>Der <a href="X6_SCALE_Integrationspruefung.pdf#page=4">Beweis auf Seite 4</a> hält alle Knotenreaktionen einschliesslich der offenen Ränder fest. Ein eigener Materiestrom mit begründeten Quellen, zusätzlichen Anschlüssen oder Speichern bleibt möglich.</p>
+</section>
+<section>
+<p class="eyebrow">04 · Quantenhistorien</p>
+<h2>Erhaltene Ladung lässt Interferenz zu</h2>
+<p>Im <a href="X6_SCALE_Integrationspruefung.pdf#page=7">Zweiwegbeispiel</a> bleibt die Ladung erhalten. Die beiden Wege zu einem Ausgang haben zusammen das Quantenmass 1, ihre Einzelbeiträge summieren sich nur zu ½. Die Differenz stammt aus der Interferenz. Betrachtet man nur die Endausgänge, verschwinden die Kreuzterme zwischen ihnen.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Die Prüfung betrifft endliche Modelle. Eine externe Replikation, die physikalische Entstehung der Uhren und der kontrollierte Übergang zur relativistischen Dynamik bleiben offen.</p>
+</section>
+<section>
+<p class="eyebrow">05 · Reproduktion</p>
+<h2>Wie wurde nachgerechnet?</h2>
+<p>Die interne Prüfung bestätigte 1’408 Zertifikate und 22 lokale Lösungen. Die S2-Ergebnisdatei wurde bytegleich reproduziert. Das <a href="X6_SCALE_Integrationspruefung_Pruefpaket.zip">ZIP</a> enthält die Prüfprogramme, Ergebnisdaten und eine Anleitung.</p>
+<p>Mit Python ab 3.11 lädt der folgende Aufruf nach dem Entpacken vier fest vorgegebene JSON-Dateien und prüft ihre SHA-256-Werte.</p>
+<p><code>python3 -IBS verify.py --online</code></p>
+<p>Der vollständige Kontrolllauf benötigt eine lokale Kopie des <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/82aba6315f1efe80142fc8fdce946612312449a5">geprüften GitHub-Stands</a>. Die <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_integrationspruefung_v1_0/pruefung/">Prüfanleitung</a> beschreibt beide Wege.</p>
+<details><summary>SHA-256 der Downloads</summary>
+<p>Gutachten</p><code>c36d00d6eec183cc7307e53ad8a80650fcfe57ea5df2a36ed7fa0a9dea159e31</code>
+<p>Prüfpaket</p><code>2e55c6433f3442ef151f7c509b3c2cbb27ac41785fe9a454adf1e1735892983a</code>
+</details>
+</section>
+</main>
+<footer>
+<a href="../../../../de/index.html#cst-dust-collapse">Forschungsportal</a>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_integrationspruefung_v1_0/">Quellen auf GitHub</a>
+<a href="SHA256SUMS">Prüfsummen</a>
+<a href="../x6_scale_s2_v1_0/">S2 · Kopplungen</a>
+<a href="../x6_scale_reserveabfluss_v1_0/">Reserveabfluss</a>
+</footer>
+<script>
+(function () {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const archive = el('archiv'), half = el('halb');
+  function choose(value) {
+    const full = value === 1;
+    archive.setAttribute('aria-pressed', String(full));
+    half.setAttribute('aria-pressed', String(!full));
+    el('zustand').textContent = full ? 'Kleinster Archivabstand · x = h∗' : 'Halber Abstand · x = h∗/2';
+    for (const [key, width] of [['eng', 1/3], ['weit', 1]]) {
+      const sigma = Math.max(-1, Math.min(1, value / width));
+      const percent = 50 * (1 + sigma);
+      el(key).textContent = '17 erhält ' + percent + ' % · 20 erhält ' + (100 - percent) + ' %';
+      el('balken-' + key).style.setProperty('--a', percent + '%');
+    }
+    el('eng-text').textContent = full ? 'Diese Breite erhält die archivierte Lösung.' : 'Die Regel wählt allein Uhr 17. Eine vollständige Lösung ist unter den S2-Bedingungen ausgeschlossen.';
+    el('weit-text').textContent = full ? 'Diese Breite erhält dieselbe archivierte Lösung.' : 'Für diese Aufteilung existieren Lösungen in N25 und N26.';
+    el('schluss').textContent = full ? 'Beide Breiten geben dieselben Anteile. Der zusätzliche Geräteterm verschwindet in allen 22 Archivfällen.' : 'Die Anteile allein verfehlen in der Wirkungsklammer den Beitrag 3Dh∗/8. Der Unterschied beeinflusst auch die Gleichungen der Uhren.';
+  }
+  archive.addEventListener('click', () => choose(1));
+  half.addEventListener('click', () => choose(0.5));
+  document.querySelector('.choices').hidden = false;
+  choose(0.5);
+})();
+</script>
+</body></html>
+

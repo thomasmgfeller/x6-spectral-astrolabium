@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE · What must a causal clock explain?
+
+**21 December 2026.** In open variant A on N25 and N26, neither J nor −J can be the divergence of a nonnegative forward flow if all node reactions are held fixed and no external edges or storage are added. Two response widths reproduce the same 22 archived cases. Halving the smallest input gap separates their predictions. The internal review checked 1,408 certificates and reproduced the S2 results byte for byte. **P3 HOLD.**
+
+[Review (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_integrationspruefung_v1_0/) · [Compare reader widths (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_integrationspruefung_v1_0/#leser) · [PDF](research/rax_cqg/dust_collapse/x6_scale_integrationspruefung_v1_0/X6_SCALE_Integrationspruefung.pdf) · [Reproduction package](research/rax_cqg/dust_collapse/x6_scale_integrationspruefung_v1_0/X6_SCALE_Integrationspruefung_Pruefpaket.zip) · [Verification](research/rax_cqg/dust_collapse/x6_scale_integrationspruefung_v1_0/README.md)
+
 ## X6-SCALE · Carrying reserve errors out of the device
 
 **21 December 2026.** An extra outgoing axis carries both reserve errors through a reversible rotation with positive, nonsingular kinetic energy. With an accurate archive clock and a precisely parked axis, each reset is exact. A fresh running reference with bounded errors keeps the handover window open for any number of carriers. Each cycle requires a prepared input. Reuse remains open. **P3 HOLD.**

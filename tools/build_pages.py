@@ -33,6 +33,11 @@ ROOT_FILES = {
 # These two applications construct some data URLs dynamically. Keep the complete
 # app/ tree above and these external payloads; do not depend on JS string parsing.
 RUNTIME_FILES = {
+    # X6-SCALE review of causal clocks and forward flows on N25 and N26.
+    'research/rax_cqg/dust_collapse/x6_scale_integrationspruefung_v1_0/README.md',
+    'research/rax_cqg/dust_collapse/x6_scale_integrationspruefung_v1_0/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_scale_integrationspruefung_v1_0/pruefung/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_scale_integrationspruefung_v1_0/X6_SCALE_Integrationspruefung_Pruefpaket.zip',
     # X6-SCALE reserve error transfer through an extra outgoing axis.
     'research/rax_cqg/dust_collapse/x6_scale_reserveabfluss_v1_0/README.md',
     'research/rax_cqg/dust_collapse/x6_scale_reserveabfluss_v1_0/SHA256SUMS',

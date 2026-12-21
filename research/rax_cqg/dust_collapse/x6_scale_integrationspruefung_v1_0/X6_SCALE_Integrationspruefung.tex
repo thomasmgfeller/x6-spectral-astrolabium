@@ -1,0 +1,338 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=22mm,bottom=22mm,left=18mm,right=18mm,headheight=15pt,footskip=27pt]{geometry}
+
+\usepackage{fontspec,amsmath,unicode-math}
+\setmainfont[BoldFont={Lato Bold}]{P052}
+\setsansfont{Lato}
+\setmathfont{Latin Modern Math}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{booktabs,calc,longtable,array,fancyhdr,titlesec,needspace,xcolor}
+\definecolor{navy}{HTML}{112E42}
+\definecolor{teal}{HTML}{006D65}
+\definecolor{sub}{HTML}{446072}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksdepth=3,pdftitle={X6-SCALE | Prüfung der Integrationsvorschläge}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\bfseries\small\color{teal}X6-SCALE\hspace{1em} / \hspace{1em} CST-DUST / RAX-CQG}
+\rhead{\sffamily\small\color{sub}Prüfung der Integrationsvorschläge\quad ·\quad 21. Dezember 2026}
+\lfoot{\sffamily\footnotesize\color{sub}CST-DUST\quad /\quad Methodengutachten\quad ·\quad N25 und N26}
+\rfoot{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\footrulewidth}{.25pt}
+\titleformat{\section}{\fontsize{21}{25}\selectfont\bfseries\color{navy}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{teal}}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{navy}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{2pt}
+\setcounter{secnumdepth}{-1}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\LTpre{5pt}\setlength\LTpost{5pt}
+\setlength\tabcolsep{5pt}
+\setlength\emergencystretch{3em}
+\renewcommand\arraystretch{1.18}
+\providecommand{\tightlist}{\setlength{\itemsep}{3pt}\setlength{\parskip}{1pt}}
+\linespread{1.025}\raggedbottom\clubpenalty=9000\widowpenalty=9000
+\begin{document}\color{navy}\raggedright
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\parskip}{4pt}
+
+\definecolor{rust}{HTML}{A54125}
+\definecolor{mint}{HTML}{E1F2ED}
+\definecolor{sunset}{HTML}{FFE9DB}
+\setlength{\fboxsep}{9pt}
+\newcommand{\boxtext}[2]{\par\smallskip\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\smallskip}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\parskip}{5pt}
+
+\newcommand{\repo}[2]{\href{https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/82aba6315f1efe80142fc8fdce946612312449a5/research/rax_cqg/dust_collapse/#1}{#2}}
+\newcommand{\rax}{\href{https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/82aba6315f1efe80142fc8fdce946612312449a5/docs/research/rax/cqg-v0.1/ARCHITECTURE.md}{RAX-CQG §§ 4–7}}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\ex}[1]{\par{\small\sffamily\bfseries\color{rust}#1}\par}
+\newcommand{\titlep}[2]{\clearpage\section{#1}\vspace{-4pt}{\sffamily\small\bfseries\color{teal}#2}\par\smallskip}
+\newcommand{\fl}[1]{\vfill{\footnotesize\sffamily\color{sub}#1}\par}
+\newcommand{\sz}{\fontsize{11.4}{14.4}\selectfont}
+\newcommand{\sone}{\repo{x6_scale_s1_v1_0/pruefung/X6_SCALE_S1_Wirkung.md}{S1 · Wirkung}}
+\newcommand{\stwo}{\repo{x6_scale_s2_v1_0/pruefung/X6_SCALE_S2_Kopplungen.md}{S2 · Kopplungen}}
+\newcommand{\afive}{\repo{p3_autonomie_ereignis_21_v0_1/Nachweis.md}{Autonomie 5}}
+\newcommand{\trip}{\repo{p3_anfangsreaktionen_v0_1/pruefung/Nachweis.md}{Anfangsreaktionen}}
+\newcommand{\aseven}{\repo{p3_autonomie_7_v0_1/pruefung/Nachweis.md}{Autonomie 7}}
+\sz
+\section{Was muss eine kausale Uhr erklären?}
+{\large\sffamily\bfseries\color{teal}Gutachten zu den zwei Vorschlägen für X6-SCALE}\par
+\smallskip
+\boxtext{mint}{\textbf{Empfehlung.} Die relationale Feldtheorie eignet sich als nächster Arbeitsansatz. Der entscheidende Test liegt vor dem Ablesen der Uhr. Kann das Modell die Gewichte bei 16 und 19 rechtzeitig erzeugen und damit die richtige Zeit bei 21 bestimmen?}
+
+Die beiden Texte trennen sinnvoll zwischen einer diskreten Menge von Ereignissen und den Werten eines darauf definierten Feldes. Bereits die Wahl eines reellen Feldes auf einer endlichen Ordnung ist mathematisch zulässig. Ihre physikalische Begründung erfordert Aussagen über Präparation, Entwicklung, Auslese und den Vergleich mit Messdaten.
+
+\subsection{Drei Wege mit unterschiedlicher Beweislast}
+\begin{tabular}{@{}p{.22\linewidth}p{.735\linewidth}@{}}
+\toprule
+\textbf{Ansatz} & \textbf{Urteil für N25 und N26} \\
+\midrule
+A · Relationale Felder & Konstruktiv prüfbar. Dieselbe Regel muss mit lokal verfügbaren Eingängen die Zustände erzeugen und die bekannten Randreaktionen erklären.\\[5pt]
+B · Rekonstruktion aus der Ordnung & Für die feste Asymmetrie von A7 bereits ausgeschlossen, wenn die Regel deterministisch, kovariant und auf die nackte Ordnung beschränkt ist. Andere Observablen und statistische Rekonstruktionen bleiben offen.\\[5pt]
+C · Quantale Historien & Als eigene Hypothese zulässig. Eine gemeinsame Historie von Ordnung und Feldern braucht ein Mass, physikalische Randzustände und klar definierte Alternativen. Eine angenommene Quantenstruktur entspricht dem Profil CQG-Q.\\
+\bottomrule
+\end{tabular}
+
+\subsection{Was die gemeinsame Prüfung geändert hat}
+\textbf{Erstens} enthält S1 bereits eine gemeinsame stationäre Wirkung. Die Aufgabe ist nun, ihren Zusammenhang mit einer kausalen Entwicklung und den Geräten zu zeigen.
+
+\textbf{Zweitens} scheitert eine direkte physikalische Deutung der vollständigen Reaktionen als Divergenz eines nichtnegativen Vorwärtsstroms. Seite 4 beweist dies für beide Vorzeichen im angegebenen Modell.
+
+\textbf{Drittens} treffen zwei endliche Leserbreiten alle 22 Archivfälle. Eine einzige veränderte Präparation trennt sie. Eine Drehung mit den richtigen Anteilen kann dabei die falsche Wirkung liefern.
+
+\boxtext{sunset}{\textbf{Reichweite.} Interne mathematische Prüfung mit fünf fachlich getrennten Teilprüfungen. Keine externe Replikation, keine experimentelle Bestätigung. Der Kontinuumsgrenzwert, die Einstein-Dynamik und die Quantengravitation bleiben offen. P3 bleibt auf HOLD.}
+\fl{Geprüft wurden die übermittelten Texte. An mehreren Stellen fehlen Gleichungen und Quellenangaben. Die nachfolgend verwendeten Formeln sind aus dem Projekt belegt oder als eigene Prüfungen gekennzeichnet.}
+
+\titlep{Was S1 und S2 bereits leisten}{01 \quad Bestand der Theorie \quad / \quad Stationäre Variante A}
+\sz
+Auf der \textbf{festen, markierten} Ordnung $C$ verwendet S1 im geprüften Sektor mit verschwindendem Skalarfeld die dimensionslose Wirkung
+\[
+\begin{aligned}
+\mathcal I_A={}&g_D D(C)-\tfrac12\sum_j w_j F_j
+-\tfrac{s}{2}\big[(t_3-19/6)^2+(t_7-7)^2\big]+(W-2048)t_3\\
+&-\pi^\top(t_Z-\tau)+\tfrac1{2K}\pi^\top M\pi,\\
+F_j={}&19+\sum_{i\prec j}c_{ij}(t_j-t_i)^2,\qquad M=I_4+\mathbf1\mathbf1^\top .
+\end{aligned}
+\]
+Hier sind $s=2^{21}$ und $Z=(15,17,20,22)$. $D(C)$ ist bei fester Ordnung konstant. Aus Variation nach $\pi$ und $t_Z$ und der anschliessenden Auswahl $\pi=p$ folgen
+\[
+t_Z=\tau+Mp/K,\qquad J_Z=p,\qquad t_{20}-t_{17}=(p_{20}-p_{17})/K.
+\]
+Die letzte Gleichung benutzt $\tau_{17}=\tau_{20}$. Wer $\pi$ vor der Variation durch $p$ ersetzt, verliert die vier Gleichungen für die Zeitmarken. Die Herkunft von $\tau,p,K$ bleibt zu erklären. Die sieben offenen Ausgangsvariablen tragen in allen 22 S1-Beispielen von null verschiedene Ableitungen.
+
+\subsection{Warum vier Gewichte besonders sind}
+Ein frei variiertes inneres positives Gewicht verlangt $F_j=0$. Mit den S1-Vorgaben gelten $F_{17}=19+t_{17}^2$, $F_{20}=19+t_{20}^2$ und
+\[
+\begin{aligned}
+F_{15}&=19+16t_{15}^2-9(t_{15}-1)^2+(t_{15}-t_2)^2>0,\\
+F_{22}&=19-8t_{22}^2+\sum_{i\in\{1,17,20\}}(t_{22}-t_i)^2<19-5t_{22}^2<0 .
+\end{aligned}
+\]
+Alle 76 Tabellenzeilen sichern $t_{22}>5$. Damit scheitert diese freie Variation an allen vier Orten. $w_Z=0$ folgt erst aus der Modellwahl zwischen freiem positivem Gewicht und festem Nullgewicht. Eine Theorie mit anderen Zwängen müsste erneut variiert werden.
+
+\subsection{Sechs geänderte Links, drei Korrekturstärken}
+{\small
+\begin{tabular}{@{}p{.53\linewidth}ll@{}}
+\toprule
+\textbf{Paar} & \textbf{Änderung} & \textbf{Gesamtwert}\\
+\midrule
+$15\to16$, $16\to18$, $17\to18$, $18\to7$ & $-10^{-11}$ & $1-10^{-11}$\\
+$22\to7$ & $-89/8$ & $-81/8$\\
+$22\to21$ & $19969/256$ & $20225/256$\\
+\bottomrule
+\end{tabular}}\par
+S2 identifiziert diese sechs Änderungen aus stationären Feldern bei festem Kern auf Nichtlinks. Die Ränge betragen 30 von 40 und 33 von 45. Einzeln bestimmt sind 30 bzw. 29 Linkwerte. Die Inversion erklärt die Zahlen noch nicht aus einem unabhängigen physikalischen Gesetz.
+ 
+\textbf{S3 und S4 präzisieren das Ziel.} Unter den fünf geprüften Marken genügen 1 und 3 gemeinsam für die Rollen und 3 allein für die Linkarten bei ungeordnetem Quellenpaar. Keine der 32 Auswahlen trennt 17 und 20. Bei ursprünglichen Impulsen scheitern gleiche nichtnegative konstante Leserwerte. Bei offenen Ausgängen reichen in allen 22 Fällen bereits 99,3 Prozent der ursprünglichen Differenz für die Existenz. Die Endreaktionen verändern sich.
+
+\fl{Projektquellen \quad \sone \quad · \quad \stwo \quad · \quad \repo{x6_scale_s4_v1_0/README.md}{S4 · Abhängigkeit von den Impulsen}}
+
+\titlep{Wo die Information fehlen kann}{02 \quad Kausalordnung \quad / \quad Eigene Strukturprüfung der archivierten Relationen}
+\sz
+\begin{center}
+\begin{tikzpicture}[x=1.97cm,y=1.14cm,>=Stealth,nd/.style={circle,minimum size=7.9mm,draw=teal!90,thick,fill=mint,inner sep=0pt,font=\sffamily\bfseries\small},hi/.style={nd,draw=rust,fill=sunset}]
+\foreach \i/\x/\y in {0/0/1,1/1.2/1,2/2.4/1,15/3.6/1,17/2.4/2.65,20/2.4/-.65,22/6/-.65} \node[nd] (n\i) at (\x,\y){\i};
+\foreach \i/\x/\y in {16/4.8/1,19/6/1,18/6/2.65,21/7.2/1} \node[hi] (n\i) at (\x,\y){\i};
+\foreach \a/\b in {0/1,1/2,2/15,15/16,16/19,19/21,22/21,0/17,0/20,17/18,20/22,16/18} \draw[->,thick,sub] (n\a)--(n\b);
+\draw[->,thick,sub,rounded corners=7pt] (n1) -- (1.9,-1.37) -- (5.12,-1.37) -- (n22);
+\draw[->,thick,sub,rounded corners=7pt,preaction={draw=white,line width=3pt}] (n17) -- (3,1) -- (n22);
+\draw[->,thick,sub,rounded corners=7pt,preaction={draw=white,line width=3pt}] (n20) -- (4.2,1) -- (n18);
+\end{tikzpicture}
+\end{center}
+\textbf{Gemeinsamer Ausschnitt.} Dargestellt sind die Vergangenheiten von 18 und 21 samt beiden Zielen. Pfeile zeigen direkte Links. Linienkreuzungen ohne Kreis sind keine Ereignisse. 18 und 21 sind unvergleichbar. S1 summiert auch über vergleichbare Paare jenseits der direkten Links.
+
+\subsection{Die Uhr bei 21}
+In beiden Ordnungen ist die strikte Vergangenheit von 21 gleich $\{0,1,2,15,16,17,19,20,22\}$. Die direkten Vorgänger sind 19 und 22. Bei derselben Präparation sind die Vorgängerzeiten gleich. Die Gleichung $F_{21}=0$ lässt zwei Wurzeln zu. Im stationären System erzwingt N25 die kleinere und N26 die grössere. Bei gleicher Tabellenzeile und Existenz beider Lösungen gilt $t_{21}^{26}-t_{21}^{25}>0{,}00002$.
+
+Autonomie 6 trennt die vorhandenen Lösungen bei gemeinsamer Präparation durch
+$\max(|\Delta w_{16}|,|\Delta w_{19}|)>0{,}00001227$. Mit den ausgewiesenen Hilfsdaten lässt sich der Zweig ablesen. Die Gleichung $J_{21}=0$ enthält auch Nachfolger. Der Koeffizient $c_{21,24}$ ist in N25 gleich $-9$, in N26 gleich $1$.
+
+\boxtext{mint}{\textbf{Die engere Frage liegt bei 16 und 19.} Bei 16 stehen nur $0,1,2,15$ in der Vergangenheit. Bei 19 kommt 16 hinzu. Ohne vorab übermittelte Impulsdifferenz oder andere unterscheidende Daten kann eine deterministische Regel in der Informationsklasse von Autonomie 7 höchstens eine der elf geprüften Präparationen abdecken. Für alle elf gibt es Lösungen in beiden Ordnungen.}
+
+\subsection{Kein Wachstum von N25 zu N26 um genau ein Ereignis}
+Für ein vergangenheitsabgeschlossenes Teilstück mit 25 Ereignissen müsste man in N26 ein maximales Ereignis entfernen. Die einzigen Möglichkeiten sind 10 und 25. Von 205 strikten Relationen bleiben 184 oder 189 übrig. N25 hat 190. Damit scheitert selbst eine Umbenennung. Die Orte 0 bis 23 bilden dagegen eine gemeinsame abgeschlossene Teilordnung. Die Gleichheit der dortigen \emph{Felder} ist separat zu prüfen.
+ 
+Für eine echte Präfixabbildung $\pi$ wäre etwa $\mathcal D_n(A,B)=\mathcal D_{n+1}(\pi^{-1}A,\pi^{-1}B)$ zu testen. Dieser Test ist auf das Paar als zwei aufeinanderfolgende Stufen wegen der fehlenden Einbettung nicht anwendbar.
+
+\fl{Quellen \quad \afive \quad · \quad \repo{p3_autonomie_6_v0_1/pruefung/Nachweis.md}{Autonomie 6} \quad · \quad \aseven \quad · \quad \repo{p3_anfangsreaktionen_v0_1/pruefung/Modell.json}{Ordnungsdaten}}
+
+
+\titlep{Ein Ausschluss für den Materiestrom}{03 \quad Eigene Folgerung aus S1 \quad / \quad Beide Vorzeichen, beide Ordnungen}
+\sz
+\boxtext{sunset}{\textbf{Satz.} Für jede zulässige Lösung der offenen Variante A auf N25 oder N26 gibt es auf denselben kausalen Paaren keinen Strom $m_{ij}\ge0$, dessen Divergenz an \emph{allen} Orten gleich $J$ oder $-J$ ist. Es werden keine zusätzlichen Aussenkanten oder Speicher zugelassen.}
+Die S1-Zeitableitung des Staubterms liefert für feste $c_{ij}$
+\[
+ f_{ij}=c_{ij}w_j(t_j-t_i),\qquad
+ J_i=\sum_{i\prec j} f_{ij}-\sum_{k\prec i} f_{ki},\qquad \sum_iJ_i=0 .
+\]
+Der Grundwert von $c_{ij}$ ist der Eintrag der Folge $(1,-9,16,-8,0,\ldots)$ mit Index gleich der Zahl der Zwischenereignisse, beginnend bei null. Hinzu kommen die Korrekturen von Seite 2. Die letzte Identität gilt schon vor Einsetzen der Gleichungen. $f_{02}=-9(t_2-t_0)/8<0$ schliesst die unmittelbare Deutung von $f$ aus. Der folgende Nachweis erfasst auch jede andere Aufteilung auf die Kanten.
+
+\subsection{1. Das maximale Ereignis 10 schliesst das erste Vorzeichen aus}
+Setze $\Delta_i=t_{10}-t_i$. Die einzigen nicht verschwindenden Eingangskoeffizienten liefern
+\[
+ G_{10}=16\Delta_7-9\Delta_8+\Delta_9
+       -8(\Delta_{14}+\Delta_{18}+\Delta_{19}+\Delta_{22}).
+\]
+Alle vier Orte in der Klammer gehen 7 voraus und $7\prec8\prec9\prec10$. Daher $G_{10}<-15\Delta_7$ und $J_{10}=-w_{10}G_{10}>0$. Am maximalen Ort ist Ausgang minus Eingang eines nichtnegativen Vorwärtsstroms höchstens null. Ein solcher Strom kann $J$ nicht erzeugen.
+
+\subsection{2. Ein Anfangsschnitt schliesst das Gegenzeichen aus}
+Für jede vergangenheitsabgeschlossene Menge ist die Summe der Divergenzen nichtnegativ, weil nur ausgehende Kanten den Schnitt queren. Auf $A=\{0,1,2\}$ gilt nach Autonomie 5 bereits $\sum_A J_i>2{,}6$. Eine zweite, hier nachgerechnete Schranke benötigt nur die Orte 0 und 1.
+
+{\small
+Verwendet werden die offenen Daten von Seite 8 und die in S1 fixierten Gewichte $w_0=\dots=w_3=1/8$, $w_7=786361718748578919257229775609/(2\cdot10^{32})$, $w_{N-1}=2^{-20}$. Mit Index ab 0 und ohne den letzten Eintrag in N25 wähle
+\[
+Y=(1,1,0,0,0,-7,-3,0,0,0,0,-3,-3,1,-1,-3,-5,5,0,-10,0,10,10,0,0,0).
+\]
+Setze $D_j=\sum_{i\prec j}c_{ij}(Y_i-Y_j)(t_j-t_i)$. Dann gilt
+$\sum_jw_jD_j=Y^\top J=J_0+J_1+\sum_{i\in Z}Y_ip_i$.
+Nach Sammlung pro Zeitkoordinate wird jede affine Form über der Hülle aller 1’408 Zeitquader je Ordnung nach unten abgeschätzt. An $8,9,10,N-1$ genügen untere Zeitgrenzen, denn die betreffenden Steigungen sind $1,0,8,0$. Alle Spalten mit variablem positivem Gewicht haben $D_j>0{,}024$. Der feste Beitrag übersteigt in N25 den Wert $1{,}04616$ und in N26 den Wert $1{,}04584$. Nach Abzug von höchstens $18\cdot10^{-7}$ bleibt $J_0+J_1>1{,}045$. Also scheitert $-J$ schon auf $\{0,1\}$. \par}
+\textbf{Grenze.} Ort 10 ist ein offener Rand. Ein eigenständiger Materiestrom mit physikalisch begründeten Quellen, Speichern oder Randflüssen bleibt möglich. Auch eine rein innere Bilanz ist eine andere Forderung.
+\fl{Grundlage \quad \sone \quad · \quad \afive, § 3 \quad · \quad \trip \quad · \quad Eigener rational geprüfter Multiplikator im Prüfpaket}
+
+\titlep{Der Leser 18 als Gegenprobe}{04 \quad Gleiches Archiv, verschiedene Vorhersagen \quad / \quad Folgerung aus S2}
+\sz
+Bezeichne $x=t_{20}-t_{17}$ und $D=t_{18}-(t_{17}+t_{20})/2>|x|/2$. Der variable Zusatz der S2-Wirkung für die beiden Quellen lautet
+\[
+\mathcal I_{\rm Paar}=\frac{\epsilon w_{18}}2\left[D^2+\frac{x^2}{4}+D\phi_h(x)\right],
+\qquad
+\phi_h(x)=\max_{|\sigma|\le1}\left[x\sigma+\frac h2(1-\sigma^2)\right].
+\]
+Der Maximierer ist $\sigma=\max(-1,\min(1,x/h))$ für $h>0$. Die Anteile betragen $(1+\sigma)/2$ und $(1-\sigma)/2$. Die zwei Quellen sind nur ein Teil des Lesers. Als dritter direkter Eingang kommt 16 hinzu.
+
+\subsection{Zwei strikt positive Breiten}
+Für H, $k=32$, $W=2049$, $K=2^{22}$ und $p=(0,-\epsilon d/2,\epsilon d/2,0)$ gilt $x=\epsilon d/K$. Setze $d_0=0{,}001901$ und $h_*=\epsilon d_0/K=4{,}532337188720703125\cdot10^{-21}$. Diese dimensionslose Breite wurde aus dem kleinsten Archivabstand gewählt.
+
+\begin{tabular}{@{}p{.24\linewidth}p{.29\linewidth}p{.40\linewidth}@{}}
+\toprule
+\textbf{Breite} & \textbf{Alle 22 Archivfälle} & \textbf{Neue Vorgabe $d=d_0/2$}\\
+\midrule
+$h_*/3$ & Wirkung und erste Ableitungen wie S1 & $x>h_*/3$. Scharfer Zweig, keine zulässige Lösung im S2-Test.\\[3pt]
+$h_*$ & Wirkung und erste Ableitungen wie S1 & $x=h_*/2$. Lösungen in beiden Ordnungen mit Anteilen $3/4$ und $1/4$.\\
+\bottomrule
+\end{tabular}\par
+Die erste Zeile folgt aus $0<d_0/2<0{,}0016596$ und dem S2-Ausschluss. Der zweite Nachweis hält $w_{16}=0{,}036$, $t_{10}=35$ und je Ordnung ein anderes $t_9$ fest. Er belegt Existenz unter diesen Bedingungen. Der Vergleich liefert keine Messung der tatsächlichen Breite.
+
+\subsection{Was eine Drehung leisten müsste}
+Die Substitution $\sigma=\cos(2\theta)$ schreibt die Zielfunktion als
+$L(\theta)=x\cos(2\theta)+(h/2)\sin^2(2\theta)$. Ihre Ableitung ist
+\[
+ L'(\theta)=2\sin(2\theta)\big[h\cos(2\theta)-x\big].
+\]
+Beide ausgerichteten Zustände bleiben für jedes $x$ stationär. Daher wählt $L'=0$ das Maximum im Übergang nicht eindeutig. Wer nur die beiden Quadrate der Zeitabstände mit den korrekten Anteilen gewichtet, erhält $D^2+x^2/4+D\sigma x$.
+
+\boxtext{mint}{\textbf{Exakter Fehlbetrag in der eckigen Klammer.} Bei $x=h/2$ fehlen $3Dh/8$, bei $x=0$ fehlt $Dh/2$. Für die Wirkung kommt jeweils der Faktor $\epsilon w_{18}/2$ hinzu. Im gesättigten Archiv verschwinden diese Beträge. Eine Prüfung muss auch die Ableitungen im Übergang erfassen.}
+ 
+\textbf{Folgerung für die Prüfung.} Kalibrierung und Bestätigung sind zu trennen. Die vorhandenen Lösungen sind eine nützliche Kontrolle der Rechnung. Da die Breite aus diesen Fällen gewählt wurde, kann die Übereinstimmung ihre physikalische Herkunft nicht bestätigen.
+\fl{Quelle \quad \stwo, Abschnitte zur Aufteilung, Rückwirkung und Fortsetzung. Der Vergleich zweier positiver Breiten und der Winkeltest sind Folgerungen dieser Prüfung.}
+
+\titlep{Variation, Gatter und Energie}{05 \quad Drei getrennte Anforderungen an ein Entwicklungsmodell}
+\sz
+\subsection{Eine diskrete Wirkung kann eine Vorwärtsregel zulassen}
+Als Standardform der im Text fehlenden Kettengleichung nehmen wir
+\[
+ S=\sum_k L_d(q_k,q_{k+1}),\qquad
+ D_2L_d(q_{k-1},q_k)+D_1L_d(q_k,q_{k+1})=0 .
+\]
+Bei festem Anfangspaar und invertierbarer gemischter Ableitung $D_{12}L_d$ kann man lokal nach $q_{k+1}$ auflösen. Auf einer verzweigten Ordnung sind verfügbare Eingänge, Zahl der Unbekannten, Rang, Mehrdeutigkeit und Fortsetzbarkeit gesondert zu prüfen.
+ 
+Für feldabhängige Kopplungen kommt zur Variation von $\mathcal I_d$ der Beitrag $-\tfrac12\sum_{i\prec j}w_j(t_j-t_i)^2\delta c_{ij}$ hinzu. Für eine in Nebenbedingungen kodierte fertige Vorwärtsregel bleibt deren Herkunft zu erklären.
+
+\textbf{Ein bedingtes Hindernis.} Für unabhängige Ereignisblöcke und eine reelle $C^2$-Wirkung sei $E_i=\partial_{q_i}S$. Hängt jedes $E_i$ für beliebige Feldwerte nur von $q_j$ mit $j\preceq i$ ab, ist die Hesse-Matrix in jeder linearen Erweiterung blockdreieckig. Ihre Symmetrie erzwingt Blockdiagonalität. Ein wechselwirkender Gradient dieser direkt einseitigen Form scheidet aus. Die obige Auflösung einer Gleichung nach dem nächsten Zustand bleibt möglich. Die S2-Hüllfunktion ist an den Sättigungsgrenzen nur $C^1$.
+
+\subsection{Gatter verlangen zwei verschiedene Tests}
+\textbf{Zulässige Information.} Die Auslese bei $i$ darf allein auf lokale Eingänge und die kausale Vergangenheit zugreifen. Im unitären Modell ist der Trägerbereich von $U^\dagger A_i U$ für alle lokalen Observablen $A_i$ zu kontrollieren. Eine isolierte, frei wählbare Änderung bei 18 darf bei identischer Vorbereitung die unbedingte Verteilung bei 21 nicht ändern. Das ist ein Test für ein zukünftiges Interventionsmodell. Die stationäre Rechnung allein erlaubt keine solche Intervention.
+
+\textbf{Reihenfolge.} Auf jedem erreichbaren Schnitt genügen kommutierende Operationen unvergleichbarer Ereignisse mit passenden Ein- und Ausgängen. Zwei lineare Erweiterungen einer endlichen Ordnung lassen sich durch benachbarte Vertauschungen solcher Paare verbinden. Heimlich gemeinsam benutzte Register können das zerstören. So ergeben Hadamard- und Pauli-$Z$-Gatter auf demselben Eingang $|0\rangle$ je nach Reihenfolge $|+\rangle$ oder $|-\rangle$.
+
+\subsection{Welche Grösse bleibt erhalten?}
+$R^\top R=I$ erhält die euklidische Norm. Für eine Energie $v^\top Gv$ braucht es $R^\top GR=G$. Eine zustandsabhängige Drehung kann sogar alle Richtungen auf dieselbe Achse abbilden. Für reversible Verarbeitung müssen auch Steuerung, Restkanäle und Speicher bilanziert werden.
+
+Der symplektische Schritt $p'=p-hq$, $q'=q+hp'$ folgt aus $L_d(q,Q)=(Q-q)^2/(2h)-hq^2/2$. Bei $h=1/2$ wird $(1,0)$ zu $(3/4,-1/2)$. Die Oszillatorenergie sinkt von $1/2$ auf $13/32$. Für eine Noether-Aussage sind Symmetrie, zugehörige Grösse und Randarbeit anzugeben.
+\fl{Fachliteratur auf Seite 9. Die Beispiele zu Hesse-Matrix, Gatterreihenfolge und Oszillator prüfen logische Implikationen. Sie sind keine X6-Messungen.}
+
+
+\titlep{Wann Wege interferieren}{06 \quad Quantenhistorien \quad / \quad Exakte Gegenprobe mit erhaltener Ladung}
+\sz
+Die Warnung im Entwurf ist richtig. Erhaltung allein erzwingt keine Dekohärenz. Die Rekonstruktion folgt der Konvention von \rax. Bei endlichen Historien mit Zweigvektoren $v_\alpha$ setze
+\[
+ v_A=\sum_{\alpha\in A}v_\alpha,\qquad
+ \mathcal D(A,B)=v_A^\dagger v_B/\|v_\Omega\|^2,\qquad \|v_\Omega\|^2>0.
+\]
+Damit gelten Hermitizität, getrennte Additivität für disjunkte Mengen und $\mathcal D(\Omega,\Omega)=1$. Starke Positivität folgt für jede endliche Ereignisfamilie aus der Gram-Matrix. Für mittlere Dekohärenz müssen alle komplexen Kreuzterme der gewählten Partition verschwinden.
+
+\subsection{Zwei Wege in einem einzigen Ladungssektor}
+Auf $\mathbb C^3$ sei $Q=\operatorname{diag}(1,1,2)$, die Präparation $|0\rangle$ und $R$ die übliche reelle Drehung um $\pi/4$ auf den ersten beiden Koordinaten, erweitert um die Identität auf der dritten. Setze $U_1=R$, $U_2=R^\dagger\operatorname{diag}(1,z,1)$ mit $z=e^{i\phi}$. Beide Gatter und alle Basisprojektoren $P_j$ kommutieren mit $Q$.
+
+Ohne physisches Wegregister gilt $v_{ba}=P_bU_2P_aU_1|0\rangle$. In der Reihenfolge $(b,a)=(0,0),(0,1),(1,0),(1,1)$ tragen die vier Zweige
+\[
+ \frac{|0\rangle}{2},\quad \frac{z|0\rangle}{2},\quad
+ -\frac{|1\rangle}{2},\quad \frac{z|1\rangle}{2},
+ \qquad \mathcal D=\frac14\begin{pmatrix}
+ 1&z&0&0\\ \bar z&1&0&0\\ 0&0&1&-z\\0&0&-\bar z&1
+ \end{pmatrix}.
+\]
+Das Spektrum ist $(1/2,1/2,0,0)$. Bei $z=1$ beträgt das Quantenmass der Vereinigung beider Wege zum Ausgang 0 genau 1. Die beiden Diagonaleinträge ergeben zusammen lediglich $1/2$. Die Differenz stammt aus der Interferenz. Die gröbere Partition allein nach $b$ dekohäriert für jedes $z$.
+
+Bei $z=i$ verschwinden die Realteile aller Kreuzterme. Der Term $i/4$ wird für zwei unabhängige Kopien aber zu $-1/16$. Schwache Dekohärenz kann so bei Zusammensetzung verloren gehen. In beiden Einzelbeispielen ist $\sum_{r\ne s}|\mathcal D_{rs}|=1$.
+
+\boxtext{mint}{\textbf{Was physikalisch zu zeigen ist.} Orthogonale erhaltene Endaufzeichnungen genügen in einer Paarung, die diese Orthogonalität respektiert. Ein Wegregister verändert den Versuch. Normierung und Positivität bestimmen weder die Aufzeichnung noch die Sektorgewichte.}
+
+CST-DUST kennt bereits ein stark positives Hilfsfunktional. Eine Erweiterung muss die Randpaarung, Messinstrumente und Schnittkonsistenz physikalisch begründen. Bei kontinuierlichen Feldern erfordert bereits ein endliches $C$ ein Integrationsmass oder eine gleichwertige Präzisierung des Zustandsraums.
+ 
+Ein konkreter \repo{n15_future_boundary_v0_1/README.md}{N15-Randtest} zeigt das Risiko. Zwei Pakete haben dasselbe Randbild, ihre nach Stromvorzeichen ausgewählten Teile aber nicht. Die geprüfte Auswahl ist daher auf diesem Randquotienten nicht wohldefiniert. Das betrifft die untersuchte Paarung und die getesteten Pakete.
+\fl{Projektbezug \quad \repo{histories_v0_1/PUBLICATION.md}{Positive Historien} \quad · \quad \repo{n15_quantenmass_diamanten_roadmap_v0_1/README.md}{Quantenmass und Produktprüfung} \quad · \quad \rax}
+
+\titlep{Was als Nächstes zu testen ist}{07 \quad Vorschlag für eine Integrationsprüfung \quad / \quad Kein neuer Projektbeschluss}
+\fontsize{11.1}{14}\selectfont\setlength{\parskip}{3pt}
+\textbf{Leitfrage.} Welche lokal verfügbare Präparation erzeugt die Gewichte bei 16 und 19, wählt die Uhr bei 21 und reproduziert die gemessenen oder als Ziel gesetzten Randantworten, bevor spätere Daten bekannt sind?
+
+S3 und S4 sind belegt. Vorschlag für die neue Untersuchung ist \textbf{Integrationsprüfung I1}.
+
+\subsection{1 · Zustände und Vergleich vor der Rechnung festlegen}
+Als eigene Rekonstruktion des fehlenden Schemas sei $\mathcal H=(C,\Phi,t,w,j,a,\partial)$ mit Materie, Uhren, Gewichten, Flüssen, Gerät und Rand auf $C$ gewählt. Festzulegen sind Variationen, Anfangsensemble, Observablen und Wirkung einschliesslich der Anschlüsse.
+
+\subsection{2 · Zulässige Vorwärtszustände zuerst bei 16 und 19 prüfen}
+Bei identischer lokaler Vergangenheit muss eine deterministische Regel denselben Zustand liefern. Bei zugelassener Zufälligkeit ist das unbedingte lokale Gesetz zu vergleichen. Die 22 A7-Gewichtsbänder sind in allen 231 Paarvergleichen getrennt. Werden elf Fälle allein durch ein neues diskretes Register unterscheidbar, braucht es mindestens elf Zustände, also mindestens vier Bit bei binärer Festlänge. Eine physische Übertragung ist damit noch nicht konstruiert.
+
+\subsection{3 · Randreaktionen als Ausgaben behandeln}
+Im offenen Modell ist $q=(g,k,W,K,p)$ gemeinsam vorgegeben. Für die 76 Zeilen (H mit $1\le |k|\le32$, G mit $1\le|k|\le6$, $k$ ganzzahlig), reelles $0\le W\le4096$, $K\ge2^{21}$ und $\|p\|_\infty\le10^{-7}$ gilt, sofern beide Lösungen existieren,
+\[
+ \max_{i=0,1,2}|J_i^{25}-J_i^{26}|>0{,}00018962 .
+\]
+Die Folgestudie zu Autonomie 5 trennt mindestens eine Komponente. Identische Anfangsreaktionen wären Zusatzbedingungen. Eine physikalische Rückwirkung aus der Zukunft folgt daraus nicht.
+
+\subsection{4 · Gemeinsam vorhersagen und gegen neue Fälle testen}
+Der Tausch von 17 und 20 erhält beide Ordnungen und alle fünf S3-Marken. Eine eindeutige kovariante Regel bewahrt bei symmetrischen Daten den Gleichstand. Jede neue Erklärung muss die Asymmetrie oder den Gleichstand, die drei Korrekturstärken und die Leserbreite ohne fallweise Anpassung vorhersagen. Für die Bestätigung braucht es weitere, bisher ungenutzte Präparationen oder Ordnungen.
+
+\boxtext{sunset}{\textbf{5 \quad Getrennt weiterprüfen.} Quantale Alternativen und Skalierung sind eigene Aufgaben. Die Auslaufmodelle setzen vorbereitete Träger voraus. Die Zuordnung der Speicheradresse 18 zum Leser 18 bedarf einer eigenen Begründung.}
+\fl{Quellen \quad \repo{x6_scale_s3_v1_0/README.md}{S3 · Minimalstruktur} \quad · \quad \repo{x6_scale_s4_v1_0/README.md}{S4 · A7} \quad · \quad \repo{x6_scale_a7_zweigwahl_v1_0/README.md}{Zweigwahl} \quad · \quad \repo{x6_scale_reserveabfluss_v1_0/README.md}{Reserveabfluss}}
+
+\titlep{Prüfumfang und Quellen}{08 \quad Interne Nachrechnung \quad / \quad 21. Dezember 2026}
+\sz
+\textbf{Projektstand.} \href{https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/82aba6315f1efe80142fc8fdce946612312449a5}{thomasmgfeller/x6-spectral-astrolabium · 82aba6315f1e}. Die grünen Verweise führen zu den geprüften Quellen. Fünf Teilprüfungen behandelten Wirkung, Autonomie, Variationsmechanik, Gatter und Quantenhistorien. Sie benutzen gemeinsame Projektdaten.
+
+\subsection{Was erneut gerechnet wurde}
+{\small
+\begin{tabular}{@{}p{.235\linewidth}p{.715\linewidth}@{}}
+\toprule
+\textbf{Prüfung} & \textbf{Ergebnis und Reichweite}\\
+\midrule
+\repo{p3_autonomie_6_v0_1/pruefung/kontrolle.py}{Reaktionen} & 1’408 Zertifikate, 2’816 Zeitquader, 43’648 freie Gewichtsspalten und 11’264 Ausgangssteigungen bestanden. Die Schranke gilt für vorhandene Lösungen.\\[3pt]
+\repo{p3_autonomie_7_v0_1/pruefung/zeugen_kontrolle.py}{Existenz und Bänder} & 22 lokale Lösungen mit Radien $10^{-38}$ und $10^{-60}$ bestätigt. 16 Bandungleichungen und je 231 Vergleiche für zwei Bereiche von $W$ bestanden. Der grösste Rest der separat geprüften gerundeten Zentren lag unter $1{,}01\cdot10^{-66}$.\\[3pt]
+\repo{x6_scale_s2_v1_0/pruefung/verify.py}{S2-Rechnung} & Inversion, Rollenprüfung, Fortsetzung und scharfer Ausschluss mit einzeln geprüften Quelldateien erneut berechnet. Die Datei Ergebnisse.json wurde bytegleich erzeugt.\\[3pt]
+Eigene Kontrollen & Ordnungsstruktur, beide Vorzeichen des Flusstests, zwei Leserbreiten und reelles Zweiwegmodell mit rationaler Arithmetik. Das komplexe Beispiel auf Seite 7 folgt analytisch.\\
+\bottomrule
+\end{tabular}\par}
+Die weiteren Projektbefunde wurden anhand ihrer Nachweise eingeordnet. Es gab keinen Gesamtlauf aller X6-Studien. Die interne Prüfung ersetzt keine unabhängige Auswahl der Modellannahmen oder Daten.
+
+\subsection{Einordnung in die Fachliteratur}
+{\small
+\textbf{Diskrete Felder.} \arx{1903.11544}{Surya, The causal set approach to quantum gravity} und \arx{0909.0944}{Johnston, Feynman Propagator for a Free Scalar Field on a Causal Set}. Ein diskreter Träger legt den Werteraum der Felder nicht fest.\par
+\textbf{Variation.} \href{https://doi.org/10.1007/BF01077598}{Veselov (1988)}, \href{https://doi.org/10.1017/S096249290100006X}{Marsden und West (2001)} sowie \arx{math/9807080}{Marsden, Patrick und Shkoller}. Die variationale Konstruktion trägt die Kettengleichung und geometrische Erhaltungssätze unter ihren jeweiligen Voraussetzungen.\par
+\textbf{Lokale Operationen.} \arx{0711.3975}{Arrighi, Nesme und Werner} setzen Kausalität und Unitarität eines Gesamtschritts voraus. \arx{gr-qc/0109053}{Blute, Ivanov und Panangaden} behandeln gerichtete Netze. \arx{hep-th/0302111}{Hawkins, Markopoulou und Sahlmann} unterscheiden lokale Abbildungen von der Entwicklung zwischen vollständigen Schnitten.\par
+\textbf{Historien.} \arx{1002.0589}{Dowker, Johnston und Sorkin} zur starken Positivität, \arx{quant-ph/0310181}{Diósi} zur Zusammensetzung und \arx{1007.2725}{Dowker, Johnston und Surya} zum Fortsetzungsproblem. Eine konsistente endliche Konstruktion garantiert noch keine Erweiterung auf unendliche Historien.\par}
+\boxtext{mint}{\textbf{Prüfpaket.} Die Anleitung enthält die Aufrufe für die eigene Rechnung und die getrennten Projektkontrollen. Eingaben sind durch den Commit und SHA-256 festgelegt. Die Rechnungen verwenden die Python-Standardbibliothek.}
+
+\end{document}

@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://thomasmgfeller.github.io/x6-spectral-astrolabium/'
 REPO = 'https://github.com/thomasmgfeller/x6-spectral-astrolabium'
 E = html.escape
+INTEGRATION_REVIEW_DATE = '2026-12-21'
 RESERVE_EXIT_DATE = '2026-12-21'
 BROWSER_APPS = {
     'astrolabium': ('app/index.html', 'Astrolabium öffnen →'),
@@ -71,7 +72,7 @@ def page(path, title, description, body, lang='en', translations=None, script=Fa
                   'description': description, 'url': canonical(path), 'inLanguage': lang,
                   'isPartOf': {'@type': 'WebSite', 'name': 'X6 Spectral Astrolabium', 'url': BASE}}
     if path in {'index.html', 'de/index.html'}:
-        structured['dateModified'] = RESERVE_EXIT_DATE
+        structured['dateModified'] = INTEGRATION_REVIEW_DATE
     if software:
         structured['about'] = {'@type': 'SoftwareSourceCode', 'name': 'X6 Spectral Astrolabium',
                                'codeRepository': REPO, 'description': description,
@@ -124,6 +125,11 @@ def home(path, data, content, lang):
     dust_app = 'app/staubball/index.html?lang=' + lang
     dust_path = 'research/rax_cqg/dust_collapse/'
     inventory = dust.get('inventory')
+    integration = dust['integrationReview']
+    integration_page = dust_path + 'x6_scale_integrationspruefung_v1_0/index.html'
+    integration_time = '<time datetime="' + INTEGRATION_REVIEW_DATE + '">' + E(integration['date']) + '</time>'
+    integration_links = [(integration_page, integration['study']),
+                         (integration_page + '#leser', integration['report'])]
     reserve_exit = dust['reserveExit']
     reserve_base = dust_path + 'x6_scale_reserveabfluss_v1_0/'
     reserve_time = '<time datetime="' + RESERVE_EXIT_DATE + '">' + E(reserve_exit['date']) + '</time>'
@@ -207,8 +213,8 @@ def home(path, data, content, lang):
     eigenzeit = t['eigenzeit_results']
     stability = t['stability_lab']
     body = '<section class="hero hero-visual"><div class="hero-copy"><p class="eyebrow">OPEN RESEARCH · PUBLIC PREVIEW</p><h1>' + E(t['headline']) + '</h1>' + p(t['lead'])
-    body += ('<p class="hub-update"><strong>' + reserve_time + '</strong> · '
-             + link(rel(path, reserve_links[0][0]), reserve_exit['brief']) + '</p>')
+    body += ('<p class="hub-update"><strong>' + integration_time + '</strong> · '
+             + link(rel(path, integration_links[0][0]), integration['brief']) + '</p>')
     body += '<div class="actions">' + link(rel(path, PHOTONICS_NOTEBOOK), visual['launch'], **{'class': 'button photonics-launch'})
     body += link('#cst-dust-collapse', dust['jump'], **{'class': 'button secondary'})
     body += link(rel(path, 'app/causal-stability/index.html'), stability['launch'], **{'class': 'button stability-launch'}) + link(rel(path, dust_app), dust['launch'], **{'class': 'button dust-launch'}) + link(rel(path, gauge_app), gauge['launch'], **{'class': 'button gauge-launch'}) + link(rel(path, 'app/index.html'), t['launch_astrolabium'], **{'class': 'button'}) + link(rel(path, 'app/signal-lab.html'), t['launch'], **{'class': 'button secondary'}) + link(rel(path, 'app/proper-time.html'), t['launch_proper_time'], **{'class': 'button'}) + link(rel(path, 'modules/index.html'), t['browse'], **{'class': 'button secondary'}) + link(rel(path, 'wiki/' + lang + '/index.html'), 'X6 verständlich erklärt →' if lang == 'de' else 'X6 explained simply →', **{'class': 'button secondary'}) + link('#eigenzeit-results', eigenzeit['jump'], **{'class': 'button secondary'}) + '</div></div>'
@@ -246,7 +252,13 @@ def home(path, data, content, lang):
         + link(rel(path, dust_methods), dust['paper'], **{'class': 'feature-link' if inventory else 'button'})
         + link(dust_proof, dust['proof'], **{'class': 'feature-link'}) + '</div>'
         + '<p class="feature-status">' + E(dust['scope']) + '</p></div>'
-        + '<div><div class="dust-cases"><article class="dust-case" aria-labelledby="dust-reserve-exit-title">'
+        + '<div><div class="dust-cases"><article class="dust-case" aria-labelledby="dust-integration-title">'
+        + '<p>' + integration_time + '</p><h3 id="dust-integration-title">' + E(integration['title']) + '</h3>'
+        + p(integration['text']) + '<p><strong>' + E(integration['status']) + '</strong></p>'
+        + '<div class="feature-links">'
+        + ''.join(link(rel(path, target), label, **({'class': 'button'} if i == 0 else {}))
+                  for i, (target, label) in enumerate(integration_links))
+        + '</div></article><article class="dust-case" aria-labelledby="dust-reserve-exit-title">'
         + '<p>' + reserve_time + '</p><h3 id="dust-reserve-exit-title">' + E(reserve_exit['title']) + '</h3>'
         + p(reserve_exit['text']) + '<p><strong>' + E(reserve_exit['status']) + '</strong></p>'
         + '<div class="feature-links">'
@@ -362,7 +374,7 @@ def home(path, data, content, lang):
     body += '<p>' + link(rel(path, 'docs/MODULE_REGISTRY.md'), t['register']) + ' · ' + link(rel(path, 'MODULE_REGISTRY.json'), 'JSON') + '</p>'
     body += p(t['window']) + '<p><time datetime="' + data['agent_window']['stop_local'] + '">19 October 2026, 00:00 Europe/Zurich</time> · <code>' + data['agent_window']['stop_utc'] + '</code></p></section>'
     md = '# ' + t['headline'] + '\n\n' + t['lead'] + '\n\n'
-    md += '**' + reserve_exit['date'] + '** · [' + reserve_exit['brief'] + '](' + canonical(reserve_links[0][0]) + ')\n\n'
+    md += '**' + integration['date'] + '** · [' + integration['brief'] + '](' + canonical(integration_links[0][0]) + ')\n\n'
     md += '[' + visual['launch'] + '](' + canonical(PHOTONICS_NOTEBOOK) + ')\n\n'
     md += '[' + ('Wiki: X6 verständlich erklärt' if lang == 'de' else 'Wiki: X6 explained simply') + '](' + canonical('wiki/' + lang + '/index.html') + ')\n\n'
     md += '## Causal Stability Lab\n\n' + stability['text'] + '\n\n' + stability['scope'] + '\n\n[' + stability['launch'] + '](' + canonical('app/causal-stability/index.html') + ') · [' + stability['docs'] + '](' + REPO + '/blob/main/docs/research/cspp/causal-stability-lab/README.md)\n\n'
@@ -378,6 +390,9 @@ def home(path, data, content, lang):
            + '[' + gauge['report'] + '](' + BASE + gauge_report + ') · '
            + '[' + gauge['archive'] + '](' + BASE + gauge_archive + ')\n')
     md += ('\n## ' + dust['label'] + ' · ' + dust['title'] + '\n\n' + dust['text'] + '\n\n'
+           + '### ' + integration['title'] + '\n\n' + integration['date'] + '\n\n'
+           + integration['text'] + '\n\n**' + integration['status'] + '**\n\n'
+           + ''.join('- [' + label + '](' + BASE + target + ')\n' for target, label in integration_links) + '\n'
            + '### ' + reserve_exit['title'] + '\n\n' + reserve_exit['date'] + '\n\n'
            + reserve_exit['text'] + '\n\n**' + reserve_exit['status'] + '**\n\n'
            + ''.join('- [' + label + '](' + BASE + target + ')\n' for target, label in reserve_links) + '\n'
