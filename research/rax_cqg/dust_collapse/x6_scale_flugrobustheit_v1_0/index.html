@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6-SCALE · Synchronisierung bei unbekannter Fluggeschwindigkeit</title>
+<meta name="description" content="Ein mechanischer Träger trifft mit unbekannter Zeigerphase, unbekanntem Zeigertempo und unbekannter Fluggeschwindigkeit ein. Zwei Lösungen mit Energie- und Informationsbilanz im interaktiven Vergleich.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_flugrobustheit_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1{font:500 clamp(2.2rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font-size:1.45rem;line-height:1.22;margin:0 0 .55em}
+small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.9em}
+footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #bd7439;color:#623c11}
+
+nav a:not(:first-child){background:#e3eff3}
+header p{max-width:66ch}
+footer{display:flex;flex-wrap:wrap;gap:.6em 1.25em}
+.hash{display:block;overflow-wrap:anywhere;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+.small{font-size:.92em;color:#415c68}
+h3{font-size:1.08em;margin-bottom:0;color:#05675e}h3+p{margin-top:.3em}
+@media(max-width:510px){body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div>
+<small>X6-SCALE · CST-DUST · 21. DEZEMBER 2026</small>
+<h1>Wie langsam darf der Träger ankommen?</h1>
+<p>Der Zeiger steht richtig und läuft im richtigen Tempo. Trotzdem kann die Übergabe misslingen, wenn der Träger zu spät durch die Kontaktzone fliegt. Ein kürzerer Kontakt sichert im Modell das ganze geprüfte Flugfenster.</p>
+<nav aria-label="Forschungsunterlagen">
+<a href="X6_SCALE_Flugrobustheit.html#versuch">Anflug verändern</a>
+<a href="X6_SCALE_Flugrobustheit.html">Bericht lesen</a>
+<a href="X6_SCALE_Flugrobustheit.pdf">PDF · 13 Seiten</a>
+<a href="X6_SCALE_Flugrobustheit_Pruefpaket.zip">Prüfpaket · 2,72 MB</a>
+</nav>
+</div></header>
+<main>
+<section>
+<h2>Was beim langsamen Anflug geschieht</h2>
+<p>Die <a href="../x6_scale_phase_und_tempo_v1_0/">Vorstudie #590</a> setzte ein bekanntes Flugtempo voraus. Nun sind Flugtempo, Zeigerlage und Zeigertempo gleichzeitig unbekannt. Auch der Ortsversatz kann unabhängig schwanken.</p>
+<p>Bei 87,5 Prozent Flugtempo und einem Rückstand von 1/16 kehrt der Schalter in der <a href="X6_SCALE_Flugrobustheit.html#seite6">Simulation mit der alten Kontaktzone</a> um, bevor die Kopie beginnt. Im kürzeren Kontakt R+ endet der Tausch rechtzeitig. Bis zum Abschalten bleiben 1/112 Zeiteinheit.</p>
+<p>Von 1’089 Kombinationen erfüllen 663 die bisherigen Zeitbedingungen. Die neuen Bedingungen gelten für alle 1’089 und für die Zwischenwerte. Die <a href="X6_SCALE_Flugrobustheit.html#seite5">Grafik der gesicherten Bereiche</a> zeigt, wie Flugtempo und Ortsversatz zusammenwirken.</p>
+</section>
+<section>
+<h2>Wie viel Energie braucht die Korrektur?</h2>
+<h3>R+ · Mit vorbereitetem Vorrat</h3>
+<p>Zwei gespeicherte Einheiten genügen sogar für einen anfangs stillstehenden oder rückwärts laufenden Zeiger. Der Träger behält sein Flugtempo. Der Bereich von 87,5 bis 112,5 Prozent des Solltempos ist bei einem Ortsversatz bis ±1/16 gesichert.</p>
+<h3>L · Laden beim Anflug</h3>
+<p>Die ruhende Zusatzachse erhält 1/16 Energieeinheit aus dem Flug und 31/16 aus dem Zeiger. Dafür gelten engere <a href="X6_SCALE_Flugrobustheit.html#seite7">Eingangsgrenzen</a>. Das Flugtempo darf um ±3,125 Prozent schwanken.</p>
+<p>Die ursprünglichen Zeigerwerte, der Flugzustand und die mechanische Störspur bleiben in fünf auslaufenden Lage-Impuls-Paaren erhalten. In <a href="X6_SCALE_Flugrobustheit.html#seite12">vier aufeinanderfolgenden Übergaben</a> blieb der gemeinsame Energiefehler unter 10<sup>−9</sup>.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Beide Varianten benötigen einen laufenden Geräteschalter und eine präzise vorbereitete Zusatzachse. Kraftgrenzen, Messrückwirkung, Wiederverwendung und unabhängige Replikation bleiben offen.</p>
+</section>
+<section>
+<h2>Offline nachrechnen</h2>
+<p>Das ZIP entpacken und im Ordner <code>X6_SCALE_Flugrobustheit</code> mit Python 3.12 ausführen.</p>
+<p><code>python3 -IBS verify.py</code></p>
+<p>Die Standardprüfung umfasst die Vorarbeiten und zwölf neue Ergebnisdateien. Sie kontrolliert 5’384 Variationsgleichungen, 13’122 Rückrechnungen, 56 Einzelkontakte und vier Folgekontakte.</p>
+<p class="small">SHA-256 des Reproduktionspakets</p>
+<code class="hash">c0391d26e2a957873e8aa42ad20f23f00762168560fcab962997e5ae2fd7d0e8</code>
+</section>
+</main>
+<footer>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_flugrobustheit_v1_0/">Quellen auf GitHub</a>
+<a href="SHA256SUMS">Prüfsummen</a>
+<a href="pruefung/SHA256SUMS">Prüfsummen im Archiv</a>
+</footer>
+</body></html>

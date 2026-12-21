@@ -33,6 +33,11 @@ ROOT_FILES = {
 # These two applications construct some data URLs dynamically. Keep the complete
 # app/ tree above and these external payloads; do not depend on JS string parsing.
 RUNTIME_FILES = {
+    # X6-SCALE synchronization at unknown flight speed.
+    'research/rax_cqg/dust_collapse/x6_scale_flugrobustheit_v1_0/README.md',
+    'research/rax_cqg/dust_collapse/x6_scale_flugrobustheit_v1_0/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_scale_flugrobustheit_v1_0/pruefung/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_scale_flugrobustheit_v1_0/X6_SCALE_Flugrobustheit_Pruefpaket.zip',
     # X6-SCALE pointer phase and speed at address 18.
     'research/rax_cqg/dust_collapse/x6_scale_phase_und_tempo_v1_0/README.md',
     'research/rax_cqg/dust_collapse/x6_scale_phase_und_tempo_v1_0/SHA256SUMS',

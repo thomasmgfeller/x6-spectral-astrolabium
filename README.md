@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE · Synchronization at unknown flight speed
+
+**21 December 2026.** A shorter contact allows a prepared carrier to synchronize its pointer with a running device even when pointer phase, pointer speed and flight speed are all unknown. The model covers flight speeds from 87.5% to 112.5% of nominal with independent position offsets up to 1/16 in either direction. A second design draws its starting energy from the incoming motion over a narrower range. Both retain the earlier pointer state and the disturbance record in five outgoing position–momentum pairs including flight. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_flugrobustheit_v1_0/) · [Interactive experiment (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_flugrobustheit_v1_0/X6_SCALE_Flugrobustheit.html#versuch) · [PDF](research/rax_cqg/dust_collapse/x6_scale_flugrobustheit_v1_0/X6_SCALE_Flugrobustheit.pdf) · [Reproduction package](research/rax_cqg/dust_collapse/x6_scale_flugrobustheit_v1_0/X6_SCALE_Flugrobustheit_Pruefpaket.zip) · [Verification](research/rax_cqg/dust_collapse/x6_scale_flugrobustheit_v1_0/README.md)
+
 ## X6-SCALE · Correcting pointer phase and speed at address 18
 
 **21 December 2026.** A mechanical carrier can correct two independent pointer errors at a known incoming flight speed. For a punctual arrival and small errors, the carrier exchanges energy between flight and pointer. The crossing time and outgoing speed preserve the initial pointer state. An uncertain arrival requires a time reference and additional storage. At fixed flight speed, a preloaded axis can supply the energy to start a stationary pointer. The cost of recharging and reuse remains open. **P3 HOLD.**
