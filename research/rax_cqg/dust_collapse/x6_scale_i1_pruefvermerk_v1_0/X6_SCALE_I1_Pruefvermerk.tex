@@ -1,0 +1,179 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=22mm,bottom=22mm,left=18mm,right=18mm,headheight=15pt,footskip=27pt]{geometry}
+
+\usepackage{fontspec,amsmath,unicode-math}
+\setmainfont[BoldFont={Lato Bold}]{P052}
+\setsansfont{Lato}
+\setmathfont{Latin Modern Math}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{booktabs,calc,longtable,array,fancyhdr,titlesec,needspace,xcolor}
+\definecolor{navy}{HTML}{112E42}
+\definecolor{teal}{HTML}{006D65}
+\definecolor{sub}{HTML}{446072}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksdepth=3,pdftitle={X6-SCALE | Prüfvermerk zu I1}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\bfseries\small\color{teal}X6-SCALE\hspace{1em} / \hspace{1em} CST-DUST / RAX-CQG}
+\rhead{\sffamily\small\color{sub}Prüfvermerk zu I1\quad ·\quad 21. Dezember 2026}
+\lfoot{\sffamily\footnotesize\color{sub}CST-DUST\quad /\quad Methodengutachten\quad ·\quad N25 und N26}
+\rfoot{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\footrulewidth}{.25pt}
+\titleformat{\section}{\fontsize{21}{25}\selectfont\bfseries\color{navy}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{teal}}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{navy}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{2pt}
+\setcounter{secnumdepth}{-1}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\LTpre{5pt}\setlength\LTpost{5pt}
+\setlength\tabcolsep{5pt}
+\setlength\emergencystretch{3em}
+\renewcommand\arraystretch{1.18}
+\providecommand{\tightlist}{\setlength{\itemsep}{3pt}\setlength{\parskip}{1pt}}
+\linespread{1.025}\raggedbottom\clubpenalty=9000\widowpenalty=9000
+\begin{document}\color{navy}\raggedright
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\parskip}{4pt}
+
+\definecolor{rust}{HTML}{A54125}
+\definecolor{mint}{HTML}{E1F2ED}
+\definecolor{sunset}{HTML}{FFE9DB}
+\setlength{\fboxsep}{9pt}
+\newcommand{\boxtext}[2]{\par\smallskip\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\smallskip}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\parskip}{5pt}
+
+\newcommand{\repo}[2]{\href{https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/6f74e14da530557b623501bf88a76e6931e85c71/research/rax_cqg/dust_collapse/#1}{#2}}
+\newcommand{\rax}{\href{https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/6f74e14da530557b623501bf88a76e6931e85c71/docs/research/rax/cqg-v0.1/ARCHITECTURE.md}{RAX-CQG §§ 4–7}}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\ex}[1]{\par{\small\sffamily\bfseries\color{rust}#1}\par}
+\newcommand{\titlep}[2]{\clearpage\section{#1}\vspace{-4pt}{\sffamily\small\bfseries\color{teal}#2}\par\smallskip}
+\newcommand{\fl}[1]{\vfill{\footnotesize\sffamily\color{sub}#1}\par}
+\newcommand{\sz}{\fontsize{11.4}{14.4}\selectfont}
+\newcommand{\sone}{\repo{x6_scale_s1_v1_0/pruefung/X6_SCALE_S1_Wirkung.md}{S1 · Wirkung}}
+\newcommand{\stwo}{\repo{x6_scale_s2_v1_0/pruefung/X6_SCALE_S2_Kopplungen.md}{S2 · Kopplungen}}
+\newcommand{\afive}{\repo{p3_autonomie_ereignis_21_v0_1/Nachweis.md}{Autonomie 5}}
+\newcommand{\trip}{\repo{p3_anfangsreaktionen_v0_1/pruefung/Nachweis.md}{Anfangsreaktionen}}
+\newcommand{\aseven}{\repo{p3_autonomie_7_v0_1/pruefung/Nachweis.md}{Autonomie 7}}
+\sz
+\newcommand{\asix}{\repo{p3_autonomie_6_v0_1/pruefung/Nachweis.md}{Autonomie 6}}
+\newcommand{\intp}{\repo{x6_scale_integrationspruefung_v1_0/pruefung/README.md}{Integrationsprüfung · Nr. 596}}
+\newcommand{\medium}{\fontsize{11.2}{14.3}\selectfont\setlength{\parskip}{4.2pt}}
+\section{Welche Zukunft lässt das Gewichtspaar zu?}
+{\large\sffamily\bfseries\color{teal}X6-SCALE I1 \quad / \quad Interne Prüfung der Gesamtbewertung}\par
+\smallskip
+\boxtext{mint}{\textbf{Urteil.} I1 ist als Forschungsprogramm sinnvoll. Die erste Entscheidung betrifft die Geometrie. Wenn das Modell die Gewichte früh festlegt, kann die spätere Wahl zwischen N25 und N26 in Variante A nicht mehr frei bleiben. Eine gemeinsame Entstehung von Materie und Geometrie bleibt offen.}
+\medium
+\subsection{Was «gleiche Anfangsstruktur» genau bedeutet}
+Die Ereignisse 0 bis 23 bilden in beiden Ordnungen dieselbe vergangenheitsabgeschlossene Teilordnung. Darin liegen bereits 16, 19 und 21. Dieselben Relationen garantieren weder dieselben Gewichte noch dieselben Uhren. Auch die gemeinsame Vorgabe $q=(g,k,W,K,p)$ legt den gesamten physikalischen Zustand nicht fest. N26 entsteht hier nicht durch Anfügen eines einzigen maximalen Ereignisses an N25.
+
+Sei $B_N(q)$ die Menge aller Paare $(w_{16},w_{19})$, die sich zu einer zulässigen stationären Lösung in Ordnung $N$ ergänzen lassen. Aus \asix{} folgt für alle $u\in B_{25}(q)$ und $v\in B_{26}(q)$
+\[
+                 \|u-v\|_\infty>0{,}00001227 .
+\]
+Das gilt bei gleichem $q$ im Bereich von Seite 2. Die Aussage garantiert keine Lösung für beliebiges $q$. Für elf geprüfte Vorgaben ist die Existenz in beiden Ordnungen belegt.
+
+\subsection{Zwei Versuche mit verschiedenen Antworten}
+\textbf{A \quad Die Geometrie wird später unabhängig vorgegeben.}
+Ein frühes Verfahren legt ein einziges Paar $U$ fest. Das Verfahren darf Zufall verwenden. Zählt ein Paar als Treffer, wenn es höchstens $\delta=0{,}000006135$ je Komponente von einem zulässigen Paar entfernt liegt, so kann es höchstens eine Ordnung treffen. Zwei Treffer würden durch die Dreiecksungleichung $\|u-v\|_\infty\le 2\delta$ erzwingen.
+
+Für dieselbe Verteilung von $U$ und die Trefferwahrscheinlichkeiten $P_{25},P_{26}$ gilt daher
+\[
+ P_{25}+P_{26}\le 1,\qquad
+ P_{\rm Treffer}\le\tfrac12\quad\text{bei unabhängiger, gleichwahrscheinlicher Wahl.}
+\]
+Das ist eine obere Schranke für diesen Test. Verwerfungen oder Enthaltungen zählen als ausgebliebene Treffer. Die Toleranz betrifft die zwei Gewichte bei exakt festem $q$.
+
+\textbf{B \quad Geometrie und Materie entstehen gemeinsam.}
+Verschiedene frühe Zustände dürfen unter demselben $q$ unterschiedliche Ordnungen erzeugen. In jeder korrekten Historie verrät das Paar bei bekanntem $q$ bereits, welche Ordnung zu ihr passt. Diese Zuordnung lässt die Kausalrichtung offen. Eine vorab festgelegte lokale Dynamik muss die Korrelation erzeugen und alle realisierten Zweige ausweisen.
+\boxtext{sunset}{\textbf{Praktische Kontrolle.} Die frühe Rechnung protokolliert ihre Eingaben und legt die Gewichte fest, bevor sie Daten der späteren Ordnung erhält. Die stationären Gleichungen dienen anschliessend zur Kontrolle. Wer erst nach Wahl der Ordnung die passenden frühen Werte aussucht, hat die geforderte Vorhersage nicht erbracht.}
+\fl{Projektgrundlage \quad \asix, § 3 \quad · \quad \aseven, §§ 4–6 \quad · \quad \intp\\Die Treffergrenzen sind Folgerungen für klassische Tests. Es werden keine physikalischen Wahrscheinlichkeiten angenommen.}
+
+\titlep{Was der Flussausschluss umfasst}{01 \quad S1 \quad / \quad Vollständige Reaktionen und freie Ränder}
+\medium
+\textbf{Geltungsbereich.} Für die offene Variante A in N25 und N26 gilt $1\le |k|\le32$ in Reihe H und $1\le |k|\le6$ in G, mit ganzzahligem $k$, reellem $0\le W\le4096$, $K\ge2^{21}$ und $\|p\|_\infty\le10^{-7}$. Es gelten die festen S1-Kopplungen, die dortigen Randvorgaben und die strikte Zeitordnung. Alle Grössen sind dimensionslos.
+
+\subsection{An allen Ereignissen vorgegebene Reaktionen}
+Aus dem Kantenterm der Wirkung bei festen $c_{ij}$ folgen die vorzeichenbehafteten Beiträge
+\[
+ f_{ij}=c_{ij}w_j(t_j-t_i),\qquad
+ J_i=(\operatorname{div}f)_i=\sum_{i\prec j}f_{ij}-\sum_{k\prec i}f_{ki}.
+\]
+Jede Kante kommt zweimal mit entgegengesetztem Vorzeichen vor. So folgt $\sum_i J_i=0$. Für einen nichtnegativen Vorwärtsstrom $m$ auf denselben kausalen Paaren gelten zwei zusätzliche Bedingungen.
+
+\textbf{Am Maximum 10} ist $(\operatorname{div}m)_{10}\le0$. Setze $\Delta_j=t_{10}-t_j$ für $j\prec10$. Die S1-Koeffizienten ergeben
+\[
+ -J_{10}/w_{10}=16\Delta_7-9\Delta_8+\Delta_9
+ -8(\Delta_{14}+\Delta_{18}+\Delta_{19}+\Delta_{22}).
+\]
+Jede Differenz in der Klammer übersteigt $\Delta_7$ und $0<\Delta_9<\Delta_8$. Folglich gilt $J_{10}>15w_{10}\Delta_7>0$. Das schliesst $\operatorname{div}m=J$ aus.
+
+\textbf{Am Schnitt $\{0,1\}$} kreuzen nur ausgehende Kanten die Grenze. Die Summe der Divergenzen ist daher nichtnegativ. Die rationale Intervallrechnung ergibt $J_0+J_1>1{,}045$. Damit scheitert auch $\operatorname{div}m=-J$.
+
+Die Beweise gelten für jede zulässige Lösung im genannten Bereich. Die 1’408 Zertifikate überdecken Parameterintervalle. Sie zählen weder Einzelmessungen noch unabhängige Experimente.
+
+\subsection{Gegenprobe bei freien Rändern}
+Lässt man die Divergenz an $0,1,2,8,9,10,N-1$ frei, ist \textbf{jede} Vorgabe $b_i$ im verbleibenden Inneren darstellbar. Für jedes innere $i$ gilt $0\prec i\prec a_i$ mit mindestens einem $a_i\in\{10,N-1\}$. Man setze
+\[
+ m_{0i}=\max(-b_i,0),\qquad m_{i a_i}=\max(b_i,0)
+\]
+und alle übrigen Beiträge null. Dann gilt im Inneren exakt $\operatorname{div}m=b$. Bei Beschränkung auf Links kann jede Verbindung entlang einer Kette weitergeleitet werden. Dabei werden keine Kapazitätsgrenzen vorausgesetzt.
+
+\boxtext{sunset}{\textbf{Folgerung für I1.2.} Bei frei wählbaren Grenzflüssen hat das blosse Finden einer Bilanz kaum Beweiskraft. Für $(\operatorname{div}m)_i=q_i^{\rm ext}-\Delta s_i$ müssen äussere Nettozufuhr, Speicherzunahme, Anfangsbestand und Transportgesetz vorab bestimmt werden. Die Konstruktion oben setzt $b$ bereits voraus. Eine Energiebilanz erfordert eigene Grössen und Einheiten.}
+\fl{Quellen \quad \sone \quad · \quad \trip \quad · \quad \repo{x6_scale_integrationspruefung_v1_0/pruefung/verify.py}{Vorzeichentest}\\Eigene Gegenprobe an 36 bzw. 38 vorzeichenbehafteten Basisvektoren. Deren nichtnegative Kombinationen erfassen alle inneren Vorgaben.}
+
+\titlep{Welche Information rechtzeitig eintrifft}{02 \quad I1.3 und I1.4 \quad / \quad Die ursprüngliche Variante A und der geänderte S2-Leser}
+\medium
+\subsection{Gewichte bei 16 und 19, Zeitauswahl bei 21}
+Bei 16 sind nur $0,1,2,15$ kausal früher. Bei 19 kommt 16 hinzu. Die Quellen 17 und 20 sind mit beiden Zielereignissen unvergleichbar. Die Impulsdifferenz $d=(p_{20}-p_{17})/\epsilon$ mit $\epsilon=10^{-11}$ müsste daher aus einem früheren gemeinsamen Ursprung verfügbar sein, wenn sie die Gewichtswahl beeinflussen soll.
+
+Die elf Vorgaben aus Autonomie 7 liefern an 16 dieselben erlaubten Eingaben. An 19 gilt dies bei gleichem $w_{16}$. Alle 22 Kombinationen aus Vorgabe und Ordnung haben getrennte zulässige Gewichtsbereiche. Bei gleichem $x=w_{16}$ liegen die Bänder für $y=w_{19}$ um mehr als $6{,}4486\cdot10^{-7}$ auseinander. Die Steigungen ihrer Grenzgeraden liegen im Betrag unter $0{,}025$ auf $0\le x\le0{,}1$. Für zwei Fälle folgt
+\[
+ |\Delta y|+0{,}025|\Delta x|>6{,}4486\cdot10^{-7}.
+\]
+Damit bleiben selbst Toleranzen von $3{,}1456\cdot10^{-7}$ je Gewicht trennscharf. Bei gleichverteilten, dem frühen Verfahren unbekannten Vorgaben und davon unabhängigem Zufall beträgt die Trefferquote im Mittel höchstens $1/11$, wenn die Ordnung frei mitentstehen darf. Werden auch die beiden Ordnungen jeweils unabhängig und gleichwahrscheinlich vorgegeben, sind es höchstens $1/22$. Das folgt durch Summieren der Trefferindikatoren wie auf Seite 1.
+
+\textbf{Informationsbedarf.} Ist ein Register die einzige Ergänzung der lokalen Daten, braucht eine fehlerfreie Auswahl für elf Vorgaben mindestens elf unterscheidbare Einträge. Nur bei ebenfalls vorgegebener Ordnung wären es für alle Kombinationen mindestens 22. Diese Zahl sagt nichts darüber aus, wie ein physischer Träger den Eintrag erhalten könnte.
+
+\textbf{Uhr 21.} Ihre direkten Vorgänger sind 19 und 22. Die Gewichte helfen, zwischen den beiden Wurzeln von $F_{21}=0$ auszuwählen. Für die Berechnung braucht man die Vorgängerzeiten und den Kern. Die belegte Auswahlregel benötigt die Reihe und bei G zusätzlich $d$ oder dessen lokale Rekonstruktion aus $K$ und $t_{20}-t_{17}$. Die Schwellen wurden anhand beider Modellklassen bestimmt. Ein Schwellentreffer beweist keine vollständige Lösung.
+
+\subsection{Leser 18 und die Breite der Antwort}
+Seien $D=t_{18}-(t_{17}+t_{20})/2$, $u=t_{20}-t_{17}$ und $\sigma=\max(-1,\min(1,u/h))$. Eine Drehung kann die Signalanteile $(1\pm\sigma)/2$ erzeugen. Der blossen Gewichtung der Quadrate fehlt in der S2-Klammer $Dh(1-\sigma^2)/2$, bei $u=h/2$ also $3Dh/8$. Zur Wirkung gehört noch der Faktor $\epsilon w_{18}/2$. Das grenzt diese Realisierung ein. Eine ergänzte Gerätewirkung bleibt möglich.
+
+Für H, $k=32$, $W=2049$, $K=2^{22}$ und $p=(0,-\epsilon d/2,\epsilon d/2,0)$ setze $d_0=0{,}001901$, $h_*=\epsilon d_0/K$. Beide Breiten passen auf die 22 Archivfälle. Im gesamten Bereich
+\[
+ 0{,}4\le d/d_0\le0{,}6\qquad (0{,}0007604\le d\le0{,}0011406)
+\]
+ist $h_*/3$ gesättigt und wegen $d\le0{,}0016596$ ohne zulässige Lösung. Für $h_*$ existiert in beiden Ordnungen eine Lösung mit 70 bis 80 Prozent erstem Anteil. Der Nachweis setzt $w_{16}=0{,}036$, $t_{10}=35$ sowie $t_9=21{,}51060938$ bzw. $21{,}28410561$. Das ist ein Modellvergleich mit verschiedenen Ausgangszeiten. Die tatsächliche Breite bleibt ungemessen.
+
+\fl{Quellen \quad \asix \quad · \quad \aseven \quad · \quad \stwo\\Die Bandgrenzen gelten für die ursprüngliche Variante A. Eine geänderte Leserwirkung braucht eine eigene Prüfung.}
+
+\titlep{Woran I1 gemessen werden sollte}{03 \quad Empfehlungen für das Prüfprotokoll \quad / \quad Kein Freigabebeschluss}
+\medium
+\boxtext{mint}{\textbf{Erster Meilenstein.} Dieselbe lokale Regel soll aus physikalisch beschriebenen Anfangszuständen die Gewichte bei 16 und 19 erzeugen, die Zeit bei 21 bestimmen und eine dazu passende Geometrie hervorbringen. Im gemeinsamen Testensemble bei festem $q$ sollen beide Ordnungen vorkommen. Alle Fehlläufe gehen in die Auswertung ein.}
+\subsection{I1-X als Querschnittsprüfung}
+Zu jeder Grösse sind Herkunft, Verfügbarkeit am jeweiligen Ereignis, unabhängige Kalibrierung und Rückwirkung anzugeben. Zu unterscheiden sind Ordnungsdaten, postulierte Felder, physische Randressourcen, reine Rechenparameter und abgeleitete Beobachtungsgrössen. Eine andere zulässige Ausführungsreihenfolge oder eine Umbenennung bei unveränderten relationalen Daten darf die physikalische Vorhersage nicht ändern.
+
+\textbf{Warum eine gemeinsame Wirkung allein wenig auswählt.} Für beliebige differenzierbare Vorgaben $G_k$ kann man Hilfsvariablen $\lambda_k$ einführen und schreiben
+\[
+ S=\sum_k\lambda_k^\top\bigl(z_{k+1}-G_k(z_k)\bigr).
+\]
+Variation nach $\lambda_k$ liefert genau die eingesetzten Übergänge. Bei $\lambda=0$ sind auch die übrigen Variationen erfüllt. Diese formale Konstruktion erklärt keinen einzigen Winkel. Die zulässigen Terme und Symmetrien müssen vor dem Abgleich feststehen.
+
+\subsection{Kriterien vor dem ersten Lauf}
+{\small
+\begin{tabular}{@{}p{.145\linewidth}p{.81\linewidth}@{}}
+\toprule
+\textbf{Prüfung} & \textbf{Was im Modell gezeigt werden muss}\\
+\midrule
+I1.1 & Zustandsraum, Variationen, Randterme und lokale Weiterentwicklung definieren. Eine stationäre Gesamtlösung allein liefert keine Vorwärtsregel.\\[4pt]
+I1.2 & Nichtnegative Ströme aus einem eigenen Gesetz erzeugen. Zufluss, Ausfluss, Speicher und Energie getrennt bilanzieren. Eine Nullströmung muss an einer geforderten Transportleistung scheitern.\\[4pt]
+I1.3 & Eingaben bei 16, 19 und 21 protokollieren. Weder Ordnungsnummer, Fallindex noch Endwerte dürfen die Wahl vorwegnehmen. Zusätzliche Information muss auf einem zulässigen Weg ankommen.\\[4pt]
+I1.4 & Sechs Linkänderungen und Leserantwort einschliesslich Ableitungen vorhersagen. Nach der Kalibrierung an ungenutzten Vorgaben testen. Bei geänderten Gleichungen alle betroffenen Schranken neu prüfen.\\[4pt]
+I1.5 & Randzustände, Amplituden und Messalternativen begründen. Normierung, starke Positivität und Interferenz der gewählten Alternativen prüfen. Im erhaltenen Ladungssektor aus Nr. 596 treten trotz Unitarität und positiv semidefiniter Gram-Matrix Kreuzterme von $\pm1/4$ auf.\\
+\bottomrule
+\end{tabular}\par}
+\textbf{Status.} I1.1 bis I1.4 sind klassische Forschungsziele. I1.5 und die Skalierung erfordern eigene Nachweise. Eine autonome Materie-Uhr-Theorie, Einstein-Korrespondenz und Singularitätsauflösung bleiben offen. \textbf{P3 bleibt auf HOLD.}
+\fl{Basis \quad \href{https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/6f74e14da530557b623501bf88a76e6931e85c71}{GitHub · 6f74e14da530} \quad · \quad \intp \quad · \quad \rax\\Drei fachliche Teilprüfungen und interne Nachrechnung. Fehlende Formeln der Vorlage wurden aus den Projektquellen rekonstruiert. Keine externe Replikation. Das separate Prüfpaket enthält den Offline-Lauf und die Prüfsummen.}
+\end{document}

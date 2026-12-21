@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1 · Which future is compatible with the two weights?
+
+**21 December 2026.** In open variant A with fixed inputs, one early pair of weights at 16 and 19 can match at most one of N25 and N26 within 0.000006135 per weight. An independent, equally likely choice between the two orders therefore limits the match rate to 50%. Joint generation of matter and geometry remains open. **P3 HOLD.**
+
+[Review (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_pruefvermerk_v1_0/) · [Explore the probability bound (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_pruefvermerk_v1_0/#fortsetzung) · [PDF](research/rax_cqg/dust_collapse/x6_scale_i1_pruefvermerk_v1_0/X6_SCALE_I1_Pruefvermerk.pdf) · [Offline reproduction package](research/rax_cqg/dust_collapse/x6_scale_i1_pruefvermerk_v1_0/X6_SCALE_I1_Pruefpaket.zip) · [Verification](research/rax_cqg/dust_collapse/x6_scale_i1_pruefvermerk_v1_0/README.md)
+
 ## X6-SCALE · What must a causal clock explain?
 
 **21 December 2026.** In open variant A on N25 and N26, neither J nor −J can be the divergence of a nonnegative forward flow if all node reactions are held fixed and no external edges or storage are added. Two response widths reproduce the same 22 archived cases. Halving the smallest input gap separates their predictions. The internal review checked 1,408 certificates and reproduced the S2 results byte for byte. **P3 HOLD.**
