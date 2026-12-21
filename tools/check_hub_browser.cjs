@@ -73,7 +73,12 @@ async function main() {
       assert.equal(page.url(), experiment);
       assert.equal(await page.locator('#wahl option').count(), 9);
       await page.selectOption('#wahl', 'Wechsel');
+      await page.locator('#erster').click();
+      assert.equal(await page.locator('#nr').innerText(), '1 von 3');
+      assert.match(await page.locator('#meldung').innerText(), /Freigabe vollständig/);
       await page.locator('#letzter').click();
+      assert.equal(await page.locator('#nr').innerText(), '3 von 3');
+      assert.ok(await page.locator('#letzter').isDisabled());
       assert.match(await page.locator('#meldung').innerText(), /endet zu früh/);
       await page.selectOption('#wahl', 'Lauf');
       await page.locator('#letzter').click();
