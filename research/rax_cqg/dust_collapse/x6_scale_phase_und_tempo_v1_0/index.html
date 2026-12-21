@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6-SCALE · Zeigerstand und Tempo an Adresse 18</title>
+<meta name="description" content="Wie ein Träger seine Zeigerlage und sein Zeigertempo gemeinsam korrigiert. Drei berechnete Varianten mit vollständiger mechanischer Energie- und Informationsbilanz.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_phase_und_tempo_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1{font:500 clamp(2.2rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font-size:1.45rem;line-height:1.22;margin:0 0 .55em}
+small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.9em}
+footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #bd7439;color:#623c11}
+
+nav a:not(:first-child){background:#e3eff3}
+header p{max-width:66ch}
+footer{display:flex;flex-wrap:wrap;gap:.6em 1.25em}
+.hash{display:block;overflow-wrap:anywhere;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+.small{font-size:.92em;color:#415c68}
+h3{font-size:1.08em;margin-bottom:0;color:#05675e}h3+p{margin-top:.3em}
+@media(max-width:510px){body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div>
+<small>X6-SCALE · CST-DUST · 21. DEZEMBER 2026</small>
+<h1>Woher kommt die Energie für einen zu langsamen Zeiger?</h1>
+<p>Ein Träger kommt mit unbekannter Zeigerlage und unbekanntem Zeigertempo an. Im mechanischen Modell kann er beides gleichzeitig korrigieren. Dabei bleiben seine früheren Werte ablesbar.</p>
+<nav aria-label="Forschungsunterlagen">
+<a href="X6_SCALE_Phase_und_Tempo.html#versuch">Selbst ausprobieren</a>
+<a href="X6_SCALE_Phase_und_Tempo.html">Bericht lesen</a>
+<a href="X6_SCALE_Phase_und_Tempo.pdf">PDF · 13 Seiten</a>
+<a href="X6_SCALE_Phase_und_Tempo_Pruefpaket.zip">Prüfpaket · 2,30 MB</a>
+</nav>
+</div></header>
+<main>
+<section>
+<h2>Ein Beispiel mit zwei Fehlern</h2>
+<p>Der Zeiger liegt um 1/64 zurück und läuft mit 127/128 des Solltempos. Der Flug gibt rund 0,03113 Energieeinheiten ab. Danach hat der Zeiger den richtigen Stand und das richtige Tempo. Der Träger fliegt mit 0,96837 weiter und passiert den Leser bei 0,79938 statt bei 0,75.</p>
+<p>Aus der <a href="X6_SCALE_Phase_und_Tempo.html#seite5">Lesezeit und dem Flugtempo</a> lassen sich beide anfänglichen Zeigerwerte rekonstruieren. In der <a href="../x6_scale_synchronisierung_v1_0/">Vorarbeit #589</a> war das Zeigertempo noch vorgegeben.</p>
+</section>
+<section>
+<h2>Drei Wege zur Synchronisierung</h2>
+<h3>F · Pünktlicher Flug</h3>
+<p>Die Fluglage liefert den Zeitbezug. Eine räumliche Kopplung übernimmt den Energieausgleich. Zusammen mit der Störspur genügen vier Lage-Impuls-Paare im Auslauf.</p>
+<h3>Z · Unsichere Ankunft</h3>
+<p>Bei unabhängigem Flugversatz dient der laufende Geräteschalter als Zeitreferenz. Ein fünftes Paar speichert den Flugversatz. F und Z sind für einen Phasenbetrag bis 1/64 und ein Zeigertempo von 127/128 bis 129/128 nachgewiesen.</p>
+<h3>R · Festes Flugtempo</h3>
+<p>Eine ruhende Zusatzachse mit zwei Einheiten gespeicherter Energie kann sogar einen stillstehenden Zeiger starten. Sie übernimmt die frühere Zeigerlage und den Impuls. Die <a href="X6_SCALE_Phase_und_Tempo.html#seite11">Energiebilanz</a> enthält die zwei Einheiten des vorgeladenen Vorrats.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Die Fluggeschwindigkeit im Zulauf ist bekannt. Das Modell setzt konstruierte Kopplungen und eine ideale Messung voraus. Der reale Aufwand für Nachladen und Wiederverwendung sowie die Stabilität bei ungenauer Vorbereitung bleiben offen.</p>
+</section>
+<section>
+<h2>Offline nachrechnen</h2>
+<p>Das ZIP entpacken und im Ordner <code>X6_SCALE_Phase_und_Tempo</code> mit Python 3.12 ausführen.</p>
+<p><code>python3 -IBS verify.py</code></p>
+<p>Der Standardlauf prüft die Vorarbeiten und vergleicht acht neu berechnete Ergebnisdateien byteweise. Er umfasst 1’515 lokale Zustände, 5’475 Variationsgleichungen, 5’491 Leseproben und 49 Durchgänge.</p>
+<p class="small">SHA-256 des Reproduktionspakets</p>
+<code class="hash">e77a32101dacff51c6cdcc4c470b0adf27297cecf96e0c396155d27ca2731ba0</code>
+</section>
+</main>
+<footer>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_phase_und_tempo_v1_0/">Quellen auf GitHub</a>
+<a href="SHA256SUMS">Prüfsummen</a>
+<a href="pruefung/SHA256SUMS">Prüfsummen im Archiv</a>
+</footer>
+</body></html>

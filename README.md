@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE · Correcting pointer phase and speed at address 18
+
+**21 December 2026.** A mechanical carrier can correct two independent pointer errors at a known incoming flight speed. For a punctual arrival and small errors, the carrier exchanges energy between flight and pointer. The crossing time and outgoing speed preserve the initial pointer state. An uncertain arrival requires a time reference and additional storage. At fixed flight speed, a preloaded axis can supply the energy to start a stationary pointer. The cost of recharging and reuse remains open. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_phase_und_tempo_v1_0/) · [Interactive experiment (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_phase_und_tempo_v1_0/X6_SCALE_Phase_und_Tempo.html#versuch) · [PDF](research/rax_cqg/dust_collapse/x6_scale_phase_und_tempo_v1_0/X6_SCALE_Phase_und_Tempo.pdf) · [Reproduction package](research/rax_cqg/dust_collapse/x6_scale_phase_und_tempo_v1_0/X6_SCALE_Phase_und_Tempo_Pruefpaket.zip) · [Verification](research/rax_cqg/dust_collapse/x6_scale_phase_und_tempo_v1_0/README.md)
+
 ## X6-SCALE · Synchronizing an incoming carrier at address 18
 
 **21 December 2026.** A mechanical carrier with an unknown initial pointer phase can synchronize at a known rate using a reliable time reference. For a punctual arrival, the crossing time preserves the original phase. With independent flight and pointer offsets, the device's running switch provides the reference and an extra slider stores the phase. The correction requires zero net work on the constructed trajectories. Preparing and reusing the memory remain open physical questions. **P3 HOLD.**
