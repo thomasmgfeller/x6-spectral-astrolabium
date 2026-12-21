@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1 · Local weights and the clock at event 21
+
+**21 December 2026.** A calibrated rule for the weights at 16 and 19 selects the clock at 21 for both N25 and N26. A variable split covers all 11 preparations per order and the intervening values. A fixed fraction reaches at most 9. The rule requires an early signal and a binary state that identifies the branch. The remaining fields have stationary extensions. Their autonomous dynamics and the physical energy balance remain open. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_materie_uhr_v1_0/) · [Interactive comparison (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_materie_uhr_v1_0/X6_SCALE_I1_Materie_Uhr.html) · [PDF](research/rax_cqg/dust_collapse/x6_scale_i1_materie_uhr_v1_0/X6_SCALE_I1_Materie_Uhr.pdf) · [Offline verification package](research/rax_cqg/dust_collapse/x6_scale_i1_materie_uhr_v1_0/X6_SCALE_I1_Materie_Uhr_Pruefpaket.zip) · [Reproduction](research/rax_cqg/dust_collapse/x6_scale_i1_materie_uhr_v1_0/README.md)
+
 ## X6-SCALE I1 · Which future is compatible with the two weights?
 
 **21 December 2026.** In open variant A with fixed inputs, one early pair of weights at 16 and 19 can match at most one of N25 and N26 within 0.000006135 per weight. An independent, equally likely choice between the two orders therefore limits the match rate to 50%. Joint generation of matter and geometry remains open. **P3 HOLD.**

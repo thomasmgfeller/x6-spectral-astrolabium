@@ -33,6 +33,13 @@ ROOT_FILES = {
 # These two applications construct some data URLs dynamically. Keep the complete
 # app/ tree above and these external payloads; do not depend on JS string parsing.
 RUNTIME_FILES = {
+    # X6-SCALE I1, local weights and clock at event 21.
+    'research/rax_cqg/dust_collapse/x6_scale_i1_materie_uhr_v1_0/README.md',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_materie_uhr_v1_0/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_materie_uhr_v1_0/pruefung/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_materie_uhr_v1_0/pruefung/Lauf.txt',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_materie_uhr_v1_0/X6_SCALE_I1_Materie_Uhr.tex',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_materie_uhr_v1_0/X6_SCALE_I1_Materie_Uhr_Pruefpaket.zip',
     # X6-SCALE I1 on weight selection before N25 or N26 is chosen.
     'research/rax_cqg/dust_collapse/x6_scale_i1_pruefvermerk_v1_0/README.md',
     'research/rax_cqg/dust_collapse/x6_scale_i1_pruefvermerk_v1_0/SHA256SUMS',

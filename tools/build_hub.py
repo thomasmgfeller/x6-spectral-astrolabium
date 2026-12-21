@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://thomasmgfeller.github.io/x6-spectral-astrolabium/'
 REPO = 'https://github.com/thomasmgfeller/x6-spectral-astrolabium'
 E = html.escape
+I1_CLOCK_DATE = '2026-12-21'
 I1_REVIEW_DATE = '2026-12-21'
 INTEGRATION_REVIEW_DATE = '2026-12-21'
 RESERVE_EXIT_DATE = '2026-12-21'
@@ -73,7 +74,7 @@ def page(path, title, description, body, lang='en', translations=None, script=Fa
                   'description': description, 'url': canonical(path), 'inLanguage': lang,
                   'isPartOf': {'@type': 'WebSite', 'name': 'X6 Spectral Astrolabium', 'url': BASE}}
     if path in {'index.html', 'de/index.html'}:
-        structured['dateModified'] = I1_REVIEW_DATE
+        structured['dateModified'] = I1_CLOCK_DATE
     if software:
         structured['about'] = {'@type': 'SoftwareSourceCode', 'name': 'X6 Spectral Astrolabium',
                                'codeRepository': REPO, 'description': description,
@@ -126,6 +127,11 @@ def home(path, data, content, lang):
     dust_app = 'app/staubball/index.html?lang=' + lang
     dust_path = 'research/rax_cqg/dust_collapse/'
     inventory = dust.get('inventory')
+    i1_clock = dust['i1Clock']
+    i1_clock_base = dust_path + 'x6_scale_i1_materie_uhr_v1_0/'
+    i1_clock_time = '<time datetime="' + I1_CLOCK_DATE + '">' + E(i1_clock['date']) + '</time>'
+    i1_clock_links = [(i1_clock_base + 'index.html', i1_clock['study']),
+                      (i1_clock_base + 'X6_SCALE_I1_Materie_Uhr.html', i1_clock['report'])]
     i1 = dust['i1Review']
     i1_page = dust_path + 'x6_scale_i1_pruefvermerk_v1_0/index.html'
     i1_time = '<time datetime="' + I1_REVIEW_DATE + '">' + E(i1['date']) + '</time>'
@@ -218,8 +224,8 @@ def home(path, data, content, lang):
     eigenzeit = t['eigenzeit_results']
     stability = t['stability_lab']
     body = '<section class="hero hero-visual"><div class="hero-copy"><p class="eyebrow">OPEN RESEARCH · PUBLIC PREVIEW</p><h1>' + E(t['headline']) + '</h1>' + p(t['lead'])
-    body += ('<p class="hub-update"><strong>' + i1_time + '</strong> · '
-             + link(rel(path, i1_links[0][0]), i1['brief']) + '</p>')
+    body += ('<p class="hub-update"><strong>' + i1_clock_time + '</strong> · '
+             + link(rel(path, i1_clock_links[0][0]), i1_clock['brief']) + '</p>')
     body += '<div class="actions">' + link(rel(path, PHOTONICS_NOTEBOOK), visual['launch'], **{'class': 'button photonics-launch'})
     body += link('#cst-dust-collapse', dust['jump'], **{'class': 'button secondary'})
     body += link(rel(path, 'app/causal-stability/index.html'), stability['launch'], **{'class': 'button stability-launch'}) + link(rel(path, dust_app), dust['launch'], **{'class': 'button dust-launch'}) + link(rel(path, gauge_app), gauge['launch'], **{'class': 'button gauge-launch'}) + link(rel(path, 'app/index.html'), t['launch_astrolabium'], **{'class': 'button'}) + link(rel(path, 'app/signal-lab.html'), t['launch'], **{'class': 'button secondary'}) + link(rel(path, 'app/proper-time.html'), t['launch_proper_time'], **{'class': 'button'}) + link(rel(path, 'modules/index.html'), t['browse'], **{'class': 'button secondary'}) + link(rel(path, 'wiki/' + lang + '/index.html'), 'X6 verständlich erklärt →' if lang == 'de' else 'X6 explained simply →', **{'class': 'button secondary'}) + link('#eigenzeit-results', eigenzeit['jump'], **{'class': 'button secondary'}) + '</div></div>'
@@ -257,7 +263,13 @@ def home(path, data, content, lang):
         + link(rel(path, dust_methods), dust['paper'], **{'class': 'feature-link' if inventory else 'button'})
         + link(dust_proof, dust['proof'], **{'class': 'feature-link'}) + '</div>'
         + '<p class="feature-status">' + E(dust['scope']) + '</p></div>'
-        + '<div><div class="dust-cases"><article class="dust-case" aria-labelledby="dust-i1-title">'
+        + '<div><div class="dust-cases"><article class="dust-case" aria-labelledby="dust-i1-clock-title">'
+        + '<p>' + i1_clock_time + '</p><h3 id="dust-i1-clock-title">' + E(i1_clock['title']) + '</h3>'
+        + p(i1_clock['text']) + '<p><strong>' + E(i1_clock['status']) + '</strong></p>'
+        + '<div class="feature-links">'
+        + ''.join(link(rel(path, target), label, **({'class': 'button'} if i == 0 else {}))
+                  for i, (target, label) in enumerate(i1_clock_links))
+        + '</div></article><article class="dust-case" aria-labelledby="dust-i1-title">'
         + '<p>' + i1_time + '</p><h3 id="dust-i1-title">' + E(i1['title']) + '</h3>'
         + p(i1['text']) + '<p><strong>' + E(i1['status']) + '</strong></p>'
         + '<div class="feature-links">'
@@ -385,7 +397,7 @@ def home(path, data, content, lang):
     body += '<p>' + link(rel(path, 'docs/MODULE_REGISTRY.md'), t['register']) + ' · ' + link(rel(path, 'MODULE_REGISTRY.json'), 'JSON') + '</p>'
     body += p(t['window']) + '<p><time datetime="' + data['agent_window']['stop_local'] + '">19 October 2026, 00:00 Europe/Zurich</time> · <code>' + data['agent_window']['stop_utc'] + '</code></p></section>'
     md = '# ' + t['headline'] + '\n\n' + t['lead'] + '\n\n'
-    md += '**' + i1['date'] + '** · [' + i1['brief'] + '](' + canonical(i1_links[0][0]) + ')\n\n'
+    md += '**' + i1_clock['date'] + '** · [' + i1_clock['brief'] + '](' + canonical(i1_clock_links[0][0]) + ')\n\n'
     md += '[' + visual['launch'] + '](' + canonical(PHOTONICS_NOTEBOOK) + ')\n\n'
     md += '[' + ('Wiki: X6 verständlich erklärt' if lang == 'de' else 'Wiki: X6 explained simply') + '](' + canonical('wiki/' + lang + '/index.html') + ')\n\n'
     md += '## Causal Stability Lab\n\n' + stability['text'] + '\n\n' + stability['scope'] + '\n\n[' + stability['launch'] + '](' + canonical('app/causal-stability/index.html') + ') · [' + stability['docs'] + '](' + REPO + '/blob/main/docs/research/cspp/causal-stability-lab/README.md)\n\n'
@@ -401,6 +413,9 @@ def home(path, data, content, lang):
            + '[' + gauge['report'] + '](' + BASE + gauge_report + ') · '
            + '[' + gauge['archive'] + '](' + BASE + gauge_archive + ')\n')
     md += ('\n## ' + dust['label'] + ' · ' + dust['title'] + '\n\n' + dust['text'] + '\n\n'
+           + '### ' + i1_clock['title'] + '\n\n' + i1_clock['date'] + '\n\n'
+           + i1_clock['text'] + '\n\n**' + i1_clock['status'] + '**\n\n'
+           + ''.join('- [' + label + '](' + BASE + target + ')\n' for target, label in i1_clock_links) + '\n'
            + '### ' + i1['title'] + '\n\n' + i1['date'] + '\n\n'
            + i1['text'] + '\n\n**' + i1['status'] + '**\n\n'
            + ''.join('- [' + label + '](' + BASE + target + ')\n' for target, label in i1_links) + '\n'
