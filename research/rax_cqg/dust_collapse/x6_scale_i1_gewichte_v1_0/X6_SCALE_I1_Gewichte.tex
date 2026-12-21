@@ -1,0 +1,275 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=22mm,bottom=22mm,left=18mm,right=18mm,headheight=15pt,footskip=27pt]{geometry}
+
+\usepackage{fontspec,amsmath,unicode-math}
+\setmainfont[BoldFont={Lato Bold}]{P052}
+\setsansfont{Lato}
+\setmathfont{Latin Modern Math}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{booktabs,calc,longtable,array,fancyhdr,titlesec,needspace,xcolor}
+\definecolor{navy}{HTML}{112E42}
+\definecolor{teal}{HTML}{006D65}
+\definecolor{sub}{HTML}{446072}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksdepth=3,pdftitle={X6-SCALE | I1.3 · Gewichte bei 16 und 19}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\bfseries\small\color{teal}X6-SCALE\hspace{1em} / \hspace{1em} CST-DUST / RAX-CQG}
+\rhead{\sffamily\small\color{sub}I1.3 · Gewichte bei 16 und 19\quad ·\quad 21. Dezember 2026}
+\lfoot{\sffamily\footnotesize\color{sub}CST-DUST\quad /\quad Interner Modelltest\quad ·\quad N25 und N26}
+\rfoot{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\footrulewidth}{.25pt}
+\titleformat{\section}{\fontsize{21}{25}\selectfont\bfseries\color{navy}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{teal}}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{navy}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{2pt}
+\setcounter{secnumdepth}{-1}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\LTpre{5pt}\setlength\LTpost{5pt}
+\setlength\tabcolsep{5pt}
+\setlength\emergencystretch{3em}
+\renewcommand\arraystretch{1.18}
+\providecommand{\tightlist}{\setlength{\itemsep}{3pt}\setlength{\parskip}{1pt}}
+\linespread{1.025}\raggedbottom\clubpenalty=9000\widowpenalty=9000
+\begin{document}\color{navy}\raggedright
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\parskip}{4pt}
+
+\definecolor{rust}{HTML}{A54125}
+\definecolor{mint}{HTML}{E1F2ED}
+\definecolor{sunset}{HTML}{FFE9DB}
+\setlength{\fboxsep}{9pt}
+\newcommand{\boxtext}[2]{\par\smallskip\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\smallskip}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\parskip}{5pt}
+
+\newcommand{\repo}[2]{\href{https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/3e5ecd08595b8366520793f311a0ab09fc94ca33/research/rax_cqg/dust_collapse/#1}{#2}}
+\newcommand{\rax}{\href{https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/3e5ecd08595b8366520793f311a0ab09fc94ca33/docs/research/rax/cqg-v0.1/ARCHITECTURE.md}{RAX-CQG §§ 4–7}}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\ex}[1]{\par{\small\sffamily\bfseries\color{rust}#1}\par}
+\newcommand{\titlep}[2]{\clearpage\section{#1}\vspace{-4pt}{\sffamily\small\bfseries\color{teal}#2}\par\smallskip}
+\newcommand{\fl}[1]{\vfill{\footnotesize\sffamily\color{sub}#1}\par}
+\newcommand{\sz}{\fontsize{11.4}{14.4}\selectfont}
+\newcommand{\sone}{\repo{x6_scale_s1_v1_0/pruefung/X6_SCALE_S1_Wirkung.md}{S1 · Wirkung}}
+\newcommand{\stwo}{\repo{x6_scale_s2_v1_0/pruefung/X6_SCALE_S2_Kopplungen.md}{S2 · Kopplungen}}
+\newcommand{\afive}{\repo{p3_autonomie_ereignis_21_v0_1/Nachweis.md}{Autonomie 5}}
+\newcommand{\trip}{\repo{p3_anfangsreaktionen_v0_1/pruefung/Nachweis.md}{Anfangsreaktionen}}
+\newcommand{\aseven}{\repo{p3_autonomie_7_v0_1/pruefung/Nachweis.md}{Autonomie 7}}
+\sz
+
+\newcommand{\alt}{\repo{x6_scale_i1_anfangsreaktionen_v1_0/README.md}{I1.3 · Anfangsreaktionen}}
+\newcommand{\ttf}[1]{{\small\texttt{#1}}}
+\newcommand{\wt}{w_T}
+\newcommand{\rnorm}[1]{\lVert#1\rVert_r}
+{\sffamily\bfseries\color{teal}X6-SCALE \quad / \quad I1.3 \qquad FORSCHUNGSBERICHT \quad 1.0}\par
+\vspace{3mm}
+{\fontsize{26}{31}\selectfont\bfseries Wie entstehen die Gewichte\\bei 16 und 19?\par}
+\vspace{2mm}
+{\large\color{sub}Exakte Antwort bei festem Gerät und ein Test der kausalen Grenzen}\par
+\boxtext{mint}{\textbf{Bei festem Gerät genügen die frühe Präparation und ein lokales Signal.} Für jede der drei bisherigen Schaltervarianten und beide Zweige gibt es genau ein zulässiges stationäres Gewichtspaar. Zwei vorab bestimmte, konvergente Reihen liefern dieses Paar. Alle vorgeschriebenen Gleichungen gelten am Grenzwert.}
+\subsection{Was der Empfänger tatsächlich auswertet}
+In der Variante L seien $d=0{,}001941$, $J_0=-0{,}187$ und $J_1=3{,}465$. Ereignis 2 sendet einen von zwei Impulsen $P_{15}$ auf den Weg über 15 zu 16 und 19. Beide Lösungen verwenden dieselben Geräteparameter.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Zweig & $P_{15}$ & $J_2$ & $w_{16}$ & $w_{19}$\\\midrule
+N25 & $0{,}388394$ & $0{,}328655$ & $0{,}048930732698$ & $0{,}006670968906$\\
+N26 & $0{,}328655$ & $0{,}388394$ & $0{,}040953465862$ & $0{,}006535910765$\\\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize Die beiden Gewichte sind auf zwölf Nachkommastellen gerundet.}
+\end{center}
+\textbf{Welche Anpassungen entfallen?} Die Vorschrift entsteht aus dem festen Modell, ohne frühere Lösungspunkte oder angepasste Gewichtswerte. Nach Empfang von $d$ und $P_{15}$ braucht sie weder die spätere Ordnungsnummer noch eine Suche nach den übrigen Feldern. Die Herleitung verwendet beide möglichen Fortsetzungen und ihre festgelegten Randbedingungen.
+
+\textbf{Wie genau ist die Rechnung?} Die bisherige affine Vorschau trifft in L und B an keinem einzigen Punkt beide Gewichte zugleich. Die neue endliche Tabelle vom Grad zehn hat bei exakter Auswertung in allen sechs Fällen einen absoluten Fehler unter $10^{-51}$ je Gewicht. Exakt ist die definierende unendliche Reihe.
+\subsection{Was bei freier Wahl des Geräts scheitert}
+Ereignis 3 ist mit 16 und 19 kausal unvergleichbar. Verändert man nur die dortige Einstellung $W$ von $2048{,}99$ auf $2049{,}01$, steigt $w_{16}$ um mehr als $5{,}8\cdot10^{-8}$ und $w_{19}$ um mehr als $1{,}436\cdot10^{-9}$. Die frühen Eingaben und das vollständige Anfangstripel bleiben gleich.
+\boxtext{sunset}{\textbf{Kausale Grenze.} Wird $W$ erst bei 3 unabhängig gewählt, kann keine Regel mit ausschliesslich diesen frühen Daten beide Fälle exakt bedienen. Der positive Befund gilt für die feste Apparatur. Eine autonome Materie-Uhr-Dynamik bleibt offen. \textbf{P3 bleibt auf HOLD.}}
+\fl{21. Dezember 2026 \quad · \quad Interne Prüfung \quad · \quad Ausgangspunkt \quad \alt{}\\Alle Zahlen sind dimensionslos. Eine externe Replikation steht aus.}
+
+\titlep{Welche Daten sind vorab festgelegt?}{01 \quad Offene Variante A von S1 \quad / \quad Festes Gerät und drei Schalter}
+Für die Ordnungen N25 und N26 gelten die sechs unveränderten Kopplungskorrekturen von S1. Die präzise Vorschrift für $c_{ij}$ steht in \ttf{i13/anfangsreaktionen.md}, § 1. Für $i\prec j$ gilt
+\[
+ f_{ij}=c_{ij}w_j(t_j-t_i),\qquad J_i=\sum_{i\prec j}f_{ij}-\sum_{h\prec i}f_{hi},\qquad
+ F_j=19+\sum_{i\prec j}c_{ij}(t_j-t_i)^2 .
+\]
+\textbf{Vertrag.} Reihe H, $S=2^{21}$, $k=32$, $K=2S$, $\epsilon=10^{-11}$, $Z=(15,17,20,22)$, $T=N-1$. Die Quellen tragen $p_Z=(0,-\epsilon d/2,\epsilon d/2,0)$. Es gelten
+\[
+\begin{gathered}
+ (t_0,t_1,t_2)=(0,1,2+32/S),\qquad t_Z=\tau_Z+p_Z/K,\qquad J_Z=p_Z,\\
+ J_3=S(t_3-19/6)-(W-2048),\qquad J_7=S(t_7-7).
+\end{gathered}
+\]
+Die Sollzeiten $\tau_Z$ und $w_7$ sind fest vorgegeben, $w_{0,\ldots,3}=1/8$, $w_Z=0$. Sonst gilt $0<w_i<1$. Im Hauptversuch bleiben $W=2049$ und $\wt=2^{-20}$ exakt fest. Die Zeiten steigen auf jeder Relation strikt an.
+
+An den vier Ausgängen $8,9,10,T$ sind $F,J$ offen. Für alle übrigen Ereignisse ausser $0,1,2,3,7,Z$ gilt $F=J=0$. Die ersten drei Reaktionen sind vorgegeben. Alle offenen Ausgangszeiten und die Gewichte bei $8,9,10$ sind Bestandteile der Lösung. Sie werden im Betrieb nicht nachjustiert.
+\subsection{Die frühe Vorgabe und das lokale Signal}
+Die Anlage kennt den Modus. Schreibe $D=10^6d$, $u=D-1941$ und $h=(D-1901)/149$. Für L und U gilt das feste Anfangspaar von Seite 1. Bei B gilt vor der Zweigwahl
+\[
+ (J_0,J_1)=(-0{,}56644-0{,}94265h,\ 4{,}03906+1{,}35873h).
+\]
+\begin{center}\small
+\begin{tabular}{@{}llcc@{}}\toprule
+Modus & Bereich für $D$ & $\mu$ & $\delta$\\\midrule
+L & $[1938{,}81,\ 1948{,}07]$ & $0{,}3585245+0{,}00635995u$ & $0{,}0298695+0{,}00004045u$\\
+B & $[1901,\ 2050]$ & $0{,}13682104-0{,}40090710h$ & $0{,}02987304+0{,}00038926h$\\
+U & $[1940{,}9995,\ 1941{,}002]$ & $0{,}3585245$ & $0{,}0298695$\\\bottomrule
+\end{tabular}
+\end{center}
+Der Schalter bei 2 erzeugt lokal $s=\pm1$. Die beiden Kanalwerte sind $J_2=\mu+s\delta$ nach 3 und $P_{15}=\mu-s\delta$ nach 15. Die S1-Vorgabe $p_{15}=0$ bleibt davon getrennt. Die Fortsetzungsregel der Vorstudie sieht für $s=-1$ ein gemeinsames Kind, für $s=+1$ zwei gemeinsame Kinder der Gruppe $4,5,6,21$ und danach ein Endereignis vor.
+
+\boxtext{mint}{Die Eingaben des Empfängers sind der fest eingestellte Modus, $d$ und $P_{15}$. Der Wert $d$ muss dort verfügbar oder aus dem Signal rekonstruierbar sein. Die Quellen bei 17 und 20 liegen ausserhalb der Vergangenheit beider Gewichtsorte.}
+\fl{Grundlagen \quad \sone{} \quad · \quad \trip{} \quad · \quad \alt{} \quad · \quad Es gelten ausschliesslich die angegebenen Intervalle.}
+
+
+\titlep{Eine Regel für das ganze Intervall}{02 \quad Konstruktion vor der Präparation \quad / \quad Keine gespeicherten Lösungspunkte}
+Für jeden Zweig wird die Anzahl der gemeinsamen Kinder auf $(3+s)/2$ festgelegt. Die beiden möglichen Ordnungen sind Bestandteil des Entwurfs. Schreibe für die Grenzen aus der Tabelle $D_-,D_+$ und normiere die Präparation durch
+\[
+ a=\frac{2D-D_--D_+}{D_+-D_-}\in[-1,1].
+\]
+\subsection{1 \quad Eine einzige Gleichung für alle Felder}
+An den Ausgängen $j=8,9,10$ verwenden wir $z_j=w_jt_j$. Dort wird der Kantenbeitrag zu $c_{ij}(z_j-w_jt_i)$. Weil $w_j>0$ nachgewiesen wird, lässt sich die Ausgangszeit eindeutig zurückgewinnen. Alle verbleibenden Gleichungen sind höchstens quadratisch.
+
+Der Rechenursprung hat $d=0$, $t_3=19/6$, $t_7=t_T=7$. Alle freien Gewichte und $z_j$ beginnen bei null. Für die inneren Zeiten werden rationale Mitten der nacheinander eingeschlossenen Wurzeln von $F_j$ benutzt. Bei 18 nehmen wir die untere Wurzel, bei 21 die durch $s$ bezeichnete. Die Zulässigkeit der Wurzelwahl folgt aus den Vorzeichenbedingungen der Vorstudie. Der Rechenursprung muss selbst keine Lösung sein.
+
+Sei $v$ der Vektor der Abweichungen. Die $12+21=33$ Gleichungen von N25 bzw. $13+22=35$ von N26 bilden den Vektor $H$. Zu jedem Zweig wird aus dem linearen Anteil am Ursprung eine rationale Näherung $P$ an die inverse Jacobi-Matrix ermittelt. Erst dann werden die affinen Vorgaben aus Seite 2 eingesetzt.
+\[
+ \mathcal T(a,v)=v-PH(a,v),\qquad v^{(0)}=0,\qquad
+ v^{(m+1)}(a)=\mathcal T(a,v^{(m)}(a)).
+\]
+\subsection{2 \quad Gemeinsame Konvergenz aller Komponenten}
+Rechne in der vollständigen Algebra der reellen Potenzreihen mit $\|p\|_1=\sum_{k\ge0}|p_k|<\infty$. Für das Cauchy-Produkt gilt $\|pq\|_1\le\|p\|_1\|q\|_1$. Für positive Radien $r_i$ setze $\rnorm{v}=\max_i\|v_i\|_1/r_i$. In Zeile $i$ von $\mathcal T$ bezeichnen $A_i,B_i,C_i$ die absoluten Monomsummen mit null, einem und zwei Faktoren aus $v$. Jeder Faktor $v_j$ erhält den Wert $r_j$, der Parameter $a$ den Wert eins.
+
+\boxtext{mint}{Für alle sechs Familien bestätigt rationale Rechnung
+\[
+ \max_i\frac{A_i+B_i+C_i}{r_i}<0{,}801,\qquad
+ q=\max_i\frac{B_i+2C_i}{r_i}<0{,}496 .
+\]
+Die Einheitskugel wird in ihr Inneres abgebildet. Die zweite Schranke folgt für Differenzen durch Aufspalten jedes Produkts. Der Fixpunktsatz liefert die exakt definierte Reihe $v^*$.}
+Weil $\|I-PH_v\|_r<1$ gilt, ist $PH_v$ und damit die quadratische Matrix $P$ invertierbar. Folglich gilt $H(a,v^*)=0$ identisch. Beide gesuchten Gewichte sind direkt die entsprechenden Komponenten von $v^*$, da ihre Ausgangswerte null sind.
+\fl{Nachrechnung \quad \ttf{entwurf.py} \quad · \quad \ttf{reihe.py} \quad · \quad \ttf{erzeugen.py} \quad · \quad Das Auswerten bei $a=\pm1$ ist eingeschlossen.}
+
+\titlep{Wie viel Genauigkeit ist belegt?}{03 \quad Vom exakten Grenzwert zur endlichen Tafel \quad / \quad Gleichmässige Fehlerschranken}
+\subsection{Den gesamten Rest prüfen}
+Für die endliche Vorschrift wird nach jedem Schritt auf Grad zehn gekürzt und auf Vielfache von $10^{-112}$ gerundet. Nach höchstens 42 Schritten liegt ein Polynomvektor $p$ in der geprüften Kugel. Jetzt wird das Bild ohne jede Kürzung bis einschliesslich Grad 20 berechnet. Für den Rest gilt
+\[
+ b_i=\|\mathcal T_i(a,p)-p_i\|_1,\qquad
+ \|v_i^*-p_i\|_1\le e_i^{(0)}=\frac{r_i}{1-q}\max_j\frac{b_j}{r_j}.
+\]
+Sei $M_{ij}$ eine Schranke der absoluten Koeffizientensumme der Ableitung nach $v_j$ auf der Kugel. Durch 20 Wiederholungen von
+\[
+ e_i^{(k+1)}=\min\left\{e_i^{(k)},\,b_i+\sum_j M_{ij}e_j^{(k)}\right\}
+\]
+mit Aufrundung erhält man engere Einschliessungen. Diese erfassen Abbruch, Rundung und alle höheren Terme zugleich. Für kürzere Tafeln wird die Summe der Beträge der weggelassenen Koeffizienten addiert.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Behaltene Grade & Fehler von $w_{16}$ kleiner als & Fehler von $w_{19}$ kleiner als\\\midrule
+0 bis 2 & $1{,}56\cdot10^{-14}$ & $3{,}85\cdot10^{-16}$\\
+0 bis 8 & $1{,}36\cdot10^{-42}$ & $1{,}36\cdot10^{-42}$\\
+0 bis 10 & $10^{-51}$ & $2\cdot10^{-53}$\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Geltung.} Dies sind absolute mathematische Fehler bei exakter Eingabe und Auswertung. Messrauschen, Übertragungsverluste oder physikalische Präparationsfehler kommen hinzu.
+\subsection{Warum eine einfache Gerade scheitert}
+Für die frühere Vorschau ist der grössere der beiden absoluten Fehler an jedem Punkt mindestens $10^{-13}$ mal dem folgenden Faktor.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ & L, N25 & L, N26 & B, N25 & B, N26\\\midrule
+Garantierter Faktor & $2{,}88$ & $2{,}06$ & $3{,}32$ & $1{,}05$\\\bottomrule
+\end{tabular}
+\end{center}
+In U gab es keine solche Vorschau. In allen sechs Familien sind beide Kurven streng konvex. Der Nachweis differenziert die Fixpunktgleichung zweimal und schliesst die Ableitungen über das ganze Intervall ein. Einzelne Treffer einer Komponente ändern den Befund für das Paar nicht.
+
+\boxtext{mint}{Sogar Grad neun genügt nirgends auf einem echten Teilintervall. Für jede der zwölf Reihen ist der Betrag des zehnten Tafelkoeffizienten grösser als die Restschranke. Der wahre Koeffizient ist also ungleich null. Die Rechnung mit $2a$ und eigenen Radien gibt $q<0{,}502$ bei Bildschranke $0{,}801$. Die gleichen Iterierten mit skalierten Koeffizienten sichern Analytizität für $|a|<2$. Damit würde eine polynomiale Identität auf einem Teilintervall auch bei null gelten.}
+\fl{Fehler der Vorstudie \quad \ttf{affin.md} und \ttf{Befund.json} \quad · \quad Neue Tafel \quad \ttf{Tafel.json} mit 132 ganzzahligen Koeffizienten.}
+
+
+\titlep{Könnten andere Ausgänge den Fehler retten?}{04 \quad Zulässigkeit und Eindeutigkeit \quad / \quad Zwei getrennte Rechnungen}
+\subsection{Alle Nebenbedingungen bleiben erfüllt}
+Das Einsetzen der Polynome mit ihren Resten liefert für jedes positive Gewicht Abstand $>9\cdot10^{-8}$ von null und eins. Die vier Nullgewichte sind exakt null. Auf jeder Relation ist die Zeitdifferenz grösser als $0{,}032$. Bei den Ausgangsprodukten wird zunächst mit den positiven Nennern multipliziert. Die gemeinsame Abhängigkeit von $a$ bleibt so erhalten.
+
+Für $x=w_{16}$ und $y=w_{19}$ gilt über alle sechs Familien
+\[
+ 0<y<x<1/8,\qquad s\,(y-0{,}0252x-0{,}005476)>2{,}6\cdot10^{-5}.
+\]
+Die bekannte Trennung der beiden Uhrzweige bleibt bestehen. Die Zeit $t_{21}$ liegt strikt zwischen $b$ und $b+10^{-12}$, mit $b=5{,}227124249280$ bei N25 und $b=5{,}227252314849$ bei N26. Diese Kontrolle der stationären Zeit liefert noch keine Dynamik der Uhr.
+\subsection{Erster Nachweis über beliebige Lösungspaare}
+Halte $N,d,W,w_T$ und $(J_0,J_1,J_2)$ fest. Der Eindeutigkeitstest erlaubt sogar $0{,}0019\le d\le0{,}0021$, $2048\le W\le2050$ und $|w_T-2^{-20}|\le2\cdot10^{-10}$. In diesem grösseren Bereich wird nur die Aussage \emph{höchstens eine Lösung} beansprucht.
+
+Für zwei beliebige zulässige Lösungen bezeichne $\Delta$ die Differenz, der Balken das Mittel. Subtraktion der $F$-Gleichungen ergibt mit $G_j(t)=\sum_i c_{ij}(t_j-t_i)$
+\[
+ G_j(\bar t)\,\Delta t_j=\sum_i c_{ij}(\bar t_j-\bar t_i)\,\Delta t_i .
+\]
+Die zugelassenen Wurzeln bei 18 und 21 sind durch Positivität und Zeitordnung erzwungen. Die eingeschlossenen Nenner bleiben von null getrennt. Rekursion reduziert die inneren Zeitdifferenzen auf $\Delta t_3,\Delta t_7$. Insbesondere verschwinden die Differenzen bei 16, 18, 19 und 21.
+
+Zusammen mit den Differenzen der freien Gewichte und der vier Ausgangsprodukte entsteht ein homogenes lineares System $Az=0$. Eine Zeile ist $(J_{20}-J_{17})/\epsilon$ in Differenzen. Vier Intervalle für die erste Lösung reichen aus. Ein rationaler Vorfaktor $Y$ liefert in gewichteter Norm $\|I-YA\|<0{,}385$ bei N25 bzw. $<0{,}455$ bei N26. Damit gilt $z=0$. Eine obere Grenze für die Ausgangszeiten wurde nicht vorausgesetzt.
+\subsection{Zweite Kontrolle am festen Gerät}
+Bei festem $\zeta=t_3$ legen die $F$-Zeilen die übrigen inneren Zeiten ausser $t_7$ fest. Alle verbleibenden Reaktionsgleichungen ausser der bei 7 sind linear in den freien Gewichten, den drei Produkten, $t_T$ und $t_7$. Auf fünf überdeckenden Intervallen bleibt die Inversionsschranke unter $0{,}435$. Der Rest $J_7-S(t_7-7)$ steigt mit Ableitung $>2\cdot10^{10}$ und wechselt zwischen $3{,}1666652$ und $3{,}1666654$ das Vorzeichen.
+\boxtext{mint}{Damit kann keine andere Wahl der offenen Ausgänge ein fehlerhaftes Gewichtspaar retten. Die Aussage betrifft stationäre Lösungen. Ihre dynamische Stabilität bleibt offen.}
+\fl{Beweise \quad \ttf{eindeutigkeit.md} \quad · \quad \ttf{eindeutigkeit.py} \quad · \quad \ttf{skalar.py} \quad · \quad Wurzelwahl in \ttf{i13/anfangsreaktionen.md}, § 2.}
+
+\titlep{Wie viel muss Ereignis 2 mitteilen?}{05 \quad Verfügbarkeit der Daten \quad / \quad Das Signal auf dem Weg über 15}
+\boxtext{mint}{Ist $d$ früh bekannt, genügt ein Bit für die Zweigwahl. Im vorhandenen Modell trägt der Impuls $P_{15}$ dieses Bit bereits. Wegen $\delta(d)>0$ gilt eindeutig
+\[
+ s=\frac{\mu(d)-P_{15}}{\delta(d)}\in\{-1,+1\}.
+\]
+Die Gewichtspaare sind durch die Ungleichung auf Seite 5 getrennt. Ohne irgendeine Zweiginformation lässt sich bei gleichem $d$ höchstens eines davon richtig bestimmen.}
+\subsection{Was ein einzelner exakter Impuls ohne weiteres Register verrät}
+\textbf{L \quad Der Impuls bestimmt beides.} Die beiden affinen Abbildungen von $D$ auf den Impuls sind streng monoton und haben disjunkte Bilder.
+\[
+ \begin{array}{ll}
+ s=-1\quad & P_{15}\in[0{,}374377124,\ 0{,}433644828],\\
+ s=+1\quad & P_{15}\in[0{,}314815295,\ 0{,}373333865].
+ \end{array}
+\]
+Nach Auswahl des Intervalls liefert die affine Umkehrung auch $d$. Das setzt voraus, dass der reelle Wert ohne Verlust verfügbar ist.
+
+\textbf{B \quad Ein zusätzlicher Zweighinweis ist nötig.} Bei $P_{15}=0$ erhält man zwei verschiedene zulässige Präparationen
+\[
+ D_{-}^\circ=\frac{9827772897}{5006473}\quad(s=-1),\qquad
+ D_{+}^\circ=\frac{19469990809}{10032409}\quad(s=+1).
+\]
+Die geprüften Einschliessungen unterscheiden sich in beiden Gewichten. Innerhalb jedes Zweiges ist die Abbildung weiterhin streng monoton. Ein zusätzliches Bit genügt deshalb. Wenn eine der frühen Reaktionen $J_0$ oder $J_1$ in B mitgeteilt wird, bestimmt schon sie $d$.
+
+\textbf{U \quad Der Impuls trägt nur das Vorzeichen.} Schon innerhalb desselben Zweiges unterscheiden sich an den Intervallenden die Werte von $x$ um mehr als $2{,}2\cdot10^{-6}$ und die von $y$ um mehr als $5{,}4\cdot10^{-8}$. Die beiden Reaktionen $J_0,J_1$ sind konstant. Weil die Gewichte streng monoton sind, reicht hier kein Zusatzregister mit endlich vielen Werten für eine exakte Antwort auf dem ganzen Intervall.
+\subsection{Ableitungen entlang der zulässigen Präparation}
+Die zweite Rechnung auf Seite 5 liefert folgende offene Schranken für beide Zweige. Abgeleitet wird nach $d$, einschliesslich der vorgeschriebenen Änderungen der Reaktionen.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Modus & $\mathrm dx/\mathrm dd$ & $\mathrm dy/\mathrm dd$\\\midrule
+L & $(-903,-888)$ & $(-22{,}21,-21{,}95)$\\
+B & $(155{,}95,156{,}79)$ & $(3{,}975,3{,}990)$\\
+U & $(-975,-813)$ & $(-23{,}43,-20{,}69)$\\\bottomrule
+\end{tabular}
+\end{center}
+\ex{Ein exakter reeller Eingang enthält im Allgemeinen unbegrenzt viel Information.}
+Die Eingangsvorschrift beschreibt keine verlustfreie physikalische Übertragung. Ein konkreter Träger für $d$, sein Energiebedarf und eine erreichbare Messgenauigkeit sind noch zu begründen.
+\fl{Kanaltest \quad \ttf{kanal.py} und \ttf{empfaenger.py} \quad · \quad Der Pfad $2\to15\to16\to19$ liegt in der gemeinsamen Ordnung.}
+
+
+\titlep{Was eine freie Wahl bei 3 verändert}{06 \quad Gegenprobe mit identischen frühen Eingaben \quad / \quad Folgerung für I1}
+\subsection{Eingriff innerhalb der ursprünglichen Klasse}
+Halte die Ordnung, den Modus, $d$, das Signal, alle drei Anfangsreaktionen und das Endgewicht fest. Nur $W$ in der Gleichung bei 3 darf variieren. In beiden Ordnungen gibt es zwischen 3 und 16 sowie zwischen 3 und 19 in keiner Richtung eine Ordnungsrelation.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+$2048{,}99\le W\le2049{,}01$ & $\partial_W x$ & $\partial_W y$\\\midrule
+L und U & $(3{,}00,\ 3{,}06)\cdot 10^{-6}$ & $(7{,}44,\ 7{,}60)\cdot 10^{-8}$\\
+B & $(2{,}90,\ 2{,}95)\cdot 10^{-6}$ & $(7{,}18,\ 7{,}32)\cdot 10^{-8}$\\\bottomrule
+\end{tabular}
+\end{center}
+Damit erzwingt die Änderung um $0{,}02$ in jeder Familie die auf Seite 1 angegebenen Mindeständerungen. Die stationäre Aufgabe besitzt in beiden Fällen genau eine zulässige Lösung. Eine Funktion derselben frühen Eingaben müsste in beiden Fällen denselben Wert ausgeben. Das widerspricht bereits der Änderung von $x$ allein.
+\boxtext{sunset}{Dieser Ausschluss setzt voraus, dass $W$ unabhängig bei 3 gewählt werden darf und vorher unzugänglich ist. Bei einem unveränderlichen oder früh mitgeteilten $W$ entfällt genau dieses Argument. Der Befund belegt keine physikalische Rückwirkung aus der Zukunft.}
+\subsection{Zusätzliche Probe ausserhalb der festen Endbedingung}
+Erlaube nun zusätzlich $|\wt-2^{-20}|\le2\cdot10^{-10}$. Auf dem ganzen Rechteck gelten für alle Modi folgende Schranken.
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+ & $\partial_{\wt}x$ & $\partial_{\wt}y$ & $\det D_{(W,\wt)}(x,y)$\\\midrule
+N25 & $(324{,}83,\ 324{,}87)$ & $(5{,}5046,\ 5{,}5056)$ & $<-6\cdot10^{-6}$\\
+N26 & $(-23{,}322,-23{,}318)$ & $(-0{,}39520,-0{,}39513)$ & $>4\cdot10^{-7}$\\\bottomrule
+\end{tabular}
+\end{center}
+Dafür wird die Fixpunktabbildung der Vorstudie um beide Parameter erweitert. Die rationale Bildschranke liegt unter $0{,}89$, die Kontraktionsschranke unter $0{,}06$. Für $\lambda=W,w_T$ wird $(I-\mathcal T_v)v_\lambda=\mathcal T_\lambda$ durch eine Intervallabbildung eingeschlossen. Die Eintragsschranken gelten auch für die entlang jeder Strecke gemittelte Jacobi-Matrix. Ihre Determinante bleibt von null getrennt. Daher können zwei verschiedene Parameterpaare niemals beide Gewichte gleich lassen.
+\subsection{Konsequenz für die nächste Untersuchung}
+Die Rechenregel ist bei früher Festlegung der gesamten Apparatur lokal auswertbar. Die beiden möglichen Fortsetzungen, sechs Kopplungskorrekturen und Randwerte gehen in den Entwurf ein. Als nächstes ist zu prüfen, ob die Vorgabe $W$ durch eine Dynamik im gemeinsamen kausalen Vorbereich festgelegt werden kann und ob dieselbe Dynamik die beiden Gewichte ohne vorab berechnete Antwortfunktionen hervorbringt.
+\fl{Gegenproben \quad \ttf{stellwort.py} und \ttf{endgewicht.py} \quad · \quad Vollständiger Lauf im Prüfpaket mit \ttf{python3 -IBS verify.py}\\Kein Nachweis einer intrinsischen Materie-Uhr-Wirkung, einer externen Replikation oder einer Freigabe von P3.}
+\end{document}
+

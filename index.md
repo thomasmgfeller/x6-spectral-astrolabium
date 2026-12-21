@@ -3,7 +3,7 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
-**21 December 2026** · [X6-SCALE I1.3 · Shared initial reactions and branching at event 2](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_anfangsreaktionen_v1_0/)
+**21 December 2026** · [X6-SCALE I1.3 · Weights at events 16 and 19](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_gewichte_v1_0/)
 
 [Open photonics lab notebook (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,17 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 ## CST-DUST · Dust ball · How does classical, dynamical spacetime with matter emerge from discrete events?
 
 A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
+
+### What determines the weights at events 16 and 19?
+
+21 December 2026
+
+With the device fixed, each preparation in the L, B and U intervals admits exactly one stationary solution per branch. A series computed in advance gives both weights from the mode, the preparation and the signal from event 2. If the device sets W independently at event 3, the same early inputs can require different weights.
+
+**P3 HOLD · The physical mechanism and its energy and information costs remain open.**
+
+- [Study and reproduction package (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_gewichte_v1_0/index.html)
+- [Compare weights on both branches (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_gewichte_v1_0/X6_SCALE_I1_Gewichte.html)
 
 ### When do the reactions of N25 and N26 diverge?
 
