@@ -3,7 +3,7 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
-**18 December 2026** · [X6-SCALE S2 · Markings and couplings](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_s2_v1_0/)
+**21 December 2026** · [X6-SCALE · Carrying reserve errors out of the device](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_reserveabfluss_v1_0/)
 
 [Open photonics lab notebook (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,17 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 ## CST-DUST · Dust ball · How does classical, dynamical spacetime with matter emerge from discrete events?
 
 A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
+
+### Where do the reserve errors go?
+
+21 December 2026
+
+An extra axis carries the position and speed errors away with the outgoing carrier. An accurate archive clock and a precisely parked axis allow an exact reset. A fresh running reference keeps every handover window open even if its phase and speed each deviate by up to 1/1,024.
+
+**P3 HOLD · Each carrier needs a prepared input. Reuse remains open.**
+
+- [Study and reproduction package (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_reserveabfluss_v1_0/index.html)
+- [Compare nine experiments (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_reserveabfluss_v1_0/X6_SCALE_Reserveabfluss.html#versuch)
 
 ### When do both clocks contribute?
 

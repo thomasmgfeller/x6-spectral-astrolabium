@@ -46,7 +46,41 @@ async function main() {
       await page.goto(base + lang);
       const reactions = page.locator('article[aria-labelledby="dust-reactions-title"]');
       const published = '2026-12-18';
-      assert.equal(await page.locator('.hub-update time').getAttribute('datetime'), published);
+      const latest = '2026-12-21';
+      const reserveExit = page.locator('article[aria-labelledby="dust-reserve-exit-title"]');
+      const update = page.locator('.hub-update');
+      assert.equal(await update.locator('time').getAttribute('datetime'), latest);
+      assert.equal(await update.locator('time').innerText(), lang ? '21. Dezember 2026' : '21 December 2026');
+      assert.equal(await reserveExit.locator('time').getAttribute('datetime'), latest);
+      assert.match(await reserveExit.innerText(), /P3 HOLD/);
+      assert.equal(await update.locator('a').getAttribute('href'),
+                   await reserveExit.locator('a').first().getAttribute('href'));
+      const experiment = await reserveExit.locator('a').last().evaluate(a => a.href);
+      await update.locator('a').click();
+      assert.equal(await page.locator('header time').getAttribute('datetime'), latest);
+      for (const [name, expectedDigest] of [
+        ['X6_SCALE_Reserveabfluss.html', '00d39996ba910e07cfed65ea3f8da3d34a8ea4619c3ccbd2db3e3d3f544a54d5'],
+        ['X6_SCALE_Reserveabfluss.pdf', 'd1bbfa58c11cefc65c87de695154b0a1d028f8ec4030547661425a923ddbfe64'],
+        ['X6_SCALE_Reserveabfluss_Pruefpaket.zip', 'b44f8e1ff354f93cf38e7b2f14abc18349733d78ea3e904515cebe930a84ea77']
+      ]) {
+        const url = await page.locator('nav a[href="' + name + '"]').evaluate(a => a.href);
+        const response = await page.request.get(url);
+        assert.equal(response.status(), 200);
+        assert.equal(require('node:crypto').createHash('sha256').update(await response.body()).digest('hex'),
+                     expectedDigest, name);
+      }
+      await page.locator('nav a').first().click();
+      assert.equal(page.url(), experiment);
+      assert.equal(await page.locator('#wahl option').count(), 9);
+      await page.selectOption('#wahl', 'Wechsel');
+      await page.locator('#letzter').click();
+      assert.match(await page.locator('#meldung').innerText(), /endet zu früh/);
+      await page.selectOption('#wahl', 'Lauf');
+      await page.locator('#letzter').click();
+      assert.match(await page.locator('#meldung').innerText(), /Freigabe vollständig/);
+      assert.equal(await page.locator('#nr').innerText(), '1024 von 1024');
+      checks.push((lang || 'en') + ' reserve exit date, three downloads and two handover cases');
+      await page.goto(base + lang);
       assert.equal(await reactions.locator('time').getAttribute('datetime'), published);
       assert.match(await reactions.innerText(), lang ? /0,00018962/ : /0\.00018962/);
       const autonomy = page.locator('article[aria-labelledby="dust-autonomy-title"]');
@@ -60,10 +94,8 @@ async function main() {
       const scaleS2 = page.locator('article[aria-labelledby="dust-scale-s2-title"]');
       assert.equal(await scaleS2.locator('time').getAttribute('datetime'), published);
       assert.match(await scaleS2.innerText(), /P3 HOLD/);
-      assert.equal(await page.locator('.hub-update a').getAttribute('href'),
-                   await scaleS2.locator('a').first().getAttribute('href'));
       const s2Report = await scaleS2.locator('a').last().evaluate(a => a.href);
-      await page.locator('.hub-update a').click();
+      await scaleS2.locator('a').first().click();
       assert.equal(await page.locator('header time').getAttribute('datetime'), published);
       for (const [name, expectedDigest] of [
         ['X6_SCALE_S2_Kopplungen.html', 'b36869d7dd569b3bd08f82b6bee812c2d295f331280720723d9f48329bb2ccd0'],

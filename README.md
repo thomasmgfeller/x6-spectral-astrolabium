@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE · Carrying reserve errors out of the device
+
+**21 December 2026.** An extra outgoing axis carries both reserve errors through a reversible rotation with positive, nonsingular kinetic energy. With an accurate archive clock and a precisely parked axis, each reset is exact. A fresh running reference with bounded errors keeps the handover window open for any number of carriers. Each cycle requires a prepared input. Reuse remains open. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_reserveabfluss_v1_0/) · [Interactive experiment (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_reserveabfluss_v1_0/X6_SCALE_Reserveabfluss.html#versuch) · [PDF](research/rax_cqg/dust_collapse/x6_scale_reserveabfluss_v1_0/X6_SCALE_Reserveabfluss.pdf) · [Reproduction package](research/rax_cqg/dust_collapse/x6_scale_reserveabfluss_v1_0/X6_SCALE_Reserveabfluss_Pruefpaket.zip) · [Verification](research/rax_cqg/dust_collapse/x6_scale_reserveabfluss_v1_0/README.md)
+
 ## X6-SCALE · Switch reset with an imperfect reserve axis
 
 **21 December 2026.** With independent position and speed errors up to 1/16,384 on each reserve axis, the previous model guarantees two complete handovers. An additional Hamiltonian coupling guarantees at least 512 within the tested bounds. Timing errors can persist and a sustained speed error can still close the switch too early. The study covers bounded forces, energy and information through free exit. **P3 HOLD.**

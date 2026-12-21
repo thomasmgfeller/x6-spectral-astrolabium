@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**18. Dezember 2026** · [X6-SCALE S2 · Markierungen und Kopplungen](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_s2_v1_0/)
+**21. Dezember 2026** · [X6-SCALE · Reservefehler im Auslauf](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_reserveabfluss_v1_0/)
 
 [Photonik-Laborbuch öffnen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,17 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 ## CST-DUST · Staubball · Wie lässt sich der Radius eines Staubballs aus Kausaldaten bestimmen?
 
 Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
+
+### Wohin gehen die Reservefehler?
+
+21. Dezember 2026
+
+Eine zusätzliche Achse nimmt Lage- und Tempofehler der Reserve mit. Bei genauer Archivuhr und exakt geparkter Achse gelingt jede Rückstellung exakt. Eine frische laufende Referenz hält jede Übergabe vollständig offen, auch wenn ihre Phase und ihr Tempo um je bis zu 1/1’024 abweichen.
+
+**P3 HOLD · Jeder Träger braucht einen vorbereiteten Eingang. Die Wiederaufbereitung bleibt offen.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_reserveabfluss_v1_0/index.html)
+- [Neun Versuche vergleichen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_reserveabfluss_v1_0/X6_SCALE_Reserveabfluss.html#versuch)
 
 ### Wann zählen beide Uhren?
 
