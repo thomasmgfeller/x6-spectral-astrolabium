@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE · Resetting switch phase and speed with an outgoing carrier
+
+**21 December 2026.** In this mechanical model an outgoing carrier takes up the previous switch state. A calibrated archive clock and one precisely prepared stationary axis per carrier allow repeated resets under bounded forces. A systematic error in the new axis can cause an early shutdown on the fourth handover. The study tracks energy, external work and recoverable information up to free exit. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_schalterrueckstellung_v1_0/) · [Interactive experiment (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_schalterrueckstellung_v1_0/X6_SCALE_Schalterrueckstellung.html#versuch) · [PDF](research/rax_cqg/dust_collapse/x6_scale_schalterrueckstellung_v1_0/X6_SCALE_Schalterrueckstellung.pdf) · [Reproduction package](research/rax_cqg/dust_collapse/x6_scale_schalterrueckstellung_v1_0/X6_SCALE_Schalterrueckstellung_Pruefpaket.zip) · [Verification](research/rax_cqg/dust_collapse/x6_scale_schalterrueckstellung_v1_0/README.md)
+
 ## X6-SCALE · Synchronization with device errors and bounded forces
 
 **21 December 2026.** Two consecutive handovers stay within the contact window when the initial position and speed errors of the switch and auxiliary axis each stay within 1/16,384 in the tested model. A third handover can start switching off too soon. Shifting the rotation centre reduces the force required. The study accounts for external work and identifies which records remain in the device. **P3 HOLD.**
