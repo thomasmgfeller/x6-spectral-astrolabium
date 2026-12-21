@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>X6-SCALE I1 · Zwei Ausgänge bei Ereignis 2</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f6f6;color:#132f42;margin:0;font:17px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:910px;margin:auto;padding:clamp(16px,4vw,42px)}
+header,section,details{margin-bottom:20px}header{padding:10px 0}h1,h2,h3,p{margin:0 0 .68em}h1{font:700 clamp(31px,5.2vw,48px)/1.09 Georgia,serif;max-width:22em;letter-spacing:-.025em}h2{font-size:1.19rem}h3{font-size:1.02rem}
+small,.mini,footer{color:#465f70;font-size:.89rem}strong{color:#055d59}.tag{font-weight:740;font-size:.8rem;color:#00685e;letter-spacing:.07em;text-transform:uppercase}
+section,details{border:1px solid #cfdfdf;background:#fff;border-radius:15px;padding:clamp(15px,3.1vw,28px)}
+.buttons,.cols,.pair,.edge,header>div{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}.buttons{gap:6px}
+button{border-radius:9px;background:white;color:#112e42;font:inherit;font-weight:650;border:1px solid #b1c8cb;min-height:46px;padding:8px 12px;cursor:pointer}.buttons button{flex:1 1 160px;font-size:.93rem}button[aria-pressed=true]{background:#075f5b;border-color:#075f5b;color:white}
+:focus-visible{outline:3px solid #c3531c;outline-offset:3px}#hint{margin:12px 0}#dval{font-size:1.28rem;color:#122c40;font-weight:bold}input[type=range]{display:block;width:100%;accent-color:#006d65;cursor:pointer;min-height:35px;margin:4px 0}
+.pair{border-top:1px solid #d7e3e5;border-bottom:1px solid #d7e3e5;margin:16px 0;padding:12px 0;justify-content:space-evenly}.cols{align-items:stretch}
+article{flex:1 1 246px;background:#e5f4ee;border-radius:10px;padding:15px}article+article{background:#eaf0f9}article span{display:block;color:#345065;font-size:.86rem}article b{display:block;margin-bottom:8px;font-size:1.22rem;overflow-wrap:anywhere}.mainnum{font:700 clamp(22px,4.5vw,31px)/1.35 Georgia,serif}
+summary{cursor:pointer;font-weight:bold}details[open] summary{margin-bottom:12px}.stripe{display:flex;border-radius:6px;overflow:hidden;height:12px;margin:15px 0}.stripe i:first-child{flex:149;background:#04766b}.stripe i:nth-child(2){flex:18;background:#e0a94a}.stripe i:last-child{flex:31;background:#a84124}ul{padding-left:1.2em}li{margin:.48em 0}.note{background:#fff1e7;padding:13px;border-radius:7px;color:#66301c;margin:12px 0 0}footer{margin:22px 0}p:last-child{margin-bottom:0}#balance{margin:14px 0 0}
+@media print{body{background:white;font-size:12pt}main{padding:0}section,details{break-inside:avoid}.buttons button[aria-pressed=false],input,button#reset{display:none}}
+</style></head>
+<body><main>
+<header><div><p class="tag">X6-SCALE &nbsp; / &nbsp; I1.3</p><p class="mini">21. Dezember 2026 · Interne Prüfung</p></div>
+<h1>Was kann Ereignis 2 entscheiden?</h1>
+<p>Bei derselben Präparation können N25 und N26 die Anfangsreaktionen J₀ und J₁ teilen. Für die dritte Reaktion braucht jede Ordnung einen anderen Wert. Ein zusätzliches lokales Zufallsgesetz kann beide Werte liefern.</p></header>
+<section>
+<h2>Beide Zweige bei gleichem d</h2>
+<div class="buttons" role="group" aria-label="Modell auswählen">
+<button id="L" aria-pressed="true">L · Festes Paar</button><button id="B" aria-pressed="false">B · Variables Paar</button><button id="U" aria-pressed="false">U · Schalter ohne d</button>
+</div>
+<p id="hint" class="mini">J₀ und J₁ bleiben konstant. Der Schalter erhält d aus der frühen Präparation.</p>
+<div class="edge"><label for="slider">Präparation &nbsp; <output id="dval" for="slider">0,001941</output></label><button id="reset">Referenzwert</button></div>
+<input id="slider" type="range" min="193881" max="194807" value="194100" step="1" aria-label="Präparation d">
+<div class="edge mini"><span id="low">0,00193881</span><span id="high">0,00194807</span></div>
+<div class="pair"><span>J₀ &nbsp; <strong id="j0">−0,187</strong></span><span>J₁ &nbsp; <strong id="j1">3,465</strong></span></div>
+<div class="cols" aria-live="polite">
+<article><h3>Minuszweig · N25</h3><span>J₂ am Ausgang nach 3</span><b id="minus" class="mainnum">0,328655</b><span>Interner Impuls nach 15</span><b id="otherminus">0,388394</b><span>Uhr bei 21 · kleinere Wurzel</span><b>≈ 5,22712424928</b><span>1 gemeinsames Kind · 50 %</span></article>
+<article><h3>Pluszweig · N26</h3><span>J₂ am Ausgang nach 3</span><b id="plus" class="mainnum">0,388394</b><span>Interner Impuls nach 15</span><b id="otherplus">0,328655</b><span>Uhr bei 21 · grössere Wurzel</span><b>≈ 5,22725231485</b><span>2 gemeinsame Kinder · 50 %</span></article>
+</div>
+<p id="balance">Abstand der Reaktionen <strong id="gap">0,059739</strong><br>Verbleibende Energiereserve <strong id="res">0,00010781296975</strong></p>
+<p class="mini">Der Regler wertet die kalibrierten Formeln aus. Die Uhrenwerte sind gerundete Einschliessungen. Die stationären Gleichungen sind für alle Zwischenwerte separat nachgewiesen. Die Chance von 50 % ist eine Annahme.</p>
+<noscript>Ohne JavaScript ist die Referenzpräparation der Variante L dargestellt.</noscript>
+</section>
+<section><h2>Wie weit reicht ein gemeinsames Paar?</h2>
+<p><strong>Konstant</strong> bleiben J₀ = −0,187 und J₁ = 3,465 mindestens von 0,00193881 bis 0,00194807. Ein festes Paar kann höchstens einen der elf bisherigen Prüfwerte treffen.</p>
+<p><strong>Variabel</strong> erreichen J₀(d) und J₁(d) gemeinsam zehn der elf Werte und alle Präparationen dazwischen. Die drei Abschnitte beziehen sich auf die Existenz eines gemeinsamen Paars bei gegebenem d.</p>
+<div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div>
+<ul><li><strong>Nachgewiesen</strong> von 0,001901 bis einschliesslich 0,002050.</li><li><b>Offen</b> zwischen 0,002050 und 0,002068.</li><li><b>Ausgeschlossen</b> von 0,002068 bis einschliesslich 0,002099.</li></ul>
+<p class="mini">Offene Variante A, Reihe H, k = 32, W = 2049, K = 2²². Es gilt d = (p₂₀ − p₁₇) / ε mit ε = 10⁻¹¹. Alle Werte sind dimensionslos.</p></section>
+<details><summary>Was der Schalter lokal leisten kann</summary>
+<p>Zwei markierte Kanäle starten mit demselben Impuls μ. Eine Reserve gibt die Energie δ² frei. Die möglichen Ausgänge sind μ − δ und μ + δ, je nach lokaler Wahl auf die beiden Kanäle verteilt. Ihre Summe bleibt 2μ. Die Reserve sinkt von 0,001 auf 0,001 − δ².</p>
+<p>Beide Empfänger teilen bei bekanntem μ ein einziges Zufallsbit. Die Zuordnung des ersten Impulses zu J₂ ist ein zusätzliches Gesetz. Die Energie für die Präparation und die übrigen Geräte ist damit noch offen.</p>
+<p>Für L und B wird d früh bereitgestellt. Bei U ändert der Regler die Präparation der übrigen Anordnung. Der Schalter bleibt gleich. Alle drei Varianten lassen das Gewicht bei 10 frei. Die früheren Lösungen mit festem Gewicht bei 10 haben geringfügig andere Reaktionen.</p></details>
+<details><summary>Was aus der stationären Wirkung folgt</summary>
+<p>Für gleiches d und gleiches Anfangspaar gilt unter den angegebenen Bedingungen J₂(N26) − J₂(N25) &gt; 0,04237297. Die stationäre Reaktion aus den ersten drei Ereignissen allein wäre dagegen etwa 2,125. Der Schalter liefert sein Signal vor der Prüfung der vollständigen Ordnung.</p>
+<p>Die Wahl unter zwei Fortsetzungen erklärt noch keine lokalen Gleichungen für alle Felder. Selbst bei U unterscheiden sich die Gewichte bei 16 zwischen den Endpunkten für jeden Zweig um mehr als 0,0000022.</p></details>
+<p class="note"><b>P3 bleibt auf HOLD.</b> Die Konstruktion belegt die Verträglichkeit einer zusätzlichen lokalen Regel mit der stationären Rechnung. Die vollständige autonome Dynamik bleibt offen.</p>
+<footer>X6-SCALE · CST-DUST · RAX-CQG &nbsp; / &nbsp; Modellprüfung 1.0<br>Der zugehörige Forschungsbericht und das Prüfarchiv enthalten die mathematischen Nachweise.</footer>
+</main>
+<script>
+'use strict';
+const el=i=>document.getElementById(i);
+const slider=el('slider');
+const cfg={
+ L:[193881,194807,1e8,'J₀ und J₁ bleiben konstant. Der Schalter erhält d aus der frühen Präparation.'],
+ B:[190100,205000,1e8,'J₀ und J₁ ändern sich gemeinsam mit d. Die Vorgabe muss schon bei Ereignis 0 verfügbar sein.'],
+ U:[19409995,19410020,1e10,'Die Vorbereitung ändert sich. Das Anfangspaar und die beiden Reaktionswerte des Schalters bleiben gleich.']
+};
+let mode='L';
+const fmt=(x,k=11)=>x.toFixed(k).replace(/0+$/,'').replace(/\.$/,'').replace('.',',').replace('-','−');
+const set=(i,v,k)=>{el(i).textContent=fmt(v,k)};
+function draw(){
+ const k=+slider.value, factor=cfg[mode][2], d=k/factor, u=mode==='U'?0:(k-194100)/100, h=(k-190100)/14900;
+ const wide=mode==='B', mu=wide ? 0.13682104-.40090710*h:.3585245+.00635995*u, delta=wide ? 0.02987304+.00038926*h:.0298695+.00004045*u;
+ set('dval',d,10);slider.setAttribute('aria-valuetext',fmt(d,10));
+ set('j0',wide?-.56644-.94265*h:-.187);set('j1',wide?4.03906+1.35873*h:3.465);
+ for(let key of ['minus','otherplus'])set(key,mu-delta);
+ for(let key of ['plus','otherminus'])set(key,mu+delta);
+ set('gap',2*delta);set('res',.001-delta*delta,14);
+}
+function choose(m){
+ mode=m;const [lo,hi,f,hint]=cfg[m];
+ for(const key of Object.keys(cfg))el(key).setAttribute('aria-pressed',String(key===m));
+ slider.min=lo; slider.max=hi;slider.value=Math.round(.001941*f);
+ set('low',lo/f,10);set('high',hi/f,10);el('hint').textContent=hint;draw()
+}
+for(const key of Object.keys(cfg))el(key).onclick=()=>choose(key);
+el('reset').onclick=()=>choose(mode);slider.addEventListener('input',draw);choose('L')
+</script>
+</body></html>

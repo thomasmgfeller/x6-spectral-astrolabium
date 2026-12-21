@@ -51,21 +51,67 @@ async function main() {
       const update = page.locator('.hub-update');
       assert.equal(await update.locator('time').getAttribute('datetime'), latest);
       assert.equal(await update.locator('time').innerText(), lang ? '21. Dezember 2026' : '21 December 2026');
-      const localClock = page.locator('article[aria-labelledby="dust-i1-clock-title"]');
-      const clockBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_materie_uhr_v1_0/';
-      const clockView = clockBase + 'X6_SCALE_I1_Materie_Uhr.html';
-      assert.equal(await localClock.locator('time').getAttribute('datetime'), latest);
-      assert.equal(await localClock.locator('time').innerText(), await update.locator('time').innerText());
-      assert.match(await localClock.innerText(), /N25.*N26/);
-      assert.match(await localClock.innerText(), /11.*9/);
-      assert.match(await localClock.innerText(), /P3 HOLD/);
-      assert.equal(await update.locator('a').evaluate(a => a.href), clockBase + 'index.html');
-      assert.equal(await localClock.locator('a').first().evaluate(a => a.href), clockBase + 'index.html');
-      assert.equal(await localClock.locator('a').last().evaluate(a => a.href), clockView);
+      const branch = page.locator('article[aria-labelledby="dust-i1-branch-title"]');
+      const branchBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_anfangsreaktionen_v1_0/';
+      const branchView = branchBase + 'X6_SCALE_I1_Anfangsreaktionen.html';
+      assert.equal(await branch.locator('time').getAttribute('datetime'), latest);
+      assert.equal(await branch.locator('time').innerText(), await update.locator('time').innerText());
+      assert.match(await branch.innerText(), /J₀.*J₁.*11.*10.*J₂/);
+      assert.match(await branch.innerText(), /P3 HOLD/);
+      assert.equal(await update.locator('a').evaluate(a => a.href), branchBase + 'index.html');
+      assert.equal(await branch.locator('a').first().evaluate(a => a.href), branchBase + 'index.html');
+      assert.equal(await branch.locator('a').last().evaluate(a => a.href), branchView);
       assert.equal(JSON.parse(await page.locator('script[type="application/ld+json"]').textContent()).dateModified,
                    latest);
       await update.locator('a').click();
       assert.ok(await page.locator('time[datetime="' + latest + '"]').count() > 0);
+      for (const [name, expectedDigest] of [
+        ['X6_SCALE_I1_Anfangsreaktionen.html', '2af5a620e3677d54e126a3ea379d847e0012f3e673a5856fca871296e42db564'],
+        ['X6_SCALE_I1_Anfangsreaktionen.pdf', '32be89b392ecb366b094166d2ab88237c4ef3bbbfa958c62f096ffab3ada1116'],
+        ['X6_SCALE_I1_Anfangsreaktionen_Pruefpaket.zip', '6a765be65b79f0d3c3cc598b9fdfafa41224fe4206f29cf83563f1ab1fe26333']
+      ]) {
+        const url = await page.locator('a[href$="' + name + '"]').first().evaluate(a => a.href);
+        assert.equal(url, branchBase + name);
+        const response = await page.request.get(url);
+        assert.equal(response.status(), 200);
+        assert.equal(require('node:crypto').createHash('sha256').update(await response.body()).digest('hex'),
+                     expectedDigest, name);
+      }
+      await page.goto(base + lang);
+      await branch.locator('a').last().click();
+      assert.equal(page.url(), branchView);
+      const prep = page.locator('input#slider');
+      const prepBounds = () => prep.evaluate(el => [el.min, el.max, el.step]);
+      assert.deepEqual(await prepBounds(), ['193881', '194807', '1']);
+      assert.equal(await page.locator('#L').getAttribute('aria-pressed'), 'true');
+      assert.equal(await page.locator('#gap').innerText(), '0,059739');
+      await page.locator('#B').click();
+      assert.deepEqual(await prepBounds(), ['190100', '205000', '1']);
+      await prep.press('End');
+      assert.equal(await page.locator('#dval').innerText(), '0,00205');
+      assert.equal(await page.locator('#j0').innerText(), '−1,50909');
+      assert.equal(await page.locator('#j1').innerText(), '5,39779');
+      await page.locator('#U').click();
+      assert.deepEqual(await prepBounds(), ['19409995', '19410020', '1']);
+      await prep.press('End');
+      assert.equal(await page.locator('#dval').innerText(), '0,001941002');
+      assert.equal(await page.locator('#minus').innerText(), '0,328655');
+      assert.equal(await page.locator('#plus').innerText(), '0,388394');
+      await page.locator('#reset').click();
+      assert.equal(await page.locator('#dval').innerText(), '0,001941');
+      checks.push((lang || 'en') + ' initial reactions, branching at event 2 and three file digests');
+      await page.goto(base + lang);
+      const localClock = page.locator('article[aria-labelledby="dust-i1-clock-title"]');
+      const clockBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_materie_uhr_v1_0/';
+      const clockView = clockBase + 'X6_SCALE_I1_Materie_Uhr.html';
+      assert.equal(await localClock.locator('time').getAttribute('datetime'), '2026-12-21');
+      assert.match(await localClock.innerText(), /N25.*N26/);
+      assert.match(await localClock.innerText(), /11.*9/);
+      assert.match(await localClock.innerText(), /P3 HOLD/);
+      assert.equal(await localClock.locator('a').first().evaluate(a => a.href), clockBase + 'index.html');
+      assert.equal(await localClock.locator('a').last().evaluate(a => a.href), clockView);
+      await localClock.locator('a').first().click();
+      assert.ok(await page.locator('time[datetime="2026-12-21"]').count() > 0);
       for (const [name, expectedDigest] of [
         ['X6_SCALE_I1_Materie_Uhr.html', 'ed303e114ff66a69aef56176bfbf68beaaad707b5d2ca4537d7c2fb708726ef6'],
         ['X6_SCALE_I1_Materie_Uhr.pdf', 'adf7085248c29fc70e105d2a094086a2dafbdcc82af1394e9b2f84e4a4ba693a'],

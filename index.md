@@ -3,7 +3,7 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
-**21 December 2026** · [X6-SCALE I1 · Local weights and the clock at event 21](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_materie_uhr_v1_0/)
+**21 December 2026** · [X6-SCALE I1.3 · Shared initial reactions and branching at event 2](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_anfangsreaktionen_v1_0/)
 
 [Open photonics lab notebook (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,17 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 ## CST-DUST · Dust ball · How does classical, dynamical spacetime with matter emerge from discrete events?
 
 A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
+
+### When do the reactions of N25 and N26 diverge?
+
+21 December 2026
+
+N25 and N26 can share the first two reactions J₀ and J₁. A fixed pair fits at most one of the 11 preparations tested. A pair that varies with the preparation fits 10. The third reaction J₂ must differ between the two orders. An additional local random rule can select the branch at event 2.
+
+**P3 HOLD · How the entire system could operate autonomously remains open.**
+
+- [Study and reproduction package (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_anfangsreaktionen_v1_0/index.html)
+- [Compare the three switch variants (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_anfangsreaktionen_v1_0/X6_SCALE_I1_Anfangsreaktionen.html)
 
 ### How early is the clock reading at event 21 determined?
 

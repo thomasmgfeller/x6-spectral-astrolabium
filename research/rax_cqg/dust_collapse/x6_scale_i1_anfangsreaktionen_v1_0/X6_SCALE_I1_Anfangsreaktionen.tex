@@ -1,0 +1,271 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=22mm,bottom=22mm,left=18mm,right=18mm,headheight=15pt,footskip=27pt]{geometry}
+
+\usepackage{fontspec,amsmath,unicode-math}
+\setmainfont[BoldFont={Lato Bold}]{P052}
+\setsansfont{Lato}
+\setmathfont{Latin Modern Math}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{booktabs,calc,longtable,array,fancyhdr,titlesec,needspace,xcolor}
+\definecolor{navy}{HTML}{112E42}
+\definecolor{teal}{HTML}{006D65}
+\definecolor{sub}{HTML}{446072}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksdepth=3,pdftitle={X6-SCALE | I1 · Anfangsreaktionen}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\bfseries\small\color{teal}X6-SCALE\hspace{1em} / \hspace{1em} CST-DUST / RAX-CQG}
+\rhead{\sffamily\small\color{sub}I1 · Anfangsreaktionen\quad ·\quad 21. Dezember 2026}
+\lfoot{\sffamily\footnotesize\color{sub}CST-DUST\quad /\quad Interner Modelltest\quad ·\quad N25 und N26}
+\rfoot{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\footrulewidth}{.25pt}
+\titleformat{\section}{\fontsize{21}{25}\selectfont\bfseries\color{navy}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{teal}}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{navy}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{2pt}
+\setcounter{secnumdepth}{-1}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\LTpre{5pt}\setlength\LTpost{5pt}
+\setlength\tabcolsep{5pt}
+\setlength\emergencystretch{3em}
+\renewcommand\arraystretch{1.18}
+\providecommand{\tightlist}{\setlength{\itemsep}{3pt}\setlength{\parskip}{1pt}}
+\linespread{1.025}\raggedbottom\clubpenalty=9000\widowpenalty=9000
+\begin{document}\color{navy}\raggedright
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\parskip}{4pt}
+
+\definecolor{rust}{HTML}{A54125}
+\definecolor{mint}{HTML}{E1F2ED}
+\definecolor{sunset}{HTML}{FFE9DB}
+\setlength{\fboxsep}{9pt}
+\newcommand{\boxtext}[2]{\par\smallskip\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\smallskip}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\parskip}{5pt}
+
+\newcommand{\repo}[2]{\href{https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/82a89516bcfda08b2153d061b25cdd84da9398ca/research/rax_cqg/dust_collapse/#1}{#2}}
+\newcommand{\rax}{\href{https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/82a89516bcfda08b2153d061b25cdd84da9398ca/docs/research/rax/cqg-v0.1/ARCHITECTURE.md}{RAX-CQG §§ 4–7}}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\ex}[1]{\par{\small\sffamily\bfseries\color{rust}#1}\par}
+\newcommand{\titlep}[2]{\clearpage\section{#1}\vspace{-4pt}{\sffamily\small\bfseries\color{teal}#2}\par\smallskip}
+\newcommand{\fl}[1]{\vfill{\footnotesize\sffamily\color{sub}#1}\par}
+\newcommand{\sz}{\fontsize{11.4}{14.4}\selectfont}
+\newcommand{\sone}{\repo{x6_scale_s1_v1_0/pruefung/X6_SCALE_S1_Wirkung.md}{S1 · Wirkung}}
+\newcommand{\stwo}{\repo{x6_scale_s2_v1_0/pruefung/X6_SCALE_S2_Kopplungen.md}{S2 · Kopplungen}}
+\newcommand{\afive}{\repo{p3_autonomie_ereignis_21_v0_1/Nachweis.md}{Autonomie 5}}
+\newcommand{\trip}{\repo{p3_anfangsreaktionen_v0_1/pruefung/Nachweis.md}{Anfangsreaktionen}}
+\newcommand{\aseven}{\repo{p3_autonomie_7_v0_1/pruefung/Nachweis.md}{Autonomie 7}}
+\sz
+
+\newcommand{\vorher}{\repo{x6_scale_i1_materie_uhr_v1_0/README.md}{I1 · Materie und Uhr}}
+\newcommand{\ttf}[1]{{\small\texttt{#1}}}
+{\sffamily\bfseries\color{teal}X6-SCALE \quad / \quad I1.3 \qquad FORSCHUNGSBERICHT \quad 1.0}\par
+\vspace{3mm}
+{\fontsize{26}{31}\selectfont\bfseries Gemeinsame Anfangsreaktionen\\und die Verzweigung bei 2\par}
+\vspace{2mm}
+{\large\color{sub}Welche Anfangsdaten können N25 und N26 teilen?}\par
+\boxtext{mint}{\textbf{Ein konstantes Paar funktioniert auf einem ganzen Intervall.}
+Für jedes reelle $d$ von $0{,}00193881$ bis $0{,}00194807$ besitzen beide Ordnungen zulässige stationäre Lösungen mit $J_0=-0{,}187$ und $J_1=3{,}465$. Die dritte Anfangsreaktion trennt die beiden Fortsetzungen strikt.}
+\subsection{Welche Grösse darf sich ändern?}
+Der Parameter $d=(p_{20}-p_{17})/\epsilon$ misst die skalierte Impulsdifferenz. Zur leichteren Lesbarkeit verwenden wir $D=10^6d$. Die elf früheren Prüfwerte sind $1901$, die neun Werte von $1941$ bis $2021$ in Zehnerschritten und $2099$. Alle angegebenen Intervalle schliessen ihre beiden Enden ein.
+
+\begin{center}\small
+\begin{tabular}{@{}p{59mm}p{56mm}r@{}}\toprule
+Gemeinsame Vorgabe & Zertifizierter Bereich für $D$ & Prüfwerte\\\midrule
+$J_0,J_1$ konstant & $[1938{,}81,\ 1948{,}07]$ & 1 von 11\\
+$J_0(d),J_1(d)$ je Paar gleich & $[1901,\ 2050]$ & 10 von 11\\
+Konstantes Paar, Schalter ohne $d$ & $[1940{,}9995,\ 1941{,}002]$ & 1 von 11\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Die ersten beiden Trefferzahlen sind optimal.} Die bewiesenen Intervalle müssen dafür keine maximalen Intervalle sein. Die Breite des ersten beträgt $9{,}26\cdot10^{-6}$ in $d$. Innerhalb des untersuchten Bereichs ist jede Breite ab $9{,}962\cdot10^{-6}$ für ein konstantes Paar ausgeschlossen.
+
+\begin{center}
+\begin{tikzpicture}[x=.073cm,y=1cm,font=\sffamily\small]
+\fill[teal] (0,0) rectangle (149,.21);
+\fill[orange!62] (149,0) rectangle (167,.21);
+\fill[rust] (167,0) rectangle (198,.21);
+\foreach \x/\t in {0/1901,149/2050,167/2068,198/2099}{
+\draw[navy] (\x,-.06)--(\x,.26);
+\node[below] at (\x,-.08) {\t};}
+\node[anchor=west,teal] at (0,.54) {Gemeinsames Paar abhängig von $d$};
+\node[anchor=east,rust] at (198,.54) {ausgeschlossen};
+\node[orange!70!black,below] at (158,-.48) {offen};
+\end{tikzpicture}
+\end{center}
+\textbf{Verzweigung.} Eine einzige deterministische Regel liefert bei identischer vollständiger Eingabe nur einen Ausgang. Ein zusätzliches lokales Zufallsgesetz bei 2 kann beide Reaktionswerte erzeugen. Für jeden Ausgang passt genau eine der beiden Ordnungen. Die übrigen stationären Felder sind damit noch nicht lokal erzeugt.
+
+\boxtext{sunset}{\textbf{P3 bleibt auf HOLD.} Die Konstruktion nutzt kalibrierte Parameter und offene Ausgänge. Die Energie des Schalters ist bilanziert. Eine physikalische Herleitung des Gesamtgeräts und eine externe Replikation stehen aus.}
+\fl{Ausgangspunkt \quad \vorher{} \quad · \quad \trip{} \quad · \quad \aseven{}\\Stand 21. Dezember 2026 \quad · \quad Zahlen in Modelleinheiten \quad · \quad Interne Prüfung}
+
+\titlep{Was genau bleibt gleich?}{01 \quad Offene Variante A der stationären Wirkung \quad / \quad Annahmen und Zeugen}
+Die Ordnung bestimmt die Vorgänger. Für $i\prec j$ ist $c_{ij}$ der Schichtwert $1,-9,16,-8,0$ für $0,1,2,3,\ge4$ Zwischenereignisse mit den sechs S1-Korrekturen. Deren genaue Werte stehen in \ttf{anfangsreaktionen.md}, § 1. Wir verwenden
+\[
+ F_j=19+\sum_{i\prec j}c_{ij}(t_j-t_i)^2,\quad
+ f_{ij}=c_{ij}w_j(t_j-t_i),\quad J_i=\sum_{i\prec j}f_{ij}-\sum_{h\prec i}f_{hi}.
+\]
+$J_i$ ist eine stationäre Reaktion. Die Summanden können beide Vorzeichen haben. Die Identität $\sum_i J_i=0$ folgt durch paarweise Aufhebung.
+\subsection{Die gemeinsamen Daten}
+Für die Existenzbeweise gelten Reihe H, $k=32$, $S=2^{21}$, $W=2049$, $K=2S$, $\epsilon=10^{-11}$ und $Z=(15,17,20,22)$. Wir setzen
+\[
+ (t_0,t_1,t_2)=(0,1,2+32/S),\qquad
+ p_Z=(0,-\epsilon d/2,\epsilon d/2,0),\qquad t_Z=\tau_Z+p_Z/K .
+\]
+Die Sollzeiten $\tau_Z$ sind Modellvorgaben. Es gilt $w_Z=0$, sonst $0<w_i<1$, mit festen $w_{0,\ldots,3}=1/8$, $w_7$ gemäss Modell und $w_{N-1}=2^{-20}$. Alle Zeiten respektieren strikt die Ordnung. An $8,9,10,N-1$ bleiben $F$ und $J$ offen. Ausserhalb dieser Ausgänge, der Anfangsorte $0,1,2$ und der Geräteorte $3,7,Z$ gilt $F=J=0$. Die Geräte verlangen
+\[
+ J_3=S(t_3-19/6)-(W-2048),\quad J_7=S(t_7-7),\quad J_Z=p_Z .
+\]
+Der Test betrifft eine Familie verschiedener Präparationen, keinen zeitlichen Wechsel von $d$ im laufenden Gerät. Ausserhalb der inklusiven Zukunft von 2 liegen genau $0,1,17,20,22$. Bei jedem festen $d$ stimmen dort $t,w,J$ beider Lösungen überein. Die einzelnen Summanden von $J$ dürfen sich unterscheiden.
+\subsection{Zwei Konstruktionen mit festem Ausgangsgewicht}
+\textbf{F} hält $w_{10}=0{,}00045$ sowie das konstante Paar von Seite 1 fest. Für das ganze Intervall gelten
+\[
+ 0{,}31481<J_2^{25}<0{,}37334,\qquad 0{,}37437<J_2^{26}<0{,}43365 .
+\]
+Bei $D=1941$ enthält diese Familie das frühere Paar aus I1. In getrennt geprüften benachbarten Lösungsboxen wird bei $1938{,}80$ das Gewicht $w_{14}^{25}$ negativ und bei $1948{,}08$ das Gewicht $w_6^{26}$. Andere Lösungen an diesen Punkten bleiben möglich.
+
+\textbf{W} hält dasselbe $w_{10}$ fest und benutzt auf $1901\le D\le2050$ mit $h=(D-1901)/149$ die gemeinsamen Vorgaben
+\[
+ J_0=-0{,}56644-0{,}94265h,\qquad J_1=4{,}03906+1{,}35873h .
+\]
+Diese Regel erfordert $d$ schon bei 0. Sie wurde anhand beider Ordnungen kalibriert. Die früheren Lösungen bis $2099$ liessen unterschiedliche Anfangsreaktionen zu.
+\fl{Rechenwege \quad \ttf{intervall.py}, \ttf{randpaar.py}, \ttf{pruefe.py} \quad · \quad Modell \quad \sone{} und \afive{}}
+
+
+\titlep{Was kann bei 2 entstehen?}{02 \quad Ein lokaler stochastischer Schritt \quad / \quad Drei kalibrierte Varianten}
+\textbf{Gegenprobe an der bisherigen Wirkung.} Die inklusive Vergangenheit von 2 besteht aus $0,1,2$. Mit $b=t_2$ ergeben die drei dortigen Kanten
+\[
+ J^{\{0,1,2\}}=\big((1-9b)/8,\ (b-2)/8,\ b+1/8\big).
+\]
+Die dritte Komponente ist $2{,}1250152587890625$. Das volle $J_2$ enthält später hinzukommende Beiträge. Eine Entscheidung, die es an 2 bereits aus der vollständigen Lösung abliest, wäre zirkulär.
+
+\subsection{Ein zusätzlicher Übergang mit zwei Ausgängen}
+An 2 gibt es den direkten Eingang von 1 und die direkten Verbindungen nach 3 und 15. Wir setzen zwei unterscheidbare Ausgangsrollen voraus. Zwei interne Freiheitsgrade mit Einheitsmasse starten mit Impuls $\mu$ und gemeinsamer Energiereserve $E=0{,}001$. Eine vorgegebene Freigabe von $\delta^2$ bei festem Gesamtimpuls $2\mu$ verlangt
+\[
+ P_{2\to3}=\mu+r,\quad P_{2\to15}=\mu-r,\quad
+ \tfrac12(P_{2\to3}^2+P_{2\to15}^2)=\mu^2+r^2,\quad r^2=\delta^2 .
+\]
+\textbf{Dynamisches Postulat.} Der lokale Übergang zieht einmal $r=-\delta$ oder $+\delta$ mit gleicher Wahrscheinlichkeit. Er setzt den Zahlenwert $J_2=P_{2\to3}$ als Vorgabe für die stationäre Ergänzung. Der zweite Kanal ist ein eigenes Signal. Die S1-Vorgabe $p_{15}=0$ bleibt bestehen. Das Gesetz erhält Energie samt Restreserve $E-\delta^2>0{,}000084$ und Impuls. Die Symmetrie der Wahrscheinlichkeiten, die Energiefreigabe und die Kopplung an $J_2$ sind zusätzliche Annahmen.
+
+\subsection{Welche Eingaben benötigt der Schalter?}
+Für alle drei Varianten wird $w_{10}$ als offene Unbekannte freigegeben. L verwendet den Bereich von F, B den von W. U verkleinert den Bereich von F. Es gilt $u=D-1941$.
+\begin{center}\small
+\begin{tabular}{@{}llcc@{}}\toprule
+Variante & Paar & $\mu$ & $\delta$\\\midrule
+L & F & $0{,}3585245+0{,}00635995u$ & $0{,}0298695+0{,}00004045u$\\
+B & W & $0{,}13682104-0{,}40090710h$ & $0{,}02987304+0{,}00038926h$\\
+U & F & $0{,}3585245$ & $0{,}0298695$\\\bottomrule
+\end{tabular}
+\end{center}
+U gilt für $1940{,}9995\le D\le1941{,}002$. Der Schalter braucht dort keine Information über $d$. Seine Ausgänge für $J_2$ sind exakt $0{,}328655$ und $0{,}388394$. Diese Zahlen stammen aus einer Rundung der früheren Lösung. Sie sind jetzt exakte Eingaben in ein verändertes Gleichungssystem. Bei U liegt $w_{10}$ in beiden Ordnungen zwischen $0{,}000068$ und $0{,}001998$.
+
+\boxtext{mint}{Der lokale Übergang erhält weder die spätere Ordnung noch ein vorgegebenes Zweigbit. Seine Parameter sind aus bekannten Lösungen kalibriert. Er prüft die Möglichkeit eines Mechanismus. Die stationäre Wirkung liefert bisher kein Wahrscheinlichkeitsgesetz.}
+\fl{Nachrechnung \quad \ttf{lokal.py} und für L zusätzlich \ttf{streuung.py} \quad · \quad Die Bilanz umfasst nur diesen Schritt.}
+
+\titlep{Vom Signal zur Fortsetzung}{03 \quad Eindeutigkeit innerhalb des Fallpaars \quad / \quad Grenzen der Lokalität}
+\subsection{Warum der Wert das Ergebnis eindeutig trennt}
+Für gemeinsame $q=(\text{Reihe},k,W,K,p)$ liefern die früheren 1\,408 Zertifikate jeweils eine rationale Ungleichung
+\[
+ \sum_{i=0}^2 y_i(J_i^{25}-J_i^{26})>C_{\min}>0 .
+\]
+Die Nachrechnung zeigt in jeder Zelle $y_2<0$. Sind $J_0$ und $J_1$ gleich, folgt $J_2^{26}-J_2^{25}>C_{\min}/(-y_2)$. Diese Differenz übersteigt in allen Zellen $0{,}00379933$, in der hier relevanten Zelle H, $k=32$, $2048\le W\le2304$ sogar $0{,}04237297$.
+
+Jeder der beiden Ausgänge von L, B und U besitzt eine stationäre Ergänzung. Würde ein Wert auch in der anderen Ordnung passen, wäre die Differenz null. Daher gehört $\mu-\delta$ allein zu N25 und $\mu+\delta$ allein zu N26. Die Eindeutigkeit betrifft die Ordnung aus diesem Paar. Andere Ordnungen und mehrere Lösungen derselben Ordnung bleiben möglich.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+$J_0$ & $J_1$ & $J_2^{25}$ & $J_2^{26}$\\\midrule
+$-0{,}187$ & $3{,}465$ & $0{,}328655$ & $0{,}388394$\\
+$-0{,}896$ & $4{,}518$ & $-0{,}027315$ & $0{,}032847$\\
+$-1{,}458$ & $5{,}350$ & $-0{,}365869$ & $-0{,}306139$\\\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize Drei getrennte Paare bei $D=1941$, $w_{10}=0{,}00045$. Die beiden letzten Spalten sind gerundet.}
+\end{center}
+Das Vorzeichen allein genügt folglich nicht. Mit bekanntem $\mu$ lesen die Empfänger $\operatorname{sgn}(P_{2\to3}-\mu)=\operatorname{sgn}(\mu-P_{2\to15})=s$. Bei L genügt auf Kanal 3 sogar die feste Schwelle $0{,}3738554945$ bei absolutem Lesefehler unter $0{,}0005216295$. Bei B überlappen die beiden Wertebereiche für verschiedene $d$. Dort ist die Referenz $\mu(d)$ wichtig. Die Lesetoleranz betrifft die Erkennung des Zweigs. Eine Veränderung des vorgegebenen $J_2$ ist dadurch nicht abgesichert.
+\subsection{Ein gemeinsames Bit für beide Wege}
+Bei festem $d$ besitzt jeder Kanal ein Bit Entropie. Zusammen tragen sie ein Bit, da beide von derselben Wahl abhängen. Zwei unabhängige Züge verletzen die Impulsbilanz mit Wahrscheinlichkeit $1/2$. Die kontinuierliche Präparation bei L und B kommt als eigene Information hinzu. Sie muss früh verfügbar sein. Die Quellen 17 und 20 liegen ausserhalb der Vergangenheit von 2.
+
+Über 3 erreicht das Signal die Ereignisse $4,5,6$, über $15,16,19$ erreicht es 21. Als weitere Regel erhält die Gruppe $\{4,5,6,21\}$ bei $s=-1$ ein gemeinsames Kind, bei $s=+1$ zwei unvergleichbare Kinder. Ein Endereignis folgt allen Kindern. Aus dem vorgegebenen Stamm $0,\ldots,22$ entstehen so exakt die beiden Ordnungen. Der Stamm und die Wachstumsregel bleiben Modellannahmen.
+\fl{Prüfer \quad \ttf{j2\_luecke.py}, \ttf{paarzeichen.py}, \ttf{geometrie.py} und \ttf{intervall.py} \quad · \quad Grundlage \quad \trip{}}
+
+
+\titlep{Warum das Intervall begrenzt ist}{04 \quad Ausschluss für alle zulässigen Lösungen \quad / \quad Kein Rückschluss aus gescheiterten Suchen}
+Wir betrachten H, $k=32$, $1901\le D\le2099$ und $2048\le W\le2049$. Zunächst gelten $K=2S$ und die Impulse von Seite 2. Alle vier Ausgänge bleiben offen. Wir vergleichen die Projektion
+\[
+ L_N(d)=J_0^N+0{,}674445\,J_1^N .
+\]
+$L_N(d)$ steht für den Wert einer beliebigen zulässigen Lösung. Eindeutigkeit wird nicht vorausgesetzt.
+\subsection{Eine lineare Schranke aus den Reaktionsgleichungen}
+Aus $J_{20}-J_{17}=\epsilon d$, $\tau_{17}=\tau_{20}$ und der Kopplungsdifferenz an 18 folgt
+\[
+ d=w_{18}(t_{18}-t_{17})-\frac{d}{K}\sum_j c_{20,j} w_j .
+\]
+Für rationale Multiplikatoren $Y,m$ setzen wir $Y_2=Y_3=Y_7=0$, $Y=0$ an den vier Ausgängen und $(Y_0,Y_1)=\sigma(1,0{,}674445)$ mit $\sigma=\pm1$. Durch Sammeln nach Zielgewichten folgt
+\[
+\begin{aligned}
+ A_j&=\sum_{i\prec j} c_{ij}(Y_i-Y_j)(t_j-t_i)
+ +m\,\mathbf1_{j=18}(t_{18}-t_{17})-m(d/K)c_{20,j},\\
+ \sigma L_N&=\sum_j w_j A_j-md-\sum_{i\in Z}Y_i p_i .
+\end{aligned}
+\]
+Die Zeitintervalle folgen aus \trip{}, § 2. Zuerst ersetzt eine eigene Rechnung $(Y_0,Y_1,Y_7)$ durch $(0,0,\sigma)$ und begrenzt damit $|J_7|<2$. Folglich gilt $|t_7-7|<2/S$. In diesen engeren Zeitintervallen sind alle Koeffizienten der freien Gewichte positiv. Die Ausgangszeiten haben positive Steigungen, sodass ihre unteren Grenzen genügen. Die Terme mit festen Gewichten werden vor der Minimierung zusammengefasst.
+\subsection{Zwei Folgen der rational geprüften Schranken}
+Die Untergrenzen sind affin in $d$. Die Schranke für $-L_{26}$ wächst mit $d$. Für die erste Zeile genügen daher die Randwerte von $D_1$ in den beiden Abschnitten mit Trennstelle $2005$ und $D_2=D_1+9{,}962$. Für die zweite Zeile genügen $2068$ und $2099$.
+\[
+\begin{aligned}
+ D_2-D_1\ge9{,}962 &\ \Longrightarrow\ L_{25}(d_1)-L_{26}(d_2)>1{,}5\cdot10^{-7},\\
+ 2068\le D\le2099 &\ \Longrightarrow\ L_{25}(d)-L_{26}(d)>3{,}7\cdot10^{-6}.
+\end{aligned}
+\]
+Ein konstantes gemeinsames Paar würde in der ersten Zeile null ergeben. Zwei Prüfwerte liegen mindestens 10 auseinander. In der zweiten Zeile scheitert sogar die Gleichheit am selben $d$. Zwischen $2050$ und $2068$ bleibt die Existenz offen.
+
+\boxtext{mint}{Auch für $K\ge S$, $|p_i|\le10^{-7}$ und $d=(p_{20}-p_{17})/\epsilon$ bleiben beide Schlüsse erhalten. Dann genügen die gröbere Schwelle $9{,}970$ und in Zeile zwei die untere Grenze $2{,}7\cdot10^{-6}$. Dazu wird $0\le d/K\le d/S$ spaltenweise verwendet und der Impulsterm nach unten durch $-10^{-7}\sum_{i\in Z}|Y_i|$ abgeschätzt. Die optimalen Trefferzahlen bleiben gleich.}
+\fl{Zertifikate \quad \ttf{streng.py}, \ttf{eng.json}, \ttf{strengK.py}, \ttf{engK.json} \quad · \quad Die Zahlen beweisen keine scharfe Grenzlage.}
+
+
+\titlep{Nachweis für alle Zwischenwerte}{05 \quad Fünf Familien in zwei Ordnungen \quad / \quad Computerunterstützter Existenzbeweis}
+\subsection{Vom Lösungsansatz zur exakten Einschliessung}
+Für $j=8,9,10$ verwenden wir $z_j=w_jt_j$ als Unbekannte. Weil keine Reaktionsgleichung an diesen Ausgängen erzwungen wird und ihre Nachfolger ebenfalls offen sind, bleiben alle benutzten Gleichungen höchstens quadratisch. Die Rückrechnung ist bei positiven Gewichten eindeutig. F und W haben 32 bzw. 34 freie Koordinaten, L, B und U jeweils eine mehr.
+
+In jeder der zehn Rechnungen läuft $\eta$ von $-1$ bis $1$ und parametrisiert den ganzen jeweiligen Bereich affin. Aus zwei rationalen Näherungen aus \ttf{Kerne.json} bildet der Prüfer die lineare Interpolation $z_*(\eta)$. Ihre Einträge sind ganzzahlige Vielfache von $10^{-48}$, bezogen auf die beiden Endpunkte. Er setzt feste Daten exakt ein und schreibt die freien Koordinaten als $z_*+\xi$. Für den Restvektor $H$ prüft er
+\[
+ T_\eta(\xi)=\xi-PH(\eta,\xi),\qquad
+ |\xi_i|\le r_i,\qquad \|\xi\|_r=\max_i|\xi_i|/r_i .
+\]
+$P$ ist eine rationale Näherung an die inverse Jacobi-Matrix. Die Koeffizientenbeträge jeder Zeile von $T$ werden mit den Radien ihrer Variablen multipliziert. Für $\eta$ gilt Radius eins. Die gewichteten Summen nach Grad $0,1,2$ in $\xi$ seien $a_i,b_i,c_i$. In jeder Box gilt exakt
+\[
+ \max_i (a_i+b_i+c_i)/r_i<0{,}8,\qquad
+ \max_i (b_i+2c_i)/r_i<0{,}0192 .
+\]
+Die erste Schranke hält das Bild strikt im Inneren. Die zweite sichert Kontraktion und die Invertierbarkeit von $P\,\partial_\xi H$, damit auch von $P$. Jeder Fixpunkt löst die ursprünglichen Gleichungen. Der implizite Funktionensatz gibt einen lokal analytischen Verlauf. Die Eindeutigkeit gilt innerhalb der jeweiligen Box.
+
+Für schärfere Ausgabeschranken wird in den rein linearen Korrekturtermen einmal $\xi_i=T_{\eta,i}(\xi)$ eingesetzt. Am Fixpunkt ist dies eine Identität. Die übrigen Terme werden weiterhin auf der ursprünglichen Box eingeschlossen.
+\subsection{Drei Kontrollen}
+\textbf{Zulässigkeit.} Die Gewichte ausserhalb $Z$ halten mehr als $9{,}35\cdot10^{-8}$ Abstand zu beiden Grenzen. Jede strikte Zeitdifferenz auf einer Relation ist grösser als $0{,}033$. Für die Produktausgänge werden die Nenner positiv nachgewiesen und die Differenzen durch Kreuzmultiplikation geprüft.
+
+\textbf{Anschluss an I1.} Bei $D=1941$ begrenzen der alte Defekt $e<4{,}8\cdot10^{-73}$ und der Kontraktionsfaktor $q<2{,}9\cdot10^{-19}$ den Fehler durch $e/(1-q)$. Selbst nach Umrechnung auf Produkte bleibt er unter $10^{-65}$. Diese Umgebung der umgerechneten Koordinaten liegt strikt in der neuen F-Box.
+
+\textbf{Zweite Rechnung.} Ein eigener Prüfer bildet alle 219\,553 Koeffizienten aus 6\,521 Spalten durch Auswertung bei $0,\pm e_i,e_i+e_j$ für $i<j$. Er prüft sie gegen die erste Rechnung und verwendet eine exakte Matrixinverse sowie eigene Radien. Sein grösster zertifizierter Kontraktionsfaktor liegt bei höchstens $0{,}019659675$. Beide Wege teilen Modell und Näherungsdaten.
+\fl{Rechenwege \quad \ttf{intervall.py} und \ttf{spalten.py} \quad · \quad Dezimalzahlen dienen der Anzeige und dem Vorschlag von Radien. Alle entscheidenden Vergleiche erfolgen rational.}
+
+\titlep{Was eine autonome Theorie noch leisten muss}{06 \quad Gewichte, Uhr und Informationsbedarf \quad / \quad Konsequenzen für I1}
+\subsection{Wie weit reicht der lokale Ursprung?}
+Für $x=w_{16}$ und $y=w_{19}$ gilt in allen zehn Intervallboxen
+\[
+ s\,R>0{,}000026,\qquad R=y-0{,}0252x-0{,}005476,\qquad
+ s=\begin{cases}-1&\text{für N25},\\+1&\text{für N26}.\end{cases}
+\]
+Der Vergleich mit der Ordnung erfolgt erst in der Prüfung. Die kleinere Wurzel von $F_{21}=0$ liegt bei N25 im offenen Intervall mit Untergrenze $5{,}227124249280$ und Breite $10^{-12}$. Die grössere liegt bei N26 im entsprechenden Intervall ab $5{,}227252314849$.
+
+Bei L und B lassen sich $x,y$ durch affine Funktionen von $d$ und dem bei 2 gewählten Zweig vorhersagen. Der Fehler liegt unter $2{,}2\cdot10^{-9}$ bei $x$ und $5{,}3\cdot10^{-11}$ bei $y$. Die Näherungen liefern das richtige Vorzeichen von $R$. Sie wurden nachträglich an die Endpunkte angepasst. Ob exakt diese Näherungen die stationären Gleichungen bei unveränderten drei Reaktionen erfüllen, ist damit offen.
+
+Bei U erhält der Schalter kein $d$. Zwischen den Endpunkten ändert sich $x$ für jeden Zweig um mehr als $2{,}2\cdot10^{-6}$. Ein Gerät, das allein den Zweig kennt, kann bereits diese zwei Werte nicht beide reproduzieren. Für die gemeinsame Anfangsvorgabe im breiten Bereich liefern 15 gleichmässig verteilte Werte inklusive der Endpunkte 15 verschiedene notwendige Paare, denn $149/14>9{,}970$. Ein allein zuständiges Register braucht dafür mindestens vier Bit fester Länge. Ein exakter kontinuierlicher Eingang ist damit nicht abgedeckt.
+
+\subsection{Was wäre bei festgelegten Sendebeiträgen anders?}
+Wenn $f_{0,16}=-8t_{16}w_{16}$ und $f_{1,19}=-8(t_{19}-1)w_{19}$ schon an 0 und 1 feststünden, müssten wegen der eindeutigen zulässigen Zeiten an 16 und 19 beide Zweige dasselbe $(x,y)$ haben. Die universelle Trennung $sR>2\cdot10^{-5}$ aus den geprüften A7-Ungleichungen schliesst das aus. Diese beiden Terme sind Beiträge zur Wirkung. Ihre Deutung als vorab ausgesandte Signale wäre eine zusätzliche Forderung.
+
+\boxtext{sunset}{\textbf{Nächster entscheidender Test.} Eine Regel für $w_{16}$ und $w_{19}$ vor dem Lösen festlegen. Sie darf nur die früh bereitgestellte Präparation und das gemeinsame Signal von 2 verwenden. Danach beide Ordnungen mit diesen exakten Gewichten, allen drei Reaktionen und ohne nachträgliche Wahl freier Geräteparameter prüfen.}
+\subsection{Reproduzieren}
+Im entpackten Ordner \ttf{python3 -IBS verify.py} ausführen. Der Lauf prüft SHA-256, die Eingangsdaten und die rationalen Nachweise offline. \ttf{Lauf.txt} enthält das Referenzprotokoll. Die analytischen Voraussetzungen sind in den beiden mitgelieferten Nachweisen beschrieben.
+\fl{Forschungsstand \quad Interne Modellprüfung \quad · \quad Gesamtenergie, Präparation und Rückstellung des Geräts, intrinsische Dynamik, externe Replikation und Gravitationskorrespondenz bleiben offen.}
+\end{document}
+
