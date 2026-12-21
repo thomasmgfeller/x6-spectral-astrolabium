@@ -51,21 +51,62 @@ async function main() {
       const update = page.locator('.hub-update');
       assert.equal(await update.locator('time').getAttribute('datetime'), latest);
       assert.equal(await update.locator('time').innerText(), lang ? '21. Dezember 2026' : '21 December 2026');
-      const review = page.locator('article[aria-labelledby="dust-integration-title"]');
-      const reviewPath = 'research/rax_cqg/dust_collapse/x6_scale_integrationspruefung_v1_0/index.html';
-      assert.equal(await review.locator('time').getAttribute('datetime'), latest);
-      assert.equal(await review.locator('time').innerText(), await update.locator('time').innerText());
-      assert.match(await review.innerText(), /22 S2/);
-      assert.match(await review.innerText(), /−J/);
-      assert.match(await review.innerText(), /P3 HOLD/);
-      assert.equal(await update.locator('a').evaluate(a => a.href), base + reviewPath);
-      assert.equal(await review.locator('a').first().evaluate(a => a.href), base + reviewPath);
-      assert.equal(await review.locator('a').last().evaluate(a => a.href), base + reviewPath + '#leser');
+      const i1 = page.locator('article[aria-labelledby="dust-i1-title"]');
+      const i1Path = 'research/rax_cqg/dust_collapse/x6_scale_i1_pruefvermerk_v1_0/index.html';
+      assert.equal(await i1.locator('time').getAttribute('datetime'), latest);
+      assert.equal(await i1.locator('time').innerText(), await update.locator('time').innerText());
+      assert.match(await i1.innerText(), /50\s*%/);
+      assert.match(await i1.innerText(), /0[.,]000006135/);
+      assert.match(await i1.innerText(), /P3 HOLD/);
+      assert.equal(await update.locator('a').evaluate(a => a.href), base + i1Path);
+      assert.equal(await i1.locator('a').first().evaluate(a => a.href), base + i1Path);
+      assert.equal(await i1.locator('a').last().evaluate(a => a.href), base + i1Path + '#fortsetzung');
       assert.equal(JSON.parse(await page.locator('script[type="application/ld+json"]').textContent()).dateModified,
                    latest);
       await update.locator('a').click();
-      assert.match(await page.locator('h1').innerText(), /Was muss eine kausale Uhr erklären/);
       assert.ok(await page.locator('time[datetime="' + latest + '"]').count() > 0);
+      for (const [name, expectedDigest] of [
+        ['X6_SCALE_I1_Pruefvermerk.pdf', '50f640de5f3a7bc6d170dcc911b40a6da96ac15525611fc359883789d4233057'],
+        ['X6_SCALE_I1_Pruefpaket.zip', 'b129ad23ce45a53ebff1d7786d14cf4c85c18a9f0c922afa2653228a7fa6633a']
+      ]) {
+        const url = await page.locator('a[href$="' + name + '"]').first().evaluate(a => a.href);
+        const response = await page.request.get(url);
+        assert.equal(response.status(), 200);
+        assert.equal(require('node:crypto').createHash('sha256').update(await response.body()).digest('hex'),
+                     expectedDigest, name);
+      }
+      await page.goto(base + lang);
+      await i1.locator('a').last().click();
+      assert.equal(page.url(), base + i1Path + '#fortsetzung');
+      assert.ok(await page.locator('#fortsetzung').isVisible());
+      const share = page.locator('input#anteil');
+      const bound = page.locator('output#grenze');
+      assert.deepEqual(await share.evaluate(el => [el.type, el.min, el.max, el.step || '1']),
+                       ['range', '0', '100', '1']);
+      assert.equal(await share.inputValue(), '50');
+      assert.match(await bound.innerText(), /^50\s*%$/);
+      await page.locator('#selten').click();
+      assert.equal(await share.inputValue(), '20');
+      assert.match(await bound.innerText(), /^80\s*%$/);
+      await page.locator('#gleich').click();
+      assert.equal(await share.inputValue(), '50');
+      assert.match(await bound.innerText(), /^50\s*%$/);
+      await share.press('ArrowRight');
+      assert.equal(await share.inputValue(), '51');
+      assert.match(await bound.innerText(), /^51\s*%$/);
+      checks.push((lang || 'en') + ' I1 date, two downloads and probability bound');
+      await page.goto(base + lang);
+      const review = page.locator('article[aria-labelledby="dust-integration-title"]');
+      const reviewPath = 'research/rax_cqg/dust_collapse/x6_scale_integrationspruefung_v1_0/index.html';
+      assert.equal(await review.locator('time').getAttribute('datetime'), '2026-12-21');
+      assert.match(await review.innerText(), /22 S2/);
+      assert.match(await review.innerText(), /−J/);
+      assert.match(await review.innerText(), /P3 HOLD/);
+      assert.equal(await review.locator('a').first().evaluate(a => a.href), base + reviewPath);
+      assert.equal(await review.locator('a').last().evaluate(a => a.href), base + reviewPath + '#leser');
+      await review.locator('a').first().click();
+      assert.match(await page.locator('h1').innerText(), /Was muss eine kausale Uhr erklären/);
+      assert.ok(await page.locator('time[datetime="2026-12-21"]').count() > 0);
       for (const [name, expectedDigest] of [
         ['X6_SCALE_Integrationspruefung.pdf', 'c36d00d6eec183cc7307e53ad8a80650fcfe57ea5df2a36ed7fa0a9dea159e31'],
         ['X6_SCALE_Integrationspruefung_Pruefpaket.zip', '2e55c6433f3442ef151f7c509b3c2cbb27ac41785fe9a454adf1e1735892983a']

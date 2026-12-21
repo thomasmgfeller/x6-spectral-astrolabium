@@ -3,7 +3,7 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
-**21 December 2026** · [X6-SCALE · Testing the integration proposals](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_integrationspruefung_v1_0/)
+**21 December 2026** · [X6-SCALE I1 · Can one pair of weights fit both orders?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_pruefvermerk_v1_0/)
 
 [Open photonics lab notebook (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,17 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 ## CST-DUST · Dust ball · How does classical, dynamical spacetime with matter emerge from discrete events?
 
 A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
+
+### Which future is compatible with the two weights?
+
+21 December 2026
+
+In variant A, fix the inputs q and choose the weights at events 16 and 19. Within a tolerance of 0.000006135 per weight, this pair can fit at most one of the two orders. If N25 and N26 are then selected independently of the pair with equal probability, the chance of a match is at most 50%.
+
+**P3 HOLD · Whether matter and geometry can emerge together remains open.**
+
+- [I1 review and reproduction package (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_pruefvermerk_v1_0/index.html)
+- [Test the 50% bound (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_pruefvermerk_v1_0/index.html#fortsetzung)
 
 ### What must a causal clock explain?
 
