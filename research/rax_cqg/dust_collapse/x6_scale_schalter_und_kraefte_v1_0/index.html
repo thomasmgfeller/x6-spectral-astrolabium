@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6-SCALE · Synchronisierung bei Gerätefehlern und begrenzten Kräften</title>
+<meta name="description" content="Wie genau muss der Schalter laufen? Vier Fehler am Gerät, zwei gesicherte Übergaben und ein Gegenbeispiel beim dritten Einsatz. Mit interaktivem Versuch und vollständigem Prüfarchiv.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_schalter_und_kraefte_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1{font:500 clamp(2.2rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font-size:1.45rem;line-height:1.22;margin:0 0 .55em}
+small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.9em}
+footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #bd7439;color:#623c11}
+
+nav a:not(:first-child){background:#e3eff3}
+header p{max-width:66ch}
+footer{display:flex;flex-wrap:wrap;gap:.6em 1.25em}
+.hash{display:block;overflow-wrap:anywhere;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+.small{font-size:.92em;color:#415c68}
+h3{font-size:1.08em;margin-bottom:0;color:#05675e}h3+p{margin-top:.3em}
+@media(max-width:510px){body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div>
+<small>X6-SCALE · CST-DUST · 21. DEZEMBER 2026</small>
+<h1>Wie genau muss der Schalter laufen?</h1>
+<p>Geht der Geräteschalter vor, kann der Zeiger zu ihm passen und trotzdem die falsche Zeit anzeigen. Im Modell sind zwei Übergaben trotz kleiner Gerätefehler gesichert. Beim dritten Einsatz kann der Schalter bereits zu früh abschalten.</p>
+<nav aria-label="Forschungsunterlagen">
+<a href="X6_SCALE_Schalter_und_Kraefte.html#versuch">Vier Fehler einstellen</a>
+<a href="X6_SCALE_Schalter_und_Kraefte.html">Bericht lesen</a>
+<a href="X6_SCALE_Schalter_und_Kraefte.pdf">PDF · 14 Seiten</a>
+<a href="X6_SCALE_Schalter_und_Kraefte_Pruefpaket.zip">Prüfpaket · 3,14 MB</a>
+</nav>
+</div></header>
+<main>
+<section>
+<h2>Wann reicht die Zeit für die Übergabe?</h2>
+<p>In der <a href="../x6_scale_flugrobustheit_v1_0/">Vorstudie #591</a> waren Zeigerphase, Zeigertempo und Fluggeschwindigkeit unbekannt. Nun dürfen auch der Schalter und die Zusatzachse in Lage und Tempo vom Soll abweichen. Bei der zweiten Übergabe läuft der Schalter weiter und eine frische Zusatzachse kommt hinzu.</p>
+<p>Im <a href="X6_SCALE_Schalter_und_Kraefte.html#seite2">untersuchten Anflugbereich</a> genügen maximal 1/16’384 Abweichung für jede der vier Anfangsgrössen und die beiden Werte der neuen Achse. Beide Kontakte bleiben vollständig freigegeben. Beim Kopierende liegt der Standfehler unter 0,0045. Die <a href="X6_SCALE_Schalter_und_Kraefte.html#seite5">Intervallrechnung</a> schliesst die Werte zwischen den Rasterpunkten ein.</p>
+<p>Beim langsamsten und spätesten Anflug bleiben bis zum Abschalten nur 1/112 Zeiteinheit. Bei gleichgerichteten Fehlern ist diese Reserve <a href="X6_SCALE_Schalter_und_Kraefte.html#seite7">im dritten Einsatz überschritten</a>. Was danach mit dem Schalter geschieht, hängt von der Rückwirkung des Kontakts ab.</p>
+</section>
+<section>
+<h2>Was spart der kürzere Weg?</h2>
+<p>Die neue Vorzone dreht die beiden Achsen um einen Punkt in der Nähe ihrer Startlagen. Für den gesamten geprüften Bereich reichen <a href="X6_SCALE_Schalter_und_Kraefte.html#seite10">42’523 normierte Krafteinheiten je Komponente</a>. Die alte Drehung benötigt bereits im Nennflug über 85’642. Die Grenzen sind Modellwerte.</p>
+<h3>Was bleibt im Gerät?</h3>
+<p>Vier endliche Kraftpulse ersetzen die idealisierten Stösse. In acht Folgen mit je zwei Übergaben liegt die Abweichung der <a href="X6_SCALE_Schalter_und_Kraefte.html#seite12">Energiebilanz samt äusserer Arbeit</a> unter 10<sup>−8</sup>.</p>
+<p>Fünf Lage-Impuls-Paare laufen mit dem Träger aus. Zwei weitere bleiben im Schalter und im örtlichen Zeiger. Mit unabhängiger Zeitmessung und bekanntem Lastverlauf lassen sich <a href="X6_SCALE_Schalter_und_Kraefte.html#seite13">alle sechs Gerätefehler zurückrechnen</a>.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Die Rechnung endet am freien Auslauf. Rückstellung, Wiederaufbereitung, reale Messrückwirkung und unabhängige Replikation bleiben offen.</p>
+</section>
+<section>
+<h2>Offline nachrechnen</h2>
+<p>Das ZIP entpacken und im Ordner <code>X6_SCALE_Schalter_und_Kraefte</code> mit Python 3.12 ausführen.</p>
+<p><code>python3 -IBS verify.py</code></p>
+<p>Die Standardprüfung umfasst die Vorarbeiten, 4’096 Intervallzellen, 1’250 Fehlerkombinationen und 16 Kontakte. Sie vergleicht neun neue Ergebnisdateien byteweise.</p>
+<p class="small">SHA-256 des Reproduktionspakets</p>
+<code class="hash">6d463ebc119a74353aee6675d5bc8c199f03f7bcebe214625311b7e419d2215e</code>
+</section>
+</main>
+<footer>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_schalter_und_kraefte_v1_0/">Quellen auf GitHub</a>
+<a href="SHA256SUMS">Prüfsummen</a>
+<a href="pruefung/SHA256SUMS">Prüfsummen im Archiv</a>
+</footer>
+</body></html>
