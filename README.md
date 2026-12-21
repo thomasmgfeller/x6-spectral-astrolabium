@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE · Switch reset with an imperfect reserve axis
+
+**21 December 2026.** With independent position and speed errors up to 1/16,384 on each reserve axis, the previous model guarantees two complete handovers. An additional Hamiltonian coupling guarantees at least 512 within the tested bounds. Timing errors can persist and a sustained speed error can still close the switch too early. The study covers bounded forces, energy and information through free exit. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_reserveachse_v1_0/) · [Interactive experiment (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_reserveachse_v1_0/X6_SCALE_Reserveachse.html#versuch) · [PDF](research/rax_cqg/dust_collapse/x6_scale_reserveachse_v1_0/X6_SCALE_Reserveachse.pdf) · [Reproduction package](research/rax_cqg/dust_collapse/x6_scale_reserveachse_v1_0/X6_SCALE_Reserveachse_Pruefpaket.zip) · [Verification](research/rax_cqg/dust_collapse/x6_scale_reserveachse_v1_0/README.md)
+
 ## X6-SCALE · Resetting switch phase and speed with an outgoing carrier
 
 **21 December 2026.** In this mechanical model an outgoing carrier takes up the previous switch state. A calibrated archive clock and one precisely prepared stationary axis per carrier allow repeated resets under bounded forces. A systematic error in the new axis can cause an early shutdown on the fourth handover. The study tracks energy, external work and recoverable information up to free exit. **P3 HOLD.**

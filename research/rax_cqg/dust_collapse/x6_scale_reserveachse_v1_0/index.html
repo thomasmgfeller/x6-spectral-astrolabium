@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6-SCALE · Schalterrückstellung bei ungenauer Reserveachse</title>
+<meta name="description" content="Zwei sichere Übergaben beim bisherigen Tausch und mindestens 512 mit zusätzlicher Hamilton-Kopplung. Interaktiver Vergleich mit fünf Fehlergrenzen und einem Gegenbeispiel für den Dauerbetrieb.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_reserveachse_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1{font:500 clamp(2.2rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font-size:1.45rem;line-height:1.22;margin:0 0 .55em}
+small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.9em}
+footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #bd7439;color:#623c11}
+
+nav a:not(:first-child){background:#e3eff3}
+header p{max-width:66ch}
+footer{display:flex;flex-wrap:wrap;gap:.6em 1.25em}
+.hash{display:block;overflow-wrap:anywhere;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+.small{font-size:.92em;color:#415c68}
+h3{font-size:1.08em;margin-bottom:0;color:#05675e}h3+p{margin-top:.3em}
+@media(max-width:510px){body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div>
+<small>X6-SCALE · CST-DUST · 21. DEZEMBER 2026</small>
+<h1>Wie lange hält die Rückstellung?</h1>
+<p>Jeder Träger bringt eine Reserveachse mit. Wenn ihre Lage und ihr Tempo jeweils um höchstens 1/16’384 abweichen, sind im bisherigen Modell zwei vollständige Übergaben sicher. Eine zusätzliche Kopplung sichert im erweiterten Modell mindestens 512.</p>
+<nav aria-label="Forschungsunterlagen">
+<a href="X6_SCALE_Reserveachse.html#versuch">Zwölf Versuche vergleichen</a>
+<a href="X6_SCALE_Reserveachse.html">Bericht lesen</a>
+<a href="X6_SCALE_Reserveachse.pdf">PDF · 15 Seiten</a>
+<a href="X6_SCALE_Reserveachse_Pruefpaket.zip">Prüfpaket · 3,92 MB</a>
+</nav>
+</div></header>
+<main>
+<section>
+<h2>Wann schliesst der Schalter zu früh?</h2>
+<p>Im Beispiel der <a href="../x6_scale_schalterrueckstellung_v1_0/">Vorstudie #593</a> haben alle Reserveachsen denselben Fehler. Der Schalter beginnt beim vierten Einsatz zu früh abzuschalten. Wechseln die Fehler zwischen den ersten beiden Trägern ihr Vorzeichen, kann das schon <a href="X6_SCALE_Reserveachse.html#seite3">beim dritten Einsatz</a> geschehen.</p>
+<p>Für <a href="X6_SCALE_Reserveachse.html#seite4">fünf Fehlertoleranzen</a> zeigt die Rechnung, wie viele vollständige Freigaben für jede zulässige Folge gesichert sind. Ein Gegenbeispiel belegt jeweils, dass der folgende Einsatz die Grenze überschreiten kann.</p>
+</section>
+<section>
+<h2>Was bewirkt die neue Kopplung?</h2>
+<p>Ein zusätzlicher Kontakt im Auslauf verschiebt Schalter und Archivuhr abhängig von ihren Impulsen. Bei den <a href="X6_SCALE_Reserveachse.html#seite9">512 garantierten Übergaben</a> bleibt der Schalterfehler beim nächsten Start unter 0,01021 Zeiteinheiten. Der Gangfehler liegt unter 0,002263 bei Solltempo 1.</p>
+<p>Ein kleiner Tempofehler kann sich trotzdem aufsummieren. In einem <a href="X6_SCALE_Reserveachse.html#seite10">Versuch mit konstantem Fehler</a> schliesst der Schalter in der Simulation beim 1’625. Einsatz zu früh. Die Intervallrechnung grenzt diese erste Verletzung auf die Einsätze 1’392 bis 1’932 ein.</p>
+<h3>Wie gross sind die Kräfte?</h3>
+<p>Die zusätzliche Trägheitskraft bleibt je Komponente unter 30 normierten Einheiten. Für den Gesamtaufbau genügt weiterhin die Grenze von 42’523. Bei der neuen <a href="X6_SCALE_Reserveachse.html#seite11">Hamilton-Kopplung</a> lassen sich Impulse und Geschwindigkeiten im Kontakt nicht überall eindeutig ineinander umrechnen.</p>
+<h3>Wohin gehen Energie und Information?</h3>
+<p>Bei 53 abgeschlossenen Einsätzen mit 184 Lastpulsen bleibt der Rest der <a href="X6_SCALE_Reserveachse.html#seite12">Energiebilanz</a> einschliesslich der äusseren Arbeit unter 10<sup>−8</sup>. Mit bekannten Lasten, Flugtypen und geeichten Zeitstempeln lassen sich die <a href="X6_SCALE_Reserveachse.html#seite13">früheren Zustände</a> aus den Ausläufen und dem letzten Gerätezustand zurückrechnen.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Die interne Modellprüfung reicht bis zum freien Auslauf. Technische Realisierung, Wiederaufbereitung der Träger, reale Messrückwirkung und unabhängige Replikation bleiben offen.</p>
+</section>
+<section>
+<h2>Offline nachrechnen</h2>
+<p>Das ZIP entpacken und im Ordner <code>X6_SCALE_Reserveachse</code> mit CPython 3.12 ausführen.</p>
+<p><code>python3 -IBS verify.py</code></p>
+<p>Der Standardlauf prüft die Vorarbeiten einschliesslich #593 und vergleicht acht neu berechnete Ergebnisdateien byteweise. Im Archiv sind alle 4’247 Einträge der zwölf Vergleichsreihen enthalten.</p>
+<p class="small">SHA-256 des Reproduktionspakets</p>
+<code class="hash">a77cfcbf80cefb684321106fdccb6e82f96830a102fa7113f8273614b241308e</code>
+</section>
+</main>
+<footer>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_reserveachse_v1_0/">Quellen auf GitHub</a>
+<a href="SHA256SUMS">Prüfsummen</a>
+<a href="pruefung/SHA256SUMS">Prüfsummen im Archiv</a>
+</footer>
+</body></html>
