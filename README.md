@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE · Synchronizing an incoming carrier at address 18
+
+**21 December 2026.** A mechanical carrier with an unknown initial pointer phase can synchronize at a known rate using a reliable time reference. For a punctual arrival, the crossing time preserves the original phase. With independent flight and pointer offsets, the device's running switch provides the reference and an extra slider stores the phase. The correction requires zero net work on the constructed trajectories. Preparing and reusing the memory remain open physical questions. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_synchronisierung_v1_0/) · [Interactive experiment (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_synchronisierung_v1_0/X6_SCALE_Synchronisierung.html#versuch) · [PDF](research/rax_cqg/dust_collapse/x6_scale_synchronisierung_v1_0/X6_SCALE_Synchronisierung.pdf) · [Reproduction package](research/rax_cqg/dust_collapse/x6_scale_synchronisierung_v1_0/X6_SCALE_Synchronisierung_Pruefpaket.zip) · [Verification](research/rax_cqg/dust_collapse/x6_scale_synchronisierung_v1_0/README.md)
+
 ## X6-SCALE · Outgoing mechanical carriers at address 18
 
 **21 December 2026.** A prepared carrier takes away the full mechanical state of a disturbed register. The carrier's outgoing energy minus its incoming energy equals the signed work at the port. The extended model supports any prescribed finite number of disturbance windows at the same two births, with one prepared carrier per window and quiet switching intervals. A repeatable four-impulse sequence extracts more than 0.0035 energy units per use. With a fixed lower energy bound, no finite reserve without replenishment can cover all allowed sequences indefinitely. **P3 HOLD.**
