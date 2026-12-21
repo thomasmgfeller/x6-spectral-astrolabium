@@ -51,20 +51,65 @@ async function main() {
       const update = page.locator('.hub-update');
       assert.equal(await update.locator('time').getAttribute('datetime'), latest);
       assert.equal(await update.locator('time').innerText(), lang ? '21. Dezember 2026' : '21 December 2026');
-      const i1 = page.locator('article[aria-labelledby="dust-i1-title"]');
-      const i1Path = 'research/rax_cqg/dust_collapse/x6_scale_i1_pruefvermerk_v1_0/index.html';
-      assert.equal(await i1.locator('time').getAttribute('datetime'), latest);
-      assert.equal(await i1.locator('time').innerText(), await update.locator('time').innerText());
-      assert.match(await i1.innerText(), /50\s*%/);
-      assert.match(await i1.innerText(), /0[.,]000006135/);
-      assert.match(await i1.innerText(), /P3 HOLD/);
-      assert.equal(await update.locator('a').evaluate(a => a.href), base + i1Path);
-      assert.equal(await i1.locator('a').first().evaluate(a => a.href), base + i1Path);
-      assert.equal(await i1.locator('a').last().evaluate(a => a.href), base + i1Path + '#fortsetzung');
+      const localClock = page.locator('article[aria-labelledby="dust-i1-clock-title"]');
+      const clockBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_materie_uhr_v1_0/';
+      const clockView = clockBase + 'X6_SCALE_I1_Materie_Uhr.html';
+      assert.equal(await localClock.locator('time').getAttribute('datetime'), latest);
+      assert.equal(await localClock.locator('time').innerText(), await update.locator('time').innerText());
+      assert.match(await localClock.innerText(), /N25.*N26/);
+      assert.match(await localClock.innerText(), /11.*9/);
+      assert.match(await localClock.innerText(), /P3 HOLD/);
+      assert.equal(await update.locator('a').evaluate(a => a.href), clockBase + 'index.html');
+      assert.equal(await localClock.locator('a').first().evaluate(a => a.href), clockBase + 'index.html');
+      assert.equal(await localClock.locator('a').last().evaluate(a => a.href), clockView);
       assert.equal(JSON.parse(await page.locator('script[type="application/ld+json"]').textContent()).dateModified,
                    latest);
       await update.locator('a').click();
       assert.ok(await page.locator('time[datetime="' + latest + '"]').count() > 0);
+      for (const [name, expectedDigest] of [
+        ['X6_SCALE_I1_Materie_Uhr.html', 'ed303e114ff66a69aef56176bfbf68beaaad707b5d2ca4537d7c2fb708726ef6'],
+        ['X6_SCALE_I1_Materie_Uhr.pdf', 'adf7085248c29fc70e105d2a094086a2dafbdcc82af1394e9b2f84e4a4ba693a'],
+        ['X6_SCALE_I1_Materie_Uhr_Pruefpaket.zip', '19310afbc425eaa7f36041a3f565d2e85a5f8441e544a5a393d8e8d9a43cdd2d']
+      ]) {
+        const url = await page.locator('a[href$="' + name + '"]').first().evaluate(a => a.href);
+        assert.equal(url, clockBase + name);
+        const response = await page.request.get(url);
+        assert.equal(response.status(), 200);
+        assert.equal(require('node:crypto').createHash('sha256').update(await response.body()).digest('hex'),
+                     expectedDigest, name);
+      }
+      await page.goto(base + lang);
+      await localClock.locator('a').last().click();
+      assert.equal(page.url(), clockView);
+      const pulseGap = page.locator('input#d');
+      const gapBounds = () => pulseGap.evaluate(el => [el.min, el.max, el.step]);
+      assert.deepEqual(await gapBounds(), ['1901', '2099', '1']);
+      assert.equal(await page.locator('#wert').innerText(), '0,002000');
+      assert.deepEqual(await page.locator('#columns .clock b').allTextContents(),
+                       ['5,22712424928', '5,22725231485']);
+      assert.match(await page.locator('#columns article').first().innerText(), /N25/);
+      assert.match(await page.locator('#columns article').last().innerText(), /N26/);
+      await pulseGap.press('End');
+      assert.equal(await pulseGap.inputValue(), '2099');
+      await page.locator('#b').click();
+      assert.deepEqual(await gapBounds(), ['1941', '2021', '1']);
+      assert.equal(await page.locator('#wert').innerText(), '0,002021');
+      assert.match(await page.locator('#desc').innerText(), /5\/36/);
+      await page.locator('#reset').click();
+      assert.equal(await page.locator('#a').getAttribute('aria-pressed'), 'true');
+      assert.equal(await pulseGap.inputValue(), '2000');
+      checks.push((lang || 'en') + ' local weights, both clocks, split rules and three file digests');
+      await page.goto(base + lang);
+      const i1 = page.locator('article[aria-labelledby="dust-i1-title"]');
+      const i1Path = 'research/rax_cqg/dust_collapse/x6_scale_i1_pruefvermerk_v1_0/index.html';
+      assert.equal(await i1.locator('time').getAttribute('datetime'), '2026-12-21');
+      assert.match(await i1.innerText(), /50\s*%/);
+      assert.match(await i1.innerText(), /0[.,]000006135/);
+      assert.match(await i1.innerText(), /P3 HOLD/);
+      assert.equal(await i1.locator('a').first().evaluate(a => a.href), base + i1Path);
+      assert.equal(await i1.locator('a').last().evaluate(a => a.href), base + i1Path + '#fortsetzung');
+      await i1.locator('a').first().click();
+      assert.ok(await page.locator('time[datetime="2026-12-21"]').count() > 0);
       for (const [name, expectedDigest] of [
         ['X6_SCALE_I1_Pruefvermerk.pdf', '50f640de5f3a7bc6d170dcc911b40a6da96ac15525611fc359883789d4233057'],
         ['X6_SCALE_I1_Pruefpaket.zip', 'b129ad23ce45a53ebff1d7786d14cf4c85c18a9f0c922afa2653228a7fa6633a']

@@ -3,7 +3,7 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
-**21 December 2026** · [X6-SCALE I1 · Can one pair of weights fit both orders?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_pruefvermerk_v1_0/)
+**21 December 2026** · [X6-SCALE I1 · Local weights and the clock at event 21](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_materie_uhr_v1_0/)
 
 [Open photonics lab notebook (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,17 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 ## CST-DUST · Dust ball · How does classical, dynamical spacetime with matter emerge from discrete events?
 
 A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
+
+### How early is the clock reading at event 21 determined?
+
+21 December 2026
+
+A rule calibrated on N25 and N26 sets the weights at events 16 and 19 and selects the clock reading at 21. A variable split covers all 11 tested preparations per order. A fixed split covers at most 9. The rule needs the momentum difference and a two-valued state early on. That state already determines the branch.
+
+**P3 HOLD · The origin of these inputs and the energy cost remain open.**
+
+- [Study and reproduction package (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_materie_uhr_v1_0/index.html)
+- [Compare the two clock readings (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_materie_uhr_v1_0/X6_SCALE_I1_Materie_Uhr.html)
 
 ### Which future is compatible with the two weights?
 

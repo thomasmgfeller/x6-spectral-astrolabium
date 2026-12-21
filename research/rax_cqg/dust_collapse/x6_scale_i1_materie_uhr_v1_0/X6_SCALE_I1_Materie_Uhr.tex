@@ -1,0 +1,286 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=22mm,bottom=22mm,left=18mm,right=18mm,headheight=15pt,footskip=27pt]{geometry}
+
+\usepackage{fontspec,amsmath,unicode-math}
+\setmainfont[BoldFont={Lato Bold}]{P052}
+\setsansfont{Lato}
+\setmathfont{Latin Modern Math}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{booktabs,calc,longtable,array,fancyhdr,titlesec,needspace,xcolor}
+\definecolor{navy}{HTML}{112E42}
+\definecolor{teal}{HTML}{006D65}
+\definecolor{sub}{HTML}{446072}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksdepth=3,pdftitle={X6-SCALE | I1 · Materie und Uhr}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\bfseries\small\color{teal}X6-SCALE\hspace{1em} / \hspace{1em} CST-DUST / RAX-CQG}
+\rhead{\sffamily\small\color{sub}I1 · Materie und Uhr\quad ·\quad 21. Dezember 2026}
+\lfoot{\sffamily\footnotesize\color{sub}CST-DUST\quad /\quad Interner Modelltest\quad ·\quad N25 und N26}
+\rfoot{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\footrulewidth}{.25pt}
+\titleformat{\section}{\fontsize{21}{25}\selectfont\bfseries\color{navy}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{teal}}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{navy}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{2pt}
+\setcounter{secnumdepth}{-1}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\LTpre{5pt}\setlength\LTpost{5pt}
+\setlength\tabcolsep{5pt}
+\setlength\emergencystretch{3em}
+\renewcommand\arraystretch{1.18}
+\providecommand{\tightlist}{\setlength{\itemsep}{3pt}\setlength{\parskip}{1pt}}
+\linespread{1.025}\raggedbottom\clubpenalty=9000\widowpenalty=9000
+\begin{document}\color{navy}\raggedright
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\parskip}{4pt}
+
+\definecolor{rust}{HTML}{A54125}
+\definecolor{mint}{HTML}{E1F2ED}
+\definecolor{sunset}{HTML}{FFE9DB}
+\setlength{\fboxsep}{9pt}
+\newcommand{\boxtext}[2]{\par\smallskip\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\smallskip}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\parskip}{5pt}
+
+\newcommand{\repo}[2]{\href{https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/e1f104598b1ac3089afc6e0f9cb1eab340c15c21/research/rax_cqg/dust_collapse/#1}{#2}}
+\newcommand{\rax}{\href{https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/e1f104598b1ac3089afc6e0f9cb1eab340c15c21/docs/research/rax/cqg-v0.1/ARCHITECTURE.md}{RAX-CQG §§ 4–7}}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\ex}[1]{\par{\small\sffamily\bfseries\color{rust}#1}\par}
+\newcommand{\titlep}[2]{\clearpage\section{#1}\vspace{-4pt}{\sffamily\small\bfseries\color{teal}#2}\par\smallskip}
+\newcommand{\fl}[1]{\vfill{\footnotesize\sffamily\color{sub}#1}\par}
+\newcommand{\sz}{\fontsize{11.4}{14.4}\selectfont}
+\newcommand{\sone}{\repo{x6_scale_s1_v1_0/pruefung/X6_SCALE_S1_Wirkung.md}{S1 · Wirkung}}
+\newcommand{\stwo}{\repo{x6_scale_s2_v1_0/pruefung/X6_SCALE_S2_Kopplungen.md}{S2 · Kopplungen}}
+\newcommand{\afive}{\repo{p3_autonomie_ereignis_21_v0_1/Nachweis.md}{Autonomie 5}}
+\newcommand{\trip}{\repo{p3_anfangsreaktionen_v0_1/pruefung/Nachweis.md}{Anfangsreaktionen}}
+\newcommand{\aseven}{\repo{p3_autonomie_7_v0_1/pruefung/Nachweis.md}{Autonomie 7}}
+\sz
+\newcommand{\mittel}{\fontsize{11.15}{14.1}\selectfont\setlength{\parskip}{4.6pt}}
+\newcommand{\altgut}{\href{https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/597}{I1-Prüfvermerk · Nr. 597}}
+\newcommand{\xteil}{\tfrac{1}{8}}
+\section{Wie früh fällt die Wahl der Uhr bei 21?}
+{\large\sffamily\bfseries\color{teal}X6-SCALE I1 \quad / \quad Lokale Gewichte und stationäre Fortsetzung}\par
+\smallskip
+\boxtext{mint}{\textbf{Ergebnis.} Eine kalibrierte Regel kann die Gewichte bei 16 und 19, die Zeit bei 21 und die passende Fortsetzung der Ordnung gemeinsam festlegen. Sie benötigt bereits früh die Impulsdifferenz und einen zusätzlichen Zustand mit zwei Werten. Die Herkunft dieser Information bleibt offen.}
+\mittel
+\subsection{Ein Versuch mit zwei Ausgängen}
+Bei gleicher äusserer Präparation $d=0{,}002$ erhält 16 in beiden Läufen dasselbe Gewicht $x=0{,}05$. Der Zustand $s$ steuert, wie viel davon an 19 weiterfliesst. Die Uhr bei 21 liest das Gewichtspaar und die Zeiten ihrer Vorgänger. Der spätere gemeinsame Anschluss an 4, 5, 6 und 21 erzeugt ein oder zwei Kinder und danach ein Endereignis.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={font=\sffamily\small,align=center},
+box/.style={rounded corners=3pt,fill=mint,minimum width=3.6cm,minimum height=10mm},
+arr/.style={->,line width=.85pt,teal}]
+\node[box,minimum width=3cm,fill=navy,text=white] (x) at (1.6,0) {\textbf{16}\quad $x=0{,}05$};
+\node[box] (y1) at (6.08,.82) {\textbf{19}\quad $0{,}00670344833$};
+\node[box,fill=sunset] (y2) at (6.08,-.82) {\textbf{19}\quad $0{,}006766616625$};
+\node[box] (t1) at (10.48,.82) {\textbf{21}\quad $5{,}22712424928$};
+\node[box,fill=sunset] (t2) at (10.48,-.82) {\textbf{21}\quad $5{,}22725231485$};
+\node[box,minimum width=2.52cm] (n1) at (14.27,.82) {\textbf{N25}\\ein Kind};
+\node[box,minimum width=2.52cm,fill=sunset] (n2) at (14.27,-.82) {\textbf{N26}\\zwei Kinder};
+\draw[arr] (x.east) -- node[above left=-1pt] {$s=-1$} (y1.west);
+\draw[arr] (x.east) -- node[below left=-1pt] {$s=+1$} (y2.west);
+\draw[arr] (y1)--(t1);\draw[arr] (y2)--(t2);
+\draw[arr] (t1)--(n1);\draw[arr] (t2)--(n2);
+\end{tikzpicture}\\[-2pt]
+{\footnotesize\sffamily\color{sub}Rechenfolge im fehlerfreien Beispiel. Uhrzeiten gerundet. Die Pfeile zeigen Abhängigkeiten.}
+\end{center}
+\subsection{Drei Befunde mit verschiedener Reichweite}
+\textbf{1 \quad Das gesamte Intervall ist erreichbar.} Für jedes reelle $d$ zwischen $0{,}001901$ und $0{,}002099$ und beide Zustände existiert eine zulässige stationäre Ergänzung. Das umfasst die elf bisherigen Präparationen je Ordnung und kleine unabhängige Abweichungen der Gewichte. Eine feste Durchflussquote erreicht höchstens neun der elf Fälle. Die Quote $5/36$ erreicht diese Grenze.
+
+\textbf{2 \quad Die Randreaktionen entscheiden mit.} Die beiden durchgehenden Familien der veränderlichen Aufteilung haben bei gleichem $d$ stets verschiedene $J_0$. Ein separates Lösungspaar hält sogar $J_0$ und $J_1$ gleich. Es zeigt, dass eine einzelne Verzweigung bei 2 mit den Ereigniswerten verträglich sein kann.
+
+\textbf{3 \quad Die Regel benötigt eine frühe Information.} Der Code liest keine spätere Ordnungsnummer. Dennoch legt $s$ den Ausgang eindeutig fest. Wer $s$ anhand des gewünschten Resultats auswählt, speist die gesuchte Antwort wieder ein.
+\boxtext{sunset}{\textbf{Bewertung \quad P3 bleibt auf HOLD.} Nachgewiesen ist die Verträglichkeit einer Teilregel mit offenen stationären Gleichungen. Wie die übrigen Felder und die Gerätekopplungen entstehen und welche Energie das Gerät benötigt, ist offen.}
+\fl{21. Dezember 2026 \quad · \quad Interner Forschungsbericht 1.0 \quad · \quad \altgut{} \quad · \quad \aseven\\Alle Zahlen sind dimensionslos. Die Rechnungen betreffen die offene Variante A von S1.}
+
+\titlep{Die Regel für zwei Gewichte}{01 \quad Annahmen und Kalibrierung \quad / \quad H, $k=32$, $W=2049$, $K=2^{22}$}
+\mittel
+\subsection{Was die Quelle liefern muss}
+Seien $\epsilon=10^{-11}$ und $Z=(15,17,20,22)$. Wir setzen die Impulse $p_Z=(0,-\epsilon d/2,+\epsilon d/2,0)$ an. Die Quellen bei 17 und 20 haben jeweils nur 0 als Vorgänger. Auf der Vorgängerkette von 19 liegen beide Quellen ausser Reichweite. Deshalb muss die Präparation $d$ schon bei 0 bereitstellen und beide Arme unterscheiden können. Ein späteres Auslesen von $p_{20}-p_{17}$ an 16 wäre unzulässig.
+
+Die Regel erhält zusätzlich $s\in\{-1,1\}$. Für die lokale Rechnung muss er spätestens bei 2 bereitstehen. Für den Vergleich werden beide Werte bei jedem $d$ durchlaufen. Die reellen Abweichungen $e,f$ sind frühe Präparationsfehler mit $|e|\le10^{-10}$ und $|f|\le10^{-11}$. Sie dürfen unabhängig variieren. Die Wirkung rückwirkender Störungen auf ein laufendes Gerät wird damit nicht geprüft.
+
+\subsection{Vorschrift A mit veränderlicher Quote}
+Für $10^6d\in[1901,2099]$ gelten in der ganzen Prüfung dieselben Formeln
+\[
+ x=w_{16}=140d-0{,}23+e,\qquad v=\frac{x-0{,}03614}{0{,}02772},\qquad
+ y=w_{19}=10^{-11}\big[(1-v)a_s+v b_s\big]+f .
+\]
+\begin{center}
+\begin{tabular}{@{}crrl@{}}\toprule
+Zustand & $a_s$ & $b_s$ & Ausgang bei 21\\\midrule
+$-1$ & $634\,963\,410$ & $705\,726\,256$ & kleinere Wurzel\\
+$+1$ & $641\,214\,051$ & $712\,109\,274$ & grössere Wurzel\\\bottomrule
+\end{tabular}
+\end{center}
+Auch bei einem Fehler am Intervallende bleibt $v$ unverändert in der Formel. Die Rechnung schneidet keine Werte ab. Für $e=0$ trägt bereits $x$ die volle Information über $d$.
+
+\subsection{Vorschrift B mit fester Sollquote}
+Für $10^6d\in[1941,2021]$ setzen wir $u=(10^6d-1981)/40$ und
+\[
+ x=\frac{192586609+1103765s+(153547+12007s)u}{4\cdot10^9}+e,
+ \qquad y=\frac{5}{36}x+f .
+\]
+Bei $f=0$ ist die Quote exakt. Hier steuert $s$ bereits die Eingangsmenge. Die beiden Gesetze erzeugen neue Lösungen für dieselben äusseren Vorgaben. Sie reproduzieren keine vorab festgelegten einzelnen Lösungsvektoren.
+
+\boxtext{sunset}{\textbf{Herkunft der Konstanten.} Die Endwerte wurden nach Einsicht in numerische Lösungen beider Zielordnungen gewählt. Auch die Trennschwelle auf Seite 3 war aus früheren Rechnungen bekannt. Die Intervallprüfung sichert die mathematische Aussage. Für einen Vorhersagetest braucht es neue, bei der Auswahl unbenutzte Daten.}
+\fl{Die physikalische Präparation, die Kennzeichnung der Quellen und die Übertragung der Daten sind zusätzliche Annahmen. Die vollständige lokale Funktion steht in \texttt{vorwaerts.py}.}
+
+
+\titlep{Wie die lokalen Schritte zusammenwirken}{02 \quad Informationswege, Ladung und Wahl der Fortsetzung}
+\mittel
+\subsection{Ein positiver Strom mit drei Speichern}
+Am Eingang 0 wird eine zusätzliche Ladung $M=1/8$ bereitgestellt. Sie läuft über 1 nach 2. Die Regel berechnet $x$ spätestens bei 2 und $y$ spätestens bei 16. Der Zustand $s$ und alle benötigten Präparationsdaten werden auf der Kette mitgeführt. Die strikten Ungleichungen $0<y<x<M$ gelten auch unter den Fehlern auf Seite 2.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Weg über direkte Kausalbeziehungen & transportierte Ladung & Ablage\\\midrule
+$0\to1\to2$ & $M$ & $M-x$ bei 2\\
+$2\to15\to16$ & $x$ & keine\\
+$16\to18$ & $x-y$ & $x-y$ bei 18\\
+$16\to19\to21$ & $y$ & $y$ bei 21\\\bottomrule
+\end{tabular}
+\end{center}
+Alle übrigen Flüsse verschwinden. An jedem Ort gilt Zufluss plus Quelle gleich Abfluss plus Ablage. Die gesamte Ladung bleibt als $(M-x)+(x-y)+y=M$ erhalten. Nur an 16 und 19 setzen wir Durchsatz und Gewicht gleich. Bei 15 fliesst Ladung durch, obwohl $w_{15}=0$ gilt. Die Wahl der Speicher und des Transportgesetzes ist zusätzlich postuliert. Eine Gleichsetzung mit den stationären Reaktionen $J$ wäre unbegründet.
+
+\subsection{Die Uhr entscheidet anhand ihrer Vergangenheit}
+Mit $A_j=\sum_{i\prec j}c_{ij}$, $B_j=\sum_{i\prec j}c_{ij}t_i$ und $L_j=19+\sum_{i\prec j}c_{ij}t_i^2$ löst die Uhr
+\[
+ A_j t_j^2-2B_j t_j+L_j=0,\qquad G_j=A_jt_j-B_j.
+\]
+Bei 16 und 19 gilt $G_j<0$. Für $A_j=0$ ist $t_j=L_j/(2B_j)$. Für $A_j\ne0$ folgt die Wurzel mit dem gewünschten Vorzeichen von $G_j$ aus $(B_j\pm\sqrt{B_j^2-A_jL_j})/A_j$.
+
+Bei 21 sind $A_{21}=15617/256>0$ und die strikten Vorgänger $0,1,2,15,16,17,19,20,22$. Die Regel braucht die relevanten Zeiten und beide Gewichte. Die älteren Daten müssen über die Kausalbeziehungen weitergegeben werden. Wir wählen
+\[
+ R=y-0{,}0252\,x-0{,}005476,\qquad
+ \operatorname{sgn}(G_{21})=\operatorname{sgn}(R),\qquad m=1+\mathbf{1}_{R>0}.
+\]
+Beide Vorschriften erfüllen $sR>10^{-5}$. Das Paar wählt den Zweig. Den Zahlenwert der Zeit bestimmen zusätzlich die lokalen Zeitdaten.
+
+\subsection{Welche Ordnung entsteht}
+In der gemeinsamen Teilordnung 0 bis 22 ist $\{4,5,6,21\}$ die einzige Antikette mit Vorgängerzahlen $4,4,4,9$. An diesem gemeinsamen Anschluss entstehen $m$ untereinander unvergleichbare Kinder mit genau diesen Eltern. Ein Endereignis folgt allen Kindern. Die transitive Hülle ergibt exakt N25 oder N26. 21 allein sieht die anderen drei Eltern nicht. In N26 sind 23 und 24 unvergleichbar. Eine Anweisung von 23 an 24 wäre daher unzulässig.
+\fl{Das Wachstumsgesetz ist eine Modellwahl. Die Prüfung umfasst beide vollständigen Relationen und 200 Umbenennungen. Sie begründet keine allgemeine Wachstumsdynamik auf beliebigen Ordnungen.}
+
+\titlep{Warum eine späte Wahl scheitert}{03 \quad Eine notwendige Bedingung am Ereignis 4 und ein getrenntes Gegenbeispiel}
+\mittel
+\subsection{Wie weit muss ein einziger Auslöser reichen?}
+Wir vergleichen zwei vollständige Lösungen bei gleichem $q=(H,32,W,K,p)$. Nur ein Ereignis und seine kausale Zukunft dürfen unterschiedliche lokale Felder tragen. Die Paare $(w_{16},w_{19})$ sind durch die Bänder auf Seite 5 getrennt. Der Auslöser muss folglich 16 oder 19 erreichen. Dafür kommen einschliesslich 19 nur $0,1,2,15,16,19$ infrage.
+
+Schreibe $J_4=O_4+D_4=0$. In $O_4$ stehen alle Beiträge mit beiden Enden vor 23, in $D_4$ die neuen Zielorte. Mit $T=N-1$ und $w_T=2^{-20}$ liefern die S1-Koeffizienten
+\[
+\begin{aligned}
+D_4^{25} &= w_{23}(t_{23}-t_4)-9w_T(t_T-t_4),\\
+D_4^{26} &= w_{23}(t_{23}-t_4)+w_{24}(t_{24}-t_4)+16w_T(t_T-t_4).
+\end{aligned}
+\]
+In N25 liefert $J_{23}=0$ die Gleichung $w_{23}=w_T(t_T-t_{23})/G_{23}$. Die Intervallschranken aus den Anfangsreaktionen ergeben $G_{23}>19$, $6{,}35<t_{23}<30$ und $0<t_4<4$. Für die letzte obere Grenze genügt $F_4(4)<0$ bei fallendem linearem $F_4$. Daher
+\[
+ O_4^{25}-O_4^{26}=D_4^{26}-D_4^{25}>
+ (16+9-30/19)\,2^{-20}\cdot2{,}35
+ =\frac{4183}{79691776}>0{,}00005248 .
+\]
+$O_4$ hängt nur von Feldern bei $0,1,2,3,4,11,12,13,14$ ab. Deren inklusive Vergangenheit schneidet die obige Kandidatenmenge genau in $\{0,1,2\}$. \textbf{Eine einzelne Wahl erst bei 15, 16 oder 19 kommt zu spät.} Die Aussage setzt voraus, dass keine zweite, korrelierte Quelle oder spätere Änderung alter Felder erlaubt ist.
+
+\subsection{Wie scharf ist die Grenze bei 2?}
+Ein separat berechnetes Paar bei $d=0{,}001941$ und $w_{10}=0{,}00045$ hält $t,w,J$ an allen Orten ausserhalb der inklusiven Zukunft von 2 gleich. Das sind $0,1,17,20,22$. Die Anfangsreaktionen erfüllen
+\[
+ J_0=-0{,}187,\qquad J_1=3{,}465,\qquad
+ \begin{aligned}
+ 0{,}32865518&<J_2^{25}<0{,}32865519,\\
+ 0{,}38839403&<J_2^{26}<0{,}38839404 .
+ \end{aligned}
+\]
+Damit ist 2 unter der genannten Bedingung der späteste verträgliche einzelne Ursprung. Die Differenz $J_2^{26}-J_2^{25}$ übersteigt $0{,}05973885$. Das Paar folgt aus einer gesonderten stationären Konstruktion. Es belegt keine Realisierung durch Regel A oder B.
+
+\boxtext{sunset}{\textbf{Bei festgelegten Sendebeiträgen verschärft sich der Test.} Müssten schon die Einzelwerte $f_{17,21}$ und $f_{20,21}$ am Sender feststehen, würde ihre Differenz $-9w_{21}(t_{20}-t_{17})$ bei unveränderten $t_{17}\ne t_{20}$ zuerst $w_{21}$ und dann $t_{21}$ festlegen. Wegen der getrennten Wurzeln bliebe nur 0 als Kandidat. Diese Interpretation ist eine Zusatzannahme.}
+\fl{Grundlage \quad \trip, §§ 1–3 \quad · \quad \texttt{quelle.py}, \texttt{randpaar.py} und \texttt{Paar.json}}
+
+
+\titlep{Wie viel muss früh bekannt sein?}{04 \quad Notwendige Bedingungen für alle zulässigen Lösungen im untersuchten Bereich}
+\mittel
+\subsection{Wie eng ein Gewichtspaar die Präparation festlegt}
+Wir verwenden die rational geprüften Ungleichungen aus \aseven{} mit $2048\le W\le2049$ für H, $k=32$ und $10^6d\in[1901,2099]$. Die Existenz auf dem ganzen Intervall wird nur für $W=2049$ und das auf Seite 2 angegebene $K,p$ beansprucht. Für jede Ordnung umschliessen vier lineare Ungleichungen die möglichen Paare. Wir schreiben sie als
+\[
+ X_-(d)<x<X_+(d),\quad
+ \ell(x,d)=a x+b d+c<y<U(x,d)=A x+B d+C .
+\]
+Hier sind $X_\pm$ affin, $b>0$ und $A>a$. Alle acht Eckwerte der beiden Endquerschnitte einer Ordnung liegen auf derselben Seite von $R=0$, mit $|R|>2\cdot10^{-5}$. Die Affinität überträgt diese Trennung auf den ganzen Bereich.
+
+Angenommen, dasselbe Paar passt zu $d<d'$ innerhalb einer Ordnung. Aus $\ell(x,d')<U(x,d)$ folgt
+\[
+ b(d'-d)<U(x,d)-\ell(x,d)\le U(X_+(d),d)-\ell(X_+(d),d).
+\]
+Die rechte Seite erreicht ihr Maximum an einem Intervallende. Die exakte Berechnung mit den ungerundeten Koeffizienten ergibt die folgenden nach aussen gerundeten Schranken.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Ordnung & Spannweite von $d$ & Abstand der Testwerte & Anzahl\\\midrule
+N25 & $<3{,}315\cdot10^{-6}$ & $198\cdot10^{-6}/59$ & 60\\
+N26 & $<1{,}009\cdot10^{-6}$ & $198\cdot10^{-6}/196$ & 197\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Einzelne Auswahl.} Alle 257 Kombinationen aus Ordnung und Gitterwert besitzen Lösungen. Keine zwei davon teilen sich ein Gewichtspaar. Muss ein einziges Register bei sonst identischen Eingaben jeden Fall fehlerfrei auswählen, braucht es mindestens neun Bit fester Länge, denn $2^8=256$. Die Gitter teilen nur ihre Endpunkte und enthalten zusammen 255 verschiedene $d$. Bei einer freien lokalen Zufallswahl der Ordnung gilt die Anforderung der Einzeladressierung nicht. Für ein kontinuierliches $d$ ist mit neun Bit keine hinreichende Genauigkeit belegt.
+
+\textbf{Unabhängige Präparation.} Ist $d$ kontinuierlich gleichverteilt und unabhängig vom gesamten frühen Paar, ist dessen Trefferwahrscheinlichkeit kleiner als $3{,}315/198<1{,}675\,\%$. Die Trennung durch $R$ erlaubt selbst bei späterer Wahl nur eine Ordnung je Paar. Diese Grenze gilt für exakte Verträglichkeit ohne zusätzliche Messtoleranz.
+
+\subsection{Warum eine feste Quote genau neun Fälle schafft}
+Für $10^6d=1901,1941,1951,\ldots,2021,2099$ bilden wir jeweils das äussere Intervall für $y/x$. Da $x>0$ ist, genügen die vier Ecken je Querschnitt. Die Intervalle für 1901 und 2021 sind disjunkt, ebenso diejenigen für 1941 und 2099. Jede konstante Quote verliert mindestens einen Wert aus jedem dieser beiden Paare. Vorschrift B mit $f=0$ erreicht alle neun mittleren Werte in beiden Ordnungen.
+\fl{Nachrechnung \quad \texttt{grenzen.py}, \texttt{pruefe\_aufteilung.py}, \texttt{information.py} \quad · \quad Die Bitgrenze beschreibt einen klassischen Auswahltest. Der Test misst weder Entropie noch Energiekosten.}
+
+\titlep{Wie der Existenznachweis funktioniert}{05 \quad Offene stationäre Variante A \quad / \quad Exakte rationale Einschliessung}
+\mittel
+\subsection{Welche Gleichungen geprüft werden}
+Für $i\prec j$ sei $c_{ij}$ der Eintrag mit Index $\min(r,4)$ der Folge $(1,-9,16,-8,0)$ ab Index 0, wobei $r$ die strikten Zwischenereignisse zählt. Die Änderungen aus S1 sind $-\epsilon$ an $(15,16),(16,18),(17,18),(18,7)$, ferner $-89/8$ an $(22,7)$ und $+19969/256$ an $(22,21)$. Es gelten
+\[
+ F_j=19+\sum_{i\prec j}c_{ij}(t_j-t_i)^2,\quad f_{ij}=c_{ij}w_j(t_j-t_i),\quad
+ J_i=\sum_{i\prec j}f_{ij}-\sum_{h\prec i}f_{hi}.
+\]
+Mit $S=2^{21}$, $T=N-1$ sind $t_0=0$, $t_1=1$, $t_2=2+32/S$ und $t_Z=\tau_Z+p_Z/K$ bei $\sum p_i=0$. Die exakte Tabelle H, Zeile 32, liegt dem Paket bei. Die Gewichte auf $Z$ verschwinden. Sonst gilt $0<w_j<1$, mit $w_0=\cdots=w_3=1/8$, $w_T=2^{-20}$ und $w_7=786361718748578919257229775609/(2\cdot10^{32})$.
+
+$F_j=0$ gilt an $4,5,6,11,12,13,14,16,18,19,21$ und $23,\ldots,T-1$. Weiter gelten $J_Z=p_Z$, $J_3=S(t_3-19/6)-1$ und $J_7=S(t_7-7)$. Die übrigen inneren $J$ verschwinden. $J_0,J_1,J_2$ bleiben frei. An $8,9,10,T$ gibt es keine $F$- oder $J$-Bedingungen. Die Zeiten müssen auf jeder Relation strikt wachsen.
+
+\subsection{Die globale Rechnung prüft die Anschlussfähigkeit}
+Zur Auswahl je eines Zeugen setzen wir bei A $h=(10^6d-1901)/198$ und $w_{10}=(9+11h)/10^4$, bei B $w_{10}=1/800$. Die lokale Vorschrift erhält diese Hilfsgrösse nicht als Eingabe. Die Produkte $w_jt_j$ ersetzen bei $j=8,9,10$ die Zeitvariablen. Damit bleiben 30 bzw. 32 quadratische Gleichungen $H=0$ in ebenso vielen Unbekannten.
+
+Die Zentren interpolieren zwei rationale Näherungen je Teilintervall. Die drei normierten Parameter für $d,e,f$ liegen in $[-1,1]$. Für die Korrekturen $\xi$ und eine feste rationale Matrix $P$ betrachten wir $\Phi(\xi)=\xi-PH(\xi)$. In jeder Zeile bezeichnen $a,b,c$ die Summen der absoluten Monombeiträge mit Korrekturgrad $0,1,2$ auf $|\xi_i|\le r_i$. Exakte Rechnung liefert
+\[
+ \max_i\frac{a_i+b_i+c_i}{r_i}<0{,}8,\qquad
+ \max_i\frac{b_i+2c_i}{r_i}<0{,}03225 .
+\]
+Daraus folgen Selbstabbildung und Kontraktion in der gewichteten Maximumsnorm. Weil $\|I-P\,DH\|<1$, sind $P$ und $DH$ invertierbar. Jede Box enthält für feste Parameter genau eine Lösung. Ausserhalb der Box ist Eindeutigkeit offen.
+
+Für A teilen wir jede Ordnung in acht Intervalle. Benachbarte Boxen haben am Übergang dasselbe Zentrum und Radienverhältnisse unter $1{,}007$. Wegen $0{,}8\cdot1{,}007<1$ liegen die Fixpunkte in beiden Boxen und stimmen überein. Das liefert stetige Familien. Für B genügt je Ordnung eine Box.
+
+Die Boxen sichern einen Zeitabstand über $0{,}02867$ auf jeder Relation und einen Abstand der positiven Gewichte von 0 und 1 über $9{,}26\cdot10^{-8}$. Bei 21 liegt die Zeit in N25 strikt zwischen $5{,}227124249280$ und $5{,}227124249281$, in N26 zwischen $5{,}227252314849$ und $5{,}227252314850$. Die Zahlen im Beispiel sind gerundet.
+\fl{Grundlage \quad \sone{} \quad · \quad \trip{} \quad · \quad \aseven{} \quad · \quad Programm \texttt{zertifikat.py}}
+
+
+\titlep{Was die Gegenproben entscheiden}{06 \quad Randdaten, Grenzen des Modells und nächster Versuch}
+\mittel
+\subsection{Die Anfangsreaktion hängt vom gewählten Gesetz ab}
+Für die beiden Familien von A können wir bei gemeinsamem $d$ sogar unterschiedliche Fehler $e,f$ zulassen. In jeder der acht Zellen gilt
+\[
+ J_0^{25}-J_0^{26}>0{,}02045,\qquad
+ J_0=\frac{1-9t_2+16t_3}{8}-8\!\!\!\sum_{j\in\{4,5,6,16\}}\!\! t_j w_j .
+\]
+Zur Einschliessung ersetzen wir die linearen Korrekturen in $J_0$ am Fixpunkt durch $\Phi$. Die reinen Terme in $d$ werden vor der Abschätzung der unabhängigen Fehler subtrahiert. Eine zweite Rechnung eliminiert dieselben linearen Terme mit dem transponierten Gleichungssystem. Sie bestätigt die Schranke. Falls $J_0$ zum früh festgelegten Zustand gehört, kann eine alleinige Wahl bei 2 diese konkreten Familien nicht erzeugen.
+
+Bei B und $e=f=0$ liegt die Differenz am linken Ende zwischen $0{,}11909$ und $0{,}11910$, am rechten zwischen $-0{,}06360$ und $-0{,}06359$. Die Stetigkeit erzwingt mindestens eine Stelle mit gleichem $J_0$. Sie muss auf keinem der neun Testwerte liegen. Ein gleiches $J_1$ folgt daraus nicht. Die frühere Trennung der vollständigen Tripel bleibt gültig.
+
+\subsection{Welche Teile von I1 sind erreicht?}
+\begin{tabular}{@{}p{3.2cm}p{13.3cm}@{}}
+\toprule
+\textbf{Prüffrage} & \textbf{Befund und Grenze}\\\midrule
+I1.1 \enspace Wirkung & Die alte stationäre Wirkung erlaubt die Ergänzungen. Die neue Auswahl, die Speicher und das Wachstum sind zusätzliche Regeln.\\[3pt]
+I1.2 \enspace Strom & Positive Ladung auf sieben direkten Verbindungen ist lokal bilanziert. Für Speicher, Geräte und Übertragung fehlt die physikalische Energiebilanz.\\[3pt]
+I1.3 \enspace Gewichte & Die lokale Berechnung gelingt mit früh geliefertem $d,s$. Für die übrigen Felder ist nur die stationäre Existenz bewiesen.\\[3pt]
+I1.4 \enspace Geräte & Sechs Kopplungsänderungen, Sollzeiten und Markierungen werden übernommen. Die Breite des S2-Lesers ist hier kein Ergebnis.\\[3pt]
+I1.5 \enspace Historien & Die Rechnung ist klassisch. Amplituden, Dekohärenz, Einstein-Grenze und Singularitätsauflösung bleiben offen.\\\bottomrule
+\end{tabular}
+\subsection{Nächster überprüfbarer Schritt}
+\boxtext{mint}{\textbf{I1-X \quad Gleicher früher Rand über ein ganzes Intervall.} Vom Paar auf Seite 4 ausgehend wären $J_0,J_1$ für beide Ordnungen gemeinsam vorzugeben. Dann ist zu prüfen, ob ein vorab festgelegtes Gesetz aus lokal verfügbaren Grössen die beiden Gewichtspaare erzeugt. Der Test muss alle Ausgänge zählen und jede zusätzlich übertragene Grösse ausweisen.}
+\fl{Reproduktion nach Entpacken mit Python 3.12 \quad \texttt{python3 -IBS verify.py}\\
+18 Boxen, 14 Übergänge, 11\,349 Monomspalten und das gesonderte Paar sind intern nachgerechnet. Eine unabhängige externe Replikation steht aus. Quellenstand \href{https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/e1f104598b1ac3089afc6e0f9cb1eab340c15c21}{\texttt{e1f104598b1a}}.}
+\end{document}
