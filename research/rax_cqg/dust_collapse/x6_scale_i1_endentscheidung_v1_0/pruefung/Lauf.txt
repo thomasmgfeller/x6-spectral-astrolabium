@@ -1,0 +1,43 @@
+--- bindung.py
+L Minus höchstens 0.204884 Plus mindestens 0.207211
+B Minus höchstens 0.204875 Plus mindestens 0.206985
+U Minus höchstens 0.204495 Plus mindestens 0.207340
+Auslese | 19 C19 - C16, Grenze 0.2059. Vier Dezimalstellen genügen, 0 bis 3 kollidieren. Einzelkanäle überlappen.
+PASS | 168 unveränderte I1.6-Kanäle und Schalterwerte.
+PASS N25 | 8 Teilmengen der erweiterten Post, 100 Umbenennungen, beide I1.6-Ausgänge gleich, vier feste Gegenregeln.
+PASS N26 | 16 Teilmengen der erweiterten Post, 100 Umbenennungen, beide I1.6-Ausgänge gleich, vier feste Gegenregeln.
+PASS Bindung. In beiden Kopien der Paarregel wird 13 genau bei s=+1 direkt verbunden.
+--- entscheidung.py
+PASS | 168 Frühentscheidungen, 5712 Gleichungsprüfungen, alle Reste < 7e-21.
+N26 L Referenz | Zweites Ende ohne 13, mit 11. Anteil 2^-60 besteht die Restgrenze, 1/2 überschreitet 1.72e-5.
+--- vergangenheit.py
+Stamm Variante lineare_Erweiterungen davon_13_vor_16
+25 D1 11713528128 1193001312
+25 D2 11713528128 1193001312
+25 D3 11604972432 1191349992
+25 D4 11378745408 1193001312
+25 D5 11713528128 1193001312
+25 D6 17773726752 1789501968
+25 D7 34984287912 3141290376
+26 D1 55299285696 5084584992
+26 D2 56077648272 5087404512
+26 D3 55885773312 5084584992
+26 D4 55413392592 5087404512
+26 D5 70291650984 6359960520
+26 D6 114392617888 10177628544
+26 D7 202408703296 16194343552
+Alle 14 Fälle teilen 80 Schnitte und 452058 Präfixe. Mit 13 jeweils 20 und 378680.
+Uhrschranken bei Zulässigkeit: t13 - t16 > 0.81215. Vorfaktor an 15 nach 16 > 1.
+Fälle, Eingaben, mehrdeutig, Mindestfehler, nötige Enthaltungen
+Mit Kontrollen 410 168 91 158 333
+Nur Änderungen 242 91 75 75 217
+D3 und D4 gemeinsam zulässig in N26 bei 67 Eingaben.
+PASS Vorbereich von 16, Schnittlasten, Kanäle und Entscheidungsgrenzen.
+--- starre.py
+N 25 452 Ideale, 102378 Paare mit Wiederholung. {'Kind fehlt': 94395, 'nur ein Ende': 7812, 'identische Eltern': 1, '4': 168, '18': 2}
+N 26 488 Ideale, 119316 Paare mit Wiederholung. {'Kind fehlt': 110361, 'zweites Ende ohne 21': 7164, 'nur 21 ohne Kinder': 648, 'Kinder getrennt': 324, 'nur ein Kind doppelt': 648, '6': 150, '4': 11, 'identische Eltern': 1, '18': 2, '11': 7}
+Davon 648 Sonderfälle, getrennt durch {6: 552, 4: 80, 11: 16}
+PASS | 221694 Paare. Bei festen inneren Feldern je Stamm nur die doppelte Referenz.
+Ordnungsverträgliche Endzeiten. Freie Randdaten 8, 9, 10. Normierter Abstand > min(Anteile)/50 bei geänderter Elternwahl.
+PASS HTML aus den gespeicherten I1.7-Werten und den 168 frühen Ausgaben.
+PASS I1.8. Bedingte Endentscheidung. P3 HOLD.

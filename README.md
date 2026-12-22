@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.8 · When must event 13 connect to both endpoints?
+
+**22 December 2026.** With the interior times and weights from I1.6 held fixed, two signals at event 15 predict whether both endpoints require a direct link from 13. Among 221,694 pairs of predecessor sets, exactly one pair per starting order satisfies the conditions. Both endpoints need the link in N26 and neither does in N25. If the interior fields can readjust, the same early data allow different connections even when both weight predictions meet their tolerances. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_endentscheidung_v1_0/) · [Try the decision rule (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_endentscheidung_v1_0/X6_SCALE_I1_Endentscheidung.html) · [Report (DE)](research/rax_cqg/dust_collapse/x6_scale_i1_endentscheidung_v1_0/X6_SCALE_I1_Endentscheidung.pdf) · [Offline verification package](research/rax_cqg/dust_collapse/x6_scale_i1_endentscheidung_v1_0/X6_SCALE_I1_Endentscheidung_Pruefpaket.zip) · [Derivations and data](research/rax_cqg/dust_collapse/x6_scale_i1_endentscheidung_v1_0/pruefung/)
+
 ## X6-SCALE I1.7 · Can the growth rule predict new branches without recalibration?
 
 **22 December 2026.** We froze the I1.6 predictions before changing the order. The three initial tests yielded no new admissible stationary solution. A separate test split the final weight equally between two endpoints sharing one clock. Among 242 admissible grid cases with changed connections, both early weights met their tolerances in 160. In N26, adding event 13 as a parent of the second endpoint can separate two admissible targets for the weight at 16 by more than 4.50 × 10⁻⁹. This exceeds twice the tolerance for a prediction using the same early data. The conclusion depends on the additional boundary assumptions. **P3 HOLD.**
