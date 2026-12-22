@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.13 · When can both cut balances be computed?
+
+**22 December 2026.** Given the clock at 3 and the weight at 19, a common successor can compute the two target sums from past data. The verification covers 180 forward runs. Three stationary continuations share the data available before those fields are chosen and yield different totals. The early choice remains open. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_schnittbilanzen_v1_0/) · [Follow the balances (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_schnittbilanzen_v1_0/X6_SCALE_I1_13.html) · [Report (DE)](research/rax_cqg/dust_collapse/x6_scale_i1_schnittbilanzen_v1_0/X6_SCALE_I1_13.pdf) · [Offline verification package](research/rax_cqg/dust_collapse/x6_scale_i1_schnittbilanzen_v1_0/X6_SCALE_I1_13_Pruefpaket.zip) · [Proofs and code](research/rax_cqg/dust_collapse/x6_scale_i1_schnittbilanzen_v1_0/pruefung/)
+
 ## X6-SCALE I1.12 · Can one signal carry both endpoint responses?
 
 **22 December 2026.** The original X6 boundary action allows two independent responses even when both endpoint clocks stay fixed and all 35 stationarity equations hold. In the N26 example, the first impulse can stay constant while the second changes. The study also checks 221,694 candidate pairs and identifies additional conditions that recover the single-endpoint rule. **P3 HOLD.**

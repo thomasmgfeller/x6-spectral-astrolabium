@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wann stehen beide Schnittwerte fest? · X6-SCALE I1.13</title>
+<meta name="description" content="X6-SCALE I1.13 · Kausale Herleitung der beiden Schnittbilanzen ohne Kenntnis zukünftiger Ereignisse. Interaktiver Versuch, Bericht und Prüfpaket.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_schnittbilanzen_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1,h2,h3{text-wrap:balance;hyphens:auto}
+h1{font:500 clamp(2.1rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font:600 clamp(1.45rem,4vw,1.85rem)/1.22 Georgia,serif;margin:0 0 .55em}
+h3{color:#05675e;font-size:1.08em;line-height:1.35;margin:0 0 .65em}
+p{margin:.6em 0 1em}p,li,th,td{hyphens:auto}
+small{display:block;color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+a{color:#05675e;text-underline-offset:3px}
+header .back{display:inline-block;color:#bfebdf;margin-bottom:1.2rem;font-size:.96rem}
+header p{max-width:66ch}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:not(:first-child){background:transparent;color:white;border:1px solid #9fb8c9}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+:focus-visible{outline:3px solid #d87d28;outline-offset:4px}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}main p:last-child{margin-bottom:.35em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+article{min-width:0;background:white;border-top:4px solid #06746c;border-radius:8px;padding:1.1rem}
+article+article{border-color:#416d95}article+article h3{color:#335c81}
+article p{margin:0}article strong{display:block;font:600 clamp(1.35rem,4vw,1.65rem)/1.25 Georgia,serif;margin-bottom:.33em}
+table{border-collapse:collapse;width:100%;font-size:.96em;text-align:left;margin:.8em 0}
+caption{text-align:left;color:#415c68;font-size:.94em;padding-bottom:.5rem}
+th,td{padding:.62rem .8rem;vertical-align:top;border-bottom:1px solid #c9d8d5}
+thead{background:#102e40;color:white}tbody{background:white}tbody tr:nth-child(even){background:#eaf3ef}
+th,td{text-align:left}
+.note,.rule{padding:12px 16px;background:#fff1eb;border-left:4px solid #a54125;color:#68341e}
+.rule{background:#dcf2ec;border-color:#06746c;color:#103647}
+.small{font-size:.92em;color:#415c68}
+summary{cursor:pointer;font-weight:650;color:#05675e;padding:.7em 0}
+ul{padding-left:1.3em}li+li{margin-top:.48em}
+code{overflow-wrap:anywhere;font-size:.9em}
+.hash{display:block;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+footer{padding-top:0;font-size:.9em;display:flex;flex-wrap:wrap;gap:.75em 1.25em}
+@media(max-width:600px){.cols{grid-template-columns:1fr}nav a{width:100%;text-align:center}footer a{padding:.3rem 0}}
+th:nth-child(n+2),td{text-align:right}
+article .tag{font-size:.88rem;letter-spacing:.035em;color:#46606c;font-weight:650;margin:1em 0 .15em}
+@media(max-width:510px){body{font-size:16px}th,td{padding:.58rem .25rem}table{font-size:.9em;table-layout:fixed}th:first-child{width:19%}th:nth-child(2){width:30%}th:nth-child(3){width:24%}}
+@media(max-width:370px){th,td{padding:.5rem .12rem}table{font-size:.82rem}}
+@media print{body{background:white;font-size:11pt}header{color:#102e40;background:white}header small,header .back,nav a,nav a:not(:first-child){color:#102e40}article,table,.note,.rule{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div>
+<a class="back" href="../../../../de/index.html#cst-dust-collapse">← X6-Forschungsportal</a>
+<small>X6-SCALE · I1.13 · <time datetime="2026-12-22">22. Dezember 2026</time> · P3 HOLD</small>
+<h1>Wann stehen beide Schnittwerte fest?</h1>
+<p>Ein gemeinsamer Nachfolger kann die Sollwerte Q und K berechnen, sobald ihn die Angaben zu Uhr 3 und Gewicht 19 erreichen. Dafür braucht er keine Liste zukünftiger Ereignisse. Wie diese frühen Werte zustande kommen, bleibt offen.</p>
+<nav aria-label="Versuch und Nachweise">
+<a href="X6_SCALE_I1_13.html">Bilanzen Schritt für Schritt</a>
+<a href="X6_SCALE_I1_13.pdf">Bericht · 6 Seiten</a>
+<a href="X6_SCALE_I1_13_Pruefpaket.zip" download>Prüfpaket · ZIP</a>
+</nav>
+</div></header>
+<main>
+<section id="ergebnis">
+<h2>Was sich aus der Vergangenheit berechnen lässt</h2>
+<p>In <a href="../x6_scale_i1_reaktionskanal_v1_0/index.html#ergebnis">I1.12</a> konnten zwei Enden unabhängig reagieren. I1.13 untersucht einen früheren Abschnitt U. Er umfasst die Ereignisse 3 und 19 samt ihrer gesamten Vergangenheit. Die Zahlen bezeichnen Rollen im Modell.</p>
+<div class="cols">
+<article><h3>Q · Einfache Summe</h3>
+<p><strong>Alle Beiträge zählen mit ihrem Vorzeichen.</strong>Die Anfangsreaktionen und die Meldung von 3 bestimmen den Sollwert. Spätere Ziele können ihre tatsächlichen Beiträge erst bei ihrer Entstehung verbuchen.</p></article>
+<article><h3>K · Gewichtete Summe</h3>
+<p><strong>Die Uhr am Ausgangspunkt zählt mit.</strong>Jeder Beitrag erhält einen Faktor, der von dieser Uhr abhängt. Für den zweiten Sollwert kommt die Meldung von 19 hinzu.</p></article>
+</div>
+<p class="rule"><strong>Gebucht + offen = Soll.</strong> Sobald U vollständig ist, bleibt die Summe aus gebuchten Beiträgen und offenen Beträgen konstant. Jede neue Buchung ändert den offenen Saldo mit umgekehrtem Vorzeichen. Der Saldo kann auch negativ sein.</p>
+<p>Im <a href="X6_SCALE_I1_13.html">interaktiven Versuch</a> lässt sich ein Ereignis nach dem anderen hinzufügen. Der Regler für die Enduhren zeigt, was sich bei gleicher mittlerer Endzeit an den beiden Ausgängen ändern kann.</p>
+</section>
+<section id="zeitpunkt">
+<h2>Wo treffen beide Meldungen ein?</h2>
+<p>3 und 19 können einander keine Nachricht senden. In den beiden Referenzordnungen gibt es mehrere früheste Orte, an denen beide Meldungen vorliegen können. Das Modell setzt voraus, dass die Meldungen weitergegeben und bei mehreren Übertragungswegen nur einmal gezählt werden.</p>
+<table>
+<caption>Geprüfte Zwischenstände je Ordnung an jeweils drei Kontrollpunkten. Jeder Zwischenstand enthält zu jedem Ereignis auch seine Vergangenheit.</caption>
+<thead><tr><th scope="col">Ordnung</th><th scope="col">Erste Leser</th><th scope="col">Alle Stände</th><th scope="col">Mit ganz U</th></tr></thead>
+<tbody>
+<tr><th scope="row">N25</th><td>7, 23</td><td>506</td><td>215</td></tr>
+<tr><th scope="row">N26</th><td>7, 23, 24</td><td>518</td><td>227</td></tr>
+</tbody>
+</table>
+<p>Die frühe Rechnung liefert die Sollwerte. Um sie am Ende direkt zu kontrollieren, müssen zusätzlich die getrennten Beiträge von 10, A und B zusammengeführt werden.</p>
+</section>
+<section id="grenze">
+<h2>Was die Bilanz offenlässt</h2>
+<p>Für dieselben Daten vor der Festlegung von Uhr 3 und Gewicht 19 gibt es drei stationäre Fortsetzungen mit unterschiedlichen Sollwerten. Wer Q und K vorab festlegt, bestimmt dadurch bereits die beiden gesuchten Felder. Das erklärt ihre Auswahl noch nicht.</p>
+<p>Mit der festen <a href="../x6_scale_i1_wachstumsregel_v1_0/index.html">Paarregel aus I1.6</a> und den kalibrierten Stammfeldern können die gemeinsamen Kinder ihre Uhren und Gewichte lokal berechnen. Auch die mittlere Endzeit lässt sich so bestimmen. Die Aufteilung auf beide Enduhren bleibt frei.</p>
+<p>Die Prüfung umfasst 180 Vorwärtsläufe. Für sechs ganze Parameterbereiche begrenzt eine gesonderte Intervallrechnung die Abweichungen vom exakten Referenzschnitt auf weniger als <strong>3,64 · 10⁻¹⁸ bei Q</strong> und <strong>7,75 · 10⁻¹⁹ bei K</strong>.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Die früheren Stammfelder wurden an vollständigen Ordnungen kalibriert. Zwei Summen allein erkennen nicht jeden lokalen Fehler. Ein positiver Energiefluss ist damit nicht nachgewiesen. Eine unabhängige Replikation steht aus.</p>
+</section>
+<section id="nachrechnen">
+<h2>Die Rechnung offline wiederholen</h2>
+<p>Das <a href="X6_SCALE_I1_13_Pruefpaket.zip" download>vollständige Prüfarchiv</a> entpacken und im Ordner <code>X6_SCALE_I1_13</code> mit Python 3.12 ausführen.</p>
+<p><code class="hash">python3 -IBS verify.py</code></p>
+<p>Der Prüfer kontrolliert 325 SHA-256-Werte und vergleicht die neu berechneten Ergebnisse mit den beiden Protokollen einschliesslich der Vorstufen. Die Python-Standardbibliothek genügt.</p>
+<h3>Nachweise auf GitHub</h3>
+<ul>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_schnittbilanzen_v1_0/pruefung/lauf/Bilanz.md">Herleitung der laufenden Bilanz und erste gemeinsame Leser</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_schnittbilanzen_v1_0/pruefung/lauf/Kind.md">Lokale Berechnung von Uhr und Gewicht der Kinder</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_schnittbilanzen_v1_0/pruefung/schluss/schluss.md">Mittlere Endzeit und Aufteilung auf beide Enden</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_schnittbilanzen_v1_0/pruefung/grenzen/grenzen.md">Drei Fortsetzungen mit gleicher früher Vergangenheit</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_schnittbilanzen_v1_0/pruefung/rang/rang.md">Lokale Fehler, die beide Summen übersehen</a></li>
+</ul>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_schnittbilanzen_v1_0/">Studie auf GitHub</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_schnittbilanzen_v1_0/pruefung/">Quelltexte und Nachweise</a> · <a href="pruefung/Lauf.txt">Prüfprotokoll</a> · <a href="pruefung/SHA256SUMS">SHA-256 der Prüfdateien</a> · <a href="SHA256SUMS">SHA-256 der Studie</a></p>
+<details>
+<summary>SHA-256 der drei Downloads</summary>
+<p>Interaktive Ansicht<code class="hash">dcc12e029232b9251936a2da3ea1ee8ef0d292c41a1bd946435aa30aa782934c</code></p>
+<p>Forschungsbericht<code class="hash">2e15bb8c122cd34d8add652e44e9747aca50a9a5bea9863d7a8346f7bf44f480</code></p>
+<p>Prüfpaket<code class="hash">6f061e260a2a75d33b659eb25e805c873b1e0008cd0666a396f8dfdb80fbdde3</code></p>
+</details>
+</section>
+</main>
+<footer><a href="../../../../de/index.html#cst-dust-collapse">Zum Forschungsportal</a><a lang="en" href="../../../../index.html#cst-dust-collapse">English research portal</a></footer>
+</body>
+</html>
