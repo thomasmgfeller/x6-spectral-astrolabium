@@ -3,7 +3,7 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
-**22 December 2026** · [X6-SCALE I1.11 · What preserves the clock at 3 and the weight at 19 during a split?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_randdynamik_v1_0/)
+**22 December 2026** · [X6-SCALE I1.12 · Does the X6 boundary action require a single input signal?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_reaktionskanal_v1_0/)
 
 [Open photonics lab notebook (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,17 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 ## CST-DUST · Dust ball · How does classical, dynamical spacetime with matter emerge from discrete events?
 
 A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
+
+### I1.12 · Can the impulse at B change while A stays fixed?
+
+22 December 2026
+
+In N26, keep both endpoint clocks fixed and vary the preparation. When A and B have the same direct predecessors, their impulses change together. When B has only 23 and 24 as direct predecessors, its impulse can change even if the impulse at A stays exactly the same.
+
+**P3 HOLD · The original X6 boundary action allows two independent responses. What would restrict them to one remains open.**
+
+- [Study and verification package (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_reaktionskanal_v1_0/index.html)
+- [Hold the impulse at A fixed (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_reaktionskanal_v1_0/X6_SCALE_I1_Reaktionskanal.html)
 
 ### I1.11 · Four clocks test the endpoint links
 

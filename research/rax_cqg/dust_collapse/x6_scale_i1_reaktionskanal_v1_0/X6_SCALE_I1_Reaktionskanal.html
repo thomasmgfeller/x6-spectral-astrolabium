@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de-CH">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>I1.12 · Zwei Endreaktionen im X6-Modell</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef4f3;color:#123347;font:17px/1.54 system-ui,sans-serif}main,header,footer{width:min(100% - 30px,950px);margin:auto}header,footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:22px 0;font-size:.8rem;font-weight:720;color:#235065}
+section{background:white;padding:clamp(17px,4vw,36px);border:1px solid #ccdcdf;border-radius:19px;margin-bottom:16px}
+h1,h2,h3,p{margin:0 0 13px}h1,h2,h3{letter-spacing:-.025em;line-height:1.17}h1{font-size:clamp(1.85rem,5vw,2.7rem);margin:8px 0 17px}h2{font-size:1.45rem}h3{font-size:1.06rem}p:last-child{margin-bottom:0}.eyebrow{color:#00645b;font-size:.8rem;text-transform:uppercase;letter-spacing:.09em;font-weight:bold;margin:0 0 10px}
+.top{background:#113346;color:#fff}.top p{max-width:76ch}.top .eyebrow{color:#92e2cf}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}label,summary{font-weight:690}summary{cursor:pointer;color:#005f54}button,select{color:#173a4d;font:inherit;font-weight:650;font-size:1rem;border:1px solid #98b4bc;border-radius:10px;background:#fff;min-height:48px;padding:8px 12px;cursor:pointer;max-width:100%}button[aria-pressed=true]{background:#00665c;color:white;border-color:#00665c}button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #c75b2e;outline-offset:3px}select{display:block;width:100%;margin-top:6px}button{flex:1}input[type=range]{width:100%;height:32px;margin:3px 0;accent-color:#007466;cursor:pointer}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.actions button{flex:1 1 155px}
+.results{font-variant-numeric:tabular-nums}.card{background:#e6f5f1;border-radius:13px;padding:18px;color:#00574f}.b{background:#fff1e8;color:#8e351d}.value{font-size:clamp(1.05rem,3vw,1.46rem);line-height:1.3;letter-spacing:-.025em;font-weight:720}.unit,.small{font-size:.92rem}.unit{margin-top:7px}.panel{padding:17px;background:#f0f5f7;border-radius:11px;margin-bottom:16px}.small{color:#3e5a69}.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.row output{font-variant-numeric:tabular-nums;font-weight:650}.end{margin:16px 0 0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.94rem;margin:15px 0}td,th{text-align:left;border-bottom:1px solid #c9dbdc;padding:9px 5px}th{color:#005f54}strong{font-weight:730}details{margin-top:14px}details>p{margin-top:12px}noscript{display:block;background:#ffe4cf;padding:15px}
+@media(max-width:610px){.grid{grid-template-columns:1fr;gap:10px}.actions button{flex-basis:100%}header,footer{padding:15px 0}table{font-size:.83rem}body{font-size:16px}.card{padding:15px}td,th{padding:8px 3px}select{font-size:.98rem}}
+</style>
+<header><span>X6-SCALE &nbsp; / &nbsp; I1.12</span><span>22. Dezember 2026</span></header>
+<main>
+<section class="top"><div class="eyebrow">Offene Randwirkung · N26</div>
+<h1>Gleicher Impuls bei A.<br>Was passiert bei B?</h1>
+<p>Beide Enduhren stehen fest. Auch die erste Reaktion kann exakt gleich bleiben, während sich die zweite ändert. Die ursprüngliche X6-Wirkung lässt diesen Fall zu.</p></section>
+<noscript>Für die Bedienung bitte JavaScript aktivieren. Die statischen Ergebnisse stehen unter dem Versuch.</noscript>
+<section><div class="eyebrow">01 &nbsp; Stationäre Lösungen</div>
+<h2>Zwei Anschlüsse vergleichen</h2>
+<p>Ende A hat die direkten Eltern 11, 13, 23 und 24. Wähle, ob B alle vier Eltern oder nur 23 und 24 hat. Je nach Anschluss und Modus dient eine eigene stationäre Lösung in der Mitte des Eingabebereichs als Bezug.</p>
+<div class="grid"><label>Anschluss von B<select id="case"><option value="2">D2 · nur 23 und 24</option><option value="1">D1 · wie A</option></select></label>
+<label>Modus und D-Bereich<select id="mode"><option value="L">L · 1938,81 bis 1948,07</option><option value="B">B · 1901 bis 2050</option><option value="U">U · 1940,9995 bis 1941,002</option></select></label></div>
+<div class="actions"><button type="button" id="lock" aria-pressed="true">A exakt festhalten</button><button type="button" id="move" aria-pressed="false">Beide Eingaben ändern</button><button type="button" id="reset">Zur Mitte</button></div>
+<div class="panel">
+<div id="free" hidden>
+<div class="row"><label for="v">Quellenwert v</label><output for="v" id="ov"></output></div><input id="v" type="range" min="-100" max="100" value="100">
+<div class="row"><label for="z">Stellwert z</label><output for="z" id="oz"></output></div><input id="z" type="range" min="-100" max="100" value="0">
+<p class="small">Die Regler zeigen Bruchteile der halben Spannweite. Es gilt a = 1,5 · 10⁻⁹ v und W = 2049 + 0,01 z.</p></div>
+<div id="fixed">Von der Mitte geht a auf 1,5 · 10⁻⁹. Zu jedem Modus gibt es genau einen Wert W, der die erste Reaktion konstant hält. <strong id="need"></strong></div></div>
+<div aria-live="polite" class="results">
+<div class="grid"><div class="card"><h3>Änderung bei A</h3><div class="value" id="outA">exakt 0</div><div class="unit">× 10⁻¹² im normierten Impuls</div></div><div class="card b"><h3>Änderung bei B</h3><div class="value" id="outB">zwischen −77,56 und −77,53</div><div class="unit">× 10⁻¹² im normierten Impuls</div></div></div>
+<p id="explain"></p></div>
+<details><summary>Wie die Grenzen zustande kommen</summary>
+<p>Für alle Werte im Quadrat wird D so gewählt, dass beide Endzeiten konstant bleiben. Wir vergleichen verschiedene zulässige Vorbereitungen. Alle 35 Gleichungen werden erfüllt. Die halbe Zeitdifferenz u ist bei jedem Vergleich fest und darf zwischen −1/128 und 1/128 liegen.</p>
+<p>Die angezeigten Intervalle schliessen endliche Unterschiede zur Mitte ein. Sie stammen aus den geprüften Ableitungsgrenzen über den ganzen Bereich. Bei festem A benutzen wir den Zwischenwertsatz und eine Determinantenschranke. Der Browser löst keine neuen Gleichungen. Zur Rückrechnung gilt Π = 2⁻²¹ ℓ. Im Fall D2 ist die Änderung bei B für festes A zwischen −3,71 und −3,69 mal 10⁻¹⁷ in den Arbeitseinheiten von Π.</p></details></section>
+<section><div class="eyebrow">02 &nbsp; Identische Vorbereitung</div>
+<h2>Was sich an Uhr 3 und Gewicht 19 ändert</h2>
+<p>Jetzt sind die Eingaben m, D, a, s und W sowie die halbe Differenz der Endzeiten gleich. Nur B verliert die beiden Eltern 11 und 13. Die mittlere Endzeit kann sich dabei ändern.</p>
+<table><thead><tr><th>Modus</th><th>Δ Uhr 3</th><th>Δ Gewicht 19</th></tr></thead><tbody><tr><td>L</td><td>−93,777 bis −91,535</td><td>−18,879 bis −18,128</td></tr><tr><td>B</td><td>−94,232 bis −91,930</td><td>−18,355 bis −17,665</td></tr><tr><td>U</td><td>−92,542 bis −91,921</td><td>−18,741 bis −18,312</td></tr></tbody></table>
+<p class="small">D2 minus D1 in Einheiten von 10⁻¹². Beide Änderungen bleiben negativ. Aus dem Vergleich folgt keine zeitliche Rückwirkung.</p></section>
+<section><div class="eyebrow">03 &nbsp; Bedingte Auswahl</div><h2>Wann ein Kanal genügt</h2>
+<p>Wenn beide Enden ansprechen und ihre gemeinsame Antwort bei virtuellen Änderungen aller geprüften Stammuhren proportional zur alten Antwort bleibt, erzwingt die Rechnung für N25 und N26 jeweils genau das ursprüngliche Elternpaar.</p>
+<p>Bei stationär nachgestellter relativer Uhr und ohne zusätzliche Gerätewirkung reicht schon die Erhaltung einer ausgewählten zweiten Ableitung. Unter 102’378 Paaren in N25 und 119’316 in N26 trifft jeweils eines den alten Wert.</p>
+<p><strong>Offen bleibt, weshalb ein reales System diese Übereinstimmung verlangen sollte.</strong> Die rechnerischen Unterschiede sind keine experimentellen Auflösungsgrenzen.</p></section>
+</main><footer><span>Interner Modelltest · P3 HOLD</span><span>Offline verwendbar</span></footer>
+<script>
+"use strict";
+const data={"L1":{"M":[[289149,289734],[3824882081,3825153303],[289149,289734],[3824882081,3825153303]]},"L2":{"M":[[289149,289734],[3824882175,3825153139],[-8913309,-8911169],[-15296386098,-15295775395]],"B":[-7755803,-7753745],"z":[-75750,-75591]},"B1":{"M":[[328338,328934],[3824783971,3824893855],[328338,328934],[3824783971,3824893855]]},"B2":{"M":[[328338,328934],[3824784075,3824893681],[-9069920,-9068031],[-15295488919,-15295241783]],"B":[-7755928,-7753620],"z":[-86001,-85842]},"U1":{"M":[[-7380369,-7380033],[3818731956,3818744022],[-7380369,-7380033],[3818731956,3818744022]]},"U2":{"M":[[-7380369,-7380032],[3818731839,3818744069],[21757853,21758809],[-15270982511,-15270954935]],"B":[-7755654,-7753895],"z":[1932581,1932676]}};
+const by=id=>document.getElementById(id);
+let fixed=true;
+const show=(k,v)=>{by(k).textContent=v};
+function format(x,d){return (x/10**d).toFixed(d).replace(".",",").replace("-","−")}
+function span([a,b],d){return a===0&&b===0?"exakt 0":a===b?format(a,d):"["+format(a,d)+" bis "+format(b,d)+"]"}
+function calc(mat,v,z) {
+ const f=(a,b)=>[Math.min(a[0]*b,a[1]*b),Math.max(a[0]*b,a[1]*b)];
+ const row=i=>{const x=f(mat[i],v),y=f(mat[i+1],z);return [Math.floor((x[0]+y[0])/10000),Math.ceil((x[1]+y[1])/10000)]};
+ return [row(0),row(2)]
+}
+function update(){
+ const d=by("case").value,m=by("mode").value,val=data[m+d],v=Number(by("v").value),z=Number(by("z").value);
+ by("fixed").hidden=!fixed;by("free").hidden=fixed;
+ by("lock").setAttribute("aria-pressed",String(fixed));by("move").setAttribute("aria-pressed",String(!fixed));
+ show("ov",format(v,2));show("oz",format(z,2));
+ let [a,b]=calc(val.M,v,z);
+ if(fixed){
+  a=[0,0];b=d==="1"?[0,0]:[Math.floor(val.B[0]/100),Math.ceil(val.B[1]/100)];
+  show("need",d==="1"?"Auch B bleibt dadurch konstant.":"Der normierte Stellwert z liegt in "+span(val.z,9)+".");
+ }
+ show("outA",span(a,3));show("outB",span(b,3));
+ show("explain",d==="1"?"Rang 1. Beide Reaktionen ändern sich stets um denselben Betrag mit demselben Vorzeichen.":fixed?"Rang 2. Auch bei exakt gleicher erster Reaktion ändert sich B. Ein zusätzliches Signal wäre für die genaue Übertragung nötig.":"Rang 2. Zwei unabhängige Eingaben sind möglich. Die Intervalle gelten für die gewählte Verschiebung gegenüber der Mitte.");
+}
+by("lock").addEventListener("click",()=>{fixed=true;update()});
+by("move").addEventListener("click",()=>{fixed=false;update()});
+by("reset").addEventListener("click",()=>{by("v").value=0;by("z").value=0;fixed=false;update()});
+for(const k of ["case","mode"])by(k).addEventListener("change",update);
+for(const k of ["v","z"])by(k).addEventListener("input",update);
+update();
+</script></html>

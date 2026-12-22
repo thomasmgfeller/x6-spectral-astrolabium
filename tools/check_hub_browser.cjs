@@ -51,11 +51,14 @@ async function main() {
       const update = page.locator('.hub-update');
       assert.equal(await update.locator('time').getAttribute('datetime'), latest);
       assert.equal(await update.locator('time').innerText(), lang ? '22. Dezember 2026' : '22 December 2026');
+      const i1Channel = page.locator('article.dust-case[aria-labelledby="dust-i1-channel-title"]');
       const i1Boundary = page.locator('article.dust-case[aria-labelledby="dust-i1-boundary-title"]');
       const i1Preservation = page.locator('article.dust-case[aria-labelledby="dust-i1-preservation-title"]');
       const i1Retention = page.locator('article.dust-case[aria-labelledby="dust-i1-retention-title"]');
       const i1Decision = page.locator('article.dust-case[aria-labelledby="dust-i1-decision-title"]');
       const i1Transfer = page.locator('article.dust-case[aria-labelledby="dust-i1-transfer-title"]');
+      const channelBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_reaktionskanal_v1_0/';
+      const channelView = channelBase + 'X6_SCALE_I1_Reaktionskanal.html';
       const boundaryBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_randdynamik_v1_0/';
       const boundaryView = boundaryBase + 'X6_SCALE_I1_Randdynamik.html';
       const preservationBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/';
@@ -67,11 +70,12 @@ async function main() {
       const decisionView = decisionBase + 'X6_SCALE_I1_Endentscheidung.html';
       const transferView = transferBase + 'X6_SCALE_I1_Transfer.html';
       for (const [position, card, heading, folder, view] of [
-        [0, i1Boundary, 'dust-i1-boundary-title', boundaryBase, boundaryView],
-        [1, i1Preservation, 'dust-i1-preservation-title', preservationBase, preservationView],
-        [2, i1Retention, 'dust-i1-retention-title', retentionBase, retentionView],
-        [3, i1Decision, 'dust-i1-decision-title', decisionBase, decisionView],
-        [4, i1Transfer, 'dust-i1-transfer-title', transferBase, transferView]
+        [0, i1Channel, 'dust-i1-channel-title', channelBase, channelView],
+        [1, i1Boundary, 'dust-i1-boundary-title', boundaryBase, boundaryView],
+        [2, i1Preservation, 'dust-i1-preservation-title', preservationBase, preservationView],
+        [3, i1Retention, 'dust-i1-retention-title', retentionBase, retentionView],
+        [4, i1Decision, 'dust-i1-decision-title', decisionBase, decisionView],
+        [5, i1Transfer, 'dust-i1-transfer-title', transferBase, transferView]
       ]) {
         assert.equal(await page.locator('article.dust-case').nth(position).getAttribute('aria-labelledby'), heading);
         assert.equal(await card.locator('time').getAttribute('datetime'), latest);
@@ -94,10 +98,66 @@ async function main() {
           assert.equal(require('node:crypto').createHash('sha256').update(await response.body()).digest('hex'), digest, name);
         }
       };
-      assert.match(await i1Boundary.locator('#dust-i1-boundary-title').innerText(), /^I1\.11\b/);
-      assert.match(await update.locator('a').innerText(), /^X6-SCALE I1\.11\b/);
-      assert.equal(await update.locator('a').evaluate(a => a.href), boundaryBase + 'index.html');
+      assert.match(await i1Channel.locator('#dust-i1-channel-title').innerText(), /^I1\.12\b/);
+      assert.match(await update.locator('a').innerText(), /^X6-SCALE I1\.12\b/);
+      assert.equal(await update.locator('a').evaluate(a => a.href), channelBase + 'index.html');
       await update.locator('a').click();
+      await checkStudy(channelBase, [
+        ['X6_SCALE_I1_Reaktionskanal.html', '485d3ec5ba26d17bf622a31b73994df2d6df510e4a268d03b6897d8017088c96'],
+        ['X6_SCALE_I1_Reaktionskanal.pdf', '6528000cb8c53044507286fd7fe3df772bc55189406947d7310174d0440e3237'],
+        ['X6_SCALE_I1_Reaktionskanal_Pruefpaket.zip', 'aa0f907a289ddb0395c3844e46bcdf8c9e6588ad388c32592d5110e062418acd'],
+        ['pruefung/Lauf.txt', '6eefe524e0b322d4e8db4be9fe55061a5f1d1662688f4bcaecd6fc98f364cc8e']
+      ]);
+      await page.goto(base + lang);
+      if (lang) await page.setViewportSize({width:360,height:800});
+      await i1Channel.locator('a').last().click();
+      assert.equal(page.url(), channelView);
+      const channelFits = async () => {
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+                  'I1.12 horizontal overflow');
+        assert.ok(await page.locator('.card, .panel, .actions, details[open]').evaluateAll(
+          els => els.every(el => el.scrollWidth <= el.clientWidth + 1)), 'I1.12 clipped panel');
+      };
+      const channelState = async (locked, rank, a, b) => {
+        assert.equal(await page.locator('#fixed').isVisible(), locked);
+        assert.equal(await page.locator('#free').isVisible(), !locked);
+        assert.equal(await page.locator('#lock').getAttribute('aria-pressed'), String(locked));
+        assert.equal(await page.locator('#move').getAttribute('aria-pressed'), String(!locked));
+        assert.ok((await page.locator('#explain').textContent()).startsWith('Rang ' + rank + '.'));
+        assert.deepEqual(await page.locator('#outA, #outB').allTextContents(), [a, b]);
+        await channelFits();
+      };
+      assert.equal(await page.locator('#case').inputValue(), '2');
+      assert.equal(await page.locator('#mode').inputValue(), 'L');
+      await channelState(true, 2, 'exakt 0', '[−77,559 bis −77,537]');
+      for (const [mode, fixedB, freeA, freeB] of [
+        ['L', '[−77,559 bis −77,537]', '[38245,924 bis 38248,640]', '[−152874,750 bis −152868,620]'],
+        ['B', '[−77,560 bis −77,536]', '[38244,551 bis 38245,654]', '[−152864,209 bis −152861,718]'],
+        ['U', '[−77,557 bis −77,538]', '[38261,118 bis 38261,245]', '[−152927,414 bis −152927,127]']
+      ]) {
+        await page.locator('#mode').selectOption(mode);
+        await page.locator('#case').selectOption('1');
+        await page.locator('#lock').click();
+        await channelState(true, 1, 'exakt 0', 'exakt 0');
+        await page.locator('#case').selectOption('2');
+        await channelState(true, 2, 'exakt 0', fixedB);
+        await page.locator('#move').click();
+        await page.locator('#v').press('Home');
+        await page.locator('#z').press('End');
+        assert.deepEqual(await page.locator('#ov, #oz').allTextContents(), ['−1,00', '1,00']);
+        await channelState(false, 2, freeA, freeB);
+        await page.locator('#reset').click();
+        assert.deepEqual(await page.locator('#ov, #oz').allTextContents(), ['0,00', '0,00']);
+        await channelState(false, 2, 'exakt 0', 'exakt 0');
+      }
+      await page.locator('details summary').first().click();
+      assert.ok(await page.locator('details[open]').count() > 0);
+      await channelFits();
+      if (lang) await page.setViewportSize({width:1440,height:1040});
+      checks.push((lang || 'en') + ' I1.12 latest study, four digests, fixed A for D1 and D2 in three modes, keyboard input and reset');
+      await page.goto(base + lang);
+      assert.match(await i1Boundary.locator('#dust-i1-boundary-title').innerText(), /^I1\.11\b/);
+      await i1Boundary.locator('a').first().click();
       await checkStudy(boundaryBase, [
         ['X6_SCALE_I1_Randdynamik.html', '85d82cb404b58b9c99d53e81db6ba20d1d43dd589bff336a131a47c051d93147'],
         ['X6_SCALE_I1_Randdynamik.pdf', '58a36b36706652aff624202ba6b48a09955fd4d23cebf9ad5fdcf1c1c726f179'],
@@ -147,7 +207,7 @@ async function main() {
       await page.locator('#kal').click();
       await calibration();
       if (lang) await page.setViewportSize({width:1440,height:1040});
-      checks.push((lang || 'en') + ' I1.11 latest study, four digests, three presets, four keyboard sliders and zero reference cases');
+      checks.push((lang || 'en') + ' I1.11 study, four digests, three presets, four keyboard sliders and zero reference cases');
       await page.goto(base + lang);
       assert.match(await i1Preservation.locator('#dust-i1-preservation-title').innerText(), /^I1\.10\b/);
       await i1Preservation.locator('a').first().click();
@@ -333,7 +393,7 @@ async function main() {
       const i1Growth = page.locator('article.dust-case[aria-labelledby="dust-i1-growth-title"]');
       const growthBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/';
       const growthView = growthBase + 'X6_SCALE_I1_Wachstumsregel.html';
-      assert.equal(await page.locator('article.dust-case').nth(5).getAttribute('aria-labelledby'), 'dust-i1-growth-title');
+      assert.equal(await page.locator('article.dust-case').nth(6).getAttribute('aria-labelledby'), 'dust-i1-growth-title');
       assert.equal(await i1Growth.locator('time').getAttribute('datetime'), latest);
       assert.equal(await i1Growth.locator('time').innerText(), await update.locator('time').innerText());
       assert.match(await i1Growth.innerText(), /16.*19/s);
@@ -387,7 +447,7 @@ async function main() {
       const i1End = page.locator('article.dust-case[aria-labelledby="dust-i1-end-title"]');
       const endBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/';
       const endView = endBase + 'X6_SCALE_I1_Endverknuepfung.html';
-      assert.equal(await page.locator('article.dust-case').nth(6).getAttribute('aria-labelledby'), 'dust-i1-end-title');
+      assert.equal(await page.locator('article.dust-case').nth(7).getAttribute('aria-labelledby'), 'dust-i1-end-title');
       assert.equal(await i1End.locator('time').getAttribute('datetime'), latest);
       assert.equal(await i1End.locator('time').innerText(), await update.locator('time').innerText());
       assert.match(await i1End.innerText(), /N26/);
@@ -1019,6 +1079,8 @@ async function main() {
       'research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/X6_SCALE_I1_Kausale_Erhaltung.html',
       'research/rax_cqg/dust_collapse/x6_scale_i1_randdynamik_v1_0/index.html',
       'research/rax_cqg/dust_collapse/x6_scale_i1_randdynamik_v1_0/X6_SCALE_I1_Randdynamik.html',
+      'research/rax_cqg/dust_collapse/x6_scale_i1_reaktionskanal_v1_0/index.html',
+      'research/rax_cqg/dust_collapse/x6_scale_i1_reaktionskanal_v1_0/X6_SCALE_I1_Reaktionskanal.html',
       ...wikiUrls]) {
       await page.setViewportSize({width:360,height:800});
       await page.goto(base+url);
