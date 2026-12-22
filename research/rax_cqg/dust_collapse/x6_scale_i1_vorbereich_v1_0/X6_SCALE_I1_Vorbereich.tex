@@ -1,0 +1,251 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=22mm,bottom=22mm,left=18mm,right=18mm,headheight=15pt,footskip=27pt]{geometry}
+
+\usepackage{fontspec,amsmath,unicode-math}
+\setmainfont[BoldFont={Lato Bold}]{P052}
+\setsansfont{Lato}
+\setmathfont{Latin Modern Math}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{booktabs,calc,longtable,array,fancyhdr,titlesec,needspace,xcolor}
+\definecolor{navy}{HTML}{112E42}
+\definecolor{teal}{HTML}{006D65}
+\definecolor{sub}{HTML}{446072}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksdepth=3,pdftitle={X6-SCALE | I1.4 · Kausaler Vorbereich}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\bfseries\small\color{teal}X6-SCALE\hspace{1em} / \hspace{1em} CST-DUST / RAX-CQG}
+\rhead{\sffamily\small\color{sub}I1.4 · Kausaler Vorbereich\quad ·\quad 22. Dezember 2026}
+\lfoot{\sffamily\footnotesize\color{sub}CST-DUST\quad /\quad Interner Modelltest\quad ·\quad N25 und N26}
+\rfoot{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\footrulewidth}{.25pt}
+\titleformat{\section}{\fontsize{21}{25}\selectfont\bfseries\color{navy}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{teal}}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{navy}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{2pt}
+\setcounter{secnumdepth}{-1}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\LTpre{5pt}\setlength\LTpost{5pt}
+\setlength\tabcolsep{5pt}
+\setlength\emergencystretch{3em}
+\renewcommand\arraystretch{1.18}
+\providecommand{\tightlist}{\setlength{\itemsep}{3pt}\setlength{\parskip}{1pt}}
+\linespread{1.025}\raggedbottom\clubpenalty=9000\widowpenalty=9000
+\begin{document}\color{navy}\raggedright
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\parskip}{4pt}
+
+\definecolor{rust}{HTML}{A54125}
+\definecolor{mint}{HTML}{E1F2ED}
+\definecolor{sunset}{HTML}{FFE9DB}
+\setlength{\fboxsep}{9pt}
+\newcommand{\boxtext}[2]{\par\smallskip\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\smallskip}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\parskip}{5pt}
+\newcommand{\seite}[2]{\clearpage\section{#1}\vspace{-4pt}{\sffamily\small\bfseries\color{teal}#2}\par\smallskip}
+\newcommand{\fuss}[1]{\vfill{\footnotesize\sffamily\color{sub}#1}\par}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\alt}{\href{https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/6c04a8bc019a59fd5e5e2a25f11ef8c309e29544/research/rax_cqg/dust_collapse/x6_scale_i1_gewichte_v1_0}{I1.3 · Gewichte bei 16 und 19}}
+\newcommand{\A}{1{,}5\cdot 10^{-9}}
+\newcommand{\gen}{\code{python3 -IBS verify.py}}
+\newcommand{\mass}{\mathcal{M}}
+{\sffamily\bfseries\color{teal}X6-SCALE \quad / \quad I1.4 \qquad FORSCHUNGSBERICHT \quad 1.0}\par
+\vspace{3mm}
+{\fontsize{26}{30}\selectfont\bfseries Was kann Ereignis 2\\vorab festlegen?\par}
+\vspace{2mm}
+{\large\color{sub}Die Einstellung bei 3 und die Gewichte bei 16 und 19}\par
+\boxtext{mint}{\textbf{Die frühe Festlegung von \(W\) ist möglich.} Eine zusätzliche Kopplung an die Energiebilanz des Schalters liefert in allen sechs Familien exakt \(W=2049\). Die Gleichungen im kausalen Vorbereich lassen dagegen viele Gewichtspaare zu. Erst mit den übrigen stationären Gleichungen ist das Paar eindeutig.}
+\subsection{Zwei Versuche mit denselben frühen Daten}
+Im Modus L seien \(d=0{,}001941\), \(s=-1\), \(P_{15}=0{,}388394\) und \(W=2049\). Die drei Anfangsreaktionen sowie das Endgewicht bleiben gleich. Wir verändern nur einen gemeinsamen Anteil \(a\) der Quellen bei 17 und 20 und gleichen ihn bei 22 aus. Alle drei Orte liegen ausserhalb der kausalen Vergangenheit von 16 und 19.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Versuch N25 & \(10^9 a\) & \(x=w_{16}\) & \(y=w_{19}\)\\\midrule
+Untere Grenze & \(-1{,}5\) & \(0{,}048930713241015\) & \(0{,}006670968576933\)\\
+Bisherige Präparation & \(0\) & \(0{,}048930732697706\) & \(0{,}006670968906454\)\\
+Obere Grenze & \(+1{,}5\) & \(0{,}048930752154397\) & \(0{,}006670969235975\)\\\bottomrule
+\end{tabular}\\[3pt]
+{\small\color{sub}Stationäre Lösungen, auf 15 Nachkommastellen gerundet. Alle Grössen sind dimensionslos.}
+\end{center}
+Bleibt \(a\) auf dem Weg zu den Gewichten verborgen, müsste ein Empfänger in allen drei Zeilen dasselbe Paar ausgeben. Das ist unmöglich. Sogar ein Regler mit genauer Kenntnis von \(a\) kann im untersuchten Bereich durch \(W\) allein beide Gewichte nicht exakt konstant halten.
+
+\subsection{Was sich mit begrenzter Genauigkeit erreichen lässt}
+Für absolute Fehler unter \(2{,}2\cdot10^{-9}\) bei \(x\) und \(5{,}3\cdot10^{-11}\) bei \(y\) braucht der Empfänger bei festem \(W\) neun unterscheidbare Meldungen in N25 und zehn in N26. Erhält er nur ein Vorzeichenbit, genügen genau sieben Stellwerte von \(W\) pro bekannter Vorbereitung. Dies setzt eine frühe Codierung von \(a\) voraus. Beide Varianten benötigen vier zusätzliche Bit bei getrennter Codierung mit fester Länge.
+\boxtext{sunset}{\textbf{Reichweite.} Die Gegenprobe erweitert die spezielle Präparation von I1.3 innerhalb der offenen Variante A. Bei \(a=0\) bleibt der frühere Befund gültig. Die Rechnung ohne Gewichtstafel benötigt das gesamte Modell. Eine autonome Materie-Uhr-Dynamik bleibt offen. \textbf{P3 bleibt auf HOLD.}}
+\subsection{Der nächste physikalische Test}
+Kann ein lokal fortgeschriebener Materiezustand die beiden nötigen Flusssummen an 16 und 19 liefern, bevor die späteren Ereignisse bekannt sind? Seite 3 gibt die beiden Gleichungen und die Vorzeichen an, an denen sich ein solcher Vorschlag prüfen lässt.
+\smallskip\fuss{22. Dezember 2026 \quad · \quad Interne mathematische Prüfung \quad · \quad Anschluss an \alt}
+
+\seite{Wo die Information vorliegen muss}{01 \quad Gemeinsame Vergangenheit und zwei zusätzliche Schaltergesetze}
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=1.02cm,ev/.style={circle,draw=navy,minimum size=7mm,inner sep=1pt,font=\sffamily\small\bfseries},fl/.style={-{Stealth[length=2.1mm]},thick,navy}]
+\node[ev,fill=mint] (0) at (0,0) {0};
+\node[ev,fill=mint] (1) at (1.2,0) {1};
+\node[ev,fill=mint] (2) at (2.4,0) {2};
+\node[ev,fill=sunset] (3) at (3.85,.8) {3};
+\node[ev] (15) at (3.85,-.3) {15};
+\node[ev,fill=mint] (16) at (5.1,-.3) {16};
+\node[ev,fill=mint] (19) at (6.35,-.3) {19};
+\node[ev,draw=rust] (17) at (.76,-1.2) {17};
+\node[ev,draw=rust] (20) at (.76,-2.15) {20};
+\node[ev,draw=rust] (22) at (2.4,-1.65) {22};
+\foreach \i/\j in {0/1,1/2,2/3,2/15,15/16,16/19,0/17,0/20,1/22,17/22,20/22}{\draw[fl] (\i)--(\j);}
+\node[right,font=\small\sffamily,text=rust] at (4.15,.8) {Einstellung \(W\)};
+\node[right,align=left,font=\small\sffamily,text=rust] at (3,-1.65) {17 und 20 erhalten je \(a/2\) zusätzlich.\\22 gleicht die Summe mit \(-a\) aus.};
+\end{tikzpicture}\\
+{\footnotesize\color{sub}Ausgewählte direkte Ordnungsrelationen. Die Darstellung zeigt keine zusätzlichen Signalleitungen.}
+\end{center}
+Die gemeinsame strikte Vergangenheit von 3, 16 und 19 ist \(\{0,1,2\}\). Um auch 17 und 20 aus derselben Vergangenheit vorzubereiten, bleibt nur 0. Die Poset-Struktur erlaubt diese Vorbereitung. Ob ein Träger die nötigen Angaben übermittelt, ist eine eigene physikalische Frage.
+\subsection{Der vorhandene Schalter}
+Es gelten \(D=10^6d\), \(u=D-1941\), \(h=(D-1901)/149\). Ereignis 2 zieht einmal \(s=\pm1\). Es liefert \(J_2=\mu+s\delta\) und \(P_{15}=\mu-s\delta\). Das Signal \(P_{15}\) ist vom Quellenimpuls \(p_{15}=0\) verschieden. Das Vorzeichen bestimmt die Anzahl gemeinsamer Kinder von 4, 5, 6 und 21. Ein Kind führt zu N25, zwei zu N26.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}\toprule
+Modus & Intervall für \(D\) & \(\mu\) & \(\delta\)\\\midrule
+L & \([1938{,}81,1948{,}07]\) & \(0{,}3585245+0{,}00635995u\) & \(0{,}0298695+0{,}00004045u\)\\
+B & \([1901,2050]\) & \(0{,}13682104-0{,}40090710h\) & \(0{,}02987304+0{,}00038926h\)\\
+U & \([1940{,}9995,1941{,}002]\) & \(0{,}3585245\) & \(0{,}0298695\)\\\bottomrule
+\end{tabular}
+\end{center}
+In L und U gilt \((J_0,J_1)=(-0{,}187,3{,}465)\), in B gilt \((-0{,}56644-0{,}94265h,\,4{,}03906+1{,}35873h)\). In U liest der Schalter kein \(d\).
+\subsection{Welche Kopplung an W ist begründet?}
+Die Reserve \(E=10^{-3}\) zerfällt in \(r^2\) und \(R=E-r^2>0\), mit \(r=(J_2-P_{15})/2=s\delta\). Es gilt \((J_2^2+P_{15}^2)/2+R=\mu^2+E\). Zwei am selben Ort berechenbare Auslesen sind
+\[
+ W_0=2048+(R+r^2)/E=2049,\qquad W_1=W_0+w_2r=2049+s\delta/8.
+\]
+Die erste normiert die volle Reserve auf eine Einheit. Die zweite nutzt zusätzlich die Richtung des Impulses. Es gilt \(0{,}0037226<|W_1-W_0|<0{,}0037828\). Beide Auslesen erfüllen dieselbe Schalterbilanz. Sie liefert somit keine eindeutige physikalische Auswahl von \(W\).
+\subsection{Welche Information ist eine zusätzliche Vorgabe?}
+Die Auslese selbst erzeugt weder den Quellenanteil \(a\) noch die Präparation \(d\). Der Vergleich prüft, was nach ihrer Bereitstellung möglich ist. Ohne eine frühe Nachricht über \(a\) gilt der Ausschluss auf Seite 4. Mit einer solchen Nachricht ist die Konstruktion auf Seite 5 möglich.
+\fuss{Prüfung in \code{schalter.py}. Die beiden Auslesen und die Weitergabe des Stellwerts sind Modellannahmen.}
+
+\seite{Was die lokalen Gleichungen offenlassen}{02 \quad Stationäre Gleichungen und Flüsse durch den Rand eines Ordnungsideals}
+Für \(i\prec j\) seien \(c_{ij}\) die unveränderten Kopplungen der offenen Variante A mit allen sechs Korrekturen. Wir verwenden
+\[
+ f_{ij}=c_{ij}w_j(t_j-t_i),\qquad G_j=\sum_{i\prec j}c_{ij}(t_j-t_i),\qquad
+ F_j=19+\sum_{i\prec j}c_{ij}(t_j-t_i)^2,\qquad J_i=\sum_{i\prec j}f_{ij}-w_iG_i.
+\]
+Das Ideal \(I_{19}=\{0,1,2,15,16,19\}\) enthält alle Vorgänger von 19 und den Ort selbst. Die Gleichungen \(F_{16}=F_{19}=0\) bestimmen die zulässigen Zeiten, in ihnen kommen die Gewichte nicht vor. Sei \(R_i^{\rm out}\) die Summe von \(f_{ij}\) zu Zielen ausserhalb des Ideals und \(\ell=t_{19}-t_{16}>0\). Die Bilanzen \(J_{16}=J_{19}=0\) verlangen
+\[
+ \begin{pmatrix}R_{16}^{\rm out}\\R_{19}^{\rm out}\end{pmatrix}
+ =\begin{pmatrix}G_{16}&-\ell\\0&G_{19}\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}.
+\]
+Die überprüften Schranken \(-G_{16}>0{,}99987\), \(-G_{19}>1{,}00036\) und \(\ell>0{,}99902\) erzwingen zwei negative Summen. Bei verschwindenden Aussenflüssen scheitert die Bilanz für positive Gewichte. Die Determinante ist grösser als eins. Bei bekannten Zeiten reichen beide Flusssummen zur eindeutigen Rekonstruktion von \(x,y\).
+\subsection{Können die früheren Reaktionen die Lücke schliessen?}
+Wir lassen alle vorgeschriebenen \(F\) im ganzen Modell bestehen und behalten die vollständigen Reaktionen innerhalb des jeweiligen Ideals. Nur die Reaktionen ausserhalb bleiben frei. Bei festen Zeiten ist der Beitrag eines äusseren Gewichts \(w_j\) in Zeile \(i\) gleich \(c_{ij}(t_j-t_i)w_j\).
+\begin{center}\small
+\begin{tabular}{@{}lllc@{}}\toprule
+Ideal & Zeilenfolge & Äussere Gewichte in Spaltenfolge & Rang\\\midrule
+\(I_{16}\) & \(0,1,15,2,16\) & \(4,18,21,11,8\) & 5 von 5\\
+\(I_{19}\) & zusätzlich \(19\) & zusätzlich \(9\) & 6 von 6\\
+\(I_{19}\cup\{3\}\) & zusätzlich \(3\) & zusätzlich \(13\) & 7 von 7\\\bottomrule
+\end{tabular}
+\end{center}
+Die Matrizen sind untere Dreiecksmatrizen mit Diagonalkopplungen \((-8,-8,16,-8,-8,16,-8)\) multipliziert mit strikt positiven Zeitunterschieden. Deshalb können Änderungen der äusseren Gewichte jede hinreichend kleine Änderung des Paars exakt ausgleichen. Alle strikten Schranken bleiben in einer Umgebung erfüllt.
+
+Nimmt man zusätzlich 17, 20 und 22 auf, bleiben bei festem \(t_3\) neun unabhängige äussere Spalten für zehn Zeilen. Die Paare liegen auf einem Geradenstück mit Steigung zwischen \(0{,}01691\) und \(0{,}01695\). Bei festem \(W\) darf \(t_3\) gemäss seiner eigenen Reaktion variieren. Dann ist wieder eine offene Umgebung von Paaren möglich.
+\boxtext{mint}{\textbf{Folgerung für die lokale Dynamik.} Wer die Ausgabegewichte durch lokale Bilanzen erzeugen will, muss die beiden Aussenflüsse oder eine gleichwertige Auswahlregel begründen. Der Rangtest betrifft das Teilsystem. Eine zusätzliche Dynamik bleibt denkbar.}
+\fuss{Die vollständige Elimination und die genaue Bedeutung des Rangs stehen in \code{schnitt.md} und \code{schnitt.py}. Dort ist \(h=a/2\) der Impulszuwachs je Quelle. Die Flussvorzeichen sind mathematische Vorzeichen.}
+
+\seite{Die Gegenprobe mit gleichen frühen Daten}{03 \quad Eine zusätzliche Quellkomponente innerhalb der offenen Variante A}
+Wir setzen \(S=2^{21}\), \(K=2S\), \(\epsilon=10^{-11}\), \(T=N-1\), \(w_T=2^{-20}\). Reihe H mit \(k=32\), die Kopplungen, Sollzeiten, \(w_7\) und die offenen Ausgänge bleiben wie in \alt. Im Folgenden sind \(a\), \(W\) und \(D\) zunächst unabhängige Eingaben.
+\[
+ |a|\le A=\A,\quad |W-2049|\le0{,}01,\qquad
+ (p_{15},p_{17},p_{20},p_{22})=
+ \left(0,\frac{a-\epsilon d}{2},\frac{a+\epsilon d}{2},-a\right).
+\]
+Es gilt \(\sum p_i=0\), \(p_{20}-p_{17}=\epsilon d\). Auf den vier Quellen gelten \(t_i=\tau_i+p_i/K\), \(w_i=0\), \(J_i=p_i\). Insbesondere bleiben \(t_{15}\), \(t_{16}\) und \(t_{19}\) unverändert, wenn nur \(a\) wechselt. Die ersten drei Reaktionen, das Signal und die Eingaben der beiden Schaltergesetze sind gleich. Im Sonderfall \(a=0\) gilt genau die frühere Präparation.
+
+\subsection{Wie stark reagieren die Gewichte?}
+Für alle drei Modi, beide Zweige und die jeweiligen vollständigen Intervalle ergeben sich folgende strikte Einschliessungen. Die Ableitungen nach \(a\) halten \(d,W\) fest. Die Ableitungen nach \(W\) halten \(d,a\) fest.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Variation & Änderung von \(x\) je Einheit & Änderung von \(y\) je Einheit\\\midrule
+\(a\) bei N25 & \((12{,}969,12{,}972)\) & \((0{,}2196,0{,}2197)\)\\
+\(a\) bei N26 & \((13{,}203,13{,}205)\) & \((0{,}2236,0{,}2237)\)\\
+\(W\) bei beiden & \((2{,}90,3{,}06)\cdot10^{-6}\) & \((7{,}18,7{,}60)\cdot10^{-8}\)\\\bottomrule
+\end{tabular}
+\end{center}
+Der Wechsel von \(-A\) nach \(+A\) erhöht bei festem \(W\) die Gewichte um mehr als \(3{,}8907\cdot10^{-8}\) und \(6{,}588\cdot10^{-10}\). Bereits die alternative Auslese \(W_1\) statt \(W_0\) verändert sie bei festem \(a\) dem Betrag nach um mehr als \(1{,}079\cdot10^{-8}\) und \(2{,}67\cdot10^{-10}\).
+
+\subsection{Könnte der Regler den Unterschied exakt aufheben?}
+Für \(f=(x,y)\) gilt bei festem \(d\) auf jeder Strecke im Rechteck für \(W,a\)
+\[
+ \det\left(\int_0^1 D_{(W,a)}f\bigl(P+\lambda(Q-P)\bigr)\,d\lambda\right)<-2{,}9\cdot10^{-7}.
+\]
+Die Matrix multipliziert mit \(Q-P\) ergibt \(f(Q)-f(P)\). Folglich können verschiedene Parameterpaare nie beide Gewichte gleich lassen. Dies gilt auch für unstetige Regeln \(W(a)\). Bei festem \(a\) folgt dieselbe Aussage für \((d,W)\) innerhalb jedes Modus und Zweigs mit der oberen Schranke \(-2{,}8\cdot10^{-7}\). In U kann der Schalter das fehlende \(d\) am Empfänger daher auch mit veränderlichem \(W\) nicht vollständig ersetzen.
+\boxtext{sunset}{\textbf{Bedingter Ausschluss.} Es wird vorausgesetzt, dass der Empfänger den gemeinsamen Quellenanteil nicht schon von 0 kennt. Die Gegenprobe vergleicht stationäre Lösungen und belegt keine physikalische Signalübertragung entgegen der kausalen Ordnung.}
+\fuss{Rechnung in \code{nachweis.py}. Die gemeinsame Variation ist ein zusätzlicher Versuch. Sie folgt keiner behaupteten natürlichen Verteilung von \(a\).}
+
+\seite{Ein Bit für die Gewichte, sieben Stellwerte}{04 \quad Zwei getrennte Wege für die zusätzliche Information über \(a\)}
+Der Gewichtsempfänger kennt Modus, \(d\), Zweig und Grundgesetz \(W_{\rm B}\in\{W_0,W_1\}\). Es gelten absolute Fehlertoleranzen \(e_x=2{,}2\cdot10^{-9}\) und \(e_y=5{,}3\cdot10^{-11}\). Die Aussage betrifft die Vorhersage der Gewichte. Sie garantiert keine exakte Stationarität nach Einsetzen der gerundeten oder codierten Werte.
+\subsection{Festes W}
+Ein bestimmter Schätzwert für \(x\) deckt höchstens \(2e_x/\inf x_a\) der \(a\)-Achse ab. Die untere Ableitungsschranke von Seite 4 ergibt \(A\inf x_a/e_x>8\) für N25 und \(>9\) für N26. Teilt man \([-A,A]\) in neun bzw. zehn gleich grosse Intervalle, genügt für beide Gewichte die Ausgabe an der jeweiligen Mitte. Dies folgt aus den oberen Schranken für \(x_a,y_a\).
+\subsection{Geregeltes W}
+Ist \(a\) bereits an 0 zur Vorbereitung der Quellen verfügbar, sendet 0 zusätzlich zwei Angaben auf getrennten Wegen. Eine physikalische Realisierung wird dabei vorausgesetzt.
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}\setlength{\topsep}{2pt}
+\item \textbf{Zum Gewichtsempfänger} geht \(b=\operatorname{sgn}(a)\), bei null \(b=+1\). Er verwendet die stationären Gewichte am Vertreter \(a_c=bA/2\) mit \(W=W_{\rm B}\). Er erfährt weder die Stufe noch den tatsächlich eingestellten Wert.
+\item \textbf{Zum Schalter bei 2} geht \(j\in\{-3,-2,-1,0,1,2,3\}\). Mit \(\rho=10^{12}(a-a_c)\) erhält \(j\) das Vorzeichen von \(\rho\). Sein Betrag zählt die von \(|\rho|\) strikt überschrittenen Grenzen \(166,440,626\). Die Codierung kommt ohne \(d\) und ohne das spätere Vorzeichen \(s\) aus.
+\end{enumerate}
+Ereignis 2 stellt \(W=W_{\rm B}-\operatorname{sgn}(j)k_{|j|}\cdot10^{-7}\) mit \(k_0=0\) ein. Die Stellhöhen hängen von Modus, Zweig und in L und B vom Viertel des \(D\)-Intervalls ab. In U gibt es eine Zeile je Zweig. Die 18 Zeilen in \code{regler.py} enthalten ausschliesslich Stellhöhen.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Beispiele bei \(D=1941\) & \(k_1\)& \(k_2\)& \(k_3\)\\\midrule
+L, N25 & 11777 & 19702 & 25082\\
+L, N26 & 11938 & 20059 & 25571\\
+\bottomrule
+\end{tabular}
+\end{center}
+Für \(a=A\), L, N25, \(D=1941\) und \(W_{\rm B}=2049\) folgt \(b=+1\), \(j=+3\), \(W=2048{,}9974918\). Die absoluten Fehler betragen rund \(2{,}0840\cdot10^{-9}\) und \(2{,}5070\cdot10^{-11}\).
+\boxtext{mint}{Über alle sechs Familien sind die Fehler kleiner als \(2{,}192\cdot10^{-9}\) und \(5{,}296\cdot10^{-11}\). Die Stufen verlagern drei der vier zusätzlichen Bit zum Schalter. Die Vorbereitung der Quellen und die Berechnung der beiden Vertreter bleiben gesonderte Aufgaben.}
+\textbf{Warum mindestens ein Bit nötig ist.} Hätte der Empfänger nur ein Schätzpaar, gälte an den beiden Randpunkten \(|\Delta x|\le2e_x\), \(|\Delta y|\le2e_y\). Elimination von \(\Delta W\) in der gemittelten Matrix auf Seite 4 ergäbe
+\[
+ 2{,}9\cdot10^{-7}A< 7{,}60\cdot10^{-8}e_x +3{,}06\cdot10^{-6}e_y .
+\]
+Die linke Seite ist mehr als \(1{,}32\)-mal so gross wie die rechte. Der Widerspruch gilt selbst für beliebig viele Stellwerte im untersuchten Bereich.
+\fuss{Nachrechnung mit \code{python3 -IBS regler.py L 1941 -1 3/2000000000}.}
+
+\seite{Warum sechs Stellwerte nicht ausreichen}{05 \quad Beweis der scharfen Grenze bei zwei möglichen Ausgaben des Empfängers}
+Setze \(u=10^9a\), \(X=10^9x\), \(Y=10^9y\), \(c=0{,}0248\) und \(Z=cX-Y\). Nun liegt \(u\) in \([-1{,}5,1{,}5]\), und die Fehlergrenzen sind \(2{,}2\) und \(0{,}053\). Die direkte Intervallrechnung für die Linearkombination ergibt
+\[
+ X_u>12{,}969,\qquad Y_u>0,\qquad Z_u>0{,}10199,\qquad |Z_W|<0{,}13.
+\]
+Wir halten Modus, \(d\), Zweig und Grundgesetz fest. Die möglichen Stellwerte dürfen für diese Daten beliebig gewählt werden, solange sie im untersuchten \(W\)-Intervall liegen.
+\subsection{Wie viel kann eine einzige Empfängerausgabe abdecken?}
+Wegen der Monotonie von \(X,Y\) ist für jedes feste \(W\) die Menge der \(u\), die zu einem Schätzpaar passen, ein Intervall oder leer. Sechs Stellwerte liefern höchstens sechs Intervalle. Streiche enthaltene Intervalle und kürze Überlappungen so, dass nur disjunkte Teilstücke mit denselben Stellwerten bleiben. Endpunkte können über Grenzwerte behandelt werden. Fehlende Intervalle ergänzen wir gegebenenfalls mit Länge null an bereits abgedeckten Punkten.
+
+Seien \([p,q]\) und \([r,t]\) die beiden äusseren Teilstücke mit Gesamtbreite \(S_0\). Die übrigen haben Gesamtbreite \(L\le r-q\). Der Index am jeweiligen Feld bezeichnet den Endpunkt mit dem Stellwert seines Teilstücks. Da überall dasselbe Schätzpaar gilt,
+\[
+ \begin{aligned}
+ 2(c\cdot2{,}2+0{,}053)
+ &\ge c(X_t-X_p)-(Y_r-Y_q)\\
+ &= c[(X_t-X_r)+(X_q-X_p)]+Z_r-Z_q\\
+ &\ge c\cdot12{,}969 S_0 + 0{,}10199 L-0{,}13\cdot0{,}02 .
+ \end{aligned}
+\]
+Die letzte Zeile vergleicht \(Z_r,Z_q\) erst bei gleichem Stellwert entlang \(u\), dann über höchstens \(0{,}02\) in \(W\). Damit ist die gesamte Breite durch die wachsende Funktion
+\[
+ B(L)=L+\frac{2(c\cdot2{,}2+0{,}053)+0{,}13\cdot0{,}02-0{,}10199 L}{c\cdot12{,}969}
+\]
+beschränkt. Ausgehend von null ergeben drei Anwendungen obere Grenzen von \(0{,}677\), \(1{,}140\) und \(1{,}455\), jeweils nach der exakten Rechnung aufgerundet. Zwei Schätzpaare decken zusammen weniger als \(2{,}91\) der benötigten \(3\) Einheiten. Das gilt bei jeder Codierung, auch wenn die Empfängermeldung kein Vorzeichen ist.
+\subsection{Warum die sieben Stufen genügen}
+Für \(|u-u_c|\in[l,h]\) und \(k=10^{-4}k_{|j|}\) liegt der vorzeichenbereinigte Fehler in \(X\) zwischen \(\inf(x_a)\,l-10^6\sup(x_W)\,k\) und \(\sup(x_a)\,h-10^6\inf(x_W)\,k\). Dasselbe gilt für \(Y\). Das folgt durch Integration über die Verbindungsstrecke zum Vertreter. Die engeren Schranken der jeweiligen \(D\)-Viertel bestätigen sämtliche Intervalle einschliesslich beider Seiten jedes Übergangs.
+\fuss{Rationale Prüfung mit \code{stufentest.py} über \code{nachweis.py}. Auch die zweite Aussage benötigt keine Annahme über die Häufigkeit bestimmter Werte von \(a\).}
+
+\seite{Wie die Rechnung abgesichert ist}{06 \quad Globale Iteration ohne gespeicherte Antworten und Kontrolle der Grenzwerte}
+\subsection{Welche Gleichungen werden gelöst?}
+Die Zeiten \(t_0,t_1,t_2\) sind \(0,1,2+32/S\). Die vier ersten Gewichte sind \(1/8\). Es gelten \(J_3=S(t_3-19/6)-(W-2048)\) und \(J_7=S(t_7-7)\). An den Ausgängen \(8,9,10,T\) sind \(F,J\) offen. An den übrigen Orten ausser \(0,1,2,3,7,15,17,20,22\) gilt \(F=J=0\). Bei 8, 9 und 10 ersetzen Produkte \(w_it_i\) die Zeiten. Die 33 bzw. 35 Gleichungen \(H=0\) sind dann höchstens quadratisch.
+\subsection{Konvergenz und Zulässigkeit}
+Die Rechenregel beginnt mit allen freien Gewichten und Ausgangsprodukten bei null. Die übrigen Startwerte stammen wie in I1.3 aus den Referenzzeiten und den zulässigen Wurzeln der \(F\)-Zeilen. Für Abweichungen \(v\) davon bildet sie mit einer rationalen Näherung \(P\) an die inverse Jacobi-Matrix die Iteration \(\mathcal T(v)=v-PH(v)\). Die drei Eingaben \(D,a,W\) werden auf Einheitsintervalle \([-1,1]\) normiert.
+
+Für positive Radien \(r_i\) dient \(\max_i|v_i|/r_i\) als Norm. Je Zeile bezeichnen \(A_i,B_i,C_i\) die Summen der absoluten Monomwerte bei eingesetzten Radien und Parameterbetrag eins, getrennt nach Grad \(0,1,2\) in \(v\). Die rational überprüften Grenzen sind
+\[
+ \max_i(A_i+B_i+C_i)/r_i<0{,}801,\qquad q=\max_i(B_i+2C_i)/r_i<0{,}50 .
+\]
+Damit existiert genau ein Fixpunkt in dieser Box. Weil \(\|I-PH_v\|<1\), ist \(P\) invertierbar und \(H=0\) gilt am Grenzwert. Zwei intern erzeugte Näherungen an den Rändern von \(D\) bei \(a=0,W=2049\) geben einen affinen Ursprung für eine zweite, enthaltene Box. Dort ist \(q<0{,}055\). Alle positiven Gewichte haben Abstand \(>9{,}35\cdot10^{-8}\) von null und eins, alle Zeitabstände auf Relationen sind \(>0{,}032\).
+\subsection{Warum auch andere zulässige Lösungen ausgeschlossen sind}
+Die Sekantenrechnung aus \code{old/eindeutigkeit.md} vergleicht zwei Lösungen bei jeweils identischem \(a,d,W\) und Anfangstripel. Die Zeithüllen erfassen bereits \(|p_i|\le10^{-7}\). Die Quellenzeiten stimmen zwischen den beiden Lösungen überein und \(t_{20}-t_{17}=\epsilon d/K\) bleibt unverändert. Daher gelten dieselbe normierte Differenzzeile bei 20 und die acht Inversionsschranken \(<0{,}385\) bzw. \(<0{,}455\). Das erweitert die Eindeutigkeit auf die neue Probe.
+\subsection{Ableitungen und Reproduktion}
+Für jede normierte Eingabe löst der Prüfer die abgeleitete Fixpunktgleichung mit Intervallschranken. Er prüft die Determinanten an allen Eckwerten der Spaltenintervalle, für \((d,W)\) nach der Scherung \(y\mapsto y-0{,}0248x\). Dies erfasst auch die gemittelten Matrizen. Die 84 zusätzlichen Zahlenbeispiele kontrollieren die ursprünglichen Kantensummen direkt.
+\subsection{Wie genau sind die berechneten Punkte?}
+Für eine gerundete Näherung \(v\) innerhalb der ersten Box gilt in der gewichteten Norm \(\|v-v^*\|\le\|\mathcal T(v)-v\|/(1-q)\). Das Programm berechnet dieses Residuum ohne Rundung. Bei den 84 Beispielen liegen die Gewichtsfehler vor der Anzeigerundung unter \(10^{-42}\), die direkt berechneten Gleichungsreste unter \(10^{-34}\). Die Aussagen für alle reellen Eingaben beruhen auf den Boxen.
+\fuss{Offline mit Python 3.12 und \gen. Quellstand \href{https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/600}{GitHub \#600}. Die Iterationszahl ist keine physikalische Zeit. Eine externe Replikation und der physikalische Radiustest stehen aus.}
+\end{document}

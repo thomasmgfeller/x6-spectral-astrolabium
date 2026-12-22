@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#112E42">
+<title>X6-SCALE I1.4 · Sieben Stellstufen und ein Bit</title>
+<style>
+:root{--n:#112E42;--p:#006D65;--r:#A54125;--dim:#435c6a;--line:#c8d7d8;--pale:#e7f4f0}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f6;color:var(--n);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(940px,94%);margin:auto;padding:24px 0 32px}
+header,footer,.title,.data{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:12px}
+.tag{letter-spacing:.095em;font-size:.76rem;font-weight:750;text-transform:uppercase;color:var(--p)}
+.hold{color:var(--r)}
+h1,h2,p{margin:0}
+h1{font:600 clamp(1.75rem,4.7vw,2.85rem)/1.1 Georgia,serif;letter-spacing:-.025em;margin:20px 0 8px}
+h2{font-size:1.03rem}
+.intro{max-width:79ch;color:var(--dim);margin-bottom:18px}
+.box{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.7vw,24px)}
+.controls{display:grid;grid-template-columns:1fr 1.35fr 1.85fr;gap:12px;margin-bottom:18px}
+label{font-weight:650;font-size:.88rem}
+select,button{font:inherit;background:white;color:var(--n);border:1px solid #adc0c3;border-radius:8px;min-height:44px;cursor:pointer;touch-action:manipulation}
+select{display:block;width:100%;padding:0 8px;margin-top:5px;font-size:.96rem}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+button:hover{background:var(--pale)}
+.source{border-top:1px solid var(--line);padding-top:15px}
+.big{font-weight:700;font-size:1.35rem;color:var(--p)}
+input[type=range]{width:100%;height:46px;accent-color:var(--p);cursor:pointer;margin:0;display:block}
+.marks{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.marks button{border-color:transparent;font-size:.9rem;background:#f0f5f4;min-width:0;padding:0}
+.marks button:hover{background:#d9ebe6}
+small,.note{font-size:.85rem;color:var(--dim)}
+.note{margin-top:8px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.left{background:var(--n);color:white;border-color:var(--n)}
+.left .tag{color:#9ee6d8}
+.left .note,.left small{color:#d4e0e6}
+.readout{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:8px 0 12px}
+.chip{padding:3px 10px;border-radius:6px;font-size:1.08rem;white-space:nowrap;font-weight:700;color:var(--p);background:var(--pale)}
+.levels{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0 16px}
+.levels button{padding:0;min-width:0;color:white;background:#25455b;border-color:#547082;font-size:.96rem}
+.levels button:hover{border-color:white}
+.levels button[aria-pressed=true]{background:#a8eddf;color:var(--n);font-weight:800;border-color:white}
+.data{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.left .data{border-color:#476275}
+.data strong{font:600 clamp(.92rem,2vw,1.13rem)/1.5 ui-monospace,monospace}
+.limit{background:var(--pale);padding:10px 13px;border-radius:8px;color:#00534d;font-size:.88rem;margin-top:14px}
+summary{cursor:pointer;font-weight:680;padding:11px 0;min-height:46px}
+details{border-top:1px solid var(--line)}
+details:first-child{border-top:0}
+details p{margin:0 0 10px;color:var(--dim);font-size:.93rem}
+.explain{padding-top:6px;padding-bottom:6px}
+footer{font-size:.8rem;margin:16px 2px;color:var(--dim)}
+@media(max-width:735px){.columns{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1.3fr}.controls label:last-child{grid-column:1/-1}main{padding-top:14px}.marks button{font-size:.83rem}.big{font-size:1.15rem}.title label{font-size:1rem}h1{margin-top:14px}}
+@media print{body{background:white}main{width:100%;padding:0}.box{break-inside:avoid}.levels button[aria-pressed=true]{border:2px solid black}.left,.left .note,.left .tag,.left small,.levels button{color:var(--n);background:white}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="tag">X6-SCALE &nbsp; / &nbsp; I1.4 &nbsp; · &nbsp; Vorbereich</span><span class="tag hold">P3 · HOLD</span></header>
+<h1>Sieben Stellstufen und ein Bit</h1>
+<p class="intro">Wie genau lassen sich die Gewichte bei 16 und 19 vorhersagen? Ereignis 0 zerlegt den zusätzlichen Quellenanteil <i>a</i> in zwei Nachrichten. Eine steuert die Einstellung bei 3. Die andere erreicht die Gewichte.</p>
+<noscript>Zur Auswertung der Eingaben bitte JavaScript aktivieren.</noscript>
+<section class="box" aria-label="Versuchsbedingungen">
+<div class="controls">
+<label>Modus<select id="modus"><option>L</option><option>B</option><option>U</option></select></label>
+<label>Zweig<select id="s"><option value="-1">N25 · s = −1</option><option value="1">N26 · s = +1</option></select></label>
+<label>Grundgesetz für W<select id="variante"><option value="0">0 · Reservebilanz</option><option value="1">1 · Bilanz plus sδ/8</option></select></label>
+</div>
+<div class="source">
+<div class="title"><label for="a">Quellenanteil <i>a</i> bei 0</label><output class="big" id="anzeige" for="a"></output></div>
+<input id="a" type="range" min="-1500" max="1500" step="1" value="1200" aria-describedby="hinweis">
+<div class="marks" aria-label="Beispielwerte in Einheiten von zehn hoch minus neun">
+<button data-a="-1500">−1,50</button><button data-a="-750">−0,75</button><button data-a="0">0</button><button data-a="750">+0,75</button><button data-a="1500">+1,50</button>
+</div>
+<p class="note" id="hinweis">Einheit 10⁻⁹ · D = 1941 fest · d = 0,001941. Tippen Sie auf einen Wert oder ziehen Sie den Regler. Bei a = 0 gilt das positive Vorzeichen.</p>
+</div>
+</section>
+<div class="columns" aria-live="polite">
+<section class="box left">
+<div class="tag">Ereignis 2 &nbsp; / &nbsp; 3 Bit</div>
+<div class="readout"><h2>Stellstufe für Ereignis 3</h2><span class="chip">j = <span id="stufe"></span></span></div>
+<div class="levels" aria-label="Beispiel für die gewählte Stellstufe aufrufen"></div>
+<div class="data"><span>Grundwert für W</span><strong id="W0"></strong></div>
+<div class="data"><span>Korrektur</span><strong id="korrektur"></strong></div>
+<div class="data"><b>Stellwert W</b><strong id="W"></strong></div>
+<p class="note">Tippen Sie auf eine Stufe, um einen passenden Quellenwert mit demselben Vorzeichen zu wählen. Die Stufe hängt vom Abstand zur Mitte der gewählten Hälfte ab.</p>
+</section>
+<section class="box">
+<div class="tag">Ereignisse 16 und 19 &nbsp; / &nbsp; 1 Bit</div>
+<div class="readout"><h2>Vorzeichen der Hälfte</h2><span class="chip">b = <span id="bit"></span></span></div>
+<p class="note">Der Empfänger kennt d, Modus, Zweig und Grundgesetz. Er rechnet mit <b id="mitte"></b> als Vertreter der Hälfte und mit dem Grundwert. Den geregelten Wert W erhält er nicht.</p>
+<div class="data"><span>Prognose w₁₆</span><strong id="x"></strong></div>
+<div class="data"><span>Prognose w₁₉</span><strong id="y"></strong></div>
+<div class="limit"><b>Garantierte absolute Fehler</b><br>|Δw₁₆| &lt; 2,2 · 10⁻⁹ &nbsp; · &nbsp; |Δw₁₉| &lt; 5,3 · 10⁻¹¹</div>
+<p class="note">Die Grenzen gelten für die ungerundete Prognose. Die Anzeige rundet auf 14 Nachkommastellen.</p>
+</section>
+</div>
+<section class="box explain" aria-label="Verfahren und Grenzen">
+<details open><summary>Was bringen die vier zusätzlichen Bits?</summary>
+<p>Bei einem Vorzeichenbit am Gewichtsempfänger sind im untersuchten Stellbereich mindestens sieben mögliche Einstellungen für W nötig. Drei Bits genügen dafür. Bei festem W braucht der Empfänger direkt <b id="symbole"></b> verschiedene Meldungen, ebenfalls vier Bits fester Länge. Die Regelung verteilt diese vier Bits auf zwei Ziele. Die Übertragung von d und der Zweigwahl ist darin nicht enthalten.</p>
+</details>
+<details><summary>Wie entstehen die Nachrichten?</summary>
+<p>Der Zusatz a erhöht die Quellen bei 17 und 20 um je a/2 und ändert die Quelle bei 22 um −a. Ihre Summe und die Differenz zwischen 20 und 17 bleiben gleich. Die Vorbereitung muss a bereits bei 0 kennen. Der gemeinsame kausale Vorbereich von 3, 16 und 19 besteht aus 0, 1 und 2.</p>
+<p>Die beiden Hälften haben die Mitten ±750 · 10⁻¹². In Einheiten von 10⁻¹² beträgt die Abweichung von der jeweiligen Mitte aktuell <b id="rest"></b>. Bis zum Betrag 166 gilt Stufe 0, bis 440 Stufe ±1, bis 626 Stufe ±2 und darüber Stufe ±3. Das Vorzeichen der Abweichung bestimmt das Vorzeichen der Stufe. Positive Stufen senken W.</p>
+<p>Das Grundgesetz 0 nutzt die normierte Summe aus Restreserve und freigesetzter Energie. Es setzt den Grundwert auf 2049. Gesetz 1 ergänzt sδ/8 mit der Schalteramplitude δ. Beide Auslesen und die zusätzlichen Nachrichten sind Modellannahmen.</p>
+</details>
+<details><summary>Wie weit reicht die Rechnung?</summary>
+<p>Die 24 angezeigten Prognosen stammen aus der globalen stationären Rechnung für die beiden Vertreter je Modus, Zweig und Grundgesetz. Die Ansicht berechnet die Stufe und den Stellwert und wählt die zugehörige Prognose. Sie interpoliert keine Gewichte. Die Schranken vergleichen die Prognose mit der stationären Lösung für das gewählte a und das geregelte W.</p>
+<p>Für exakte Gewichte reicht diese endliche Codierung nicht aus. Die lokale Bilanz allein bestimmt das Gewichtspaar bei unbekannten Flüssen über den Rand nicht. Eine autonome Materie-Uhr-Dynamik und eine physikalische Umsetzung der Übertragung sind offen. Daher bleibt P3 auf HOLD.</p>
+</details>
+</section>
+<footer><span>CST-DUST · Interner Modelltest · 22. Dezember 2026</span><span>Offline · dimensionslose Werte</span></footer>
+</main>
+<script>
+'use strict';
+// feld.punkt bei D=1941, a=b*750*10^-12, kappa=0. W0 in 10^-14 und Stufen in 10^-7.
+const daten={"L-10":{"w":"204900000000000000","levels":[11777,19702,25082],"-1":["0.04893072296936","0.00667096874169"],"1":["0.04893074242605","0.00667096907121"]},"L-11":{"w":"204899626631250000","levels":[11777,19702,25082],"-1":["0.04893071159005","0.00667096845911"],"1":["0.04893073104674","0.00667096878863"]},"L10":{"w":"204900000000000000","levels":[11938,20059,25571],"-1":["0.04095345595957","0.00653591059733"],"1":["0.04095347576537","0.00653591093277"]},"L11":{"w":"204900373368750000","levels":[11938,20059,25571],"-1":["0.04095346730161","0.00653591087814"],"1":["0.04095348710740","0.00653591121357"]},"B-10":{"w":"204900000000000000","levels":[12257,20506,26105],"-1":["0.04593734340859","0.00659671256269"],"1":["0.04593736286439","0.00659671289219"]},"B-11":{"w":"204899625280758389","levels":[12257,20506,26105],"-1":["0.04593733240334","0.00659671228940"],"1":["0.04593735185914","0.00659671261890"]},"B10":{"w":"204900000000000000","levels":[12433,20889,26630],"-1":["0.03793127082528","0.00646116681544"],"1":["0.03793129063058","0.00646116715086"]},"B11":{"w":"204900374719241611","levels":[12433,20889,26630],"-1":["0.03793128178862","0.00646116708686"],"1":["0.03793130159392","0.00646116742229"]},"U-10":{"w":"204900000000000000","levels":[11813,19764,25160],"-1":["0.04893072296936","0.00667096874169"],"1":["0.04893074242605","0.00667096907121"]},"U-11":{"w":"204899626631250000","levels":[11813,19764,25160],"-1":["0.04893071159005","0.00667096845911"],"1":["0.04893073104674","0.00667096878863"]},"U10":{"w":"204900000000000000","levels":[11977,20123,25653],"-1":["0.04095345595957","0.00653591059733"],"1":["0.04095347576537","0.00653591093277"]},"U11":{"w":"204900373368750000","levels":[11977,20123,25653],"-1":["0.04095346730161","0.00653591087814"],"1":["0.04095348710740","0.00653591121357"]}};
+const el=id=>document.getElementById(id);
+const vz=n=>n>0?'+'+n:n<0?'−'+(-n):'0';
+const deutsch=x=>String(x).replace('.',',').replace('-','−');
+const dez=(z,n)=>{const s=String(z<0n?-z:z).padStart(n+1,'0');return (z<0n?'-':'')+s.slice(0,-n)+'.'+s.slice(-n)};
+function set(id,v,label=deutsch(v)){el(id).dataset.value=String(v);el(id).textContent=label}
+function quelle(A){
+ const b=A>=0?1:-1,r=A-750*b;
+ return {b,r,j:Math.sign(r)*[166,440,626].filter(g=>Math.abs(r)>g).length};
+}
+function auswahl(A){el('a').value=A;zeige()}
+const tasten=[];
+for(let j=-3;j<=3;j++){
+ const btn=document.createElement('button');
+ btn.textContent=vz(j);btn.setAttribute('aria-label','Beispiel für Stufe '+vz(j));
+ btn.onclick=()=>auswahl(750*quelle(+el('a').value).b+Math.sign(j)*[0,303,533,688][Math.abs(j)]);
+ document.querySelector('.levels').appendChild(btn);tasten.push(btn);
+}
+function zeige(){
+ const A=+el('a').value,{b,r,j}=quelle(A),s=+el('s').value;
+ const fall=daten[el('modus').value+s+el('variante').value];
+ const w=BigInt(fall.w),k=BigInt(j===0?0:-Math.sign(j)*fall.levels[Math.abs(j)-1]);
+ const sichtbar=(A>0?'+':'')+deutsch((A/1000).toFixed(3))+' · 10⁻⁹';
+ set('anzeige',A,sichtbar);el('a').setAttribute('aria-valuetext',sichtbar);
+ set('bit',b,vz(b));set('stufe',j,vz(j));set('rest',r,vz(r));
+ set('mitte',750*b,vz(750*b)+' · 10⁻¹²');
+ set('W0',dez(w,14));set('W',dez(w+k*10000000n,14));
+ set('korrektur',dez(k,7),(k>0n?'+':'')+deutsch(dez(k,7)));
+ set('x',fall[b][0]);set('y',fall[b][1]);
+ set('symbole',s<0?9:10,(s<0?'neun (N25)':'zehn (N26)'));
+ tasten.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===j+3)));
+}
+for(const id of ['a','s','modus','variante'])for(const event of ['input','change'])el(id).addEventListener(event,zeige);
+document.querySelectorAll('[data-a]').forEach(e=>e.onclick=()=>auswahl(+e.dataset.a));
+zeige();
+</script>
+</body>
+</html>
