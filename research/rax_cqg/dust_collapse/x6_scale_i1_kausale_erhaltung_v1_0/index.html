@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wann bleiben Uhr 3 und Gewicht 19 bei der Teilung erhalten? · X6-SCALE I1.10</title>
+<meta name="description" content="X6-SCALE I1.10 zeigt, unter welchen Bedingungen zwei lokale Aufzeichnungen die Uhr bei 3 und das Gewicht bei 19 trotz einer späteren Teilung festlegen.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1,h2,h3{text-wrap:balance;hyphens:auto}
+h1{font:500 clamp(2.1rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font:600 clamp(1.45rem,4vw,1.85rem)/1.22 Georgia,serif;margin:0 0 .55em}
+h3{color:#05675e;font-size:1.08em;line-height:1.35;margin:0 0 .65em}
+p{margin:.6em 0 1em}p,li,th,td{hyphens:auto}
+small{display:block;color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+a{color:#05675e;text-underline-offset:3px}
+header .back{display:inline-block;color:#bfebdf;margin-bottom:1.2rem;font-size:.96rem}
+header p{max-width:66ch}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:not(:first-child){background:transparent;color:white;border:1px solid #9fb8c9}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+:focus-visible{outline:3px solid #d87d28;outline-offset:4px}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}main p:last-child{margin-bottom:.35em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+article{min-width:0;background:white;border-top:4px solid #06746c;border-radius:8px;padding:1.1rem}
+article+article{border-color:#416d95}article+article h3{color:#335c81}
+article p{margin:0}article strong{display:block;font:600 clamp(1.35rem,4vw,1.65rem)/1.25 Georgia,serif;margin-bottom:.33em}
+table{border-collapse:collapse;width:100%;font-size:.96em;text-align:left;margin:.8em 0}
+caption{text-align:left;color:#415c68;font-size:.94em;padding-bottom:.5rem}
+th,td{padding:.62rem .8rem;vertical-align:top;border-bottom:1px solid #c9d8d5}
+thead{background:#102e40;color:white}tbody{background:white}tbody tr:nth-child(even){background:#eaf3ef}
+th,td{text-align:left}
+.note,.rule{padding:12px 16px;background:#fff1eb;border-left:4px solid #a54125;color:#68341e}
+.rule{background:#dcf2ec;border-color:#06746c;color:#103647}
+.small{font-size:.92em;color:#415c68}
+summary{cursor:pointer;font-weight:650;color:#05675e;padding:.7em 0}
+ul{padding-left:1.3em}li+li{margin-top:.48em}
+code{overflow-wrap:anywhere;font-size:.9em}
+.hash{display:block;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+footer{padding-top:0;font-size:.9em;display:flex;flex-wrap:wrap;gap:.75em 1.25em}
+@media(max-width:600px){.cols{grid-template-columns:1fr}nav a{width:100%;text-align:center}footer a{padding:.3rem 0}}
+@media(max-width:510px){body{font-size:16px}th,td{padding:.58rem .25rem}table{font-size:.9em;table-layout:fixed}th:first-child{width:32%}}
+@media(max-width:310px){table{font-size:.82em}th,td{padding:.58rem .12rem}}
+@media(max-width:380px){table{font-size:.86em}th,td{padding:.55rem .16rem}}
+</style>
+</head>
+<body>
+<header><div>
+<a class="back" href="../../../../de/index.html#cst-dust-collapse">← X6-Forschungsportal</a>
+<small>X6-SCALE · I1.10 · <time datetime="2026-12-22">22. Dezember 2026</time> · P3 HOLD</small>
+<h1>Wann bleiben Uhr 3 und Gewicht 19 bei der Teilung erhalten?</h1>
+<p>Die Regel für ein einzelnes Ende steht fest. Erst nach zwei lokalen Aufzeichnungen wird frei über die Teilung entschieden. Bleiben dabei die Wahrscheinlichkeiten der früheren Verläufe unverändert, müssen auch die Uhr bei 3 und das Gewicht bei 19 erhalten bleiben. Die stationären Gleichungen allein lassen andere Ergebnisse zu.</p>
+<nav aria-label="Versuch und Nachweise">
+<a href="X6_SCALE_I1_Kausale_Erhaltung.html">Drei Lösungen vergleichen</a>
+<a href="X6_SCALE_I1_Kausale_Erhaltung.pdf">Bericht · 6 Seiten</a>
+<a href="X6_SCALE_I1_Kausale_Erhaltung_Pruefpaket.zip" download>Prüfpaket · ZIP</a>
+</nav>
+</div></header>
+<main>
+<section id="ergebnis">
+<h2>Warum der Zeitpunkt der Wahl zählt</h2>
+<p>Bei gleichen Eingaben vergleichen wir zwei Abläufe. Im ersten behält das Modell einen Ausgang nach der <a href="../x6_scale_i1_wachstumsregel_v1_0/index.html">ursprünglichen Regel I1.6</a>. Im zweiten teilen sich die Ausgänge A und B das Endgewicht zu gleichen Teilen. Sie dürfen unterschiedliche Zeiten haben.</p>
+<p class="rule"><strong>Die zusätzliche Annahme betrifft den Ablauf.</strong> Beide Aufzeichnungen liegen vor, bevor die Entscheidung fällt. Sie wird unabhängig von den früheren Werten getroffen. In beiden Fällen kann jeder frühe Zustand mit Gesamtwahrscheinlichkeit eins fortgesetzt werden. Kein Verlauf wird nachträglich aussortiert oder neu gewichtet.</p>
+<p>Dadurch bleibt die Verteilung der beiden Aufzeichnungen gleich. Für den einzelnen Ausgang gibt es bei festen Eingaben nur eine zulässige stationäre Lösung. Also müssen die beiden Aufzeichnungen nach der Teilung mit Wahrscheinlichkeit eins dieselben Werte zeigen. Daraus folgt die Erhaltung der Uhr bei 3 und des Gewichts bei 19.</p>
+<p>Nach <a href="../x6_scale_i1_erhaltungsbedingungen_v1_0/index.html#ergebnis">I1.9</a> legen diese beiden Werte fest, welche Ereignisse direkt mit jedem Ausgang verbunden sind. In N25 ist es nur 23. In N26 sind es 11, 13, 23 und 24. Die mittlere Endzeit bleibt gleich. Die beiden Endzeiten dürfen voneinander abweichen, solange jede nach allen ihren Vorgängern liegt.</p>
+</section>
+<section id="aufzeichnungen">
+<h2>Was die beiden Orte aufzeichnen</h2>
+<p>An 3 und 19 liegen die Uhren von 1 und 2 bereits in der Vergangenheit. In einer Rechenkopie verschieben wir sie um 3u und 4u. Alle anderen Felder bleiben fest. Jeder Ort berechnet aus den eigenen Daten und seiner Vergangenheit, wie sich die Wirkung bei u = −1/32, 0 und +1/32 verhält.</p>
+<div class="cols">
+<article>
+<h3>Bei Ereignis 3</h3>
+<p><strong>ΔR₃ = −(23/128) Δt₃</strong>Die Differenz der beiden äusseren Stellungen erfasst die Uhr bei 3. Sinkt die Uhrzeit, steigt die Aufzeichnung R₃.</p>
+</article>
+<article>
+<h3>Bei Ereignis 19</h3>
+<p><strong>ΔR₁₉ = −(23/128) Δw₁₉</strong>Die Summe der äusseren Stellungen abzüglich des doppelten mittleren Werts erfasst das Gewicht bei 19. Der Beitrag von 16 fällt weg.</p>
+</article>
+</div>
+<p class="small">Δ bezeichnet die Änderung gegenüber der ungeteilten Referenz bei denselben Eingaben. Die Formeln sind exakt. Die Aufzeichnungen sind berechenbare Grössen des Modells. Für diese Rechnung braucht es keine Signalverbindung zwischen 3 und 19.</p>
+<details>
+<summary>Warum verschieben wir die Uhren im Verhältnis 3 zu 4?</summary>
+<p>In der zweiten Differenz trägt Ereignis 16 den Faktor 16 · 3² − 9 · 4² = 0. So verschwindet das Gewicht bei 16 aus der Rechnung. Das Gewicht bei 15 ist bereits null. Für 19 bleibt der Faktor −184u². Der Schritt 1/32 sorgt dafür, dass die beiden Änderungen denselben Faktor −23/128 haben.</p>
+</details>
+</section>
+<section id="gegenbeispiele">
+<h2>Drei Lösungen mit derselben Vorgeschichte</h2>
+<p>Alle drei Beispiele erfüllen die stationären Gleichungen exakt. Die Eingaben, das Gewicht bei 16 und die strikten Vergangenheiten von 3 und 19 stimmen überein. Zwischen V0 und V1 ändert sich in der Ordnung nur die direkte Verbindung von 13 zu A.</p>
+<table>
+<caption>Direkte Eltern je Ausgang in N26 bei Modus L, D = 1941, a = 0 und W = 2049</caption>
+<thead><tr><th scope="col">Lösung</th><th scope="col">Ausgang A</th><th scope="col">Ausgang B</th></tr></thead>
+<tbody>
+<tr><th scope="row">Referenz</th><td>11, 13, 23, 24</td><td>11, 13, 23, 24</td></tr>
+<tr><th scope="row">V0</th><td>12, 23, 24</td><td>14, 23, 24</td></tr>
+<tr><th scope="row">V1</th><td>12, 13, 23, 24</td><td>14, 23, 24</td></tr>
+</tbody>
+</table>
+<p>Schon in V0 sinkt die Uhrzeit bei 3 gegenüber der Referenz um rund 3,19 · 10⁻¹¹ und das Gewicht bei 19 um rund 1,59 · 10⁻¹². In V1 sinken beide noch weiter. Damit unterscheiden sich die frühen Aufzeichnungen bereits vor der Wahl. Eine blosse späte Teilung unter der genannten Annahme schliesst V0 und V1 aus.</p>
+<p><a href="X6_SCALE_I1_Kausale_Erhaltung.html">Die Uhren virtuell verschieben und den Anteil von V0 oder V1 verändern</a></p>
+<details>
+<summary>Was zeigt der Mischungsversuch?</summary>
+<p>Mischen wir der Referenz beispielsweise 25 % V0 bei, weicht das Paar der Aufzeichnungen in genau 25 % der Läufe von der Referenz ab. Der Totalvariationsabstand beträgt 0,25. Das ist der grösste Unterschied der Wahrscheinlichkeiten für ein Ereignis. Hier erreicht ihn schon die Frage, ob das Wertepaar abweicht.</p>
+<p>Bei festen Eingaben und exakten stationären Lösungen entspricht dieser Abstand zur eindeutigen Referenz genau der Wahrscheinlichkeit, dass mindestens ein Ausgang andere direkte Eltern hat. Der Versuch verwendet frei gewählte Anteile und exakt unterscheidbare Werte.</p>
+</details>
+</section>
+<section id="grenze">
+<h2>Was die späte Wahl offenlässt</h2>
+<p class="note"><strong>Die ursprüngliche Kalibrierung bleibt vorausgesetzt.</strong> In N26 sind zwei verschiedene Regeln für ein einzelnes Ende zulässig. Jede kann ihren eigenen Ausgang verdoppeln und dabei die eigenen früheren Werte erhalten. Die späte Wahl bestimmt daher nicht, welche Einzelregel ursprünglich gelten soll.</p>
+<p>Die Studie ist ein interner Modelltest. Sie belegt weder eine physikalische Messung der Aufzeichnungen noch ein Signal aus der Zukunft. Eine unabhängige Replikation steht aus. <strong>P3 bleibt auf HOLD.</strong></p>
+</section>
+<section id="pruefung">
+<h2>Die Rechnung offline wiederholen</h2>
+<p>Das <a href="X6_SCALE_I1_Kausale_Erhaltung_Pruefpaket.zip" download>vollständige Prüfpaket</a> entpacken und im Ordner <code>X6_SCALE_I1_Kausale_Erhaltung</code> mit Python 3.12 ausführen.</p>
+<p><code class="hash">python3 -IBS verify.py</code></p>
+<p>Der Prüfer kontrolliert 247 SHA-256-Werte und rechnet die Protokolle einschliesslich I1.9 mit der Standardbibliothek nach. Der Vorwärtsversuch prüft bei 168 Eingaben jeweils drei Abschlüsse und insgesamt 17 136 Gleichungen. Der vollständige Lauf dauert mehrere Minuten.</p>
+<h3>Nachweise auf GitHub</h3>
+<ul>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/pruefung/kausal.md">Kausale Herleitung, Umkehrung und Bedingungen bei endlicher Genauigkeit</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/pruefung/zeugen.md">Exakte Gegenbeispiele V0 und V1</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/pruefung/uhr.md">Bilanz der Uhr bei 3</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/pruefung/fluss.md">Gewicht und Flüsse bei 19</a></li>
+</ul>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/">Studie auf GitHub</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/pruefung/">Quelltexte und Nachweise</a> · <a href="pruefung/Lauf.txt">Prüfprotokoll</a> · <a href="pruefung/SHA256SUMS">SHA-256 der Prüfdateien</a> · <a href="SHA256SUMS">SHA-256 der Studie</a></p>
+<details>
+<summary>SHA-256 der drei Downloads</summary>
+<p>Interaktive Ansicht<code class="hash">04762592e9b3133d6c31e36ce35e3747b52753dcdcac561d27281eeed11bdd0e</code></p>
+<p>Forschungsbericht<code class="hash">47b13c86a88a15827ccf0918f22c97d58907dc98c6000c65fec6f4b1dfc49fe7</code></p>
+<p>Prüfpaket<code class="hash">b862c8519e01410c0d8f470782b6bf273af8277f1533509d4dda8209a32a9076</code></p>
+</details>
+</section>
+</main>
+<footer><a href="../../../../de/index.html#cst-dust-collapse">Zum Forschungsportal</a><a lang="en" href="../../../../index.html#cst-dust-collapse">English research portal</a></footer>
+</body>
+</html>
