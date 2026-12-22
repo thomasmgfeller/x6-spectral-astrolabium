@@ -1,0 +1,287 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=22mm,bottom=22mm,left=18mm,right=18mm,headheight=15pt,footskip=27pt]{geometry}
+
+\usepackage{fontspec,amsmath,unicode-math}
+\setmainfont[BoldFont={Lato Bold}]{P052}
+\setsansfont{Lato}
+\setmathfont{Latin Modern Math}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{booktabs,calc,longtable,array,fancyhdr,titlesec,needspace,xcolor}
+\definecolor{navy}{HTML}{112E42}
+\definecolor{teal}{HTML}{006D65}
+\definecolor{sub}{HTML}{446072}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksdepth=3,pdftitle={X6-SCALE | I1.6 · Wachstumsregel}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\bfseries\small\color{teal}X6-SCALE\hspace{1em} / \hspace{1em} CST-DUST / RAX-CQG}
+\rhead{\sffamily\small\color{sub}I1.6 · Wachstumsregel\quad ·\quad 22. Dezember 2026}
+\lfoot{\sffamily\footnotesize\color{sub}CST-DUST\quad /\quad Interner Modelltest\quad ·\quad N25 und N26}
+\rfoot{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\footrulewidth}{.25pt}
+\titleformat{\section}{\fontsize{21}{25}\selectfont\bfseries\color{navy}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{teal}}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{navy}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{2pt}
+\setcounter{secnumdepth}{-1}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\LTpre{5pt}\setlength\LTpost{5pt}
+\setlength\tabcolsep{5pt}
+\setlength\emergencystretch{3em}
+\renewcommand\arraystretch{1.18}
+\providecommand{\tightlist}{\setlength{\itemsep}{3pt}\setlength{\parskip}{1pt}}
+\linespread{1.025}\raggedbottom\clubpenalty=9000\widowpenalty=9000
+\begin{document}\color{navy}\raggedright
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\parskip}{4pt}
+
+\definecolor{rust}{HTML}{A54125}
+\definecolor{mint}{HTML}{E1F2ED}
+\definecolor{sunset}{HTML}{FFE9DB}
+\setlength{\fboxsep}{9pt}
+\newcommand{\boxtext}[2]{\par\smallskip\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\smallskip}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\parskip}{5pt}
+\newcommand{\seite}[2]{\clearpage\section{#1}\vspace{-4pt}{\sffamily\small\bfseries\color{teal}#2}\par\smallskip}
+\newcommand{\fuss}[1]{\vfill{\footnotesize\sffamily\color{sub}#1}\par}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\alt}{\href{https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/602}{I1.5 · GitHub \#602}}
+\newcommand{\basis}{\varnothing}
+\newcommand{\gen}{\code{python3 -IBS verify.py}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\ball}[3]{\node[ev,fill=#3] (p#1) at (#2,0) {#1}}
+\newcommand{\kopf}[1]{{\sffamily\bfseries\small\color{teal}#1}\par}
+\kopf{X6-SCALE \quad / \quad I1.6 \qquad FORSCHUNGSBERICHT \quad 1.0}
+\vspace{3mm}
+\section{Wie entstehen die Gewichte und die \mbox{Endverknüpfung} aus einer frühen Wahl?}
+{\large\color{sub}Ein kausaler Vorwärtslauf für N25 und N26}\par
+\boxtext{mint}{\textbf{Die Konstruktion gelingt unter zusätzlichen Annahmen.} Das Schalterergebnis bei Ereignis 2 legt fest, wie viele gemeinsame Kinder entstehen. Dieselbe Wahl steuert die frühen Gewichte und die späteren Verbindungen. Die Werte bleiben nach der Geburt unverändert. Die Regel setzt vorbereitete Rollen und eine Kalibrierung am vollständigen stationären Modell voraus.}
+
+\subsection{Eine Wahl, zwei Folgen}
+In \alt{} durfte die Endverknüpfung bis zuletzt frei bleiben. Dann versagt eine gemeinsame frühe Vorhersage. Hier binden wir die Verknüpfung schon an den Schalter bei 2. Das Endereignis $T$ entsteht, sobald die von der Regel verlangten Meldungen vorliegen oder zu einem späteren zulässigen Zeitpunkt.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,box/.style={draw=teal,rounded corners=3pt,minimum height=8mm,align=center,font=\sffamily\small},arr/.style={->,>=stealth,thick,teal}]
+\node[box,fill=mint,text width=2.7cm] (S) at (0,0) {Schalter bei 2\\$s=-1$ oder $+1$};
+\node[box,text width=4cm] (a) at (5,0.85) {Zwei Beträge über 15};
+\node[box,text width=4cm] (b) at (5,-0.85) {Ein Kind oder zwei};
+\node[box,text width=5.3cm,fill=mint] (c) at (11.3,0.85) {Gewichte bei 16 und 19};
+\node[box,text width=5.3cm,fill=mint] (d) at (11.3,-0.85) {Eltern von $T$ aus Meldungen};
+\draw[arr] (S.east) -- (a.west);\draw[arr] (S.east) -- (b.west);
+\draw[arr] (a) -- (c);\draw[arr] (b) -- (d);
+\end{tikzpicture}\\[-2pt]
+{\small\color{sub}Abhängigkeiten der Regel. Die Pfeile fassen mehrere Schritte zusammen.}
+\end{center}
+
+\subsection{Beispiel mit denselben Quellen}
+Für Modus L, $D=1941$, $a=0$ und $W=2049$ erhalten wir gerundet
+\begin{center}\small
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Schalter & Fall & $w_{16}$ & $w_{19}$ & Direkte Eltern von $T$\\\midrule
+$-1$ & N25 & 0,04893073269771 & 0,00667096890645 & 23\\
+$+1$ & N26 & 0,04095346750856 & 0,00653591080211 & 11, 13, 23 und 24\\\bottomrule
+\end{tabular}
+\end{center}
+Das Schalterergebnis $s$ geht als Eingabe in diesen Versuch ein. Es ändert auch die Anfangsreaktion $J_2$. Die Tabelle vergleicht die beiden Ausgänge derselben Präparation vor der Wahl.
+
+\boxtext{sunset}{\textbf{Grenze des Ergebnisses.} Eine deterministische Regel allein aus der unmarkierten Vergangenheit scheitert bereits bei 4, 5 und 6. Die vorbereitete Regel beweist weder eine physikalische Rückwirkung noch eine autonome Materiedynamik. \textbf{P3 bleibt auf HOLD.}}
+\fuss{22. Dezember 2026 \quad · \quad Interner Modelltest \quad · \quad Alle Zahlen sind dimensionslos.}
+
+\seite{Welche Verbindung folgt aus der Wahl bei 2?}{01 \quad Auswahl aus den in I1.5 geprüften Ordnungen}
+\subsection{Zwei Möglichkeiten bleiben}
+Wir übernehmen den Stamm der offenen Variante A. Vor dem Endereignis bleibt jede bisherige Relation bestehen. Hinzukommen dürfen nur Vorgänger von $T$. Die Kopplungen aus dem Bereich $\{0,1,2,15,16,19\}$ bleiben fest.
+
+Die Regel soll je Zweig für alle Präparationen in L, B und U dieselbe Endverknüpfung liefern. Von den 63 Kombinationen in I1.5 waren zwölf durchgehend zulässig, drei nur auf einer Seite einer Schwelle und 48 ausgeschlossen. Damit ergibt sich folgende Auswahl.
+\begin{center}
+\begin{tabular}{@{}llp{7.9cm}@{}}
+\toprule
+Zweig & Gemeinsame Kinder & Über alle Eingaben zulässige Ergänzungen\\\midrule
+N25 & 23 & Keine Ergänzung\\
+N26 & 23 und 24 & Keine Ergänzung oder 11 und 13 zusammen\\\bottomrule
+\end{tabular}
+\end{center}
+\boxtext{mint}{\textbf{Auswahlannahme.} Wenn zwei gemeinsame Kinder entstehen, soll mindestens ein weiterer Vorgänger an $T$ beteiligt sein. Unter dieser Voraussetzung erzwingt die Tabelle genau den gemeinsamen Zusatz 11 und 13. Ohne diese Voraussetzung bleibt die Grundform möglich.}
+
+\subsection{Lokale Ausführung durch Meldungen}
+Bei 21 gibt die Schaltermarke $s$ die Zahl $m=(3+s)/2$ gemeinsamer Kinder vor. Bei seiner Geburt gruppiert ein Ereignis seine direkten Eltern nach übereinstimmenden strikten Vorgängermengen. Relevant sind Gruppen mit mindestens zwei Mitgliedern und der Schaltermarke in ihrer gemeinsamen Vergangenheit.
+
+\textbf{Eine Hauptmeldung} entsteht aus einer solchen Gruppe und genau einem weiteren Elternteil. Bei 23 und gegebenenfalls 24 sind dies $G=\{4,5,6\}$ und zusätzlich 21.
+
+\textbf{Eine reine Meldung} entsteht im positiven Zweig, wenn allein eine solche Gruppe die Eltern bildet. Bei 11 ist es $\{4,5\}$, bei 13 ist es $\{4,5,6\}$. Die zweiteilige Elternmenge von 12 erfüllt die Bedingung nicht. Die Eltern 6 und 11 haben verschiedene Vergangenheiten.
+
+\textbf{Die Paarregel} sammelt $m$ übereinstimmende Hauptmeldungen. Bei einem Paar verlangt sie ausserdem für jede Gruppengrösse von 2 bis $|G|$ eine reine Meldung von einer Teilmenge von $G$ mit derselben Marke. Die Absender werden die direkten Eltern von $T$. In jeder der beiden Ordnungen gibt es genau eine vollständige Kombination.
+
+\subsection{Reihenfolge der Geburten}
+Die Regel muss nie feststellen, dass eine Meldung auch künftig ausbleibt. Ob 11 und 13 vor oder nach den Hauptkindern entstehen, spielt keine Rolle. Eine vollständige Zählung über die zulässigen Zwischenstände erfasst 2\,139\,988\,236 Geburtsfolgen in N25 und 11\,594\,604\,192 in N26, wenn $T$ nach Erfüllung der Bedingung noch warten darf.
+\fuss{Beweis und Auszählung in \code{abschluss.md} und \code{abschluss.py}. Die Ereignisnummern benennen Rollen und legen keine chronologische Reihenfolge fest.}
+
+\seite{Warum drei gleiche Vergangenheiten nicht genügen}{02 \quad Eine notwendige Unterscheidung bei 4, 5 und 6}
+Alle drei Ereignisse haben den direkten Vorgänger 3 und die strikte Vergangenheit $\{0,1,2,3\}$. Ihre eingehenden Kopplungen lauten $(-8,16,-9,1)$. Die gemeinsame Zeitgleichung für einen Kandidaten $\xi$ lautet
+\[
+19-8\xi^2+16(\xi-1)^2-9(\xi-t_2)^2+(\xi-t_3)^2=0.
+\]
+Der quadratische Term verschwindet. Die verbleibende Steigung ist von null getrennt. Die drei Zeiten sind gleich. Jede deterministische Einzelregel, die nur diese Daten benutzt und bei Umbenennung gleich bleibt, muss auch drei gleiche Gewichte liefern.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,v/.style={circle,draw=navy,minimum size=7.5mm,font=\sffamily\bfseries},a/.style={->,>=stealth,thick,navy}]
+\node[v,fill=mint] (x) at (0,0) {3};
+\foreach \i/\y in {4/1.1,5/0,6/-1.1} {
+\node[v,fill=white] (v\i) at (3,\y) {\i};\draw[a] (x)--(v\i);}
+\node[v,fill=mint] (j) at (6,0.55) {11};
+\draw[a] (v4)--(j);\draw[a] (v5)--(j);
+\node[anchor=west,text width=6.7cm,align=left,font=\small] at (7.1,0) {Im linken Teil sind die drei Geburten gleichartig. Erst die gemeinsame Verbindung von 4 und 5 zu 11 macht die Zweierrolle in der Ordnung erkennbar. Weitere Verbindungen sind ausgeblendet.};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Die vollständigen Bilanzen verlangen zwei Rollen}
+Bei 4 und 5 stimmen auch die ausgehenden Beiträge überein. Da $G_4=G_5\ne0$, erzwingt die Differenz der Reaktionsgleichungen $w_4=w_5$. Die Beiträge von 6 weichen ab. Am gemeinsamen Prüfpunkt $D=1941$ gilt für alle 15 zulässigen Kombinationen aus Endform und Modus bei jedem geprüften $a,W$
+\[
+          |w_4-w_6|>0{,}00306.
+\]
+Eine gemeinsame Zahl verfehlt also mindestens ein Gewicht um mehr als $0{,}00153$. Für N25 in L bei $a=0,W=2049$ erhalten wir $w_4=w_5\approx0{,}009904$ und $w_6\approx0{,}071599$. Auch der Verzicht auf die neue Endverknüpfung beseitigt diesen Widerspruch nicht.
+
+\subsection{Die Ausnahme und ihre Bedeutung}
+In L bei N26 gibt es bei festen $a,W$ für jede zulässige Endform genau einen Wert von $D$, an dem alle drei Gewichte gleich sind. Für die Paarregel bei $a=0,W=2049$ liegt dieser Wert zwischen $1940{,}56473188$ und $1940{,}56473190$. Daraus ergibt sich keine Regel für das ganze Intervall.
+
+\boxtext{mint}{\textbf{Konstruktive Lösung.} Bei 3 entsteht eine Zweiergruppe und eine Einzelrolle. Die spätere Verbindung zu 11 benutzt dieselbe Zweiergruppe. Bei unbenannten Geburten könnte die Einzelrolle gleichverteilt zugeteilt werden. Die Kopplung dieser Wahl an das weitere Wachstum ist eine Zusatzannahme.}
+\fuss{Der Nachweis in \code{geschwister.md} trennt die eingehenden Kopplungen von den eingehenden Flüssen. Letztere enthalten bereits das gesuchte Zielgewicht.}
+
+\seite{Wie 2 die beiden Gewichte vorbereitet}{03 \quad Eingaben vor der Verzweigung und lokale Bilanz}
+\subsection{Was bis zur Geburt von 2 feststehen muss}
+Ereignis 0 bereitet Modus, $D=10^6d$ und Zusatzimpuls $a$ vor. Über 1 gelangen sie zu 2. Dort fällt die Wahl $s$ und der Stellwert $W$ steht fest. Die normierte Bilanz gibt $W=2049$ vor. Wir prüfen zusätzlich eine Abweichung um höchstens $0{,}01$. Ein erst bei 3 frei gewählter Wert käme für den Weg über 15 zu spät. Im Modus U braucht 2 ein eigenes Register für $D$, weil der lokale Schalterimpuls dort unabhängig von $D$ ist.
+
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Modus & Untergrenze $l$ für $D$ & Obergrenze $h$ für $D$ & Gemeinsame Vorgaben\\\midrule
+L & 1938,81 & 1948,07 & Reihe H, $k=32$, $\epsilon=10^{-11}$\\
+B & 1901 & 2050 & $S=2^{21}$, $K=2S$, $w_T=2^{-20}$\\
+U & 1940,9995 & 1941,002 & $|a|\le1{,}5\cdot10^{-9}$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Die Rechenvorschrift}
+Wir schreiben $x=w_{16}$ und $y=w_{19}$. Für jeden Modus und Zweig berechnen wir vorab zwei Polynome $P_x,P_y$ in den drei normierten Grössen
+\[
+u=\frac{2D-l-h}{h-l},\qquad v=\frac{a}{1{,}5\cdot10^{-9}},\qquad z=\frac{W-2049}{0{,}01}.
+\]
+Für die Gewichtstoleranzen reicht bereits der affine Teil $P_x^{(1)}=X_0+X_u u+X_v v+X_z z$ und entsprechend für $y$. Die folgende Tabelle zeigt die gerundeten Koeffizienten für L im positiven Zweig. Zur Prüfung aller Bilanzen verwenden wir die vollständigen Polynome bis zum Gesamtgrad vier.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Term & Koeffizient für $x$ & Koeffizient für $y$\\\midrule
+Konstante & $0{,}0387544363318158$ & $0{,}0064818131107517$\\
+$u$ & $-0{,}0041727513472097$ & $-0{,}0001026525756861$\\
+$v$ & $0{,}0000000198058132$ & $0{,}0000000003354358$\\
+$z$ & $0{,}0000000302695680$ & $0{,}0000000007494029$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Weitergabe über 15}
+Sei $G_j=\sum_{i\prec j}c_{ij}(t_j-t_i)$. Die konstanten Zeiten der Kette liefern $A=-G_{16}>0$, $B=-G_{19}>0$ und $\ell=t_{19}-t_{16}>0$. Ereignis 2 sendet zwei positive Beträge. Bei 16 wird der zweite unverändert weitergereicht.
+\[
+C_{16}=A P_x,\quad C_{19}=(B+\ell)P_y,\qquad
+x=\frac{C_{16}}{A},\quad y=\frac{C_{19}}{B+\ell}.
+\]
+\boxtext{mint}{Mit $\theta=\ell/(B+\ell)\approx0{,}499664255431$ lauten die vorhergesagten äusseren Flussbeträge $C_{16}+\theta C_{19}$ und $(1-\theta)C_{19}$. Ihre Summe bleibt exakt erhalten. Die Signale kodieren das Gewichtspaar. Ihre physikalische Herkunft ist offen.}
+\fuss{Alle Koeffizienten in \code{Felder.json}. Die Herleitung steht auf Seite 7 und in \code{herleitung.md}. Die Konstanten der Bilanz folgen aus den Zeitgleichungen in \alt.}
+
+\seite{Wie viel Information braucht das Gewichtspaar?}{04 \quad Untere Schranke für stetige Übertragung}
+\subsection{Der Empfänger kennt Modus und Zweig}
+Jede freie Eingangsgrösse variiert unabhängig in $[-1,1]$. Der Sender soll die Eingabe durch stetig von ihr abhängige reelle Zahlen mitteilen. Der Empfänger darf beliebig rechnen. Er hat keine weitere veränderliche Information, auch keinen separaten Impuls von 15. Für die Näherung fordern wir absolute Fehler unter $e_x=2{,}2\cdot10^{-9}$ und $e_y=5{,}3\cdot10^{-11}$.
+
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Freie Eingaben & Feste Vorgabe & Signale für exakte Werte & Für beide Toleranzen\\\midrule
+$u,v,z$ & keine & 2 & 2\\
+$u,v$ & $W=2049$ & 2 & 2\\
+$v,z$ & $D=(l+h)/2$ & 2 & 2\\
+$u,z$ & $a=0$ & 2 & 1\\\bottomrule
+\end{tabular}
+\end{center}
+Zwei Signale genügen stets, weil die beiden stationären Gewichte selbst stetige Funktionen der Eingaben sind. Die Tabelle gilt für jede der sechs Kombinationen von Modus und Zweig.
+
+\subsection{Warum ein einzelner Wert scheitern kann}
+Auf dem Rand eines der drei Quadrate sei $f(p)$ das einzige Signal. Der Ausdruck $f(p)-f(-p)$ hat an gegenüberliegenden Punkten entgegengesetzte Vorzeichen oder ist null. Nach dem Zwischenwertsatz gibt es ein Paar $p,-p$ mit identischem Signal. Der Empfänger gibt dort zwangsläufig dasselbe Gewichtspaar aus.
+
+In der halben Differenz $b$ der beiden wahren Gewichtspaare fallen alle geraden Polynomgrade weg. Für die freien Koordinaten $i,j$ und die linearen Spalten $c_k=(X_k,Y_k)^\top$ gilt
+\[
+b=c_i p_i+c_j p_j+r,\qquad |r_x|\le\rho_x,\quad |r_y|\le\rho_y .
+\]
+Die beiden Schranken addieren die Beträge der kubischen Terme und den jeweiligen Fehler von Grad vier. Da eine der Koordinaten von $p$ den Betrag eins hat, bildet man die Determinante mit der jeweils anderen Spalte. Für den grössten durch seine Toleranz geteilten Fehler $\eta$ folgt
+\[
+\eta\ \ge\ \min_{k\in\{i,j\}}
+\frac{|\det(c_i,c_j)|-|Y_k|\rho_x-|X_k|\rho_y}{|Y_k|e_x+|X_k|e_y}.
+\]
+Die rechte Seite übersteigt $1{,}40$ für $(u,v)$, $1{,}42$ für $(v,z)$ und $0{,}028$ für $(u,z)$. Schon das erste Quadrat schliesst einen einzigen Wert für den ganzen Würfel aus.
+
+\boxtext{mint}{\textbf{Sonderfall ohne Zusatzimpuls.} Für $a=0$ sende $m=X_u u+X_z z$. Setze $\widehat x=X_0+m$ und $\widehat y=Y_0+(Y_u/X_u)m$. Dann bleiben die Fehler unter $1{,}04\cdot10^{-9}$ und $4{,}2\cdot10^{-11}$. Eine konstante Vorhersage scheitert schon an den beiden Randwerten von $D$.}
+\fuss{Die Zahl ideal genauer reeller Signale sagt nichts über die Bitzahl aus. \code{signalzahl.md} enthält den Beweis. \code{quellen.md} untersucht endliche Alphabete bei anderen Nebeninformationen.}
+
+\seite{Wie 18 und 21 die Wahl zurücklesen}{05 \quad Schalter, Stellwert und Genauigkeit der Quellenuhren}
+\subsection{Zwei getrennte Wege}
+Die direkten Eltern von 18 sind 16, 17 und 20. Ereignis 18 liest $x$ bei 16 und die beiden Quellenuhren. Auch 22 hat Zugriff auf diese Uhren. Mit $K=2^{22}$ und $\tau=39/8$ gilt
+\[
+p_{17}=(a-10^{-17}D)/2,\quad p_{20}=(a+10^{-17}D)/2,\quad
+t_j=\tau+p_j/K\quad (j=17,20).
+\]
+Daraus folgen $D=10^{17}K|t_{20}-t_{17}|$ und $a=K(t_{17}+t_{20}-2\tau)$. Ereignis 22 reicht den Modus und $D$ an 21 weiter. Bei 21 genügen die zwei direkten Eltern 19 und 22. Der Leser erhält $y$ von 19 und bestimmt aus der Uhr von 22 den Wert $a=K(\tau_{22}-t_{22})$, wobei $\tau_{22}$ die feste Referenzzeit ist.
+
+\subsection{Warum ein Gewicht am jeweiligen Leser ausreicht}
+Bei gleichem Modus und gleichem $D$ bleiben die beiden Zweige sogar dann getrennt, wenn man $a$ und $W$ in jedem Zweig unabhängig wählt. Es gilt
+\[
+x_{-}-x_{+}>0{,}00795,\qquad y_{-}-y_{+}>0{,}0001346.
+\]
+Die Lage im jeweiligen Werteintervall verrät damit den Schalter. Bei bekanntem $D,a$ und festem Modus und Zweig steigen beide Gewichte streng mit $W$.
+\[
+2{,}90\cdot10^{-6}<\partial_W x<3{,}06\cdot10^{-6},\qquad
+7{,}18\cdot10^{-8}<\partial_W y<7{,}60\cdot10^{-8}.
+\]
+Für unverfälschte Werte lässt sich daher auch $W$ eindeutig zurückgewinnen. Im rationalen Vorwärtslauf löst der jeweilige Leser eine Polynomgleichung. Nach Beseitigung aller Nenner muss die rationale Nullstelle $z$ auf dem Gitter $k/h$ liegen, wobei $h$ der Betrag des führenden Koeffizienten ist. Die strenge Monotonie erlaubt eine binäre Suche auf diesem Gitter.
+
+\subsection{Separater Versuch mit gerundeten Uhren}
+Im Modus U seien jetzt $s$ und $W$ vorgegeben. Für eine Gewichtsprognose verraten ausschliesslich die gerundeten Zeiten von 17 und 20 die Werte $D,a$. Wir runden zur nächsten Dezimalzahl, bei Gleichstand zur geraden letzten Ziffer.
+
+\textbf{29 Nachkommastellen reichen nicht.} Bei $a=0$ gibt es im ganzen Intervall nur 299 unterschiedliche Anzeigenpaare. Um die Gewichtstoleranzen einzuhalten, braucht man mindestens 519 unterscheidbare Meldungen in N25 und 523 in N26.
+
+\textbf{30 Nachkommastellen genügen.} Nach Rückrechnung und Begrenzung auf die zulässigen Intervalle liegen die Fehler in $D$ und $a$ bei höchstens $4{,}194304\cdot10^{-7}$ und $4{,}194304\cdot10^{-24}$. Mit den Polynomen vierten Grades folgen Gewichtsfehler unter $3{,}79\cdot10^{-10}$ und $9{,}32\cdot10^{-12}$.
+
+\boxtext{sunset}{Die Grenze gilt für diese Darstellung der absoluten Zeiten. In gewöhnlicher doppelter Gleitkommagenauigkeit zeigen bei $a=0$ beide Uhren $4{,}875$ an. Der Vorwärtslauf rechnet mit ungerundeten Brüchen. Eine physische Uhr mit dieser Genauigkeit wird nicht vorausgesagt.}
+\fuss{Details in \code{ruecklesen.md} und \code{vorwaerts.md}. Bei unbekanntem $D$ reicht ein Einzelgewicht in L und B selbst für die Zweigwahl nicht aus.}
+
+\seite{Wie die Vorwärtsregel geprüft wurde}{06 \quad Stationäre Kalibrierung und reproduzierbarer Lauf}
+\subsection{Einmalige Herleitung aus den vollständigen Gleichungen}
+Die stationären Zeilen der offenen Variante A verwenden die Zeitbedingung $F_j$ und die Reaktion $J_i$ mit den in \alt{} vorgegebenen Quellen und offenen Ausgängen.
+\[
+ F_j=19+\sum_{i\prec j} c_{ij}(t_j-t_i)^2,\qquad
+ J_i=\sum_{i\prec j} c_{ij}w_j(t_j-t_i)-w_iG_i .
+\]
+Nach Einsetzen der festen Werte und Verwendung von $X_j=w_jt_j$ bei 8, 9 und 10 bleiben 33 bzw. 35 quadratische Gleichungen $H(b,u,v,z)=0$. Hier bezeichnet $b$ die Abweichung vom vorberechneten affinen Ursprung. Der rationale Vorfaktor $P$ macht die Abbildung $\Phi(b)=b-PH(b)$ auf der geprüften Box mit Radien $r_i$ zu einer Kontraktion mit $q<0{,}057$.
+
+Für Potenzreihen in $u,v,z$ ist die Summe der absoluten Koeffizienten eine Norm mit $\|fg\|_1\le\|f\|_1\|g\|_1$. Damit gelten die Schranken auch in der Reihennorm $\max_i\|b_i\|_1/r_i$. Der Fixpunkt liefert bei Auswertung auf dem gesamten Würfel die exakte Lösung.
+
+\subsection{Welche Genauigkeit erreicht die endliche Rechnung?}
+Bis zu neun Iterationen mit Gesamtgrad vier und Raster $10^{-60}$ erzeugen den Kandidaten $p$. Die Nachprüfung berechnet anschliessend alle Terme bis Grad acht. Für jede Koordinate gilt
+\[
+\|b_i-p_i\|_1\le\frac{r_i}{1-q}\max_j \frac{\|\Phi_j(p)-p_j\|_1}{r_j}.
+\]
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Gleichmässige Fehlergrenzen & $x=w_{16}$ & $y=w_{19}$\\\midrule
+Affiner Teil & $<1{,}04\cdot10^{-9}$ & $<2{,}56\cdot10^{-11}$\\
+Gesamtgrad vier & $<2{,}1\cdot10^{-23}$ & $<4{,}6\cdot10^{-25}$\\\bottomrule
+\end{tabular}
+\end{center}
+Der Prüfer erzeugt alle 204 Feldausdrücke erneut. Für Grad vier bleibt der Betrag jeder vorgeschriebenen Gleichungsabweichung unter $7\cdot10^{-21}$. Offene Zeilen bei 8, 9, 10 und $T$ sind davon ausgenommen. Die Aussage betrifft das fertige Modell. Für unfertige Zwischenstände wird keine Stationarität behauptet.
+
+\subsection{Vorwärtslauf ohne Zugriff auf die Referenz}
+In einem getrennten Verzeichnis genügen drei Dateien für den Lauf. 174 Eingaben mit je drei Geburtsfolgen ergeben 522 bestandene Läufe. Anschliessend wurden 5\,916 Gleichungsreste direkt nachgerechnet. Diese Stichproben ergänzen die Schranken über die ganzen Intervalle.
+
+\boxtext{mint}{\textbf{Nächster Test.} Vor einem neuen Verzweigungsversuch die Koeffizienten einfrieren und die Gewichte vorhersagen. Erst danach die vollständigen Gleichungen der neuen Ordnung lösen. So lässt sich prüfen, ob dieselbe Vorbereitung über N25 und N26 hinaus trägt.}
+\fuss{Nachrechnung im entpackten Prüfpaket mit \gen{} unter Python 3.12. Referenzstand \alt{} · Commit 9b2189bf54b4. Das Paket enthält Quelltext, Koeffizienten, Protokolle und SHA-256-Prüfsummen.}
+\end{document}

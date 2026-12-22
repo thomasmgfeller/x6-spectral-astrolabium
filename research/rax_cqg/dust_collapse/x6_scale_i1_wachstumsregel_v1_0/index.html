@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wie legt eine frühe Wahl die Gewichte und das Ende fest? · X6-SCALE I1.6</title>
+<meta name="description" content="Ein Schalter bei Ereignis 2 bestimmt in N25 und N26 die Gewichte bei 16 und 19 mit. Die Studie zeigt, wie daraus eine feste Endverknüpfung entsteht und welche Annahmen nötig sind.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1{font:500 clamp(2.2rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font-size:1.45rem;line-height:1.22;margin:0 0 .55em}
+small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.9em}
+footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #bd7439;color:#623c11}
+nav a:not(:first-child){background:#e3eff3}
+header p{max-width:66ch}
+footer{display:flex;flex-wrap:wrap;gap:.6em 1.25em}
+.hash{display:block;overflow-wrap:anywhere;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+.small{font-size:.92em;color:#415c68}
+h3{font-size:1.08em;margin-bottom:0;color:#05675e}h3+p{margin-top:.3em}
+@media(max-width:510px){body{font-size:16px}}
+header a.back{display:inline-block;color:#bfebdf;margin-bottom:1.2rem;font-size:.96rem}
+header small{display:block}
+header nav a:not(:first-child){background:transparent;color:white;border:1px solid #9fb8c9}
+h2{font:600 clamp(1.45rem,4vw,1.85rem)/1.22 Georgia,serif}
+p{margin:.6em 0 1em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+article{background:white;border-top:4px solid #06746c;border-radius:8px;padding:1.1rem}
+article+article{border-color:#416d95}
+article+article h3{color:#335c81}
+article h3{margin:0 0 .8em;font-size:1.1rem}
+dl,dd{margin:0}dd{font-weight:650;font-size:1.22rem;margin:.1em 0 .6em}dt{font-size:.92em}
+summary{cursor:pointer;font-weight:650;color:#05675e}
+:focus-visible{outline:3px solid #d87d28;outline-offset:4px}
+@media(max-width:600px){.cols{grid-template-columns:1fr}nav a{width:100%}}
+article dd{font-size:clamp(1rem,3.4vw,1.22rem);overflow-wrap:anywhere}
+summary{padding:.7em 0}
+.note{background:#fff1eb;border-color:#a54125;color:#68341e}
+h1,h2,h3{overflow-wrap:anywhere;hyphens:auto;text-wrap:balance}footer{row-gap:.75em}article dd:last-child{margin-bottom:0}main p:last-child{margin-bottom:.35em}
+</style>
+</head>
+<body>
+<header><div>
+<a class="back" href="../../../../de/index.html#cst-dust-collapse">← X6-Forschungsportal</a>
+<small>X6-SCALE · I1.6 · <time datetime="2026-12-22">22. Dezember 2026</time> · P3 HOLD</small>
+<h1>Wie legt eine frühe Wahl die Gewichte und das Ende fest?</h1>
+<p>Im Modell entscheidet ein Schalter bei Ereignis 2, welcher von zwei Zweigen wächst. Aus dieser Wahl und den vorbereiteten Eingaben folgen die Gewichte bei 16 und 19. Dieselbe Wahl bestimmt, welche Ereignisse sich am Ende verbinden. Jedes Gewicht bleibt nach seiner Festlegung unverändert.</p>
+<nav aria-label="Modell und Nachweise">
+<a href="X6_SCALE_I1_Wachstumsregel.html">Den Schalter ausprobieren</a>
+<a href="X6_SCALE_I1_Wachstumsregel.pdf">Bericht · 7 Seiten</a>
+<a href="X6_SCALE_I1_Wachstumsregel_Pruefpaket.zip" download>Prüfpaket · ZIP</a>
+</nav>
+</div></header>
+<main>
+<section id="zweige">
+<h2>Eine Vorbereitung, zwei mögliche Verläufe</h2>
+<p>In <a href="../x6_scale_i1_endverknuepfung_v1_0/index.html">I1.5</a> blieb die letzte Verbindung bis zum Schluss frei wählbar. Damit liess sich das Gewicht bei 16 aus den gemeinsamen frühen Daten nicht genau genug vorhersagen. I1.6 bindet die spätere Verbindung an das bereits bei 2 vorliegende Schalterergebnis.</p>
+<p>Beide Beispiele starten im Modus L mit <i>D</i> = 1941, <i>a</i> = 0 und <i>W</i> = 2049. Als Eltern bezeichnen wir die unmittelbar vorausgehenden Ereignisse.</p>
+<div class="cols">
+<article><h3>N25 · Schalter −1</h3><dl><dt>Gewicht bei 16</dt><dd>0,04893073269771</dd><dt>Gewicht bei 19</dt><dd>0,00667096890645</dd><dt>Eltern des Endereignisses 24</dt><dd>23</dd></dl></article>
+<article><h3>N26 · Schalter +1</h3><dl><dt>Gewicht bei 16</dt><dd>0,04095346750856</dd><dt>Gewicht bei 19</dt><dd>0,00653591080211</dd><dt>Eltern des Endereignisses 25</dt><dd>11, 13, 23 und 24</dd></dl></article>
+</div>
+<p class="small">Dimensionslose Gewichte aus der Rechnung vierten Grades, auf 14 Nachkommastellen gerundet.</p>
+<p><a href="X6_SCALE_I1_Wachstumsregel.html">Die Eingaben verändern und beide Zweige vergleichen</a></p>
+</section>
+<section id="regel">
+<h2>Wie die Information weiterwandert</h2>
+<h3>Von 2 über 15 zu den Gewichten</h3>
+<p>Ereignis 2 berechnet zwei Beträge und sendet sie über 15 weiter. Aus dem ersten setzt 16 sein Gewicht. Den zweiten reicht 16 an 19 weiter. Dort entsteht das zweite Gewicht.</p>
+<h3>Von den Gewichten zu den gemeinsamen Kindern</h3>
+<p>Mit den Daten der Quellenuhren kann 18 aus dem Gewicht von 16 die Schalterwahl zurücklesen. Bei 21 gelingt das mit dem Gewicht von 19. Dann fordert 21 zusammen mit 4, 5 und 6 im negativen Zweig ein gemeinsames Kind an, im positiven Zweig zwei.</p>
+<h3>Von den Meldungen zum Ende</h3>
+<p>Bei einem Kind genügt die Meldung von 23. Bei zwei Kindern melden sich 23 und 24. Die gewählte Paarregel verlangt dann zusätzlich eine Meldung von 11, wo 4 und 5 zusammenkommen, und eine von 13, wo 4, 5 und 6 zusammenkommen. Sobald alle erforderlichen Meldungen vorliegen, kann das Endereignis entstehen.</p>
+<p class="note"><strong>Die Paarregel ist eine Zusatzannahme.</strong> Auch 23 und 24 allein wären in N26 als Eltern zulässig. Fordert man bei zwei Kindern eine Ergänzung, die über alle untersuchten Eingaben und Modi hinweg gilt, bleibt nur der gemeinsame Zusatz 11 und 13.</p>
+</section>
+<section id="grenzen">
+<h2>Was sich aus der Vergangenheit allein nicht ergibt</h2>
+<p>Die Ereignisse 4, 5 und 6 haben dieselbe Vorgeschichte und dieselben eingehenden Kopplungen. Eine deterministische Regel, die allein diese Daten auswertet, würde ihnen dasselbe Gewicht geben. Bei <i>D</i> = 1941 unterscheiden sich die geforderten Gewichte bei 4 und 6 aber um mehr als <strong>0,00306</strong>. Deshalb legt die Regel schon bei 3 fest, welche beiden Ereignisse ein Paar bilden und welches die Einzelrolle erhält.</p>
+<p>Die Koeffizienten für die Gewichte stammen aus den vollständigen stationären Gleichungen für beide Modellordnungen. Der Vorwärtslauf braucht keine späteren Messwerte. Wie die benötigten Rollen und Koeffizienten physikalisch entstehen, bleibt offen. <strong>P3 bleibt auf HOLD.</strong></p>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/pruefung/geschwister.md">Warum drei gleiche Vergangenheiten nicht genügen</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/pruefung/abschluss.md">Paarregel</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/pruefung/signalzahl.md">Zahl der Signale</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/pruefung/ruecklesen.md">Schalterwahl zurücklesen</a></p>
+</section>
+<section id="nachrechnung">
+<h2>Wie genau ist die Vorhersage?</h2>
+<p>Bei 174 Eingaben mit jeweils drei Geburtsfolgen ergaben sich <strong>522 bestandene Vorwärtsläufe</strong>. Die Reihenfolge der zulässigen Geburten änderte weder die Gewichte noch die Endverknüpfung. Die direkte Kontrolle umfasste 5&#8239;916 Gleichungen.</p>
+<p>Eine getrennte <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/pruefung/herleitung.md">Fehlerrechnung</a> deckt die vollständigen Eingabebereiche der drei Modi L, B und U in beiden Zweigen ab. Mit den Polynomen vierten Grades bleibt der Betrag jeder vorgeschriebenen Gleichungsabweichung unter 7 · 10⁻²¹. Offene Gleichungen bei 8, 9, 10 und am Endereignis bleiben ausgenommen.</p>
+<h3>Die Rechnung offline wiederholen</h3>
+<p>Das <a href="X6_SCALE_I1_Wachstumsregel_Pruefpaket.zip" download>vollständige Prüfpaket</a> entpacken und im Ordner <code>X6_SCALE_I1_Wachstumsregel</code> mit Python 3.12 ausführen.</p>
+<p><code>python3 -IBS verify.py</code></p>
+<p>Der Prüfer verwendet nur die Standardbibliothek. Er wiederholt die Rechnung einschliesslich der <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/9b2189bf54b4f48ba5503856d3948cf7bca0db15/research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/">Referenz I1.5 aus #602</a> und ihrer Vorstudien. Eine unabhängige externe Replikation steht aus.</p>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/">Studie auf GitHub</a> · <a href="SHA256SUMS">SHA-256</a> · <a href="X6_SCALE_I1_Wachstumsregel.tex" download>LaTeX-Quelle</a> · <a href="pruefung/Lauf.txt">Prüfprotokoll</a></p>
+<details><summary>Prüfsummen der drei Downloads</summary>
+<p>Interaktive Ansicht<br><code>a796e382c3fb81ec89867c084cca702c568fdbd5ce8b7b39c5f6da45b5be31cb</code></p>
+<p>Forschungsbericht<br><code>03a94015ebc271cda4635a4f977eb97063fa6dc40bafd360193b6952cc423ddc</code></p>
+<p>Prüfpaket<br><code>2af4db4e13b803afdebc135a882878afbf5e298b9163f2e2e97f52f65a8b5fba</code></p>
+</details>
+</section>
+</main>
+<footer><a href="../../../../de/index.html#cst-dust-collapse">Zum Forschungsportal</a> · <a href="../../../../index.html#cst-dust-collapse" lang="en">English research portal</a></footer>
+</body></html>
