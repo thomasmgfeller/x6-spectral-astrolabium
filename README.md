@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.9 · Which two values determine the endpoint links?
+
+**22 December 2026.** When the original final weight is split equally, holding the clock at event 3 and the weight at event 19 at their reference values fixes all direct predecessors of both endpoints under exact stationarity. The proof covers 221,694 pairs of predecessor sets. No single clock or weight guarantees the same result across both orders. With finite tolerances, opposite errors at events 17 and 20 can hide missing links. The study gives counterexamples and a stronger test. The physical origin of the two constraints remains open. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_erhaltungsbedingungen_v1_0/) · [Compare conditions (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_erhaltungsbedingungen_v1_0/X6_SCALE_I1_Erhaltungsbedingungen.html) · [Report (DE)](research/rax_cqg/dust_collapse/x6_scale_i1_erhaltungsbedingungen_v1_0/X6_SCALE_I1_Erhaltungsbedingungen.pdf) · [Offline verification package](research/rax_cqg/dust_collapse/x6_scale_i1_erhaltungsbedingungen_v1_0/X6_SCALE_I1_Erhaltungsbedingungen_Pruefpaket.zip) · [Proofs and code](research/rax_cqg/dust_collapse/x6_scale_i1_erhaltungsbedingungen_v1_0/pruefung/)
+
 ## X6-SCALE I1.8 · When must event 13 connect to both endpoints?
 
 **22 December 2026.** With the interior times and weights from I1.6 held fixed, two signals at event 15 predict whether both endpoints require a direct link from 13. Among 221,694 pairs of predecessor sets, exactly one pair per starting order satisfies the conditions. Both endpoints need the link in N26 and neither does in N25. If the interior fields can readjust, the same early data allow different connections even when both weight predictions meet their tolerances. **P3 HOLD.**

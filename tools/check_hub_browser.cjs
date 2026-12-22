@@ -51,15 +51,19 @@ async function main() {
       const update = page.locator('.hub-update');
       assert.equal(await update.locator('time').getAttribute('datetime'), latest);
       assert.equal(await update.locator('time').innerText(), lang ? '22. Dezember 2026' : '22 December 2026');
+      const i1Retention = page.locator('article.dust-case[aria-labelledby="dust-i1-retention-title"]');
       const i1Decision = page.locator('article.dust-case[aria-labelledby="dust-i1-decision-title"]');
       const i1Transfer = page.locator('article.dust-case[aria-labelledby="dust-i1-transfer-title"]');
+      const retentionBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_erhaltungsbedingungen_v1_0/';
+      const retentionView = retentionBase + 'X6_SCALE_I1_Erhaltungsbedingungen.html';
       const decisionBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_endentscheidung_v1_0/';
       const transferBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_transfer_v1_0/';
       const decisionView = decisionBase + 'X6_SCALE_I1_Endentscheidung.html';
       const transferView = transferBase + 'X6_SCALE_I1_Transfer.html';
       for (const [position, card, heading, folder, view] of [
-        [0, i1Decision, 'dust-i1-decision-title', decisionBase, decisionView],
-        [1, i1Transfer, 'dust-i1-transfer-title', transferBase, transferView]
+        [0, i1Retention, 'dust-i1-retention-title', retentionBase, retentionView],
+        [1, i1Decision, 'dust-i1-decision-title', decisionBase, decisionView],
+        [2, i1Transfer, 'dust-i1-transfer-title', transferBase, transferView]
       ]) {
         assert.equal(await page.locator('article.dust-case').nth(position).getAttribute('aria-labelledby'), heading);
         assert.equal(await card.locator('time').getAttribute('datetime'), latest);
@@ -69,9 +73,72 @@ async function main() {
         assert.equal(await card.locator('a').first().evaluate(a => a.href), folder + 'index.html');
         assert.equal(await card.locator('a').last().evaluate(a => a.href), view);
       }
-      assert.match(await update.locator('a').innerText(), /I1\.8/);
-      assert.equal(await update.locator('a').evaluate(a => a.href), decisionBase + 'index.html');
+      assert.match(await i1Retention.locator('#dust-i1-retention-title').innerText(), /^I1\.9\b/);
+      assert.match(await update.locator('a').innerText(), /^X6-SCALE I1\.9\b/);
+      assert.equal(await update.locator('a').evaluate(a => a.href), retentionBase + 'index.html');
       await update.locator('a').click();
+      assert.equal(page.url(), retentionBase + 'index.html');
+      assert.ok(await page.locator('time[datetime="' + latest + '"]').count() > 0);
+      assert.ok(await page.locator('#ergebnis').isVisible());
+      assert.ok(await page.locator('table').first().isVisible());
+      for (const [name, digest] of [
+        ['X6_SCALE_I1_Erhaltungsbedingungen.html', '24b31b15de297643df1f41d280d9167fa379222c81bf404f028399eab6693021'],
+        ['X6_SCALE_I1_Erhaltungsbedingungen.pdf', '2f231ad5fd0de7f609e475923a7ddd96081810a0a4f257a0e25e2925bca6116f'],
+        ['X6_SCALE_I1_Erhaltungsbedingungen_Pruefpaket.zip', 'a8cef3caea7ed66396693edd3e69fa6749be69cd657e20b2e3a98ffbea0d1500'],
+        ['pruefung/Lauf.txt', '5933c1366258ea919658570ede54adaccdee41fc649df8603a796190bcf74b31']
+      ]) {
+        const url = await page.locator('a[href$="' + name + '"]').first().evaluate(a => a.href);
+        assert.equal(url, retentionBase + name);
+        const response = await page.request.get(url);
+        assert.equal(response.status(), 200);
+        assert.equal(require('node:crypto').createHash('sha256').update(await response.body()).digest('hex'), digest, name);
+      }
+      await page.goto(base + lang);
+      await i1Retention.locator('a').last().click();
+      assert.equal(page.url(), retentionView);
+      // Exercise the same controls from both hubs, at desktop and phone widths.
+      if (lang) await page.setViewportSize({width:360,height:800});
+      const retentionState = async (mode, parents) => {
+        assert.equal(await page.locator('.controls [aria-pressed="true"]').getAttribute('id'), mode);
+        assert.deepEqual(await page.locator('#diagram figcaption b').allInnerTexts(), parents);
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+                  'I1.9 page overflow in ' + mode);
+        assert.ok(await page.locator('#diagram figure, #singlePick:not([hidden]), #conditions').evaluateAll(
+          nodes => nodes.every(el => el.scrollWidth <= el.clientWidth + 1)), 'I1.9 clipped content in ' + mode);
+      };
+      const original26 = ['11, 13, 23, 24', '11, 13, 23, 24'];
+      await retentionState('exact', original26);
+      assert.equal(await page.locator('#n26').getAttribute('aria-pressed'), 'true');
+      await page.locator('#n25').click();
+      await retentionState('exact', ['23', '23']);
+      await page.locator('#single').click();
+      assert.equal(await page.locator('#field option').count(), 50);
+      await page.locator('#field').selectOption('w19');
+      await retentionState('single', ['12, 23, 24', '14, 23, 24']);
+      assert.match(await page.locator('#flag').textContent(), /Typ I$/);
+      assert.match(await page.locator('#diagram').innerText(), /9,24150700/);
+      await page.locator('#switch').click();
+      assert.equal(await page.locator('#field').inputValue(), 'w14');
+      assert.match(await page.locator('#flag').textContent(), /Typ II$/);
+      await retentionState('single', ['23, 24', '4, 5, 6, 15']);
+      await page.locator('#loose').click();
+      await retentionState('loose', ['12, 23, 24', '14, 23, 24']);
+      assert.match(await page.locator('#conditions').innerText(), /9146.*9149/);
+      await page.locator('#s2').click();
+      await retentionState('loose', ['23, 24', '11, 23, 24']);
+      assert.match(await page.locator('#conditions').innerText(), /54588.*54592/);
+      await page.locator('#strong').click();
+      await retentionState('strong', ['23', '23']);
+      await page.locator('#n26').click();
+      await retentionState('strong', original26);
+      assert.match(await page.locator('#conditions').innerText(), /R₂₀ − R₁₇.*ε.*7 · 10⁻²¹/);
+      assert.match(await page.locator('#conditions').innerText(), /w₂₃ und w₂₄ jeweils ≥ 10⁻²⁰/);
+      await page.locator('#reset').click();
+      await retentionState('exact', original26);
+      if (lang) await page.setViewportSize({width:1440,height:1040});
+      checks.push((lang || 'en') + ' I1.9 latest study, four download digests, exact parents, both single-value witnesses and residual checks');
+      await page.goto(base + lang);
+      await i1Decision.locator('a').first().click();
       assert.equal(page.url(), decisionBase + 'index.html');
       assert.ok(await page.locator('time[datetime="' + latest + '"]').count() > 0);
       for (const [name, digest] of [
@@ -122,7 +189,7 @@ async function main() {
       const i1Growth = page.locator('article.dust-case[aria-labelledby="dust-i1-growth-title"]');
       const growthBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/';
       const growthView = growthBase + 'X6_SCALE_I1_Wachstumsregel.html';
-      assert.equal(await page.locator('article.dust-case').nth(2).getAttribute('aria-labelledby'), 'dust-i1-growth-title');
+      assert.equal(await page.locator('article.dust-case').nth(3).getAttribute('aria-labelledby'), 'dust-i1-growth-title');
       assert.equal(await i1Growth.locator('time').getAttribute('datetime'), latest);
       assert.equal(await i1Growth.locator('time').innerText(), await update.locator('time').innerText());
       assert.match(await i1Growth.innerText(), /16.*19/s);
@@ -176,7 +243,7 @@ async function main() {
       const i1End = page.locator('article.dust-case[aria-labelledby="dust-i1-end-title"]');
       const endBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/';
       const endView = endBase + 'X6_SCALE_I1_Endverknuepfung.html';
-      assert.equal(await page.locator('article.dust-case').nth(3).getAttribute('aria-labelledby'), 'dust-i1-end-title');
+      assert.equal(await page.locator('article.dust-case').nth(4).getAttribute('aria-labelledby'), 'dust-i1-end-title');
       assert.equal(await i1End.locator('time').getAttribute('datetime'), latest);
       assert.equal(await i1End.locator('time').innerText(), await update.locator('time').innerText());
       assert.match(await i1End.innerText(), /N26/);
@@ -802,6 +869,8 @@ async function main() {
       'research/rax_cqg/dust_collapse/x6_scale_i1_transfer_v1_0/X6_SCALE_I1_Transfer.html',
       'research/rax_cqg/dust_collapse/x6_scale_i1_endentscheidung_v1_0/index.html',
       'research/rax_cqg/dust_collapse/x6_scale_i1_endentscheidung_v1_0/X6_SCALE_I1_Endentscheidung.html',
+      'research/rax_cqg/dust_collapse/x6_scale_i1_erhaltungsbedingungen_v1_0/index.html',
+      'research/rax_cqg/dust_collapse/x6_scale_i1_erhaltungsbedingungen_v1_0/X6_SCALE_I1_Erhaltungsbedingungen.html',
       ...wikiUrls]) {
       await page.setViewportSize({width:360,height:800});
       await page.goto(base+url);
