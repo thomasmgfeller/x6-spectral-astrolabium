@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142c42">
+<title>X6-SCALE I1.10 · Was verraten zwei frühe Aufzeichnungen?</title>
+<style>
+:root{--ink:#142c42;--text:#455a68;--line:#c9d5d9;--accent:#006958;--pale:#e1f4ed;--warn:#993715;--peach:#ffebda;--paper:#f3f6f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+main{max-width:1050px;margin:auto;padding:16px clamp(12px,3.8vw,36px) 34px}
+header,.line,.pair{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.line{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:12px}
+.logo,.tag,.tiny,.flag{font-weight:740;letter-spacing:.075em;font-size:.8rem;text-transform:uppercase}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:36px;height:36px}
+.logo span{padding-left:10px;border-left:1px solid #a1b6bb}
+.tag{background:var(--peach);color:var(--warn);padding:4px 9px;border-radius:4px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{text-wrap:balance;hyphens:auto}
+h1{font:normal clamp(2.1rem,4.9vw,3.35rem)/1.09 Georgia,serif;letter-spacing:-.035em;margin:21px 0 11px}
+h2{font-size:clamp(1.25rem,2.5vw,1.55rem);line-height:1.24;letter-spacing:-.02em}
+h3{font-size:1.02rem;line-height:1.3}
+p{margin-top:7px;hyphens:auto}
+.intro{max-width:85ch;color:var(--text);font-size:1.06rem}
+.intro strong{color:var(--ink)}
+.sheet{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;margin:19px 0}
+.pad{padding:clamp(15px,2.6vw,24px)}
+.line{gap:6px 14px}
+.tiny,.muted,footer,figcaption{color:var(--text)}
+.muted,figcaption,footer{font-size:.92rem}
+.controls,.panels,.values{display:grid;gap:12px}
+.controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:13px}
+button,summary,label{font:inherit;font-weight:650}
+button,summary{cursor:pointer;touch-action:manipulation}
+button{color:var(--ink);background:white;border:1px solid #acbfc6;min-height:46px;border-radius:9px;padding:8px 15px;line-height:1.27}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+button:hover:not([aria-pressed=true]){background:var(--paper)}
+:focus-visible{outline:3px solid #bc5324;outline-offset:3px}
+button small{display:block;font-size:.86rem;font-weight:450;margin-top:4px}
+.controls button{padding:11px 4px}
+#result{--mark:var(--accent);--light:var(--pale)}
+#result[data-other=true]{--mark:var(--warn);--light:var(--peach)}
+.verdict{background:var(--light);border-left:5px solid var(--mark);padding:14px clamp(13px,2.5vw,23px)}
+.flag{color:var(--mark);margin-bottom:4px}
+.panels,.values{grid-template-columns:repeat(2,minmax(0,1fr))}
+figure{padding:14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,#f4f8f8,#fff)}
+figure svg{display:block;width:100%;max-width:330px;margin:5px auto}
+figure h3{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:5px}
+figure h3 span{font-size:.9rem;color:var(--accent)}
+figure h3 span.indirect{color:var(--warn)}
+figcaption{padding-top:8px;border-top:1px solid var(--line)}
+figcaption b{color:var(--ink)}
+.values{margin-top:12px}
+.values article{border-top:2px solid var(--line);padding:10px 0 2px}
+.values article h3{margin-bottom:7px}
+.measure{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;align-items:baseline}
+.measure b{font-size:clamp(1.07rem,2.15vw,1.32rem)}
+#result[data-other=true] .down{color:var(--warn)}
+#result[data-other=true] .up{color:var(--accent)}
+#changes{margin-top:18px}
+details{border-top:1px solid var(--line);padding-top:3px;margin-top:14px}
+summary{padding:10px 0;color:var(--accent)}
+details p{max-width:88ch;color:var(--text);margin:0 0 12px}
+.formula{background:var(--paper);border-radius:8px;padding:10px 12px;font-size:.98rem}
+.formula b{display:block}
+.probe{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:12px 0}
+.probe button{padding:9px 4px}
+#sample{background:var(--pale);border-radius:9px;padding:10px 12px;display:flex;gap:5px 20px;flex-wrap:wrap}
+.steps{padding-left:1.4rem;margin:12px 0 0}
+.steps li+li{margin-top:7px}
+.steps li::marker{font-weight:700;color:var(--accent)}
+.mix{margin:18px 0 0;padding:15px 0 0;border-top:1px solid var(--line)}
+.pair{gap:7px}
+#amount{width:100%;display:block;min-height:44px;margin:0;accent-color:var(--accent);cursor:pointer}
+#percent,.distance{font-weight:750;font-size:1.18rem}
+.rail{height:17px;background:var(--ink);display:flex;overflow:hidden;border-radius:6px}
+#share{display:block;background:#c3572d;margin-left:auto}
+.legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:650;margin-top:5px}
+#otherMass{color:var(--warn)}
+.distance{padding:12px 15px;background:var(--pale);color:var(--accent);border-radius:9px;margin:13px 0 9px}
+.distance[data-other=true]{background:var(--peach);color:var(--warn)}
+footer{margin-top:17px}
+#reset{font-size:.9rem}
+@media(max-width:720px){.panels,.values{gap:10px}.controls button{padding:10px 3px}figure{padding:10px}.logo{gap:7px}.pair{flex-wrap:nowrap}}
+@media(max-width:575px){main{padding:10px}.pad{padding:13px}.panels,.values{grid-template-columns:1fr}.controls,.probe{gap:5px}.controls small{display:none}.controls button{font-size:.93rem}.tiny,.flag,.tag,.logo{font-size:.74rem}.logo svg{width:29px;height:29px}figure svg{max-width:270px}#changes{margin-top:13px}.distance{font-size:1.04rem}}
+@media(max-width:340px){.controls button{font-size:.8rem}.logo span{padding-left:5px}}
+@media print{body,main{padding:0;background:white}button,input,.controls,.probe{display:none}.sheet{overflow:visible}figure,.values,.verdict,.mix{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo">
+<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#142c42"/><path d="M8 10L18 18L28 10M18 18V28" fill="none" stroke="#9bedcc" stroke-width="2.4"/><g fill="white"><circle cx="8" cy="10" r="3"/><circle cx="28" cy="10" r="3"/><circle cx="18" cy="28" r="3"/></g></svg>
+X6-SCALE <span>I1.10</span></div>
+<span class="tag">P3 · HOLD</span>
+</header>
+<h1>Was verraten zwei frühe Aufzeichnungen?</h1>
+<p class="intro"><strong>Drei Lösungen erfüllen die stationären Gleichungen exakt.</strong> Sie haben dieselben Eingaben und dieselben Vorgeschichten bei 3 und 19. Doch was bei diesen beiden Ereignissen aufgezeichnet wird, unterscheidet sich. Darf die Entscheidung über die Teilung erst danach fallen, bleibt unter der hier geprüften Wachstumsregel nur die Referenz.</p>
+<noscript>Für den interaktiven Vergleich bitte JavaScript aktivieren.</noscript>
+<section class="sheet" aria-label="Stationäre Fortsetzungen von N26">
+<div class="pad">
+<div class="line"><span class="tiny">01 · Fortsetzung wählen</span><span class="muted">N26 · L · D = 1941 · a = 0 · W = 2049</span></div>
+<div class="controls" role="group" aria-label="Ordnung der Ausgänge">
+<button id="ref">Referenz<small>13 direkt zu A und B</small></button>
+<button id="v0">V0<small>13 nirgends direkt</small></button>
+<button id="v1">V1<small>13 nur zu A direkt</small></button>
+</div>
+</div>
+<div id="result">
+<div class="verdict" role="status" aria-atomic="true">
+<div class="flag" id="flag"></div>
+<h2 id="title"></h2>
+<p id="reason"></p>
+</div>
+<div class="pad">
+<div class="panels" id="diagram"></div>
+<p class="muted">Jeder Ausgang trägt die Hälfte des bisherigen Gewichts. Zwischen V0 und V1 ändert sich nur eine Verbindung in der Ordnung, die von 13 zu A. In beiden erreicht 13 den Ausgang B über 14.</p>
+<div class="line" id="changes"><h2>Änderungen zur Referenz</h2><span class="tiny">Alle Zahlen in 10⁻¹²</span></div>
+<div class="values" aria-live="polite">
+<article><h3>Feldwerte bei der Geburt</h3>
+<div class="measure">Uhr Δt₃ <b class="down" id="clock"></b></div>
+<div class="measure">Gewicht Δw₁₉ <b class="down" id="weight"></b></div>
+</article>
+<article><h3>Lokale Aufzeichnungen</h3>
+<div class="measure">Bei 3 · ΔR₃ <b class="up" id="r3"></b></div>
+<div class="measure">Bei 19 · ΔR₁₉ <b class="up" id="r19"></b></div>
+</article>
+</div>
+<p class="muted">Δ bedeutet gewählter Wert minus Referenzwert. Die Anzeige rundet auf fünf Nachkommastellen. In allen drei Fällen bleibt das Gewicht bei 16 exakt auf dem stationären Referenzwert w₁₆*.</p>
+<details id="past"><summary>Was ist in allen drei Fällen gleich?</summary>
+<p>Vor 3 liegen nur die Ereignisse 0, 1 und 2. Vor 19 liegen 0, 1, 2, 15 und 16. Alle Zeiten, Gewichte und Kopplungen in diesen beiden Vergangenheiten stimmen überein. Selbst die Uhr bei 19 ist gleich. Die Uhr bei 3 und das Gewicht bei 19 gehören jeweils erst zum betrachteten Ereignis selbst.</p>
+<p>Die Eingaben der alten Vorwärtsrechnung können dieselben Nachrichten liefern. Erst wenn die Ereignisse die Werte aus diesen Nachrichten verbindlich übernehmen, schränken sie die Fortsetzung ein.</p>
+</details>
+</div>
+</div>
+</section>
+<section class="sheet pad" aria-labelledby="probeTitle">
+<div class="tiny">02 · Lokale Wirkungsprobe</div>
+<h2 id="probeTitle">Zwei Uhren virtuell verschieben</h2>
+<p>Wir rechnen die Wirkung bei drei Stellungen derselben zwei Uhren aus. Für die virtuelle Verschiebung u gilt t₁ → t₁ + 3u und t₂ → t₂ + 4u. Alle übrigen Felder der gewählten Lösung bleiben fest. Das ist eine formale Rechnung ohne Eingriff in die Vergangenheit.</p>
+<div class="probe" role="group" aria-label="Virtuelle Verschiebung">
+<button id="minus">−h<small>u = −1/32</small></button>
+<button id="zero">0<small>Unverändert</small></button>
+<button id="plus">+h<small>u = +1/32</small></button>
+</div>
+<div id="sample" role="status"><b id="u1"></b><b id="u2"></b></div>
+<p id="used" class="muted"></p>
+<div class="line"><h3 id="probeCase"></h3><span class="tiny">in 10⁻¹²</span></div>
+<div class="panels" aria-live="polite"><div class="measure">ΔA₃(u) <b id="a3"></b></div><div class="measure">ΔA₁₉(u) <b id="a19"></b></div></div>
+<p class="muted">Verglichen wird jeweils mit der Referenz bei derselben virtuellen Verschiebung. Die beiden Aufzeichnungen oben verwenden alle nötigen Stellungen zugleich.</p>
+<p class="formula"><b>R₃ = A₃(h) − A₃(−h)</b><b>R₁₉ = A₁₉(h) + A₁₉(−h) − 2A₁₉(0)</b></p>
+<p>Im Vergleich zur Referenz gilt exakt <strong>ΔR₃ = −(23/128) Δt₃</strong> und <strong>ΔR₁₉ = −(23/128) Δw₁₉</strong>. Sinkt ein Feldwert, steigt seine Aufzeichnung.</p>
+<details id="terms"><summary>Wie entstehen die beiden Faktoren?</summary>
+<p>Mit den verschobenen Uhren berechnen wir Fⱼ = 19 + Σᵢ cᵢⱼ (tⱼ − tᵢ)² über alle Vorgänger i von j. Für A₃ verwenden wir den Staubterm −w₃F₃/2. Für A₁₉ addieren wir die Staubterme −wⱼFⱼ/2 für j = 15, 16 und 19.</p>
+<p>Der Unterschied der beiden äusseren Stellungen greift bei 3 den linearen Anteil heraus. Mit w₃ = 1/8 und h = 1/32 ist der Faktor 2h · w₃ · (−9 · 3 + 4) = −23/128.</p>
+<p>Bei 19 bleibt der quadratische Anteil. Ort 15 trägt Gewicht null. Für 16 verschwindet der Beitrag wegen 16 · 3² − 9 · 4² = 0. Für 19 bleibt −h² · (−8 · 3² + 16 · 4²) = −23/128.</p>
+</details>
+</section>
+<section class="sheet pad" aria-labelledby="mixTitle">
+<div class="tiny">03 · Formales Experiment</div>
+<h2 id="mixTitle">Könnte eine späte Wahl dieselbe Verteilung liefern?</h2>
+<ol class="steps">
+<li>Ein normierter Vorwärtsprozess erzeugt bei festen Eingaben die lokalen Aufzeichnungen bei 3 und 19.</li>
+<li>Erst danach wird unabhängig entschieden, ob das einzelne Ende bleibt oder geteilt wird. Kein früherer Lauf wird nachträglich ausgewählt oder neu gewichtet.</li>
+<li>Damit bleibt die Verteilung der frühen Aufzeichnungen gleich. Beim fest vorgegebenen Einzelende ist das Wertepaar eindeutig. Es muss also auch nach der Teilung mit Wahrscheinlichkeit eins erhalten bleiben.</li>
+</ol>
+<p>Die beiden Faktoren sind von null verschieden. Damit bleiben t₃ und w₁₉ erhalten. Nach I1.9 erzwingen diese beiden Bindungen die ursprünglichen Eltern an jedem Ausgang. Nur der Mittelwert der Endzeiten liegt fest.</p>
+<div class="mix">
+<div class="line"><h3>Stationäre Mischung mit der Referenz</h3>
+<div class="pair" role="group" aria-label="Abweichende Lösung der Mischung"><button id="mix0">V0</button><button id="mix1">V1</button></div>
+</div>
+<p class="muted">Mischen Sie versuchsweise eine andere stationäre Lösung bei. Der Anteil p ist frei gewählt.</p>
+<div class="line"><label for="amount" id="mixLabel">Anteil p</label><output id="percent" for="amount"></output></div>
+<input type="range" id="amount" min="0" max="100" step="1" value="25">
+<div class="rail" aria-hidden="true"><span id="share"></span></div>
+<div class="legend"><span id="refMass"></span><span id="otherMass"></span></div>
+<div aria-live="polite" aria-atomic="true">
+<div class="distance" id="distance"></div>
+<p id="meaning"></p>
+</div>
+<details id="tv"><summary>Warum beträgt der Abstand genau p?</summary>
+<p>Die Einzelreferenz liefert immer dasselbe Paar. Die Mischung liefert es mit Wahrscheinlichkeit 1 − p und das andere Paar mit Wahrscheinlichkeit p. Das Ereignis „Aufzeichnung weicht ab“ hat somit die Wahrscheinlichkeiten 0 und p. Kein anderes Ereignis unterscheidet sich stärker. Das ist der Totalvariationsabstand für exakt unterscheidbare Werte.</p>
+</details>
+</div>
+</section>
+<section aria-labelledby="limits">
+<h2 id="limits">Was bleibt offen?</h2>
+<p>Die späte unabhängige Wahl ohne nachträgliche Auswahl ist eine zusätzliche Modellannahme. Die Rechnung erklärt den Ursprung der alten Kalibrierung nicht. Die Aufzeichnungen sind formale Grössen. Eine physikalische Messung oder ein Signal aus der Zukunft ist damit nicht belegt.</p>
+</section>
+<footer class="line"><span>X6-SCALE · I1.10 · Formales Experiment · P3 HOLD</span><button id="reset">Zurücksetzen</button></footer>
+</main>
+<script>
+'use strict';
+// Untergrenzen aus zeugen.py für Referenz minus Fortsetzung, in 10^-24.
+const cases=[
+  ['Referenz',[11,13,23,24],[11,13,23,24],0,0],
+  ['V0',[12,23,24],[14,23,24],31921948872224,1589411729024],
+  ['V1',[12,13,23,24],[14,23,24],62267186775320,3100318135018]
+];
+const get=id=>document.getElementById(id);
+const put=(id,s)=>get(id).textContent=s;
+const press=(id,active)=>get(id).setAttribute('aria-pressed',String(active));
+const ids=['ref','v0','v1'],steps=['minus','zero','plus'];
+const reverse=[2*32*(-9*3+4)/8,-(-8*3*3+16*4*4)];
+let selected=0,other=1,position=0;
+function digits(n,d){
+  const s=String(n).padStart(d+1,'0');
+  return s.slice(0,-d)+','+s.slice(-d);
+}
+function change(n,k){
+  if(!n)return '0,00000';
+  // Multiplikator k/1024. Beide Intervallgrenzen müssen gleich runden.
+  const den=1024n*10000000n;
+  const round=a=>(BigInt(a)*BigInt(Math.abs(k))+den/2n)/den;
+  if(round(n)!==round(n+1))throw Error('Rundung nicht entschieden');
+  return (k>0?'−':'+')+digits(round(n),5);
+}
+function figure(label,parents){
+  const direct=parents.includes(13);
+  const where=direct?'13 direkt':parents.includes(14)?'13 über 14':'ohne 13';
+  const lines=parents.map((k,i)=>{
+    const x=162+(i-(parents.length-1)/2)*78;
+    const color=k===13?'#006958':'#4b6876';
+    return '<path d="M'+x+' 47 Q'+x+' 68 162 91" fill="none" stroke="'+color+'" stroke-width="2.5"/>'+
+      '<circle cx="'+x+'" cy="27" r="21" fill="'+(k===13?color:'white')+'" stroke="'+color+'" stroke-width="2"/>'+
+      '<text x="'+x+'" y="34" fill="'+(k===13?'white':'#142c42')+'">'+k+'</text>';
+  }).join('');
+  return '<figure><h3>Ausgang '+label+'<span class="'+(direct?'direct':'indirect')+'">'+where+'</span></h3>'+
+    '<svg viewBox="0 0 324 134" aria-hidden="true" font-size="19" font-weight="670" text-anchor="middle">'+lines+
+    '<rect x="130" y="85" width="64" height="43" rx="12" fill="#142c42"/><text x="162" y="113" fill="white">'+label+'</text></svg>'+
+    '<figcaption>Direkte Eltern <b>'+parents.join(', ')+'</b></figcaption></figure>';
+}
+function mix(j){
+  other=j;
+  const p=Number(get('amount').value), name=cases[j][0];
+  press('mix0',j===1);press('mix1',j===2);
+  put('mixLabel','Anteil p von '+name);
+  put('percent',p+' %');
+  put('refMass','Referenz '+(100-p)+' %');
+  put('otherMass',name+' '+p+' %');
+  get('share').style.width=p+'%';
+  get('distance').setAttribute('data-other',String(p>0));
+  put('distance','Totalvariationsabstand '+digits(p,2));
+  put('meaning',p===0?'Keine Beimischung. Die Verteilung stimmt mit der Einzelreferenz überein.':
+    'Bei '+p+' % der Läufe weicht das frühe Wertepaar ab. Damit scheidet diese Mischung als Folge einer blossen späten Teilung aus.');
+}
+function choose(i){
+  selected=i;
+  const [name,a,b,t,w]=cases[i];
+  ids.forEach((id,k)=>press(id,i===k));
+  get('result').setAttribute('data-other',String(i!==0));
+  put('flag',name+' · Exakt stationär');
+  put('title',i===0?'Mit später Teilung vereinbar':'Als blosse späte Teilung ausgeschlossen');
+  put('reason',i===0?'Beide Ausgänge haben dieselben direkten Eltern wie das ursprüngliche Ende. Die frühen Aufzeichnungen bleiben erhalten.':
+    (i===1?'Ereignis 13 ist mit keinem Ausgang direkt verbunden.':'Ereignis 13 ist nur mit A direkt verbunden.')+
+    ' Beide Feldwerte sinken. Die frühen Aufzeichnungen unterscheiden sich bereits vor der Wahl von der Referenz.');
+  get('diagram').innerHTML=figure('A',a)+figure('B',b);
+  put('clock',change(t,1024));put('weight',change(w,1024));
+  put('r3',change(t,reverse[0]));put('r19',change(w,reverse[1]));
+  if(i)mix(i);
+  setting(position);
+}
+function setting(s){
+  position=s;
+  // Differenzen der Staubterme, vor dem Runden algebraisch ausmultipliziert.
+  // Die unabhängige Prüfung schliesst die Werte an allen Intervallgrenzen ein.
+  const [name,,,a,b]=cases[selected],u=s/32;
+  const t3=3.166665284525263609,t19=4.999283103206055120,t2=2+1/65536;
+  const A3=a/1e12*(16*t3-8*a/1e24+18*(1+3*u)-2*(t2+4*u))/16;
+  const A19=b/1e12*(-u*(40*t19+24-64*t2)+92*u*u);
+  const fmt=x=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(5).replace('.',',');
+  put('probeCase',name+' · Änderungen der Wirkung');
+  put('a3',fmt(A3));put('a19',fmt(A19));
+  steps.forEach((key,k)=>press(key,k===s+1));
+  const first=digits(100000+s*9375,5);
+  const second=digits((131073n+BigInt(s)*8192n)*5n**16n,16);
+  put('u1','t₁ = '+first);put('u2','t₂ = '+second);
+  put('used',s===0?'Die mittlere Stellung zählt bei R₁₉ doppelt mit negativem Vorzeichen. Bei R₃ entfällt sie.':
+     s<0?'Bei −h wird A₃ abgezogen und A₁₉ addiert.':'Bei +h werden A₃ und A₁₉ jeweils addiert.');
+}
+function reset(){
+  for(const id of ['past','terms','tv'])get(id).open=false;
+  get('amount').value='25';
+  choose(0);setting(0);mix(1);
+}
+ids.forEach((id,k)=>get(id).onclick=()=>choose(k));
+steps.forEach((id,k)=>get(id).onclick=()=>setting(k-1));
+get('mix0').onclick=()=>mix(1);
+get('mix1').onclick=()=>mix(2);
+get('amount').oninput=()=>mix(other);
+get('reset').onclick=reset;
+reset();
+</script>
+</body>
+</html>

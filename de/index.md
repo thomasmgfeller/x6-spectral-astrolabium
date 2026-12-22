@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**22. Dezember 2026** · [X6-SCALE I1.9 · Zwei Werte legen die Verbindungen beider Ausgänge fest](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_erhaltungsbedingungen_v1_0/)
+**22. Dezember 2026** · [X6-SCALE I1.10 · Wann bleiben die Uhr bei 3 und das Gewicht bei 19 erhalten?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/)
 
 [Photonik-Laborbuch öffnen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,17 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 ## CST-DUST · Staubball · Wie lässt sich der Radius eines Staubballs aus Kausaldaten bestimmen?
 
 Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
+
+### I1.10 · Was kann eine späte Teilung noch verändern?
+
+22. Dezember 2026
+
+Die Entscheidung über einen oder zwei Ausgänge fällt erst nach zwei frühen Aufzeichnungen. Jeder frühe Verlauf muss bei beiden Entscheidungen möglich bleiben und sein bisheriges Gewicht in der Auswertung behalten. Dann bleiben die Uhr bei 3 und das Gewicht bei 19 erhalten, sofern die Regel für den einzelnen Ausgang feststeht.
+
+**P3 HOLD · Die stationären Gleichungen allein lassen andere Lösungen zu. Wie die ursprüngliche Regel entsteht, bleibt offen.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/index.html)
+- [Drei Lösungen vergleichen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/X6_SCALE_I1_Kausale_Erhaltung.html)
 
 ### I1.9 · Welche Werte müssen bei der Teilung erhalten bleiben?
 

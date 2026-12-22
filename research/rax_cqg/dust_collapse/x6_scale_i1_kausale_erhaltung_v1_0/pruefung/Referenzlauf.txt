@@ -1,0 +1,108 @@
+PASS SHA-256 225 Dateien.
+--- kegel.py
+N25 Wurzelzweig 0 | 102378 Paare, 94395 ohne vollständige Kinderabdeckung, 4 Nachprüfungen.
+  (11, 23) / (12, 23) | Hilfskoordinate mal 10^10 in [54913, 65130]
+  (11, 23) / (12, 13, 23) | Hilfskoordinate mal 10^10 in [55657, 59986]
+  (12, 23) / (14, 23) | Hilfskoordinate mal 10^10 in [23718, 48891]
+  (12, 13, 23) / (14, 23) | Hilfskoordinate mal 10^10 in [25744, 31763]
+N25 Wurzelzweig 1 | 102378 Paare, 94395 ohne vollständige Kinderabdeckung, 0 Nachprüfungen.
+N25 Wurzelzweig 2 | 102378 Paare, 94395 ohne vollständige Kinderabdeckung, 0 Nachprüfungen.
+N25 Wurzelzweig 3 | 102378 Paare, 94395 ohne vollständige Kinderabdeckung, 0 Nachprüfungen.
+N26 Wurzelzweig 0 | 119316 Paare, 110361 ohne vollständige Kinderabdeckung, 3 Nachprüfungen.
+  (23, 24) / (11, 23, 24) | Hilfskoordinate mal 10^10 in [12645, 33375]
+  (12, 23, 24) / (14, 23, 24) | Hilfskoordinate mal 10^10 in [2491, 5219]
+  (12, 13, 23, 24) / (14, 23, 24) | Hilfskoordinate mal 10^10 in [4149, 10876]
+N26 Wurzelzweig 1 | 119316 Paare, 110361 ohne vollständige Kinderabdeckung, 0 Nachprüfungen.
+N26 Wurzelzweig 2 | 119316 Paare, 110361 ohne vollständige Kinderabdeckung, 0 Nachprüfungen.
+N26 Wurzelzweig 3 | 119316 Paare, 110361 ohne vollständige Kinderabdeckung, 0 Nachprüfungen.
+PASS | 221694 Paare, jeweils nur die doppelte Referenz. Zwei Bindungen t3 und w19.
+Exakt oder mit zusätzlicher Prüfung der Differenz an 17 und 20, Feldgrenzen und positiven Kindgewichten gemäss kegel.md.
+--- vorlauf.py
+L 25 | t3 < 1.71e-24, w19 < 4.6e-25, skalierter Differenzrest < 5e-31.
+L 26 | t3 < 1.71e-24, w19 < 4.6e-25, skalierter Differenzrest < 5e-31.
+B 25 | t3 < 1.71e-24, w19 < 4.6e-25, skalierter Differenzrest < 5e-31.
+B 26 | t3 < 1.71e-24, w19 < 4.6e-25, skalierter Differenzrest < 5e-31.
+U 25 | t3 < 1.71e-24, w19 < 4.6e-25, skalierter Differenzrest < 5e-31.
+U 26 | t3 < 1.71e-24, w19 < 4.6e-25, skalierter Differenzrest < 5e-31.
+PASS unveränderte Vorwärtslösung I1.6 in allen sechs Quadern.
+--- dprobe.py
+N26 U D3 t3 R17 -6.46874317e-22, R20 6.46874317e-22, Maximum 6.46874317e-22
+N26 U D3 t7 R17 -9.34170637e-22, R20 9.34170637e-22, Maximum 9.34170637e-22
+N26 U D3 t8 R17 3.05106465e-24, R20 -3.05106465e-24, Maximum 3.05106465e-24
+N26 U D3 t9 R17 -9.19607963e-22, R20 9.19607963e-22, Maximum 9.19607963e-22
+N26 U D3 t10 R17 -9.17622984e-22, R20 9.17622984e-22, Maximum 9.17622984e-22
+N26 U D3 t25 R17 3.57712955e-24, R20 -3.57712955e-24, Maximum 3.57712955e-24
+N26 U D3 w4 R17 3.94257718e-21, R20 -3.94257718e-21, Maximum 3.94257718e-21
+N26 U D3 w5 R17 3.94257718e-21, R20 -3.94257718e-21, Maximum 3.94257718e-21
+N26 U D3 w6 R17 4.01685703e-21, R20 -4.01685703e-21, Maximum 4.01685703e-21
+N26 U D3 w8 R17 2.9768416e-24, R20 -2.9768416e-24, Maximum 2.9768416e-24
+N26 U D3 w9 R17 -9.14707766e-22, R20 9.14707766e-22, Maximum 9.14707766e-22
+N26 U D3 w10 R17 -9.14668293e-22, R20 9.14668293e-22, Maximum 9.14668293e-22
+N26 U D3 w11 R17 2.92419795e-24, R20 -2.92419795e-24, Maximum 2.92419795e-24
+N26 U D3 w12 R17 3.90035362e-25, R20 -3.90035362e-25, Maximum 3.90035362e-25
+N26 U D3 w13 R17 -6.46953323e-22, R20 6.46953323e-22, Maximum 6.46953323e-22
+N26 U D3 w14 R17 8.85948849e-25, R20 -8.85948849e-25, Maximum 8.85948849e-25
+N26 U D3 w16 R17 2.89945872e-24, R20 -2.89945872e-24, Maximum 2.89945872e-24
+N26 U D3 w18 R17 1.39710978e-30, R20 -1.39710978e-30, Maximum 1.39710978e-30
+N26 U D3 w19 R17 1.56077761e-24, R20 -1.56077761e-24, Maximum 1.56077761e-24
+N26 U D3 w21 R17 3.5774183e-24, R20 -3.5774183e-24, Maximum 3.5774183e-24
+N26 U D3 w23 R17 3.72277636e-24, R20 -3.72277636e-24, Maximum 3.72277636e-24
+N26 U D3 w24 R17 3.72277636e-24, R20 -3.72277636e-24, Maximum 3.72277636e-24
+PASS N26 U D1/D3, alle 52 Zeiten und Gewichte einzeln, 22 Prüfungen.
+PASS stationär 26 L D2
+N26 L D3 w16 Minimalabstand in 5.1941121641431e-10 bis 5.1941121641437e-10
+N26 L D3 w19 Minimalabstand in 6.8791819600108e-12 bis 6.8791819600119e-12
+PASS stationär 26 L D3
+PASS stationär 26 L D4
+PASS stationär 26 B D2
+PASS stationär 26 B D3
+PASS stationär 26 B D4
+PASS stationär 26 U D2
+PASS stationär 26 U D3
+PASS stationär 26 U D4
+PASS stationär 25 U D4
+PASS D. Einzelne Felder bei exakter Stationarität und Rohresten getrennt geprüft.
+--- einzel.py
+Einzelwert  10^8 t_A  10^8 t_B  Elternpaar
+t3 [922122025,922122026] [759899944,759899945] I
+t7 [922788760,922788761] [759233209,759233210] I
+w4 [919260922,919260923] [762761048,762761049] I
+w5 [919260922,919260923] [762761048,762761049] I
+w6 [919261134,919261135] [762760835,762760836] I
+w11 [923492750,923492751] [758529218,758529219] I
+w12 [920897930,920897931] [761124039,761124040] I
+w13 [922122025,922122026] [759899944,759899945] I
+w14 [1158360203,1158360204] [1624770492,1624770493] II
+w16 [923355729,923355730] [758666239,758666240] I
+w18 [923363824,923363825] [758658145,758658146] I
+w19 [924150700,924150701] [757871269,757871270] I
+w21 [923124790,923124791] [758897178,758897179] I
+w23 [923061872,923061873] [758960097,758960098] I
+w24 [923061872,923061873] [758960097,758960098] I
+t8 [923308100,923308101] [758713869,758713870] I
+t9 [922770558,922770559] [759251411,759251412] I
+t10 [922767650,922767651] [759254319,759254320] I
+w8 [923323180,923323181] [758698789,758698790] I
+w9 [922766835,922766836] [759255134,759255135] I
+w10 [922766835,922766836] [759255134,759255135] I
+PASS 21 Fixpunktbeweise, 44 innere und 6 offene Einzelwerte, keine direkten Links von 13.
+--- paarrest.py
+stationär (12, 23, 24) (14, 23, 24) 10^6 t_A,t_B ab 9221241 7598978 10^28 R17 und -10^28 R20 in (9146, 9149)
+I1.6 (12, 23, 24) (14, 23, 24) 10^6 t_A,t_B ab 9221241 7598978 10^28 R17 und -10^28 R20 in (9146, 9149)
+stationär (12, 13, 23, 24) (14, 23, 24) 10^6 t_A,t_B ab 9238817 7581402 10^28 R17 und -10^28 R20 in (17803, 17806)
+I1.6 (12, 13, 23, 24) (14, 23, 24) 10^6 t_A,t_B ab 9238817 7581402 10^28 R17 und -10^28 R20 in (17803, 17806)
+stationär (23, 24) (11, 23, 24) 10^6 t_A,t_B ab 7283193 9537025 10^28 R17 und -10^28 R20 in (54588, 54592)
+I1.6 (23, 24) (11, 23, 24) 10^6 t_A,t_B ab 7283193 9537025 10^28 R17 und -10^28 R20 in (54588, 54592)
+PASS t3 und w19 gemeinsam, sechs Fixpunktbeweise. Nur R17 und R20 ungleich null.
+--- lokal.py
+N25 | Zeilen (6, 21, 23), 15 Einzelklassen, 119 Trennungen, 102368 von 102378 ausgeschlossen, 10 verbleiben. Bei exakten Endbeiträgen und alten Stammuhren passen 10.
+N26 | Zeilen (13, 11, 21), 37 Einzelklassen, 699 Trennungen, 119253 von 119316 ausgeschlossen, 63 verbleiben. Bei exakten Endbeiträgen und alten Stammuhren passen 51.
+N25 | Scharfe Grenze erreicht, halbe Teilung, falsches Direktbit.
+N25 | 210 Zweierwahlen mit exaktem Gegenzeugen. {'gleiche Spalte im Zeilenpaar': 178, 'N25 über die offenen Ausgänge': 20, 'N25 nur ein Ende mit 13': 12}
+N26 | Scharfe Grenze erreicht, halbe Teilung, falsches Direktbit.
+N26 | 231 Zweierwahlen mit exaktem Gegenzeugen. {'gleiche Spalte im Zeilenpaar': 206, 'N26 mit Zeile 13': 21, 'N26 ohne Zeile 13': 4}
+N25 | Zeilen 13, 14 entscheiden das Direktbit exakt. Jede Zweierwahl hat ohne Mindestabstand Gegenzeugen mit beliebig kleinem Fehler.
+PASS | Drei ausgewählte Stammreaktionen je Zweig und zwei Uhrendifferenzen. Keine Annahme über Endzeiten ausser strikter Ordnung.
+PASS I1.9. Minimalität für einzelne Stammkoordinaten bei exakter Stationarität. P3 HOLD.
+Referenz #605 PASS I1.8. Beide Protokolle bestätigt. P3 HOLD.
+PASS I1.9. Beide Protokolle bestätigt. P3 HOLD.

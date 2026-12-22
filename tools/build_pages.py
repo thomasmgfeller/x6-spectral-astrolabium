@@ -33,6 +33,12 @@ ROOT_FILES = {
 # These two applications construct some data URLs dynamically. Keep the complete
 # app/ tree above and these external payloads; do not depend on JS string parsing.
 RUNTIME_FILES = {
+    # X6-SCALE I1.10, causal preservation of the clock at 3 and the weight at 19.
+    'research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/README.md',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/pruefung/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/pruefung/Lauf.txt',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/X6_SCALE_I1_Kausale_Erhaltung_Pruefpaket.zip',
     # X6-SCALE I1.9, minimal conditions for preserving the endpoint links.
     'research/rax_cqg/dust_collapse/x6_scale_i1_erhaltungsbedingungen_v1_0/README.md',
     'research/rax_cqg/dust_collapse/x6_scale_i1_erhaltungsbedingungen_v1_0/SHA256SUMS',

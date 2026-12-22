@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.10 · When does a late split preserve the clock at 3 and the weight at 19?
+
+**22 December 2026.** With the single-endpoint rule fixed, both values are preserved if the choice to split is made after the two early records and neither option discards or reweights early histories. Exact counterexamples show why stationarity alone is insufficient. The forward test covers 168 inputs, 504 completions and 17,136 equation checks. The origin of the single-endpoint rule remains open. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/) · [Compare three solutions (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/X6_SCALE_I1_Kausale_Erhaltung.html) · [Report (DE)](research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/X6_SCALE_I1_Kausale_Erhaltung.pdf) · [Offline verification package](research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/X6_SCALE_I1_Kausale_Erhaltung_Pruefpaket.zip) · [Proofs and code](research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/pruefung/)
+
 ## X6-SCALE I1.9 · Which two values determine the endpoint links?
 
 **22 December 2026.** When the original final weight is split equally, holding the clock at event 3 and the weight at event 19 at their reference values fixes all direct predecessors of both endpoints under exact stationarity. The proof covers 221,694 pairs of predecessor sets. No single clock or weight guarantees the same result across both orders. With finite tolerances, opposite errors at events 17 and 20 can hide missing links. The study gives counterexamples and a stronger test. The physical origin of the two constraints remains open. **P3 HOLD.**
