@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**22. Dezember 2026** · [X6-SCALE I1.10 · Wann bleiben die Uhr bei 3 und das Gewicht bei 19 erhalten?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/)
+**22. Dezember 2026** · [X6-SCALE I1.11 · Was schützt Uhr 3 und Gewicht 19 bei einer Teilung?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_randdynamik_v1_0/)
 
 [Photonik-Laborbuch öffnen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,17 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 ## CST-DUST · Staubball · Wie lässt sich der Radius eines Staubballs aus Kausaldaten bestimmen?
 
 Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
+
+### I1.11 · Vier Uhren prüfen die Endverknüpfung
+
+22. Dezember 2026
+
+Im erweiterten Modell verteilt ein mechanischer Teiler ein einziges veränderliches Eingangssignal auf zwei Ausgänge. Wenn beide darauf reagieren, bleiben Uhr 3 und Gewicht 19 erhalten. Ein Rechenversuch mit den Uhren 6, 11, 13 und 18 erkennt in beiden Stämmen die ursprünglichen Verknüpfungen.
+
+**P3 HOLD · Die Einzelregel bleibt vorgegeben. Wie der Teiler und die freie Wahl aus der X6-Wirkung entstehen, ist offen.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_randdynamik_v1_0/index.html)
+- [Vier Uhren ausprobieren →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_randdynamik_v1_0/X6_SCALE_I1_Randdynamik.html)
 
 ### I1.10 · Was kann eine späte Teilung noch verändern?
 

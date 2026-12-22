@@ -1,0 +1,73 @@
+<!doctype html><html lang="de-CH"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X6-SCALE I1.11 · Vier Uhren am geteilten Ausgang</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:#123244;font:16px/1.54 system-ui,sans-serif}main,header>div{width:min(950px,93%);margin:auto}header{background:#103044;color:white;padding:2rem 0 1.9rem;border-top:5px solid #2ab19b}header p{margin:.55rem 0 0;color:#deeeef;max-width:76ch}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(1.8rem,5vw,2.55rem);line-height:1.12;letter-spacing:-.035em;margin:.4rem 0 .85rem}h2{line-height:1.25;font-size:1.27rem;margin-bottom:.55rem}h3{margin-bottom:.3rem;font-size:1rem}small,.meta{font-weight:700;letter-spacing:.075em;font-size:.77rem;text-transform:uppercase}header small{color:#94e4d3}main{padding:1.25rem 0 3rem}.grid,.panels{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.card,details{background:white;border:1px solid #cfdcde;border-radius:14px;padding:1.25rem;min-width:0}.panels{margin-top:1rem}.meta{color:#00695c}.btn{display:flex;flex-wrap:wrap;gap:.48rem;margin:.8rem 0}button{color:inherit;font:inherit;font-size:.92rem;font-weight:630;background:white;border:1px solid #92acb5;border-radius:9px;cursor:pointer;padding:.52rem .78rem;min-height:44px}button:hover{border-color:#00695c}button[aria-pressed=true]{background:#00695c;border-color:#00695c;color:white}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ec8c4b;outline-offset:3px}label{font-weight:650;display:grid;grid-template-columns:4.4rem 1fr 2rem;align-items:center;gap:.45rem;min-height:47px}input{width:100%;min-width:0;accent-color:#007562;cursor:pointer;min-height:37px;margin:0}output{background:#e3f4ef;border-radius:7px;text-align:center;padding:4px;color:#075948;font-variant-numeric:tabular-nums}.muted{color:#476171;font-size:.92rem}.row{display:flex;justify-content:space-between;gap:.45rem;align-items:baseline}.row strong{font-size:1.5rem;font-variant-numeric:tabular-nums}article{padding:.85rem 0;border-top:1px solid #deeaeb}.bar{height:7px;border-radius:5px;background:#dde8e9;overflow:hidden;margin:.33rem 0 .35rem}.bar span{height:100%;display:block;background:#158473}.note{padding:.9rem 1rem;color:#075647;background:#e1f5ed;border-radius:9px;margin:0;font-size:.95rem}.warn{color:#873a19;background:#ffeddd}.bottom{margin:1rem 0}.bottom p:last-child,.card p:last-child{margin-bottom:0}summary{cursor:pointer;font-weight:700}details{margin-top:.85rem}details p{margin:.75rem 0 0}a{color:#00695c}footer{font-size:.9rem;color:#476171;margin-top:1rem}strong{font-weight:720}.mono{font-variant-numeric:tabular-nums} @media(max-width:740px){.grid,.panels{grid-template-columns:1fr}.card,details{padding:1rem}header{padding:1.35rem 0}main{padding-top:.95rem}.btn{gap:.39rem}button{padding:.47rem .62rem}.row strong{font-size:1.28rem}}@media print{button,input{display:none}header{background:white;color:#123244}header p,header small{color:#123244}.card{break-inside:avoid}details{display:none}}
+</style></head><body>
+<header><div><small>X6-SCALE &nbsp; / &nbsp; I1.11 &nbsp; · &nbsp; 22. Dezember 2026</small>
+<h1>Woran erkennt man die richtige Teilung?</h1>
+<p>Verschiebe vier Uhren in einer Rechenkopie. Vergleiche, wie viele mögliche Verknüpfungen dieselbe Antwortenergie liefern wie der ursprüngliche Ausgang. Uhr 3 und Gewicht 19 werden dabei nicht vorgegeben.</p></div></header>
+<main>
+<noscript><p class="note warn">Für eigene Versuche bitte JavaScript aktivieren. Das geprüfte Ergebnis und die Erklärung stehen unten.</p></noscript>
+<div class="grid"><section class="card"><div class="meta">01 &nbsp; / &nbsp; Anregung</div><h2>Welche Uhren ändern sich?</h2>
+<p class="muted">Jeder Wert multipliziert dieselbe kleine Verschiebung. Null lässt die jeweilige Uhr in Ruhe.</p>
+<div id="regler">
+<label for="a6">Uhr 6<input type="range" id="a6" min="0" max="6" value="1"><output for="a6" id="o6">1</output></label>
+<label for="a11">Uhr 11<input type="range" id="a11" min="0" max="6" value="6"><output for="a11" id="o11">6</output></label>
+<label for="a13">Uhr 13<input type="range" id="a13" min="0" max="6" value="4"><output for="a13" id="o13">4</output></label>
+<label for="a18">Uhr 18<input type="range" id="a18" min="0" max="6" value="4"><output for="a18" id="o18">4</output></label>
+</div><div class="btn" role="group" aria-label="Versuche"><button id="kal" aria-pressed="true">Kalibrierung</button><button id="drei" aria-pressed="false">Ohne Uhr 18</button><button id="gleich" aria-pressed="false">Gleich stark</button></div>
+<p class="muted">Schalte Uhr 18 aus. Sie liegt ausserhalb der ursprünglichen Endvergangenheit. Gerade deshalb deckt sie eine zusätzliche Verbindung auf.</p></section>
+<section class="card" aria-live="polite" aria-atomic="true"><div class="meta">02 &nbsp; / &nbsp; Vergleich</div><h2>Passende Elternpaare</h2>
+<article><div class="row"><b>N25</b><strong id="n25">1 von 102’378</strong></div>
+<div class="muted mono" id="r25">Endantwort −9 · Abstand 3,09 %</div><div class="bar"><span id="b25" style="width:15.43%"></span></div></article>
+<article><div class="row"><b>N26</b><strong id="n26">1 von 119’316</strong></div>
+<div class="muted mono" id="r26">Endantwort 2 · Abstand 12,50 %</div><div class="bar"><span id="b26" style="width:62.5%"></span></div></article>
+<p class="muted">Die Balken zeigen den kleinsten relativen Abstand zu einem anderen Paar, von 0 bis 20 % begrenzt. Bei mehreren Treffern ist er null.</p>
+<p class="note" id="status">Beide Stämme sind eindeutig. Nur die ursprünglichen Eltern an beiden Ausgängen passen.</p></section></div>
+<section class="card bottom"><div class="meta">03 &nbsp; / &nbsp; Physikalische Bedeutung</div><h2>Was folgt für Uhr 3 und Gewicht 19?</h2>
+<p>Im Zusatzmodell verteilt ein mechanischer Teiler ein einziges veränderliches Signal verlustfrei auf zwei Ausgänge. Beim Verhältnis <b>1, 6, 4, 4</b> bleibt für jeden Stamm genau ein Elternpaar. In N25 ist es zweimal 23, in N26 zweimal die Gruppe 11, 13, 23, 24.</p>
+<p>Dann ergibt das Zusammenfassen der Enduhren zur mittleren Zeit wieder die eindeutige Einzellösung. Alle früheren Felder bleiben erhalten. Die Grundwirkung S1 legt den Aufbau des Teilers und die freie Bedienung nicht fest.</p></section>
+<details><summary>Was wird hier berechnet?</summary><p>Für jede mögliche Endvergangenheit P ist r(P) die Summe der vier Anregungen, jeweils multipliziert mit der Kopplung ihres Orts zum Ende. Die Kopplung beträgt bei 0, 1, 2 oder 3 Zwischenereignissen jeweils 1, −9, 16 oder −8. Sonst ist sie null.</p>
+<p>Die Ausgangsgewichte sind halbiert. Gesucht sind ungeordnete Paare A, B mit r(A)² + r(B)² = 2 r(Z)². Z ist die I1.6-Referenz. Der relative Abstand teilt den Betrag der Differenz durch die rechte Seite. Bei null Referenzantwort wird kein Verhältnis gebildet.</p>
+<p>Die Seite rechnet lokal mit allen 452 und 488 Vorgängermengen, zusammengefasst nach ihren vier Kopplungen. Jede Paarung zählt einschliesslich gleicher Partner. Dieses Kriterium testet nur die Antwort. Ein Treffer ist kein eigener Nachweis stationärer Lösbarkeit.</p></details>
+<details><summary>Weshalb vier Uhren und wann reicht der Test?</summary><p>Für alle 2’325 gemeinsamen Auswahlen von bis zu drei Uhren aus den Indizes 0 bis 23 hat mindestens ein Stamm einen Doppelgänger. Die vier Uhren genügen im Test über alle Ordnungen. Für unterschiedliche Messorte je Stamm oder eine vorher eingeschränkte Lösungsmenge gilt diese Minimalitätsaussage nicht.</p><p>Die Anregung wurde am Modell ausgewählt. Die Fehlergrenzen gelten für die quadratische Antwort bei festgehaltenem Endzeitpunkt und bekannter Anregung. Ein Mittelwert über mehrere Ordnungen genügt nicht.</p></details>
+<footer>Interner Modelltest · P3 HOLD &nbsp; | &nbsp; <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/786afb4687d52abb7b1ba475a6c14ed132e1e270/research/rax_cqg/dust_collapse/x6_scale_i1_kausale_erhaltung_v1_0/">Grundlage I1.10</a></footer>
+</main>
+<script>
+"use strict";
+const daten={"25":{"h":[[[0,0,0,0],118],[[1,0,0,0],84],[[0,1,0,0],21],[[1,1,0,0],21],[[-9,0,1,0],21],[[-9,1,1,0],21],[[0,0,0,1],25],[[1,0,0,1],20],[[0,1,0,1],5],[[1,1,0,1],5],[[-9,0,1,1],5],[[-9,1,1,1],5],[[-9,-9,0,0],21],[[16,-9,1,0],21],[[-9,-9,0,1],5],[[16,-9,1,1],5],[[-8,16,-9,0],21],[[-8,16,-9,1],5],[[-9,0,0,0],1],[[-9,1,0,0],1],[[16,0,1,0],1],[[16,1,1,0],1],[[-9,0,0,1],1],[[-9,1,0,1],1],[[16,0,1,1],1],[[16,1,1,1],1],[[16,-9,0,0],1],[[-8,-9,1,0],1],[[16,-9,0,1],1],[[-8,-9,1,1],1],[[0,16,-9,0],1],[[0,16,-9,1],1],[[0,-8,16,-9],3],[[0,0,-8,16],3],[[0,0,0,-8],3]],"x":[-9,0,0,0]},"26":{"h":[[[0,0,0,0],120],[[1,0,0,0],84],[[0,1,0,0],21],[[1,1,0,0],21],[[-9,0,1,0],21],[[-9,1,1,0],21],[[0,0,0,1],25],[[1,0,0,1],20],[[0,1,0,1],5],[[1,1,0,1],5],[[-9,0,1,1],5],[[-9,1,1,1],5],[[-9,-9,0,0],21],[[16,-9,1,0],21],[[-9,-9,0,1],5],[[16,-9,1,1],5],[[-8,16,-9,0],21],[[-8,16,-9,1],5],[[-9,0,0,0],2],[[-9,1,0,0],2],[[16,0,1,0],2],[[16,1,1,0],2],[[-9,0,0,1],2],[[-9,1,0,1],2],[[16,0,1,1],2],[[16,1,1,1],2],[[16,-9,0,0],2],[[-8,-9,1,0],2],[[16,-9,0,1],2],[[-8,-9,1,1],2],[[0,16,-9,0],3],[[0,16,-9,1],3],[[16,0,0,0],1],[[16,1,0,0],1],[[-8,0,1,0],1],[[-8,1,1,0],1],[[16,0,0,1],1],[[16,1,0,1],1],[[-8,0,1,1],1],[[-8,1,1,1],1],[[-8,-9,0,0],1],[[0,-9,1,0],1],[[-8,-9,0,1],1],[[0,-9,1,1],1],[[0,-8,16,-9],5],[[0,0,-8,16],5],[[0,0,0,-8],5]],"x":[-8,1,1,0]}};
+const ids=[6,11,13,18], by=id=>document.getElementById(id);
+const muster={kal:[1,6,4,4],drei:[1,6,4,0],gleich:[1,1,1,1]};
+function teste(n,v){
+  const d=daten[n],sum=c=>c.reduce((s,x,i)=>s+x*v[i],0);
+  const r=sum(d.x),ziel=2*r*r;
+  let count=0,min=Infinity;
+  const q=d.h.map(a=>[sum(a[0])**2,a[1]]);
+  for(let i=0;i<q.length;i++)for(let j=i;j<q.length;j++){
+    const e=Math.abs(q[i][0]+q[j][0]-ziel),h=q[i][1];
+    if(!e)count+=i===j?h*(h+1)/2:h*q[j][1];
+    else min=Math.min(min,e);
+  }
+  return [r,count,ziel?(count>1?0:min):null];
+}
+const fmt=x=>String(x).replace(/\B(?=(\d{3})+(?!\d))/g,"’");
+function draw(){
+ const v=ids.map(j=>Number(by("a"+j).value));
+ ids.forEach((j,i)=>by("o"+j).textContent=v[i]);
+ Object.keys(muster).forEach(k=>by(k).setAttribute("aria-pressed",String(v.join()==muster[k].join())));
+ let ok=true,zero=false;
+ for(const n of [25,26]){
+ const [r,k,m]=teste(n,v),p=m===null?null:100*m/(2*r*r);
+ ok=ok&&k===1;zero=zero||!r;
+ by("n"+n).textContent=fmt(k)+" von "+(n===25?"102’378":"119’316");
+ by("r"+n).textContent="Endantwort "+String(r).replace("-","−")+" · "+(p===null?"Referenz null":"Abstand "+p.toFixed(2).replace(".",",")+" %");
+ by("b"+n).style.width=Math.min(100,5*(p||0))+"%";
+ }
+ by("status").className=ok&&!zero?"note":"note warn";
+ by("status").textContent=zero?"Mindestens eine Referenz bleibt stumm. Der relative Vergleich ist dort undefiniert.":ok?"Beide Stämme sind eindeutig. Nur die ursprünglichen Eltern an beiden Ausgängen passen.":"Mehrere Paare passen in mindestens einem Stamm. Diese Probe allein trennt sie nicht.";
+}
+ids.forEach(i=>by("a"+i).addEventListener("input",draw));
+Object.keys(muster).forEach(k=>by(k).addEventListener("click",()=>{ids.forEach((j,i)=>by("a"+j).value=muster[k][i]);draw()}));
+draw();
+</script></body></html>
