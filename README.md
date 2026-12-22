@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.6 · How can an early choice determine both weights and final links?
+
+**22 December 2026.** The choice at event 2 and the prepared inputs set the weights at 16 and 19. Under the proposed pairing rule, the final event has one direct parent in N25 (23) and four in N26 (11, 13, 23 and 24). All 522 forward runs passed without revising earlier weights. This construction assumes assigned roles at events 4, 5 and 6 and uses coefficients derived from the full stationary model. Its physical origin remains open. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/) · [Explore the growth rule (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/X6_SCALE_I1_Wachstumsregel.html) · [Report (DE)](research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/X6_SCALE_I1_Wachstumsregel.pdf) · [Offline verification package](research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/X6_SCALE_I1_Wachstumsregel_Pruefpaket.zip) · [Derivation (DE)](research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/pruefung/herleitung.md)
+
 ## X6-SCALE I1.5 · Can an early state predict the weights if the final link is still open?
 
 **22 December 2026.** In N26, the same early preparation allows either 11 or 13 as an extra direct predecessor of event 25. Even the best common estimate for the weight at 16 misses the previous error tolerance in at least one case. Each fixed admissible order still has a unique stationary solution. The comparison does not establish backwards signalling. **P3 HOLD.**

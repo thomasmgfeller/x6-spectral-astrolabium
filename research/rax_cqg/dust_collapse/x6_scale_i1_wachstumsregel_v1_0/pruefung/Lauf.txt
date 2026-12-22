@@ -1,0 +1,69 @@
+--- abschluss.py
+N25 | 512 Kandidaten, 18 Ideale, 7 kopplungstreu, 1 Auswahl, Eltern [23], Zusatz []
+Paarregel | Ideale 470 | Geburtsfolgen 2139988236 | sofort 666029784 | Motivfolgen 12
+Grundregel | Ideale 470 | Geburtsfolgen 2139988236 | sofort 666029784 | Motivfolgen 12
+PASS N25 | 100 Umbenennungen, Paarregel und Grundregel.
+N26 | 512 Kandidaten, 18 Ideale, 14 kopplungstreu, 1 Auswahl, Eltern [11, 13, 23, 24], Zusatz [11, 13]
+Paarregel | Ideale 498 | Geburtsfolgen 11594604192 | sofort 4279976472 | Motivfolgen 40
+Grundregel | Ideale 506 | Geburtsfolgen 11713528128 | sofort 4279976472 | Motivfolgen 40
+PASS N26 | 100 Umbenennungen, Paarregel und Grundregel.
+--- geschwister.py
+PASS L 25 () w4-w6 hat Vorzeichen -1 und Betrag > .01246
+PASS L N26 () Nullstelle D, alle a,W und Referenz ('1940.5367', '1940.5378', '1940.53724084', '1940.53724086')
+PASS L N26 (13,) Nullstelle D, alle a,W und Referenz ('1940.5367', '1940.5378', '1940.53725588', '1940.53725590')
+PASS L N26 (11,) Nullstelle D, alle a,W und Referenz ('1940.5473', '1940.5486', '1940.54788743', '1940.54788745')
+PASS L N26 (11, 13) Nullstelle D, alle a,W und Referenz ('1940.5641', '1940.5656', '1940.56473188', '1940.56473190')
+PASS L N26, Abstand D nur 13 minus Basis strikt zwischen 0.000014 und 0.000017.
+PASS B 25 () w4-w6 hat Vorzeichen -1 und Betrag > .00189
+PASS B 26 () w4-w6 hat Vorzeichen 1 und Betrag > .03071
+PASS B 26 (13,) w4-w6 hat Vorzeichen 1 und Betrag > .03071
+PASS B 26 (11,) w4-w6 hat Vorzeichen 1 und Betrag > .03071
+PASS B 26 (11, 13) w4-w6 hat Vorzeichen 1 und Betrag > .03071
+PASS U 25 () w4-w6 hat Vorzeichen -1 und Betrag > .06154
+PASS U 26 () w4-w6 hat Vorzeichen 1 und Betrag > .00302
+PASS U 26 (13,) w4-w6 hat Vorzeichen 1 und Betrag > .00302
+PASS U 26 (11,) w4-w6 hat Vorzeichen 1 und Betrag > .00302
+PASS U 26 (11, 13) w4-w6 hat Vorzeichen 1 und Betrag > .00302
+PASS 15 Boxen. D=1941 stets zulaessig, |w4-w6| > 0.00306, Minimalfehler > 0.00153.
+--- zertifikat.py
+PASS L 25 Grad 1 x,y 9.9892e-10 2.48227e-11 Grad 4 x,y 1.94907e-23 4.304e-25 H 6.37976e-21 Variablen 5.20037e-20 Zeiten 1.76916e-15
+Untergrenzen der normierten Abweichung D,a / a,W / D,W 1.40628 1.42745 0.0393788 a=0, Ein-Kanal-Fehler y 2.90373e-11
+PASS L 26 Grad 1 x,y 1.03019e-09 2.55267e-11 Grad 4 x,y 2.00804e-23 4.41832e-25 H 6.88999e-21 Variablen 5.69863e-20 Zeiten 1.86182e-15
+Untergrenzen der normierten Abweichung D,a / a,W / D,W 1.41708 1.44146 0.0443384 a=0, Ein-Kanal-Fehler y 3.0277e-11
+PASS B 25 Grad 1 x,y 7.59856e-10 1.88141e-11 Grad 4 x,y 1.73288e-25 3.79112e-27 H 4.36945e-23 Variablen 4.48561e-22 Zeiten 2.04522e-17
+Untergrenzen der normierten Abweichung D,a / a,W / D,W 1.51995 1.42742 0.166171 a=0, Ein-Kanal-Fehler y 3.69131e-11
+PASS B 26 Grad 1 x,y 7.83416e-10 1.93399e-11 Grad 4 x,y 1.5369e-25 3.34999e-27 H 3.59808e-23 Variablen 4.26503e-22 Zeiten 1.69561e-17
+Untergrenzen der normierten Abweichung D,a / a,W / D,W 1.55298 1.44146 0.195662 a=0, Ein-Kanal-Fehler y 4.06813e-11
+PASS U 25 Grad 1 x,y 6.00499e-14 1.50163e-15 Grad 4 x,y 1.37317e-28 2.98757e-30 H 9.22976e-30 Variablen 3.43187e-25 Zeiten 6.83558e-19
+Untergrenzen der normierten Abweichung D,a / a,W / D,W 1.41167 1.42748 0.0295332 a=0, Ein-Kanal-Fehler y 3.17344e-12
+PASS U 26 Grad 1 x,y 6.11716e-14 1.52673e-15 Grad 4 x,y 1.38004e-28 2.99078e-30 H 9.53018e-30 Variablen 3.45106e-25 Zeiten 3.7101e-19
+Untergrenzen der normierten Abweichung D,a / a,W / D,W 1.42258 1.44147 0.0344967 a=0, Ein-Kanal-Fehler y 3.69952e-12
+PASS alle 204 Feldpolynome, sechs Familien. Zwei stetige Signale erforderlich. Bei a=0 reicht eines für die gesetzten Toleranzen.
+--- quellen.py
+PASS L,B: D aus der Kanalmitte. U: gleiche Schalterdaten für beide D-Ränder je s und Auslese.
+PASS Paarregel L N25 | Nachrichten separat D=1, a=9, W=15. Randabstände auch bei Endwechsel geprüft.
+PASS Paarregel L N26 | Nachrichten separat D=1, a=10, W=15. Randabstände auch bei Endwechsel geprüft.
+PASS Paarregel B N25 | Nachrichten separat D=1, a=9, W=14. Randabstände auch bei Endwechsel geprüft.
+PASS Paarregel B N26 | Nachrichten separat D=1, a=10, W=14. Randabstände auch bei Endwechsel geprüft.
+PASS Paarregel U N25 | Nachrichten separat D=519, a=9, W=15. Randabstände auch bei Endwechsel geprüft.
+PASS Paarregel U N26 | Nachrichten separat D=523, a=10, W=15. Randabstände auch bei Endwechsel geprüft.
+PASS Zusatz U N26 | Endwahl durch Sender, nur D unbekannt. 367 bis 389 Nachrichten, genau 9 Bit.
+--- ruecklesen.py
+PASS L N25 und N26. Zweiglücken x > 0.00795, y > 0.0001346. Beide Auslesen.
+PASS B N25 und N26. Zweiglücken x > 0.00795, y > 0.0001346. Beide Auslesen.
+PASS U N25 und N26. Zweiglücken x > 0.00795, y > 0.0001346. Beide Auslesen.
+PASS dx/dW in (2.90,3.06) * 1e-6 und dy/dW in (7.18,7.60) * 1e-8.
+PASS Ohne D: L und B Zweigkollision, U Zweig eindeutig. Ohne a: W mehrdeutig je Einzelgewicht.
+--- uhren.py
+PASS U, nur Uhren als Quelle für D und a, bekanntes W und s. 29 Stellen höchstens 299 Paare bei a=0. 30 reichen.
+PASS Uhrenfehler bei 30 Nachkommastellen. D <= 4.194304e-7, a <= 4.194304e-24. Inverser W-Fehler < 0.000131.
+--- kontrolllauf.py
+PASS 174 Eingaben, 522 Vorwärtsläufe, 5916 direkte Gleichungen. Maximaler Rest < 7e-21.
+D=1941, a=0, W=2049. Spalten w16 w19 w4 w6
+L 25 0.0489307326977 0.0066709689065 0.0099038356584 0.0715994160353
+L 26 0.0409534675086 0.0065359108021 0.0342410141742 0.0311723849926
+B 25 0.0459373531365 0.0065967127274 0.0298369355298 0.0552613944303
+B 26 0.0379312823316 0.0064611670192 0.0542625909882 0.0146871901248
+U 25 0.0489307326977 0.0066709689065 0.0099038356584 0.0715994160353
+U 26 0.0409534675086 0.0065359108021 0.0342410141742 0.0311723849926
+PASS I1.6. Bedingte Wachstumsregel. P3 HOLD.

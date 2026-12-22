@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**22. Dezember 2026** · [X6-SCALE I1.5 · Wie wirkt sich die letzte Verbindung aus?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/)
+**22. Dezember 2026** · [X6-SCALE I1.6 · Eine frühe Wahl bestimmt Gewichte und Endverknüpfung](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/)
 
 [Photonik-Laborbuch öffnen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,17 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 ## CST-DUST · Staubball · Wie lässt sich der Radius eines Staubballs aus Kausaldaten bestimmen?
 
 Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
+
+### Was legt die Wahl bei Ereignis 2 fest?
+
+22. Dezember 2026
+
+Zusammen mit den vorbereiteten Quellen bestimmt die Wahl die Gewichte bei 16 und 19. Unter der vorgeschlagenen Paarregel hat das Endereignis in N25 einen direkten Vorgänger, in N26 sind es vier. In allen 522 Vorwärtsläufen blieben die einmal gesetzten Gewichte unverändert.
+
+**P3 HOLD · Die Regel setzt verteilte Rollen und eine Kalibrierung am vollständigen stationären Modell voraus.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/index.html)
+- [Wachstum ausprobieren →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/X6_SCALE_I1_Wachstumsregel.html)
 
 ### Kann man das Gewicht bei 16 schon früh vorhersagen?
 

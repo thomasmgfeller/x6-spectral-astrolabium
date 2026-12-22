@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://thomasmgfeller.github.io/x6-spectral-astrolabium/'
 REPO = 'https://github.com/thomasmgfeller/x6-spectral-astrolabium'
 E = html.escape
+I1_GROWTH_DATE = '2026-12-22'
 I1_END_DATE = '2026-12-22'
 I1_PAST_DATE = '2026-12-22'
 I1_WEIGHTS_DATE = '2026-12-21'
@@ -78,7 +79,7 @@ def page(path, title, description, body, lang='en', translations=None, script=Fa
                   'description': description, 'url': canonical(path), 'inLanguage': lang,
                   'isPartOf': {'@type': 'WebSite', 'name': 'X6 Spectral Astrolabium', 'url': BASE}}
     if path in {'index.html', 'de/index.html'}:
-        structured['dateModified'] = I1_END_DATE
+        structured['dateModified'] = I1_GROWTH_DATE
     if software:
         structured['about'] = {'@type': 'SoftwareSourceCode', 'name': 'X6 Spectral Astrolabium',
                                'codeRepository': REPO, 'description': description,
@@ -131,6 +132,11 @@ def home(path, data, content, lang):
     dust_app = 'app/staubball/index.html?lang=' + lang
     dust_path = 'research/rax_cqg/dust_collapse/'
     inventory = dust.get('inventory')
+    i1_growth = dust['i1Growth']
+    i1_growth_base = dust_path + 'x6_scale_i1_wachstumsregel_v1_0/'
+    i1_growth_time = '<time datetime="' + I1_GROWTH_DATE + '">' + E(i1_growth['date']) + '</time>'
+    i1_growth_links = [(i1_growth_base + 'index.html', i1_growth['study']),
+                        (i1_growth_base + 'X6_SCALE_I1_Wachstumsregel.html', i1_growth['report'])]
     i1_end = dust['i1End']
     i1_end_base = dust_path + 'x6_scale_i1_endverknuepfung_v1_0/'
     i1_end_time = '<time datetime="' + I1_END_DATE + '">' + E(i1_end['date']) + '</time>'
@@ -248,8 +254,8 @@ def home(path, data, content, lang):
     eigenzeit = t['eigenzeit_results']
     stability = t['stability_lab']
     body = '<section class="hero hero-visual"><div class="hero-copy"><p class="eyebrow">OPEN RESEARCH · PUBLIC PREVIEW</p><h1>' + E(t['headline']) + '</h1>' + p(t['lead'])
-    body += ('<p class="hub-update"><strong>' + i1_end_time + '</strong> · '
-             + link(rel(path, i1_end_links[0][0]), i1_end['brief']) + '</p>')
+    body += ('<p class="hub-update"><strong>' + i1_growth_time + '</strong> · '
+             + link(rel(path, i1_growth_links[0][0]), i1_growth['brief']) + '</p>')
     body += '<div class="actions">' + link(rel(path, PHOTONICS_NOTEBOOK), visual['launch'], **{'class': 'button photonics-launch'})
     body += link('#cst-dust-collapse', dust['jump'], **{'class': 'button secondary'})
     body += link(rel(path, 'app/causal-stability/index.html'), stability['launch'], **{'class': 'button stability-launch'}) + link(rel(path, dust_app), dust['launch'], **{'class': 'button dust-launch'}) + link(rel(path, gauge_app), gauge['launch'], **{'class': 'button gauge-launch'}) + link(rel(path, 'app/index.html'), t['launch_astrolabium'], **{'class': 'button'}) + link(rel(path, 'app/signal-lab.html'), t['launch'], **{'class': 'button secondary'}) + link(rel(path, 'app/proper-time.html'), t['launch_proper_time'], **{'class': 'button'}) + link(rel(path, 'modules/index.html'), t['browse'], **{'class': 'button secondary'}) + link(rel(path, 'wiki/' + lang + '/index.html'), 'X6 verständlich erklärt →' if lang == 'de' else 'X6 explained simply →', **{'class': 'button secondary'}) + link('#eigenzeit-results', eigenzeit['jump'], **{'class': 'button secondary'}) + '</div></div>'
@@ -287,7 +293,13 @@ def home(path, data, content, lang):
         + link(rel(path, dust_methods), dust['paper'], **{'class': 'feature-link' if inventory else 'button'})
         + link(dust_proof, dust['proof'], **{'class': 'feature-link'}) + '</div>'
         + '<p class="feature-status">' + E(dust['scope']) + '</p></div>'
-        + '<div><div class="dust-cases"><article class="dust-case" aria-labelledby="dust-i1-end-title">'
+        + '<div><div class="dust-cases"><article class="dust-case" aria-labelledby="dust-i1-growth-title">'
+        + '<p>' + i1_growth_time + '</p><h3 id="dust-i1-growth-title">' + E(i1_growth['title']) + '</h3>'
+        + p(i1_growth['text']) + '<p><strong>' + E(i1_growth['status']) + '</strong></p>'
+        + '<div class="feature-links">'
+        + ''.join(link(rel(path, target), label, **({'class': 'button'} if i == 0 else {}))
+                  for i, (target, label) in enumerate(i1_growth_links))
+        + '</div></article><article class="dust-case" aria-labelledby="dust-i1-end-title">'
         + '<p>' + i1_end_time + '</p><h3 id="dust-i1-end-title">' + E(i1_end['title']) + '</h3>'
         + p(i1_end['text']) + '<p><strong>' + E(i1_end['status']) + '</strong></p>'
         + '<div class="feature-links">'
@@ -445,7 +457,7 @@ def home(path, data, content, lang):
     body += '<p>' + link(rel(path, 'docs/MODULE_REGISTRY.md'), t['register']) + ' · ' + link(rel(path, 'MODULE_REGISTRY.json'), 'JSON') + '</p>'
     body += p(t['window']) + '<p><time datetime="' + data['agent_window']['stop_local'] + '">19 October 2026, 00:00 Europe/Zurich</time> · <code>' + data['agent_window']['stop_utc'] + '</code></p></section>'
     md = '# ' + t['headline'] + '\n\n' + t['lead'] + '\n\n'
-    md += '**' + i1_end['date'] + '** · [' + i1_end['brief'] + '](' + canonical(i1_end_links[0][0]) + ')\n\n'
+    md += '**' + i1_growth['date'] + '** · [' + i1_growth['brief'] + '](' + canonical(i1_growth_links[0][0]) + ')\n\n'
     md += '[' + visual['launch'] + '](' + canonical(PHOTONICS_NOTEBOOK) + ')\n\n'
     md += '[' + ('Wiki: X6 verständlich erklärt' if lang == 'de' else 'Wiki: X6 explained simply') + '](' + canonical('wiki/' + lang + '/index.html') + ')\n\n'
     md += '## Causal Stability Lab\n\n' + stability['text'] + '\n\n' + stability['scope'] + '\n\n[' + stability['launch'] + '](' + canonical('app/causal-stability/index.html') + ') · [' + stability['docs'] + '](' + REPO + '/blob/main/docs/research/cspp/causal-stability-lab/README.md)\n\n'
@@ -461,6 +473,9 @@ def home(path, data, content, lang):
            + '[' + gauge['report'] + '](' + BASE + gauge_report + ') · '
            + '[' + gauge['archive'] + '](' + BASE + gauge_archive + ')\n')
     md += ('\n## ' + dust['label'] + ' · ' + dust['title'] + '\n\n' + dust['text'] + '\n\n'
+           + '### ' + i1_growth['title'] + '\n\n' + i1_growth['date'] + '\n\n'
+           + i1_growth['text'] + '\n\n**' + i1_growth['status'] + '**\n\n'
+           + ''.join('- [' + label + '](' + BASE + target + ')\n' for target, label in i1_growth_links) + '\n'
            + '### ' + i1_end['title'] + '\n\n' + i1_end['date'] + '\n\n'
            + i1_end['text'] + '\n\n**' + i1_end['status'] + '**\n\n'
            + ''.join('- [' + label + '](' + BASE + target + ')\n' for target, label in i1_end_links) + '\n'

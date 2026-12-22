@@ -51,19 +51,74 @@ async function main() {
       const update = page.locator('.hub-update');
       assert.equal(await update.locator('time').getAttribute('datetime'), latest);
       assert.equal(await update.locator('time').innerText(), lang ? '22. Dezember 2026' : '22 December 2026');
+      const i1Growth = page.locator('article.dust-case[aria-labelledby="dust-i1-growth-title"]');
+      const growthBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/';
+      const growthView = growthBase + 'X6_SCALE_I1_Wachstumsregel.html';
+      assert.equal(await page.locator('article.dust-case').first().getAttribute('aria-labelledby'), 'dust-i1-growth-title');
+      assert.equal(await i1Growth.locator('time').getAttribute('datetime'), latest);
+      assert.equal(await i1Growth.locator('time').innerText(), await update.locator('time').innerText());
+      assert.match(await update.locator('a').innerText(), /I1\.6/);
+      assert.match(await i1Growth.innerText(), /16.*19/s);
+      assert.match(await i1Growth.innerText(), /P3 HOLD/);
+      assert.equal(await update.locator('a').evaluate(a => a.href), growthBase + 'index.html');
+      assert.equal(await i1Growth.locator('a').first().evaluate(a => a.href), growthBase + 'index.html');
+      assert.equal(await i1Growth.locator('a').last().evaluate(a => a.href), growthView);
+      await update.locator('a').click();
+      assert.equal(page.url(), growthBase + 'index.html');
+      assert.ok(await page.locator('time[datetime="' + latest + '"]').count() > 0);
+      for (const [name, expectedDigest] of [
+        ['X6_SCALE_I1_Wachstumsregel.html', 'a796e382c3fb81ec89867c084cca702c568fdbd5ce8b7b39c5f6da45b5be31cb'],
+        ['X6_SCALE_I1_Wachstumsregel.pdf', '03a94015ebc271cda4635a4f977eb97063fa6dc40bafd360193b6952cc423ddc'],
+        ['X6_SCALE_I1_Wachstumsregel_Pruefpaket.zip', '2af4db4e13b803afdebc135a882878afbf5e298b9163f2e2e97f52f65a8b5fba']
+      ]) {
+        const url = await page.locator('a[href$="' + name + '"]').first().evaluate(a => a.href);
+        assert.equal(url, growthBase + name);
+        const response = await page.request.get(url);
+        assert.equal(response.status(), 200);
+        assert.equal(require('node:crypto').createHash('sha256').update(await response.body()).digest('hex'),
+                     expectedDigest, name);
+      }
+      await page.goto(base + lang);
+      await i1Growth.locator('a').last().click();
+      assert.equal(page.url(), growthView);
+
+      const growthReadout = () => Promise.all(['branch', 'parents', 'x4', 'y4'].map(id => page.locator('#' + id).innerText()));
+      const growthInitial = ['N26', 'Eltern von 25 · 11, 13, 23 und 24', '0,04095346750856', '0,00653591080211'];
+      assert.deepEqual(await growthReadout(), growthInitial);
+      assert.equal(await page.locator('#x1').innerText(), '0,04095346727937');
+      assert.equal(await page.locator('#flow svg circle').count(), 10);
+      await page.locator('#minus').click();
+      assert.deepEqual(await growthReadout(), ['N25', 'Eltern von 24 · nur 23', '0,04893073269771', '0,00667096890645']);
+      assert.equal(await page.locator('#flow svg circle').count(), 9);
+      await page.locator('#mB').click();
+      await page.locator('#d').press('End');
+      assert.equal(await page.locator('#dval').innerText(), '2050,00');
+      assert.equal(await page.locator('#dInc').isDisabled(), true);
+      assert.equal(await page.locator('#x4').innerText(), '0,06301961469767');
+      await page.locator('#mU').click();
+      assert.equal(await page.locator('#dval').innerText(), '1941,000000');
+      await page.locator('#plus').click();
+      await page.locator('#aInc').click();
+      await page.locator('#wDec').click();
+      assert.equal(await page.locator('#x4').innerText(), '0,04095346733683');
+      assert.equal(await page.locator('#y4').innerText(), '0,00653591079682');
+      await page.locator('#reset').click();
+      assert.equal(await page.locator('#mL').getAttribute('aria-pressed'), 'true');
+      assert.deepEqual(await growthReadout(), growthInitial);
+      checks.push((lang || 'en') + ' I1.6 early weights, both final parent sets, all three modes and three download digests');
+      await page.goto(base + lang);
       const i1End = page.locator('article.dust-case[aria-labelledby="dust-i1-end-title"]');
       const endBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/';
       const endView = endBase + 'X6_SCALE_I1_Endverknuepfung.html';
-      assert.equal(await page.locator('article.dust-case').first().getAttribute('aria-labelledby'), 'dust-i1-end-title');
+      assert.equal(await page.locator('article.dust-case').nth(1).getAttribute('aria-labelledby'), 'dust-i1-end-title');
       assert.equal(await i1End.locator('time').getAttribute('datetime'), latest);
       assert.equal(await i1End.locator('time').innerText(), await update.locator('time').innerText());
       assert.match(await i1End.innerText(), /N26/);
       assert.match(await i1End.innerText(), /13/);
       assert.match(await i1End.innerText(), /P3 HOLD/);
-      assert.equal(await update.locator('a').evaluate(a => a.href), endBase + 'index.html');
       assert.equal(await i1End.locator('a').first().evaluate(a => a.href), endBase + 'index.html');
       assert.equal(await i1End.locator('a').last().evaluate(a => a.href), endView);
-      await update.locator('a').click();
+      await i1End.locator('a').first().click();
       assert.equal(page.url(), endBase + 'index.html');
       assert.ok(await page.locator('time[datetime="' + latest + '"]').count() > 0);
       for (const [name, expectedDigest] of [
@@ -676,7 +731,7 @@ async function main() {
     checks.push('The NQK dossier retains missing-evidence limits and offers no invented execution command');
     const wiki=JSON.parse(fs.readFileSync(path.join(root,'docs/wiki/content.json')));
     const wikiUrls=wiki.articles.flatMap(a=>['de','en'].map(lang=>`wiki/${lang}/${a.id}.html`));
-    for (const url of ['', 'de/', 'app/causal-stability/', 'research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/colab/index.html', 'modules/', 'modules/lorentz-n6-residuals.html', 'wiki/', 'research/rax_cqg/dust_collapse/native_c_rang_y4gleichy5_v0_1/CST_DUST_Vollstaendiger_C_Rang.html', 'research/rax_cqg/dust_collapse/x6_scale_i1_vorbereich_v1_0/index.html', 'research/rax_cqg/dust_collapse/x6_scale_i1_vorbereich_v1_0/X6_SCALE_I1_Vorbereich.html', 'research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/index.html', 'research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/X6_SCALE_I1_Endverknuepfung.html', ...wikiUrls]) {
+    for (const url of ['', 'de/', 'app/causal-stability/', 'research/rax_cqg/dust_collapse/p3_uhr_21_v0_1/colab/index.html', 'modules/', 'modules/lorentz-n6-residuals.html', 'wiki/', 'research/rax_cqg/dust_collapse/native_c_rang_y4gleichy5_v0_1/CST_DUST_Vollstaendiger_C_Rang.html', 'research/rax_cqg/dust_collapse/x6_scale_i1_vorbereich_v1_0/index.html', 'research/rax_cqg/dust_collapse/x6_scale_i1_vorbereich_v1_0/X6_SCALE_I1_Vorbereich.html', 'research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/index.html', 'research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/X6_SCALE_I1_Endverknuepfung.html', 'research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/index.html', 'research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/X6_SCALE_I1_Wachstumsregel.html', ...wikiUrls]) {
       await page.setViewportSize({width:360,height:800});
       await page.goto(base+url);
       const overflow = await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,elements:Array.from(document.querySelectorAll('main *')).filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(e=>({tag:e.tagName,cls:e.className,text:e.textContent.slice(0,90)}))}));
