@@ -3,7 +3,7 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
-**22 December 2026** · [X6-SCALE I1.6 · An early choice determines weights and final links](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/)
+**22 December 2026** · [X6-SCALE I1.8 · When must event 13 connect to both endpoints?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_endentscheidung_v1_0/)
 
 [Open photonics lab notebook (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,28 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 ## CST-DUST · Dust ball · How does classical, dynamical spacetime with matter emerge from discrete events?
 
 A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
+
+### I1.8 · What do the two signals at event 15 tell us?
+
+22 December 2026
+
+If the interior times and weights from I1.6 stay fixed, two signals available before event 16 tell us whether both endpoints need a direct link from 13. Both require it in N26 and neither does in N25. Of 221,694 pairs of predecessor sets, exactly one pair remains possible for each starting order.
+
+**P3 HOLD · If the interior fields can readjust, the same early data can lead to different links.**
+
+- [Study and verification package (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_endentscheidung_v1_0/index.html)
+- [Try the decision rule (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_endentscheidung_v1_0/X6_SCALE_I1_Endentscheidung.html)
+
+### I1.7 · How well do the weight predictions transfer without recalibration?
+
+22 December 2026
+
+Two endpoints share one clock and split the original final weight equally. Both predictions meet their tolerances in 160 of 242 admissible grid cases with changed links. In N26, adding the link from 13 alone can shift the target at 16 by more than twice the tolerance.
+
+**P3 HOLD · The comparison assumes the tested boundary conditions. Counts describe the grid and do not estimate probabilities.**
+
+- [Study and verification package (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_transfer_v1_0/index.html)
+- [Compare predictions (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_transfer_v1_0/X6_SCALE_I1_Transfer.html)
 
 ### What does the choice at event 2 determine?
 

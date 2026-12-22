@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**22. Dezember 2026** · [X6-SCALE I1.6 · Eine frühe Wahl bestimmt Gewichte und Endverknüpfung](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/)
+**22. Dezember 2026** · [X6-SCALE I1.8 · Wann muss Ereignis 13 mit beiden Ausgängen verbunden sein?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_endentscheidung_v1_0/)
 
 [Photonik-Laborbuch öffnen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,28 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 ## CST-DUST · Staubball · Wie lässt sich der Radius eines Staubballs aus Kausaldaten bestimmen?
 
 Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
+
+### I1.8 · Was verraten die zwei Signale bei Ereignis 15?
+
+22. Dezember 2026
+
+Bleiben die inneren Zeiten und Gewichte aus I1.6 erhalten, lässt sich schon vor Ereignis 16 entscheiden, ob beide Ausgänge eine direkte Verbindung von 13 brauchen. In N26 ist die Verbindung für beide Ausgänge nötig, in N25 für keinen. Unter 221 694 Paaren von Vorgängermengen bleibt je Stamm genau ein Paar möglich.
+
+**P3 HOLD · Wenn sich die inneren Felder neu einstellen dürfen, können dieselben frühen Daten zu verschiedenen Verknüpfungen führen.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_endentscheidung_v1_0/index.html)
+- [Entscheidung ausprobieren →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_endentscheidung_v1_0/X6_SCALE_I1_Endentscheidung.html)
+
+### I1.7 · Wie gut lassen sich die Gewichte ohne Neukalibrierung vorhersagen?
+
+22. Dezember 2026
+
+Zwei Ausgänge teilen sich das bisherige Endgewicht und haben dieselbe Uhr. Unter 242 zulässigen Rasterfällen mit veränderter Verknüpfung treffen die Vorhersagen in 160 Fällen beide Gewichte. In N26 kann allein die Verbindung von 13 den Zielwert bei 16 um mehr als die doppelte Toleranz verschieben.
+
+**P3 HOLD · Der Vergleich gilt für die untersuchten Randbedingungen. Die Fallzahlen sind keine Wahrscheinlichkeiten.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_transfer_v1_0/index.html)
+- [Gewichtsprognosen vergleichen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_transfer_v1_0/X6_SCALE_I1_Transfer.html)
 
 ### Was legt die Wahl bei Ereignis 2 fest?
 

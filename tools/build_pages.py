@@ -33,6 +33,12 @@ ROOT_FILES = {
 # These two applications construct some data URLs dynamically. Keep the complete
 # app/ tree above and these external payloads; do not depend on JS string parsing.
 RUNTIME_FILES = {
+    # X6-SCALE I1.8, conditional prediction of the additional final link.
+    'research/rax_cqg/dust_collapse/x6_scale_i1_endentscheidung_v1_0/README.md',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_endentscheidung_v1_0/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_endentscheidung_v1_0/pruefung/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_endentscheidung_v1_0/pruefung/Lauf.txt',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_endentscheidung_v1_0/X6_SCALE_I1_Endentscheidung_Pruefpaket.zip',
     # X6-SCALE I1.7, transfer of the growth rule without recalibration.
     'research/rax_cqg/dust_collapse/x6_scale_i1_transfer_v1_0/README.md',
     'research/rax_cqg/dust_collapse/x6_scale_i1_transfer_v1_0/SHA256SUMS',

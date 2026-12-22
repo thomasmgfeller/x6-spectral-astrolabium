@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102f43">
+<title>X6-SCALE I1.8 · Die Verbindung von 13 zum zweiten Ausgang</title>
+<style>
+:root{--ink:#102f43;--teal:#006a5d;--muted:#46606f;--line:#c9d9dc;--soft:#f1f6f5;--mint:#dff3ed;--blue:#31599a;--rust:#963613;--peach:#ffebda}
+*{box-sizing:border-box}
+body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(100%,1000px);margin:0 auto;padding:15px clamp(10px,3vw,26px) 36px}
+h1,h2,h3,p,figure{margin:0}
+h1{font:normal clamp(2rem,4.6vw,3rem)/1.08 Georgia,serif;letter-spacing:-.03em;margin:18px 0 10px}
+h2{font-size:clamp(1.24rem,2.5vw,1.55rem);line-height:1.2;letter-spacing:-.018em}
+h3{font-size:1rem;margin-top:13px}
+p{margin-top:6px}small,.note,footer{color:var(--muted);font-size:.9rem}
+header,.brand,.head,.line,.row,.switch,.pair,.key,.points,.inputs{display:flex;align-items:center;gap:7px}
+header,.brand,.head,.row,.line,.key,.inputs{flex-wrap:wrap}
+header,.head,.row,.line,.inputs{justify-content:space-between}
+header{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.brand,.tag{font-weight:760;font-size:.79rem;letter-spacing:.07em;color:var(--teal)}
+.hold{background:var(--peach);color:var(--rust);letter-spacing:.025em;border-radius:6px;padding:3px 7px}
+.intro{color:var(--muted);max-width:87ch}
+button,select,summary{cursor:pointer;touch-action:manipulation}
+button,select{font:inherit;font-weight:650;background:white;color:var(--ink);border:1px solid #a8bfc2;border-radius:8px;min-height:44px;min-width:44px;line-height:1.25;padding:8px 12px}
+button:hover,select:hover{background:#e2f2ef}
+button[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c45d25;outline-offset:3px}
+#reset{font-size:.9rem}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;margin:17px 0;padding:clamp(13px,2.3vw,23px);min-width:0}
+.inputs{gap:12px 20px;align-items:flex-end;margin:18px 0 8px}
+.picker{display:grid;gap:5px;min-width:0}
+.picker>span,.picker>label{font-weight:690;font-size:.85rem;color:var(--muted)}
+#pointPicker{flex:1 1 230px;max-width:320px}
+select{min-width:0;flex:1;padding-right:2px}
+.points button{font-size:1.2rem;padding:3px}
+.conditions{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 13px}
+.conditions button{font-size:.95rem}
+#context,#params{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.9rem;color:var(--muted)}
+#params b,#context b{color:var(--ink);font-weight:720}
+.verdict{border-radius:10px;padding:13px 16px;background:var(--mint);color:var(--teal);margin:12px 0;box-shadow:inset 4px 0 0 var(--teal)}
+.verdict.open{background:var(--peach);color:var(--rust);box-shadow:inset 4px 0 0 var(--rust)}
+.verdict p{color:var(--ink)}
+.row{align-items:flex-start;gap:9px}
+.choiceLabel{color:var(--muted);font-weight:670;font-size:.86rem;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:.62fr 1.46fr .85fr 1.12fr 1.12fr 1.36fr;align-items:center;gap:7px;padding:9px 2px;border-bottom:1px solid #d6e3e3;font-size:.94rem}
+.col{color:var(--muted);font-size:.81rem;line-height:1.3;font-weight:670}
+.grid em{font-style:normal;color:var(--muted)}
+.grid span>small{display:none}
+.grid .badge{justify-self:start;font-size:.83rem;font-weight:730;border-radius:5px;background:#edf2f3;color:var(--muted);padding:4px 8px}
+.grid .badge.yes{color:var(--teal);background:var(--mint)}
+.grid .badge.miss,.grid .miss{color:var(--rust)}
+.grid .badge.miss{background:var(--peach)}
+.grid .miss{font-weight:720}
+.topnote{margin:12px 0 4px}
+#guide{margin-top:12px}
+#jump{margin-top:10px;border-color:var(--blue);color:var(--blue)}
+#jump[hidden]{display:none}
+#context{padding:8px 0 2px}
+#contrast{margin-top:9px;font-weight:740}
+.plot{position:relative;margin:21px 15px 6px 55px;height:140px}
+.rail,.bar,.pin,.name,.shade,.marker,.missing,.val{position:absolute}
+.rail{height:1px;background:var(--line);left:0;right:0}
+.bar{height:7px;background:currentColor;border-radius:9px}
+.bar.a,.name.a,.val.a{color:var(--teal)}.bar.b,.name.b,.val.b{color:var(--blue)}
+.bar::before,.bar::after,.pin{position:absolute;box-sizing:border-box;content:"";height:13px;width:13px;border:2px solid currentColor;border-radius:50%;background:white;top:50%;transform:translate(-50%,-50%)}
+.bar::before{left:0}.bar::after{left:100%}
+.pin{left:50%;height:15px;width:15px;background:currentColor;border:2px solid white;box-shadow:0 0 0 1px currentColor}
+.name{left:-47px;font-weight:780;line-height:18px}
+.val{font-size:.85rem;white-space:nowrap;line-height:1.2;transform:translateX(-50%);padding:1px 4px;border-radius:4px;background:white;font-weight:660}
+.shade{top:19px;bottom:4px;background:var(--mint);border-inline:1px solid #6cb7a8}
+.shade.gap{background:repeating-linear-gradient(135deg,#fff0e4 0 4px,#ffd6b9 4px 7px);border-color:var(--rust)}
+.marker{height:calc(100% - 23px);top:19px;border-left:2px dashed var(--ink)}
+.marker b{position:absolute;transform:translateX(-50%);background:var(--ink);color:white;top:-20px;border-radius:5px;padding:1px 6px;font-weight:710;font-size:.81rem}
+.missing{top:88px;font-size:.91rem;left:0;right:0;text-align:center;color:var(--muted)}
+.key{font-size:.84rem;color:var(--muted);gap:5px 17px}
+.key span{display:flex;align-items:center;gap:6px}
+.key i{display:block;width:11px;height:11px;border:2px solid var(--ink);border-radius:50%}
+.key .dot{background:var(--ink)}.key .dash{height:16px;border:0;border-left:2px dashed var(--ink);width:1px}
+.key .zone{border:0;background:var(--mint);border-radius:0;width:16px;height:14px}
+.key .zone.gap{background:#ffdabf}
+[hidden]{display:none!important}
+#readout{margin-top:12px;padding:11px 14px;background:#f2f6f8;border-radius:9px}
+#readout b{display:block;margin-bottom:4px}
+details{margin:14px 0 0;padding:10px 0;border-top:1px solid var(--line)}
+summary{color:var(--teal);font-weight:720;padding:6px 0}
+footer{margin-top:12px}code{overflow-wrap:anywhere;font-size:.84rem}
+@media(max-width:760px){
+ .grid{grid-template-columns:1fr 2fr auto;gap:6px 8px;padding:12px 0}
+ .grid .badge{justify-self:end;grid-row:1;grid-column:3}
+ .grid .k{grid-row:2;grid-column:1 / span 2}
+ .grid span>small{display:inline;font-size:.79rem}
+ .grid span.miss>small{color:inherit}
+ .grid .when{grid-row:2;grid-column:3;justify-self:end}
+ .grid .error{grid-column:span 3}
+ .col{display:none}
+ .conditions{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+ .inputs{gap:12px}
+ #pointPicker{max-width:none;flex-basis:100%}
+ .switch,.pair{gap:4px}
+ button{padding:7px 10px}
+ .conditions button{font-size:.88rem;padding:7px 4px}
+ .pair{width:100%}.pair button{flex:1;padding:6px;font-size:.92rem}
+ .brand{font-size:.7rem}
+ .hold{padding:3px 5px}
+ #reset{padding:6px 8px;font-size:.83rem}
+ .grid{font-size:.9rem}
+ .verdict{padding:12px}
+}
+@media print{body{background:white}main{padding:0}.panel,details{break-inside:avoid}#reset,.points button,#jump{display:none}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">X6-SCALE · I1.8 <span class="hold">P3 HOLD</span></div><button id="reset">Zurücksetzen</button></header>
+<h1>Wird 13 mit dem zweiten Ausgang verbunden?</h1>
+<p class="intro">Was lässt sich schon vor der Geburt von 16 entscheiden? Probiere aus, welche Möglichkeiten bei denselben frühen Daten bleiben. Vergleiche den Fall einer freien Endverknüpfung mit einer vorgegebenen Regel.</p>
+<noscript>Für den interaktiven Vergleich ist JavaScript erforderlich. Alle Daten sind in dieser Datei enthalten.</noscript>
+<div class="inputs">
+ <div class="picker"><span id="slabel">Schalter bei 2</span><div class="switch" role="group" aria-labelledby="slabel"><button id="n25">−1 · N25</button><button id="n26">+1 · N26</button></div></div>
+ <div class="picker"><span id="mlabel">Modus</span><div class="switch" role="group" aria-labelledby="mlabel"><button id="L">L</button><button id="B">B</button><button id="U">U</button></div></div>
+ <div class="picker" id="pointPicker"><label for="point">Präparation</label><div class="points"><button id="prev" aria-label="Vorige Eingabe">←</button><select id="point"></select><button id="next" aria-label="Nächste Eingabe">→</button></div></div>
+</div>
+<div id="params"></div>
+<section class="panel" aria-labelledby="frueh">
+<div class="tag">VOR DER GEBURT VON 16</div>
+<h2 id="frueh">Was lässt sich am Ort 15 schon ablesen?</h2>
+<p id="lesen" style="font-weight:700;color:var(--teal)" aria-live="polite"></p>
+<p id="vorhersage"></p>
+<details><summary>Warum vier Nachkommastellen?</summary>
+<p>15 erhält zwei Beträge aus der alten I1.6-Regel. Aus den alten Koeffizienten folgt für R = 19 C₁₉ − C₁₆ vor der Rundung eine obere Grenze von 0,204884 für −1 und eine untere von 0,206985 für +1. Vier Nachkommastellen je Betrag verändern R um höchstens 0,001. Die Grenze 0,2059 trennt die beiden Fälle weiterhin.</p>
+<p>Bei drei Nachkommastellen können beide Schalterstellungen als (0,040 und 0,013) ankommen. Die Rundung dient nur zur frühen Entscheidung. Für das Setzen der Gewichte bleiben die ungerundeten Werte massgeblich.</p></details>
+</section>
+<section class="panel" aria-labelledby="testLabel">
+<div class="choiceLabel" id="testLabel">Was wird verlangt?</div>
+<div class="conditions" role="group" aria-labelledby="testLabel">
+<button id="station">Stationarität</button><button id="weights">Beide Gewichte</button><button id="fields">Alle Felder</button><button id="rule">Paarregel</button>
+</div>
+<div class="verdict" id="verdict" aria-live="polite" aria-atomic="true"><h2 id="result"></h2><p id="reason"></p></div>
+<p id="guide"></p>
+<p id="context"></p>
+<div class="note topnote">Die Tabelle zeigt die Eltern des zweiten Ausgangs und die Abweichungen vom I1.6-Wert in Einheiten von 10⁻⁹. Der erste Ausgang behält seine Eltern.</div>
+<div class="grid col"><span>Fall</span><span>Eltern</span><span>13 dabei?</span><span>Δ bei 16</span><span>Δ bei 19</span><span>Auswahl</span></div>
+<div id="rows"></div>
+<p class="note" id="hint"></p>
+<button id="jump" hidden></button>
+</section>
+<section class="panel" aria-labelledby="compareTitle">
+<div class="head"><h2 id="compareTitle">Was zeigt Gewicht 16?</h2><div class="pair" role="group" aria-label="Vergleich zweier Enden"><button id="pair12">D1 und D2</button><button id="pair24">D2 und D4</button></div></div>
+<p class="note">Hier zählen nur die stationär zulässigen Lösungen, unabhängig von der Auswahl oben. Null ist die Prognose aus I1.6. Die Abweichungen sind in 10⁻⁹ angegeben.</p>
+<p id="contrast"></p>
+<figure aria-label="Erlaubte Schätzungen für Gewicht 16">
+<div id="plot" class="plot" role="img"></div>
+<figcaption class="key">
+<span><i class="dash"></i>Prognose</span><span><i class="dot"></i>Stationäres Ziel</span><span><i></i>Offene Grenze</span><span id="zoneLabel"><i class="zone" id="zone"></i><span id="zoneText"></span></span>
+</figcaption>
+</figure>
+<p id="readout"></p>
+</section>
+<section class="panel" aria-labelledby="logicTitle">
+<div class="tag">I1.8 · EINORDNUNG</div>
+<h2 id="logicTitle">Was weiss die Regel vor 16?</h2>
+<p>Die strikte Vergangenheit von 16 besteht aus 0, 1, 2 und 15. Der Schalter bei 2 ist bekannt. Ereignis 13 ist kein Vorgänger von 16. Die stationäre Nachrechnung eines fertigen Zweigs ist keine frühe Beobachtung.</p>
+<h3>Freie Endverknüpfung</h3>
+<p>In N26 tragen D1 und D2 dieselben frühen Vorgaben. Bei beiden stimmen die Gewichte bei 16 und 19 innerhalb der Toleranzen, doch nur D1 enthält 13 als direkten Elternteil des zweiten Ausgangs. Daran ändert auch die Kenntnis aller frühen Eingaben nichts.</p>
+<h3>Feste innere Felder</h3>
+<p>Der zusätzliche Nachweis in I1.8 umfasst 221 694 Paare von Vorgängermengen. Für die hälftige Teilung bleibt je Stamm nur ein Paar möglich, wenn alle inneren Zeiten und Gewichte wie in I1.6 erhalten bleiben. Die Endzeiten dürfen dabei verschieden sein und die Randdaten bei 8, 9 und 10 dürfen sich ändern. Die Tabelle oben zeigt den engeren Vergleich D1 bis D4 aus I1.7.</p>
+<h3>Bindung beider Ausgänge an dieselbe Paarregel</h3>
+<p>Bei −1 genügt eine Hauptmeldung. Bei +1 verlangt das Paar der Hauptmeldungen zusätzlich eine reine Meldung zu jeder Gruppengrösse 2 und 3. Die Dreiermeldung kommt von 13. Die Nummer dient nur zur Bezeichnung dieses Ortes. Die Regel verwendet die Struktur. Diese Vorschrift erzeugt genau die Elternmengen, die bei unveränderten inneren Feldern erforderlich sind.</p>
+<details>
+<summary>Modellgrenzen, Daten und Lesebeispiel</summary>
+<p>Der erste Ausgang T und der zweite Ausgang T′ sind unvergleichbar. Jeder erhält das Gewicht 2⁻²¹. Beide haben dieselbe Uhr. N25 und N26 bezeichnen den Stamm vor der Teilung. Diese Randannahmen und die extern vorgegebenen Verknüpfungen stammen aus der Zusatzprobe D in I1.7. Die Ansicht betrachtet D1 bis D4. Der Buchstabe U bezeichnet hier ausschliesslich den Modus.</p>
+<p>Jeder Modus umfasst die Referenz und 27 Kombinationen aus Untergrenze, Mitte und Obergrenze von D, a und W. Die Abweichung ist der stationäre Zielwert minus die unveränderte Prognose aus I1.6. Eine Trefferprüfung verlangt Beträge unter 2,2 für 16 und unter 0,053 für 19 in Einheiten von 10⁻⁹. Ein Strich bedeutet, dass der Zielwert fehlt. Die Anzeige rundet, die Nachweise verwenden rationale Grenzen.</p>
+<p>Bei N26 im Modus L an der Referenz liefern D2 und D4 zwei getrennte Bereiche für das Gewicht bei 16. In N25, Modus U, Rasterpunkt 23, sind D2 und D4 ebenfalls zulässig. Hier scheitert der alte Prognosewert bei D4 für beide Gewichte. Der Versuch liefert keine Evidenz für Signale aus der Zukunft. Die physikalische Herkunft der Paarregel bleibt offen.</p>
+<p>Die Offline-Ansicht enthält die 672 Datensätze zu D1 bis D4 aus <code>ref/Transfer.json</code> im Prüfpaket zu I1.8. Die Einordnung des unveränderten Feldsatzes folgt aus <code>ref/unveraendert.py</code>, die Paarregel aus <code>ref/ref/abschluss.py</code>. Die Bedienelemente verändern die Auswahl. Es findet keine Neukalibrierung statt.</p>
+<p>SHA-256 von <code>ref/Transfer.json</code><br><code>e99c54958403e1dcb6c56237daecc801545634837633c27642400ecc1d680765</code></p>
+</details>
+</section>
+<footer>X6-SCALE · I1.8 · Interner mathematischer Modelltest · 168 Eingaben · Offline-Ansicht</footer>
+</main>
+<script type="application/json" id="daten">{"25L0":{"D":"1941","a":"0","W":"2049","x":"0.0489307326977063","y":"0.0066709689064543","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L1":{"D":"1938.81","a":"-0.0000000015","W":"2048.99","x":"0.0508808032165390","y":"0.0067191231699884","betrage":["0.0509","0.0134"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L2":{"D":"1938.81","a":"-0.0000000015","W":"2049","x":"0.0508808337888007","y":"0.0067191239291847","betrage":["0.0509","0.0134"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L3":{"D":"1938.81","a":"-0.0000000015","W":"2049.01","x":"0.0508808643610653","y":"0.0067191246883811","betrage":["0.0509","0.0134"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L4":{"D":"1938.81","a":"0","W":"2048.99","x":"0.0508808226735587","y":"0.0067191234995153","betrage":["0.0509","0.0134"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L5":{"D":"1938.81","a":"0","W":"2049","x":"0.0508808532458212","y":"0.0067191242587117","betrage":["0.0509","0.0134"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L6":{"D":"1938.81","a":"0","W":"2049.01","x":"0.0508808838180868","y":"0.0067191250179081","betrage":["0.0509","0.0134"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L7":{"D":"1938.81","a":"0.0000000015","W":"2048.99","x":"0.0508808421305783","y":"0.0067191238290423","betrage":["0.0509","0.0134"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L8":{"D":"1938.81","a":"0.0000000015","W":"2049","x":"0.0508808727028418","y":"0.0067191245882387","betrage":["0.0509","0.0134"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L9":{"D":"1938.81","a":"0.0000000015","W":"2049.01","x":"0.0508809032751083","y":"0.0067191253474351","betrage":["0.0509","0.0134"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L10":{"D":"1943.44","a":"-0.0000000015","W":"2048.99","x":"0.0467579462410059","y":"0.0066173152945881","betrage":["0.0468","0.0132"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L11":{"D":"1943.44","a":"-0.0000000015","W":"2049","x":"0.0467579766127147","y":"0.0066173160487999","betrage":["0.0468","0.0132"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L12":{"D":"1943.44","a":"-0.0000000015","W":"2049.01","x":"0.0467580069844264","y":"0.0066173168030118","betrage":["0.0468","0.0132"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L13":{"D":"1943.44","a":"0","W":"2048.99","x":"0.0467579656973287","y":"0.0066173156241024","betrage":["0.0468","0.0132"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L14":{"D":"1943.44","a":"0","W":"2049","x":"0.0467579960690384","y":"0.0066173163783143","betrage":["0.0468","0.0132"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L15":{"D":"1943.44","a":"0","W":"2049.01","x":"0.0467580264407511","y":"0.0066173171325263","betrage":["0.0468","0.0132"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L16":{"D":"1943.44","a":"0.0000000015","W":"2048.99","x":"0.0467579851536514","y":"0.0066173159536168","betrage":["0.0468","0.0132"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L17":{"D":"1943.44","a":"0.0000000015","W":"2049","x":"0.0467580155253621","y":"0.0066173167078287","betrage":["0.0468","0.0132"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L18":{"D":"1943.44","a":"0.0000000015","W":"2049.01","x":"0.0467580458970757","y":"0.0066173174620407","betrage":["0.0468","0.0132"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L19":{"D":"1948.07","a":"-0.0000000015","W":"2048.99","x":"0.0426350908607717","y":"0.0065155074588380","betrage":["0.0426","0.0130"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L20":{"D":"1948.07","a":"-0.0000000015","W":"2049","x":"0.0426351210319350","y":"0.0065155082080655","betrage":["0.0426","0.0130"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L21":{"D":"1948.07","a":"-0.0000000015","W":"2049.01","x":"0.0426351512031013","y":"0.0065155089572932","betrage":["0.0426","0.0130"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L22":{"D":"1948.07","a":"0","W":"2048.99","x":"0.0426351103163976","y":"0.0065155077883397","betrage":["0.0426","0.0130"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L23":{"D":"1948.07","a":"0","W":"2049","x":"0.0426351404875619","y":"0.0065155085375673","betrage":["0.0426","0.0130"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L24":{"D":"1948.07","a":"0","W":"2049.01","x":"0.0426351706587291","y":"0.0065155092867950","betrage":["0.0426","0.0130"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L25":{"D":"1948.07","a":"0.0000000015","W":"2048.99","x":"0.0426351297720235","y":"0.0065155081178415","betrage":["0.0426","0.0130"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L26":{"D":"1948.07","a":"0.0000000015","W":"2049","x":"0.0426351599431888","y":"0.0065155088670691","betrage":["0.0426","0.0130"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25L27":{"D":"1948.07","a":"0.0000000015","W":"2049.01","x":"0.0426351901143569","y":"0.0065155096162968","betrage":["0.0426","0.0130"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B0":{"D":"1941","a":"0","W":"2049","x":"0.0459373531364884","y":"0.0065967127274387","betrage":["0.0459","0.0132"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B1":{"D":"1901","a":"-0.0000000015","W":"2048.99","x":"0.0396685850468990","y":"0.0064371675841434","betrage":["0.0397","0.0129"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B2":{"D":"1901","a":"-0.0000000015","W":"2049","x":"0.0396686144963247","y":"0.0064371683154444","betrage":["0.0397","0.0129"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B3":{"D":"1901","a":"-0.0000000015","W":"2049.01","x":"0.0396686439457532","y":"0.0064371690467455","betrage":["0.0397","0.0129"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B4":{"D":"1901","a":"0","W":"2048.99","x":"0.0396686045030762","y":"0.0064371679136518","betrage":["0.0397","0.0129"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B5":{"D":"1901","a":"0","W":"2049","x":"0.0396686339525028","y":"0.0064371686449528","betrage":["0.0397","0.0129"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B6":{"D":"1901","a":"0","W":"2049.01","x":"0.0396686634019323","y":"0.0064371693762539","betrage":["0.0397","0.0129"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B7":{"D":"1901","a":"0.0000000015","W":"2048.99","x":"0.0396686239592533","y":"0.0064371682431601","betrage":["0.0397","0.0129"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B8":{"D":"1901","a":"0.0000000015","W":"2049","x":"0.0396686534086809","y":"0.0064371689744612","betrage":["0.0397","0.0129"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B9":{"D":"1901","a":"0.0000000015","W":"2049.01","x":"0.0396686828581113","y":"0.0064371697057623","betrage":["0.0397","0.0129"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B10":{"D":"1975.5","a":"-0.0000000015","W":"2048.99","x":"0.0513440749594329","y":"0.0067343184484778","betrage":["0.0513","0.0135"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B11":{"D":"1975.5","a":"-0.0000000015","W":"2049","x":"0.0513441042596513","y":"0.0067343191760812","betrage":["0.0513","0.0135"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B12":{"D":"1975.5","a":"-0.0000000015","W":"2049.01","x":"0.0513441335598725","y":"0.0067343199036847","betrage":["0.0513","0.0135"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B13":{"D":"1975.5","a":"0","W":"2048.99","x":"0.0513440944149162","y":"0.0067343187779738","betrage":["0.0513","0.0135"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B14":{"D":"1975.5","a":"0","W":"2049","x":"0.0513441237151355","y":"0.0067343195055772","betrage":["0.0513","0.0135"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B15":{"D":"1975.5","a":"0","W":"2049.01","x":"0.0513441530153577","y":"0.0067343202331808","betrage":["0.0513","0.0135"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B16":{"D":"1975.5","a":"0.0000000015","W":"2048.99","x":"0.0513441138703994","y":"0.0067343191074698","betrage":["0.0513","0.0135"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B17":{"D":"1975.5","a":"0.0000000015","W":"2049","x":"0.0513441431706197","y":"0.0067343198350733","betrage":["0.0513","0.0135"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B18":{"D":"1975.5","a":"0.0000000015","W":"2049.01","x":"0.0513441724708428","y":"0.0067343205626768","betrage":["0.0513","0.0135"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B19":{"D":"2050","a":"-0.0000000015","W":"2048.99","x":"0.0630195660918685","y":"0.0070314693430203","betrage":["0.0630","0.0141"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B20":{"D":"2050","a":"-0.0000000015","W":"2049","x":"0.0630195952428775","y":"0.0070314700669261","betrage":["0.0630","0.0141"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B21":{"D":"2050","a":"-0.0000000015","W":"2049.01","x":"0.0630196243938893","y":"0.0070314707908320","betrage":["0.0630","0.0141"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B22":{"D":"2050","a":"0","W":"2048.99","x":"0.0630195855466579","y":"0.0070314696725040","betrage":["0.0630","0.0141"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B23":{"D":"2050","a":"0","W":"2049","x":"0.0630196146976678","y":"0.0070314703964098","betrage":["0.0630","0.0141"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B24":{"D":"2050","a":"0","W":"2049.01","x":"0.0630196438486806","y":"0.0070314711203157","betrage":["0.0630","0.0141"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B25":{"D":"2050","a":"0.0000000015","W":"2048.99","x":"0.0630196050014473","y":"0.0070314700019877","betrage":["0.0630","0.0141"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B26":{"D":"2050","a":"0.0000000015","W":"2049","x":"0.0630196341524582","y":"0.0070314707258935","betrage":["0.0630","0.0141"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25B27":{"D":"2050","a":"0.0000000015","W":"2049.01","x":"0.0630196633034719","y":"0.0070314714497994","betrage":["0.0630","0.0141"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25U0":{"D":"1941","a":"0","W":"2049","x":"0.0489307326977063","y":"0.0066709689064543","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25U1":{"D":"1940.9995","a":"-0.0000000015","W":"2048.99","x":"0.0489311269226478","y":"0.0066709788035731","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25U2":{"D":"1940.9995","a":"-0.0000000015","W":"2049","x":"0.0489311574000679","y":"0.0066709795604122","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25U3":{"D":"1940.9995","a":"-0.0000000015","W":"2049.01","x":"0.0489311878774909","y":"0.0066709803172515","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25U4":{"D":"1940.9995","a":"0","W":"2048.99","x":"0.0489311463793379","y":"0.0066709791330941","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25U5":{"D":"1940.9995","a":"0","W":"2049","x":"0.0489311768567589","y":"0.0066709798899332","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25U6":{"D":"1940.9995","a":"0","W":"2049.01","x":"0.0489312073341829","y":"0.0066709806467725","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25U7":{"D":"1940.9995","a":"0.0000000015","W":"2048.99","x":"0.0489311658360280","y":"0.0066709794626151","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25U8":{"D":"1940.9995","a":"0.0000000015","W":"2049","x":"0.0489311963134500","y":"0.0066709802194543","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25U9":{"D":"1940.9995","a":"0.0000000015","W":"2049.01","x":"0.0489312267908749","y":"0.0066709809762936","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25U10":{"D":"1941.00075","a":"-0.0000000015","W":"2048.99","x":"0.0489300165250723","y":"0.0066709513448771","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25U11":{"D":"1941.00075","a":"-0.0000000015","W":"2049","x":"0.0489300470024391","y":"0.0066709521017149","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25U12":{"D":"1941.00075","a":"-0.0000000015","W":"2049.01","x":"0.0489300774798088","y":"0.0066709528585528","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25U13":{"D":"1941.00075","a":"0","W":"2048.99","x":"0.0489300359817621","y":"0.0066709516743981","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25U14":{"D":"1941.00075","a":"0","W":"2049","x":"0.0489300664591299","y":"0.0066709524312360","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25U15":{"D":"1941.00075","a":"0","W":"2049.01","x":"0.0489300969365006","y":"0.0066709531880739","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25U16":{"D":"1941.00075","a":"0.0000000015","W":"2048.99","x":"0.0489300554384520","y":"0.0066709520039191","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25U17":{"D":"1941.00075","a":"0.0000000015","W":"2049","x":"0.0489300859158207","y":"0.0066709527607570","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25U18":{"D":"1941.00075","a":"0.0000000015","W":"2049.01","x":"0.0489301163931923","y":"0.0066709535175949","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25U19":{"D":"1941.002","a":"-0.0000000015","W":"2048.99","x":"0.0489289061275049","y":"0.0066709238861814","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,["-7.05927112","-0.09150140"]]},"25U20":{"D":"1941.002","a":"-0.0000000015","W":"2049","x":"0.0489289366048184","y":"0.0066709246430178","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,["-7.05927193","-0.09150141"]]},"25U21":{"D":"1941.002","a":"-0.0000000015","W":"2049.01","x":"0.0489289670821349","y":"0.0066709253998544","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,["-7.05927273","-0.09150143"]]},"25U22":{"D":"1941.002","a":"0","W":"2048.99","x":"0.0489289255841945","y":"0.0066709242157024","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,["-7.05927075","-0.09150139"]]},"25U23":{"D":"1941.002","a":"0","W":"2049","x":"0.0489289560615089","y":"0.0066709249725389","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,["-7.05927156","-0.09150141"]]},"25U24":{"D":"1941.002","a":"0","W":"2049.01","x":"0.0489289865388263","y":"0.0066709257293755","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"25U25":{"D":"1941.002","a":"0.0000000015","W":"2048.99","x":"0.0489289450408841","y":"0.0066709245452234","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,["-7.05927038","-0.09150139"]]},"25U26":{"D":"1941.002","a":"0.0000000015","W":"2049","x":"0.0489289755181995","y":"0.0066709253020599","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,["-7.05927119","-0.09150140"]]},"25U27":{"D":"1941.002","a":"0.0000000015","W":"2049.01","x":"0.0489290059955178","y":"0.0066709260588965","betrage":["0.0489","0.0133"],"werte":[["0.00000000","0.00000000"],["0.00000000","0.00000000"],null,null]},"26L0":{"D":"1941","a":"0","W":"2049","x":"0.0409534675085620","y":"0.0065359108021056","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304523","-0.01852652"],["-0.52132533","-0.00691357"],["3.70710189","0.04095576"]]},"26L1":{"D":"1938.81","a":"-0.0000000015","W":"2048.99","x":"0.0429271382240086","y":"0.0065844646169704","betrage":["0.0429","0.0132"],"werte":[["0.00000000","0.00000000"],["-0.82449405","-0.01854665"],["-0.51941127","-0.00687918"],["3.68886672","0.04063363"]]},"26L2":{"D":"1938.81","a":"-0.0000000015","W":"2049","x":"0.0429271686984879","y":"0.0065844653714507","betrage":["0.0429","0.0132"],"werte":[["0.00000000","0.00000000"],["-0.82449380","-0.01854664"],["-0.51941133","-0.00687918"],["3.68886751","0.04063364"]]},"26L3":{"D":"1938.81","a":"-0.0000000015","W":"2049.01","x":"0.0429271991729703","y":"0.0065844661259311","betrage":["0.0429","0.0132"],"werte":[["0.00000000","0.00000000"],["-0.82449354","-0.01854664"],["-0.51941139","-0.00687919"],["3.68886829","0.04063365"]]},"26L4":{"D":"1938.81","a":"0","W":"2048.99","x":"0.0429271580297830","y":"0.0065844649524064","betrage":["0.0429","0.0132"],"werte":[["0.00000000","0.00000000"],["-0.82449406","-0.01854665"],["-0.51941124","-0.00687918"],["3.68886649","0.04063363"]]},"26L5":{"D":"1938.81","a":"0","W":"2049","x":"0.0429271885042633","y":"0.0065844657068867","betrage":["0.0429","0.0132"],"werte":[["0.00000000","0.00000000"],["-0.82449381","-0.01854664"],["-0.51941130","-0.00687918"],["3.68886728","0.04063364"]]},"26L6":{"D":"1938.81","a":"0","W":"2049.01","x":"0.0429272189787466","y":"0.0065844664613672","betrage":["0.0429","0.0132"],"werte":[["0.00000000","0.00000000"],["-0.82449356","-0.01854664"],["-0.51941136","-0.00687918"],["3.68886807","0.04063365"]]},"26L7":{"D":"1938.81","a":"0.0000000015","W":"2048.99","x":"0.0429271778355573","y":"0.0065844652878423","betrage":["0.0429","0.0132"],"werte":[["0.00000000","0.00000000"],["-0.82449407","-0.01854665"],["-0.51941122","-0.00687918"],["3.68886627","0.04063362"]]},"26L8":{"D":"1938.81","a":"0.0000000015","W":"2049","x":"0.0429272083100386","y":"0.0065844660423227","betrage":["0.0429","0.0132"],"werte":[["0.00000000","0.00000000"],["-0.82449382","-0.01854664"],["-0.51941128","-0.00687918"],["3.68886705","0.04063363"]]},"26L9":{"D":"1938.81","a":"0.0000000015","W":"2049.01","x":"0.0429272387845229","y":"0.0065844667968032","betrage":["0.0429","0.0132"],"werte":[["0.00000000","0.00000000"],["-0.82449357","-0.01854664"],["-0.51941134","-0.00687918"],["3.68886784","0.04063365"]]},"26L10":{"D":"1943.44","a":"-0.0000000015","W":"2048.99","x":"0.0387543862564370","y":"0.0064818120259131","betrage":["0.0387","0.0130"],"werte":[["0.00000000","0.00000000"],["-0.82141331","-0.01850364"],["-0.52346176","-0.00695197"],["3.72747123","0.04131598"]]},"26L11":{"D":"1943.44","a":"-0.0000000015","W":"2049","x":"0.0387544165260026","y":"0.0064818127753159","betrage":["0.0387","0.0130"],"werte":[["0.00000000","0.00000000"],["-0.82141305","-0.01850364"],["-0.52346182","-0.00695197"],["3.72747203","0.04131599"]]},"26L12":{"D":"1943.44","a":"-0.0000000015","W":"2049.01","x":"0.0387544467955712","y":"0.0064818135247188","betrage":["0.0387","0.0130"],"werte":[["0.00000000","0.00000000"],["-0.82141279","-0.01850364"],["-0.52346188","-0.00695197"],["3.72747282","0.04131600"]]},"26L13":{"D":"1943.44","a":"0","W":"2048.99","x":"0.0387544060622493","y":"0.0064818123613488","betrage":["0.0387","0.0130"],"werte":[["0.00000000","0.00000000"],["-0.82141332","-0.01850364"],["-0.52346173","-0.00695197"],["3.72747100","0.04131598"]]},"26L14":{"D":"1943.44","a":"0","W":"2049","x":"0.0387544363318158","y":"0.0064818131107517","betrage":["0.0387","0.0130"],"werte":[["0.00000000","0.00000000"],["-0.82141306","-0.01850364"],["-0.52346179","-0.00695197"],["3.72747180","0.04131599"]]},"26L15":{"D":"1943.44","a":"0","W":"2049.01","x":"0.0387544666013853","y":"0.0064818138601546","betrage":["0.0387","0.0130"],"werte":[["0.00000000","0.00000000"],["-0.82141281","-0.01850364"],["-0.52346186","-0.00695197"],["3.72747259","0.04131600"]]},"26L16":{"D":"1943.44","a":"0.0000000015","W":"2048.99","x":"0.0387544258680615","y":"0.0064818126967846","betrage":["0.0387","0.0130"],"werte":[["0.00000000","0.00000000"],["-0.82141333","-0.01850364"],["-0.52346171","-0.00695197"],["3.72747077","0.04131597"]]},"26L17":{"D":"1943.44","a":"0.0000000015","W":"2049","x":"0.0387544561376290","y":"0.0064818134461875","betrage":["0.0387","0.0130"],"werte":[["0.00000000","0.00000000"],["-0.82141307","-0.01850364"],["-0.52346177","-0.00695197"],["3.72747157","0.04131598"]]},"26L18":{"D":"1943.44","a":"0.0000000015","W":"2049.01","x":"0.0387544864071995","y":"0.0064818141955905","betrage":["0.0387","0.0130"],"werte":[["0.00000000","0.00000000"],["-0.82141282","-0.01850364"],["-0.52346183","-0.00695197"],["3.72747237","0.04131600"]]},"26L19":{"D":"1948.07","a":"-0.0000000015","W":"2048.99","x":"0.0345816359393022","y":"0.0063791594757527","betrage":["0.0346","0.0128"],"werte":[["0.00000000","0.00000000"],["-0.81826341","-0.01845892"],["-0.52752722","-0.00702513"],null]},"26L20":{"D":"1948.07","a":"-0.0000000015","W":"2049","x":"0.0345816660039618","y":"0.0063791602200782","betrage":["0.0346","0.0128"],"werte":[["0.00000000","0.00000000"],["-0.81826314","-0.01845892"],["-0.52752728","-0.00702513"],null]},"26L21":{"D":"1948.07","a":"-0.0000000015","W":"2049.01","x":"0.0345816960686243","y":"0.0063791609644038","betrage":["0.0346","0.0128"],"werte":[["0.00000000","0.00000000"],["-0.81826288","-0.01845892"],["-0.52752734","-0.00702513"],null]},"26L22":{"D":"1948.07","a":"0","W":"2048.99","x":"0.0345816557451523","y":"0.0063791598111882","betrage":["0.0346","0.0128"],"werte":[["0.00000000","0.00000000"],["-0.81826342","-0.01845892"],["-0.52752719","-0.00702513"],null]},"26L23":{"D":"1948.07","a":"0","W":"2049","x":"0.0345816858098128","y":"0.0063791605555138","betrage":["0.0346","0.0128"],"werte":[["0.00000000","0.00000000"],["-0.81826316","-0.01845892"],["-0.52752725","-0.00702513"],null]},"26L24":{"D":"1948.07","a":"0","W":"2049.01","x":"0.0345817158744763","y":"0.0063791612998395","betrage":["0.0346","0.0128"],"werte":[["0.00000000","0.00000000"],["-0.81826290","-0.01845892"],["-0.52752732","-0.00702513"],null]},"26L25":{"D":"1948.07","a":"0.0000000015","W":"2048.99","x":"0.0345816755510024","y":"0.0063791601466238","betrage":["0.0346","0.0128"],"werte":[["0.00000000","0.00000000"],["-0.81826343","-0.01845892"],["-0.52752717","-0.00702513"],null]},"26L26":{"D":"1948.07","a":"0.0000000015","W":"2049","x":"0.0345817056156638","y":"0.0063791608909494","betrage":["0.0346","0.0128"],"werte":[["0.00000000","0.00000000"],["-0.81826317","-0.01845892"],["-0.52752723","-0.00702513"],null]},"26L27":{"D":"1948.07","a":"0.0000000015","W":"2049.01","x":"0.0345817356803283","y":"0.0063791616352751","betrage":["0.0346","0.0128"],"werte":[["0.00000000","0.00000000"],["-0.81826291","-0.01845892"],["-0.52752729","-0.00702513"],null]},"26B0":{"D":"1941","a":"0","W":"2049","x":"0.0379312823315559","y":"0.0064611670191890","betrage":["0.0379","0.0129"],"werte":[["0.00000000","0.00000000"],["-0.80181219","-0.01801996"],["-0.53174498","-0.00715569"],["3.82157802","0.04363241"]]},"26B1":{"D":"1901","a":"-0.0000000015","W":"2048.99","x":"0.0316903577444107","y":"0.0063020932707227","betrage":["0.0317","0.0126"],"werte":[["0.00000000","0.00000000"],["-0.80301686","-0.01803109"],["-0.52971997","-0.00712095"],["3.80266770","0.04331741"]]},"26B2":{"D":"1901","a":"-0.0000000015","W":"2049","x":"0.0316903870841348","y":"0.0063020939970967","betrage":["0.0317","0.0126"],"werte":[["0.00000000","0.00000000"],["-0.80301660","-0.01803109"],["-0.52972003","-0.00712095"],["3.80266851","0.04331742"]]},"26B3":{"D":"1901","a":"-0.0000000015","W":"2049.01","x":"0.0316904164238619","y":"0.0063020947234707","betrage":["0.0317","0.0126"],"werte":[["0.00000000","0.00000000"],["-0.80301633","-0.01803108"],["-0.52972010","-0.00712095"],["3.80266932","0.04331743"]]},"26B4":{"D":"1901","a":"0","W":"2048.99","x":"0.0316903775496732","y":"0.0063020936061455","betrage":["0.0317","0.0126"],"werte":[["0.00000000","0.00000000"],["-0.80301688","-0.01803109"],["-0.52971995","-0.00712095"],["3.80266747","0.04331741"]]},"26B5":{"D":"1901","a":"0","W":"2049","x":"0.0316904068893983","y":"0.0063020943325194","betrage":["0.0317","0.0126"],"werte":[["0.00000000","0.00000000"],["-0.80301661","-0.01803109"],["-0.52972001","-0.00712095"],["3.80266828","0.04331742"]]},"26B6":{"D":"1901","a":"0","W":"2049.01","x":"0.0316904362291263","y":"0.0063020950588935","betrage":["0.0317","0.0126"],"werte":[["0.00000000","0.00000000"],["-0.80301635","-0.01803108"],["-0.52972007","-0.00712095"],["3.80266909","0.04331743"]]},"26B7":{"D":"1901","a":"0.0000000015","W":"2048.99","x":"0.0316903973549357","y":"0.0063020939415682","betrage":["0.0317","0.0126"],"werte":[["0.00000000","0.00000000"],["-0.80301689","-0.01803109"],["-0.52971992","-0.00712095"],["3.80266724","0.04331740"]]},"26B8":{"D":"1901","a":"0.0000000015","W":"2049","x":"0.0316904266946618","y":"0.0063020946679422","betrage":["0.0317","0.0126"],"werte":[["0.00000000","0.00000000"],["-0.80301663","-0.01803109"],["-0.52971998","-0.00712095"],["3.80266805","0.04331741"]]},"26B9":{"D":"1901","a":"0.0000000015","W":"2049.01","x":"0.0316904560343908","y":"0.0063020953943163","betrage":["0.0317","0.0126"],"werte":[["0.00000000","0.00000000"],["-0.80301636","-0.01803108"],["-0.52972005","-0.00712095"],["3.80266886","0.04331743"]]},"26B10":{"D":"1975.5","a":"-0.0000000015","W":"2048.99","x":"0.0433139887003604","y":"0.0065983661606322","betrage":["0.0433","0.0132"],"werte":[["0.00000000","0.00000000"],["-0.80076116","-0.01801005"],["-0.53349420","-0.00718572"],["3.83792393","0.04390499"]]},"26B11":{"D":"1975.5","a":"-0.0000000015","W":"2049","x":"0.0433140178868968","y":"0.0065983668832211","betrage":["0.0433","0.0132"],"werte":[["0.00000000","0.00000000"],["-0.80076089","-0.01801005"],["-0.53349426","-0.00718572"],["3.83792475","0.04390500"]]},"26B12":{"D":"1975.5","a":"-0.0000000015","W":"2049.01","x":"0.0433140470734361","y":"0.0065983676058102","betrage":["0.0433","0.0132"],"werte":[["0.00000000","0.00000000"],["-0.80076062","-0.01801005"],["-0.53349432","-0.00718572"],["3.83792557","0.04390502"]]},"26B13":{"D":"1975.5","a":"0","W":"2048.99","x":"0.0433140085056944","y":"0.0065983664960555","betrage":["0.0433","0.0132"],"werte":[["0.00000000","0.00000000"],["-0.80076117","-0.01801005"],["-0.53349417","-0.00718572"],["3.83792370","0.04390499"]]},"26B14":{"D":"1975.5","a":"0","W":"2049","x":"0.0433140376922318","y":"0.0065983672186445","betrage":["0.0433","0.0132"],"werte":[["0.00000000","0.00000000"],["-0.80076090","-0.01801005"],["-0.53349423","-0.00718572"],["3.83792452","0.04390500"]]},"26B15":{"D":"1975.5","a":"0","W":"2049.01","x":"0.0433140668787721","y":"0.0065983679412336","betrage":["0.0433","0.0132"],"werte":[["0.00000000","0.00000000"],["-0.80076063","-0.01801005"],["-0.53349430","-0.00718572"],["3.83792534","0.04390501"]]},"26B16":{"D":"1975.5","a":"0.0000000015","W":"2048.99","x":"0.0433140283110285","y":"0.0065983668314788","betrage":["0.0433","0.0132"],"werte":[["0.00000000","0.00000000"],["-0.80076119","-0.01801005"],["-0.53349415","-0.00718572"],["3.83792347","0.04390498"]]},"26B17":{"D":"1975.5","a":"0.0000000015","W":"2049","x":"0.0433140574975668","y":"0.0065983675540678","betrage":["0.0433","0.0132"],"werte":[["0.00000000","0.00000000"],["-0.80076092","-0.01801005"],["-0.53349421","-0.00718572"],["3.83792429","0.04390499"]]},"26B18":{"D":"1975.5","a":"0.0000000015","W":"2049.01","x":"0.0433140866841080","y":"0.0065983682766569","betrage":["0.0433","0.0132"],"werte":[["0.00000000","0.00000000"],["-0.80076065","-0.01801005"],["-0.53349427","-0.00718572"],["3.83792511","0.04390501"]]},"26B19":{"D":"2050","a":"-0.0000000015","W":"2048.99","x":"0.0549376209166161","y":"0.0068946390816500","betrage":["0.0549","0.0138"],"werte":[["0.00000000","0.00000000"],["-0.79845155","-0.01798769"],["-0.53728012","-0.00725078"],["3.87333935","0.04449650"]]},"26B20":{"D":"2050","a":"-0.0000000015","W":"2049","x":"0.0549376499499627","y":"0.0068946398004540","betrage":["0.0549","0.0138"],"werte":[["0.00000000","0.00000000"],["-0.79845128","-0.01798769"],["-0.53728018","-0.00725078"],["3.87334017","0.04449652"]]},"26B21":{"D":"2050","a":"-0.0000000015","W":"2049.01","x":"0.0549376789833122","y":"0.0068946405192580","betrage":["0.0549","0.0138"],"werte":[["0.00000000","0.00000000"],["-0.79845101","-0.01798769"],["-0.53728024","-0.00725078"],["3.87334100","0.04449653"]]},"26B22":{"D":"2050","a":"0","W":"2048.99","x":"0.0549376407220216","y":"0.0068946394170739","betrage":["0.0549","0.0138"],"werte":[["0.00000000","0.00000000"],["-0.79845157","-0.01798769"],["-0.53728009","-0.00725078"],["3.87333911","0.04449650"]]},"26B23":{"D":"2050","a":"0","W":"2049","x":"0.0549376697553692","y":"0.0068946401358779","betrage":["0.0549","0.0138"],"werte":[["0.00000000","0.00000000"],["-0.79845129","-0.01798769"],["-0.53728015","-0.00725078"],["3.87333994","0.04449651"]]},"26B24":{"D":"2050","a":"0","W":"2049.01","x":"0.0549376987887197","y":"0.0068946408546819","betrage":["0.0549","0.0138"],"werte":[["0.00000000","0.00000000"],["-0.79845102","-0.01798769"],["-0.53728022","-0.00725078"],["3.87334077","0.04449653"]]},"26B25":{"D":"2050","a":"0.0000000015","W":"2048.99","x":"0.0549376605274271","y":"0.0068946397524978","betrage":["0.0549","0.0138"],"werte":[["0.00000000","0.00000000"],["-0.79845158","-0.01798769"],["-0.53728007","-0.00725078"],["3.87333888","0.04449650"]]},"26B26":{"D":"2050","a":"0.0000000015","W":"2049","x":"0.0549376895607757","y":"0.0068946404713018","betrage":["0.0549","0.0138"],"werte":[["0.00000000","0.00000000"],["-0.79845131","-0.01798769"],["-0.53728013","-0.00725078"],["3.87333971","0.04449651"]]},"26B27":{"D":"2050","a":"0.0000000015","W":"2049.01","x":"0.0549377185941271","y":"0.0068946411901059","betrage":["0.0549","0.0138"],"werte":[["0.00000000","0.00000000"],["-0.79845104","-0.01798769"],["-0.53728019","-0.00725078"],["3.87334053","0.04449652"]]},"26U0":{"D":"1941","a":"0","W":"2049","x":"0.0409534675085620","y":"0.0065359108021056","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304523","-0.01852652"],["-0.52132533","-0.00691357"],["3.70710189","0.04095576"]]},"26U1":{"D":"1940.9995","a":"-0.0000000015","W":"2048.99","x":"0.0409538668289524","y":"0.0065359207885534","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304579","-0.01852652"],["-0.52132486","-0.00691356"],["3.70709726","0.04095568"]]},"26U2":{"D":"1940.9995","a":"-0.0000000015","W":"2049","x":"0.0409538972065279","y":"0.0065359215406326","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304553","-0.01852652"],null,["3.70709805","0.04095569"]]},"26U3":{"D":"1940.9995","a":"-0.0000000015","W":"2049.01","x":"0.0409539275841064","y":"0.0065359222927118","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304528","-0.01852652"],null,["3.70709884","0.04095571"]]},"26U4":{"D":"1940.9995","a":"0","W":"2048.99","x":"0.0409538866347447","y":"0.0065359211239893","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304580","-0.01852652"],null,["3.70709703","0.04095568"]]},"26U5":{"D":"1940.9995","a":"0","W":"2049","x":"0.0409539170123211","y":"0.0065359218760685","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304555","-0.01852652"],null,["3.70709782","0.04095569"]]},"26U6":{"D":"1940.9995","a":"0","W":"2049.01","x":"0.0409539473899006","y":"0.0065359226281478","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304529","-0.01852652"],null,["3.70709861","0.04095570"]]},"26U7":{"D":"1940.9995","a":"0.0000000015","W":"2048.99","x":"0.0409539064405370","y":"0.0065359214594251","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304581","-0.01852652"],null,["3.70709680","0.04095567"]]},"26U8":{"D":"1940.9995","a":"0.0000000015","W":"2049","x":"0.0409539368181144","y":"0.0065359222115044","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304556","-0.01852652"],null,["3.70709759","0.04095569"]]},"26U9":{"D":"1940.9995","a":"0.0000000015","W":"2049.01","x":"0.0409539671956949","y":"0.0065359229635837","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304530","-0.01852652"],null,["3.70709839","0.04095570"]]},"26U10":{"D":"1941.00075","a":"-0.0000000015","W":"2048.99","x":"0.0409527430696114","y":"0.0065358931036476","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304500","-0.01852651"],["-0.52132593","-0.00691358"],["3.70710742","0.04095586"]]},"26U11":{"D":"1941.00075","a":"-0.0000000015","W":"2049","x":"0.0409527734471325","y":"0.0065358938557255","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304474","-0.01852651"],["-0.52132599","-0.00691358"],["3.70710821","0.04095587"]]},"26U12":{"D":"1941.00075","a":"-0.0000000015","W":"2049.01","x":"0.0409528038246565","y":"0.0065358946078034","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304449","-0.01852651"],["-0.52132606","-0.00691358"],["3.70710901","0.04095589"]]},"26U13":{"D":"1941.00075","a":"0","W":"2048.99","x":"0.0409527628754037","y":"0.0065358934390835","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304501","-0.01852651"],["-0.52132591","-0.00691358"],["3.70710719","0.04095586"]]},"26U14":{"D":"1941.00075","a":"0","W":"2049","x":"0.0409527932529257","y":"0.0065358941911614","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304475","-0.01852651"],["-0.52132597","-0.00691358"],["3.70710799","0.04095587"]]},"26U15":{"D":"1941.00075","a":"0","W":"2049.01","x":"0.0409528236304507","y":"0.0065358949432393","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304450","-0.01852651"],["-0.52132603","-0.00691358"],["3.70710878","0.04095588"]]},"26U16":{"D":"1941.00075","a":"0.0000000015","W":"2048.99","x":"0.0409527826811959","y":"0.0065358937745194","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304502","-0.01852651"],["-0.52132588","-0.00691358"],["3.70710697","0.04095585"]]},"26U17":{"D":"1941.00075","a":"0.0000000015","W":"2049","x":"0.0409528130587189","y":"0.0065358945265973","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304477","-0.01852651"],["-0.52132594","-0.00691358"],["3.70710776","0.04095587"]]},"26U18":{"D":"1941.00075","a":"0.0000000015","W":"2049.01","x":"0.0409528434362449","y":"0.0065358952786752","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304451","-0.01852651"],["-0.52132601","-0.00691358"],["3.70710855","0.04095588"]]},"26U19":{"D":"1941.002","a":"-0.0000000015","W":"2048.99","x":"0.0409516193102789","y":"0.0065358654187421","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304420","-0.01852650"],["-0.52132700","-0.00691360"],["3.70711759","0.04095604"]]},"26U20":{"D":"1941.002","a":"-0.0000000015","W":"2049","x":"0.0409516496877455","y":"0.0065358661708186","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304395","-0.01852650"],["-0.52132706","-0.00691360"],["3.70711838","0.04095605"]]},"26U21":{"D":"1941.002","a":"-0.0000000015","W":"2049.01","x":"0.0409516800652151","y":"0.0065358669228951","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304369","-0.01852650"],["-0.52132712","-0.00691360"],["3.70711917","0.04095607"]]},"26U22":{"D":"1941.002","a":"0","W":"2048.99","x":"0.0409516391160710","y":"0.0065358657541780","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304421","-0.01852650"],["-0.52132698","-0.00691360"],["3.70711736","0.04095604"]]},"26U23":{"D":"1941.002","a":"0","W":"2049","x":"0.0409516694935386","y":"0.0065358665062545","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304396","-0.01852650"],["-0.52132704","-0.00691360"],["3.70711815","0.04095605"]]},"26U24":{"D":"1941.002","a":"0","W":"2049.01","x":"0.0409516998710092","y":"0.0065358672583310","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304370","-0.01852650"],["-0.52132710","-0.00691360"],["3.70711894","0.04095606"]]},"26U25":{"D":"1941.002","a":"0.0000000015","W":"2048.99","x":"0.0409516589218632","y":"0.0065358660896138","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304423","-0.01852650"],["-0.52132695","-0.00691360"],["3.70711713","0.04095603"]]},"26U26":{"D":"1941.002","a":"0.0000000015","W":"2049","x":"0.0409516892993318","y":"0.0065358668416904","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304397","-0.01852650"],["-0.52132701","-0.00691360"],["3.70711792","0.04095605"]]},"26U27":{"D":"1941.002","a":"0.0000000015","W":"2049.01","x":"0.0409517196768033","y":"0.0065358675937669","betrage":["0.0409","0.0131"],"werte":[["0.00000000","0.00000000"],["-0.82304372","-0.01852650"],["-0.52132707","-0.00691360"],["3.70711872","0.04095606"]]}}</script>
+<script>
+'use strict';
+const get=id=>document.getElementById(id);
+const data=JSON.parse(get('daten').textContent);
+const tests=['station','weights','fields','rule'];
+const fmt=(x,k=5)=>x.toFixed(k).replace(/^-/,'−').replace('.',',');
+const display=s=>s.replace(/^-/,'−').replace('.',',');
+const err=x=>(+x>0?'+':'')+display(x);
+const units=' · 10⁻⁹';
+function decide(s){
+  if(s!==-1 && s!==1) throw new Error('Ungültiger Schalter');
+  const haupt=(3+s)/2;
+  return {haupt,zusatz:haupt===2?[2,3]:[],mit13:haupt===2};
+}
+let n=26,mode='L',k=0,test='weights',pair=12;
+const categories={station:'Zulässig',weights:'Treffer',fields:'Erhalten',rule:'Gewählt'};
+function active(id,on){get(id).setAttribute('aria-pressed',String(on))}
+function draw(rows){
+  const ab=pair===12?[rows[0],rows[1]]:[rows[1],rows[3]];
+  const [a,b]=ab,valid=ab.filter(r=>r.ok);
+  const l=Math.min(...valid.map(r=>r.dx))-2.6;
+  const h=Math.max(...valid.map(r=>r.dx))+2.6;
+  const p=x=>100*(x-l)/(h-l);
+  const zero=p(0);
+  const d=b.ok?Math.abs(b.dx-a.dx):null;
+  const first=b.ok?Math.max(a.dx,b.dx)-2.2:0;
+  const last=b.ok?Math.min(a.dx,b.dx)+2.2:0;
+  let html='',alt='Prognose bei 0. Einheit 10 hoch minus neun. ';
+  if(b.ok){
+    html+='<div class="shade'+(first>last?' gap':'')+'" style="left:'+p(Math.min(first,last))+'%;width:'+(100*Math.abs(first-last)/(h-l))+'%"></div>';
+  }
+  html+='<div class="marker" style="left:'+zero+'%"><b>0</b></div>';
+  ab.forEach((r,i)=>{
+    const tone=i?'b':'a',y=i?111:51;
+    html+='<div class="name '+tone+'" style="top:'+(y-9)+'px">D'+r.j+'</div>';
+    if(!r.ok){
+      html+='<div class="missing">Kein zulässiges Ziel</div>';
+      alt+='D'+r.j+' unzulässig. ';
+      return;
+    }
+    const centre=p(r.dx);
+    html+='<div class="rail" style="top:'+y+'px"></div>';
+    html+='<div class="bar '+tone+'" style="left:'+p(r.dx-2.2)+'%;width:'+(440/(h-l))+'%;top:'+(y-3.5)+'px"><i class="pin"></i></div>';
+    html+='<span class="val '+tone+'" style="top:'+(y-29)+'px;left:'+Math.max(17,Math.min(83,centre))+'%">'+fmt(r.dx)+'</span>';
+    alt+='D'+r.j+' Ziel '+fmt(r.dx,8)+', offenes Intervall von '+fmt(r.dx-2.2,8)+' bis '+fmt(r.dx+2.2,8)+'. ';
+  });
+  get('plot').innerHTML=html;get('plot').setAttribute('aria-label',alt);
+  get('zoneLabel').hidden=!b.ok;
+  get('zone').className='zone'+(d>4.4?' gap':'');
+  get('zoneText').textContent=d>4.4?'Lücke':'Überlappung';
+  get('contrast').textContent=b.ok?'Abstand der Ziele '+fmt(d)+units+' · Doppelte Toleranz 4,4'+units:'Für D4 fehlt der Vergleichswert.';
+  const result=pair===12?
+    (n===25?['Ein und dieselbe Elternmenge','D1 und D2 bezeichnen hier denselben Abschluss. Bei beiden ist nur 23 direkter Elternteil.']:
+     ['Die gleiche Prognose trifft beide Ziele','Beide Balken enthalten die Null. Auch das Gewicht bei 19 trifft beide Ziele. Die beiden Treffer entscheiden die Beteiligung von 13 nicht.']):
+    (b.ok?['Keine gemeinsame Schätzung','Zwischen den offenen Intervallen bleibt eine Lücke von '+fmt(d-4.4)+units+'. Selbst der Mittelpunkt verfehlt die Ziele um je '+fmt(d/2)+units+'. Erlaubt sind weniger als 2,2'+units+'.']:
+      ['Keine Aussage über den Abstand','Ohne zulässige Lösung für D4 lässt sich kein Gewichtsfehler für D4 bestimmen.']);
+  get('readout').innerHTML='<b>'+result[0]+'</b>'+result[1];
+}
+function render(){
+  const s=n===26?1:-1;
+  const [c16,c19]=data[n+mode+k].betrage.map(x=>Number(x.replace('.','')));
+  const score=19*c19-c16;
+  const signal=score>2059?1:-1;
+  const form=x=>(x/10000).toFixed(4).replace('.',',');
+  get('lesen').textContent='19 × '+form(c19)+' − '+form(c16)+' = '+form(score)+(signal===1?' > 0,2059  →  +1':' < 0,2059  →  −1');
+  get('vorhersage').textContent='Bei unveränderten inneren Feldern '+(signal===1?'muss 13 an beide Ausgänge anschliessen.':'hat keiner der Ausgänge 13 als direkten Elternteil.')+' Das Vorzeichen allein legt einen frei wählbaren Abschluss nicht fest.';
+  const plan=decide(signal);
+  const primary=plan.haupt===2?[23,24]:[23];
+  const requested=plan.zusatz.map(size=>size===2?11:13).concat(primary);
+  const r=data[n+mode+k];
+  const options=[requested,primary,[11,...primary],[13,...primary]];
+  const rows=r.werte.map((v,i)=>{
+    const parents=options[i],ok=v!==null;
+    const [dx,dy]=ok?v.map(Number):[null,null];
+    const same=parents.join()===requested.join();
+    const passed=ok&&Math.abs(dx)<2.2&&Math.abs(dy)<.053;
+    const chosen={station:ok,weights:passed,fields:same,rule:same}[test];
+    return {j:i+1,parents,ok,same,chosen,dx,dy,v};
+  });
+  const chosen=rows.filter(a=>a.chosen);
+  const yes=chosen.some(a=>a.parents.includes(13));
+  const no=chosen.some(a=>!a.parents.includes(13));
+  const open=yes&&no;
+  const parentLabel=requested.join(', ');
+  const defaultNo='Für diese Eingabe bleibt unter D1 bis D4 nur der Abschluss mit 23. D1 und D2 bezeichnen hier denselben Fall.';
+  const title=open?'Beides ist möglich':yes?'13 gehört dazu':'13 bleibt ausserhalb';
+  let guide,reason;
+  if(test==='rule'){
+    guide='Diese Entscheidung verwendet nur den Schalter und die Annahme, dass die I1.6-Paarregel für beide Ausgänge gilt. Dieselbe Elternmenge erscheint als D1.';
+    reason='Das Signal '+(s===1?'+1 verlangt zwei Hauptmeldungen und die reinen Meldungen der Grössen 2 und 3. Die Dreiermeldung stammt von 13.':'−1 verlangt nur eine Hauptmeldung. Diese stammt von 23. Reine Meldungen sind nicht erforderlich.');
+  }else if(test==='fields'){
+    guide='Alle I1.6-Felder einschliesslich der Endzeit bleiben erhalten. Nur das Endgewicht wird halbiert. Jede echte Änderung der Endspalte in D1 bis D4 verletzt mindestens eine vorgeschriebene Gleichung.';
+    reason='Die beiden Ausgänge brauchen hier dieselben Eltern. Das ergibt am zweiten Ausgang '+(s===1?'11, 13, 23 und 24.':'nur 23. D1 und D2 fallen zusammen.');
+  }else if(test==='weights'){
+    guide='Für jede zulässige Lösung prüfen wir die Gewichte bei 16 und 19. Die beiden Fehlerbeträge müssen unter 2,2 und 0,053 liegen, jeweils in Einheiten von 10⁻⁹. Die übrigen Felder dürfen sich anpassen.';
+    reason=open?'D1 und D2 treffen beide Toleranzen. Bei D1 ist 13 beteiligt, bei D2 fehlt 13. Derselbe frühe Eingang lässt beide Antworten zu.':defaultNo;
+  }else{
+    guide='Die Nachrechnung verlangt die vorgeschriebenen Gleichungen, zulässige Gewichte und die strikte Zeitordnung. Alle freien Felder werden nach der Wahl der Verbindungen neu bestimmt.';
+    reason=open?(n===26?'D1 und D2 erfüllen die stationären Bedingungen bei denselben frühen Vorgaben. Die Elternmengen unterscheiden sich bei 11 und 13.':'D2 und D4 sind hier beide zulässig. Nur D4 enthält die zusätzliche Verbindung von 13.'):defaultNo;
+  }
+  get('verdict').className='verdict'+(open?' open':'');
+  get('result').textContent=title;get('reason').textContent=reason;get('guide').textContent=guide;
+  get('context').innerHTML='<span>Eltern von T <b>'+parentLabel+'</b></span><span>Auswahl für T′ <b>'+chosen.map(a=>'D'+a.j).join(', ')+'</b></span>';
+  get('rows').innerHTML=rows.map(a=>{
+    const state=a.chosen?'yes':a.ok?'miss':'off';
+    const caption=a.chosen?categories[test]:!a.ok?'Unzulässig':test==='weights'?'Verfehlt':test==='fields'?'Verletzt':'Abweichend';
+    function cell(i){
+      const bad=a.ok&&Math.abs(a.v[i])>=(i ? .053 : 2.2);
+      return '<span class="error'+(bad?' miss':'')+'"><small>Δ bei '+(i?19:16)+' </small>'+(a.ok?err(a.v[i]):'–')+'</span>';
+    }
+    return '<div class="grid" data-case="'+a.j+'"><strong>D'+a.j+'</strong><span class="k"><small>Eltern </small>'+a.parents.join(', ')+'</span><span class="when"><small>13 dabei? </small>'+(a.parents.includes(13)?'Ja':'Nein')+'</span>'+cell(0)+cell(1)+'<span class="badge '+state+'">'+caption+'</span></div>';
+  }).join('');
+  get('hint').textContent=(n===25?'D1 und D2 sind identisch. ':'')+'Ein Strich steht für einen fehlenden Zielwert. Braun und fett gesetzte Abweichungen überschreiten die jeweilige Toleranz.';
+  get('params').innerHTML=['D','a','W'].map(c=>'<span>'+c+' <b>'+display(r[c])+'</b></span>').join('');
+  get('jump').hidden=rows[3].ok;
+  get('jump').textContent=n===25?'D4 in U bei Punkt 23 ansehen':'D4 in L an der Referenz ansehen';
+  for(const id of tests)active(id,test===id);
+  for(const nn of [25,26])active('n'+nn,nn===n);
+  for(const m of 'LBU')active(m,mode===m);
+  for(const p of [12,24])active('pair'+p,p===pair);
+  get('point').value=String(k);
+  get('prev').disabled=k===0;get('next').disabled=k===27;
+  draw(rows);
+}
+get('point').innerHTML=Array.from({length:28},(_,i)=>'<option value="'+i+'">'+(i?'Punkt '+i+' von 27':'Referenz')+'</option>').join('');
+for(const nn of [25,26])get('n'+nn).onclick=()=>{n=nn;render()};
+for(const m of 'LBU')get(m).onclick=()=>{mode=m;render()};
+for(const id of tests)get(id).onclick=()=>{test=id;render()};
+for(const p of [12,24])get('pair'+p).onclick=()=>{pair=p;render()};
+get('point').onchange=()=>{k=Number(get('point').value);render()};
+get('prev').onclick=()=>{k=Math.max(0,k-1);render()};
+get('next').onclick=()=>{k=Math.min(27,k+1);render()};
+get('jump').onclick=()=>{mode=n===25?'U':'L';k=n===25?23:0;pair=24;render()};
+get('reset').onclick=()=>{n=26;mode='L';k=0;test='weights';pair=12;render()};
+render();
+</script>
+</body>
+</html>
