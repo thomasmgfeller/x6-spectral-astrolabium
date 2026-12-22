@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.7 · Can the growth rule predict new branches without recalibration?
+
+**22 December 2026.** We froze the I1.6 predictions before changing the order. The three initial tests yielded no new admissible stationary solution. A separate test split the final weight equally between two endpoints sharing one clock. Among 242 admissible grid cases with changed connections, both early weights met their tolerances in 160. In N26, adding event 13 as a parent of the second endpoint can separate two admissible targets for the weight at 16 by more than 4.50 × 10⁻⁹. This exceeds twice the tolerance for a prediction using the same early data. The conclusion depends on the additional boundary assumptions. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_transfer_v1_0/) · [Compare predictions (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_transfer_v1_0/X6_SCALE_I1_Transfer.html) · [Report (DE)](research/rax_cqg/dust_collapse/x6_scale_i1_transfer_v1_0/X6_SCALE_I1_Transfer.pdf) · [Offline verification package](research/rax_cqg/dust_collapse/x6_scale_i1_transfer_v1_0/X6_SCALE_I1_Transfer_Pruefpaket.zip) · [Derivations and data](research/rax_cqg/dust_collapse/x6_scale_i1_transfer_v1_0/pruefung/)
+
 ## X6-SCALE I1.6 · How can an early choice determine both weights and final links?
 
 **22 December 2026.** The choice at event 2 and the prepared inputs set the weights at 16 and 19. Under the proposed pairing rule, the final event has one direct parent in N25 (23) and four in N26 (11, 13, 23 and 24). All 522 forward runs passed without revising earlier weights. This construction assumes assigned roles at events 4, 5 and 6 and uses coefficients derived from the full stationary model. Its physical origin remains open. **P3 HOLD.**
