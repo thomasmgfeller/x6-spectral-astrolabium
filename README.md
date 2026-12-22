@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.5 · Can an early state predict the weights if the final link is still open?
+
+**22 December 2026.** In N26, the same early preparation allows either 11 or 13 as an extra direct predecessor of event 25. Even the best common estimate for the weight at 16 misses the previous error tolerance in at least one case. Each fixed admissible order still has a unique stationary solution. The comparison does not establish backwards signalling. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/) · [Compare final links (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/X6_SCALE_I1_Endverknuepfung.html) · [Report (DE)](research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/X6_SCALE_I1_Endverknuepfung.pdf) · [Offline verification package](research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/X6_SCALE_I1_Endverknuepfung_Pruefpaket.zip) · [Difference bounds (DE)](research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/pruefung/differenzen.md)
+
 ## X6-SCALE I1.4 · What can event 2 determine in advance?
 
 **22 December 2026.** An added coupling to the energy reserve lets event 2 set W = 2049. Local balances leave the weights at 16 and 19 undetermined when two boundary fluxes are unknown. In a test with an additional source component available at event 0, the receiver can meet both error tolerances with one sign bit if the controller has seven settings. This splits the same four additional bits used in the fixed-W scheme between two recipients. How matter and clocks evolve autonomously remains open. **P3 HOLD.**
