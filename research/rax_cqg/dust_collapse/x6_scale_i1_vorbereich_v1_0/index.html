@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Was kann Ereignis 2 vorab festlegen? · X6-SCALE I1.4</title>
+<meta name="description" content="Die Einstellung bei 3, zwei nötige Flusssummen und die Vorhersage der Gewichte bei 16 und 19. Interaktiver Regler, Schnittbeweis und Offline-Prüfpaket.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_vorbereich_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1{font:500 clamp(2.2rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font-size:1.45rem;line-height:1.22;margin:0 0 .55em}
+small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.9em}
+footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #bd7439;color:#623c11}
+nav a:not(:first-child){background:#e3eff3}
+header p{max-width:66ch}
+footer{display:flex;flex-wrap:wrap;gap:.6em 1.25em}
+.hash{display:block;overflow-wrap:anywhere;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+.small{font-size:.92em;color:#415c68}
+h3{font-size:1.08em;margin-bottom:0;color:#05675e}h3+p{margin-top:.3em}
+@media(max-width:510px){body{font-size:16px}}
+header a.back{display:inline-block;color:#bfebdf;margin-bottom:1.2rem;font-size:.96rem}
+header small{display:block}
+header nav a:not(:first-child){background:transparent;color:white;border:1px solid #9fb8c9}
+h2{font:600 clamp(1.45rem,4vw,1.85rem)/1.22 Georgia,serif}
+p{margin:.6em 0 1em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+article{background:white;border-top:4px solid #06746c;border-radius:8px;padding:1.1rem}
+article+article{border-color:#416d95}
+article+article h3{color:#335c81}
+article h3{margin:0 0 .8em;font-size:1.1rem}
+dl,dd{margin:0}dd{font-weight:650;font-size:1.22rem;margin:.1em 0 .6em}dt{font-size:.92em}
+summary{cursor:pointer;font-weight:650;color:#05675e}
+:focus-visible{outline:3px solid #d87d28;outline-offset:4px}
+@media(max-width:600px){.cols{grid-template-columns:1fr}nav a{width:100%}}
+article dd{font-size:clamp(1rem,3.4vw,1.22rem);overflow-wrap:anywhere}
+summary{padding:.7em 0}
+.note{background:#fff1eb;border-color:#a54125;color:#68341e}
+</style>
+</head>
+<body>
+<header><div>
+<a class="back" href="../../../../de/index.html#cst-dust-collapse">← X6-Forschungsportal</a>
+<small>X6-SCALE · I1.4 · <time datetime="2026-12-22">22. Dezember 2026</time> · P3 HOLD</small>
+<h1>Was kann Ereignis 2 vorab festlegen?</h1>
+<p>Eine zusätzliche Regel am Schalter bei 2 kann die Einstellung <i>W</i> bei 3 festlegen. Für die Gewichte bei 16 und 19 lassen die lokalen Gleichungen viele Paare zu. Zwei Flusssummen entscheiden, welches Paar zur vollständigen Lösung passt.</p>
+<nav aria-label="Versuch und Nachweise">
+<a href="X6_SCALE_I1_Vorbereich.html">Sieben Stellstufen ausprobieren</a>
+<a href="X6_SCALE_I1_Vorbereich.pdf">Bericht · 7 Seiten</a>
+<a href="X6_SCALE_I1_Vorbereich_Pruefpaket.zip" download>Prüfpaket · ZIP</a>
+</nav>
+</div></header>
+<main>
+<section id="vergleich">
+<h2>Gleiches frühes Signal, andere Gewichte</h2>
+<p>In der <a href="../x6_scale_i1_gewichte_v1_0/index.html">Vorstudie zu den Gewichten</a> war die Präparation der Quellen festgelegt. Jetzt erhalten die Quellen bei 17 und 20 zusätzlich je <i>a</i>/2. Bei 22 wird <i>a</i> abgezogen. Die Summe der Impulse und die Differenz zwischen 20 und 17 bleiben gleich.</p>
+<p>Beide Versuche verwenden N25, Modus L, <i>d</i> = 0,001941, denselben Impuls 0,388394 über 15 und <i>W</i> = 2049. Nur der zusätzliche Quellenanteil ändert sich.</p>
+<div class="cols">
+<article><h3>Quellenanteil a = −1,5 · 10⁻⁹</h3><dl><dt>Gewicht bei 16</dt><dd>0,048930713241015</dd><dt>Gewicht bei 19</dt><dd>0,006670968576933</dd></dl></article>
+<article><h3>Quellenanteil a = +1,5 · 10⁻⁹</h3><dl><dt>Gewicht bei 16</dt><dd>0,048930752154397</dd><dt>Gewicht bei 19</dt><dd>0,006670969235975</dd></dl></article>
+</div>
+<p class="small">Stationäre Lösungen, auf 15 Nachkommastellen gerundet. Alle Grössen sind dimensionslos.</p>
+<p>Ohne Nachricht über <i>a</i> kann der Empfänger die beiden Versuche nicht unterscheiden. Selbst bei genauer Kenntnis von <i>a</i> kann ein Regler im untersuchten Bereich durch <i>W</i> allein beide Gewichte nicht exakt konstant halten.</p>
+</section>
+<section id="vorbereich">
+<h2>Welche Information fehlt vor Ort?</h2>
+<p>Die drei Ereignisse 0, 1 und 2 liegen in der gemeinsamen Vergangenheit von 3, 16 und 19. Bei 2 kann der Schalter seine Reservebilanz so auslesen, dass <i>W</i> = 2049 gilt. Eine zweite Auslese derselben Bilanz ergibt einen anderen Wert. Das Modell muss vorgeben, welche Regel gilt.</p>
+<p>Bei unbekannten Flüssen über den Rand des untersuchten Bereichs lassen sich beide Gewichte lokal verändern. Bei bekannten Zeiten bestimmen zwei negative Flusssummen das Paar. Der <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_vorbereich_v1_0/pruefung/schnitt.md">Schnittbeweis mit allen Gleichungen</a> zeigt, weshalb schon die Bilanz bei 16 scheitert, wenn man die Flüsse gleich null setzt.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Die globale Rechnung bestimmt die Gewichte ohne gespeicherte Antworten. Sie nutzt die gesamte Fortsetzung und ihre Randbedingungen. Offen bleibt, ob ein lokal fortgeschriebener Zustand die beiden Summen rechtzeitig erzeugen kann.</p>
+</section>
+<section id="regler">
+<h2>Was leisten vier zusätzliche Bits?</h2>
+<p>Für |<i>a</i>| ≤ 1,5 · 10⁻⁹ soll der absolute Fehler bei 16 unter 2,2 · 10⁻⁹ und bei 19 unter 5,3 · 10⁻¹¹ bleiben. Dazu muss <i>a</i> schon bei 0 vorliegen. Der Empfänger kennt die Präparation <i>d</i>, den Modus, den Zweig und das Grundgesetz.</p>
+<h3>Bei festem W</h3>
+<p>Der Gewichtsempfänger braucht neun unterscheidbare Meldungen in N25 und zehn in N26. Für beide Zahlen genügen vier Bits fester Länge.</p>
+<h3>Bei geregeltem W</h3>
+<p>Ein Vorzeichenbit geht zum Gewichtsempfänger. Mit drei weiteren Bits erhält der Regler bei 2 eine von sieben Stufen. Sieben sind unter diesen Bedingungen nötig und ausreichend. Der Empfänger erfährt weder die Stufe noch den geregelten Wert. Die Prognose erfüllt die Fehlergrenzen. Für die exakte stationäre Lösung bleibt die vollständige Rechnung erforderlich.</p>
+<p><a href="X6_SCALE_I1_Vorbereich.html">Den Quellenanteil ändern und die Vorhersage in L, B und U vergleichen</a></p>
+</section>
+<section id="nachrechnung">
+<h2>Die Rechnung offline wiederholen</h2>
+<p>Das <a href="X6_SCALE_I1_Vorbereich_Pruefpaket.zip" download>vollständige Prüfpaket</a> entpacken. Im Ordner <code>X6_SCALE_I1_Vorbereich</code> mit Python 3.12 ausführen.</p>
+<p><code>python3 -IBS verify.py</code></p>
+<p>Die Prüfung verwendet nur die Standardbibliothek und schliesst die Vorstudie ein. Die optionale Anzeigeprüfung mit Node.js kontrolliert 36’012 Einstellungen und 24 Vertreterpaare. Eine externe Replikation steht aus.</p>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_vorbereich_v1_0/">Studie auf GitHub</a> · <a href="SHA256SUMS">SHA-256</a> · <a href="X6_SCALE_I1_Vorbereich.tex" download>LaTeX-Quelle</a> · <a href="pruefung/Lauf.txt">Prüfprotokoll</a></p>
+<details><summary>Prüfsummen der drei Downloads</summary>
+<p>Interaktive Ansicht<br><code>e05aa70078037bc568cf1fbe0f78d48e3659daf546d82c566a9f61ddd3148ae6</code></p>
+<p>Forschungsbericht<br><code>c666d274f98e7b951931a4b00bc24f700c009a25ab7f4a78050eccd161a09cc4</code></p>
+<p>Prüfpaket<br><code>96905cc6926d9aee4b19a790cccd33ed0e1992015043b3c378e6132a1b94df2a</code></p>
+</details>
+</section>
+</main>
+<footer><a href="../../../../de/index.html#cst-dust-collapse">Zum Forschungsportal</a> · <a href="../../../../index.html#cst-dust-collapse" lang="en">English research portal</a></footer>
+</body></html>

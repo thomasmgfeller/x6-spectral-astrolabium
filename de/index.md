@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**21. Dezember 2026** · [X6-SCALE I1.3 · Gewichte bei 16 und 19](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_gewichte_v1_0/)
+**22. Dezember 2026** · [X6-SCALE I1.4 · Was kann Ereignis 2 vorab festlegen?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_vorbereich_v1_0/)
 
 [Photonik-Laborbuch öffnen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,17 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 ## CST-DUST · Staubball · Wie lässt sich der Radius eines Staubballs aus Kausaldaten bestimmen?
 
 Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
+
+### Welche Information fehlt bei 16 und 19?
+
+22. Dezember 2026
+
+Eine zusätzliche Kopplung erlaubt es, W schon bei Ereignis 2 festzulegen. Die lokalen Gleichungen lassen beide Gewichte offen, solange zwei Flusssummen unbekannt sind. Ist der zusätzliche Quellenanteil bei 0 bekannt, genügen für die geprüfte Genauigkeit sieben Stellwerte am Regler und ein Vorzeichenbit am Gewichtsempfänger.
+
+**P3 HOLD · Die physikalische Erzeugung der beiden Flüsse bleibt offen.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_vorbereich_v1_0/index.html)
+- [Sieben Stellstufen ausprobieren →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_vorbereich_v1_0/X6_SCALE_I1_Vorbereich.html)
 
 ### Was bestimmt die Gewichte bei 16 und 19?
 
