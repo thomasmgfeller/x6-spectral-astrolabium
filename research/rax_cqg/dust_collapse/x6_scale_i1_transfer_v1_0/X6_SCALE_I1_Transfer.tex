@@ -1,0 +1,244 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=22mm,bottom=22mm,left=18mm,right=18mm,headheight=15pt,footskip=27pt]{geometry}
+
+\usepackage{fontspec,amsmath,unicode-math}
+\setmainfont[BoldFont={Lato Bold}]{P052}
+\setsansfont{Lato}
+\setmathfont{Latin Modern Math}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{booktabs,calc,longtable,array,fancyhdr,titlesec,needspace,xcolor}
+\definecolor{navy}{HTML}{112E42}
+\definecolor{teal}{HTML}{006D65}
+\definecolor{sub}{HTML}{446072}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksdepth=3,pdftitle={X6-SCALE | I1.7 · Übertragbarkeit}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\bfseries\small\color{teal}X6-SCALE\hspace{1em} / \hspace{1em} CST-DUST / RAX-CQG}
+\rhead{\sffamily\small\color{sub}I1.7 · Übertragbarkeit\quad ·\quad 22. Dezember 2026}
+\lfoot{\sffamily\footnotesize\color{sub}CST-DUST\quad /\quad Interner Modelltest\quad ·\quad N25 und N26}
+\rfoot{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\footrulewidth}{.25pt}
+\titleformat{\section}{\fontsize{21}{25}\selectfont\bfseries\color{navy}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{teal}}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{navy}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{2pt}
+\setcounter{secnumdepth}{-1}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\LTpre{5pt}\setlength\LTpost{5pt}
+\setlength\tabcolsep{5pt}
+\setlength\emergencystretch{3em}
+\renewcommand\arraystretch{1.18}
+\providecommand{\tightlist}{\setlength{\itemsep}{3pt}\setlength{\parskip}{1pt}}
+\linespread{1.025}\raggedbottom\clubpenalty=9000\widowpenalty=9000
+\begin{document}\color{navy}\raggedright
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\parskip}{4pt}
+
+\definecolor{rust}{HTML}{A54125}
+\definecolor{mint}{HTML}{E1F2ED}
+\definecolor{sunset}{HTML}{FFE9DB}
+\setlength{\fboxsep}{9pt}
+\newcommand{\boxtext}[2]{\par\smallskip\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\smallskip}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\parskip}{5pt}
+\newcommand{\seite}[2]{\clearpage\section{#1}\vspace{-4pt}{\sffamily\small\bfseries\color{teal}#2}\par\smallskip}
+\newcommand{\fuss}[1]{\vfill{\footnotesize\sffamily\color{sub}#1}\par}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\alt}{\href{https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/603}{I1.6 · GitHub \#603}}
+\newcommand{\basis}{\varnothing}
+\newcommand{\gen}{\code{python3 -IBS verify.py}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\ball}[3]{\node[ev,fill=#3] (p#1) at (#2,0) {#1}}
+\newcommand{\kopf}[1]{{\sffamily\bfseries\small\color{teal}#1}\par}
+\seite{Wann trägt die Wachstumsregel weiter?}{01 \quad I1.7 \quad / \quad Übertragbarkeit ohne Neukalibrierung}
+\boxtext{mint}{\textbf{Die Regel trifft beide frühen Gewichte bei einigen neuen Endverknüpfungen.} Eine einzige zusätzliche Verbindung kann diesen Erfolg aufheben. Im untersuchten Modell mit zwei synchronen Endereignissen reicht dann selbst die bestmögliche gemeinsame Vorhersage für das Gewicht bei 16 nicht aus.}
+\subsection{Ein Unterschied bei 13 entscheidet den Vergleich}
+Wir nehmen den Stamm N26 aus \alt{}. Der bisherige Ausgang teilt sein Gewicht zu gleichen Teilen mit einem zweiten Ausgang. Dieser hat in beiden Varianten 23 und 24 als direkte Eltern. In D4 kommt 13 hinzu. Die Präparation, der Schalter bei 2 und die frühe Vorgeschichte sind gleich. Beide stationären Lösungen existieren am Prüfpunkt.
+\begin{center}
+\begin{tikzpicture}[x=1.52cm,y=.92cm,font=\sffamily\small]
+\node[anchor=west,font=\sffamily\bfseries] at (-3.48,2.93) {Welche Vorhersagen liegen innerhalb der Toleranz für $w_{16}$?};
+\draw[thin,sub] (-3.35,0)--(6.3,0);
+\foreach \v in {-3,-2,-1,0,1,2,3,4,5,6}{
+\draw[sub] (\v,.09)--(\v,-.09) node[below,font=\sffamily\footnotesize] {$\v$};}
+\draw[sub,densely dashed] (0,.15)--(0,2.45);
+\draw[line width=6pt,teal!35] (-3.023045,1.92)--(1.376955,1.92);
+\draw[line width=6pt,rust!35] (1.507102,.77)--(5.907102,.77);
+\foreach \v in {-3.023045,1.376955}{\draw[line width=1.15pt,teal] (\v,1.77)--(\v,2.07);}
+\foreach \v in {1.507102,5.907102}{\draw[line width=1.15pt,rust] (\v,.62)--(\v,.92);}
+\fill[teal] (-.823045,1.92) circle (3pt);
+\fill[rust] (3.707102,.77) circle (3pt);
+\node[anchor=west,text=teal,font=\sffamily\bfseries\small] at (-3.12,2.35) {D2 \quad Ziel $-0{,}8230$};
+\node[anchor=west,text=rust,font=\sffamily\bfseries\small] at (1.44,1.23) {D4 \quad Ziel $+3{,}7071$};
+\draw[teal,dotted] (1.376955,1.72)--(1.376955,.5);
+\draw[rust,dotted] (1.507102,.97)--(1.507102,2.18);
+\node[anchor=west,font=\sffamily\footnotesize,text=sub] at (-3.45,-.83) {Abweichung von der I1.6-Prognose in $10^{-9}$ \quad · \quad Null entspricht dem bisherigen Wert.};
+\end{tikzpicture}
+\end{center}
+Die Punkte markieren die stationären Zielwerte relativ zur Prognose. Jeder Balken reicht um $2{,}20\cdot10^{-9}$ nach beiden Seiten. Dazwischen bleibt am Prüfpunkt eine Lücke von rund $0{,}1301\cdot10^{-9}$. Die Prognose bei null liegt nur im ersten Balken.
+\subsection{Was für alle gemeinsamen Eingaben folgt}
+Wo beide Varianten zulässig sind, trennen die beiden Zielwerte mehr als $4{,}50\cdot10^{-9}$. Jede gemeinsame Schätzung liegt bei mindestens einer Variante um mehr als $2{,}25\cdot10^{-9}$ daneben. Das Gewicht bei 19 bleibt für dieses Paar jeweils innerhalb der Toleranz.
+\boxtext{sunset}{\textbf{Geltungsbereich.} Die Teilung mit gemeinsamer Uhr ist eine zusätzliche Randannahme. Die ursprünglichen Strukturtests A bis C liefern keine zulässige neue Vergleichslösung. Das Ergebnis begrenzt die Vorhersage bei fehlender Information über den Abschluss. Es belegt keine physikalische Rückwirkung aus der Zukunft.}
+\subsection{Was gegenüber I1.5 neu ist}
+In I1.5 war der ursprüngliche Abschluss selbst variabel. Hier behält er seine von I1.6 bestimmten Eltern. Bereits die Wahl am zweiten Ausgang reicht für den Ausschluss aus. Der Versuch zeigt damit, wie weit die Bindung des ersten Abschlusses an den frühen Schalter trägt.
+\fuss{Prüfpunkt im Bild \quad Modus L, $D=1941$, $a=0$, $W=2049$, $s=+1$.\quad P3 bleibt gesperrt.}
+
+\seite{Was vor der Rechnung feststand}{02 \quad Unveränderte Eingaben, Gewichte und Fehlergrenzen}
+Die Regel aus I1.6 erzeugt zwei vorgegebene Ordnungen. Bei $s=-1$ wächst ein gemeinsames Kind 23 heran, bei $s=+1$ sind es 23 und 24. Der Schalter bei 2 steuert auch die Signale für $x=w_{16}$ und $y=w_{19}$. Nach der Geburt bleiben die Gewichte fest. Die hier geprüften Änderungen der Ordnung werden von aussen vorgegeben.
+\subsection{Vorhersage vor der stationären Rechnung}
+Die sechs Sätze von Polynomen vierten Grades aus I1.6 bleiben unverändert. Für jede Kombination aus Modus und Schalter wurden die beiden Gewichte an 28 Eingaben vorab berechnet und als Brüche gespeichert. Das sind 168 Wertepaare. Die Eingaben umfassen das vollständige Raster aus Untergrenze, Mitte und Obergrenze der drei Grössen sowie den Prüfpunkt $(1941,0,2049)$.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Modus & $D$ ab & $D$ bis & Für alle drei Modi\\\midrule
+L & $1938{,}81$ & $1948{,}07$ & $|a|\le 1{,}5\cdot10^{-9}$\\
+B & $1901$ & $2050$ & $|W-2049|\le0{,}01$\\
+U & $1940{,}9995$ & $1941{,}002$ & $s\in\{-1,+1\}$\\\bottomrule
+\end{tabular}
+\end{center}
+$D$ gibt die skalierte Differenz der Quellimpulse an, $a$ den Zusatzimpuls und $W$ den Stellwert. Die Modi unterscheiden sich in den Anfangsreaktionen. Die Intervallnachweise decken auch die Zwischenwerte innerhalb jedes geschlossenen Quaders ab.
+\subsection{Drei getrennte Prüfungen}
+\textbf{Zulässigkeit.} Wir suchen eine Lösung der vorgeschriebenen Gleichungen mit $t_i<t_j$ für $i\prec j$ und $0<w_i<1$ ausser den vier Nullgewichten bei 15, 17, 20 und 22. Für die Reaktionen bei 8, 9, 10 und den Endausgängen gibt es keine Vorgabe.
+
+\textbf{Gewichte.} Nur bei zulässiger Lösung vergleichen wir mit I1.6. Erfolg verlangt zugleich $|x-\hat x|<2{,}2\cdot10^{-9}$ und $|y-\hat y|<5{,}3\cdot10^{-11}$.
+
+\textbf{Vollständiger Feldsatz.} Wir setzen die alten Felder direkt ein. Für jede vorgeschriebene Gleichung muss die Abweichung vom Sollwert kleiner als $7\cdot10^{-21}$ bleiben. Mit $G_j=\sum_{i\prec j}c_{ij}(t_j-t_i)$ lauten die Ausdrücke
+\[
+ F_j=19+\sum_{i\prec j}c_{ij}(t_j-t_i)^2,\qquad
+ J_i=\sum_{j\succ i}c_{ij}w_j(t_j-t_i)-w_i G_i.
+\]
+\fuss{Die Festlegung für A bis C und die getrennte Ergänzung D liegen zusammen mit ihren Prüfsummen im Paket. Die Prüfsummen binden den Dateiinhalt. Sie stellen keinen externen Zeitstempel dar.}
+
+\seite{Drei Eingriffe ohne zulässiges Ziel}{03 \quad Vorab festgelegte Versuche A, B und C}
+\subsection{A · Später Kontakt mit der Kette von 7 bis 10}
+Der Zweig von 21 und seinen gemeinsamen Kindern darf die Kette erstmals bei 7, 8, 9 oder 10 erreichen oder getrennt bleiben. Ein Kindkontakt schliesst einen mindestens ebenso frühen Kontakt von 21 ein. Die bisherige Endregel liefert weiterhin genau einen Abschluss. Nach Abzug der unveränderten Kontrollen bleiben 14 Muster für N25 und 34 für N26.
+
+\textbf{Alle 48 scheiden aus.} Ein konkreter Fall zeigt den Grund. Schon die zusätzliche Relation $21\prec10$ würde $w_{12}<-0{,}00246$ erzwingen. Der allgemeine Ausschluss prüft für jedes Muster alle vier Wurzelpaare bei 18 und 21. Im unveränderten Feldsatz überschreitet mindestens eine Reaktionsabweichung jeweils $0{,}1258$.
+\subsection{B · Eine zusätzliche Relation im Innern}
+Wir verbinden zwei bisher unvergleichbare Ereignisse aus der vorab gewählten Gruppe, bilden den transitiven Abschluss und werten die Meldungen an $T$ neu aus.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Stamm & Eingriffe & Kein Angebot & Eindeutig & Mehrere & Abschlüsse\\\midrule
+N25 & 52 & 16 & 29 & 7 & 43\\
+N26 & 64 & 42 & 21 & 1 & 24\\\midrule
+Zusammen & 116 & 58 & 50 & 8 & 67\\\bottomrule
+\end{tabular}
+\end{center}
+Bei 26 Eingriffen passen die bisherigen Zeiten zur neuen Ordnung und die Endregel ist eindeutig. Dennoch verletzt der alte Feldsatz auch dort eine Zeitgleichung. Die unabhängige Rechnung mit frei gelösten Feldern schliesst alle 67 angebotenen Abschlüsse aus.
+\subsection{C · Ein drittes gemeinsames Kind}
+Die Paarregel bietet drei Zweiergruppen an. Wir geben zusätzlich einen Ausgang mit allen drei Kindern und 11, 13 vor. Bei unveränderten Feldern verletzen elf von 37 Zeilen die Grenze. In jeder möglichen Lösung müsste zugleich
+\[
+ 0=C+\sum_{j\ \mathrm{frei}} B_j w_j,\qquad C>0{,}041,\quad B_j>0{,}00004
+\]
+gelten. Die 17 freien Gewichte sind positiv. Die Gleichung ist damit unmöglich.
+\boxtext{mint}{\textbf{Folge für die Auswertung.} In A bis C fehlt ein zulässiger Zielwert. Diese Fälle gehen weder als Treffer noch als Fehler in die Gewichtsstatistik ein.}
+\fuss{Nachweise im Prüfpaket \quad \code{eindeutig.md} für A, \code{innen.md} für B und \code{drittes.md} für C.}
+
+\seite{Zwei Ausgänge mit derselben Uhr}{04 \quad Getrennte Zusatzprobe D \quad / \quad 242 zulässige neue Vergleiche}
+Weil die ersten Eingriffe keine brauchbaren Vergleichswerte lieferten, haben wir die Zusatzprobe vor ihrer eigenen Rechnung gesondert festgelegt. Alle Prognosen und Fehlergrenzen blieben erhalten. N25 und N26 bezeichnen hier den \textbf{Stamm vor der Teilung}. Danach zählt die Ordnung 26 bzw. 27 Ereignisse.
+
+Der bisherige Ausgang $T$ behält seine direkten Eltern. Ein zweiter, mit $T$ unvergleichbarer Ausgang $T'$ kommt hinzu. Im Prüfcode heisst der zweite Ausgang $U$. Beide Gewichte betragen $2^{-21}$, zusammen wie zuvor $2^{-20}$. In der direkten Feldprobe übernehmen beide die alte Endzeit. In der stationären Rechnung ist die gemeinsame Zeit frei.
+\subsection{Welche Eltern erhält der zweite Ausgang?}
+$K_c$ steht für die gemeinsamen Kinder, also $\{23\}$ in N25 und $\{23,24\}$ in N26. Pro Zelle sind 84 Eingaben geprüft. Die erste Zahl zählt zulässige Lösungen, die zweite die Fälle, in denen zusätzlich beide Gewichte die Toleranz einhalten.
+\begin{center}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Fall & Eltern von $T'$ & Stamm N25 & Stamm N26 & Befund bei Zulässigkeit\\\midrule
+D1 & wie bei $T$ & 84 / 84 & 84 / 84 & Kontrolle\\
+D2 & $K_c$ & 84 / 84 & 84 / 84 & beide getroffen\\
+D3 & $K_c\cup\{11\}$ & 0 / 0 & 76 / 76 & beide getroffen\\
+D4 & $K_c\cup\{13\}$ & 7 / 0 & 75 / 0 & bei 16 stets verfehlt\\
+D5 & nur 23 & 84 / 84 & 0 / 0 & in N25 wie D1\\
+D6 & nur 21 & 0 / 0 & 0 / 0 & keine Lösung\\
+D7 & nur 16 & 0 / 0 & 0 / 0 & keine Lösung\\\bottomrule
+\end{tabular}
+\end{center}
+Bei D1 addieren sich die beiden Beiträge exakt zum alten Ausgangsbeitrag. In N25 sind D2 und D5 mit D1 identisch. Damit sind 336 der 1\,176 Einträge Kontrollen einschliesslich Wiederholungen. Für die zehn tatsächlich geänderten Kombinationen aus Stamm und Elternwahl bleiben 840 Rasterfälle.
+\boxtext{mint}{\textbf{598} Fälle haben keine zulässige Lösung. Von den übrigen \textbf{242} halten \textbf{160} beide Toleranzen ein. In \textbf{75} scheitert allein das Gewicht bei 16. In \textbf{7} scheitern beide Gewichte. Das Raster liefert Fallzahlen, keine Wahrscheinlichkeiten.}
+\subsection{Die übrigen Felder müssen sich ebenfalls ändern}
+Selbst bei einem Treffer für beide Gewichte bleibt der vollständige Feldsatz bei keiner echten Änderung stationär. Mindestens eine Reaktionsabweichung liegt jeweils über $1{,}728\cdot10^{-5}$, weit jenseits von $7\cdot10^{-21}$.
+\fuss{D1 mit identischen Eltern prüft, ob die Teilung selbst die Rechnung verfälscht. Die positive Kontrolle besteht exakt auf der Ebene der Gleichungen.}
+
+\seite{Eine gemeinsame Prognose scheitert}{05 \quad Ausschlusssatz für D2 und D4 im Stamm N26}
+\subsection{Die zusätzliche Relation und ihre Wirkung}
+Beide Varianten haben dieselbe Grösse und dieselben frühen Eingaben. Der einzige zusätzliche Ordnungsvergleich in D4 ist $13\prec T'$. Alle Vorgänger von 13 liegen bereits in der Vergangenheit von $T'$. Ohne die sechs unveränderten Sonderkorrekturen lautet der Schichtkern für null, eins, zwei, drei und mindestens vier Zwischenereignisse $(1,-9,16,-8,0)$.
+
+Bei 4, 5 und 6 ändert sich dadurch die Kopplung an $T'$ von 16 auf $-8$. Bei 13 steigt sie von 0 auf 1. Da beide Ausgänge dieselbe Uhr und je das halbe Gewicht haben, ändern sich ihre gemittelten Koeffizienten um $-12$ bzw. $+1/2$. Bei 16 und 19 ändert sich die Endkopplung nicht direkt.
+\subsection{Numerisches Beispiel am Prüfpunkt}
+Die Vorhersagen lauten gerundet $\hat x=0{,}0409534675085620$ und $\hat y=0{,}0065359108021056$. Die Tabelle gibt den stationären Wert minus Vorhersage in Einheiten von $10^{-9}$ an.
+\begin{center}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Fall & Eltern von $T'$ & $\delta x$ & $\delta y$ & Ergebnis\\\midrule
+D2 & 23, 24 & $-0{,}82304523$ & $-0{,}01852652$ & beide innerhalb\\
+D3 & 11, 23, 24 & $-0{,}52132533$ & $-0{,}00691357$ & beide innerhalb\\
+D4 & 13, 23, 24 & $+3{,}70710189$ & $+0{,}04095576$ & nur 19 innerhalb\\\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Beweis für die gemeinsamen Zulässigkeitsbereiche}
+Die Intervalle für $\delta x$ schliessen die gesamte Abweichung einschliesslich Rechenrest ein. Alle Zahlen in der Tabelle sind nach aussen begrenzt, in Einheiten von $10^{-9}$.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Modus & D2 & D4 & $x_{\rm D4}-x_{\rm D2}$ grösser als\\\midrule
+L & $[-0{,}8246,-0{,}8182]$ & $[3{,}6886,3{,}7663]$ & $4{,}5069$\\
+B & $[-0{,}8031,-0{,}7984]$ & $[3{,}8025,3{,}8734]$ & $4{,}6009$\\
+U & $[-0{,}8231,-0{,}8230]$ & $[3{,}7070,3{,}7072]$ & $4{,}5301$\\\bottomrule
+\end{tabular}
+\end{center}
+Für die letzte Spalte verwenden wir die ungerundeten Grenzen. Weil dieselbe Prognose beim Subtrahieren wegfällt, gilt für jede gemeinsame reelle Schätzung $h$
+\[
+ \max\{|h-x_{\rm D2}|,|h-x_{\rm D4}|\}
+ \geq \tfrac12|x_{\rm D4}-x_{\rm D2}|>2{,}25\cdot10^{-9}.
+\]
+\fuss{Die Grenze gilt für beliebige gemeinsame Schätzfunktionen der frühen Eingaben. Ist der Abschluss bereits früh eindeutig bestimmt, entfällt die Voraussetzung.}
+
+\seite{Wo eine zulässige Lösung entsteht}{06 \quad Drei Übergänge innerhalb der geprüften Bereiche}
+Für drei Kombinationen ändert sich die Zulässigkeit innerhalb eines Parameterquaders. Alle übrigen Bedingungen bleiben dort strikt erfüllt. Bei festem $a$ und $W$ wechselt das entscheidende Merkmal mit $D$ streng monoton. Deshalb kann es pro Abschnitt höchstens eine Schwelle geben.
+\subsection{Schnitt bei \texorpdfstring{$a=0$ und $W=2049$}{a = 0 und W = 2049}}
+Jedes Intervall der Tabelle schliesst eine Nullstelle $D_*$ ein. Die Nullstelle selbst ist ausgeschlossen. Bei der Zeitordnung bedeutet Gleichheit bereits einen Verstoss.
+\begin{center}
+\begin{tabular}{@{}lllrl@{}}
+\toprule
+Stamm & Fall & Bedingung & Intervall für $D_*$ & Zulässig\\\midrule
+N26 & L, D4 & $t_9>t_8$ & $[1947{,}7747943752,\ 1947{,}7747943753]$ & $D<D_*$\\
+N26 & U, D3 & $w_{10}>0$ & $[1940{,}9995325548,\ 1940{,}9995325549]$ & $D>D_*$\\
+N25 & U, D4 & $w_{10}>0$ & $[1941{,}0019799018,\ 1941{,}0019799019]$ & $D>D_*$\\\bottomrule
+\end{tabular}
+\end{center}
+Die Schranken sind modusspezifisch. Wer $a$ oder $W$ ändert, kann die Schwelle verschieben, in U auch über einen Fensterrand hinaus. Das Prüfpaket enthält ergänzend die Hüllen für alle im jeweiligen Fenster möglichen Übergänge.
+\subsection{Ein Beispiel, bei dem beide Vorhersagen scheitern}
+Im Stamm N25 hat der bisherige Ausgang nur 23 als direkten Elternteil. D4 fügt für den zweiten Ausgang 13 hinzu. Im Modus U und am oberen Rand $D=1941{,}002$ bei $a=0$ und $W=2049$ ist die neue Lösung zulässig.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Gewicht & I1.6-Prognose & Abweichung in $10^{-9}$ & Grenze in $10^{-9}$\\\midrule
+$w_{16}$ & $0{,}0489289560615089$ & $-7{,}05927156$ & $2{,}200$\\
+$w_{19}$ & $0{,}0066709249725389$ & $-0{,}09150141$ & $0{,}053$\\\bottomrule
+\end{tabular}
+\end{center}
+Auf dem gesamten zulässigen Teil dieses Quaders gilt $\delta x<-7{,}059\cdot10^{-9}$ und $\delta y<-0{,}0915\cdot10^{-9}$. Eine Prüfung ausschliesslich bei $D=1941$ hätte diesen Befund verpasst. Dort ist die Variante bei denselben Werten von $a$ und $W$ unzulässig.
+\boxtext{sunset}{\textbf{Unterschied der Aussagen.} Bei 19 ist die alte Prognose im Beispiel widerlegt. Die Abweichung allein schliesst noch keine andere gemeinsame Schätzung aus. Dafür muss der Abstand zweier zulässiger Ziele die doppelte Toleranz überschreiten.}
+\fuss{Rechenweg \quad \code{grenze.py} prüft die Monotonie und die Vorzeichen. \code{Grenzen.json} enthält die eingeschlossenen Schwellen.}
+
+\seite{Was der Nachweis absichert}{07 \quad Reproduktion, Grenzen und nächste Forschungsfrage}
+\subsection{Vom Gleichungssystem zur überprüfbaren Schranke}
+Bei den Ausgängen 8, 9 und 10 verwendet die Rechnung $X_j=w_jt_j$. Die gemeinsamen Endzeiten erlauben die Zusammenfassung der zwei Endspalten. Damit bleiben wie in der Referenz 33 bzw. 35 quadratische Gleichungen $H=0$. Die Vorhersagen liegen zu diesem Zeitpunkt bereits fest.
+
+\textbf{Existenz eines algebraischen Kandidaten.} Für jeden Quader wird eine Abbildung $\Phi(b)=b-PH(b)$ mit invertierbarem $P$ geprüft. Sie bildet den Bereich mit Radien $r_i$ in sich ab und hat Kontraktionsfaktor $q<0{,}06$. Für ein Näherungspolynom $p$ vierten Grades prüft das Programm den vollständigen Rest bis Grad acht. Mit der Summe der absoluten Koeffizienten als Norm gilt
+\[
+ \|b_i-p_i\|_1\ \le\ \frac{r_i}{1-q}\max_j
+ \frac{\|\Phi_j(p)-p_j\|_1}{r_j}.
+\]
+\textbf{Globale Eindeutigkeit unter den Zulässigkeitsbedingungen.} Für eine mögliche zweite Lösung liefert die Differenz der Gleichungen ein homogenes lineares System mit eingeschlossenen Koeffizienten. Der gewichtete Rest nach Multiplikation mit der inversen Mittelpunktsmatrix hat Norm kleiner als $0{,}486$. Daher verschwindet die Differenz. Ein unzulässiger Kandidat kann keine andere zulässige Lösung verdecken.
+
+\textbf{Vergleich.} Die Differenz zum eingefrorenen Polynom wird vor der Intervallabschätzung gebildet. Alle Entscheidungen verwenden rationale Schranken. Nur die angezeigten Dezimalwerte sind gerundet.
+\subsection{Reproduktion ohne kostenpflichtige Rechenleistung}
+Das entpackte Prüfpaket enthält die Referenz I1.6, beide Pläne, die Vorhersagen, alle Belege und die Ergebnisdateien. Im Paketordner prüft \gen{} mit Python 3.12 die SHA-256-Werte und rechnet beide Protokolle nach. Die HTML-Ansicht funktioniert offline und macht die 28 Eingaben je Modus und Stamm einzeln zugänglich.
+\subsection{Was eine Unterscheidung leisten müsste}
+Bleiben bei derselben Präparation beide Enden möglich, braucht die frühe Regel für das Paar D2 und D4 mindestens zwei unterscheidbare Zustände. Ein Bit würde ihre Namen unterscheiden. Wie dieses Bit physikalisch entsteht und wie man daraus ohne neue Kalibrierung die Gewichte gewinnt, ist eine eigene Frage.
+\boxtext{mint}{\textbf{Nächste Forschungsfrage für I1.8.} Erzwingen bereits die bis zur Geburt von 16 verfügbaren Daten, ob 13 am zweiten Ausgang beteiligt ist? Eine solche Regel müsste eine der beiden Möglichkeiten begründet ausschliessen oder eine vorher verfügbare Unterscheidung liefern. Die bisherige Rechnung lässt beides offen.}
+\fuss{X6-SCALE \quad / \quad Interner mathematischer Modelltest. Keine unabhängige Replikation und kein Nachweis autonomer physikalischer Dynamik. P3 bleibt gesperrt.}
+\end{document}

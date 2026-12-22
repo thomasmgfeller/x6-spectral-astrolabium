@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wann trägt die Wachstumsregel weiter? · X6-SCALE I1.7</title>
+<meta name="description" content="X6-SCALE I1.7 untersucht die Übertragbarkeit der Gewichte bei 16 und 19 ohne Neukalibrierung. Zwei zulässige Endverknüpfungen zeigen die Grenze einer gemeinsamen Prognose.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_transfer_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1{font:500 clamp(2.2rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font-size:1.45rem;line-height:1.22;margin:0 0 .55em}
+small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.9em}
+footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #bd7439;color:#623c11}
+nav a:not(:first-child){background:#e3eff3}
+header p{max-width:66ch}
+footer{display:flex;flex-wrap:wrap;gap:.6em 1.25em}
+.hash{display:block;overflow-wrap:anywhere;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+.small{font-size:.92em;color:#415c68}
+h3{font-size:1.08em;margin-bottom:0;color:#05675e}h3+p{margin-top:.3em}
+@media(max-width:510px){body{font-size:16px}}
+header a.back{display:inline-block;color:#bfebdf;margin-bottom:1.2rem;font-size:.96rem}
+header small{display:block}
+header nav a:not(:first-child){background:transparent;color:white;border:1px solid #9fb8c9}
+h2{font:600 clamp(1.45rem,4vw,1.85rem)/1.22 Georgia,serif}
+p{margin:.6em 0 1em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+article{background:white;border-top:4px solid #06746c;border-radius:8px;padding:1.1rem}
+article+article{border-color:#416d95}
+article+article h3{color:#335c81}
+article h3{margin:0 0 .8em;font-size:1.1rem}
+dl,dd{margin:0}dd{font-weight:650;font-size:1.22rem;margin:.1em 0 .6em}dt{font-size:.92em}
+summary{cursor:pointer;font-weight:650;color:#05675e}
+:focus-visible{outline:3px solid #d87d28;outline-offset:4px}
+@media(max-width:600px){.cols{grid-template-columns:1fr}nav a{width:100%}}
+article dd{font-size:clamp(1rem,3.4vw,1.22rem);overflow-wrap:anywhere}
+summary{padding:.7em 0}
+.note{background:#fff1eb;border-color:#a54125;color:#68341e}
+h1,h2,h3{overflow-wrap:anywhere;hyphens:auto;text-wrap:balance}footer{row-gap:.75em}article dd:last-child{margin-bottom:0}main p:last-child{margin-bottom:.35em}
+article{min-width:0}article+article{border-color:#a54125}article+article h3{color:#92391e}
+dl dd{line-height:1.4}ul{padding-left:1.3em}li+li{margin-top:.48em}
+p,li,dt{overflow-wrap:anywhere;hyphens:auto}
+</style>
+</head>
+<body>
+<header><div>
+<a class="back" href="../../../../de/index.html#cst-dust-collapse">← X6-Forschungsportal</a>
+<small>X6-SCALE · I1.7 · <time datetime="2026-12-22">22. Dezember 2026</time> · P3 HOLD</small>
+<h1>Wann trägt die Wachstumsregel weiter?</h1>
+<p>Wie gut lassen sich die Gewichte bei 16 und 19 vorhersagen, wenn sich später die Verbindungen ändern? In der Zusatzprobe trifft die Regel aus I1.6 in 160 von 242 zulässigen neuen Fällen beide Gewichte. In 82 Fällen verfehlt sie mindestens eine Grenze. Alle Koeffizienten bleiben unverändert.</p>
+<nav aria-label="Vergleich und Nachweise">
+<a href="X6_SCALE_I1_Transfer.html">Endverknüpfungen vergleichen</a>
+<a href="X6_SCALE_I1_Transfer.pdf">Bericht · 7 Seiten</a>
+<a href="X6_SCALE_I1_Transfer_Pruefpaket.zip" download>Prüfpaket · ZIP</a>
+</nav>
+</div></header>
+<main>
+<section id="vergleich">
+<h2>Was eine einzige Verbindung ändert</h2>
+<p>In <a href="../x6_scale_i1_wachstumsregel_v1_0/index.html">I1.6</a> legt der Schalter bei 2 fest, welche Ereignisse sich am Ende verbinden. Für die Zusatzprobe D teilen wir das bisherige Endgewicht gleichmässig auf zwei Endereignisse auf. Beide haben dieselbe Uhr. Der erste Ausgang behält seine direkten Eltern. Am zweiten kommt in einer Variante das Ereignis 13 hinzu.</p>
+<p>Wir vergleichen zwei zulässige Lösungen im Stamm N26. Die frühen Daten sind identisch. Die Zahlen zeigen, um wie viel das stationär erforderliche Gewicht über oder unter der Prognose liegt.</p>
+<div class="cols">
+<article><h3>D2 · Beide Werte im Zielbereich</h3><dl><dt>Direkte Eltern am zweiten Ausgang</dt><dd>23 und 24</dd><dt>Abweichung bei 16</dt><dd>−0,8230 · 10⁻⁹</dd><dt>Abweichung bei 19</dt><dd>−0,0185 · 10⁻⁹</dd></dl></article>
+<article><h3>D4 · Bei 16 ausserhalb</h3><dl><dt>Direkte Eltern am zweiten Ausgang</dt><dd>13, 23 und 24</dd><dt>Abweichung bei 16</dt><dd>+3,7071 · 10⁻⁹</dd><dt>Abweichung bei 19</dt><dd>+0,0410 · 10⁻⁹</dd></dl></article>
+</div>
+<p class="small">Modus L mit <i>D</i> = 1941, <i>a</i> = 0, <i>W</i> = 2049 und Schalter +1. Die Abweichungen sind gerundet. Ihr Betrag muss bei 16 unter 2,20 · 10⁻⁹ und bei 19 unter 0,053 · 10⁻⁹ liegen.</p>
+<p><a href="X6_SCALE_I1_Transfer.html">Beide Toleranzbereiche ansehen und andere Eingaben prüfen</a></p>
+</section>
+<section id="grenzen">
+<h2>Warum eine gemeinsame Schätzung scheitert</h2>
+<p>Überall dort, wo D2 und D4 im Stamm N26 beide zulässig sind, liegen die erforderlichen Gewichte bei 16 um mehr als <strong>4,50 · 10⁻⁹</strong> auseinander. Selbst der Wert genau in der Mitte verfehlt die Ziele um mehr als 2,25 · 10⁻⁹. Jede andere gemeinsame Schätzung vergrössert den Fehler auf mindestens einer Seite.</p>
+<p>Die Schranke gilt für die gesamten gemeinsamen Eingabebereiche der drei Modi L, B und U. Bei 19 trifft die ursprüngliche Prognose für dieses Paar beide Ziele.</p>
+<p class="note"><strong>Entscheidend ist die fehlende frühe Unterscheidung.</strong> Gleiche Lastteilung und gemeinsame Uhr sind zusätzliche Annahmen. Eine Regel, die den zweiten Abschluss schon früh eindeutig festlegt, bleibt möglich. Die Rechnung belegt keine physikalische Rückwirkung aus der Zukunft. <strong>P3 bleibt auf HOLD.</strong></p>
+</section>
+<section id="versuche">
+<h2>Welche Fälle zählen?</h2>
+<h3>Die drei ursprünglichen Versuche</h3>
+<p>48 neue Kontaktmuster, 116 Eingriffe im Innern und ein drittes gemeinsames Kind ergaben keinen zulässigen neuen Abschluss. Ohne stationäre Vergleichslösung lässt sich kein Gewichtsfehler bestimmen. Diese Fälle gehen deshalb nicht in die Trefferzahl ein.</p>
+<h3>Die gesonderte Zusatzprobe D</h3>
+<p>Vor dem Vergleich lagen 168 Prognosepaare fest. Sieben mögliche Elternmengen für den zweiten Ausgang ergeben damit 1&#8239;176 Einträge. Nach Abzug von 336 Kontrollfällen einschliesslich Wiederholungen bleiben 840 echte Änderungen. Bei 598 davon fehlt eine zulässige Lösung.</p>
+<p>Die <strong>242 zulässigen Fälle</strong> verteilen sich wie folgt.</p>
+<ul>
+<li><strong>160</strong> halten beide Toleranzen ein.</li>
+<li><strong>75</strong> verfehlen nur die Grenze bei 16.</li>
+<li><strong>7</strong> verfehlen beide Grenzen.</li>
+</ul>
+<p>Die Fallzahlen beschreiben das gewählte Raster. Sie sind keine Wahrscheinlichkeiten. Auch wo beide Gewichte stimmen, verletzt der unveränderte vollständige Feldsatz bei jeder echten Änderung mindestens eine Reaktionsgleichung.</p>
+</section>
+<section id="nachrechnung">
+<h2>Die Rechnung offline wiederholen</h2>
+<p>Das <a href="X6_SCALE_I1_Transfer_Pruefpaket.zip" download>vollständige Prüfpaket</a> entpacken und im Ordner <code>X6_SCALE_I1_Transfer</code> mit Python 3.12 ausführen.</p>
+<p><code>python3 -IBS verify.py</code></p>
+<p>Der Prüfer verwendet die Standardbibliothek. Er prüft 181 SHA-256-Werte und rechnet die Protokolle von I1.7 und der <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/fc3a6ebf70289bd63ba4393cd092979514601839/research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/">Referenz I1.6 aus #603</a> nach. Eine unabhängige externe Replikation steht aus.</p>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_transfer_v1_0/">Studie auf GitHub</a> · <a href="X6_SCALE_I1_Transfer.tex" download>LaTeX-Quelle</a> · <a href="pruefung/Lauf.txt">Prüfprotokoll</a> · <a href="SHA256SUMS">SHA-256 der Studie</a> · <a href="pruefung/SHA256SUMS">SHA-256 der Prüfdateien</a></p>
+<details><summary>SHA-256 der vier Downloads</summary>
+<p>Interaktive Ansicht<br><code class="hash">b096ec9a8e98a24cd340b2e49f44b1a5e0471af7c7c92a5f862da12bb2420baf</code></p>
+<p>Forschungsbericht<br><code class="hash">6b05dee848bbc2d6134519550c2f2db04619655a0868fc9284b5286b2d0b0e48</code></p>
+<p>Prüfpaket<br><code class="hash">2909e1499a67c518d8d3bf63851dd3ae111cfef2ec975bbf9e834c93a6928732</code></p>
+<p>LaTeX-Quelle<br><code class="hash">eee5fd9ea6dec2bdc3157d84c3ca4bfc9eac10e7de5770bd8d60eb9534e4c100</code></p>
+</details>
+</section>
+</main>
+<footer><a href="../../../../de/index.html#cst-dust-collapse">Zum Forschungsportal</a> · <a href="../../../../index.html#cst-dust-collapse" lang="en">English research portal</a></footer>
+</body></html>
