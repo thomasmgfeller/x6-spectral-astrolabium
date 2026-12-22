@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.11 · What preserves the clock at 3 and the weight at 19 during a split?
+
+**22 December 2026.** A classical splitter receives one varying boundary signal from the fixed single-endpoint rule. If both outputs respond, only the original parent sets are compatible with the model. The lossless version can be checked using four clocks. The study covers 221,694 candidate pairs and 1,008 completions. The original action alone does not establish the splitter or the freedom to operate it. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_randdynamik_v1_0/) · [Try four clocks (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_randdynamik_v1_0/X6_SCALE_I1_Randdynamik.html) · [Report (DE)](research/rax_cqg/dust_collapse/x6_scale_i1_randdynamik_v1_0/X6_SCALE_I1_Randdynamik.pdf) · [Offline verification package](research/rax_cqg/dust_collapse/x6_scale_i1_randdynamik_v1_0/X6_SCALE_I1_Randdynamik_Pruefpaket.zip) · [Proofs and code](research/rax_cqg/dust_collapse/x6_scale_i1_randdynamik_v1_0/pruefung/)
+
 ## X6-SCALE I1.10 · When does a late split preserve the clock at 3 and the weight at 19?
 
 **22 December 2026.** With the single-endpoint rule fixed, both values are preserved if the choice to split is made after the two early records and neither option discards or reweights early histories. Exact counterexamples show why stationarity alone is insufficient. The forward test covers 168 inputs, 504 completions and 17,136 equation checks. The origin of the single-endpoint rule remains open. **P3 HOLD.**

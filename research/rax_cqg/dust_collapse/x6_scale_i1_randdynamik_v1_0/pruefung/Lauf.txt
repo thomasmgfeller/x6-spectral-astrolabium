@@ -1,0 +1,36 @@
+--- orte/schalterorte.py
+N25 spät [7, 8, 9, 10, 23] vor T [23] alle (102378, 239, 171) abgedeckt (7983, 203, 171) alle Hauptkinder an beiden 171 getrennte Hauptkinder 0
+N26 spät [7, 8, 9, 10, 23, 24] vor T [23, 24] alle (119316, 1309, 1161) abgedeckt (8955, 867, 819) alle Hauptkinder an beiden 171 getrennte Hauptkinder 324
+PASS Schaltorte, Erreichbarkeit, Symmetrie, Parität und Auswahlkontrolle.
+--- antwortkanal.py
+N25 | 452 Ideale. 30 stumm, 421 unpassend, 1 passend. Norm² 389.
+N25 | Kleinste relative Fehlerleistung 21189/126814, erreicht bei (18, 23).
+N25 | Kollektiver Impuls -27. 1 von 102378 Paaren. Kleinste Abweichung 53/1458.
+N26 | 488 Ideale. 30 stumm, 457 unpassend, 1 passend. Norm² 324.
+N26 | Kleinste relative Fehlerleistung 1/325, erreicht bei (11, 13, 18, 23, 24).
+N26 | Kollektiver Impuls -6. 1 von 119316 Paaren. Kleinste Abweichung 1/72.
+PASS | Geprüfte symmetrische Auswahlen bis Grösse sechs 722 | Minimal [(4, 5, 6, 11, 13, 18), (4, 5, 11, 13, 18, 21)]
+PASS | Antworttest ohne Vorgabe der frühen Feldwerte oder der zwei neuen Elternmengen.
+--- vier.py
+PASS | 2325 gemeinsame Träger mit höchstens drei Uhren. Alle haben Doppelgänger.
+PASS | Unter 1296 Anregungen auf (6, 11, 13, 18) ist (1, 6, 4, 4) einziges Optimum. Mindestabstand 5/162
+N25 | Antwort -9, 1 von 102378, nächster Abstand 5/162.
+N26 | Antwort 2, 1 von 119316, nächster Abstand 1/8.
+--- teiler.py
+PASS | Generatoren kommutieren. Drehung orthogonal und symplektisch.
+PASS | 168 Eingaben. 168 Einzelabschlüsse und 840 Teilungen. 34 272 Gleichungsprüfungen.
+PASS | Alle Reste unverändert. Offene Randimpulse stimmen. Kein Lauf verworfen.
+--- leser/leser.py
+Ort 3 | Flächenobergrenze 4 e b = 119/52734375000000000000000000000000000000000000
+Ort 19 | Flächenobergrenze 4 e b = 1253/8984375000000000000000000000000000000000
+N25 | Dimension 21 | Norm < 462 / 1000
+N26 | Dimension 22 | Norm < 483 / 1000
+PASS | Kalibrierter Zeiger. Übergangsbereich bei beiden Stämmen ausgeschlossen.
+--- mass/endmass.py
+L G−P Halbbreite (6.85751679412573e-09, 6.9374374424824684e-09) P(G)−1/2 (8.619052493902754e-10, 8.904977154748086e-10)
+L | u -1 P−G ausser Geometrie (-1.867123327524644, -1.8670202276758965)
+L | u 1 P−G ausser Geometrie (-2.054258687376799, -2.0541555875280517)
+B G−P Halbbreite (6.692179338478502e-09, 6.760195687232465e-09) P(G)−1/2 (8.36150962695853e-10, 8.632254351529329e-10)
+U G−P Halbbreite (6.918294054539257e-09, 6.918322211279225e-09) P(G)−1/2 (8.835911745406678e-10, 8.836000355832314e-10)
+PASS | S1, symmetrische Ausgänge, zwei N26-Ordnungen, drei Eingabequader.
+PASS I1.11. Erhaltung im erweiterten Modell. Aus S1 allein nicht erzwungen. P3 HOLD.

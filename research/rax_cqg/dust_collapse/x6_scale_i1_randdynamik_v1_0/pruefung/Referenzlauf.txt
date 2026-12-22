@@ -1,0 +1,57 @@
+PASS SHA-256 247 Dateien.
+--- antwort.py
+PASS | Ketten N25/N26 und zwei Polynomidentitäten in sechs freien Variablen.
+ΔR3 = −23/128 Δt3. ΔR19 = −23/128 Δw19. Beitrag von w16 exakt null.
+PASS | Hinreichende Antwortgrenzen zur Rechnung I1.6 sind 1,7e-23 und 1,79e-18.
+PASS | 561 Mischungen, Abstand zur Punktverteilung und scharfe Summe der Einzelfehler.
+--- versuch.py
+PASS | 168 Eingaben, je vier Reihenfolgen, 672 Auswertungen. Beide Gewichte wie in I1.7.
+Beispiel N26 L | t3,w19,R3,R19 gerundet auf 20 Stellen
+316666528452526360937 653591080210560328 -42057314515029150793 -117442147225335059
+PASS | 504 Abschlüsse, 17136 Gleichungsprüfungen. Residuen unverändert. Differenz < 5e-42.
+--- grund.py
+L | Paarregel minus Grundform. w16 und w19 in 1e-13, t3 in 1e-16 (16173, 16684) (363, 378) (1836879, 1869370)
+B | Paarregel minus Grundform. w16 und w19 in 1e-13, t3 in 1e-16 (15783, 16248) (353, 367) (1844760, 1878464)
+U | Paarregel minus Grundform. w16 und w19 in 1e-13, t3 in 1e-16 (16305, 16617) (366, 375) (1844581, 1844678)
+PASS | Gleiche frühe Eingaben. Beide N26-Einzelabschlüsse in allen drei Bereichen zulässig.
+--- zeugen.py
+w16 Referenz V0 10^24 Abstände ab 31921948872224 1589411729024 10^6 Endzeiten ab 9233557 7586662
+w16 Referenz V1 10^24 Abstände ab 62267186775320 3100318135018 10^6 Endzeiten ab 9262920 7557299
+w16 Polynom V0 10^24 Abstände ab 31921948872224 1589411729024 10^6 Endzeiten ab 9233557 7586662
+w16 Polynom V1 10^24 Abstände ab 62267186775320 3100318135018 10^6 Endzeiten ab 9262920 7557299
+PASS N26. Vier exakte Existenzbeweise, gleiche strikte Vergangenheiten, verschiedene t3 und w19.
+--- uhr.py
+PASS L N25 Alphabet 23127602934 23127610542
+PASS L N26 Alphabet 24345113563 24345121445
+PASS L N26 D2−D1 -9.40e-11 < Δt3 < -9.18e-11
+PASS L N26 D3−D1 3.83e-11 < Δt3 < 3.88e-11
+PASS B N25 Alphabet 23124722481 23124730087
+PASS B N26 Alphabet 24344702508 24344710390
+PASS B N26 D2−D1 -9.40e-11 < Δt3 < -9.18e-11
+PASS B N26 D3−D1 3.83e-11 < Δt3 < 3.88e-11
+PASS U N25 Alphabet 3687806975644 3687807774256
+PASS U N26 Alphabet 3735632529130 3735633339661
+PASS U N26 D2−D1 -9.40e-11 < Δt3 < -9.18e-11
+PASS Uhr 3, sechs Quader, fünf Endvergleiche.
+--- fluss.py
+Kette | positive Zweierwahlen [(0, 1), (0, 15), (2, 15)] | 1,9993899 < B+ℓ < 1,9993900
+Flussprüfung | Abweichung ≤ 1,99938e-17 genügt für w19.
+Direkte Rundung | 17 dezimale oder 55 binäre Nachkommastellen.
+L 25 fest | L > 1506 ·10^-13, H < 1511 ·10^-13 | Bits 24 | alte Nachrichtenanzahl 3
+L 25 frei | L > 1549 ·10^-13, H < 1554 ·10^-13 | Bits 24 | alte Nachrichtenanzahl 3
+L 26 fest | L > 1515 ·10^-13, H < 1520 ·10^-13 | Bits 24 | alte Nachrichtenanzahl 3
+L 26 frei | L > 1563 ·10^-13, H < 1568 ·10^-13 | Bits 24 | alte Nachrichtenanzahl 3
+B 25 fest | L > 1654 ·10^-13, H < 1661 ·10^-13 | Bits 24 | alte Nachrichtenanzahl 4
+B 25 frei | L > 1835 ·10^-13, H < 1843 ·10^-13 | Bits 25 | alte Nachrichtenanzahl 4
+B 26 fest | L > 1691 ·10^-13, H < 1700 ·10^-13 | Bits 25 | alte Nachrichtenanzahl 4
+B 26 frei | L > 1904 ·10^-13, H < 1914 ·10^-13 | Bits 25 | alte Nachrichtenanzahl 4
+U 25 fest | L > 1513 ·10^-13, H < 1517 ·10^-13 | Bits 24 | alte Nachrichtenanzahl 3
+U 25 frei | L > 1545 ·10^-13, H < 1548 ·10^-13 | Bits 24 | alte Nachrichtenanzahl 3
+U 26 fest | L > 1522 ·10^-13, H < 1525 ·10^-13 | Bits 24 | alte Nachrichtenanzahl 3
+U 26 frei | L > 1559 ·10^-13, H < 1562 ·10^-13 | Bits 24 | alte Nachrichtenanzahl 3
+Gesamtfluss | Bei fester Summe ist ein y-Intervall der Breite 2,4e-10 möglich.
+N26 L | t3 exakt gleich, −8,110e-12 < ΔC19 < −8,109e-12.
+PASS I1.10 | Flusszerlegung, Nachricht und Gegenzeuge.
+PASS I1.10. Erhaltung bei später Wahl und fester Einzelreferenz. Stationarität allein mehrdeutig. P3 HOLD.
+Referenz #606 PASS I1.9. Beide Protokolle bestätigt. P3 HOLD.
+PASS I1.10. Beide Protokolle bestätigt. P3 HOLD.
