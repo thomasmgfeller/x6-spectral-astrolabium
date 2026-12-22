@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142c42">
+<title>X6-SCALE I1.9 · Welche Stammwerte legen beide Enden fest?</title>
+<style>
+:root{--ink:#142c42;--text:#455a68;--line:#c9d5d9;--accent:#006958;--pale:#e1f4ed;--warn:#993715;--peach:#ffebda;--paper:#f3f6f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.48 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1060px;margin:auto;padding:16px clamp(12px,3.8vw,36px) 32px}
+header,.flex,.chooser,.options,.line{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header,.line{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:0 0 12px}
+.logo,.tag,.tiny,.flag{font-weight:740;letter-spacing:.075em;font-size:.8rem;text-transform:uppercase}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:36px;height:36px}
+.logo span{padding-left:10px;border-left:1px solid #a1b6bb}
+.tag{background:var(--peach);color:var(--warn);padding:4px 9px;border-radius:4px}
+h1,h2,h3,p,figure{margin:0}
+h1{font:normal clamp(2.12rem,4.9vw,3.38rem)/1.08 Georgia,serif;letter-spacing:-.037em;margin:21px 0 11px}
+h2{font-size:clamp(1.28rem,2.5vw,1.65rem);line-height:1.21;letter-spacing:-.02em}
+h3{font-size:1rem}
+p{margin-top:6px}
+.intro{max-width:84ch;color:var(--text);font-size:1.06rem}
+.intro strong{color:var(--ink)}
+.sheet{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:20px 0}
+.pad{padding:clamp(14px,2.5vw,24px)}
+.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+button,select,summary{font:inherit;font-weight:650;cursor:pointer;touch-action:manipulation}
+button,select{color:var(--ink);background:white;border:1px solid #acbfc6;min-height:46px;min-width:46px;border-radius:9px;padding:7px 12px;line-height:1.26}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+button:hover:not([aria-pressed=true],:disabled),select:hover{background:var(--paper)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #bc5324;outline-offset:2px}
+button small{display:block;font-size:.85rem;font-weight:450;margin-top:4px}
+.controls button{padding:12px 4px}
+.chooser{margin:15px 0 0;justify-content:space-between}
+.options{gap:6px}
+.tiny,.muted,footer,figcaption{color:var(--text)}
+label,.muted,figcaption,footer{font-size:.91rem}
+label{font-weight:640}
+#singlePick{flex:1}
+select{min-width:0;max-width:230px;flex:1}
+#switch{color:var(--accent);border-color:var(--accent)}
+[hidden]{display:none!important}
+#result{--mark:var(--accent);--light:var(--pale)}
+#result[data-example=true]{--mark:var(--warn);--light:var(--peach)}
+.verdict{background:var(--light);border-left:5px solid var(--mark);padding:15px clamp(13px,2.5vw,23px)}
+.flag{color:var(--mark);margin-bottom:5px}
+.verdict p{max-width:87ch}
+.reference{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 16px}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+figure{padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,#f4f8f8,#fff)}
+figure svg{display:block;width:100%;max-width:360px;margin:auto}
+figure h3{display:flex;justify-content:space-between;align-items:baseline;gap:5px}
+figure h3 span{font-size:.9rem;color:var(--mark)}
+figcaption{padding-top:8px;border-top:1px solid var(--line)}
+figcaption b{color:var(--ink)}
+.time{display:block;margin-top:4px;overflow-wrap:anywhere;font-size:.88rem}
+.conditions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 20px;margin:18px 0 0}
+.condition{border-top:1px solid var(--line);padding:10px 0 0}
+.condition b{display:block;color:var(--ink);font-size:1.05rem}
+#context{margin-top:12px}
+#explain{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+details{border-bottom:1px solid var(--line);padding:5px 0}
+summary{padding:10px 0}
+details p{max-width:88ch;color:var(--text);margin:0 0 14px}
+footer{margin-top:18px}
+#reset{font-size:.88rem}
+@media(max-width:710px){.controls{grid-template-columns:1fr 1fr}.controls button{padding:9px 3px}#singlePick{flex-basis:100%}.chooser{gap:8px}.panels{gap:9px}figure{padding:10px}}
+@media(max-width:570px){.panels,.conditions{grid-template-columns:1fr}.controls button{font-size:.94rem}.controls small{font-size:.78rem}figure svg{max-width:288px}.chooser #counts{width:100%}#singlePick label{width:100%}select{max-width:unset}.tiny{font-size:.74rem}main{padding:10px}header{gap:6px}.pad{padding:12px}}
+@media print{body,main{background:white;padding:0}.controls,button,select,.chooser{display:none}.sheet,figure{break-inside:avoid}.sheet{overflow:visible}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo">
+<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#142c42"/><path d="M8 10L18 18L28 10M18 18V28" fill="none" stroke="#9bedcc" stroke-width="2.4"/><g fill="white"><circle cx="8" cy="10" r="3"/><circle cx="28" cy="10" r="3"/><circle cx="18" cy="28" r="3"/></g></svg>
+X6-SCALE <span>I1.9</span></div>
+<span class="tag">P3 · HOLD</span>
+</header>
+<h1>Wie viele Stammwerte sind nötig?</h1>
+<p class="intro"><strong>Zwei genügen bei exakter Stationarität.</strong> Stimmen die Uhr t₃ und das Gewicht w₁₉ mit der exakten Referenz überein, haben beide Enden dieselben direkten Eltern wie der ursprüngliche Ausgang. Ein einzelner Wert reicht im Allgemeinen nicht.</p>
+<noscript>Für den interaktiven Vergleich bitte JavaScript aktivieren.</noscript>
+<section class="sheet" aria-label="Vergleich der Erhaltungsbedingungen">
+<div class="pad">
+<div class="controls" role="group" aria-label="Prüfbedingung">
+<button id="exact">Exakt<small>t₃ und w₁₉</small></button>
+<button id="single">Ein Einzelwert<small>50 Möglichkeiten</small></button>
+<button id="loose">Nur Restgrenze<small>7 · 10⁻²¹ je Zeile</small></button>
+<button id="strong">Verstärkte Prüfung<small>Zusatz bei 17 und 20</small></button>
+</div>
+<div class="chooser">
+<div id="stem" class="options" role="group" aria-label="Stamm"><span class="tiny">Stamm</span><button id="n25">N25</button><button id="n26">N26</button></div>
+<div id="singlePick" class="options" hidden>
+<label for="field">N26 · Einzelwert</label><button id="back" aria-label="Vorheriger Einzelwert">‹</button><select id="field"></select><button id="next" aria-label="Nächster Einzelwert">›</button>
+<button id="switch">w₁₄ wählen</button>
+</div>
+<div id="samples" class="options" role="group" aria-label="Gegenbeispiel N26" hidden><span class="tiny">N26 · Beispiel</span><button id="s0">1</button><button id="s1">2</button><button id="s2">3</button></div>
+<span id="counts" class="muted"></span>
+</div>
+</div>
+<div id="result" aria-live="polite" aria-atomic="true">
+<div class="verdict"><div class="flag" id="flag"></div><h2 id="title"></h2><p id="lead"></p></div>
+<div class="pad">
+<div class="reference"><h3 id="caption"></h3><span id="original" class="muted"></span></div>
+<div class="panels" id="diagram"></div>
+<p id="context" class="muted"></p>
+<div class="conditions" id="conditions"></div>
+<p id="explain"></p>
+</div>
+</div>
+</section>
+<div class="line"><h2>Was gilt für alle Fälle?</h2><button id="reset">Zurücksetzen</button></div>
+<details open>
+<summary>221 694 mögliche Elternpaare</summary>
+<p>N25 erlaubt 452 abgeschlossene Vorgängermengen, N26 erlaubt 488. Jede der beiden Mengen darf frei gewählt werden, auch zweimal dieselbe. Vertauschte Ausgänge zählen nur einmal. Damit entstehen 102 378 und 119 316 ungeordnete Paare. Die direkte Elternmenge besteht jeweils aus den letzten Ereignissen einer Vorgängermenge.</p>
+<p>N25 und N26 bezeichnen die Grösse vor der Teilung. Ordnung und vorgegebene Eingaben des Stamms bleiben erhalten. Beide Enden sind maximal und unvergleichbar. Jedes trägt die Hälfte des bisherigen Gewichts, also 2⁻²¹. Die Endzeiten sind unabhängig und müssen die strikte Zeitordnung einhalten. Eindeutig sind unter den angegebenen Voraussetzungen die Eltern, die einzelnen Endzeiten können variieren.</p>
+</details>
+<details>
+<summary>Warum die Mindestzahl zwei ist</summary>
+<p>Bei einem einzigen Präparat in N26 gibt es für jede der 44 inneren und sechs offenen Stammkoordinaten eine abweichende Lösung mit genau diesem Referenzwert. Die Lösung darf je nach Auswahl wechseln. Das widerlegt eine allgemeine Garantie mit einem oder mit keinem erhaltenen Einzelwert. Es belegt keine Mindestzahl für frei gewählte Funktionen mehrerer Felder.</p>
+<p>Der positive Nachweis gilt für den gesamten geprüften Parameterbereich der Modi L, B und U mit beiden Schalterwerten. Die Referenz ist die exakte stationäre I1.6-Lösung. Die Beispiele im Einzelwertvergleich und bei endlicher Restgrenze verwenden N26, Modus L, D = 1941, a = 0, s = +1 und W = 2049. Die Seite zeigt Nachweise aus den lokalen Prüfrechnungen und benötigt keine Netzwerkverbindung.</p>
+</details>
+<footer>X6-SCALE · I1.9 · Erhaltungsbedingungen · P3 HOLD</footer>
+</main>
+<script>
+'use strict';
+// Untere Intervallgrenzen aus einzel.py in Einheiten von 10^-8.
+const times={
+t3:[922122025,759899944],t7:[922788760,759233209],
+w4:[919260922,762761048],w5:[919260922,762761048],w6:[919261134,762760835],
+w11:[923492750,758529218],w12:[920897930,761124039],w13:[922122025,759899944],
+w14:[1158360203,1624770492],w16:[923355729,758666239],w18:[923363824,758658145],
+w19:[924150700,757871269],w21:[923124790,758897178],w23:[923061872,758960097],
+w24:[923061872,758960097],t8:[923308100,758713869],t9:[922770558,759251411],
+t10:[922767650,759254319],w8:[923323180,758698789],w9:[922766835,759255134],
+w10:[922766835,759255134]};
+// Aus paarrest.py. Eltern A, B, Zeiten in 10^-6, Restgrenzen in 10^-28.
+const examples=[
+[[12,23,24],[14,23,24],[9221241,7598978],[9146,9149]],
+[[12,13,23,24],[14,23,24],[9238817,7581402],[17803,17806]],
+[[23,24],[11,23,24],[7283193,9537025],[54588,54592]]];
+const get=id=>document.getElementById(id);
+const put=(id,value)=>get(id).textContent=value;
+const pressed=(id,b)=>get(id).setAttribute('aria-pressed',String(b));
+const modes=['exact','single','loose','strong'];
+const fields=Array.from({length:50},(_,i)=>(i<25?'t':'w')+(i%25));
+const nameOf=k=>k[0]+k.slice(1).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
+const openField=k=>[8,9,10].includes(+k.slice(1));
+get('field').innerHTML=fields.map(k=>'<option value="'+k+'">'+nameOf(k)+' · '+(k[0]==='t'?'Uhr':'Gewicht')+(openField(k)?' (offen)':'')+'</option>').join('');
+let mode='exact',stem=26,field='t3',sample=0;
+function decimal(n,d){const s=String(n).padStart(d+1,'0');return s.slice(0,-d)+','+s.slice(-d)}
+function figure(label,parents,time,digits){
+  const where=parents.includes(13)?'13 direkt':parents.includes(14)?'13 über 14':'ohne 13';
+  const links=parents.map((k,i)=>{
+    const x=165+(i-(parents.length-1)/2)*76;
+    const color=k===13?'#006958':'#476576';
+    return '<path d="M'+x+' 51 Q'+x+' 75 165 99" fill="none" stroke="'+color+'" stroke-width="2.4"/>'+
+      '<circle cx="'+x+'" cy="30" r="21" fill="'+(k===13?color:'#fff')+'" stroke="'+color+'" stroke-width="2"/>'+
+      '<text x="'+x+'" y="36" fill="'+(k===13?'white':'#142c42')+'">'+k+'</text>';
+  }).join('');
+  const op=digits===8?' ≤ ':' &lt; ';
+  const a=time===null?'':'<span class="time">'+decimal(time,digits)+op+'t'+label+op+decimal(time+1,digits)+'</span>';
+  return '<figure><h3>Ende '+label+'<span>'+where+'</span></h3><svg aria-hidden="true" viewBox="0 0 330 151" font-size="18" font-weight="680" text-anchor="middle">'+links+
+  '<rect x="131" y="95" rx="13" width="68" height="45" fill="#142c42"/><text x="165" y="124" fill="white">'+label+'</text></svg>'+
+  '<figcaption>Direkte Eltern <b>'+parents.join(', ')+'</b>'+a+'</figcaption></figure>';
+}
+function render(){
+  const one=mode==='single',loose=mode==='loose',strong=mode==='strong',example=one||loose;
+  const n=example?26:stem,orig=n===25?[23]:[11,13,23,24],idx=fields.indexOf(field);
+  for(const id of modes) pressed(id,id===mode);
+  for(const i of [25,26])pressed('n'+i,n===i);
+  for(const i of [0,1,2])pressed('s'+i,sample===i);
+  get('stem').hidden=example;
+  get('samples').hidden=!loose;
+  get('singlePick').hidden=!one;
+  get('field').value=field;
+  get('back').disabled=idx===0;
+  get('next').disabled=idx===49;
+  const two=field==='w14';
+  put('switch',two?'t₃ wählen':'w₁₄ wählen');
+  put('counts',one?(idx+1)+' / 50 · '+(openField(field)?'offener Rand':'innerer Wert'):loose?'3 geprüfte Gegenbeispiele':(n===25?'102 378':'119 316')+' mögliche Paare');
+  get('result').setAttribute('data-example',String(example));
+  put('original','Referenz je Ende · '+orig.join(', '));
+  put('caption','N'+n+' · '+(example?'Mögliche Abweichung':'Erzwungene Eltern'));
+  let a=orig,b=orig,t=[null,null],flag,title,lead,context,checks,why;
+  if(one){
+    a=two?[23,24]:[12,23,24];
+    b=two?[4,5,6,15]:[14,23,24];
+    t=times[field]||times.t3;
+    flag='Exakt stationär · Typ '+(two?'II':'I');
+    title=nameOf(field)+' allein lässt andere Eltern zu';
+    lead='Der ausgewählte Stammwert stimmt exakt mit der Referenz überein. '+(two?'13 liegt in keiner der beiden Endvergangenheiten.':'13 erreicht B nur über 14. Beide direkten Verknüpfungen von 13 fehlen.');
+    context='Geschlossene Zeitintervalle aus einzel.py, nach aussen gerundet. '+(times[field]?'Für diesen Einzelwert liegt eine eigene Rechnung vor.':'Der Nachweis mit fester Uhr t₃ deckt auch diesen Wert ab.');
+    checks=[['Einzelner Vergleich',nameOf(field)+' exakt erhalten'],['Weitere Gleichungen','Alle Reste gleich null']];
+    why=two?'Der Gegenzeuge für w₁₄ verletzt die beiden zusätzlichen I1.6-Genauigkeiten bei w₁₆ und w₁₉. Ob w₁₄ unter diesen Zusatzbedingungen genügt, bleibt hier offen.':'Dieses Beispiel hält auch die I1.6-Genauigkeiten bei w₁₆ und w₁₉ ein. Mit w₁₄ wechselt die Elternwahl zu Typ II.';
+  }else if(loose){
+    let r;
+    [a,b,t,r]=examples[sample];
+    flag='Gegenbeispiel '+(sample+1)+' · t₃ und w₁₉ exakt erhalten';
+    title='Die Restgrenze allein lässt andere Eltern zu';
+    lead=['13 erreicht B nur über 14. Beide direkten Verbindungen fehlen.','13 ist direkter Vorgänger von A und erreicht B über 14.','13 fehlt sogar in beiden Endvergangenheiten.'][sample]+' Nur bei 17 und 20 weichen die Reaktionen vom Soll ab.';
+    context='Offene Zeitintervalle aus paarrest.py. Die Werte gelten für die exakte Referenz und ebenso für die I1.6-Polynomvorgabe.';
+    checks=[['R₁₇ = −R₂₀ > 0',r[0]+' < 10²⁸ R₁₇ < '+r[1]],['Einzelreste','Beide kleiner als 7 · 10⁻²¹']];
+    why='Die beiden Reste heben sich in der Summe auf. In der Differenz addieren sich ihre Beträge. Nach Division durch ε = 10⁻¹¹ überschreitet der Betrag der Differenz die verstärkte Grenze von 7 · 10⁻²¹.';
+  }else{
+    flag=strong?'Verstärkte Prüfung · hinreichend':'Exakte Stationarität · zwei Stammwerte';
+    title='Beide Enden übernehmen alle ursprünglichen Eltern';
+    lead=n===25?'Nur 23 ist direkter Vorgänger von A und B. In keiner der beiden Vergangenheiten liegt 13.':'11, 13, 23 und 24 sind die direkten Vorgänger von A und B. Damit ist auch die Rolle von 13 an beiden Enden festgelegt.';
+    context='Die Linien zeigen ausschliesslich direkte Verknüpfungen. A und B tragen je das Gewicht 2⁻²¹.';
+    checks=strong?[['Abstand zur exakten Referenz','|Δt₃| ≤ 10⁻²² und |Δw₁₉| ≤ 10⁻¹⁷'],['Alle ursprünglichen Gleichungen','Restbetrag ≤ 7 · 10⁻²¹'],['Zusätzlicher Vergleich bei 17 und 20','|R₂₀ − R₁₇| / ε ≤ 7 · 10⁻²¹'],['Mindestgewicht der Kinder',n===25?'w₂₃ ≥ 10⁻²⁰':'w₂₃ und w₂₄ jeweils ≥ 10⁻²⁰']]:
+      [['Exakte Referenz','Δt₃ = 0 und Δw₁₉ = 0'],['Alle ursprünglichen Gleichungen','Alle Reste gleich null']];
+    why=strong?'Die vier Bedingungen gelten gemeinsam bei exakten Quellen und Eingaben. R ist die Abweichung der Reaktion vom Soll. Mit ε = 10⁻¹¹ darf die Differenz höchstens 7 · 10⁻³² betragen. Die Stammfelder müssen hier nicht exakt gleich sein.':'Alle Stammfelder stimmen dann mit der exakten Referenz überein. Die beiden Endzeiten dürfen sich unterscheiden. Ihr Mittelwert muss die Zeit des ursprünglichen Ausgangs sein.';
+  }
+  put('flag',flag);put('title',title);put('lead',lead);put('context',context);put('explain',why);
+  get('diagram').innerHTML=figure('A',a,t[0],one?8:6)+figure('B',b,t[1],one?8:6);
+  get('conditions').innerHTML=checks.map(([label,value])=>'<div class="condition"><span class="muted">'+label+'</span><b>'+value.replace(/</g,'&lt;')+'</b></div>').join('');
+}
+for(const id of modes)get(id).onclick=()=>{mode=id;render()};
+for(const n of [25,26])get('n'+n).onclick=()=>{stem=n;render()};
+for(const i of [0,1,2])get('s'+i).onclick=()=>{sample=i;render()};
+get('field').onchange=()=>{field=get('field').value;render()};
+get('back').onclick=()=>{field=fields[Math.max(0,fields.indexOf(field)-1)];render()};
+get('next').onclick=()=>{field=fields[Math.min(49,fields.indexOf(field)+1)];render()};
+get('switch').onclick=()=>{field=field==='w14'?'t3':'w14';render()};
+get('reset').onclick=()=>{mode='exact';stem=26;field='t3';sample=0;render()};
+render();
+</script>
+</body>
+</html>

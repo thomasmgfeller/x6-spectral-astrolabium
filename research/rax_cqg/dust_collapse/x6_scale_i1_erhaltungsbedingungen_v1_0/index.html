@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welche zwei Werte legen beide Ausgänge fest? · X6-SCALE I1.9</title>
+<meta name="description" content="X6-SCALE I1.9 zeigt, wann die Uhr bei 3 und das Gewicht bei 19 die direkten Eltern beider Ausgänge festlegen. Geprüft wurden 221 694 Paare möglicher Vorgängermengen.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_erhaltungsbedingungen_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1,h2,h3{text-wrap:balance;hyphens:auto}
+h1{font:500 clamp(2.1rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font:600 clamp(1.45rem,4vw,1.85rem)/1.22 Georgia,serif;margin:0 0 .55em}
+h3{color:#05675e;font-size:1.08em;line-height:1.35;margin:0 0 .65em}
+p{margin:.6em 0 1em}p,li,th,td{hyphens:auto}
+small{display:block;color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+a{color:#05675e;text-underline-offset:3px}
+header .back{display:inline-block;color:#bfebdf;margin-bottom:1.2rem;font-size:.96rem}
+header p{max-width:66ch}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:not(:first-child){background:transparent;color:white;border:1px solid #9fb8c9}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+:focus-visible{outline:3px solid #d87d28;outline-offset:4px}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}main p:last-child{margin-bottom:.35em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+article{min-width:0;background:white;border-top:4px solid #06746c;border-radius:8px;padding:1.1rem}
+article+article{border-color:#416d95}article+article h3{color:#335c81}
+article p{margin:0}article strong{display:block;font:600 clamp(1.35rem,4vw,1.65rem)/1.25 Georgia,serif;margin-bottom:.33em}
+table{border-collapse:collapse;width:100%;font-size:.96em;text-align:left;margin:.8em 0}
+caption{text-align:left;color:#415c68;font-size:.94em;padding-bottom:.5rem}
+th,td{padding:.62rem .8rem;vertical-align:top;border-bottom:1px solid #c9d8d5}
+thead{background:#102e40;color:white}tbody{background:white}tbody tr:nth-child(even){background:#eaf3ef}
+th:nth-child(n+2),td{text-align:right}
+.note,.rule{padding:12px 16px;background:#fff1eb;border-left:4px solid #a54125;color:#68341e}
+.rule{background:#dcf2ec;border-color:#06746c;color:#103647}
+.small{font-size:.92em;color:#415c68}
+summary{cursor:pointer;font-weight:650;color:#05675e;padding:.7em 0}
+ul{padding-left:1.3em}li+li{margin-top:.48em}
+code{overflow-wrap:anywhere;font-size:.9em}
+.hash{display:block;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+footer{padding-top:0;font-size:.9em;display:flex;flex-wrap:wrap;gap:.75em 1.25em}
+@media(max-width:600px){.cols{grid-template-columns:1fr}nav a{width:100%;text-align:center}footer a{padding:.3rem 0}}
+@media(max-width:510px){body{font-size:16px}th,td{padding:.58rem .25rem}table{font-size:.9em;table-layout:fixed}th:first-child{width:25%}}
+@media(max-width:310px){table{font-size:.82em}th,td{padding:.58rem .12rem}}
+</style>
+</head>
+<body>
+<header><div>
+<a class="back" href="../../../../de/index.html#cst-dust-collapse">← X6-Forschungsportal</a>
+<small>X6-SCALE · I1.9 · <time datetime="2026-12-22">22. Dezember 2026</time> · P3 HOLD</small>
+<h1>Welche zwei Werte legen beide Ausgänge fest?</h1>
+<p>Die Uhr bei Ereignis 3 und das Gewicht bei Ereignis 19 genügen gemeinsam. Bleiben beide Werte bei der Teilung erhalten, bestimmen die exakten Modellgleichungen, welche Ereignisse direkt mit den neuen Ausgängen verbunden sind. Ein einzelner Wert reicht dafür im Allgemeinen nicht aus.</p>
+<nav aria-label="Versuch und Nachweise">
+<a href="X6_SCALE_I1_Erhaltungsbedingungen.html">Vier Fälle ausprobieren</a>
+<a href="X6_SCALE_I1_Erhaltungsbedingungen.pdf">Bericht · 6 Seiten</a>
+<a href="X6_SCALE_I1_Erhaltungsbedingungen_Pruefpaket.zip" download>Prüfpaket · ZIP</a>
+</nav>
+</div></header>
+<main>
+<section id="ergebnis">
+<h2>Was bei der Teilung erhalten bleibt</h2>
+<p>Ein Ausgang wird durch zwei Ausgänge A und B mit je halbem Gewicht ersetzt. Ihre Uhren dürfen verschiedene Zeiten anzeigen. In <a href="../x6_scale_i1_endentscheidung_v1_0/index.html">I1.8</a> blieben alle inneren Zeiten und Gewichte fest. Diesmal halten wir bei gleichen Eingaben nur die Uhr bei 3 und das Gewicht bei 19 auf ihren exakten ursprünglichen Werten. Alle weiteren freien Werte dürfen sich neu einstellen.</p>
+<p>Die Ereignisse mit einer direkten Verbindung zu einem Ausgang heissen seine Eltern. Welche Eltern jeder der beiden Ausgänge haben muss, hängt von der Anzahl der Ereignisse vor der Teilung ab.</p>
+<div class="cols">
+<article>
+<h3>N25 · 25 Ereignisse</h3>
+<p><strong>Nur 23</strong>Beide Ausgänge haben denselben einzigen Elternknoten. Von Ereignis 13 führt kein Weg zu A oder B.</p>
+</article>
+<article>
+<h3>N26 · 26 Ereignisse</h3>
+<p><strong>11, 13, 23 und 24</strong>Beide Ausgänge haben dieselben vier Eltern. Ereignis 13 ist direkt mit A und B verbunden.</p>
+</article>
+</div>
+<p class="rule"><strong>Die Endzeiten bleiben beweglich.</strong> Ihr Mittelwert entspricht der früheren Endzeit. Wird A um einen Betrag früher, kann B um denselben Betrag später liegen. Beide müssen nach allen ihren Vorgängern liegen. Sämtliche Zeiten und Gewichte im verbleibenden Stamm stimmen mit der ursprünglichen Lösung überein.</p>
+</section>
+<section id="minimum">
+<h2>Warum zwei Werte das Minimum sind</h2>
+<p>Für jeden Ausgang betrachten wir alle möglichen Mengen von Vorgängern. Jede solche Menge enthält mit einem Ereignis auch dessen gesamte Vergangenheit. In N25 gibt es 452 mögliche Mengen je Ausgang, in N26 sind es 488. Die Prüfung umfasst <strong>221 694 Paare</strong> über beide Stämme. Ein Vertauschen von A und B zählt nur einmal.</p>
+<table>
+<caption>Auswahl bei exakt erhaltener Uhr 3 und exakt erhaltenem Gewicht 19</caption>
+<thead><tr><th scope="col">Stamm</th><th scope="col">Geprüfte Paare</th><th scope="col">Zulässige Paare</th></tr></thead>
+<tbody>
+<tr><th scope="row">N25</th><td>102 378</td><td>1</td></tr>
+<tr><th scope="row">N26</th><td>119 316</td><td>1</td></tr>
+</tbody>
+</table>
+<p>Was passiert, wenn man nur einen Wert festhält? In N26 gibt es für jede einzelne Uhr und jedes einzelne Gewicht des Stamms eine Lösung ohne direkte Verbindung von 13 zu den Ausgängen. Hält man etwa nur die Uhr bei 3 fest, kann A die Eltern 12, 23 und 24 haben und B die Eltern 14, 23 und 24. Ereignis 13 erreicht B dann nur über 14.</p>
+<p class="small">Die Mindestzahl gilt für einzeln festgehaltene Zeiten oder Gewichte, bei hälftiger Teilung und ohne weitere Vorgaben zur Prognosegenauigkeit. Für das Gewicht bei 14 bleibt offen, ob es allein genügt, wenn zusätzlich die beiden Prognosegrenzen aus I1.6 gelten. Auch andere Paare könnten ausreichen.</p>
+<a href="X6_SCALE_I1_Erhaltungsbedingungen.html">Einzelwerte wechseln und die Folgen für Ereignis 13 ansehen</a>
+</section>
+<section id="genauigkeit">
+<h2>Wie zwei kleine Fehler die Entscheidung verändern</h2>
+<p>Ein Gleichungsrest ist die Differenz zwischen berechnetem und gefordertem Wert. Die frühere Prüfung erlaubte für jede Gleichung einen Restbetrag bis 7 · 10⁻²¹. Damit können selbst bei beiden festgehaltenen Werten die direkten Verbindungen von 13 in N26 fehlen.</p>
+<p class="note"><strong>Ein Gegenbeispiel.</strong> Nur bei 17 und 20 treten Fehler auf. Beide sind kleiner als 9,149 · 10⁻²⁵ und haben entgegengesetzte Vorzeichen. In der Summe heben sie sich auf. Ihre Differenz macht den Fehler sichtbar, weil sich die Kopplungen nach Ereignis 18 nur um 10⁻¹¹ unterscheiden.</p>
+<details>
+<summary>Welche Genauigkeit sichert die Elternmengen?</summary>
+<p>Die folgenden Bedingungen genügen gemeinsam bei denselben Eingaben, festen Quellen, positiven Gewichten ausserhalb der Quellen und strikter Zeitordnung.</p>
+<ul>
+<li>Die Uhr bei 3 weicht höchstens um 10⁻²² und das Gewicht bei 19 höchstens um 10⁻¹⁷ vom jeweiligen exakten Referenzwert ab.</li>
+<li>Jeder vorgeschriebene Gleichungsrest hat einen Betrag von höchstens 7 · 10⁻²¹.</li>
+<li>Die Reste bei 20 und 17 unterscheiden sich um höchstens 7 · 10⁻³².</li>
+<li>Das Gewicht bei 23 und in N26 auch das bei 24 beträgt mindestens 10⁻²⁰.</li>
+</ul>
+<p>Diese Grenzen sichern die Verknüpfung. Die unveränderte Vorwärtsrechnung von I1.6 erfüllt die zusätzliche Kontrolle in allen sechs Parameterbereichen. Ob weniger strenge Grenzen ausreichen, bleibt offen.</p>
+</details>
+</section>
+<section id="grenze">
+<h2>Was physikalisch offen bleibt</h2>
+<p>Die Rechnung setzt die Kalibrierung aus <a href="../x6_scale_i1_wachstumsregel_v1_0/index.html">I1.6</a> voraus. Sie zeigt, welche zwei Werte im Modell genügen. Welcher kausale Prozess diese Werte beim Wachstum erhält, bleibt offen. Die Ergebnisse sind interne mathematische Prüfungen. <strong>P3 bleibt auf HOLD.</strong></p>
+</section>
+<section id="pruefung">
+<h2>Die Rechnung offline wiederholen</h2>
+<p>Das <a href="X6_SCALE_I1_Erhaltungsbedingungen_Pruefpaket.zip" download>vollständige Prüfpaket</a> entpacken und im Ordner <code>X6_SCALE_I1_Erhaltungsbedingungen</code> mit Python 3.12 ausführen.</p>
+<p><code class="hash">python3 -IBS verify.py</code></p>
+<p>Der Prüfer verwendet die Standardbibliothek, kontrolliert 225 SHA-256-Werte und vergleicht die neu berechneten Protokolle einschliesslich I1.8 mit den gespeicherten Ergebnissen. Der Lauf kann einige Minuten dauern.</p>
+<h3>Beweise auf GitHub</h3>
+<ul>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_erhaltungsbedingungen_v1_0/pruefung/kegel.md">Warum die zwei Werte genügen</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_erhaltungsbedingungen_v1_0/pruefung/einzel.md">Gegenbeispiele für jeden einzelnen Wert</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_erhaltungsbedingungen_v1_0/pruefung/paarrest.md">Gegenbeispiele bei endlichen Gleichungsresten</a></li>
+</ul>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_erhaltungsbedingungen_v1_0/">Studie auf GitHub</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_erhaltungsbedingungen_v1_0/pruefung/">Quelltexte und Nachweise</a> · <a href="pruefung/Lauf.txt">Prüfprotokoll</a> · <a href="pruefung/SHA256SUMS">SHA-256 der Prüfdateien</a> · <a href="SHA256SUMS">SHA-256 der Studie</a></p>
+<details>
+<summary>SHA-256 der drei Downloads</summary>
+<p>Interaktive Ansicht<code class="hash">24b31b15de297643df1f41d280d9167fa379222c81bf404f028399eab6693021</code></p>
+<p>Forschungsbericht<code class="hash">2f231ad5fd0de7f609e475923a7ddd96081810a0a4f257a0e25e2925bca6116f</code></p>
+<p>Prüfpaket<code class="hash">a8cef3caea7ed66396693edd3e69fa6749be69cd657e20b2e3a98ffbea0d1500</code></p>
+</details>
+</section>
+</main>
+<footer><a href="../../../../de/index.html#cst-dust-collapse">Zum Forschungsportal</a><a lang="en" href="../../../../index.html#cst-dust-collapse">English research portal</a></footer>
+</body>
+</html>
