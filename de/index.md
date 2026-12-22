@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**22. Dezember 2026** · [X6-SCALE I1.4 · Was kann Ereignis 2 vorab festlegen?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_vorbereich_v1_0/)
+**22. Dezember 2026** · [X6-SCALE I1.5 · Wie wirkt sich die letzte Verbindung aus?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/)
 
 [Photonik-Laborbuch öffnen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,17 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 ## CST-DUST · Staubball · Wie lässt sich der Radius eines Staubballs aus Kausaldaten bestimmen?
 
 Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
+
+### Kann man das Gewicht bei 16 schon früh vorhersagen?
+
+22. Dezember 2026
+
+Im Modell N26 kann bei gleicher früher Präparation entweder 11 oder 13 direkt mit dem letzten Ereignis 25 verbunden werden. Bleibt diese Wahl offen, verfehlt jede gemeinsame Schätzung für das Gewicht bei 16 in mindestens einem Fall die bisherige Fehlergrenze.
+
+**P3 HOLD · Der Vergleich stationärer Lösungen belegt keine Rückwirkung in die Vergangenheit.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/index.html)
+- [Die vier Enden vergleichen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/X6_SCALE_I1_Endverknuepfung.html)
 
 ### Welche Information fehlt bei 16 und 19?
 

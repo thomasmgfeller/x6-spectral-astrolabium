@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wie verändert die letzte Verbindung die frühen Gewichte? · X6-SCALE I1.5</title>
+<meta name="description" content="In N26 verlangen zwei Endverknüpfungen bei gleichem Eingang an Ereignis 16 verschiedene Gewichte. Interaktiver Vergleich, Beweise und Offline-Prüfpaket.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1{font:500 clamp(2.2rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font-size:1.45rem;line-height:1.22;margin:0 0 .55em}
+small{color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+a{color:#05675e;text-underline-offset:3px;overflow-wrap:anywhere}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.9em}
+footer{padding-top:0;font-size:.9em}.note{padding:12px 16px;background:#fff2de;border-left:4px solid #bd7439;color:#623c11}
+nav a:not(:first-child){background:#e3eff3}
+header p{max-width:66ch}
+footer{display:flex;flex-wrap:wrap;gap:.6em 1.25em}
+.hash{display:block;overflow-wrap:anywhere;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+.small{font-size:.92em;color:#415c68}
+h3{font-size:1.08em;margin-bottom:0;color:#05675e}h3+p{margin-top:.3em}
+@media(max-width:510px){body{font-size:16px}}
+header a.back{display:inline-block;color:#bfebdf;margin-bottom:1.2rem;font-size:.96rem}
+header small{display:block}
+header nav a:not(:first-child){background:transparent;color:white;border:1px solid #9fb8c9}
+h2{font:600 clamp(1.45rem,4vw,1.85rem)/1.22 Georgia,serif}
+p{margin:.6em 0 1em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+article{background:white;border-top:4px solid #06746c;border-radius:8px;padding:1.1rem}
+article+article{border-color:#416d95}
+article+article h3{color:#335c81}
+article h3{margin:0 0 .8em;font-size:1.1rem}
+dl,dd{margin:0}dd{font-weight:650;font-size:1.22rem;margin:.1em 0 .6em}dt{font-size:.92em}
+summary{cursor:pointer;font-weight:650;color:#05675e}
+:focus-visible{outline:3px solid #d87d28;outline-offset:4px}
+@media(max-width:600px){.cols{grid-template-columns:1fr}nav a{width:100%}}
+article dd{font-size:clamp(1rem,3.4vw,1.22rem);overflow-wrap:anywhere}
+summary{padding:.7em 0}
+.note{background:#fff1eb;border-color:#a54125;color:#68341e}
+</style>
+</head>
+<body>
+<header><div>
+<a class="back" href="../../../../de/index.html#cst-dust-collapse">← X6-Forschungsportal</a>
+<small>X6-SCALE · I1.5 · <time datetime="2026-12-22">22. Dezember 2026</time> · P3 HOLD</small>
+<h1>Wie verändert die letzte Verbindung die frühen Gewichte?</h1>
+<p>In N26 kann das letzte Ereignis 25 einen zusätzlichen Vorgänger erhalten. Je nachdem, ob es 11 oder 13 ist, verändert sich das stationäre Gewicht bei 16. Wer dort nur die gemeinsamen frühen Daten kennt, verfehlt in mindestens einem der beiden Fälle die bisherige Fehlertoleranz.</p>
+<nav aria-label="Vergleich und Nachweise">
+<a href="X6_SCALE_I1_Endverknuepfung.html">Vier Endverknüpfungen vergleichen</a>
+<a href="X6_SCALE_I1_Endverknuepfung.pdf">Bericht · 6 Seiten</a>
+<a href="X6_SCALE_I1_Endverknuepfung_Pruefpaket.zip" download>Prüfpaket · ZIP</a>
+</nav>
+</div></header>
+<main>
+<section id="vergleich">
+<h2>Gleicher Eingang bei 16, zwei verschiedene Lösungen</h2>
+<p>Die <a href="../x6_scale_i1_vorbereich_v1_0/index.html">Vorstudie I1.4</a> hielt die Ordnung fest. Hier bleiben alle Beziehungen vor dem letzten Ereignis erhalten. In beiden Beispielen stimmen auch die Zahl der Relationen und die Zahl der direkten Vorgänger von 25 überein. Die Kopplungen aus dem untersuchten Bereich bis 19 bleiben gleich.</p>
+<p>Beide Rechnungen verwenden N26, Modus L, <i>D</i> = 1941, <i>a</i> = 0 und <i>W</i> = 2049.</p>
+<div class="cols">
+<article><h3>Zusätzlicher Vorgänger 11</h3><dl><dt>Gewicht bei 16</dt><dd>0,040953466465911</dd><dt>Gewicht bei 19</dt><dd>0,006535910788278</dd><dt>Flusssumme bei 16</dt><dd>−0,047477996866367</dd><dt>Flusssumme bei 19</dt><dd>−0,006538304511160</dd></dl></article>
+<article><h3>Zusätzlicher Vorgänger 13</h3><dl><dt>Gewicht bei 16</dt><dd>0,040953474922765</dd><dt>Gewicht bei 19</dt><dd>0,006535910884017</dd><dt>Flusssumme bei 16</dt><dd>−0,047478005417834</dd><dt>Flusssumme bei 19</dt><dd>−0,006538304606934</dd></dl></article>
+</div>
+<p class="small">Dimensionslose stationäre Werte, auf 15 Nachkommastellen gerundet.</p>
+<p>Überall dort, wo beide Varianten zulässig sind, unterscheiden sich die Gewichte bei 16 um mehr als 8,40 · 10⁻⁹. Eine gemeinsame Schätzung hat deshalb im ungünstigeren Fall einen Fehler von mehr als <strong>4,20 · 10⁻⁹</strong>. Erlaubt sind 2,2 · 10⁻⁹. Bei 19 allein reicht der Abstand dieses Paars für den Ausschluss nicht aus.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Der Ausschluss gilt, wenn die Endverknüpfung erst bei 25 frei gewählt werden darf und bei 16 unbekannt ist. Die Rechnung vergleicht stationäre Lösungen. Sie belegt keinen Signaltransport in die Vergangenheit.</p>
+</section>
+<section id="auswahl">
+<h2>Welche Endverknüpfungen sind möglich?</h2>
+<p>Je neun mögliche zusätzliche Vorgänger ergeben 512 Kombinationen pro Grösse. Je 18 davon sind transitiv abgeschlossen. Sieben in N25 und vierzehn in N26 erhalten die untersuchten Kopplungen. Zusammen mit den drei Modi L, B und U ergeben sich 63 Fälle.</p>
+<p>In zwölf Fällen gibt es über den ganzen geprüften Bereich eine zulässige Lösung. Drei hängen von einer Schwelle ab. In 48 Fällen ist eine zulässige Lösung ausgeschlossen. Bei festen Eingaben und fester Verknüpfung ist jede zulässige Lösung eindeutig.</p>
+<h3>Wie viel muss der Empfänger erfahren?</h3>
+<p>Bei <i>D</i> = 1941 sind in N26 vier Varianten zulässig. Bei sonst bekannten Eingaben genügen zwei Bit, um die exakte Lösung auszuwählen. Für die bisherigen Fehlertoleranzen genügt <strong>ein Bit</strong>. Es teilt mit, ob allein 13 hinzukommt. Für alle anderen Varianten reicht das Wertepaar der Grundform als Schätzung. Die Nachricht müsste vor der Vorhersage vorliegen.</p>
+<p><a href="X6_SCALE_I1_Endverknuepfung.html">Die zwölf Beispiele in L, B und U ausprobieren</a></p>
+</section>
+<section id="transfer">
+<h2>Was lässt sich vor Ort berechnen?</h2>
+<p>Wenn zwei Eingangsgrössen vorliegen, kann eine lokale Regel sie auf die beiden Flusssummen verteilen und dabei ihre Summe erhalten. Wie diese Eingangsgrössen entstehen, bleibt offen. Der nächste Test betrifft eine frühe Wachstumsregel, die Gewichte und Endverknüpfung gemeinsam festlegt.</p>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/pruefung/differenzen.md">Schwellen und Unterschiede</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/pruefung/sekanten.md">Eindeutigkeit</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/pruefung/basisfall.md">Lokale Aufteilung</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/pruefung/steifigkeit.md">Getrennte Steifigkeitsprobe</a></p>
+</section>
+<section id="nachrechnung">
+<h2>Die Rechnung offline wiederholen</h2>
+<p>Das <a href="X6_SCALE_I1_Endverknuepfung_Pruefpaket.zip" download>vollständige Prüfpaket</a> entpacken und im Ordner <code>X6_SCALE_I1_Endverknuepfung</code> mit Python 3.12 ausführen.</p>
+<p><code>python3 -IBS verify.py</code></p>
+<p>Der Prüfer benötigt nur die Standardbibliothek. Er rechnet die Studie und die enthaltene <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/0f910660ca92315a80f67fafd9fb1c1bf7c957b1/research/rax_cqg/dust_collapse/x6_scale_i1_vorbereich_v1_0/">Referenz I1.4 aus #601</a> einschliesslich der Vorstudie erneut durch. Eine externe Replikation steht aus.</p>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/">Studie auf GitHub</a> · <a href="SHA256SUMS">SHA-256</a> · <a href="X6_SCALE_I1_Endverknuepfung.tex" download>LaTeX-Quelle</a> · <a href="pruefung/Lauf.txt">Prüfprotokoll</a></p>
+<details><summary>Prüfsummen der drei Downloads</summary>
+<p>Interaktive Ansicht<br><code>95775602cbd9525d0e221815baccef7913e63be15b368cff21c704efe308669b</code></p>
+<p>Forschungsbericht<br><code>2638b57b8608f0145ff83776c4122dcdd17ec42b5ee557618faf4ddde3f5e5c8</code></p>
+<p>Prüfpaket<br><code>d0c7fd08642469c707bc9ad1e16bb14689ba13dc7aaa1e36cc505caa960cf30c</code></p>
+</details>
+</section>
+</main>
+<footer><a href="../../../../de/index.html#cst-dust-collapse">Zum Forschungsportal</a> · <a href="../../../../index.html#cst-dust-collapse" lang="en">English research portal</a></footer>
+</body></html>

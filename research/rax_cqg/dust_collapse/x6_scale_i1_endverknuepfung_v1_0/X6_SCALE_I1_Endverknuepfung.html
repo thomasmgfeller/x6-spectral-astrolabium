@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102f43">
+<title>X6-SCALE I1.5 · Endverknüpfungen und frühe Gewichte</title>
+<style>
+:root{--ink:#102f43;--soft:#435e6c;--teal:#006d65;--rust:#a03d20;--paper:#f3f6f5;--line:#cbdad9;--mint:#e1f3ee;--warm:#fff0e6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(94%,990px);margin:auto;padding:20px 0 30px}
+header,.top,.row,footer,.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding-bottom:11px;border-bottom:1px solid var(--line)}
+.kicker{font-size:.75rem;letter-spacing:.105em;font-weight:780;text-transform:uppercase;color:var(--teal)}
+.hold{color:var(--rust)}
+h1,h2,p,fieldset{margin:0}
+h1{font:normal clamp(1.95rem,4.8vw,3.05rem)/1.05 Georgia,serif;letter-spacing:-.03em;margin:20px 0 9px}
+h2{font-size:1.16rem;line-height:1.3;letter-spacing:-.012em}
+.intro{max-width:90ch;color:var(--soft)}
+p+ p{margin-top:8px}
+.frame{background:white;border:1px solid var(--line);border-radius:15px;padding:clamp(13px,2.3vw,22px);margin-top:15px}
+button,select{font:inherit;min-height:44px;color:var(--ink);border:1px solid #99afb2;background:white;border-radius:8px;padding:6px 11px;cursor:pointer;touch-action:manipulation}
+button:hover,select:hover{background:#e9f6f1}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c64c25;outline-offset:3px}
+button{font-weight:650}
+.choice{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.94rem}
+.modes{display:flex;gap:4px}
+.modes button{padding:4px;min-width:48px}
+.modes button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.top{padding-bottom:13px}
+.meta{font-size:.87rem;color:var(--soft);justify-content:flex-start;gap:6px 14px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,2vw,20px)}
+.case{border-radius:10px;background:#f3f7f6;padding:12px clamp(9px,1.7vw,17px) 14px;min-width:0}
+.case label{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:680}
+.case select{min-width:0;width:62%;font-size:.97rem;font-weight:600}
+svg{display:block;max-width:100%;width:320px;margin:5px auto 0}
+svg text{font:650 16px system-ui,sans-serif;text-anchor:middle}
+svg .muted{fill:#61767e;font-weight:500}
+.stats{text-align:center;font-size:.85rem;color:var(--soft)}
+.mini{font-size:.86rem;color:var(--soft)}
+.footline{margin-top:12px}
+.footline p{max-width:76%}
+.footline button{font-size:.9rem}
+.note{font-size:.87rem;line-height:1.45;color:var(--soft)}
+#decision{font-weight:740;font-size:1.05rem}
+#answer{border-left:4px solid var(--teal);background:var(--mint);padding:12px 15px;border-radius:0 8px 8px 0;margin-top:11px}
+#answer[data-block=true]{border-color:var(--rust);background:var(--warm)}
+#why{font-size:.93rem;margin:3px 0 0}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(17px,3.5vw,42px);margin:16px 0 0}
+.chart{min-width:0}
+.chart .row{font-weight:650}
+.val{font-size:1.06rem}
+.viz{position:relative;height:13px;margin:10px 0 7px;border-radius:3px;background:#e6eeef}
+.bar{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--teal)}
+.chart[data-stop=true] .bar{background:var(--rust)}
+.chart[data-stop=true] .val{color:var(--rust)}
+.viz:after{content:"";display:block;position:absolute;left:40%;top:-5px;bottom:-5px;border-left:2px solid var(--ink)}
+.legend{color:var(--soft);font-size:.84rem;display:flex;gap:6px;justify-content:space-between}
+.limit{font-weight:580}
+.scale{margin-top:12px;border-top:1px solid var(--line);padding-top:9px}
+.tablewrap{margin:10px 0}
+table{width:100%;border-collapse:collapse;text-align:right}
+td,th{padding:10px 4px;border-bottom:1px solid #e0e8e7}
+th{font-weight:670}
+th:first-child{text-align:left}
+thead{background:#f2f6f6;font-size:.85rem}
+thead th{padding:8px 6px}
+tbody td{font:clamp(.87rem,1.8vw,1rem) ui-monospace,"DejaVu Sans Mono",monospace}
+tbody td:last-child{color:var(--teal);font-weight:680}
+tbody td:before{display:none}
+details{margin-top:13px;border-top:1px solid var(--line)}
+summary{min-height:44px;cursor:pointer;font-weight:670;padding-top:12px}
+details p{font-size:.92rem;color:var(--soft);margin:5px 0 0;max-width:87ch}
+footer{margin:15px 2px 0;font-size:.81rem;color:var(--soft)}
+[hidden]{display:none!important}
+@media(max-width:730px){
+main{padding-top:12px}
+.case label{display:block}
+.case select{display:block;width:100%;padding-left:5px;margin-top:4px}
+.charts{gap:18px}
+.chart .row{font-size:.92rem}
+.val{font-size:.98rem}
+.footline{align-items:flex-start}
+.footline p{max-width:70%}
+}
+@media(max-width:630px){
+.top{gap:7px}.meta{font-size:.8rem}
+.charts{grid-template-columns:1fr}
+.stats{font-size:.8rem}
+.footline p{max-width:100%;flex:1 1 100%}
+.case select{font-size:.94rem}
+.tablewrap table,.tablewrap tbody{display:block}
+.tablewrap thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.tablewrap tbody tr{display:grid;gap:2px 4px;grid-template-columns:auto 1fr;padding:8px 0 10px;border-top:1px solid var(--line)}
+.tablewrap td,.tablewrap th{border:none;padding:2px 0;font-size:.87rem}
+.tablewrap tbody th{grid-column:1/-1}
+.tablewrap tbody td{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:clamp(.79rem,3.7vw,.93rem)}
+.tablewrap tbody td:before{display:block;content:attr(data-label);font:500 .82rem system-ui,sans-serif;color:var(--soft)}
+header .kicker{font-size:.68rem}
+}
+@media(max-width:410px){
+.frame{padding:11px}
+h1{font-size:1.8rem}.case{padding:9px 5px}.case label{font-size:.89rem}.case select{font-size:.82rem}
+.stats{font-size:.76rem}.modes button{min-width:44px}
+}
+@media print{body{background:white;font-size:10pt}main{width:100%;padding:0}.frame{break-inside:avoid;margin-top:8px;padding:12px}button:not([aria-pressed=true]),details{display:none}svg{width:215px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="kicker">X6-SCALE &nbsp; / &nbsp; I1.5 &nbsp; · &nbsp; N26</div><div class="kicker hold">P3 · HOLD</div></header>
+<h1>Wer ist direkt mit dem Ende verbunden?</h1>
+<p class="intro">Zwei Ordnungen können gleich viele Verbindungen haben und trotzdem andere Gewichte bei 16 und 19 verlangen. Wählen Sie für beide Fälle, welche Ereignisse zusätzlich direkt zum Endereignis <i>T</i> führen.</p>
+<noscript>Für den interaktiven Vergleich ist JavaScript erforderlich. Die Datei funktioniert ohne Internetzugang.</noscript>
+<section class="frame" aria-label="Endverknüpfungen auswählen">
+<div class="top">
+<div class="choice"><span id="modename">Modus</span><div role="group" class="modes" aria-labelledby="modename">
+<button id="mL" aria-pressed="true">L</button><button id="mB" aria-pressed="false">B</button><button id="mU" aria-pressed="false">U</button>
+</div></div>
+<div class="meta"><span>D = 1941</span><span>a = 0</span><span>W = 2049</span><span>K = 2S</span><span>w<sub>T</sub> = 2⁻²⁰</span></div>
+</div>
+<div class="duo">
+<div class="case">
+<label for="a">Fall A<select id="a"><option value="0">Grundform</option><option value="1" selected>+11</option><option value="2">+11 und 13</option><option value="3">+13</option></select></label>
+<svg id="gA" viewBox="0 0 260 126" role="img" aria-label="Direkte Vorgänger in Fall A"></svg>
+<div class="stats" id="sA"></div>
+</div>
+<div class="case">
+<label for="b">Fall B<select id="b"><option value="0">Grundform</option><option value="1">+11</option><option value="2">+11 und 13</option><option value="3" selected>+13</option></select></label>
+<svg id="gB" viewBox="0 0 260 126" role="img" aria-label="Direkte Vorgänger in Fall B"></svg>
+<div class="stats" id="sB"></div>
+</div>
+</div>
+<div class="row footline"><p id="contrast" class="note"></p><button id="swap">A ⇄ B tauschen</button></div>
+</section>
+<section class="frame" aria-labelledby="frage">
+<h2 id="frage">Genügt eine Schätzung für beide Fälle?</h2>
+<div id="answer" role="status" aria-live="polite" aria-atomic="true"><div id="decision"></div><p id="why"></p></div>
+<div class="charts">
+<div class="chart" id="cx">
+<div class="row"><span>x = w₁₆</span><span class="val" id="vx"></span></div>
+<div class="viz" aria-hidden="true"><div class="bar" id="bx"></div></div>
+<div class="legend"><span class="limit">2e<sub>x</sub> = 4,4 · 10⁻⁹</span><span id="tx"></span></div>
+</div>
+<div class="chart" id="cy">
+<div class="row"><span>y = w₁₉</span><span class="val" id="vy"></span></div>
+<div class="viz" aria-hidden="true"><div class="bar" id="by"></div></div>
+<div class="legend"><span class="limit">2e<sub>y</sub> = 0,106 · 10⁻⁹</span><span id="ty"></span></div>
+</div>
+</div>
+<p class="note scale">Die Balken zeigen den absoluten Abstand im Verhältnis zur doppelten Fehlertoleranz. Die dunkle Linie markiert die Grenze. Für eine gemeinsame Schätzung müssen beide Balken davor enden.</p>
+</section>
+<section class="frame" aria-labelledby="felder">
+<h2 id="felder">Gewichte und Flüsse am Schnitt nach 19</h2>
+<p class="note">Die letzte Spalte zeigt Fall B minus Fall A in Milliardsteln. Alle Werte sind dimensionslos.</p>
+<div class="tablewrap">
+<table aria-label="Stationäre Modellwerte und ihre Änderungen">
+<thead><tr><th scope="col">Grösse</th><th scope="col" id="hA">Fall A</th><th scope="col" id="hB">Fall B</th><th scope="col">Δ · 10⁹</th></tr></thead>
+<tbody id="values"></tbody>
+</table>
+</div>
+<p class="note" id="flow"></p><p class="note"><strong>Einordnung.</strong> Der Vergleich betrifft eindeutige stationäre Lösungen verschiedener Ordnungen. Er belegt keine rückwärts laufende Signalübertragung. Eine lokale physikalische Dynamik ist weiterhin offen.</p>
+<details>
+<summary>Wie wird die Schätzung beurteilt?</summary>
+<p>Ein gemeinsames Schätzpaar muss in beiden Fällen für x einen absoluten Fehler unter 2,2 · 10⁻⁹ und für y einen Fehler unter 5,3 · 10⁻¹¹ erreichen. Der jeweilige Mittelwert halbiert den Abstand. Jede andere Schätzung macht den Fehler in mindestens einem der Fälle grösser. Bei einem Abstand von genau zwei Fehlertoleranzen ist die strikte Vorgabe bereits verfehlt.</p>
+<p id="midpoint"></p>
+<p>Ein passendes Schätzpaar besagt nur, dass beide Fehler klein genug sind. Genaue stationäre Lösungen müssen alle Gleichungen erfüllen.</p>
+</details>
+<details>
+<summary>Wie viel Zusatzinformation genügt?</summary>
+<p>Wenn der Modus und alle Grunddaten bekannt sind, unterscheiden sich die vier exakten Gewichtspaare. Vier mögliche Nachrichten benötigen bei fester Länge zwei Bit.</p>
+<p>Für die angegebenen Fehlertoleranzen genügt ein Bit. Es kennzeichnet, ob nur 13 zusätzlich mit T verbunden ist. Für diesen Fall verwendet man das eigene Paar. Die übrigen drei Varianten teilen sich eine Schätzung, die jeweils die Mitte aus kleinstem und grösstem Wert verwendet. Ohne dieses Bit scheitert bereits der Vergleich von +11 mit +13.</p>
+<p>Diese Einteilung bezieht sich auf die gezeigten vier Varianten bei D = 1941. Eine Übertragung des Bits muss vor der Bestimmung der Gewichte möglich sein.</p>
+</details>
+<details>
+<summary>Was verändert sich an der Ordnung?</summary>
+<p>Die ersten 25 Ereignisse und ihre Beziehungen bleiben unverändert. Die Grafik zeigt nur die direkten Vorgänger von T = 25. Die Ereignisse 23 und 24 bleiben verbunden. Grün markiert zusätzliche direkte Verbindungen. Grau markierte Ereignisse sind vorhanden, aber mit T unvergleichbar. Die Gesamtzahl der Relationen umfasst auch indirekte Beziehungen.</p>
+<p>Eine neue Verbindung verändert je nach Zwischenereignissen auch die Kopplungen anderer Vorgänger zu T. Bei +11 wechselt die Kopplung von 6 zu T gegenüber der Grundform nicht. Bei +13 ändert sie sich von 16 auf −8. Die hier betrachteten Ergänzungen lassen die Kopplungen aus dem Bereich {0, 1, 2, 15, 16, 19} zu T unverändert.</p>
+<p>R₁₆ und R₁₉ sind die vorzeichenbehafteten Summen der Beiträge von 16 und 19 zu Ereignissen ausserhalb dieses Bereichs. Es gilt R₁₆ = G₁₆ x − (t₁₉ − t₁₆)y und R₁₉ = G₁₉ y. Die Zeitkoeffizienten bleiben in diesem Vergleich gleich.</p>
+</details>
+<details>
+<summary>Wie weit reicht die Aussage?</summary>
+<p>Die Anzeige verwendet zwölf vorab berechnete Beispiele aus drei Modi und vier Ordnungen bei festen Eingaben. Sie zeigt nur die für diese Präparation zulässigen Fälle in N26. Bei anderen Eingabewerten können Varianten wegfallen. Für D = 1941 stimmen die Präparationen in L und U überein. Die Auswahl einer anderen Verknüpfung erweitert den bisherigen Versuch mit fester Ordnung.</p>
+<p>Die vollständige stationäre Aufgabe bestimmt für jede gezeigte Ordnung ein eindeutiges Paar. Aus dem gemeinsamen frühen Zustand allein ist die gewählte Fortsetzung nicht ablesbar, sofern sie vorher unbekannt bleibt. Eine bei der Präparation mitgeteilte Fortsetzung würde die Eingaben unterscheidbar machen.</p>
+<p>Die interne Prüfung lässt P3 auf HOLD.</p>
+<p>Die Datei berechnet Differenzen aus den auf 24 Nachkommastellen gerundeten Beispielwerten. Die Einzelwerte in der Tabelle sind auf 15 Stellen nach dem Komma gerundet, die Differenzen werden vor dieser Anzeigerundung berechnet. Die vollständigen Nachweise enthält das Prüfpaket.</p>
+</details>
+</section>
+<footer><span>X6-SCALE I1.5 · Interner Modellvergleich</span><button id="reset">Ausgangsvergleich laden</button></footer>
+</main>
+<script type="application/json" id="examples">[{"Modus":"L","N":26,"D":"1941","W":"2049","a":"0","extra":[],"x":"0.040953465862471487997298","y":"0.006535910765052570758926","R16":"-0.047477996239797923003839","R19":"-0.006538304487925442000808","t3":"3.166665284340800879415918"},{"Modus":"L","N":26,"D":"1941","W":"2049","a":"0","extra":[11],"x":"0.040953466465911298114739","y":"0.006535910788278470174231","R16":"-0.047477996866367294385110","R19":"-0.006538304511159847708300","t3":"3.166665284602087021380564"},{"Modus":"L","N":26,"D":"1941","W":"2049","a":"0","extra":[11,13],"x":"0.040953467508561956846239","y":"0.006535910802105603279714","R16":"-0.047477997922704309738223","R19":"-0.006538304524992044886102","t3":"3.166665284525263609366321"},{"Modus":"L","N":26,"D":"1941","W":"2049","a":"0","extra":[13],"x":"0.040953474922765407300692","y":"0.006535910884017121424069","R16":"-0.047478005417834251857162","R19":"-0.006538304606933562441645","t3":"3.166665283649356048741801"},{"Modus":"B","N":26,"D":"1941","W":"2049","a":"0","extra":[],"x":"0.037931280727931504073191","y":"0.006461166983149111583629","R16":"-0.044381509216775956658914","R19":"-0.006463533331734484307200","t3":"3.166665260508645891095586"},{"Modus":"B","N":26,"D":"1941","W":"2049","a":"0","extra":[11],"x":"0.037931281268065932667659","y":"0.006461167004877651373134","R16":"-0.044381509778551776511027","R19":"-0.006463533353470981993402","t3":"3.166665260771049255098904"},{"Modus":"B","N":26,"D":"1941","W":"2049","a":"0","extra":[11,13],"x":"0.037931282331555903748127","y":"0.006461167019189028384671","R16":"-0.044381510856209331477628","R19":"-0.006463533367787600427554","t3":"3.166665260694028757642834"},{"Modus":"B","N":26,"D":"1941","W":"2049","a":"0","extra":[13],"x":"0.037931289974711603580574","y":"0.006461167106453840138277","R16":"-0.044381518585611641748703","R19":"-0.006463533455084372191540","t3":"3.166665259815427180624359"},{"Modus":"U","N":26,"D":"1941","W":"2049","a":"0","extra":[],"x":"0.040953465862471487997298","y":"0.006535910765052570758926","R16":"-0.047477996239797923003839","R19":"-0.006538304487925442000808","t3":"3.166665284340800879415918"},{"Modus":"U","N":26,"D":"1941","W":"2049","a":"0","extra":[11],"x":"0.040953466465911298114739","y":"0.006535910788278470174231","R16":"-0.047477996866367294385110","R19":"-0.006538304511159847708300","t3":"3.166665284602087021380564"},{"Modus":"U","N":26,"D":"1941","W":"2049","a":"0","extra":[11,13],"x":"0.040953467508561956846239","y":"0.006535910802105603279714","R16":"-0.047477997922704309738223","R19":"-0.006538304524992044886102","t3":"3.166665284525263609366321"},{"Modus":"U","N":26,"D":"1941","W":"2049","a":"0","extra":[13],"x":"0.040953474922765407300692","y":"0.006535910884017121424069","R16":"-0.047478005417834251857162","R19":"-0.006538304606933562441645","t3":"3.166665283649356048741801"}]</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const rows=JSON.parse(el('examples').textContent);
+const variants=['Grundform','+11','+11 und 13','+13'];
+const pairs=[[],[11],[11,13],[13]];
+const limits={x:4400000000000000n,y:106000000000000n};
+const abs=x=>x<0n?-x:x;
+const asInt=x=>BigInt(x.replace('.',''));
+function fmt(v,places,shift=0,sign=false){
+ const m=10n**BigInt(24-places-shift), n=(abs(v)+m/2n)/m;
+ const t=String(n).padStart(places+1,'0');
+ return (n===0n?'':v<0n?'−':sign?'+':'')+t.slice(0,-places)+','+t.slice(-places);
+}
+function passes(dx,dy){return abs(dx)<limits.x && abs(dy)<limits.y}
+function graph(id,r){
+ const tag=el('g'+id),p=r.extra;
+ const arr=[11,23,24,13],active=arr.filter(i=>i>20||p.includes(i));
+ let ink='',nodes='';
+ for(const [index,k] of arr.entries()){
+   const px=28+68*index, extra=k<20, yes=active.includes(k);
+   const color=extra?'#006d65':'#183e53';
+   if(yes){
+     const x=130+(px-130)*0.20;
+     ink+='<path d="M '+px+' 43 L '+x+' 89" fill="none" stroke="'+color+'" stroke-width="'+(extra?3:2)+'"/>';
+   }
+   nodes+='<circle cx="'+px+'" cy="26" r="19" fill="'+(yes?color:'#f3f7f6')+'" stroke="'+(yes?color:'#93a8af')+'" stroke-width="1.5"'+(yes?'':' stroke-dasharray="3 3"')+'/>';
+   nodes+='<text x="'+px+'" y="31.5" fill="white"'+(yes?'':' class="muted"')+'>'+k+'</text>';
+ }
+ tag.innerHTML=ink+nodes+'<rect x="90" y="85" width="80" height="35" rx="17" fill="#102f43"/><text x="130" y="108" fill="white">T = 25</text>';
+ tag.setAttribute('aria-label','Fall '+id+'. Direkte Vorgänger von T sind '+active.join(', ')+'.');
+ el('s'+id).textContent=(205+p.length)+' Relationen · '+active.length+' direkte Vorgänger';
+}
+let mode='L';
+function render(){
+ const a=+el('a').value,b=+el('b').value;
+ const current=rows.filter(r=>r.Modus===mode);
+ const get=i=>current.find(r=>String(r.extra)===String(pairs[i]));
+ const first=get(a),second=get(b);
+ for(const m of 'LBU')el('m'+m).setAttribute('aria-pressed',String(mode===m));
+ graph('A',first);graph('B',second);
+ const same=a===b;
+ el('contrast').textContent=same?'Beide Fälle verwenden dieselbe Ordnung. Wählen Sie eine andere Variante für einen der Fälle.':
+ first.extra.length===second.extra.length?'Gleiche Anzahl von Relationen und direkten Vorgängern. Nur einer der Vorgänger wechselt zwischen 11 und 13.':
+ 'Die Ereignisse 23 und 24 bleiben direkte Vorgänger. Grün markiert die zusätzlichen Verbindungen zum Ende.';
+ const vals={},delta={};
+ const captions={x:'x',y:'y',R16:'R₁₆',R19:'R₁₉'};
+ for(const key of Object.keys(captions)){
+   vals[key]=[asInt(first[key]),asInt(second[key])];
+   delta[key]=vals[key][1]-vals[key][0];
+ }
+ const ok=passes(delta.x,delta.y);
+ el('answer').dataset.block=String(!ok);
+ el('decision').textContent=same?'Ja. Die beiden Fälle sind identisch.':ok?'Ja. Ein gemeinsames Schätzpaar genügt.':'Nein. Eine gemeinsame Schätzung scheitert.';
+ const reasons=[];
+ for(const key of ['x','y']){
+   const d=abs(delta[key]), lim=limits[key],stop=d>=lim;
+   if(stop)reasons.push(key);
+   const ratio=Number(d)/Number(lim);
+   el('c'+key).dataset.stop=String(stop);
+   el('v'+key).textContent='|Δ'+key+'| = '+fmt(d,6,9)+' · 10⁻⁹';
+   el('b'+key).style.width=(ratio*40).toFixed(7)+'%';
+   el('t'+key).textContent=(ratio*100).toFixed(1).replace('.',',')+' % der Grenze';
+ }
+ el('why').textContent=same?'Die Differenzen verschwinden.':
+ ok?'Die Mitte zwischen den jeweiligen Werten hält beide Fehlertoleranzen ein.':
+ reasons.length===2?'Beide Abstände erreichen oder überschreiten die jeweilige Grenze.':
+ 'Bei '+reasons[0]+' ist der Abstand zu gross. Für '+(reasons[0]==='x'?'y':'x')+' allein würde die Mitte genügen.';
+ el('hA').textContent='A · '+variants[a]; el('hB').textContent='B · '+variants[b];
+ el('values').innerHTML=Object.keys(captions).map(k=>
+   '<tr><th scope="row">'+captions[k]+'</th><td data-label="A · '+variants[a]+'">'+fmt(vals[k][0],15)+
+   '</td><td data-label="B · '+variants[b]+'">'+fmt(vals[k][1],15)+'</td><td data-label="Δ · 10⁹">'+fmt(delta[k],6,9,true)+'</td></tr>'
+ ).join('');
+ el('flow').textContent=same?'Die beiden Flusssummen stimmen zwischen A und B überein.':
+ 'Von Fall A zu Fall B '+(delta.R16<0n?'sinkt':'steigt')+' R₁₆ um '+fmt(abs(delta.R16),6,9)+' · 10⁻⁹ und R₁₉ '+
+ (delta.R19<0n?'sinkt':'steigt')+' um '+fmt(abs(delta.R19),6,9)+' · 10⁻⁹.';
+ el('midpoint').textContent='Der grössere der beiden Fehler bei der Mittenschätzung beträgt für x ungefähr '+
+ fmt(abs(delta.x)/2n,7,9)+' · 10⁻⁹ und bei y ungefähr '+fmt(abs(delta.y)/2n,7,9)+' · 10⁻⁹.';
+}
+for(const m of 'LBU')el('m'+m).onclick=()=>{mode=m;render()};
+el('a').onchange=el('b').onchange=render;
+el('swap').onclick=()=>{const v=el('a').value;el('a').value=el('b').value;el('b').value=v;render()};
+el('reset').onclick=()=>{mode='L';el('a').value='1';el('b').value='3';render();el('mL').focus()};
+render();
+</script>
+</body>
+</html>

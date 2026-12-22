@@ -1,0 +1,211 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=22mm,bottom=22mm,left=18mm,right=18mm,headheight=15pt,footskip=27pt]{geometry}
+
+\usepackage{fontspec,amsmath,unicode-math}
+\setmainfont[BoldFont={Lato Bold}]{P052}
+\setsansfont{Lato}
+\setmathfont{Latin Modern Math}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{booktabs,calc,longtable,array,fancyhdr,titlesec,needspace,xcolor}
+\definecolor{navy}{HTML}{112E42}
+\definecolor{teal}{HTML}{006D65}
+\definecolor{sub}{HTML}{446072}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksdepth=3,pdftitle={X6-SCALE | I1.5 · Endverknüpfung}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\bfseries\small\color{teal}X6-SCALE\hspace{1em} / \hspace{1em} CST-DUST / RAX-CQG}
+\rhead{\sffamily\small\color{sub}I1.5 · Endverknüpfung\quad ·\quad 22. Dezember 2026}
+\lfoot{\sffamily\footnotesize\color{sub}CST-DUST\quad /\quad Interner Modelltest\quad ·\quad N25 und N26}
+\rfoot{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\footrulewidth}{.25pt}
+\titleformat{\section}{\fontsize{21}{25}\selectfont\bfseries\color{navy}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{teal}}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{navy}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{2pt}
+\setcounter{secnumdepth}{-1}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\LTpre{5pt}\setlength\LTpost{5pt}
+\setlength\tabcolsep{5pt}
+\setlength\emergencystretch{3em}
+\renewcommand\arraystretch{1.18}
+\providecommand{\tightlist}{\setlength{\itemsep}{3pt}\setlength{\parskip}{1pt}}
+\linespread{1.025}\raggedbottom\clubpenalty=9000\widowpenalty=9000
+\begin{document}\color{navy}\raggedright
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\parskip}{4pt}
+
+\definecolor{rust}{HTML}{A54125}
+\definecolor{mint}{HTML}{E1F2ED}
+\definecolor{sunset}{HTML}{FFE9DB}
+\setlength{\fboxsep}{9pt}
+\newcommand{\boxtext}[2]{\par\smallskip\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\smallskip}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\parskip}{5pt}
+\newcommand{\seite}[2]{\clearpage\section{#1}\vspace{-4pt}{\sffamily\small\bfseries\color{teal}#2}\par\smallskip}
+\newcommand{\fuss}[1]{\vfill{\footnotesize\sffamily\color{sub}#1}\par}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\alt}{\href{https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/601}{I1.4 · GitHub \#601}}
+\newcommand{\basis}{\varnothing}
+\newcommand{\gen}{\code{python3 -IBS verify.py}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\ball}[3]{\node[ev,fill=#3] (p#1) at (#2,0) {#1}}
+{\sffamily\bfseries\color{teal}X6-SCALE \quad / \quad I1.5 \qquad FORSCHUNGSBERICHT \quad 1.0}\par
+\vspace{3mm}
+{\fontsize{26}{30}\selectfont\bfseries Kann ein lokaler Zustand die beiden Flüsse vorhersagen?\par}
+\vspace{2mm}
+{\large\color{sub}Ein Test mit zwei möglichen Enden derselben frühen Präparation}\par
+\boxtext{mint}{\textbf{Es kommt darauf an, wann die Endverknüpfung feststeht.} Bleibt sie bis zum letzten Ereignis frei, kann ein früher Zustand die stationären Flüsse in N26 im Allgemeinen nicht eindeutig festlegen. Schon eine einzige andere Verbindung am Ende verändert das erforderliche Gewicht bei 16 stärker, als eine gemeinsame Schätzung toleriert.}
+\subsection{Zwei gleich grosse Ordnungen}
+Wir wählen in N26 den Modus L mit \(D=1941\), \(a=0\), \(W=2049\) und \(K=2S\). Alle bisherigen Ereignisse, Quellen und Anfangsreaktionen bleiben vorgegeben. Zum Endereignis \(T=25\) kommt zu den beiden bisherigen direkten Vorgängern genau ein weiterer hinzu.
+\begin{center}
+\begin{tikzpicture}[x=1.4cm,y=1.16cm,ev/.style={circle,draw=navy,minimum size=7.1mm,inner sep=1pt,font=\sffamily\small\bfseries},fl/.style={-{Stealth[length=2.1mm]},thick,navy}]
+\foreach \x/\z/\l in {0/11/A,5.9/13/B}{
+\begin{scope}[shift={(\x,0)}]
+\node[font=\sffamily\bfseries,anchor=west] at (-.65,.85) {Fall \l};
+\node[ev,fill=mint] (a) at (0,0) {23};
+\node[ev,fill=mint] (b) at (1.5,0) {24};
+\node[ev,fill=sunset,draw=rust] (c) at (3,0) {\z};
+\node[ev,fill=navy,text=white] (d) at (1.5,-1.18) {25};
+\draw[fl] (a)--(d);\draw[fl] (b)--(d);\draw[fl,draw=rust,line width=1.2pt] (c)--(d);
+\end{scope}}
+\end{tikzpicture}\\[-2pt]
+{\footnotesize\color{sub}Nur die direkten Vorgänger von 25 sind gezeichnet. Jede Ordnung enthält 206 strikte Relationen.}
+\end{center}
+\begin{center}\small
+\begin{tabular}{@{}llrr@{}}\toprule
+Fall & Neue Relation & Gewicht \(x=w_{16}\) & Gewicht \(y=w_{19}\)\\\midrule
+A & \(11\prec25\) & \(0{,}040953466465911\) & \(0{,}006535910788278\)\\
+B & \(13\prec25\) & \(0{,}040953474922765\) & \(0{,}006535910884017\)\\\bottomrule
+\end{tabular}
+\end{center}
+Die Werte von \(x\) liegen um rund \(8{,}457\cdot10^{-9}\) auseinander. Selbst die bestmögliche gemeinsame Schätzung verfehlt mindestens einen Fall um rund \(4{,}228\cdot10^{-9}\) oder mehr. Erlaubt sind weniger als \(2{,}2\cdot10^{-9}\). Für \(y\) allein gibt es bei diesen zwei Fällen noch eine gemeinsame Schätzung.
+\boxtext{sunset}{\textbf{Grenze der Aussage.} Wir erweitern gezielt die bisher festgelegte Endordnung. Für jede feste zulässige Ordnung bleibt die stationäre Lösung eindeutig. Der Vergleich zweier Lösungen belegt keine Signalübertragung in die Vergangenheit. \textbf{P3 bleibt auf HOLD.}}
+\fuss{22. Dezember 2026 \quad · \quad Anschluss an \alt\quad · \quad Alle Grössen sind dimensionslos.}
+
+\seite{Was bis zum letzten Ereignis gleich bleibt}{01 \quad Vergleichsregel und Herkunft der beiden Flusssummen}
+\subsection{Was darf eine frühe Regel wissen?}
+Wir geben der Regel bei 16 sogar den Modus, die volle Präparation \(D,a\), den Zweig \(s\), die Steifigkeit \(K\), das Stellwort \(W\), die Anfangsreaktionen und das Endgewicht mit. Die strikte Vergangenheit von 16 besteht aus \(0,1,2,15\). Dort sind die vorgegebenen Zeiten, Gewichte und Reaktionen in beiden Fällen gleich. Die zusätzliche Wahl am Ende sei noch frei. Ein weiterer früher Zustand, der sie schon bestimmt, würde diese Voraussetzung ändern.
+
+Die Ordnung vor der Geburt von \(T\) ist dieselbe. Die \emph{berechneten} Felder auf dieser Ordnung müssen dagegen nicht übereinstimmen. So ändert sich etwa \(t_3\), obwohl \(W\) gleich bleibt. Ereignis 3 ist mit 16 unvergleichbar. Zu der Vergangenheit von 19 gehört bereits das Gewicht bei 16. Der erste Widerspruch auf dem Pfad zu den beiden Gewichten liegt daher bei 16.
+\subsection{Wie kann die nächste Verbindung einen Unterschied machen?}
+Die Kopplung einer Relation folgt aus der Zahl \(r\) ihrer Zwischenereignisse. Die Folge lautet \((1,-9,16,-8,0)\) für \(r=0,1,2,3,\ge4\), ergänzt um die sechs festen Korrekturen des Modells. Im Fall B steigen die Zwischenzahlen auf den Relationen von 4, 5 und 6 nach 25 von zwei auf drei. Ihre Kopplungen wechseln von 16 auf \(-8\). Die neue direkte Verbindung hat Kopplung 1. Im Fall A betrifft der Wechsel nur 4 und 5. Die Reaktionsgleichungen dieser Ereignisse ändern sich. Alle vorgeschriebenen Zeitgleichungen \(F_j=0\) behalten ihre Form.
+
+Für \(I=\{0,1,2,15,16,19\}\) bleiben sogar \emph{alle} Kopplungen mit Start in \(I\) unverändert. Bei einer vollständigen stationären Lösung verändern sich die Werte in den Flusssummen, weil die äusseren Gewichte und Zeiten neu bestimmt werden.
+\subsection{Zwei Bilanzgleichungen als Messvorschrift}
+Mit \(f_{ij}=c_{ij}w_j(t_j-t_i)\), \(G_j=\sum_{i\prec j}c_{ij}(t_j-t_i)\) und \(\ell=t_{19}-t_{16}\) sind die Summen zu Zielen ausserhalb von \(I\)
+\[
+ R_i=\sum_{i\prec j,\ j\notin I} f_{ij},\qquad
+ \binom{R_{16}}{R_{19}}=
+ \begin{pmatrix}G_{16}&-\ell\\0&G_{19}\end{pmatrix}\binom{x}{y}.
+\]
+Das folgt aus \(J_i=\sum_{i\prec j}f_{ij}-w_iG_i=0\) bei 16 und 19. Die einzige innere ausgehende Relation ist \(16\prec19\). Die lokale Zeitgleichung \(F_j=19+\sum_{i\prec j}c_{ij}(t_j-t_i)^2=0\) fixiert die beiden Zeiten durch die zulässigen Wurzeln. Die Matrix ist konstant und ihre Determinante ist grösser als eins.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Fall von Seite 1 & \(R_{16}\) & \(R_{19}\)\\\midrule
+A & \(-0{,}047477996866367\) & \(-0{,}006538304511160\)\\
+B & \(-0{,}047478005417834\) & \(-0{,}006538304606934\)\\\bottomrule
+\end{tabular}
+\end{center}
+\fuss{Direkte Summation in \code{messung.py}, Gegenkontrolle über die innere Matrix in \code{transfer.py}.}
+
+\seite{Welche Enden überhaupt zulässig sind}{02 \quad Vollständige Auszählung bei unveränderten Kopplungen aus dem Ideal}
+Das Endereignis \(T=N-1\) behält sämtliche bisherigen Vorgänger. Als zusätzliche Vorgänger stehen genau die neun Ereignisse \(7,8,9,10,11,12,13,14,18\) zur Wahl. Eine neue Vorgängermenge muss alle Vorgänger ihrer Elemente enthalten. In jeder Ordnung erfüllen 18 der \(2^9=512\) Teilmengen diese Forderung. Darin ist die leere Ergänzung enthalten.
+
+Wir verlangen ferner, dass die Kopplungen mit Start in \(I\) gleich bleiben. In N25 bleiben sieben Mengen. In N26 ist bei jeder dieser sieben Mengen zusätzlich die Aufnahme von 18 möglich, also bleiben vierzehn. Alle 21 Fälle wurden mit den vollständigen Gleichungen in den drei Modi L, B und U geprüft.
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}\toprule
+Zusatz vor \(T\) & N25, alle & N26, L & N26, B & N26, U\\\midrule
+Keiner & zulässig & zulässig & zulässig & zulässig\\
+11 & \(w_{10}<0\) & zulässig & zulässig & \(D>D_U^*\)\\
+13 & \(w_{10}<0\) & \(D<D_L^*\) & \(D>D_B^*\) & zulässig\\
+11 und 13 & \(w_{10}<0\) & zulässig & zulässig & zulässig\\
+11 und 12 & Zeitfehler & Zeitfehler & Zeitfehler & Zeitfehler\\
+11, 12 und 13 & Zeitfehler & Zeitfehler & Zeitfehler & Zeitfehler\\
+11, 12, 13 und 14 & \(w_{10}<0\) & \(w_{10}<0\) & \(w_{10}<0\) & \(w_{10}<0\)\\
+Jede Zeile zusätzlich mit 18 & entfällt & Zeitfehler & Zeitfehler & Zeitfehler\\\bottomrule
+\end{tabular}
+\end{center}
+{\small\color{sub}Ein Zeitfehler bedeutet, dass bei positiven Gewichten die notwendige Ordnung \(t_8<t_{10}\) verletzt wäre. In N25 verändert die Aufnahme von 18 bereits eine Kopplung aus dem Ideal.}
+\subsection{Die Grenzen hängen von der Präparation ab}
+Bei festem \(a,W\) besitzt jede bedingte Zeile genau eine Schwelle. Die mittlere Spalte schliesst alle Schwellen im geprüften Bereich ein. Rechts steht der Spezialfall \(a=0,W=2049\), gerundet.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}\toprule
+Modus & Offenes Intervall für \(D^*\) & Referenzwert \(D^*\) & Grenze\\\midrule
+L & \((1944{,}76,1945{,}33)\) & \(1945{,}03984507\) & \(t_8=t_9\)\\
+B & \((1913{,}18,1916{,}33)\) & \(1914{,}57624981\) & \(t_8=t_9\)\\
+U & \((1940{,}99967,1940{,}99976)\) & \(1940{,}99971549\) & \(w_{10}=0\)\\\bottomrule
+\end{tabular}
+\end{center}
+An der Grenze selbst ist die Lösung unzulässig. Für L und B entscheidet das Vorzeichen von \(X_9w_8-X_8w_9\) mit \(X_i=w_it_i\). In U entscheidet \(w_{10}\). Rationale Ableitungsschranken sichern strenge Monotonie in \(D\). Alle weiteren Bedingungen folgen auf der jeweils zulässigen Seite.
+\boxtext{mint}{\textbf{Eine robuste Auswahl.} Soll dieselbe Zusatzmenge im ganzen Präparationsbereich aller drei Modi gelten, bleibt in N25 nur die Grundform. Für N26 sind die Grundform und die gemeinsame Aufnahme von 11 und 13 möglich. Die Forderung allein liefert für N26 noch keine eindeutige Wahl.}
+\fuss{Die Auszählung erfasst ausschliesslich das Hinzufügen von Relationen nach \(T\). Weglassen, Umordnen und weitere Ereignisse sind eigene Versuche.}
+
+\seite{Eine Nachricht über die Endverknüpfung}{03 \quad Was eine frühe Festlegung leisten kann und welche Annahme sie benötigt}
+Für N26 seien die vier Ergänzungen in der Reihenfolge \(0=\basis\), \(1=\{11\}\), \(2=\{11,13\}\), \(3=\{13\}\) nummeriert. In jedem Vergleich sind alle übrigen Eingangsdaten einschliesslich \(a\) und \(W\) gleich. Die folgenden offenen Intervalle gelten über alle drei Parameterbereiche, wo beide Varianten zulässig sind. Die Einheit in beiden Spalten ist \(10^{-9}\).
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Wechsel & \(10^9\,\Delta x\) & \(10^9\,\Delta y\)\\\midrule
+Grundform zu 11 & \((0{,}51,0{,}62)\) & \((0{,}021,0{,}024)\)\\
+Grundform zu 11 und 13 & \((1{,}57,1{,}67)\) & \((0{,}035,0{,}038)\)\\
+Grundform zu 13 & \((9{,}02,9{,}35)\) & \((0{,}118,0{,}125)\)\\
+11 zu 11 und 13 & \((1{,}02,1{,}09)\) & \((0{,}013,0{,}015)\)\\
+11 zu 13 & \((8{,}40,8{,}83)\) & \((0{,}094,0{,}104)\)\\
+11 und 13 zu 13 & \((7{,}36,7{,}77)\) & \((0{,}080,0{,}090)\)\\\bottomrule
+\end{tabular}
+\end{center}
+Bei jedem Wechsel in der Tabelle nehmen beide Gewichte zu und beide äusseren Flusssummen ab. Für die gleich grossen Ordnungen von Seite 1 gilt sogar \(\Delta R_{16}<-8{,}50\cdot10^{-9}\) und \(\Delta R_{19}<-9{,}4\cdot10^{-11}\). Die Kombination von 11 und 13 macht einen Grossteil der Änderung durch 13 allein rückgängig. Die Wirkungen lassen sich nicht einfach addieren.
+\subsection{Exakte stationäre Gewichte}
+Bei \(D=1941\) sind in jedem Modus alle vier Varianten für den ganzen untersuchten Bereich von \(a,W\) zulässig. Schon \(x\) allein unterscheidet die vier Fälle. Erhält eine ansonsten identisch vorbereitete Regel eine Nachricht über die Endwahl, benötigt sie mindestens vier unterscheidbare Werte. Zwei Bit fester Länge reichen zur Auswahl des richtigen stationären Problems. Einen lokalen Algorithmus für dessen Lösung liefert diese Zählung nicht.
+\subsection{Schätzungen mit den bisherigen absoluten Fehlergrenzen}
+Wir verlangen \(|\widehat x-x|<2{,}2\cdot10^{-9}\) und \(|\widehat y-y|<5{,}3\cdot10^{-11}\). Für zwei Fälle muss jeder Abstand kleiner sein als das Doppelte der zugehörigen Grenze. Die Grundform und die Ergänzung nur um 13 überschreiten beide doppelten Grenzen.
+\boxtext{mint}{\textbf{Ein Bit reicht.} Das Bit meldet, ob ausschliesslich 13 hinzukommt. Falls ja, gilt die eigene Lösung. Sonst reicht sogar das Paar der Grundform. Es weicht von den Varianten mit 11 um weniger als \(1{,}67\cdot10^{-9}\) bzw. \(3{,}8\cdot10^{-11}\) ab. Ist die Ergänzung nur um 13 bereits ausgeschlossen, entfällt das Bit.}
+Die Nachricht betrifft ausschliesslich die Endwahl. Die Information über \(a\) aus der Vorstudie wird hier vorausgesetzt. Ein Schätzwert für das Gewichtspaar erfüllt im Allgemeinen nicht die übrigen stationären Gleichungen des gewählten Falls.
+\fuss{Die Intervallrechnung vergleicht Lösungen mit derselben Eingabe. Zwei separat gerundete Gewichtstabellen wären für diese kleinen Differenzen zu ungenau.}
+
+\seite{Was sich lokal berechnen lässt}{04 \quad Aufteilungsregel und zwei unabhängige Prüfungen der Voraussetzungen}
+Setze \(A=-G_{16}\), \(B=-G_{19}\). Die beiden Beträge der vorzeichenbehafteten Nettoeingänge aus \(0,1,2,15\) sind \(C_{16}=Ax\) und \(C_{19}=(B+\ell)y\). Bei 19 fehlt darin noch der positive innere Beitrag \(\ell y\) von 16. Aus der Bilanz auf Seite 2 folgt
+\[
+ \binom{-R_{16}}{-R_{19}}=
+ \begin{pmatrix}1&\theta\\0&1-\theta\end{pmatrix}
+ \binom{C_{16}}{C_{19}},\qquad
+ \theta=\frac{\ell}{B+\ell},\qquad
+ 0{,}499664255431<\theta<0{,}499664255432 .
+\]
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,box/.style={rounded corners=3pt,draw=teal,fill=mint,inner sep=6pt,minimum width=2.05cm},fl/.style={-{Stealth[length=2mm]},line width=1pt,teal}]
+\node[box] (a) at (0,0) {\(C_{16}\)};
+\node[box] (b) at (0,-1.7) {\(C_{19}\)};
+\node[box] (x) at (8,0) {\(-R_{16}\)};
+\node[box] (y) at (8,-1.7) {\(-R_{19}\)};
+\draw[fl] (a)--node[above]{\small vollständig} (x);
+\draw[fl] (b)--node[below]{\small Anteil \(1-\theta\)} (y);
+\draw[fl,draw=rust] (b)--node[fill=white,sloped,inner sep=2pt,text=rust]{\small Anteil \(\theta\)} (x);
+\end{tikzpicture}\\
+{\small\color{sub}Zerlegung der Summen. Die Pfeile stellen eine Rechnung zwischen Beträgen dar.}
+\end{center}
+Beide Spaltensummen sind eins. Die Regel erhält also \(-R_{16}-R_{19}=C_{16}+C_{19}\). Die Zahlen \(A,B,\ell\) folgen aus den frühen Zeiten und dem festgelegten nächsten Schritt der Kette. Wenn beide Beträge schon vor 16 ankommen, lässt sich die Aufteilung durchführen. Sie aus den gesuchten Gewichten zu berechnen, wäre ein Zirkelschluss. Die Beträge sind keine nachgewiesenen physikalischen Massen.
+\subsection{Kann ein einziger Zustand beide Eingänge speisen?}
+In der unveränderten Grundform mit \(a=0,W=2049\) scheitert in allen sechs Familien jede exakte Regel \(R_i=b_i(D)+c_i(D)h(D)\) der beiden folgenden Klassen. Die gemeinsame Funktion \(h\) darf beliebig sein.
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\topsep}{2pt}
+\item Bei konstanten \(c_i\) dürfen die Polynome \(b_i\) bis Grad 32 gehen.
+\item Bei polynomialen \(c_i\) bis Grad 10 dürfen die \(b_i\) bis Grad 2 gehen.
+\end{itemize}
+Der Prüfer eliminiert \(h\) und weist die Unabhängigkeit über Taylor-Koeffizienten bis zur Ordnung 34 nach. Allgemeine nichtlineare Auslesefunktionen sind dadurch nicht ausgeschlossen.
+\subsection{Muss die Quellensteifigkeit bekannt sein?}
+Eine getrennte Gegenprobe lässt die ursprüngliche Ordnung bestehen und verändert nur die Steifigkeit von \(2S\) auf \(S\). In allen sechs Familien sinken \(R_{16}\) um mehr als \(1{,}8\cdot10^{-8}\) und \(R_{19}\) um mehr als \(4{,}35\cdot10^{-10}\). Die strikte Vergangenheit von 16 bleibt gleich. Eine geräteübergreifende Regel muss die Steifigkeit oder eine gleichwertige Information berücksichtigen.
+\fuss{Vollständige Herleitungen in \code{basisfall.md} und \code{steifigkeit.md}. Der Steifigkeitsversuch gehört zur weiteren Variante A. Die Endverknüpfungen der Seiten 1 bis 4 sind eine gesonderte Erweiterung.}
+
+\seite{Wie die Aussagen geprüft wurden}{05 \quad Nachweis für kontinuierliche Eingaben und Kontrolle der Ausschlüsse}
+\subsection{Eingaben und vollständiges Gleichungssystem}
+Es gelten Reihe H, \(k=32\), \(S=2^{21}\), \(K=2S\), \(w_T=2^{-20}\), \(\epsilon=10^{-11}\), \(d=D/10^6\), \(|a|\le1{,}5\cdot10^{-9}\), \(|W-2049|\le0{,}01\). In L gilt \(1938{,}81\le D\le1948{,}07\), in B \(1901\le D\le2050\), in U \(1940{,}9995\le D\le1941{,}002\). Die Impulse an 15, 17, 20, 22 lauten \((0,(a-\epsilon d)/2,(a+\epsilon d)/2,-a)\). Alle übrigen Vorgaben stammen aus \alt. An den offenen Ausgängen \(8,9,10,T\) sind weder \(F\) noch \(J\) vorgeschrieben.
+\subsection{Existenz eines algebraischen Kandidaten}
+In Produktkoordinaten \(X_j=w_jt_j\) an 8, 9, 10 sind die 33 bzw. 35 Modellgleichungen \(H=0\) höchstens quadratisch. Die zusätzliche Relation verändert nur Reaktionen um Terme \(\Delta c_{iT}w_T(t_T-t_i)\). Für jede der 63 Kombinationen wird eine affine Näherung in \(D\) aus den Modellgleichungen berechnet. Um diese Näherung bildet \(v\mapsto v-PH(v)\) in einer gewichteten Maximumsnorm die Einheitskugel in einen Radius unter \(0{,}801\) ab. Der Lipschitzfaktor ist kleiner als \(0{,}057\). Die rationale Prüfung impliziert einen Fixpunkt und die Invertierbarkeit des Vorfaktors \(P\). Der Kandidat kann noch unzulässige Gewichte oder Ausgangszeiten haben.
+\subsection{Warum ein unzulässiger Kandidat den Fall ausschliesst}
+Eine zweite, zulässige Lösung müsste mit dem Kandidaten in den inneren Zeiten, allen Gewichten und allen vier Ausgangsprodukten übereinstimmen. Im Differenzsystem treten die Gewichtsschranken nur auf der Seite der zulässigen Lösung auf. Die 84 Rechnungen für je vier Zeitbereiche pro Ordnung bestätigen nach Vorbehandlung \(|z|\le H_0|z|\) mit \(\|H_0\|<0{,}455\). Folglich verschwindet der Differenzvektor \(z\). Der Beweis einschliesslich der beiden möglichen Wurzelwahlen steht in \code{sekanten.md}.
+\subsection{Warum die kleinen Unterschiede verlässlich sind}
+Für zwei verschiedene zulässige Ordnungen wird die Differenz direkt berechnet. Die Ableitung der quadratischen Abbildung am Mittelpunkt liefert die exakte Sekante. Alle 18 Paarvergleiche über drei Modi halten \(D,a,W\) gemeinsam fest. Zusätzlich kontrolliert eine direkte Summation aller Kanten zwölf Einzelfälle. Die Gleichungsreste liegen vor Anzeigerundung unter \(10^{-39}\).
+\boxtext{sunset}{\textbf{Nächster physikalischer Test.} Eine mögliche Wachstumsregel muss erklären, weshalb die späteren direkten Vorgänger von \(T\) schon mit der Präparation zusammenhängen. Der entscheidende Test ist eine vorab festgelegte Regel für die gemeinsame Entstehung von Gewichten und Endverknüpfung, die ohne nachträgliche Auswahl einer passenden Lösung auskommt.}
+\fuss{Prüfpaket entpacken und \gen\ ausführen. Python 3.12, Standardbibliothek, kein Netzzugriff. Interne mathematische Prüfung. Externe Replikation und physikalischer Radiustest stehen aus.}
+\end{document}
