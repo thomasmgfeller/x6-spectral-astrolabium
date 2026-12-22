@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.12 · Can one signal carry both endpoint responses?
+
+**22 December 2026.** The original X6 boundary action allows two independent responses even when both endpoint clocks stay fixed and all 35 stationarity equations hold. In the N26 example, the first impulse can stay constant while the second changes. The study also checks 221,694 candidate pairs and identifies additional conditions that recover the single-endpoint rule. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_reaktionskanal_v1_0/) · [Compare impulses (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_reaktionskanal_v1_0/X6_SCALE_I1_Reaktionskanal.html) · [Report (DE)](research/rax_cqg/dust_collapse/x6_scale_i1_reaktionskanal_v1_0/X6_SCALE_I1_Reaktionskanal.pdf) · [Offline verification package](research/rax_cqg/dust_collapse/x6_scale_i1_reaktionskanal_v1_0/X6_SCALE_I1_Reaktionskanal_Pruefpaket.zip) · [Proofs and code](research/rax_cqg/dust_collapse/x6_scale_i1_reaktionskanal_v1_0/pruefung/)
+
 ## X6-SCALE I1.11 · What preserves the clock at 3 and the weight at 19 during a split?
 
 **22 December 2026.** A classical splitter receives one varying boundary signal from the fixed single-endpoint rule. If both outputs respond, only the original parent sets are compatible with the model. The lossless version can be checked using four clocks. The study covers 221,694 candidate pairs and 1,008 completions. The original action alone does not establish the splitter or the freedom to operate it. **P3 HOLD.**

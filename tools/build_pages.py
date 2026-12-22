@@ -33,6 +33,12 @@ ROOT_FILES = {
 # These two applications construct some data URLs dynamically. Keep the complete
 # app/ tree above and these external payloads; do not depend on JS string parsing.
 RUNTIME_FILES = {
+    # X6-SCALE I1.12, independent endpoint responses under the original X6 boundary action.
+    'research/rax_cqg/dust_collapse/x6_scale_i1_reaktionskanal_v1_0/README.md',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_reaktionskanal_v1_0/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_reaktionskanal_v1_0/pruefung/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_reaktionskanal_v1_0/pruefung/Lauf.txt',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_reaktionskanal_v1_0/X6_SCALE_I1_Reaktionskanal_Pruefpaket.zip',
     # X6-SCALE I1.11, mechanical boundary model and four-clock response test.
     'research/rax_cqg/dust_collapse/x6_scale_i1_randdynamik_v1_0/README.md',
     'research/rax_cqg/dust_collapse/x6_scale_i1_randdynamik_v1_0/SHA256SUMS',

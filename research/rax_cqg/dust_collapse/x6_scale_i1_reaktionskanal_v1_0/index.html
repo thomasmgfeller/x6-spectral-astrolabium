@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Braucht der geteilte Rand ein oder zwei Signale? · X6-SCALE I1.12</title>
+<meta name="description" content="X6-SCALE I1.12 prüft die ursprüngliche Randwirkung. Zwei stationäre Lösungen haben dieselben Endzeiten und dieselbe erste Reaktion, aber verschiedene zweite Reaktionen.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_reaktionskanal_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1,h2,h3{text-wrap:balance;hyphens:auto}
+h1{font:500 clamp(2.1rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font:600 clamp(1.45rem,4vw,1.85rem)/1.22 Georgia,serif;margin:0 0 .55em}
+h3{color:#05675e;font-size:1.08em;line-height:1.35;margin:0 0 .65em}
+p{margin:.6em 0 1em}p,li,th,td{hyphens:auto}
+small{display:block;color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+a{color:#05675e;text-underline-offset:3px}
+header .back{display:inline-block;color:#bfebdf;margin-bottom:1.2rem;font-size:.96rem}
+header p{max-width:66ch}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:not(:first-child){background:transparent;color:white;border:1px solid #9fb8c9}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+:focus-visible{outline:3px solid #d87d28;outline-offset:4px}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}main p:last-child{margin-bottom:.35em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+article{min-width:0;background:white;border-top:4px solid #06746c;border-radius:8px;padding:1.1rem}
+article+article{border-color:#416d95}article+article h3{color:#335c81}
+article p{margin:0}article strong{display:block;font:600 clamp(1.35rem,4vw,1.65rem)/1.25 Georgia,serif;margin-bottom:.33em}
+table{border-collapse:collapse;width:100%;font-size:.96em;text-align:left;margin:.8em 0}
+caption{text-align:left;color:#415c68;font-size:.94em;padding-bottom:.5rem}
+th,td{padding:.62rem .8rem;vertical-align:top;border-bottom:1px solid #c9d8d5}
+thead{background:#102e40;color:white}tbody{background:white}tbody tr:nth-child(even){background:#eaf3ef}
+th,td{text-align:left}
+.note,.rule{padding:12px 16px;background:#fff1eb;border-left:4px solid #a54125;color:#68341e}
+.rule{background:#dcf2ec;border-color:#06746c;color:#103647}
+.small{font-size:.92em;color:#415c68}
+summary{cursor:pointer;font-weight:650;color:#05675e;padding:.7em 0}
+ul{padding-left:1.3em}li+li{margin-top:.48em}
+code{overflow-wrap:anywhere;font-size:.9em}
+.hash{display:block;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+footer{padding-top:0;font-size:.9em;display:flex;flex-wrap:wrap;gap:.75em 1.25em}
+@media(max-width:600px){.cols{grid-template-columns:1fr}nav a{width:100%;text-align:center}footer a{padding:.3rem 0}}
+th:nth-child(n+2),td{text-align:right}
+article .tag{font-size:.88rem;letter-spacing:.035em;color:#46606c;font-weight:650;margin:1em 0 .15em}
+@media(max-width:510px){body{font-size:16px}th,td{padding:.58rem .25rem}table{font-size:.9em;table-layout:fixed}th:first-child{width:19%}th:nth-child(2){width:30%}th:nth-child(3){width:24%}}
+@media(max-width:370px){th,td{padding:.5rem .12rem}table{font-size:.82rem}}
+@media print{body{background:white;font-size:11pt}header{color:#102e40;background:white}header small,header .back,nav a,nav a:not(:first-child){color:#102e40}article,table,.note,.rule{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div>
+<a class="back" href="../../../../de/index.html#cst-dust-collapse">← X6-Forschungsportal</a>
+<small>X6-SCALE · I1.12 · <time datetime="2026-12-22">22. Dezember 2026</time> · P3 HOLD</small>
+<h1>Braucht der geteilte Rand ein oder zwei Signale?</h1>
+<p>Die ursprüngliche X6-Wirkung lässt zwei unabhängige Reaktionen zu. In einer zulässigen Lösung kann sich der Impuls am zweiten Ausgang ändern, obwohl beide Enduhren und der erste Impuls exakt gleich bleiben.</p>
+<nav aria-label="Versuch und Nachweise">
+<a href="X6_SCALE_I1_Reaktionskanal.html">Endreaktionen vergleichen</a>
+<a href="X6_SCALE_I1_Reaktionskanal.pdf">Bericht · 6 Seiten</a>
+<a href="X6_SCALE_I1_Reaktionskanal_Pruefpaket.zip" download>Prüfpaket · ZIP</a>
+</nav>
+</div></header>
+<main>
+<section id="ergebnis">
+<h2>Was ein gemeinsames Signal erklären würde</h2>
+<p>Der mechanische Teiler aus <a href="../x6_scale_i1_randdynamik_v1_0/index.html#ergebnis">I1.11</a> schützt Uhr 3 und Gewicht 19, wenn beide Ausgänge auf denselben veränderlichen Eingang der Einzelregel reagieren. I1.12 prüft, ob die ursprüngliche Wirkung diesen Aufbau bereits festlegt.</p>
+<p>Jede Enduhr hat eine eigene Reaktion. Sie gibt an, wie stark sich die Wirkung bei einer kleinen Verschiebung der Uhr ändert. Bewegen sich die Uhren gemeinsam, misst man die Summe der Reaktionen. Bei gegenläufiger Bewegung erscheint auch ihre Differenz.</p>
+<p class="rule"><strong>Der Unterschied liegt im Anschluss von B.</strong> Wir teilen das letzte Ereignis des Modells N26 in die Ausgänge A und B. Jeder trägt die Hälfte des ursprünglichen Gewichts. A bleibt mit den Ereignissen 11, 13, 23 und 24 direkt verbunden.</p>
+<div class="cols">
+<article><h3>D1 · Ursprünglicher Anschluss</h3>
+<p><strong>Ein Signal reicht</strong>Auch B ist direkt mit 11, 13, 23 und 24 verbunden. Bei festen Endzeiten ändern sich die beiden Impulse gleich.</p>
+<p class="tag">Rang 1 bei festen Endzeiten</p></article>
+<article><h3>D2 · Geänderter Anschluss</h3>
+<p><strong>Zwei Signale sind nötig</strong>B bleibt nur mit 23 und 24 direkt verbunden. Nun können die beiden Impulse unabhängig voneinander reagieren.</p>
+<p class="tag">Rang 2 bei festen Endzeiten</p></article>
+</div>
+<p>Als einzelnes Signal gilt hier ein stetig veränderlicher Zahlenwert. Die Auswertung bekommt keine weiteren veränderlichen Daten. Ein zeitlich aufgelöstes Signal mit Speicher wäre eine andere Versuchsanordnung.</p>
+</section>
+<section id="stationaer">
+<h2>Zwei Vergleiche mit verschiedenen Festlegungen</h2>
+<h3>1 · Die Endzeiten bleiben gleich</h3>
+<p>Wir lassen den Anschluss D2 bestehen und ändern die Vorbereitung. Die Eingaben lassen sich so wählen, dass beide Endzeiten und der erste Impuls gleich bleiben. Dabei sinkt der zweite Impuls um <strong>3,69 bis 3,71 · 10⁻¹⁷</strong> in den dimensionslosen Einheiten des Modells. Alle 35 geschlossenen Gleichungen bleiben erfüllt. Bei D1 ist die Änderung exakt null.</p>
+<p><a href="X6_SCALE_I1_Reaktionskanal.html">A exakt festhalten und zwischen D1 und D2 wechseln</a></p>
+<h3>2 · Die Vorbereitung bleibt gleich</h3>
+<p>Nun wechseln wir von D1 zu D2. Die fünf Eingaben und die halbe Differenz der Endzeiten bleiben gleich. Die mittlere Endzeit wird für beide Anschlüsse neu berechnet. In allen drei untersuchten Bereichen sind Uhr 3 und Gewicht 19 bei D2 kleiner als bei D1.</p>
+<p class="note"><strong>Die Rechnungen vergleichen stationäre Lösungen.</strong> Die Unterschiede zeigen weder eine Einwirkung der Zukunft auf die Vergangenheit noch die Messbarkeit der kleinen Abweichungen. Die unabhängige Replikation steht aus. <strong>P3 bleibt auf HOLD.</strong></p>
+</section>
+<section id="auswahl">
+<h2>Unter welcher Bedingung bleibt ein Kanal?</h2>
+<p>Wir halten die mittlere Endzeit fest und lassen die relative Enduhr eine stationäre Stellung einnehmen. Für diese zusätzliche Randbedingung ohne weitere Gerätewirkung genügt ein Test. Wir verändern die Stammuhren <strong>4, 11, 18 und 21</strong> im Verhältnis <strong>6 zu 1 zu 2 zu 2</strong>. Dabei prüfen wir, ob die zweite Ableitung des Endbeitrags zur Wirkung ihren ursprünglichen Wert behält.</p>
+<table>
+<caption>Vergleich aller 221 694 ungeordneten Paare von Vorgängermengen. K ist die zweite Ableitung mit umgekehrtem Vorzeichen, geteilt durch das ursprüngliche Endgewicht.</caption>
+<thead><tr><th scope="col">Stamm</th><th scope="col">Paare</th><th scope="col">Sollwert K</th><th scope="col">Treffer</th></tr></thead>
+<tbody>
+<tr><th scope="row">N25</th><td>102 378</td><td>−360</td><td>1</td></tr>
+<tr><th scope="row">N26</th><td>119 316</td><td>65</td><td>1</td></tr>
+</tbody>
+</table>
+<p>Jeweils nur das ursprüngliche Elternpaar besteht den Test. Beide Ausgänge haben dann in N25 den direkten Vorgänger 23 und in N26 die direkten Vorgänger 11, 13, 23 und 24. Ihre Beiträge ergeben zusammen die <a href="../x6_scale_i1_wachstumsregel_v1_0/index.html">Einzelregel aus I1.6</a>. Damit bleiben Uhr 3 und Gewicht 19 erhalten.</p>
+<p class="rule"><strong>Offen bleibt die physikalische Begründung.</strong> Die ursprüngliche Wirkung verlangt weder das stationäre Nachstellen der relativen Uhr noch die Übereinstimmung der zweiten Ableitung bei einer Änderung der Ordnung. Zu prüfen bleibt, ob die Kopplung an den Aussenraum beides erklären kann.</p>
+</section>
+<section id="nachrechnen">
+<h2>Die Rechnung offline wiederholen</h2>
+<p>Das <a href="X6_SCALE_I1_Reaktionskanal_Pruefpaket.zip" download>vollständige Prüfarchiv</a> entpacken und im Ordner <code>X6_SCALE_I1_Reaktionskanal</code> mit Python 3.12 ausführen.</p>
+<p><code class="hash">python3 -IBS verify.py</code></p>
+<p>Der Prüfer kontrolliert 289 SHA-256-Werte und rechnet beide Protokolle einschliesslich der Vorstufen nach. Dafür genügt die Python-Standardbibliothek. Für den optionalen Test der interaktiven Ansicht mit 242 406 Reglerkombinationen benötigt <code>anzeige_test.py</code> zusätzlich Node.js.</p>
+<h3>Nachweise auf GitHub</h3>
+<ul>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_reaktionskanal_v1_0/pruefung/kanal.md">Stationäre Lösungen, feste Endzeiten und Fehlergrenzen</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_reaktionskanal_v1_0/pruefung/gesamt/rand.md">Die sieben Lasten am ursprünglichen Rand</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_reaktionskanal_v1_0/pruefung/spalten/rang.md">Alle Elternpaare und die gemeinsame Antwort</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_reaktionskanal_v1_0/pruefung/reduktion/reduktion.md">Die relative Enduhr mit und ohne zusätzliches Randgerät</a></li>
+</ul>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_reaktionskanal_v1_0/">Studie auf GitHub</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_reaktionskanal_v1_0/pruefung/">Quelltexte und Nachweise</a> · <a href="pruefung/Lauf.txt">Prüfprotokoll</a> · <a href="pruefung/SHA256SUMS">SHA-256 der Prüfdateien</a> · <a href="SHA256SUMS">SHA-256 der Studie</a></p>
+<details>
+<summary>SHA-256 der drei Downloads</summary>
+<p>Interaktive Ansicht<code class="hash">485d3ec5ba26d17bf622a31b73994df2d6df510e4a268d03b6897d8017088c96</code></p>
+<p>Forschungsbericht<code class="hash">6528000cb8c53044507286fd7fe3df772bc55189406947d7310174d0440e3237</code></p>
+<p>Prüfpaket<code class="hash">aa0f907a289ddb0395c3844e46bcdf8c9e6588ad388c32592d5110e062418acd</code></p>
+</details>
+</section>
+</main>
+<footer><a href="../../../../de/index.html#cst-dust-collapse">Zum Forschungsportal</a><a lang="en" href="../../../../index.html#cst-dust-collapse">English research portal</a></footer>
+</body>
+</html>
