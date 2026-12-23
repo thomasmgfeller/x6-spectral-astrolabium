@@ -3,7 +3,7 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
-**23 December 2026** · [X6-SCALE I1.14 · Can event 21 calculate its own weight?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_gewicht_21_v1_0/)
+**23 December 2026** · [X6-SCALE I1.15 · How can we calculate the weights at 16 and 19?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_autonome_gewichte_v1_0/)
 
 [Open photonics lab notebook (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,17 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 ## CST-DUST · Dust ball · How does classical, dynamical spacetime with matter emerge from discrete events?
 
 A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
+
+### I1.15 · Weights at events 16 and 19 without recalibration
+
+23 December 2026
+
+Given the full preparation and a fixed pairing rule, the calculator finds both weights without a lookup table or later measurements. All 216 test cases pass. The calculation uses two conditions at events 6 and 7 outside the causal past of 19.
+
+**P3 HOLD · The equations in the causal past alone leave both weights undetermined.**
+
+- [Study and verification package (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_autonome_gewichte_v1_0/index.html)
+- [Calculate both weights (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_autonome_gewichte_v1_0/X6_SCALE_I1_15.html)
 
 ### I1.14 · What determines the weight at event 21?
 

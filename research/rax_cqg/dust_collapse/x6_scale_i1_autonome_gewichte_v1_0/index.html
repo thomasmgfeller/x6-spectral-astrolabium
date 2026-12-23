@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Woher kommen die Gewichte bei 16 und 19? · X6-SCALE I1.15</title>
+<meta name="description" content="X6-SCALE I1.15 · Wie frühe Präparationsdaten und die feste Paarregel die Gewichte bei 16 und 19 bestimmen. Rechner, Gegenbeispiele, Bericht und Prüfpaket.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_autonome_gewichte_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1,h2,h3{text-wrap:balance;hyphens:auto}
+h1{font:500 clamp(2.1rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font:600 clamp(1.45rem,4vw,1.85rem)/1.22 Georgia,serif;margin:0 0 .55em}
+h3{color:#05675e;font-size:1.08em;line-height:1.35;margin:0 0 .65em}
+p{margin:.6em 0 1em}p,li,th,td{hyphens:auto}
+small{display:block;color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+a{color:#05675e;text-underline-offset:3px}
+header .back{display:inline-block;color:#bfebdf;margin-bottom:1.2rem;font-size:.96rem}
+header p{max-width:66ch}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:not(:first-child){background:transparent;color:white;border:1px solid #9fb8c9}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+:focus-visible{outline:3px solid #d87d28;outline-offset:4px}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}main p:last-child{margin-bottom:.35em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+article{min-width:0;background:white;border-top:4px solid #06746c;border-radius:8px;padding:1.1rem}
+article+article{border-color:#416d95}article+article h3{color:#335c81}
+article p{margin:0}article strong{display:block;font:600 clamp(1.35rem,4vw,1.65rem)/1.25 Georgia,serif;margin-bottom:.33em}
+table{border-collapse:collapse;width:100%;font-size:.96em;text-align:left;margin:.8em 0}
+caption{text-align:left;color:#415c68;font-size:.94em;padding-bottom:.5rem}
+th,td{padding:.62rem .8rem;vertical-align:top;border-bottom:1px solid #c9d8d5}
+thead{background:#102e40;color:white}tbody{background:white}tbody tr:nth-child(even){background:#eaf3ef}
+th,td{text-align:left}
+.note,.rule{padding:12px 16px;background:#fff1eb;border-left:4px solid #a54125;color:#68341e}
+.rule{background:#dcf2ec;border-color:#06746c;color:#103647}
+.small{font-size:.92em;color:#415c68}
+summary{cursor:pointer;font-weight:650;color:#05675e;padding:.7em 0}
+ul{padding-left:1.3em}li+li{margin-top:.48em}
+code{overflow-wrap:anywhere;font-size:.9em}
+.hash{display:block;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+footer{padding-top:0;font-size:.9em;display:flex;flex-wrap:wrap;gap:.75em 1.25em}
+@media(max-width:600px){.cols{grid-template-columns:1fr}nav a{width:100%;text-align:center}footer a{padding:.3rem 0}}
+th:nth-child(n+2),td{text-align:right}
+.eq{display:block;font:500 1.16em/1.5 Georgia,serif;margin:.4em 0}.eq span{display:block}
+td:last-child{white-space:normal;overflow-wrap:anywhere}th,td{font-variant-numeric:tabular-nums}
+@media(max-width:510px){body{font-size:16px}th,td{padding:.58rem .25rem}table{font-size:.9em;table-layout:fixed}th:first-child{width:26%}th:nth-child(2),th:nth-child(3){width:37%}}
+@media(max-width:370px){th,td{padding:.5rem .12rem}table{font-size:.82rem}}
+@media print{body{background:white;font-size:11pt}header{color:#102e40;background:white}header small,header .back,nav a,nav a:not(:first-child){color:#102e40}article,table,.note,.rule{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div>
+<a class="back" href="../../../../de/index.html#cst-dust-collapse">← X6-Forschungsportal</a>
+<small>X6-SCALE · I1.15 · <time datetime="2026-12-23">23. Dezember 2026</time> · P3 HOLD</small>
+<h1>Woher kommen die Gewichte bei 16 und 19?</h1>
+<p>Wer die vollständige Präparation früh erhält und die feste Paarregel kennt, kann beide Gewichte aus den Modellgleichungen berechnen. Der Rechner braucht dafür weder eine Tabelle der gesuchten Gewichte noch spätere Messungen. Die lokalen Felder allein lassen mehrere Antworten zu.</p>
+<nav aria-label="Versuch und Nachweise">
+<a href="X6_SCALE_I1_15.html">Gewichte berechnen</a>
+<a href="X6_SCALE_I1_15.pdf">Bericht · 5 Seiten</a>
+<a href="X6_SCALE_I1_15_Pruefpaket.zip" download>Prüfpaket · ZIP</a>
+</nav>
+</div></header>
+<main>
+<section id="ergebnis">
+<h2>Welche Angaben müssen vor Ereignis 16 vorliegen?</h2>
+<p>Für die Rechnung bei <a href="../x6_scale_i1_gewicht_21_v1_0/index.html#ergebnis">Ereignis 21 in I1.14</a> brauchten die Eltern bereits die Gewichte bei 16 und 19. Die frühere Vorschrift in I1.6 las beide Werte aus vorberechneten Polynomen ab. I1.15 berechnet sie direkt und behält die ursprüngliche <a href="../x6_scale_i1_wachstumsregel_v1_0/index.html">Paarregel aus I1.6</a> bei.</p>
+<div class="cols">
+<article><h3>Übermittelte Präparation</h3>
+<p><strong>Was die Quellen festlegt</strong>Bei 0 lassen sich der Parameter D und der Quellenanteil a vorbereiten. Hinzu kommen die drei Sollreaktionen bei 0, 1 und 2 sowie das Signal s und die Vorgabe W bei 2. Die Rechnung setzt voraus, dass diese Angaben über 15 rechtzeitig eintreffen.</p></article>
+<article><h3>Vorgeschriebene Anschlüsse</h3>
+<p><strong>Was das Signal auswählt</strong>Bei s = −1 gilt der Stamm N25. Beide Enden haben nur 23 als direkten Elternknoten. Bei s = +1 gilt N26 mit den Eltern 11, 13, 23 und 24 an beiden Enden. Der Rechner kennt den gesamten Aufbau und seine Kopplungen.</p></article>
+</div>
+<p>Im <a href="X6_SCALE_I1_15.html">interaktiven Rechner</a> wechselt die Taste «Signal wechseln» zwischen beiden Stämmen. D, a und W bleiben dabei gleich. Die normierte Bilanz setzt W = 2049. Die beiden weiteren Einstellungen zeigen, wie empfindlich die Ergebnisse auf W reagieren.</p>
+</section>
+<section id="grenze">
+<h2>Eine Gleichung entscheidet über beide Gewichte</h2>
+<p>Der Rechner probiert für die Uhr bei 3 einen Wert aus. Er berechnet die davon abhängigen Uhren auf den vorgegebenen Lösungsästen und löst dann 20 lineare Gleichungen in N25 oder 21 in N26. Damit erhält er unter anderem die beiden Gewichte. Offen bleibt die Frage, ob die Reaktion bei 7 ihren Sollwert erreicht.</p>
+<div class="rule"><strong>Die Abweichung R₇ muss verschwinden.</strong>
+<p>Die Hilfsgrösse Z beschreibt den gewählten Uhrenwert. Beginnend bei Z = 0 wiederholt der Browser den Schritt</p>
+<div class="eq"><span>Z = 2²¹(t₃ − 19/6),</span><span>Z<sub>neu</sub> = Z − R₇(Z) / 20 000.</span></div>
+<p>In allen sechs Kombinationen aus den Modi L, B und U und den beiden Stämmen wächst R₇ auf dem Intervall von −32 bis 34 streng an. Die einzige Nullstelle liegt zwischen −5 und −2. In exakter Rechnung sinkt der Fehler in Z pro Schritt auf höchstens drei Achtel des vorigen Werts.</p></div>
+<p>Eine getrennte Python-Rechnung schliesst für 216 Eingaben jeweils eine Lösung der ursprünglichen Gleichungen mit rationalen Schranken ein. Nach der Aufteilung des Endgewichts auf zwei gleich schwere Enden bleiben die Abweichungen in 7 344 Gleichungen unter <strong>9,06 · 10⁻⁸⁹</strong>. Diese Zahl gilt für die geprüften Fälle.</p>
+<p>Die Gleichungen bei 6 und 7 liegen ausserhalb der Vorgeschichte von 16 und 19. Lässt man beide Reaktionsbedingungen weg, lassen sich die beiden Gewichte bei gleicher Präparation in einer kleinen Umgebung unabhängig verändern. Lässt man nur eine davon weg, ändern sich beide Gewichte gemeinsam entlang einer Kurve.</p>
+</section>
+<section id="gegenprobe">
+<h2>Was lässt sich aus den lokalen Feldern ablesen?</h2>
+<p>Das Signal bei 2 ist früh zugänglich. Die Tabelle zeigt, wie sich die berechneten Gewichte bei einem Signalwechsel ändern.</p>
+<table>
+<caption>Beispiel im Modus L mit D = 1941, a = 0 und W = 2049. Beide Gewichte sind gerundet.</caption>
+<thead><tr><th scope="col">Stamm</th><th scope="col">Gewicht bei 16</th><th scope="col">Gewicht bei 19</th></tr></thead>
+<tbody>
+<tr><th scope="row">N25</th><td>0,04893073</td><td>0,00667097</td></tr>
+<tr><th scope="row">N26</th><td>0,04095347</td><td>0,00653591</td></tr>
+</tbody>
+</table>
+<p>Die Gegenproben halten das Signal, die Paarregel und W = 2049 fest. Alle vorgeschriebenen Modellgleichungen gelten. Was geschieht, wenn die Quellenangaben D und a nicht eigens übermittelt werden?</p>
+<p><strong>Bei 16</strong> sind nur 0, 1, 2 und 15 Vorgänger. Für D = 1941 lässt sich a ändern, ohne dass sich dort eine Uhr, ein Gewicht oder eine Sollreaktion ändert. In jeder der sechs Familien unterscheiden sich die Gewichte bei 16 für die beiden Extremwerte von a um mehr als <strong>3,888 · 10⁻⁸</strong> auseinander.</p>
+<p><strong>Bei 19</strong> kommt das genaue Gewicht bei 16 hinzu. In L und B verrät die Sollreaktion bei 2 den Wert von D. Mit bekanntem W lässt sich dann auch a bestimmen. In U können sich D und a so ausgleichen, dass selbst das Gewicht bei 16 exakt gleich bleibt. In beiden Stämmen unterscheiden sich die erforderlichen Gewichte bei 19 dennoch um mehr als <strong>3,03 · 10⁻¹⁰</strong>.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Die Rechnung gilt für die offene Variante A mit festgelegter Paarregel und verwendet Gleichungen des gesamten Modells. Wie die Anschlüsse physikalisch entstehen und wie die Präparation übertragen wird, bleibt offen. Eine unabhängige Replikation steht aus.</p>
+</section>
+<section id="nachrechnen">
+<h2>Die Rechnung offline wiederholen</h2>
+<p>Das <a href="X6_SCALE_I1_15_Pruefpaket.zip" download>vollständige Prüfarchiv</a> entpacken und im Ordner <code>X6_SCALE_I1_15</code> mit Python 3.12 ausführen.</p>
+<p><code class="hash">python3 -IBS verify.py</code></p>
+<p>Der Prüfer kontrolliert 366 SHA-256-Werte und vergleicht die neu berechneten Ergebnisse mit den beiden Protokollen einschliesslich der Vorstufen. Die Python-Standardbibliothek genügt.</p>
+<h3>Nachweise auf GitHub</h3>
+<ul>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_autonome_gewichte_v1_0/pruefung/Auswahl.md">Reduktion auf die Gleichung bei 7 und Prüfung der 216 Lösungen</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_autonome_gewichte_v1_0/pruefung/Monotonie.md">Intervallbeweis der Eindeutigkeit in allen sechs Bereichen</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_autonome_gewichte_v1_0/pruefung/Zweifrei.md">Freiheiten bei fehlenden Reaktionsgleichungen</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_autonome_gewichte_v1_0/pruefung/Informationsgrenze.md">Gegenbeispiele bei gleichen lokalen Feldern und nötige Zusatzinformationen</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_autonome_gewichte_v1_0/pruefung/auswahl.py">Python-Quelltext zur Berechnung beider Gewichte</a></li>
+</ul>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_autonome_gewichte_v1_0/">Studie auf GitHub</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_autonome_gewichte_v1_0/pruefung/">Quelltexte und Nachweise</a> · <a href="pruefung/Lauf.txt">Prüfprotokoll</a> · <a href="pruefung/SHA256SUMS">SHA-256 der Prüfdateien</a> · <a href="SHA256SUMS">SHA-256 der Studie</a></p>
+<details>
+<summary>SHA-256 der drei Downloads</summary>
+<p>Interaktive Ansicht<code class="hash">4ccc365dec0c197bf26bd52ad17decfdf6039e112331304b4e5115b0da9440c0</code></p>
+<p>Forschungsbericht<code class="hash">3143b3d253361709e7ffb53f7cf971054a621c1ac4678f085d6ace6345fecb9f</code></p>
+<p>Prüfpaket<code class="hash">2199295cda870837194973d749dbc68da5dadc1c6ec5ec8407d8e96698edf6c3</code></p>
+</details>
+</section>
+</main>
+<footer><a href="../../../../de/index.html#cst-dust-collapse">Zum Forschungsportal</a><a lang="en" href="../../../../index.html#cst-dust-collapse">English research portal</a></footer>
+</body>
+</html>
