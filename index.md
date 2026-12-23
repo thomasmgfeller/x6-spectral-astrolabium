@@ -3,7 +3,7 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
-**23 December 2026** · [X6-SCALE I1.17 · How do events 4, 5 and 6 share the same total weight?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_geschwister_4_5_6_v1_0/)
+**23 December 2026** · [X6-SCALE I1.18 · How does event 6 acquire its role?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/)
 
 [Open photonics lab notebook (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,17 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 ## CST-DUST · Dust ball · How does classical, dynamical spacetime with matter emerge from discrete events?
 
 A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
+
+### I1.18 · A growth rule at event 2 and the weight of event 6
+
+23 December 2026
+
+Event 2 can assign one distinct role and two matching roles before birth. Can the same early signals also predict the difference in weight? Change the switch setting and compare the local rule with the full model.
+
+**P3 HOLD · The direct rule misses at least one branch in each of 108 pairs.**
+
+- [Study and verification package (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/index.html)
+- [Compare both rules (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/X6_SCALE_I1_18.html)
 
 ### I1.17 · Weight distribution among events 4, 5 and 6
 

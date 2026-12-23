@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wie erhält Ereignis 6 seine Rolle? · X6-SCALE I1.18</title>
+<meta name="description" content="X6-SCALE I1.18 · Eine bei 2 vorbereitete Wachstumsregel erzeugt die Einzelrolle. Wie weit reicht sie bei der Vorhersage des Gewichtsunterschieds Δ?">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1,h2,h3{text-wrap:balance;hyphens:auto}
+h1{font:500 clamp(2.1rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font:600 clamp(1.45rem,4vw,1.85rem)/1.22 Georgia,serif;margin:0 0 .55em}
+h3{color:#05675e;font-size:1.08em;line-height:1.35;margin:0 0 .65em}
+p{margin:.6em 0 1em}p,li,th,td{hyphens:auto}
+small{display:block;color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+a{color:#05675e;text-underline-offset:3px}
+header .back{display:inline-block;color:#bfebdf;margin-bottom:1.2rem;font-size:.96rem}
+header p{max-width:66ch}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:not(:first-child){background:transparent;color:white;border:1px solid #9fb8c9}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+:focus-visible{outline:3px solid #d87d28;outline-offset:4px}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}main p:last-child{margin-bottom:.35em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+article{min-width:0;background:white;border-top:4px solid #06746c;border-radius:8px;padding:1.1rem}
+article+article{border-color:#416d95}article+article h3{color:#335c81}
+article p{margin:0}article strong{display:block;font:600 clamp(1.35rem,4vw,1.65rem)/1.25 Georgia,serif;margin-bottom:.33em}
+table{border-collapse:collapse;width:100%;font-size:.96em;text-align:left;margin:.8em 0}
+caption{text-align:left;color:#415c68;font-size:.94em;padding-bottom:.5rem}
+th,td{padding:.62rem .8rem;vertical-align:top;border-bottom:1px solid #c9d8d5}
+thead{background:#102e40;color:white}tbody{background:white}tbody tr:nth-child(even){background:#eaf3ef}
+th,td{text-align:left}
+.note,.rule{padding:12px 16px;background:#fff1eb;border-left:4px solid #a54125;color:#68341e}
+.rule{background:#dcf2ec;border-color:#06746c;color:#103647}
+.small{font-size:.92em;color:#415c68}
+summary{cursor:pointer;font-weight:650;color:#05675e;padding:.7em 0}
+ul{padding-left:1.3em}li+li{margin-top:.48em}
+code{overflow-wrap:anywhere;font-size:.9em}
+.hash{display:block;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+footer{padding-top:0;font-size:.9em;display:flex;flex-wrap:wrap;gap:.75em 1.25em}
+@media(max-width:600px){.cols{grid-template-columns:1fr}nav a{width:100%;text-align:center}footer a{padding:.3rem 0}}
+th:nth-child(n+2),td{text-align:right}
+.eq{display:block;font:500 1.16em/1.5 Georgia,serif;margin:.4em 0}.eq span{display:block}
+td:last-child{white-space:normal;overflow-wrap:anywhere}th,td{font-variant-numeric:tabular-nums}
+@media(max-width:510px){body{font-size:16px}th,td{padding:.58rem .25rem}table{font-size:.9em;table-layout:fixed}th:first-child{width:26%}th:nth-child(2),th:nth-child(3){width:37%}}
+@media(max-width:370px){th,td{padding:.5rem .12rem}table{font-size:.82rem}}
+@media print{body{background:white;font-size:11pt}header{color:#102e40;background:white}header small,header .back,nav a,nav a:not(:first-child){color:#102e40}article,table,.note,.rule{break-inside:avoid}}
+td{white-space:nowrap}
+@media(max-width:410px){table{font-size:clamp(.69rem,3.22vw,.82rem)}}
+</style>
+</head>
+<body>
+<header><div>
+<a class="back" href="../../../../de/index.html#cst-dust-collapse">← X6-Forschungsportal</a>
+<small>X6-SCALE · I1.18 · <time datetime="2026-12-23">23. Dezember 2026</time> · P3 HOLD</small>
+<h1>Wie erhält Ereignis 6 seine Rolle?</h1>
+<p>Ein Auftrag bei 2 kann festlegen, welches der drei Geschwister später eine besondere Rolle spielt. Wie viel Gewicht dieses Ereignis erhält, bleibt mit den beiden frühen Schaltsignalen allein offen.</p>
+<nav aria-label="Vergleich und Nachweise">
+<a href="X6_SCALE_I1_18.html">Beide Regeln vergleichen</a>
+<a href="X6_SCALE_I1_18.pdf">Bericht · 6 Seiten</a>
+<a href="X6_SCALE_I1_18_Pruefpaket.zip" download>Prüfpaket · ZIP</a>
+</nav>
+</div></header>
+<main>
+<section id="ergebnis">
+<h2>Ein Einzelauftrag und zwei Paaraufträge</h2>
+<p>Die Geschwister 4, 5 und 6 haben dieselben vier Vorgänger und dieselbe Uhr. <a href="../x6_scale_i1_geschwister_4_5_6_v1_0/index.html#ergebnis">I1.17</a> zeigte, dass selbst die gemeinsame Gewichtssumme ihre Anteile bei offenen Endanschlüssen nicht eindeutig festlegt.</p>
+<p>In I1.18 erhält Ereignis 2 eine zusätzliche Aufgabe. Es vergibt zwei gleichartige Aufträge P und einen Einzelauftrag E. Ereignis 3 gibt sie bei der Geburt weiter. Die beiden P werden Eltern von 11. E bildet zusammen mit 11 die Eltern von 12. Damit folgen die Anschlüsse aus der frühen Zuteilung.</p>
+<div class="rule"><strong>Welche Stelle heisst 6?</strong>
+<p>Wir nennen den Träger von E anschliessend 6. Sind drei gleichartige Plätze schon nummeriert, kann eine gemeinsame symmetrische Ziehung jedem Platz mit Wahrscheinlichkeit 1/3 die Einzelrolle geben. Die bisherigen Daten zeichnen keine feste Nummer aus.</p></div>
+</section>
+<section id="herleitung">
+<h2>Wie schwer wird die Einzelrolle?</h2>
+<p>Jedes Paarmitglied hat das Gewicht x, das Einzelereignis das Gewicht y. Bei positiver Differenz Δ ist jedes Paarmitglied schwerer als das Einzelereignis. Kennt man die Summe M und die Differenz Δ, sind beide Gewichte bestimmt.</p>
+<div class="rule eq"><span>M = 2x + y &nbsp; · &nbsp; Δ = x − y</span><span>x = (M + Δ) / 3 &nbsp; · &nbsp; y = (M − 2Δ) / 3</span></div>
+<p>Die Direktregel verwendet als Δ die halbe Differenz der beiden bei 2 vorbereiteten Signale. Die Referenz berechnet Δ aus der vollständigen Präparation, der vorgegebenen Paarregel und den stationären Gleichungen des ganzen Modells. Beide Rechnungen kommen ohne spätere Messwerte aus.</p>
+<table>
+<caption>Gewichtsunterschied Δ im Modus L für D = 1941, a = 0 und W = 2049. Die Zahlen sind auf sieben Nachkommastellen gerundet.</caption>
+<thead><tr><th scope="col">Schalter</th><th scope="col">Direktregel</th><th scope="col">Referenz</th></tr></thead>
+<tbody>
+<tr><th scope="row">−1</th><td>−0,0298695</td><td>−0,0616956</td></tr>
+<tr><th scope="row">+1</th><td>+0,0298695</td><td>+0,0030686</td></tr>
+</tbody>
+</table>
+<p>Beim Umschalten wechselt der Direktwert nur sein Vorzeichen. Der Betrag der Referenz ändert sich hier um einen Faktor von rund 20. Im <a href="X6_SCALE_I1_18.html">interaktiven Vergleich</a> kannst du den Schalter umlegen und den Träger der Einzelrolle wechseln.</p>
+<div class="cols">
+<article><h3>Direkte Übertragung</h3>
+<p><strong>108 von 108 Paaren</strong>Bei jeder geprüften Präparation weicht die Direktregel in mindestens einem Zweig um mehr als 0,00250 von der Referenz ab. Die Schranke gilt auch zwischen den Prüfpunkten in den untersuchten Bereichen.</p></article>
+<article><h3>Vollständige Modellregel</h3>
+<p><strong>216 Referenzfälle</strong>Die Rechnung bestimmt zunächst die Summe und die Uhr bei 3, dann die Differenz der Gewichte. Bei den 7 344 geprüften Originalgleichungen bleibt der grösste Rest unter 9,06 · 10⁻⁸⁹.</p></article>
+</div>
+<p>Eine weitere Gegenprobe hält beide Signale fest und variiert den Quellenanteil a. Dabei ändert sich der erforderliche Wert von Δ. Jede Funktion, die nur diese beiden Signale auswertet, würde für dieselbe Eingabe denselben Wert liefern.</p>
+</section>
+<section id="enduhren">
+<h2>Was ändern freie Enduhren?</h2>
+<p>Eine gesonderte Konstruktion mit 18 offenen Enden erlaubt bei M = 1/8 und t₃ = 19/6 jede positive Aufteilung mit gleichen Paargewichten. Der Unterschied kann beliebig zwischen −1/8 und 1/16 liegen. Auch die Gleichteilung ist möglich.</p>
+<p>Diese Freiheit hat eine messbare Folge im Modell. Bei t₃ = 19/6 muss die gewichtete mittlere Enduhr über 39 000 Modelleinheiten liegen. Enthält jede Endvergangenheit Ereignis 2, steigt die Grenze auf über 48 558. Die Schranken folgen aus den ersten vier Reaktionen und gelten unter den untersuchten Stamm- und Zeitbedingungen unabhängig von Δ.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Die Rollenvergabe ist eine zusätzliche Wachstumsregel. Die 18 Enden sind ein konstruiertes Beispiel. Die physikalische Auswahl von Δ und eine unabhängige Replikation bleiben offen. Als Nächstes ist zu prüfen, wie die frühe Präparation die Uhr bei 3 erzeugen kann, wenn die Enduhren beschränkt sind.</p>
+</section>
+<section id="nachrechnen">
+<h2>Die Rechnung offline wiederholen</h2>
+<p>Das <a href="X6_SCALE_I1_18_Pruefpaket.zip" download>vollständige Prüfarchiv</a> entpacken und im Ordner <code>X6_SCALE_I1_18</code> mit Python 3.12 ausführen.</p>
+<p><code class="hash">python3 -IBS verify.py</code></p>
+<p>Die Standardbibliothek genügt. Der Prüfer kontrolliert 431 SHA-256-Werte, die Daten der Ansicht und beide Rechenprotokolle einschliesslich der Referenz I1.17. Optional prüft <code>python3 -IBS ansicht.py --node</code> mit Node.js alle 18 Schaltkombinationen.</p>
+<h3>Nachweise auf GitHub</h3>
+<ul>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/pruefung/Rolle.md">Rollenvergabe und zulässige Geburtsfolgen</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/pruefung/Projektion.md">Wie sich Δ aus der vollständigen Modellregel ergibt</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/pruefung/Eingaben.md">Welche Angaben müssen bei 2 vorliegen?</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/pruefung/Grenzen.md">Fehler der Direktregel und Schranken für die Enduhren</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/pruefung/Wachstum.md">Konstruktion mit 18 offenen Enden</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/pruefung/Zusatz.md">Zwei weitere Gegenproben mit je zwei Enden</a></li>
+</ul>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/">Studie auf GitHub</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/pruefung/">Quelltexte und Nachweise</a> · <a href="pruefung/Lauf.txt">Prüfprotokoll</a> · <a href="pruefung/SHA256SUMS">SHA-256 der Prüfdateien</a> · <a href="SHA256SUMS">SHA-256 der Studie</a></p>
+<details>
+<summary>SHA-256 der drei Downloads</summary>
+<p>Interaktiver Vergleich<code class="hash">f1618fd425f2252da30974539a6c9555ae2f3c18d0fc63cffc5d04c96fd6320b</code></p>
+<p>Forschungsbericht<code class="hash">679e5b54ea1ba5df5563048f87279f950fcbe6798011fca9f46faa09d47dffda</code></p>
+<p>Prüfpaket<code class="hash">4c01f5436fb74f736b570531a549f4452768f3813eaefef059953ad4294b9dbe</code></p>
+</details>
+</section>
+</main>
+<footer><a href="../../../../de/index.html#cst-dust-collapse">Zum Forschungsportal</a><a lang="en" href="../../../../index.html#cst-dust-collapse">English research portal</a></footer>
+</body>
+</html>

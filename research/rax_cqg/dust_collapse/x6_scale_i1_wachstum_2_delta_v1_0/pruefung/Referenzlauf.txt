@@ -1,0 +1,46 @@
+PASS SHA-256 408 Dateien.
+PASS | HTML mit 33 Intervallgrenzen aus P, Q und der Erweiterung abgeglichen.
+--- paar.py
+Koeffizient des Seitenzweigs [-139, -138]
+Paar 0 | × 10^18 ab für t3, f, M, w4, w5, w6, tA, tB, Mittel, w16, w19, t7
+3166665284564726964 3869268483317856741 99654413897927064 34261357476021892 34261357476021892 31131698945883279 8534432407097569308 8285787296248115308 8410109851672842308 40953466972818241 6535910795000293 7000000057842628581
+Paar 1 | × 10^18 ab für t3, f, M, w4, w5, w6, tA, tB, Mittel, w16, w19, t7
+3166665284564726964 3869268483317856741 99654413897927064 34243618856143230 34243618856143230 31167176185640604 9205968638769560888 7614251064576123728 8410109851672842308 40953466972818241 6535910795000293 7000000057842628581
+PASS | 72 Gleichungen, Bild < 1.1e-14, q < 2.2e-14, gleiches M, Abstand w6 > 3.547723975732e-5.
+--- sechsenden.py
+Sechs Enden | × 10^18 ab für t3, f, M, w4, w5, w6, T, B, u
+3166665283585554099 3869268483907615422 99654406631600067 34334209136430460 34334209136430460 30985988358739145 8410109804751921762 1166527954483991599 6452682644880110128
+PASS | 35 identische Gleichungen für |delta| <= 1.25e-6, Endabstände > 0.04.
+PASS | 14 Ideale, 7 projizierte Typen, Rang 6, Richtung (-1, 5, 1, -5, -4, 4, 0)
+--- symmetrie.py
+N 25 Ideale 452 Eltern [23] Hauptmeldungen [23]
+N 26 Ideale 488 Eltern [11, 13, 23, 24] Hauptmeldungen [23, 24]
+PASS | Vertauschungen 6 vor dem weiteren Wachstum, 2 mit 11, 2 in der Paarregel.
+L 25 | Differenz × 1e6 -76947 -12468 | Anteil × 1e6 418224 907188 | Det × 1e5 9000 9460 | Fehler > 19397 × 1e-12
+L 26 | Differenz × 1e6 -12374 52915 | Anteil × 1e6 1297 417839 | Det × 1e5 9680 10150 | Fehler > 20596 × 1e-12
+PASS | Einzige Gleichteilung in L/N26 bei festem a und W. Für a=0 und W=2049 gilt 1940.56473189071875 < D* < 1940.56473189071876.
+B 25 | Differenz × 1e6 -34059 -1899 | Anteil × 1e6 343926 533844 | Det × 1e5 466 477 | Fehler > 32392 × 1e-12
+B 26 | Differenz × 1e6 30714 63717 | Anteil × 1e6 1235 164789 | Det × 1e5 500 512 | Fehler > 33892 × 1e-12
+U 25 | Differenz × 1e6 -61735 -61546 | Anteil × 1e6 782203 783592 | Det × 1e5 -21051 -20011 | Fehler > 4085 × 1e-12
+U 26 | Differenz × 1e6 3028 3220 | Anteil × 1e6 311793 313071 | Det × 1e5 -21322 -20212 | Fehler > 4074 × 1e-12
+PASS | 216 erzwungene Gleichteilungen. 117-mal w6 > w4, 99-mal w6 < w4. Genau die Zeilen 4, 5 und 6 ändern sich.
+Minima × 1e9 abgerundet | Abstand, Gewichtsfehler, Rest 1899674 1266449 1477348
+--- lokal.py
+25 | Richtung t7 x 10^4 [5252089, 5486669] | dR7/dt7 [-2200273, -1977088]
+26 | Richtung t7 x 10^4 [5098277, 5316143] | dR7/dt7 [-2196192, -1980853]
+PASS | 216 gewichtete Summen und 648 Geschwistergewichte, Differenzen < 1e-85.
+PASS | Anschluss 18, 0 bis 1 % des Endgewichts. 35 Gleichungen, q < 0.000031, 3 Punktvergleiche < 1e-55.
+--- asymmetrie.py
+PASS | Zwei Enden H/2, eine umgelegte Verbindung, 35 Zeilen permutiert.
+Gleiche Summe und w6 | 3.14734084719e-6 < w5-w4 < 3.14734084720e-6.
+PASS | Fünf feste Enden H/5, Referenzsumme, 39 Gleichungen.
+|w6-w6*| <= 8e-6 und |w5-w4| <= 2e-6, Bild < 0.801, q < 2.4e-6.
+PASS | Fünf Enden (13,13,13,12,9)/60, 35 Polynomidentitäten.
+Alle übrigen inneren Felder fest, Summe fest, max |delta_i| <= 1.1e-6.
+--- summe.py
+V0 | × 10^18 ab für M, w16, t3, w6 99654413588567643 40953467268989068 3166665284525263609 31161228667926314
+V1 | × 10^18 ab für M, w16, t3, w6 99654413822987934 40953467042245014 3166665284525263609 31142672475343695
+PASS | identisches t3*, M(V1)-M(V0) > 2.34420290238e-10.
+PASS I1.17 | Summe und Vergangenheit reichen bei freier Endwahl nicht. Bedingte Rekonstruktion. P3 HOLD.
+Referenz I1.16 PASS I1.16. Beide Protokolle bestätigt. P3 HOLD.
+PASS I1.17. Beide Protokolle bestätigt. P3 HOLD.
