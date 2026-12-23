@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de-CH"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>X6-QGC · Test der optischen Auslese</title>
+<style>
+:root{--ink:#113045;--teal:#006a61;--gold:#9a491d;--muted:#405b69;--bg:#f0f5f3}
+*{box-sizing:border-box}body{background:var(--bg);margin:0;color:var(--ink);font:17px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header{background:#112f42;color:white;border-top:6px solid #70d9b3}header>div,main,footer{max-width:930px;margin:auto;padding:clamp(16px,4vw,40px)}
+header>div{padding-block:2rem}small,.sub{color:var(--muted);font-size:.91em}.k{font-size:.8rem;letter-spacing:.11em;font-weight:750;color:var(--teal);text-transform:uppercase}
+header .k{color:#99e6cb}h1,h2{font:normal clamp(1.65rem,5vw,2.45rem)/1.13 Georgia,serif;text-wrap:balance;margin:.4em 0}h2{font-size:clamp(1.5rem,3vw,2rem)}
+p{margin:.55rem 0 .9rem}header p{max-width:64ch;margin-bottom:0}section{margin-bottom:2.4em}.card{background:white;border:1px solid #d5e1de;border-radius:14px;padding:clamp(13px,3vw,24px);margin:.7em 0}
+nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}nav{justify-content:flex-start;margin-top:1rem}nav a{font-size:.96rem;color:#c8fbeb;border-bottom:1px solid;text-decoration:none;padding:.55em 0;margin-right:.8rem}
+select,button{background:#fff;border:1px solid #79918d;border-radius:.5em;padding:.62em;color:var(--ink);font:inherit;min-height:45px;max-width:100%;cursor:pointer}
+label{display:block;margin:.3em 0}b,strong{font-weight:690}input[type=range]{display:block;width:100%;accent-color:var(--teal);min-height:40px}
+button[aria-pressed=true]{background:var(--teal);color:white}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #de792a;outline-offset:2px}
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}.modes>div{border:1px solid #dce7e4;border-radius:9px;padding:.7em}
+.modes strong{display:block;color:var(--teal);font-size:1.48em}
+.bar{background:#e7eeed;border-radius:8px;height:15px;overflow:hidden;margin:6px 0 14px}.bar>div{height:100%;background:var(--teal)}.bar.alt>div{background:#46649a}
+.call{border-left:4px solid var(--teal);background:#e6f5f0;padding:.86em;margin-top:.9em}.warn{background:#fff0df;border-color:var(--gold);color:#77370f}
+summary{font-weight:680;cursor:pointer;padding:.3rem 0}details{margin:.8rem 0}table{border-collapse:collapse;width:100%;margin-top:.65em}th,td{padding:.6em .36em;border-bottom:1px solid #dbe6e4;text-align:right}th:first-child{text-align:left}thead{background:#edf4f2}
+select{display:block;margin-top:.25em}.radio{display:flex;flex-wrap:wrap;gap:.4em}footer{padding-top:0}footer a{color:var(--teal)}
+@media(max-width:600px){body{font-size:16px}.modes{font-size:.89rem}.modes>div{padding:.62em}table{font-size:.83rem}td,th{padding:.62em .23em}.radio button{flex:1}.card{padding:.82rem}nav a{font-size:.9rem}}
+@media(max-width:360px){main{padding:12px}.modes{grid-template-columns:1fr}.row{gap:5px}}
+</style></head>
+<body>
+<header><div><div class="k">X6 Spectral Astrolabium · Prüfstand 01</div>
+<h1>Was verrät ein Klick?</h1>
+<p>Prüfe, welche optischen Messungen zwei Modelle auseinanderhalten. Alle Werte sind berechnete Referenzen. Die Hardware wurde nicht betrieben.</p>
+<nav><a href="#p0">Zwei Pfade</a><a href="#drei">Drei Präfixklassen</a><a href="#budget">Ausgänge</a></nav></div></header>
+<main>
+<noscript>Für die interaktive Rechnung bitte JavaScript aktivieren. Der PDF-Bericht enthält die Ergebnisse.</noscript>
+<section id="p0"><div class="k">01 · Zwei optische Pfade</div>
+<h2>Drei Schaltungen, dieselbe Zählkurve</h2>
+<p>Ein Photon startet gleichphasig in zwei Wegen. Die zweite Schaltung kehrt die Phase um. Die dritte löscht die Kohärenz zwischen den Ausgängen nach der Rekombination.</p>
+<div class="card">
+<div class="row"><label for="phi">Relative Phase</label><strong id="angle"></strong></div>
+<input id="phi" type="range" min="0" max="360" step="1" value="90">
+<div class="radio" id="presets"><button data-p="0">0°</button><button data-p="45">45°</button><button data-p="90">90°</button><button data-p="135">135°</button><button data-p="180">180°</button></div>
+<label for="pure"><input type="checkbox" id="pure" checked> Kohärenter Pluszustand statt Mischung</label>
+<table><thead><tr><th scope="col">Schaltung</th><th scope="col">Port 0</th><th scope="col">Port 1</th><th scope="col">⟨Y⟩</th></tr></thead><tbody id="t0"></tbody></table>
+<div class="call" id="diagnosis" role="status"></div>
+<details><summary>Wie wird Y gemessen?</summary>
+<p>Der zweite Analysator misst in einer um eine Viertelwelle phasenverschobenen Basis. Mit dem hier gewählten reellen Hadamard H entspricht das der Auslese nach H D(−π/2). Die Orientierung muss unabhängig kalibriert sein. Die üblichen Klickanteile ergeben p₀ = (1 + cos φ)/2, p₁ = 1 − p₀ für den Pluszustand.</p>
+<p>Dieselben normierten Intensitäten erhält man mit klassischen Wellen. Für den Nachweis einer nichtklassischen Quelle werden zusätzliche Messdaten benötigt.</p></details>
+</div></section>
+<section id="drei"><div class="k">02 · CST-DUST · Atomare Randauslese</div>
+<h2>Eine Gegenprobe mit komplexen Eingängen</h2>
+<p>Das endliche Modell umfasst 921 Datensätze. Die drei Eingangspfade stehen für null, ein oder zwei neue Ereignisse bis zur Modelluhr −1/4. A prüft eine kohärente Endprojektion. B addiert die Erfolge von fünf getrennten Endzahlprojektionen.</p>
+<div class="card">
+<div class="row"><label>Gewichtsparameter α<select id="alpha"><option>1</option><option>2</option></select></label>
+<label>Phasenindizes (k<sub>g</sub>, k<sub>d</sub>)<select id="pair"><option>0,0</option><option>1,0</option><option selected>0,1</option><option>1,1</option><option>2,1</option><option>1,2</option></select></label></div>
+<label>Eingangszustand<select id="probe"><option value="s">Modellzustand √p</option><option value="i" selected>Prüfzustand (0 + i·1)/√2</option><option value="r">Prüfzustand (0 + 1)/√2</option></select></label>
+<p class="sub">Im Prüfzustand bezeichnen 0 und 1 die ersten beiden Pfade. Diese zusätzlichen Eingänge testen die optische Umsetzung.</p>
+<div class="row"><b>Auf A projiziert</b><strong id="a"></strong></div><div class="bar"><div id="barA"></div></div>
+<div class="row"><b>A mit konjugierter Matrix</b><strong id="aconj"></strong></div><div class="bar alt"><div id="barC"></div></div>
+<div class="row"><b>Summe B</b><strong id="b"></strong></div><div class="bar"><div id="barB"></div></div>
+<div class="call" id="difference" role="status"></div>
+<details><summary>Gemeinsame logische Ergebnisse</summary><p id="parts"></p>
+<p>A ist im Erfolg von B enthalten. Der dritte Ausgang ist ein registriertes Modellergebnis. Ein ausgebliebener Detektorklick braucht eine eigene Kategorie.</p></details>
+</div></section>
+<section id="budget"><div class="k">03 · Konfiguration der Auslese</div>
+<h2>Wann genügen sechs Ausgänge?</h2>
+<div class="card"><div class="row"><b>Benötigte Signalmoden</b><small id="setting"></small></div>
+<p>Für eine feste verlustfreie Einphotonenschaltung je Einstellung, gültig für alle Eingänge in drei Dimensionen. Die Wahl des einzelnen Prüfzustands ändert diese Mindestzahlen nicht.</p>
+<div class="modes"><div>A allein<strong id="ma"></strong></div><div>B allein<strong id="mb"></strong></div><div>A und B direkt zusammen<strong id="mj"></strong></div><div>Gemeinsam mit Zufallsregel<strong id="mc"></strong></div></div>
+<p id="nmode"></p><label><input type="checkbox" id="herald" checked> Ein zusätzlicher Herald-Kanal</label>
+<div class="call warn" id="needed" role="status"></div>
+<details><summary>Warum die Zahl der Ausgänge wechselt</summary>
+<p>Bei einer festen Gruppierung trägt jede aufgelöste Ausgangsmode einen Effekt vom Rang höchstens eins. Die Ränge der disjunkten Ergebnisse addieren sich. Bei klassischer Nachbearbeitung kann ein registrierter Port mit vorab festgelegten Chancen zu unterschiedlichen Ergebnissen beitragen. Der rohe Port bleibt erhalten.</p>
+<p>Die gemeinsame Auslese enthält die Summe B. Wer die fünf einzelnen Endzahlen behalten will, braucht eine getrennte Messung. Das ist eine Aussage über dieses endliche Modell. Für I1.18 wurden keine physikalischen Historienamplituden vorausgesetzt.</p></details>
+</div></section>
+</main><footer><b>Interne Modellprüfung · P3 HOLD · 23. Dezember 2026</b><p>Die Anzeige berechnet die Anteile aus den im Dokument enthaltenen rationalen Referenzmatrizen. Keine Gerätedaten, keine Kalibrierung. <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/dcb68de7474f44ef7260e22cba521fe3479a3314/research/rax_cqg/dust_collapse/boundary_readout_v0_1">Ursprünglicher Modellvertrag</a></p></footer>
+<script id="data" type="application/json">[{"alpha":1,"kg":0,"kd":0,"p":["3200/4981","1592/4981","189/4981"],"A":[[["10240000/24810361","0"],["5094400/24810361","0"],["604800/24810361","0"]],[["5094400/24810361","0"],["2534464/24810361","0"],["300888/24810361","0"]],[["604800/24810361","0"],["300888/24810361","0"],["35721/24810361","0"]]],"B":[[["7744/14943","0"],["1792/14943","0"],["64/14943","0"]],[["1792/14943","0"],["2644/14943","0"],["20/879","0"]],[["64/14943","0"],["20/879","0"],["163/14943","0"]]],"P_A":"1","P_B":"1","P_middle":"0","ranks_A_PA_B_PB_BA":[1,2,3,2,2],"ports_A_B_joint_random":[3,5,5,3]},{"alpha":1,"kg":1,"kd":0,"p":["3200/4981","1592/4981","189/4981"],"A":[[["9838592/24810361","0"],["4006400/24810361","771584/24810361"],["178000/24810361","247744/24810361"]],[["4006400/24810361","-771584/24810361"],["1691968/24810361","0"],["91913/24810361","86925/24810361"]],[["178000/24810361","-247744/24810361"],["91913/24810361","-86925/24810361"],["302681/793931552","0"]]],"B":[[["7712/14943","0"],["1664/14943","0"],["32/14943","0"]],[["1664/14943","0"],["14396/104601","0"],["956/104601","0"]],[["32/14943","0"],["956/104601","0"],["9193/3347232","0"]]],"P_A":"37821449/46701856","P_B":"1006115/1115744","P_middle":"1877597/20432062","ranks_A_PA_B_PB_BA":[1,3,3,3,3],"ports_A_B_joint_random":[4,6,7,4]},{"alpha":1,"kg":0,"kd":1,"p":["3200/4981","1592/4981","189/4981"],"A":[[["8562688/24810361","0"],["191552/1459433","-845312/24810361"],["373552/24810361","-107966/24810361"]],[["191552/1459433","845312/24810361"],["1321850/24810361","0"],["152720/24810361","-66915/396965776"]],[["373552/24810361","107966/24810361"],["152720/24810361","66915/396965776"],["9040765/12702904832","0"]]],"B":[[["7144/14943","0"],["1084/14943","-4/4981"],["40/14943","0"]],[["1084/14943","4/4981"],["76535/836808","0"],["8153/836808","209/278936"]],[["40/14943","0"],["8153/836808","-209/278936"],["70769/15751680","0"]]],"P_A":"8943363965/12702904832","P_B":"66405611/89259520","P_middle":"1109288101/27787604320","ranks_A_PA_B_PB_BA":[1,3,3,3,3],"ports_A_B_joint_random":[4,6,7,4]},{"alpha":1,"kg":1,"kd":1,"p":["3200/4981","1592/4981","189/4981"],"A":[[["8161280/24810361","0"],["2674944/24810361","-308288/24810361"],["64252/24810361","120126/24810361"]],[["2674944/24810361","308288/24810361"],["3074/85849","0"],["264345/396965776","334397/198482888"]],[["64252/24810361","-120126/24810361"],["264345/396965776","-334397/198482888"],["1164277/12702904832","0"]]],"B":[[["7112/14943","0"],["988/14943","-4/4981"],["8/14943","0"]],[["988/14943","4/4981"],["60451/836808","0"],["1727/836808","35/39848"]],[["8/14943","0"],["1727/836808","-35/39848"],["192473/267778560","0"]]],"P_A":"7456448053/12702904832","P_B":"183785753/267778560","P_middle":"8281861883/83362812960","ranks_A_PA_B_PB_BA":[1,3,3,3,3],"ports_A_B_joint_random":[4,6,7,4]},{"alpha":1,"kg":2,"kd":1,"p":["3200/4981","1592/4981","189/4981"],"A":[[["460800/1459433","0"],["2132544/24810361","-676992/24810361"],["-77592/24810361","-75294/24810361"]],[["2132544/24810361","676992/24810361"],["639050/24810361","0"],["-116927/198482888","-435247/396965776"]],[["-77592/24810361","75294/24810361"],["-116927/198482888","435247/396965776"],["764033/12702904832","0"]]],"B":[[["7112/14943","0"],["324/4981","4/14943"],["8/14943","0"]],[["324/4981","-4/14943"],["54895/836808","0"],["225/278936","-263/836808"]],[["8/14943","0"],["225/278936","263/836808"],["35473/53555712","0"]]],"P_A":"6428065025/12702904832","P_B":"36149201/53555712","P_middle":"2816862791/16672562592","ranks_A_PA_B_PB_BA":[1,3,3,3,3],"ports_A_B_joint_random":[4,6,7,4]},{"alpha":1,"kg":1,"kd":2,"p":["3200/4981","1592/4981","189/4981"],"A":[[["6557696/24810361","0"],["1462528/24810361","301568/24810361"],["-968/1459433","174280/24810361"]],[["1462528/24810361","-301568/24810361"],["340048/24810361","0"],["8689/49620722","79251/49620722"]],[["-968/1459433","-174280/24810361"],["8689/49620722","-79251/49620722"],["149537/793931552","0"]]],"B":[[["6544/14943","0"],["416/14943","-16/14943"],["16/14943","0"]],[["416/14943","16/14943"],["3263/104601","0"],["239/104601","16/14943"]],[["16/14943","0"],["239/104601","-16/14943"],["20341/16736160","0"]]],"P_A":"313704001/793931552","P_B":"8915861/16736160","P_middle":"716936471/5210175810","ranks_A_PA_B_PB_BA":[1,3,3,3,3],"ports_A_B_joint_random":[4,6,7,4]},{"alpha":2,"kg":0,"kd":0,"p":["200704/287621","82368/287621","4549/287621"],"A":[[["40282095616/82725839641","0"],["16531587072/82725839641","0"],["913002496/82725839641","0"]],[["16531587072/82725839641","0"],["6784487424/82725839641","0"],["374692032/82725839641","0"]],[["913002496/82725839641","0"],["374692032/82725839641","0"],["20693401/82725839641","0"]]],"B":[[["493568/862863","0"],["106496/862863","0"],["2048/862863","0"]],[["106496/862863","0"],["131744/862863","0"],["8864/862863","0"]],[["2048/862863","0"],["8864/862863","0"],["2735/862863","0"]]],"P_A":"1","P_B":"1","P_middle":"0","ranks_A_PA_B_PB_BA":[1,2,3,2,2],"ports_A_B_joint_random":[3,5,5,3]},{"alpha":2,"kg":1,"kd":0,"p":["200704/287621","82368/287621","4549/287621"],"A":[[["39468400640/82725839641","0"],["14650834944/82725839641","1501954048/82725839641"],["398416384/82725839641","428238848/82725839641"]],[["14650834944/82725839641","-1501954048/82725839641"],["5495607296/82725839641","0"],["164190280/82725839641","143802472/82725839641"]],[["398416384/82725839641","-428238848/82725839641"],["164190280/82725839641","-143802472/82725839641"],["277385753/2647226868512","0"]]],"B":[[["492544/862863","0"],["102400/862863","0"],["1024/862863","0"]],[["102400/862863","0"],["803296/6040041","0"],["29152/6040041","0"]],[["1024/862863","0"],["29152/6040041","0"],["244841/193281312","0"]]],"P_A":"2412785902617/2647226868512","P_B":"61493283/64427104","P_middle":"24914319732/579080877487","ranks_A_PA_B_PB_BA":[1,3,3,3,3],"ports_A_B_joint_random":[4,6,7,4]},{"alpha":2,"kg":0,"kd":1,"p":["200704/287621","82368/287621","4549/287621"],"A":[[["33900462080/82725839641","0"],["11090673664/82725839641","-2753691648/82725839641"],["621544960/82725839641","-154269120/82725839641"]],[["11090673664/82725839641","2753691648/82725839641"],["3852037760/82725839641","0"],["215872040/82725839641","35085/165451679282"]],[["621544960/82725839641","154269120/82725839641"],["215872040/82725839641","-35085/165451679282"],["6194014525/42355629896192","0"]]],"B":[[["455936/862863","0"],["65408/862863","-128/287621"],["1280/862863","0"]],[["65408/862863","128/287621"],["518039/6040041","0"],["28985/6040041","881/2013347"]],[["1280/862863","0"],["28985/6040041","-881/2013347"],["26555393/15462504960","0"]]],"P_A":"31549838772541/42355629896192","P_B":"4020536491/5154168320","P_middle":"407393508117/11581617549740","ranks_A_PA_B_PB_BA":[1,3,3,3,3],"ports_A_B_joint_random":[4,6,7,4]},{"alpha":2,"kg":1,"kd":1,"p":["200704/287621","82368/287621","4549/287621"],"A":[[["33086767104/82725839641","0"],["10051190784/82725839641","-1749172224/82725839641"],["160132992/82725839641","212213184/82725839641"]],[["10051190784/82725839641","1749172224/82725839641"],["3145851008/82725839641","0"],["74853481/165451679282","72932341/82725839641"]],[["160132992/82725839641","-212213184/82725839641"],["74853481/165451679282","-72932341/82725839641"],["1093688885/42355629896192","0"]]],"B":[[["454912/862863","0"],["62336/862863","-128/287621"],["256/862863","0"]],[["62336/862863","128/287621"],["456259/6040041","0"],["6431/6040041","131/287621"]],[["256/862863","0"],["6431/6040041","-131/287621"],["4972633/15462504960","0"]]],"P_A":"29046914691125/42355629896192","P_B":"11601242713/15462504960","P_middle":"2240898342091/34744852649220","ranks_A_PA_B_PB_BA":[1,3,3,3,3],"ports_A_B_joint_random":[4,6,7,4]},{"alpha":2,"kg":2,"kd":1,"p":["200704/287621","82368/287621","4549/287621"],"A":[[["32415678464/82725839641","0"],["8940961792/82725839641","-2464186368/82725839641"],["-163985152/82725839641","-189568448/82725839641"]],[["8940961792/82725839641","2464186368/82725839641"],["2653438592/82725839641","0"],["-30820055/82725839641","-129506111/165451679282"]],[["-163985152/82725839641","189568448/82725839641"],["-30820055/82725839641","129506111/165451679282"],["992346689/42355629896192","0"]]],"B":[[["454912/862863","0"],["20608/287621","128/862863"],["256/862863","0"]],[["20608/287621","-128/862863"],["434575/6040041","0"],["897/2013347","-935/6040041"]],[["256/862863","0"],["897/2013347","935/6040041"],["970001/3092500992","0"]]],"P_A":"26912444622401/42355629896192","P_B":"2301622033/3092500992","P_middle":"756511669399/6948970529844","ranks_A_PA_B_PB_BA":[1,3,3,3,3],"ports_A_B_joint_random":[4,6,7,4]},{"alpha":2,"kg":1,"kd":2,"p":["200704/287621","82368/287621","4549/287621"],"A":[[["26847739904/82725839641","0"],["5702221824/82725839641","605159424/82725839641"],["-6246656/82725839641","340898048/82725839641"]],[["5702221824/82725839641","-605159424/82725839641"],["1224741888/82725839641","0"],["6357252/82725839641","72544524/82725839641"]],[["-6246656/82725839641","-340898048/82725839641"],["6357252/82725839641","-72544524/82725839641"],["138559745/2647226868512","0"]]],"B":[[["418304/862863","0"],["25600/862863","-512/862863"],["512/862863","0"]],[["25600/862863","512/862863"],["190072/6040041","0"],["7288/6040041","512/862863"]],[["512/862863","0"],["7288/6040041","-512/862863"],["592661/966406560","0"]]],"P_A":"1263407251969/2647226868512","P_B":"560327701/966406560","P_middle":"890757882268/8686213162305","ranks_A_PA_B_PB_BA":[1,3,3,3,3],"ports_A_B_joint_random":[4,6,7,4]}]</script>
+<script id="logic">
+const dataset=JSON.parse(document.getElementById('data').textContent);
+function val(s){const f=s.split('/');return +f[0]/(f.length===2?+f[1]:1)}
+function phase(deg,on){const r=deg*Math.PI/180,x=on?Math.cos(r):0,y=on?Math.sin(r):0;return [-y,y,0].map(t=>[(1+x)/2,(1-x)/2,t]);}
+function model(d,test){
+ const p=d.p.map(val);
+ function calc(mass,m,conj){
+  if(test==='s')return val(mass);
+  const h=(val(m[0][0][0])/p[0]+val(m[1][1][0])/p[1])/2,coef=Math.sqrt(p[0]*p[1]);
+  if(test==='r')return h+val(m[0][1][0])/coef;
+  return h+(conj?1:-1)*val(m[0][1][1])/coef;
+ }
+ return [calc(d.P_A,d.A,false),calc(d.P_A,d.A,true),calc(d.P_B,d.B,false)];
+}
+</script>
+<script>
+const el=id=>document.getElementById(id),put=(id,s)=>el(id).textContent=s;
+const fmt=(v,d=6)=>(Math.abs(v)<1e-12?0:v).toFixed(d).replace('.',',').replace('-','−');
+function refresh(){
+ const deg=Number(el('phi').value),on=el('pure').checked,rows=phase(deg,on);
+ put('angle',deg+'°');
+ for(const b of document.querySelectorAll('[data-p]'))b.setAttribute('aria-pressed',String(Number(b.dataset.p)===deg));
+ el('t0').innerHTML=rows.map((r,i)=>'<tr><th scope="row">'+['Soll','Phase umgekehrt','Dephasiert'][i]+'</th>'+r.map(v=>'<td>'+fmt(v,3)+'</td>').join('')+'</tr>').join('');
+ put('diagnosis',!on?'Die Mischung bleibt in allen drei Fällen gleich.':Math.abs(rows[0][2])<1e-8?'Hier stimmen auch die Y-Werte überein. Wähle 90°.':'Die Zählanteile stimmen überein. Y unterscheidet die drei Schaltungen. Die Trennung ist bei 90° maximal.');
+ const d=dataset.find(v=>v.alpha===Number(el('alpha').value)&&v.kg+','+v.kd===el('pair').value);
+ const [a,c,b]=model(d,el('probe').value),delta=Math.abs(a-c);
+ for(const [id,bar,v] of [['a','barA',a],['aconj','barC',c],['b','barB',b]]){put(id,fmt(v));el(bar).style.width=Math.max(0,Math.min(100,v*100))+'%'}
+ put('difference',delta<1e-12?'Kein Unterschied bei A. Vergleiche den komplexen Prüfzustand bei α = 1 und (0,1).':'Abstand der beiden A-Werte in Prozentpunkten '+fmt(100*delta,4)+'. Die Zahlen sind ideale Modellwerte.');
+ put('parts','A = '+fmt(a)+' · B ohne A = '+fmt(b-a)+' · weder A noch B = '+fmt(1-b));
+ put('setting','α = '+d.alpha+' · ('+d.kg+', '+d.kd+')');
+ const ns=d.ports_A_B_joint_random;
+ ['ma','mb','mj','mc'].forEach((id,i)=>put(id,String(ns[i])));
+ const n=d.kg+d.kd===0?7:8;
+ put('nmode','B mit den fünf Endzahlen und einem Misserfolg als getrennten Ergebnissen braucht '+n+' Signalmoden.');
+ const k=el('herald').checked?1:0;
+ put('needed','Bei gleichzeitiger direkter Erfassung mit je einem Kanal pro Mode braucht die gemeinsame Auslese '+(ns[2]+k)+' Kanäle, mit Zufallsregel '+(ns[3]+k)+'. '+(k?'Der Herald ist eingerechnet.':'Ein Herald ist hier nicht eingerechnet.'));
+}
+for(const b of document.querySelectorAll('[data-p]'))b.onclick=()=>{el('phi').value=b.dataset.p;refresh()};
+for(const f of document.querySelectorAll('input,select'))f.oninput=refresh;
+refresh();
+</script>
+</body></html>

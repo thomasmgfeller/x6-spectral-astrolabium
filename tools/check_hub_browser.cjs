@@ -129,9 +129,50 @@ async function main() {
         await checkDownloads(folder, downloads);
       };
       assert.match(await i1GrowthDelta.locator('#dust-i1-growth-delta-title').innerText(), /\bI1\.18\b/);
-      assert.match(await update.locator('a').innerText(), /\bI1\.18\b/);
-      assert.equal(await update.locator('a').evaluate(a => a.href), growthDeltaBase + 'index.html');
+      const qgcBase = base + 'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/';
+      const qgcCard = page.locator('#x6-qgc-01');
+      const qgcFiles = [
+        ['X6_QGC_Pruefung.html', '6b49ddc58578a069d615787d358627c62fa2ac4107a19a18dbe173f7c18703be'],
+        ['X6_QGC_Pruefung.pdf', '469bfac7d3c287cfc48b40bb631f2eba8930c2e59c98d69aed5fdf0c04e798cd'],
+        ['X6_QGC_Pruefung.zip', '206b9cb2db68078eab952ff04e66562c0ee9c181a8b0951b1fd0dc8a1b6655b7'],
+        ['pruefung/Lauf.txt', '2cf2476571019b0c860654cc54e1c4f986e1e1f64dbc8cf856a4d8c3d4df3f30'],
+        ['pruefung/review/Numerik.txt', '10c817ce85291d316286a78a12b9b87a4bcbd245a1d59cb84b47bd42981d125c'],
+        ['pruefung/SHA256SUMS', 'de48e80de565e0f6e18d9a29d817f18352411767a9d031929c4d74d27ae3b301']
+      ];
+      assert.match(await update.locator('a').innerText(), /X6-QGC-01/);
+      assert.equal(await update.locator('a').evaluate(a => a.href), qgcBase + 'index.html');
+      assert.match(await qgcCard.innerText(), /Hardware NOT_RUN · P3 HOLD/);
+      assert.deepEqual(await qgcCard.locator('a').evaluateAll(links => links.map(a => a.href)),
+                       ['index.html', ...qgcFiles.slice(0, 3).map(([name]) => name)].map(name => qgcBase + name));
       await update.locator('a').click();
+      await checkStudy(qgcBase, qgcFiles, latest);
+      const qgcSums = await page.request.get(qgcBase + 'SHA256SUMS');
+      assert.equal(qgcSums.status(), 200);
+      const qgcEntries = (await qgcSums.text()).split(/\r?\n/);
+      for (const [name, digest] of qgcFiles.slice(0, 3)) assert.ok(qgcEntries.includes(digest + '  ' + name));
+      const savedViewport = page.viewportSize();
+      if (lang) await page.setViewportSize({width:360, height:800});
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      await page.locator('nav a').first().click();
+      assert.equal(page.url(), qgcBase + qgcFiles[0][0]);
+      assert.equal(await page.locator('#angle').innerText(), '90°');
+      assert.deepEqual(await page.locator('#t0 td:last-child').allTextContents(), ['−1,000', '1,000', '0,000']);
+      await page.locator('button[data-p="180"]').click();
+      assert.equal(await page.locator('#angle').innerText(), '180°');
+      await page.locator('#pure').uncheck();
+      assert.equal(await page.locator('#t0 td').first().innerText(), '0,500');
+      assert.equal(await page.locator('#a').innerText(), '0,427141');
+      assert.equal(await page.locator('#aconj').innerText(), '0,276763');
+      assert.equal(await page.locator('#mj').innerText(), '7');
+      await page.locator('#probe').selectOption('r');
+      assert.equal(await page.locator('#a').innerText(), await page.locator('#aconj').innerText());
+      await page.locator('#pair').selectOption('0,0');
+      assert.equal(await page.locator('#mj').innerText(), '5');
+      await page.locator('#herald').uncheck();
+      assert.match(await page.locator('#needed').innerText(), /5 Kanäle, mit Zufallsregel 3/);
+      await page.setViewportSize(savedViewport);
+      await page.goto(base + lang);
+      await i1GrowthDelta.locator('a').first().click();
       assert.equal(page.url(), growthDeltaBase + 'index.html');
       assert.equal(await page.locator('h1').innerText(), 'Wie erhält Ereignis 6 seine Rolle?');
       assert.ok(await page.locator('time[datetime="' + latest + '"]').count() > 0);

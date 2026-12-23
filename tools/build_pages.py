@@ -33,6 +33,13 @@ ROOT_FILES = {
 # These two applications construct some data URLs dynamically. Keep the complete
 # app/ tree above and these external payloads; do not depend on JS string parsing.
 RUNTIME_FILES = {
+    # X6-QGC-01, photonic model and offline reproduction package.
+    'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/README.md',
+    'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/pruefung/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/pruefung/Lauf.txt',
+    'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/pruefung/review/Numerik.txt',
+    'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_Pruefung.zip',
     # X6-SCALE I1.18, growth rule at 2 and the weight difference at 6.
     'research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/README.md',
     'research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/SHA256SUMS',

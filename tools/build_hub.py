@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://thomasmgfeller.github.io/x6-spectral-astrolabium/'
 REPO = 'https://github.com/thomasmgfeller/x6-spectral-astrolabium'
 E = html.escape
+QGC_01_DATE = '2026-12-23'
 I1_GROWTH_DELTA_DATE = '2026-12-23'
 I1_SIBLINGS_DATE = '2026-12-23'
 I1_REACTIONS_DATE = '2026-12-23'
@@ -91,7 +92,7 @@ def page(path, title, description, body, lang='en', translations=None, script=Fa
                   'description': description, 'url': canonical(path), 'inLanguage': lang,
                   'isPartOf': {'@type': 'WebSite', 'name': 'X6 Spectral Astrolabium', 'url': BASE}}
     if path in {'index.html', 'de/index.html'}:
-        structured['dateModified'] = I1_GROWTH_DELTA_DATE
+        structured['dateModified'] = QGC_01_DATE
     if software:
         structured['about'] = {'@type': 'SoftwareSourceCode', 'name': 'X6 Spectral Astrolabium',
                                'codeRepository': REPO, 'description': description,
@@ -143,6 +144,13 @@ def home(path, data, content, lang):
     dust = t['dust_collapse']
     dust_app = 'app/staubball/index.html?lang=' + lang
     dust_path = 'research/rax_cqg/dust_collapse/'
+    qgc = t['qgc01']
+    qgc_base = dust_path + 'x6_qgc_01_v0_1/'
+    qgc_time = '<time datetime="' + QGC_01_DATE + '">' + E(qgc['date']) + '</time>'
+    qgc_links = [(qgc_base + 'index.html', qgc['study']),
+                 (qgc_base + 'X6_QGC_Pruefung.html', qgc['view']),
+                 (qgc_base + 'X6_QGC_Pruefung.pdf', qgc['pdf']),
+                 (qgc_base + 'X6_QGC_Pruefung.zip', qgc['zip'])]
     inventory = dust.get('inventory')
     i1_growth_delta = dust['i1GrowthDelta']
     i1_growth_delta_base = dust_path + 'x6_scale_i1_wachstum_2_delta_v1_0/'
@@ -326,8 +334,8 @@ def home(path, data, content, lang):
     eigenzeit = t['eigenzeit_results']
     stability = t['stability_lab']
     body = '<section class="hero hero-visual"><div class="hero-copy"><p class="eyebrow">OPEN RESEARCH · PUBLIC PREVIEW</p><h1>' + E(t['headline']) + '</h1>' + p(t['lead'])
-    body += ('<p class="hub-update"><strong>' + i1_growth_delta_time + '</strong> · '
-             + link(rel(path, i1_growth_delta_links[0][0]), i1_growth_delta['brief']) + '</p>')
+    body += ('<p class="hub-update"><strong>' + qgc_time + '</strong> · '
+             + link(rel(path, qgc_links[0][0]), qgc['brief']) + '</p>')
     body += '<div class="actions">' + link(rel(path, PHOTONICS_NOTEBOOK), visual['launch'], **{'class': 'button photonics-launch'})
     body += link('#cst-dust-collapse', dust['jump'], **{'class': 'button secondary'})
     body += link(rel(path, 'app/causal-stability/index.html'), stability['launch'], **{'class': 'button stability-launch'}) + link(rel(path, dust_app), dust['launch'], **{'class': 'button dust-launch'}) + link(rel(path, gauge_app), gauge['launch'], **{'class': 'button gauge-launch'}) + link(rel(path, 'app/index.html'), t['launch_astrolabium'], **{'class': 'button'}) + link(rel(path, 'app/signal-lab.html'), t['launch'], **{'class': 'button secondary'}) + link(rel(path, 'app/proper-time.html'), t['launch_proper_time'], **{'class': 'button'}) + link(rel(path, 'modules/index.html'), t['browse'], **{'class': 'button secondary'}) + link(rel(path, 'wiki/' + lang + '/index.html'), 'X6 verständlich erklärt →' if lang == 'de' else 'X6 explained simply →', **{'class': 'button secondary'}) + link('#eigenzeit-results', eigenzeit['jump'], **{'class': 'button secondary'}) + '</div></div>'
@@ -337,6 +345,13 @@ def home(path, data, content, lang):
     body += link(REPO + '/blob/main/experiments/photonic-two-qubit/README.md', visual['details']) + '</figcaption></figure></section>'
     eigenzeit_links = [(rel(path, item['path']) if 'path' in item else item['url'], item['label'])
                        for item in eigenzeit['links']]
+    body += ('<section class="research-feature" id="x6-qgc-01" aria-labelledby="qgc-01-title">'
+             + '<div><p class="eyebrow">' + E(qgc['label']) + ' · ' + qgc_time + '</p>'
+             + '<h2 id="qgc-01-title">' + E(qgc['title']) + '</h2>'
+             + '<p class="feature-intro">' + E(qgc['text']) + '</p>'
+             + '<p class="feature-status">' + E(qgc['status']) + '</p></div><div class="feature-links">'
+             + ''.join(link(rel(path, target), label, **{'class': 'button' if i == 0 else 'feature-link'})
+                       for i, (target, label) in enumerate(qgc_links)) + '</div></section>')
     body += '<section class="research-feature stability-feature" id="causal-stability" aria-labelledby="stability-title"><div><p class="eyebrow">' + E(stability['label']) + '</p><h2 id="stability-title">Causal Stability Lab</h2><p class="feature-intro">' + E(stability['text']) + '</p><p class="feature-status">' + E(stability['scope']) + '</p><div class="feature-links">' + link(rel(path, 'app/causal-stability/index.html'), stability['launch'], **{'class': 'button'}) + link(REPO + '/blob/main/docs/research/cspp/causal-stability-lab/README.md', stability['docs'], **{'class': 'feature-link'}) + '</div></div><a class="stability-preview" href="' + rel(path, 'app/causal-stability/index.html') + '" aria-label="' + E(stability['launch'], quote=True) + '"><img src="' + rel(path, 'assets/causal-stability-preview.png') + '" width="1348" height="926" loading="lazy" alt="' + E(stability['alt'], quote=True) + '"></a></section>'
     body += '<section class="research-feature" id="eigenzeit-results" aria-labelledby="eigenzeit-title"><div><p class="eyebrow">' + E(eigenzeit['date']) + '</p><h2 id="eigenzeit-title">' + E(eigenzeit['title']) + '</h2><p class="feature-intro">' + E(eigenzeit['text']) + '</p><p class="feature-intro">' + E(eigenzeit['status']) + '</p><p class="feature-status">' + E(eigenzeit['previous']) + '</p></div><div class="feature-links">'
     body += ''.join(link(url, label, **{'class': 'button' if i == 0 else 'feature-link'}) for i, (url, label) in enumerate(eigenzeit_links)) + '</div></section>'
@@ -601,7 +616,7 @@ def home(path, data, content, lang):
     body += '<p>' + link(rel(path, 'docs/MODULE_REGISTRY.md'), t['register']) + ' · ' + link(rel(path, 'MODULE_REGISTRY.json'), 'JSON') + '</p>'
     body += p(t['window']) + '<p><time datetime="' + data['agent_window']['stop_local'] + '">19 October 2026, 00:00 Europe/Zurich</time> · <code>' + data['agent_window']['stop_utc'] + '</code></p></section>'
     md = '# ' + t['headline'] + '\n\n' + t['lead'] + '\n\n'
-    md += '**' + i1_growth_delta['date'] + '** · [' + i1_growth_delta['brief'] + '](' + canonical(i1_growth_delta_links[0][0]) + ')\n\n'
+    md += '**' + qgc['date'] + '** · [' + qgc['brief'] + '](' + canonical(qgc_links[0][0]) + ')\n\n'
     md += '[' + visual['launch'] + '](' + canonical(PHOTONICS_NOTEBOOK) + ')\n\n'
     md += '[' + ('Wiki: X6 verständlich erklärt' if lang == 'de' else 'Wiki: X6 explained simply') + '](' + canonical('wiki/' + lang + '/index.html') + ')\n\n'
     md += '## Causal Stability Lab\n\n' + stability['text'] + '\n\n' + stability['scope'] + '\n\n[' + stability['launch'] + '](' + canonical('app/causal-stability/index.html') + ') · [' + stability['docs'] + '](' + REPO + '/blob/main/docs/research/cspp/causal-stability-lab/README.md)\n\n'
@@ -609,6 +624,9 @@ def home(path, data, content, lang):
         md += '- [' + label + '](' + canonical(target) + ')\n'
     md += '\n## ' + eigenzeit['title'] + '\n\n' + eigenzeit['date'] + '\n\n' + eigenzeit['text'] + '\n\n' + eigenzeit['status'] + '\n\n' + eigenzeit['previous'] + '\n\n' + ''.join('- [' + item['label'] + '](' + (BASE + item['path'] if 'path' in item else item['url']) + ')\n' for item in eigenzeit['links'])
     md += '\n## ' + visual['title'] + '\n\n![' + visual['alt'] + '](' + BASE + SETUP_IMAGE + ')\n\n' + visual['caption'] + '\n\n' + visual['sample'] + '\n\n' + visual['replay'] + '\n\n[' + visual['details'] + '](' + REPO + '/blob/main/experiments/photonic-two-qubit/README.md)\n'
+    md += ('\n### ' + qgc['label'] + ' · ' + qgc['title'] + '\n\n' + qgc['text'] + '\n\n**'
+           + qgc['status'] + '**\n\n' + ''.join('- [' + label + '](' + BASE + target + ')\n'
+                                              for target, label in qgc_links))
     md += '\n## RAX-CQG · ' + feature['label'] + '\n\n' + feature['text'] + '\n\n' + feature['status'] + '\n\n'
     for target, label in [(BASE + 'app/rax-cqg-lab.html', feature['benchmark']), (BASE + CQG_BENCHMARK_PATH + 'RAX_CQG_Benchmark_v0_2_0.zip', feature['package']), (BASE + 'modules/rax-cqg-benchmark.html', feature['scope']), (BASE + CQG_PATH + CQG_DOCUMENT + '.pdf', feature['pdf']), (REPO + '/blob/main/' + CQG_PATH + 'ARCHITECTURE.md', feature['read']), (BASE + CQG_PATH + CQG_DOCUMENT + '.docx', feature['word'])]:
         md += '- [' + label + '](' + target + ')\n'
