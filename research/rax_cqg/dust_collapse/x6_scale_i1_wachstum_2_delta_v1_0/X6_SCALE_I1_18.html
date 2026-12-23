@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Wie entstehen Rolle und Gewicht? · X6-SCALE I1.18</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#12344a;--green:#00655e;--rust:#984021;--line:#cddedc;--paper:#f3f6f3}
+body{margin:0;font:17px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+header{background:#103248;color:white;border-top:5px solid #6ad9bf}
+main,header>div,footer{max-width:934px;margin:auto;padding:clamp(15px,4vw,36px)}
+h1,h2{font:500 clamp(1.88rem,5vw,2.63rem)/1.12 Georgia,serif;text-wrap:balance;margin:.35em 0}
+h2{font-size:clamp(1.55rem,4.3vw,2rem)}
+p{margin:.55rem 0 .95rem;max-width:76ch}
+header p{color:#e2f5f3}
+.eyebrow,legend{font-weight:700;text-transform:uppercase;letter-spacing:.065em;font-size:.78rem;color:var(--green)}
+header .eyebrow{color:#9eedda;display:flex;justify-content:space-between}
+small,footer{display:block;color:#42616c;font-size:.9rem}
+main{padding-top:10px}
+section+section{border-top:2px solid var(--line);margin-top:30px;padding-top:26px}
+.card,details{padding:clamp(12px,2.4vw,22px);background:white;border:1px solid var(--line);border-radius:12px;margin:14px 0}
+details{padding-block:6px}
+summary{font-weight:650;cursor:pointer;padding:.68em 0}
+.controls{display:flex;flex-wrap:wrap;gap:1em;justify-content:space-between}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;margin-bottom:7px}
+.buttons{display:flex;gap:.3rem}
+button{color:var(--ink);font:650 .98rem system-ui;background:white;min-height:46px;min-width:47px;cursor:pointer;border:1px solid #86a9a7;border-radius:7px;padding:.48em .7em}
+button:hover{background:#e9f5f0}
+button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+#role button[aria-pressed=true]{background:var(--rust);border-color:var(--rust)}
+:focus-visible{outline:3px solid #d6732c;outline-offset:3px}
+.pair{color:var(--green)}
+.single{color:var(--rust)}
+#parents{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:.6em;flex-wrap:wrap}
+.bar{display:flex;min-height:36px;overflow:hidden;border-radius:6px;background:#eee;margin:4px 0 13px}
+.bar span{display:flex;justify-content:center;align-items:center;background:var(--green);color:white;padding:0;box-shadow:inset 1px 0 white;min-width:0;overflow:hidden;font-size:.87rem;font-weight:650}
+.bar span.one{background:var(--rust)}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:.96rem;margin:.8rem 0}
+th,td{border-bottom:1px solid var(--line);padding:.42em .4em}
+th:first-child{text-align:left}
+td{white-space:nowrap}
+thead{color:#496372;font-size:.92em}
+thead th{font-weight:650}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:none}
+.highlight{background:#e6f4ef;color:var(--green);font-weight:700}
+.focus{background:#f9ede2;color:#873815}
+.callout{padding:.72em .85em;border-left:4px solid #bc6134;background:#fbefe5}
+.number{font-size:1.32em;color:var(--rust)}
+.pill{font-weight:700;color:var(--green);background:#dcf2ec;padding:.25em .6em;border-radius:6px}
+.formula{border-left:4px solid var(--green);background:#e3f2ee;padding:.7rem;overflow-wrap:anywhere}
+footer{padding-top:0}
+@media(max-width:700px){
+body{font-size:16px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+#sign{grid-row:2;grid-column:1/-1}
+.buttons button{min-width:0;flex:auto;padding-inline:.35rem}
+table{font-size:.91rem}
+td,th{padding:.45em .18em}
+}
+@media(max-width:505px){
+#weights,#weights tbody,#weights tr,#weights th,#weights td{display:block}
+#weights thead{display:none}
+#weights tr{padding:.18rem .4rem;border-bottom:1px solid var(--line)}
+#weights td{display:flex;justify-content:space-between;border:0;padding:.1rem 0}
+#weights td:before{content:attr(data-rule);font-weight:500}
+#weights th{padding:.1rem 0;border:0}
+#both{font-size:clamp(.72rem,3.5vw,.92rem)}
+#both th,#both td{padding-inline:.05rem}
+}
+@media(max-width:370px){main{padding:9px}.card,details{padding-inline:9px}.controls{gap:.55rem}legend{letter-spacing:0;font-size:.74rem}}
+@media print{button[aria-pressed=false]{display:none}.card,table{break-inside:avoid}header,header p,header .eyebrow{color:var(--ink);background:white}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="eyebrow"><span>X6-SCALE · I1.18</span><span>P3 HOLD</span></div>
+<h1>Wer erhält welches Gewicht?</h1>
+<p>Drei Geschwister sehen dieselbe Vergangenheit. Eine frühe Entscheidung kann einem von ihnen die Einzelrolle geben. Wie schwer es wird, hängt von der Rechenregel ab.</p>
+<div class="eyebrow">Sechs Modellpunkte · D = 1941 · a = 0 · W = 2049</div>
+</div></header>
+<main>
+<noscript>Diese Offline-Ansicht benötigt JavaScript.</noscript>
+<section>
+<div class="card">
+<div class="controls">
+<fieldset id="mode"><legend>Modus</legend><div class="buttons"><button id="modeL">L</button><button id="modeB">B</button><button id="modeU">U</button></div></fieldset>
+<fieldset id="sign"><legend>Schalter bei 2</legend><div class="buttons"><button id="minus">−1 · N25</button><button id="plus">+1 · N26</button></div></fieldset>
+<fieldset id="role"><legend>Einzelrolle E</legend><div class="buttons"><button id="e4">4</button><button id="e5">5</button><button id="e6">6</button></div></fieldset>
+</div>
+<div id="parents" role="status"></div>
+</div>
+<div class="flex"><h2>Zwei Regeln im Vergleich</h2><span id="case" class="pill"></span></div>
+<p>Die <strong>Referenz</strong> berechnet die Gewichte aus der ursprünglichen Paarregel und allen stationären Gleichungen. Die <strong>Direktregel</strong> übernimmt den halben Unterschied zweier Signale bei 2 und setzt die Summe auf 1/8.</p>
+<div class="card">
+<div class="flex"><strong>Referenz</strong><span id="refShare"></span></div>
+<div id="refBar" class="bar" aria-hidden="true"></div>
+<div class="flex"><strong>Direktregel</strong><span id="directShare"></span></div>
+<div id="directBar" class="bar" aria-hidden="true"></div>
+<small>Jeder Balken zeigt 100 % der jeweiligen Summe M. Die Abschnitte stehen von links nach rechts für 4, 5 und 6. <strong class="pair">Paar P</strong> und <strong class="single">Einzelrolle E</strong> wechseln mit der Benennung.</small>
+<table id="weights" aria-label="Einzelgewichte, Summe, Kontrast und Uhr">
+<thead><tr><th>Grösse</th><th>Referenz</th><th>Direktregel</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div class="callout flex" role="status"><span>Abstand der Kontraste |Δ − r|</span><strong id="gap" class="number"></strong></div>
+<p>Der Kontrast Δ ist das Gewicht eines Paarmitglieds minus das Einzelgewicht. Bei positivem Δ ist jedes Paarmitglied schwerer als E.</p>
+<small>Einzelwerte auf zwölf, Abstände auf neun Nachkommastellen gerundet. Die Referenzwerte stammen aus zertifizierten Rechnungen. Beim Addieren gerundeter Anzeigen können Abweichungen in der letzten Stelle entstehen.</small>
+</div>
+<details><summary>Wie entsteht der Direktwert?</summary>
+<p>Der Schalter erzeugt die Sollreaktion j₂ und die Grösse P₁₅. Beide stehen bereits bei 2 zur Verfügung. Die Direktregel setzt Δ = r.</p>
+<div class="formula" id="formula"></div>
+<p>Mit M = 1/8 und t₃ = 19/6 ergeben sich die Gewichte aus zwei linearen Gleichungen.</p>
+<p><strong>P</strong> erhält (M + r)/3. <strong>E</strong> erhält (M − 2r)/3. Zusammen tragen beide P und E genau M.</p>
+<small>Die Ansicht rechnet mit exakten Brüchen für die Schalterdaten. Die angezeigten Dezimalwerte sind gerundet. Die Referenz wird aus sechs gespeicherten Modellpunkten gelesen. In L und U stimmen die Vorgaben bei D = 1941 überein.</small>
+</details>
+<details><summary>Was ändert eine andere Einzelstelle?</summary>
+<p>Bei 2 entstehen zwei Paaraufträge und ein Einzelauftrag. 3 vermittelt sie an die drei Geschwister. Für bereits benannte Plätze ist jede der drei Zuteilungen mit Wahrscheinlichkeit 1/3 möglich, wenn die gemeinsame Ziehung die Symmetrie wahrt. Der Schalter s allein zeichnet keinen Platz aus.</p>
+<p>Hier wählen Sie die Benennung selbst. Die beiden Paarmitglieder werden die Eltern von 11. Die Einzelstelle und 11 werden die Eltern von 12. Alle drei sind Eltern von 13. Eine Umbenennung lässt die Gewichtswerte jeder Rolle unverändert.</p>
+</details>
+</section>
+<section>
+<div class="eyebrow">Kontrolle beider Schalterstellungen</div>
+<h2>Trifft die Direktregel beide Zweige?</h2>
+<p>Bei gleicher Präparation betrachten wir auch das andere Vorzeichen. Die markierte Zeile entspricht Ihrer Auswahl.</p>
+<div class="card">
+<table id="both" aria-label="Abweichung bei beiden Vorzeichen">
+<thead><tr><th>s</th><th>Δ Referenz</th><th>r direkt</th><th>Abstand</th></tr></thead>
+<tbody id="branches"></tbody></table>
+<small>Δ und r in dieser Tabelle auf sieben Nachkommastellen gerundet. Für die Abstände werden die genaueren Ausgangswerte verwendet.</small>
+<p><strong>Für mindestens eines der beiden Vorzeichen übersteigt der Abstand 0,00250.</strong> Der analytische Nachweis umfasst die untersuchten Parameterbereiche. Die sechs Beispiele zeigen einzelne Modellpunkte. Es wurden keine Messdaten zur Anpassung verwendet.</p>
+</div>
+</section>
+<section>
+<div class="eyebrow">Separater Existenzbeweis · 18 offene Enden</div>
+<h2>Wie viel Freiheit bleibt?</h2>
+<p>Mit anderen Endanschlüssen ist bei M = 1/8 jede positive Aufteilung auf zwei gleich schwere Paarmitglieder und ein Einzelereignis möglich. Der Kontrast darf das ganze offene Intervall <strong>−1/8 &lt; Δ &lt; 1/16</strong> durchlaufen. Damit lässt sich auch die Direktregel verwirklichen.</p>
+<p class="callout">Die frühe Vorgabe t₃ = 19/6 erzwingt in diesem Modell eine gewichtete mittlere Enduhr <strong>über 39&#8239;000</strong>. Liegt 2 in der Vergangenheit jedes Endes, steigt die Untergrenze auf <strong>48&#8239;558</strong>. Das trifft im Beispiel mit 18 Enden zu. Einzelne Enduhren dürfen kleiner sein.</p>
+<p>Der Existenzbeweis lässt die Gewichtsregel offen. Die Zahlen der Referenz gelten für die ursprüngliche Paarregel. Eine physikalische Bestätigung steht aus.</p>
+</section>
+</main>
+<footer>X6-SCALE · I1.18 · Interne Modellprüfung · Offline-Ansicht · P3 HOLD</footer>
+<script id="data" type="text/plain">
+L25 | -0.061695580377 0.091407087352 0.009903835658 0.071599416035 3.166665323138
+L26 | 0.003068629182 0.099654413341 0.034241014174 0.031172384993 3.166665284525
+B25 | -0.025424458901 0.114935265490 0.029836935530 0.055261394430 3.166665299453
+B26 | 0.039575400863 0.123212372101 0.054262590988 0.014687190125 3.166665260694
+U25 | -0.061695580377 0.091407087352 0.009903835658 0.071599416035 3.166665323138
+U26 | 0.003068629182 0.099654413341 0.034241014174 0.031172384993 3.166665284525
+</script>
+<script id="signals" type="application/json">
+{"L":["65731/200000","194197/500000"],"B":["-145753/186250000","27552201/465625000"],"U":["65731/200000","194197/500000"]}
+</script>
+<script id="math">
+'use strict';
+const el=id=>document.getElementById(id);
+const signals=JSON.parse(el('signals').textContent);
+const base=Object.fromEntries(el('data').textContent.trim().split('\n').map(line=>{
+  const [name,values]=line.split(' | ');
+  return [name,values.split(' ').map(x=>[BigInt(x.replace('.','')),10n**12n])];
+}));
+const add=([a,b],[c,d])=>[a*d+c*b,b*d], neg=([a,b])=>[-a,b];
+const over=([a,b],d)=>[a,b*d], abs=x=>x<0n?-x:x;
+function fmt([a,b],n=12){
+  const k=10n**BigInt(n), rounded=(abs(a)*k+b/2n)/b;
+  return (a<0n&&rounded?'−':'')+(rounded/k)+','+String(rounded%k).padStart(n,'0');
+}
+function model(mode,s,e){
+  const name=mode+(s===1?'26':'25');
+  const inputs=signals[mode].map(t=>t.split('/').map(BigInt));
+  const [j,p]=s===1?inputs.reverse():inputs;
+  const r=over(add(j,neg(p)),2n), M=[1n,8n];
+  const x=over(add(M,r),3n), y=over(add(M,neg(add(r,r))),3n);
+  function fields([delta,total,pair,one,t3]){
+    const w=[4,5,6].map(i=>i===e?one:pair);
+    const percent=w.map(([a,b])=>[100n*a*total[1],b*total[0]]);
+    return {v:[...w,total,delta,t3].map(t=>fmt(t)),share:percent.map(t=>fmt(t,2)),delta:fmt(delta,7)};
+  }
+  const [a,b]=add(base[name][0],neg(r));
+  return {name,j:fmt(j),p:fmt(p),gap:fmt([abs(a),b],9),
+          ref:fields(base[name]),direct:fields([r,M,x,y,[19n,6n]])};
+}
+</script>
+<script>
+let mode='L',sign=1,one=6;
+const buttons={mode:['L','B','U'],sign:[-1,1],role:[4,5,6]};
+for(const [group,values] of Object.entries(buttons)){
+  el(group).querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+    if(group==='mode')mode=values[i];
+    if(group==='sign')sign=values[i];
+    if(group==='role')one=values[i];
+    render();
+  });
+}
+function render(){
+  for(const [group,val] of Object.entries({mode,sign,role:one})){
+    el(group).querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',buttons[group][i]===val));
+  }
+  const state=model(mode,sign,one);
+  const dots=[4,5,6],pair=dots.filter(i=>i!==one);
+  el('parents').innerHTML='<strong class="pair">'+pair.join(' und ')+'</strong> sind die Eltern von 11. <strong class="single">'+one+'</strong> und 11 sind die Eltern von 12.';
+  el('case').textContent=mode+' · N'+state.name.slice(1);
+  for(const id of ['ref','direct']){
+    const data=state[id];
+    el(id+'Share').textContent='E erhält '+data.share[one-4]+' %';
+    el(id+'Bar').innerHTML=data.share.map((pct,i)=>'<span class="'+(i+4===one?'one':'')+'" style="width:'+pct.replace(',','.')+'%">'+(i+4)+'</span>').join('');
+  }
+  const labels=dots.map(i=>'Gewicht '+i+(i===one?' · E':' · P')).concat(['Summe M','Kontrast Δ','Uhr t₃']);
+  el('rows').innerHTML=labels.map((label,i)=>'<tr class="'+(i===one-4?'focus':i===4?'highlight':'')+'"><th scope="row">'+label+'</th><td data-rule="Referenz">'+state.ref.v[i]+'</td><td data-rule="Direktregel">'+state.direct.v[i]+'</td></tr>').join('');
+  el('gap').textContent=state.gap;
+  el('formula').innerHTML='j₂ = '+state.j+'<br>P₁₅ = '+state.p+'<br><strong>r = (j₂ − P₁₅)/2 = '+state.direct.v[4]+'</strong>';
+  el('branches').innerHTML=[-1,1].map(s=>{
+    const d=model(mode,s,one);
+    return '<tr class="'+(s===sign?'highlight':'')+'"><th scope="row">'+(s===1?'+1':'−1')+'</th><td>'+d.ref.delta+'</td><td>'+d.direct.delta+'</td><td>'+d.gap+'</td></tr>';
+  }).join('');
+}
+render();
+</script>
+</body>
+</html>

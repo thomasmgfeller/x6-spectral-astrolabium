@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.18 · How does event 6 acquire its role?
+
+**23 December 2026.** A new rule prepared at event 2 assigns one distinct role and two matching roles before birth. The original model predicts the weight difference Δ when its full equations are given. Using half the difference between the two early signals misses at least one branch in each of 108 pairs. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/) · [Compare both rules (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/X6_SCALE_I1_18.html) · [Report (DE)](research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/X6_SCALE_I1_18.pdf) · [Offline verification package](research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/X6_SCALE_I1_18_Pruefpaket.zip) · [Proofs and code](research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/pruefung/)
+
 ## X6-SCALE I1.17 · How is the weight shared among events 4, 5 and 6?
 
 **23 December 2026.** With terminal connections left open, two stationary solutions share the same causal past and exactly the same total weight at 4, 5 and 6. They assign different weights to event 6. A restricted class allows reconstruction given the clock at 3, the assigned roles and the equations of the model. **P3 HOLD.**

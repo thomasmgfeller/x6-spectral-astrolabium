@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**23. Dezember 2026** · [X6-SCALE I1.17 · Wie verteilt sich das Gewicht auf 4, 5 und 6?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_geschwister_4_5_6_v1_0/)
+**23. Dezember 2026** · [X6-SCALE I1.18 · Wie erhält Ereignis 6 seine Rolle?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/)
 
 [Photonik-Laborbuch öffnen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,17 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 ## CST-DUST · Staubball · Wie lässt sich der Radius eines Staubballs aus Kausaldaten bestimmen?
 
 Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
+
+### I1.18 · Wachstumsregel bei 2 und Gewicht von 6
+
+23. Dezember 2026
+
+Ereignis 2 kann vor der Geburt zwei gleichartige Aufträge und einen Einzelauftrag vergeben. Liefern die frühen Signale auch den Gewichtsunterschied Δ? Wechsle die Schalterstellung und vergleiche die lokale Regel mit dem vollständigen Modell.
+
+**P3 HOLD · Die Direktregel verfehlt in allen 108 Vergleichspaaren mindestens einen Zweig.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/index.html)
+- [Beide Regeln vergleichen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/X6_SCALE_I1_18.html)
 
 ### I1.17 · Gewichtsaufteilung bei 4, 5 und 6
 

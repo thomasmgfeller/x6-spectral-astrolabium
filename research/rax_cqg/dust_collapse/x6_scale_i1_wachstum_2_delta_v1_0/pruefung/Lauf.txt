@@ -1,0 +1,51 @@
+--- rolle.py
+PASS | S3 | 0 feste Einzelplätze | 3 Atome je 1/3 | Stabilisator je 2 Elemente
+PASS | N 25 | je Zuteilung | Ideale Schritte Folgen 506 1563 11713528128 | Rang 1 2 3 3223243584 3223243584 5267040960 | 11 vor Einzel 2043797376
+PASS | N 26 | je Zuteilung | Ideale Schritte Folgen 518 1591 55299285696 | Rang 1 2 3 15270482400 15270482400 24758320896 | 11 vor Einzel 9487838496
+--- projektion18.py
+L25 | -0.061695580377 0.091407087352 0.009903835658 0.071599416035 3.166665323138
+L26 | 0.003068629182 0.099654413341 0.034241014174 0.031172384993 3.166665284525
+B25 | -0.025424458901 0.114935265490 0.029836935530 0.055261394430 3.166665299453
+B26 | 0.039575400863 0.123212372101 0.054262590988 0.014687190125 3.166665260694
+U25 | -0.061695580377 0.091407087352 0.009903835658 0.071599416035 3.166665323138
+U26 | 0.003068629182 0.099654413341 0.034241014174 0.031172384993 3.166665284525
+PASS | 108 Zweigpaare, Direktvorgabe in mindestens einem Zweig um mehr als 0.00250 verfehlt.
+PASS | 216 Projektionen | 18/19 Unbekannte | höchstens 7 Sekantenschritte.
+PASS | 7344 Originalgleichungen | Rest < 9.06e-89 | q < 9.18e-24 | Abstand < 7.83e-65.
+--- eingaben.py
+N 25 Ideale 452 Eltern [23] Hauptmeldungen [23]
+N 26 Ideale 488 Eltern [11, 13, 23, 24] Hauptmeldungen [23, 24]
+U -1 Minimalfehler mal 10^16 in 924451274004 924451274005
+U 1 Minimalfehler mal 10^16 in 936419660700 936419660701
+U det mal 10^6 [-1142431, -1094262]
+U Skalar vor s, Fehler mal 10^12 zwischen 11099 11603
+L -1 Minimalfehler mal 10^16 in 6032782411 6032782412
+L 1 Minimalfehler mal 10^16 in 6337712001 6337712002
+B -1 Minimalfehler mal 10^16 in 6032091717 6032091718
+B 1 Minimalfehler mal 10^16 in 6337369157 6337369158
+I1.18 Eingaben OK
+--- grenze.py
+N 25 | Ideale 452 | K mindestens 6926493 x 1e-6
+N 26 | Ideale 488 | K mindestens 7229116 x 1e-6
+L -1 | Fehler am Trennpunkt x 1e9 [-2523260, -2523259]
+L 1 | Fehler am Trennpunkt x 1e9 [2524435, 2524436]
+B -1 | Fehler am Trennpunkt x 1e9 [-2510233, -2510232]
+B 1 | Fehler am Trennpunkt x 1e9 [2515732, 2515733]
+U -1 | Fehler am Trennpunkt x 1e9 [-31676663, -31676662]
+PASS | Zweigfehler > 0.00250. Bei Z=0 ist die mittlere Enduhr > 39000, mit 2 in jeder Endvergangenheit > 48558.
+--- zusatz.py
+((12, 18, 23, 24), (12, 15, 22)) 10^15 Untergrenzen t3,w4,w6,M,TA,TB 3166665282442472 32921516014598 32921516014598 98764548043794 11573466288652307 238504731184108788
+PASS | Kontrastband 0 +/- 1e-4 | m < .801, q < .00015
+((14, 18, 23, 24), (12, 16)) 10^15 Untergrenzen t3,w4,w6,M,TA,TB 3166665283823475 33731686004526 31790686004526 99254058013578 11582642376652520 50052055517602233
+PASS | Kontrastband D/10^6 +/- 1e-4 | m < .801, q < .00015
+--- wachstum18.py
+L 25 | Alle Delta | Enduhren 223609 99051834 | Hauptende [37650, 37651] x 1e-3 | det -7478289408
+B 25 | Alle Delta | Enduhren 154837 104562871 | Hauptende [37650, 37651] x 1e-3 | det -7478289408
+U 25 | Alle Delta | Enduhren 223611 99049495 | Hauptende [37650, 37651] x 1e-3 | det -7478289408
+L 25 | wP wE tHaupt tMax x 1e-12 [31710166666, 31710166667] [61579666666, 61579666667] [37650573744453, 37650573744454] [98127235599784281712, 98127235599784281713]
+L 26 | Alle Delta | Enduhren 223612 99041266 | Hauptende [23215, 23216] x 1e-3 | det -7478289408
+B 26 | Alle Delta | Enduhren 149802 104552140 | Hauptende [23215, 23216] x 1e-3 | det -7478289408
+U 26 | Alle Delta | Enduhren 223613 99038897 | Hauptende [23215, 23216] x 1e-3 | det -7478289408
+L 26 | wP wE tHaupt tMax x 1e-12 [51623166666, 51623166667] [21753666666, 21753666667] [23215637190611, 23215637190612] [98420482752157433992, 98420482752157433993]
+PASS | Frühe Wahl, 6 Bereiche, 24 Punktkontrollen, 18 Enden.
+PASS I1.18 | Rollenbildung und bedingte Rekonstruktion. Keine autonome Auswahl des Kontrasts durch die bisherigen Gleichungen. P3 HOLD.
