@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**23. Dezember 2026** · [X6-SCALE I1.15 · Wie lassen sich die Gewichte bei 16 und 19 berechnen?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_autonome_gewichte_v1_0/)
+**23. Dezember 2026** · [X6-SCALE I1.16 · Was bestimmt die kausale Vergangenheit bei 6 und 7?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_reaktionen_6_7_v1_0/)
 
 [Photonik-Laborbuch öffnen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,17 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 ## CST-DUST · Staubball · Wie lässt sich der Radius eines Staubballs aus Kausaldaten bestimmen?
 
 Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
+
+### I1.16 · Reaktionsbedingungen bei 6 und 7
+
+23. Dezember 2026
+
+Eine einzige zusätzliche Endverbindung kann das Gewicht bei 6 ändern, obwohl die gesamte Vorgeschichte von 6 gleich bleibt. Bei 7 bestimmen die 18 Vorgänger und drei frühe Angaben die Uhr und die benötigte Flusssumme auf den gewählten Zeitästen, wenn die Enden die Bilanzen bei 2, 3 und 15 nicht beeinflussen.
+
+**P3 HOLD · Bei freier Anschlusswahl reicht die frühe Präparation allein nicht aus.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_reaktionen_6_7_v1_0/index.html)
+- [Zehn Fälle vergleichen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_reaktionen_6_7_v1_0/X6_SCALE_I1_16.html)
 
 ### I1.15 · Gewichte bei 16 und 19 ohne Nachkalibrierung
 

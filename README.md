@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.16 · What can the causal past determine at events 6 and 7?
+
+**23 December 2026.** Two stationary solutions have the same past at event 6 but require different weights there when the terminal connections may vary. At event 7, the 18 predecessors and three early inputs determine the clock and required outgoing flow on the chosen time branches if the terminal events contribute nothing to the balances at 2, 3 and 15. The interactive comparison covers ten configurations. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_reaktionen_6_7_v1_0/) · [Compare ten configurations (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_reaktionen_6_7_v1_0/X6_SCALE_I1_16.html) · [Report (DE)](research/rax_cqg/dust_collapse/x6_scale_i1_reaktionen_6_7_v1_0/X6_SCALE_I1_16.pdf) · [Offline verification package](research/rax_cqg/dust_collapse/x6_scale_i1_reaktionen_6_7_v1_0/X6_SCALE_I1_16_Pruefpaket.zip) · [Proofs and code](research/rax_cqg/dust_collapse/x6_scale_i1_reaktionen_6_7_v1_0/pruefung/)
+
 ## X6-SCALE I1.15 · What determines the weights at events 16 and 19?
 
 **23 December 2026.** Given the full preparation and a fixed pairing rule, the calculator determines both weights without a lookup table or later measurements. It uses the stationarity equations for the full model. Removing the conditions at 6 and 7 leaves both weights locally free. All 216 test cases passed. **P3 HOLD.**
