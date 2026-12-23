@@ -1,0 +1,176 @@
+<!doctype html><html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X6-SCALE I1.15 · Gewichte bei 16 und 19</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f4;color:#163548;font:17px/1.52 system-ui,sans-serif}
+main,header div{max-width:910px;padding:1.3rem clamp(14px,4vw,38px);margin:auto}
+header{color:white;background:#113545;border-bottom:5px solid #e4ab70}
+header p{max-width:67ch;color:#e1efeb;margin-bottom:10px}.tiny{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+h1{font:normal clamp(1.92rem,5.2vw,3rem)/1.1 Georgia,serif;margin:16px 0}
+h2{font-size:1.18rem;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:14px}
+section,details{border:1px solid #d4e2de;background:white;padding:clamp(14px,3vw,24px);border-radius:12px;margin:0 0 16px}
+label,summary{font-weight:650}label{color:#324f5c;font-size:.92rem;min-width:0}
+select,input,button{display:block;width:100%;padding:11px;font:inherit;font-size:1rem;border:1px solid #92a6aa;border-radius:7px;color:#143548;background:white;margin-top:5px;min-height:46px}
+button,summary,select{cursor:pointer}button{background:#09685e;color:white;border-color:#09685e;font-weight:650;width:auto;flex-grow:1}
+button+button{background:white;color:#09685e}button:active{opacity:.82}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}small,.meta{display:block;color:#47606a;font-size:.9rem}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:10px}
+.card{background:#e4f3ee;border-left:4px solid #0e7568;border-radius:6px;padding:15px}
+output{font-size:clamp(.98rem,3vw,1.21rem);display:block;font-weight:650;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#msg{color:#8d3d19;font-weight:600}#msg:empty{display:none}#werte{margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:.93rem;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #dbe5e0;padding:6px 3px;text-align:right}
+td:first-child,th:first-child{text-align:left}#z{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}a{color:#09685e}summary{color:#09685e}
+p:last-child{margin-bottom:0}.warn{background:#fff6e7;color:#70370c}
+@media(max-width:435px){table{font-size:.78rem}.card{padding:10px}header div,main{padding-top:16px}body{font-size:16px}}
+</style>
+<header><div><span class="tiny">X6 · Spectral Astrolabium &nbsp; / &nbsp; I1.15</span>
+<h1>Gewichte bei 16 und 19</h1><p>Welche Gewichte folgen aus derselben frühen Präparation, wenn sich das Signal bei 2 ändert? Der Rechner löst die Gleichungen der festen Paarregel direkt auf diesem Gerät.</p></div></header>
+<main>
+<noscript><section>Zum Rechnen ist JavaScript mit BigInt erforderlich. Die Ergebnisse und Grenzen sind im Forschungsbericht dokumentiert.</section></noscript>
+<section><h2>1 &nbsp; Frühe Eingaben</h2>
+<form id="form"><div class="grid">
+<label>Modus<select id="mode"><option>L</option><option>B</option><option>U</option></select></label>
+<label>Signal bei 2<select id="n"><option value="26">+1 · N26</option><option value="25">−1 · N25</option></select></label>
+<label>Präparation D<select id="d"></select></label>
+<label>Quellenanteil a<select id="a"><option value="0">0</option><option value="-0.0000000015">−1,5 × 10⁻⁹</option><option value="0.0000000015">+1,5 × 10⁻⁹</option></select></label>
+<label>Vorgabe W<select id="W"><option>2049</option><option value="2048.99">2048,99</option><option value="2049.01">2049,01</option></select></label></div>
+<div class="actions"><button type="button" id="flip">Signal wechseln</button><button type="reset">Zurücksetzen</button></div>
+</form><p class="meta">Die normierte Bilanz setzt W = 2049. Die beiden anderen Werte prüfen die Abhängigkeit von dieser Vorgabe. D und a müssen früh übermittelt werden, wenn die Anfangsreaktionen sie nicht festlegen.</p></section>
+<section aria-live="polite"><h2>2 &nbsp; Ergebnis der Rechnung</h2><p role="alert" id="msg"></p>
+<div id="werte"><div class="results"><div class="card"><span>Gewicht w₁₆</span><output id="x">…</output></div>
+<div class="card"><span>Gewicht w₁₉</span><output id="y">…</output></div></div>
+<p id="status"></p><p class="meta">Die Zahl Z bestimmt die rechnerische Hilfsuhr t₃ = 19/6 + Z/2²¹. Sie wird im Modell ermittelt. Die Auswertung liest keine Uhr ausserhalb der Vorgeschichte ab.</p></div></section>
+<details><summary>Rechenschritte ansehen</summary><p>Bei festem Z bleiben 20 oder 21 lineare Gleichungen. Der Rest R₇ der letzten Gleichung korrigiert Z in jedem Schritt um −R₇/20 000. Die Rechnung beginnt für alle 216 Kombinationen bei null.</p>
+<table><thead><tr><th>Schritt</th><th>Z</th><th>R₇</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="meta">Verlauf auf sechs Nachkommastellen gerundet. Die Anzeige 0,000000 kann einen kleinen Rest enthalten. Der Rechner verwendet ganze Zahlen mit 78 Nachkommastellen und stoppt bei einem rechnerischen Restbetrag unter 10⁻³³. Die mathematischen Fehlerschranken stammen aus der separaten Python-Prüfung.</p></details>
+<section class="warn"><h2>Was fehlt dem lokalen Modell?</h2>
+Bei 16 liegen die Ereignisse 0, 1, 2 und 15 vor. Bei 19 kommt 16 hinzu. Die Paarregel und die Reaktionen bei 6 und 7 sind zusätzliches Wissen über die vollständige Ordnung. Ohne beide Reaktionsbedingungen lassen sich beide Gewichte in einer kleinen Umgebung unabhängig verändern. Die Messwerte aus der Vergangenheit allein legen sie damit nicht fest.</section>
+<details><summary>Eine Gegenprobe im Modus U</summary><p>Wähle U, N26 und W = 2049. Wechsle bei gleichem D den Quellenanteil a. Die drei Anfangsreaktionen bleiben gleich, die Gewichte ändern sich. Die Auswahl von a übermittelt also Information, die der lokale Schalter nicht liefert.</p>
+<p>Ein gesonderter Beweis im Prüfarchiv hält sogar w₁₆ exakt fest. Dazu verändert er D und a gemeinsam. Der Unterschied bei w₁₉ übersteigt dann 3,04998 × 10⁻¹⁰. Die passenden reellen D-Werte liegen zwischen den angebotenen Stützstellen.</p></details>
+<p class="meta">23. Dezember 2026 · Offene Variante A · Interne Modellprüfung · P3 HOLD<br>Die Bezeichnungen N25 und N26 zählen jeweils ein gemeinsames rechnerisches Ende. Zwei gleich angeschlossene Enden mit je halbem Gewicht haben dieselbe Wirkung auf die geprüften Gleichungen.</p>
+</main>
+<script id="solver">
+// SPDX-License-Identifier: Apache-2.0
+'use strict';
+const U=10n**78n,S=2097152n,K=2n*S;
+function val(txt){
+  const v=String(txt).trim().replace(',','.');
+  if(!/^[+-]?\d+(\.\d{1,24})?$/.test(v))throw Error('Bitte eine Dezimalzahl mit höchstens 24 Nachkommastellen eingeben.');
+  const [a,b='']=v.replace(/^[+-]/,'').split('.');
+  return (v.startsWith('-')?-1n:1n)*(BigInt(a)*U+BigInt(b.padEnd(78,'0')));
+}
+const abs=x=>x<0n?-x:x,mul=(x,y)=>x*y/U, div=(x,y)=>x*U/y;
+function sqrt(x){
+  if(x<=0n)throw Error('Keine positive Diskriminante.');
+  let t=x*U,v=1n<<BigInt(Math.ceil(t.toString(2).length/2));
+  for(;;){const z=(v+t/v)/2n;if(z>=v)return v;v=z}
+}
+function fmt(x,n=20){
+  const q=10n**BigInt(78-n),s=((abs(x)+q/2n)/q).toString().padStart(n+1,'0');
+  return (x<0n?'-':'')+s.slice(0,-n)+'.'+s.slice(-n);
+}
+const limits={L:['1938.81','1948.07'],B:['1901','2050'],U:['1940.9995','1941.002']};
+function solve(mode,n,dText,aText,wText){
+ const s=BigInt(2*n-51),e=n-1,D=val(dText),a=val(aText),W=val(wText),d=D/1000000n;
+ const [low,high]=limits[mode].map(val);
+ if(D<low||D>high||abs(a)>val('0.0000000015')||abs(W-val(2049))>val('0.01')||abs(s)!==1n)throw Error('Eingabe ausserhalb des geprüften Bereichs.');
+ const h=(D-val(1901))/149n,u=mode==='L'?D-val(1941):0n;
+ const start=mode==='B'?
+ [-val('0.56644')-mul(val('0.94265'),h),val('4.03906')+mul(val('1.35873'),h),val('0.13682104')-mul(val('0.40090710'),h)+s*(val('0.02987304')+mul(val('0.00038926'),h))]:
+ [-val('0.187'),val('3.465'),val('0.3585245')+mul(val('0.00635995'),u)+s*(val('0.0298695')+mul(val('0.00004045'),u))];
+ const eps=U/100000000000n,p={15:0n,17:(a-mul(d,eps))/2n,20:(a+mul(d,eps))/2n,22:-a};
+ const parents=[[],[0],[1],[2],[3],[3],[3],[14,18,19,22],[7],[8],[9],[4,5],[6,11],[4,5,6],[12,13],[2],[15],[0],[16,17,20],[16],[0],[19,22],[1,17,20],[4,5,6,21]];
+ if(n===26)parents.push([4,5,6,21]);
+ parents.push(n===26?[11,13,23,24]:[23]);
+ const past=[];
+ function anc(j){return past[j]??(past[j]=new Set(parents[j].flatMap(i=>[i,...anc(i)])))}
+ const extra={'15,16':-eps,'16,18':-eps,'17,18':-eps,'18,7':-eps,'22,7':-89n*U/8n,'22,21':19969n*U/256n};
+ const edges=[];
+ for(let j=0;j<n;j++)for(const i of anc(j)){
+   const k=[...anc(j)].filter(l=>anc(l).has(i)).length;
+   const c=[1n,-9n,16n,-8n,0n][Math.min(4,k)]*U+(extra[[i,j]]||0n);
+   if(c)edges.push([i,j,c]);
+ }
+ const fixed={0:U/8n,1:U/8n,2:U/8n,3:U/8n,15:0n,17:0n,20:0n,22:0n,7:786361718748578919257229775609n*U/(2n*10n**32n),[e]:U/1048576n};
+ const idx=Array.from({length:e},(_,i)=>i);
+ const rows=idx.filter(i=>i<7||i>10),cols=[...idx.filter(i=>!(i in fixed)),e+8,e+9,e+10,7,e];
+ const N=rows.length,L=cols.concat(-1);
+ function trial(Z){
+   const t={0:0n,1:U,2:2n*U+32n*U/S,3:19n*U/6n+Z/S,15:196609n*U/65536n,17:39n*U/8n+p[17]/K,20:39n*U/8n+p[20]/K,22:3103509814784168160466873n*U/604462909807314587353088n+p[22]/K};
+   for(const j of [4,5,6,11,12,13,14,16,18,19,21,...idx.slice(23)]){
+     let A=0n,B=0n,C=19n*U;
+     for(const [i,k,c] of edges)if(k===j){A+=c;B+=mul(c,t[i]);C+=mul(c,mul(t[i],t[i]))}
+     const sign=j===21?s:(j===11||j>=23?1n:-1n);
+     t[j]=A?div(B+sign*sqrt(mul(B,B)-mul(A,C)),A):div(C,2n*B);
+   }
+   const rhs={...start,...p,3:Z-(W-2048n*U)};
+   const M={};
+   const empty=()=>Object.fromEntries(L.map(i=>[i,0n]));
+   for(const i of rows){M[i]=empty();M[i][-1]=rhs[i]??0n}
+   for(const [i,j,c] of edges)if(i in M)for(const l of (j in M?[i,j]:[i])){
+      const b=l===i?c:-c,r=M[l];
+      if(j===7||j===e){r[j]+=mul(b,fixed[j]);r[-1]+=mul(mul(b,fixed[j]),t[i])}
+      else if(j in fixed)r[-1]-=mul(mul(b,fixed[j]),t[j]-t[i]);
+      else if(j>=8&&j<=10){r[e+j]+=b;r[j]-=mul(b,t[i])}
+      else r[j]+=mul(b,t[j]-t[i]);
+   }
+   M[20]=empty();M[20][18]=t[18]-t[17];M[20][-1]=d;
+   for(const [i,j,c] of edges)if(i===20){
+      if(j in fixed)M[20][-1]+=mul(mul(d/K,c),fixed[j]);
+      else M[20][j]-=mul(d/K,c);
+   }
+   const A=rows.map(i=>L.map(k=>M[i][k]));
+   for(let k=0;k<N;k++){
+     let l=k;for(let i=k+1;i<N;i++)if(abs(A[i][k])>abs(A[l][k]))l=i;
+     [A[k],A[l]]=[A[l],A[k]];
+     for(let i=k+1;i<N;i++)if(A[i][k]){
+       const h=div(A[i][k],A[k][k]);
+       for(let j=k+1;j<=N;j++)A[i][j]-=mul(h,A[k][j]);
+     }
+   }
+   const V={};
+   for(let i=N-1;i>=0;i--){
+      let q=A[i][N];for(let j=i+1;j<N;j++)q-=mul(A[i][j],V[cols[j]]);
+      V[cols[i]]=div(q,A[i][i]);
+   }
+   let r=-S*(V[7]-7n*U);
+   for(const [i,j,c] of edges){
+     if(i===7)r+=mul(c,V[e+j]-mul(V[j],V[7]));
+     if(j===7)r-=mul(mul(c,fixed[7]),V[7]-t[i]);
+   }
+   return {Z,t3:t[3],w16:V[16],w19:V[19],r};
+ }
+ let Z=0n,trace=[];
+ for(let k=0;k<110;k++){
+    const v=trial(Z);
+    trace.push([fmt(v.Z,9),fmt(v.r,9)]);
+    if(abs(v.r)<10n**45n)return {...v,k,trace};
+    Z-=v.r/20000n;
+    if(Z< -32n*U||Z>34n*U)break;
+ }
+ throw Error('Keine abgesicherte Näherung gefunden.');
+}
+</script>
+<script>
+const el=id=>document.getElementById(id),de=x=>x.replace('.',',').replace('-','−');
+function choices(){
+  const [lo,hi]=limits[el('mode').value],mid=fmt((val(lo)+val(hi))/2n,5).replace(/0+$/,'').replace(/\.$/,'');
+  el('d').replaceChildren(...['1941',lo,mid,hi].map(x=>new Option(de(x),x)));
+}
+function render(){
+  el('msg').textContent='';el('werte').hidden=true;el('rows').replaceChildren();
+  try{
+    const n=Number(el('n').value);
+    const a=solve(el('mode').value,n,el('d').value,el('a').value,el('W').value);
+    el('x').textContent=de(fmt(a.w16));el('y').textContent=de(fmt(a.w19));
+    el('status').textContent='N'+n+' · '+(n-5)+' lineare Gleichungen · '+a.k+' Korrekturen · Z = '+de(fmt(a.Z,12));
+    for(const [k,[z,r]] of a.trace.entries()){
+      const tr=el('rows').insertRow();
+      for(const v of [String(k),de(fmt(val(z),6)),de(fmt(val(r),6))])tr.insertCell().textContent=v;
+    }el('werte').hidden=false;
+  }catch(e){el('msg').textContent=e.message}
+}
+el('form').addEventListener('change',ev=>{if(ev.target.id==='mode')choices();render()});
+el('flip').onclick=()=>{el('n').value=String(51-Number(el('n').value));render()};
+el('form').addEventListener('reset',()=>setTimeout(()=>{choices();render()},0));
+choices();render();
+</script></html>

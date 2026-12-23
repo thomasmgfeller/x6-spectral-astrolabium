@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**23. Dezember 2026** · [X6-SCALE I1.14 · Kann Ereignis 21 sein Gewicht selbst berechnen?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_gewicht_21_v1_0/)
+**23. Dezember 2026** · [X6-SCALE I1.15 · Wie lassen sich die Gewichte bei 16 und 19 berechnen?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_autonome_gewichte_v1_0/)
 
 [Photonik-Laborbuch öffnen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,17 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 ## CST-DUST · Staubball · Wie lässt sich der Radius eines Staubballs aus Kausaldaten bestimmen?
 
 Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
+
+### I1.15 · Gewichte bei 16 und 19 ohne Nachkalibrierung
+
+23. Dezember 2026
+
+Bei vollständiger früher Präparation und fester Paarregel berechnet der Rechner beide Gewichte ohne Wertetabelle oder spätere Messungen. Alle 216 Testfälle bestehen die Prüfung. Die Rechnung nutzt zwei Bedingungen bei 6 und 7 ausserhalb der kausalen Vergangenheit von 19.
+
+**P3 HOLD · Die Gleichungen der kausalen Vergangenheit allein lassen beide Gewichte offen.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_autonome_gewichte_v1_0/index.html)
+- [Beide Gewichte berechnen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_autonome_gewichte_v1_0/X6_SCALE_I1_15.html)
 
 ### I1.14 · Was bestimmt das Gewicht bei Ereignis 21?
 

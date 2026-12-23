@@ -1,0 +1,49 @@
+PASS SHA-256 346 Dateien.
+--- vorwaerts.py
+N 25 Ideale 452 Eltern [23] Hauptmeldungen [23]
+L 25 | D=1941, a=0, W=2049 | w21 × 10^16 abgerundet 123370687198278 | max. Differenz zur Tabelle × 10^36 aufgerundet 1394007
+B 25 | D=1941, a=0, W=2049 | w21 × 10^16 abgerundet 123835981725044 | max. Differenz zur Tabelle × 10^36 aufgerundet 1012571
+U 25 | D=1941, a=0, W=2049 | w21 × 10^16 abgerundet 123370687198278 | max. Differenz zur Tabelle × 10^36 aufgerundet 1
+N 26 Ideale 488 Eltern [11, 13, 23, 24] Hauptmeldungen [23, 24]
+L 26 | D=1941, a=0, W=2049 | w21 × 10^16 abgerundet 124920563993316 | max. Differenz zur Tabelle × 10^36 aufgerundet 1481338
+B 26 | D=1941, a=0, W=2049 | w21 × 10^16 abgerundet 125391456011116 | max. Differenz zur Tabelle × 10^36 aufgerundet 934980
+U 26 | D=1941, a=0, W=2049 | w21 × 10^16 abgerundet 124920563993316 | max. Differenz zur Tabelle × 10^36 aufgerundet 1
+PASS | 180 Läufe, 6120 Gleichungen, beide Schnittbilanzen. P3 HOLD.
+--- band.py
+N 25 Ideale 452 Eltern [23] Hauptmeldungen [23]
+L 25 det × 1e3 [1137098, 1137100] | dt21 < 4.28523e-44 dv18 < 3.17826e-30 dz < 1.14682e-24 du_hilf < 1.78908e-24 dq < 2.14609e-28 exakt < 3.29894e-25 du < 2.41309e-30 dr < 2.87625e-31 dT < 1.51984e-25 J < 6.37976e-21 Paar < 4.62194e-42 F_neu < 9.52686e-28
+B 25 det × 1e3 [1137098, 1137100] | dt21 < 4.28523e-44 dv18 < 2.01127e-30 dz < 1.81911e-26 du_hilf < 2.83787e-26 dq < 4.98068e-30 exakt < 2.95695e-27 du < 2.79443e-32 dr < 6.01660e-33 dT < 4.11275e-27 J < 4.36945e-23 Paar < 2.92485e-42 F_neu < 1.10324e-29
+U 25 det × 1e3 [1137098, 1137100] | dt21 < 4.28523e-44 dv18 < 7.59345e-43 dz < 8.65103e-36 du_hilf < 1.35110e-35 dq < 1.68222e-39 exakt < 2.34531e-30 du < 4.60375e-39 dr < 3.90490e-42 dT < 3.52385e-35 J < 9.22977e-30 Paar < 1.10434e-54 F_neu < 1.81756e-36
+N 26 Ideale 488 Eltern [11, 13, 23, 24] Hauptmeldungen [23, 24]
+L 26 det × 1e3 [-2053654, -2053653] | dt21 < 4.28523e-44 dv18 < 3.40808e-30 dz < 1.25794e-24 du_hilf < 1.96243e-24 dq < 6.22718e-29 exakt < 3.40501e-25 du < 2.60703e-30 dr < 1.71687e-31 dT < 4.88751e-26 J < 6.89000e-21 Paar < 4.95615e-42 F_neu < 1.02926e-27
+B 26 det × 1e3 [-2053654, -2053653] | dt21 < 4.28523e-44 dv18 < 1.85610e-30 dz < 1.61942e-26 du_hilf < 2.52636e-26 dq < 2.16111e-30 exakt < 2.62637e-27 du < 2.41534e-32 dr < 2.92044e-33 dT < 1.49591e-27 J < 3.59809e-23 Paar < 2.69920e-42 F_neu < 9.53579e-30
+U 26 det × 1e3 [-2053654, -2053653] | dt21 < 4.28523e-44 dv18 < 7.89237e-43 dz < 9.08915e-36 du_hilf < 1.41949e-35 dq < 4.63932e-40 exakt < 2.36280e-30 du < 4.71169e-39 dr < 2.24715e-42 dT < 2.00350e-35 J < 9.53019e-30 Paar < 1.14776e-54 F_neu < 1.86018e-36
+PASS | 6 vollständige Parameterbereiche, |η| < 1.
+--- strukturtest.py
+N 25 | Kandidaten 512, transitiv 18 I1.5 7 davon identische Leserzeilen 7
+N 26 | Kandidaten 512, transitiv 18 I1.5 14 davon identische Leserzeilen 7
+Referenz minus V0 | w21 × 10^25 in [11789669447676, 11789669447677] | halber Abstand > 11789669447676 / (2 × 10^25)
+Referenz minus V1 | w21 × 10^25 in [22997015390681, 22997015390682] | halber Abstand > 22997015390681 / (2 × 10^25)
+V0 minus V1 | w21 × 10^25 in [11207345943005, 11207345943006] | halber Abstand > 11207345943005 / (2 × 10^25)
+Referenz | 7 Vergleiche mit Intervallmitten, Abstände < 1e-26
+V0 | 7 Vergleiche mit Intervallmitten, Abstände < 1e-26
+V1 | 7 Vergleiche mit Intervallmitten, Abstände < 1e-26
+PASS | Endspalten und drei stationäre Fälle. Bei gelockerter Endwahl reichen die übrigen Lesereingänge ohne w19 nicht aus.
+--- kegel.py
+N 25 Ideale 452 Eltern [23] Hauptmeldungen [23]
+L N25 | zwei Eingriffe, Reste im Kegel und an den Kindern unverändert, ⌊10⁶ ΔR18/Δw21⌋ = 6410547
+B N25 | zwei Eingriffe, Reste im Kegel und an den Kindern unverändert, ⌊10⁶ ΔR18/Δw21⌋ = 6410547
+U N25 | zwei Eingriffe, Reste im Kegel und an den Kindern unverändert, ⌊10⁶ ΔR18/Δw21⌋ = 6410547
+N 26 Ideale 488 Eltern [11, 13, 23, 24] Hauptmeldungen [23, 24]
+L N26 | zwei Eingriffe, Reste im Kegel und an den Kindern unverändert, ⌊10⁶ ΔR18/Δw21⌋ = 6418248
+B N26 | zwei Eingriffe, Reste im Kegel und an den Kindern unverändert, ⌊10⁶ ΔR18/Δw21⌋ = 6418248
+U N26 | zwei Eingriffe, Reste im Kegel und an den Kindern unverändert, ⌊10⁶ ΔR18/Δw21⌋ = 6418248
+PASS | 6 Vergleichspunkte, 12 Eingriffe. Mehrdeutigkeit nur im Teilsystem.
+--- gegenprobe.py
+PASS 37 Gleichungen | gemeinsamer Anteil 0.97627219007179... | 4.22678865453e-8 < w21* - w21 < 4.22678865455e-8
+PASS 72 Gleichungen | je H/2 | 5.34115428294e-8 < w21(X) - w21(Y) < 5.34115428295e-8
+--- ansicht.py
+PASS | 216 Eingabepakete der Ansicht, getrennte Neuberechnung mit Python.
+PASS I1.14 | Bedingte Bestimmung von Uhr und Gewicht bei 21. P3 HOLD.
+Referenz I1.13 PASS I1.13. Beide Protokolle bestätigt. P3 HOLD.
+PASS I1.14. Beide Protokolle bestätigt. P3 HOLD.

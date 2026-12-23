@@ -1,0 +1,62 @@
+--- monoton.py
+L 25 | R7(0) [57813, 59943] | dR7/dZ [14679, 26779]
+L 26 | R7(0) [56923, 58983] | dR7/dZ [14044, 25628]
+B 25 | R7(0) [58953, 60502] | dR7/dZ [14696, 26764]
+B 26 | R7(0) [58020, 59524] | dR7/dZ [14060, 25613]
+U 25 | R7(0) [58220, 58678] | dR7/dZ [14719, 26739]
+U 26 | R7(0) [57318, 57757] | dR7/dZ [14083, 25588]
+PASS | 66 Teilintervalle, 6 Stützwerte bei Z=0. Je genau eine Nullstelle in (-5,-2).
+--- positiv.py
+PASS | 216 rationale Punktzertifikate. Radius 1e-50, q < 9.18e-24, Abstand < 7.83e-65.
+N 25 Ideale 452 Eltern [23] Hauptmeldungen [23]
+L 25 | Fälle 36 | Zeilen 1188 | Schritte ≤ 7 | Rest × 1e92 ≤ 9028 | Differenzen w16 und w19 × 1e28 ≤ 72369 1800
+B 25 | Fälle 36 | Zeilen 1188 | Schritte ≤ 7 | Rest × 1e92 ≤ 9052 | Differenzen w16 und w19 × 1e28 ≤ 1059 27
+U 25 | Fälle 36 | Zeilen 1188 | Schritte ≤ 7 | Rest × 1e92 ≤ 8965 | Differenzen w16 und w19 × 1e28 ≤ 1 1
+N 26 Ideale 488 Eltern [11, 13, 23, 24] Hauptmeldungen [23, 24]
+L 26 | Fälle 36 | Zeilen 1260 | Schritte ≤ 7 | Rest × 1e92 ≤ 6038 | Differenzen w16 und w19 × 1e28 ≤ 79095 1961
+B 26 | Fälle 36 | Zeilen 1260 | Schritte ≤ 7 | Rest × 1e92 ≤ 6053 | Differenzen w16 und w19 × 1e28 ≤ 942 24
+U 26 | Fälle 36 | Zeilen 1260 | Schritte ≤ 7 | Rest × 1e92 ≤ 5996 | Differenzen w16 und w19 × 1e28 ≤ 1 1
+PASS | 216 Fälle, 7344 geschlossene Gleichungen mit geteiltem Ende und I1.6-Vergleich.
+--- zweifrei.py
+N 25 Ideale 452 Eltern [23] Hauptmeldungen [23]
+L 25 | 4 Eingriffe, 31 übrige Zeilen je < 1.2e-62, 4 positive Ableitungen, Determinante > 8e-15
+B 25 | 4 Eingriffe, 31 übrige Zeilen je < 1.2e-62, 4 positive Ableitungen, Determinante > 8e-15
+U 25 | 4 Eingriffe, 31 übrige Zeilen je < 1.2e-62, 4 positive Ableitungen, Determinante > 8e-15
+N 26 Ideale 488 Eltern [11, 13, 23, 24] Hauptmeldungen [23, 24]
+L 26 | 4 Eingriffe, 33 übrige Zeilen je < 1.2e-62, 4 positive Ableitungen, Determinante > 8e-15
+B 26 | 4 Eingriffe, 33 übrige Zeilen je < 1.2e-62, 4 positive Ableitungen, Determinante > 8e-15
+U 26 | 4 Eingriffe, 33 übrige Zeilen je < 1.2e-62, 4 positive Ableitungen, Determinante > 8e-15
+PASS | 6 Bereiche, zwei freie Gewichte ohne J6 und J7, 24 Teständerungen.
+--- informationsgrenze.py
+L 25 W a - | D bzw. W × 10^10 [20490063839730, 20490063839731] | y × 10^17 [667096906009705, 667096906009706]
+L 25 W a + | D bzw. W × 10^10 [20489936160268, 20489936160269] | y × 10^17 [667096875281155, 667096875281156]
+L 25 W | x gleich, × 10^17 [4893073269770633, 4893073269770634] | y-Abstand × 10^17 [30728550, 30728551]
+PASS L 25 | Nachrichten x/y bei exaktem x fuer y, W bekannt (9, 1) W verborgen (23, 3)
+L 26 W a - | D bzw. W × 10^10 [20490065198770, 20490065198771] | y × 10^17 [653591095701577, 653591095701578]
+L 26 W a + | D bzw. W × 10^10 [20489934801229, 20489934801230] | y × 10^17 [653591064719542, 653591064719543]
+L 26 W | x gleich, × 10^17 [4095346750856195, 4095346750856196] | y-Abstand × 10^17 [30982035, 30982036]
+PASS L 26 | Nachrichten x/y bei exaktem x fuer y, W bekannt (10, 1) W verborgen (23, 3)
+B 25 W a - | D bzw. W × 10^10 [20490066245345, 20490066245346] | y × 10^17 [659671288107469, 659671288107470]
+B 25 W a + | D bzw. W × 10^10 [20489933754654, 20489933754655] | y × 10^17 [659671257380265, 659671257380266]
+B 25 W | x gleich, × 10^17 [4593735313648835, 4593735313648836] | y-Abstand × 10^17 [30727204, 30727205]
+PASS B 25 | Nachrichten x/y bei exaktem x fuer y, W bekannt (9, 1) W verborgen (23, 3)
+B 26 W a - | D bzw. W × 10^10 [20490067693126, 20490067693127] | y × 10^17 [646116717409558, 646116717409559]
+B 26 W a + | D bzw. W × 10^10 [20489932306873, 20489932306874] | y × 10^17 [646116686428246, 646116686428247]
+B 26 W | x gleich, × 10^17 [3793128233155590, 3793128233155591] | y-Abstand × 10^17 [30981311, 30981312]
+PASS B 26 | Nachrichten x/y bei exaktem x fuer y, W bekannt (10, 1) W verborgen (23, 3)
+U 25 W a - | D bzw. W × 10^10 [20490063839730, 20490063839731] | y × 10^17 [667096906009705, 667096906009706]
+U 25 W a + | D bzw. W × 10^10 [20489936160268, 20489936160269] | y × 10^17 [667096875281155, 667096875281156]
+U 25 W | x gleich, × 10^17 [4893073269770633, 4893073269770634] | y-Abstand × 10^17 [30728550, 30728551]
+U 25 d a - | D bzw. W × 10^10 [19409999780971, 19409999780972] | y × 10^17 [667096905807208, 667096905807209]
+U 25 d a + | D bzw. W × 10^10 [19410000219028, 19410000219029] | y × 10^17 [667096875483653, 667096875483654]
+U 25 d | x gleich, × 10^17 [4893073269770633, 4893073269770634] | y-Abstand × 10^17 [30323554, 30323555]
+PASS U 25 | Nachrichten x/y bei exaktem x fuer y, W bekannt (514, 3) W verborgen (528, 3)
+U 26 W a - | D bzw. W × 10^10 [20490065198770, 20490065198771] | y × 10^17 [653591095701577, 653591095701578]
+U 26 W a + | D bzw. W × 10^10 [20489934801229, 20489934801230] | y × 10^17 [653591064719542, 653591064719543]
+U 26 W | x gleich, × 10^17 [4095346750856195, 4095346750856196] | y-Abstand × 10^17 [30982035, 30982036]
+U 26 d a - | D bzw. W × 10^10 [19409999779692, 19409999779693] | y × 10^17 [653591095460470, 653591095460471]
+U 26 d a + | D bzw. W × 10^10 [19410000220307, 19410000220308] | y × 10^17 [653591064960649, 653591064960650]
+U 26 d | x gleich, × 10^17 [4095346750856195, 4095346750856196] | y-Abstand × 10^17 [30499821, 30499822]
+PASS U 26 | Nachrichten x/y bei exaktem x fuer y, W bekannt (520, 3) W verborgen (534, 3)
+PASS | 6 Quader, 8 Kurven gleichen x, 16 Endwerte, feste Paarregel.
+PASS I1.15 | Gewichte bei 16 und 19 mit fester Paarregel. Lokale Unterbestimmung. P3 HOLD.
