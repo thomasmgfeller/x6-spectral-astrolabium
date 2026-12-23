@@ -33,6 +33,18 @@ ROOT_FILES = {
 # These two applications construct some data URLs dynamically. Keep the complete
 # app/ tree above and these external payloads; do not depend on JS string parsing.
 RUNTIME_FILES = {
+    # X6-QGC-02, optical design and offline checks.
+    'research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/X6_QGC_02.zip',
+    'research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/README.md',
+    'research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/pruefung/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/pruefung/Winkel.csv',
+    'research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/pruefung/Pruefplan.json',
+    'research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/pruefung/Stueckliste.json',
+    'research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/pruefung/Optik.txt',
+    'research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/pruefung/Budget.txt',
+    'research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/pruefung/Kontrast.txt',
+    'research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/pruefung/Oeffnung.txt',
     # X6-QGC-01, photonic model and offline reproduction package.
     'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/README.md',
     'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/SHA256SUMS',
