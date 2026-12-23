@@ -1,0 +1,21 @@
+X6-QGC-04 | Referenz | DESIGN_ONLY | Hardware NOT_RUN | NOT_READY | P3 HOLD
+Q02 Jones 722 | Vier-Schritt-Ecken 2304 | 5 ungueltige Eingaben gestoppt
+Umkehr der internen Phasenrichtung | eigenstaendig 0 mrad | extern pi | gemeinsame Umkehr unsichtbar
+Q02 | 11 Kombinationen | 8514 spektral + 242 raeumlich + 460 Blind-/Nullgruppen = 9216
+Q02 | 16.486937 mrad, davon Drift 5.060000 mrad
+Annahmen Pilot 100000 x 1000000000 je Quadratur | extern 9216 x 4 x 10000000000
+Pilot eps 0.0002024852 | Winkel 0.318174756 mrad zweimal | extern eps 0.0000624535 | Winkel 0.412405873 mrad
+100 Mikrorad bei 810 nm = 12.891550 pm optischer Weg
+Rand 1.000 | Vergleich 0.250 | Aenderung 0.200 | Schaltung 0.250 | Drift 1.012 mrad
+Summe ohne Modenwechsel 3.760755384 mrad | Reserve 1.239244616 mrad | mit 1 mrad 4.760755384 mrad
+Driftgrenze bei 1 mrad Modenwechsel 0.024728154 rad/s | ohne 0.044491000 rad/s
+Bei 0.1 rad/s und 1 mrad Modenwechsel | Signalfenster maximal 13.824892 ms
+Pilotplanung | offene Fenster maximal 79344 + 9216 Vergleichsablesungen | Unterbelegung 24 Zellen < 2.15e-11
+Unsichtbarer Puls bei 90 ms | Scheitel 10 mrad | maximale Steigung 0.3490659 rad/s | Endwerte 0
+Q03 3 nm | tau=0.05 ps, beta=0.005 ps² | genaue Modellabweichung 0.001898452 | Grenzwert 0.002999996
+Punkte F | Aussenmasse | M | Sehne | Interpolation | E_max | Ziel
+33 1.0 | 0.0002128258 | 0.3277843258 | 0.0019422879 | 0.0001600509 | 0.0035528022 | offen
+65 1.5 | 0.0000024280 | 0.4214816735 | 0.0019381456 | 0.0001157634 | 0.0030835767 | offen
+129 1.5 | 0.0000024280 | 0.4214816735 | 0.0019079083 | 0.0000289408 | 0.0029665168 | ja
+Verzerrung phi + 0.010 sin(2 phi) | vier Kardinalpunkte identisch, bei 45 Grad 10 mrad Fehler
+PASS | Nur mathematisches Szenario. Physischer Nachweis ausstehend.

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6-QGC-04 · Vom Lichtweg zur Faserphase</title>
+<meta name="description" content="Welche Phase gelangt in die Ausgangsfaser? X6-QGC-04 untersucht die mechanische Integration und die unabhängige Phasenprüfung von MTP-P0. Mit Toleranzrechner, Stellprobe, Forschungsbericht und Reproduktionspaket.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1,h2,h3{text-wrap:balance;hyphens:auto}
+h1{font:500 clamp(2.1rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font:600 clamp(1.45rem,4vw,1.85rem)/1.22 Georgia,serif;margin:0 0 .55em}
+h3{color:#05675e;font-size:1.08em;line-height:1.35;margin:0 0 .65em}
+p{margin:.6em 0 1em}p,li,th,td{hyphens:auto}
+small{display:block;color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+a{color:#05675e;text-underline-offset:3px}
+header .back{display:inline-block;color:#bfebdf;margin-bottom:1.2rem;font-size:.96rem}
+header p{max-width:66ch}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:not(:first-child){background:transparent;color:white;border:1px solid #9fb8c9}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+:focus-visible{outline:3px solid #d87d28;outline-offset:4px}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}main p:last-child{margin-bottom:.35em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+article{min-width:0;background:white;border-top:4px solid #06746c;border-radius:8px;padding:1.1rem}
+article+article{border-color:#416d95}article+article h3{color:#335c81}
+article p{margin:0}article strong{display:block;font:600 clamp(1.35rem,4vw,1.65rem)/1.25 Georgia,serif;margin-bottom:.33em}
+table{border-collapse:collapse;width:100%;font-size:.96em;text-align:left;margin:.8em 0}
+caption{text-align:left;color:#415c68;font-size:.94em;padding-bottom:.5rem}
+th,td{padding:.62rem .8rem;vertical-align:top;border-bottom:1px solid #c9d8d5}
+thead{background:#102e40;color:white}tbody{background:white}tbody tr:nth-child(even){background:#eaf3ef}
+th,td{text-align:left}
+.note,.rule{padding:12px 16px;background:#fff1eb;border-left:4px solid #a54125;color:#68341e}
+.rule{background:#dcf2ec;border-color:#06746c;color:#103647}
+.small{font-size:.92em;color:#415c68}
+summary{cursor:pointer;font-weight:650;color:#05675e;padding:.7em 0}
+ul{padding-left:1.3em}li+li{margin-top:.48em}
+code{overflow-wrap:anywhere;font-size:.9em}
+.hash{display:block;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+@media(min-width:601px) and (max-width:855px){nav a{flex:1 1 42%;text-align:center}}
+@media(min-width:856px){nav{font-size:.94em;gap:.58rem}nav a{padding:.8em .85em}}
+footer{padding-top:0;font-size:.9em;display:flex;flex-wrap:wrap;gap:.75em 1.25em}
+@media(max-width:600px){.cols{grid-template-columns:1fr}nav a{width:100%;text-align:center}footer a{padding:.3rem 0}}
+th:nth-child(n+2),td{text-align:right}
+
+@media(max-width:560px){body{font-size:16px}th,td{padding:.52rem .28rem}table{font-size:.88em;table-layout:fixed}th:first-child{width:48%}}
+@media print{body{background:white;font-size:11pt}header{background:white;color:#102e40}header small,header .back,nav a,nav a:not(:first-child){color:#102e40}article,table,.note,.rule{break-inside:avoid}}
+figure{margin:1.5rem 0}.diagram{overflow:auto;border-radius:.55rem}svg{width:100%;min-width:560px;height:auto;display:block}
+figcaption{margin-top:.6rem;font-size:.93em;color:#415c68}.cols a{display:inline-block;margin-top:.8em;font-weight:600}
+@media(max-width:560px){th:first-child{width:38%}}@media print{.diagram{overflow:visible}svg{min-width:0}}
+@media(max-width:560px){th:first-child{width:36%}}@media(min-width:856px){nav a{flex:1 1 42%;text-align:center}}
+
+nav a{display:flex;align-items:center;justify-content:center}
+svg{font-family:Arial,sans-serif}
+.diagram:focus-visible{outline-offset:2px}
+@media(max-width:560px){th:first-child{width:41%}th,td{hyphens:auto}}
+@media print{header nav{display:none}figure{break-inside:avoid}}
+</style></head>
+<body>
+<header><div>
+<a class="back" href="../../../../de/index.html#x6-qgc-04">← X6-Forschungsportal</a>
+<small>X6-QGC-04 · MTP-P0 · <time datetime="2026-12-23">23. Dezember 2026</time></small>
+<h1>Vom Lichtweg zur Faserphase</h1>
+<p>Der Pilot überwacht das Licht vor der Auslese. Kann er die richtige Phase anzeigen, während die Faser eine andere aufnimmt? Im Modell genügt dafür schon ein seitlicher Versatz von 30&nbsp;µm bei leicht gegeneinander geneigten Teilstrahlen.</p>
+<nav aria-label="Studie und Downloads">
+<a href="pruefung/X6_QGC_04.html#s10">Toleranzen prüfen</a>
+<a href="pruefung/X6_QGC_04_Stellprobe.pdf">Stellprobe 1:1 (PDF)</a>
+<a href="pruefung/X6_QGC_04.pdf">Forschungsbericht (PDF)</a>
+<a href="X6_QGC_04.zip" download>Reproduktionspaket (ZIP)</a>
+</nav></div></header>
+<main>
+<section id="ergebnis">
+<h2>Warum hoher Kontrast täuschen kann</h2>
+<p>Eine Faser nimmt einen räumlich ausgewählten Teil des Lichtfelds auf. Bei einer örtlich veränderlichen Phase hängt der gemessene Wert davon ab, wie der Empfänger die verschiedenen Stellen des Lichtfelds gewichtet.</p>
+<div class="cols">
+<article><h3>Pilot über die gesamte Fläche</h3><strong>0 mrad Abweichung</strong><p>Im Rechenbeispiel liegt der Pilot genau auf der Sollphase. Der Kontrast beträgt 99,782&nbsp;%.</p></article>
+<article><h3>Seitlich versetzte Ausgangsfaser</h3><strong>5,818 mrad Abweichung</strong><p>Im selben Beispiel überschreitet die Faser das Ziel von 5&nbsp;mrad. Die beiden Teilstrahlen sind um 50&nbsp;µrad gegeneinander geneigt.</p></article>
+</div>
+<p class="rule"><strong>Konsequenz für die Messung</strong><br>Ein unabhängiges Phasennormal prüft im Versuchsplan den durchgehenden Strahl. Neun räumliche Stellungen dienen der Kalibrierung. Die beiden Ausgangsmoden bleiben für die anschliessende Gegenprobe reserviert.</p>
+<p>Im <a href="pruefung/X6_QGC_04.html">interaktiven Bericht</a> können Sie untersuchen, wie Lage, Neigung und zeitliche Drift die Fehlergrenzen verändern. Der Rechner startet mit engeren Toleranzen als im Gegenbeispiel.</p>
+<table><caption>Obergrenzen im engeren Entwurf für M2</caption>
+<thead><tr><th scope="col">Prüfgrösse</th><th scope="col">Modell</th><th scope="col">Ziel</th></tr></thead>
+<tbody><tr><th scope="row">Mittenphase</th><td>4,4043 mrad</td><td>≤ 5 mrad</td></tr>
+<tr><th scope="row">Optischer Teilfehler</th><td>0,7565 Pp.</td><td>≤ 1 Pp.</td></tr></tbody></table>
+<p class="small">Pp. steht für Prozentpunkte der bedingten Ausgangswahrscheinlichkeit. Diese Rechnung setzt unter anderem eine Drift von höchstens 0,020 rad/s und unabhängig belegte Fasertoleranzen voraus. Die Detektoren und die Präparation brauchen eigene Fehlergrenzen.</p>
+</section>
+<section id="aufbau">
+<h2>Zwei Prüfplätze für den Lichtweg</h2>
+<figure><div class="diagram" tabindex="0" role="region" aria-label="Draufsicht M2, auf kleinen Bildschirmen seitlich verschiebbar"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Draufsicht der reservierten Flächen. Die weisse Linie zeigt die Hauptrichtung und die Abzweige. Die beiden Prüfplätze sind goldfarben markiert." viewBox="0 0 700 251"><rect width="700" height="251" rx="9" fill="#102d42"/><polyline points="28,41 28,217" fill="none" stroke="#23475c" stroke-width="1" stroke-linejoin="round" /><text x="28" y="236" text-anchor="middle" font-size="13" fill="#a9c8d5" font-weight="600">0</text><polyline points="112,41 112,217" fill="none" stroke="#23475c" stroke-width="1" stroke-linejoin="round" /><text x="112" y="236" text-anchor="middle" font-size="13" fill="#a9c8d5" font-weight="600">100</text><polyline points="196,41 196,217" fill="none" stroke="#23475c" stroke-width="1" stroke-linejoin="round" /><text x="196" y="236" text-anchor="middle" font-size="13" fill="#a9c8d5" font-weight="600">200</text><polyline points="280,41 280,217" fill="none" stroke="#23475c" stroke-width="1" stroke-linejoin="round" /><text x="280" y="236" text-anchor="middle" font-size="13" fill="#a9c8d5" font-weight="600">300</text><polyline points="364,41 364,217" fill="none" stroke="#23475c" stroke-width="1" stroke-linejoin="round" /><text x="364" y="236" text-anchor="middle" font-size="13" fill="#a9c8d5" font-weight="600">400</text><polyline points="448,41 448,217" fill="none" stroke="#23475c" stroke-width="1" stroke-linejoin="round" /><text x="448" y="236" text-anchor="middle" font-size="13" fill="#a9c8d5" font-weight="600">500</text><polyline points="532,41 532,217" fill="none" stroke="#23475c" stroke-width="1" stroke-linejoin="round" /><text x="532" y="236" text-anchor="middle" font-size="13" fill="#a9c8d5" font-weight="600">600</text><polyline points="616,41 616,217" fill="none" stroke="#23475c" stroke-width="1" stroke-linejoin="round" /><text x="616" y="236" text-anchor="middle" font-size="13" fill="#a9c8d5" font-weight="600">700</text><rect x="28.0" y="113.2" width="58.8" height="33.6" fill="#477284" rx="1"/><polyline points="57.4,36 57.4,110.2" fill="none" stroke="#a9c8d5" stroke-width="1" stroke-linejoin="round" /><text x="57.4" y="30" text-anchor="middle" font-size="14" fill="white" font-weight="600">IN</text><rect x="88.89999999999999" y="109.0" width="29.4" height="42.0" fill="#477284" rx="1"/><polyline points="103.6,70 103.6,106.0" fill="none" stroke="#a9c8d5" stroke-width="1" stroke-linejoin="round" /><text x="103.6" y="64" text-anchor="middle" font-size="14" fill="white" font-weight="600">POL</text><rect x="120.39999999999999" y="109.0" width="29.4" height="42.0" fill="#477284" rx="1"/><polyline points="135.1,36 135.1,106.0" fill="none" stroke="#a9c8d5" stroke-width="1" stroke-linejoin="round" /><text x="135.1" y="30" text-anchor="middle" font-size="14" fill="white" font-weight="600">Wprep</text><rect x="151.9" y="111.52" width="50.4" height="33.6" fill="#77dfcd" rx="1"/><polyline points="177.1,70 177.1,108.52" fill="none" stroke="#a9c8d5" stroke-width="1" stroke-linejoin="round" /><text x="177.1" y="64" text-anchor="middle" font-size="14" fill="#77dfcd" font-weight="600">BD1</text><rect x="204.4" y="107.32" width="29.4" height="42.0" fill="#f6c779" rx="1"/><polyline points="219.1,36 219.1,104.32" fill="none" stroke="#a9c8d5" stroke-width="1" stroke-linejoin="round" /><text x="219.1" y="30" text-anchor="middle" font-size="14" fill="#f6c779" font-weight="600">T0</text><rect x="235.9" y="107.32" width="29.4" height="42.0" fill="#477284" rx="1"/><polyline points="250.6,70 250.6,104.32" fill="none" stroke="#a9c8d5" stroke-width="1" stroke-linejoin="round" /><text x="250.6" y="64" text-anchor="middle" font-size="14" fill="white" font-weight="600">Test</text><rect x="267.40000000000003" y="90.52" width="18.9" height="75.6" fill="#477284" rx="1"/><polyline points="276.85,36 276.85,87.52" fill="none" stroke="#a9c8d5" stroke-width="1" stroke-linejoin="round" /><text x="276.85" y="30" text-anchor="middle" font-size="14" fill="white" font-weight="600">Q+</text><rect x="288.4" y="107.32" width="29.4" height="42.0" fill="#477284" rx="1"/><polyline points="303.09999999999997,70 303.09999999999997,104.32" fill="none" stroke="#a9c8d5" stroke-width="1" stroke-linejoin="round" /><text x="303.09999999999997" y="64" text-anchor="middle" font-size="14" fill="white" font-weight="600">Wt</text><rect x="319.9" y="90.52" width="18.9" height="75.6" fill="#477284" rx="1"/><polyline points="329.34999999999997,36 329.34999999999997,87.52" fill="none" stroke="#a9c8d5" stroke-width="1" stroke-linejoin="round" /><text x="329.34999999999997" y="30" text-anchor="middle" font-size="14" fill="white" font-weight="600">Q-</text><rect x="361.9" y="109.84" width="50.4" height="33.6" fill="#77dfcd" rx="1"/><polyline points="387.09999999999997,70 387.09999999999997,106.84" fill="none" stroke="#a9c8d5" stroke-width="1" stroke-linejoin="round" /><text x="387.09999999999997" y="64" text-anchor="middle" font-size="14" fill="#77dfcd" font-weight="600">BD2</text><rect x="414.4" y="105.64" width="29.4" height="42.0" fill="#f6c779" rx="1"/><polyline points="429.09999999999997,36 429.09999999999997,102.64" fill="none" stroke="#a9c8d5" stroke-width="1" stroke-linejoin="round" /><text x="429.09999999999997" y="30" text-anchor="middle" font-size="14" fill="#f6c779" font-weight="600">D</text><rect x="445.9" y="105.64" width="29.4" height="42.0" fill="#477284" rx="1"/><polyline points="460.59999999999997,70 460.59999999999997,102.64" fill="none" stroke="#a9c8d5" stroke-width="1" stroke-linejoin="round" /><text x="460.59999999999997" y="64" text-anchor="middle" font-size="14" fill="white" font-weight="600">Tap</text><rect x="479.49999999999994" y="88.84" width="25.2" height="75.6" fill="#477284" rx="1"/><polyline points="492.09999999999997,36 492.09999999999997,85.84" fill="none" stroke="#a9c8d5" stroke-width="1" stroke-linejoin="round" /><text x="492.09999999999997" y="30" text-anchor="middle" font-size="14" fill="white" font-weight="600">Wmix</text><rect x="508.8999999999999" y="105.64" width="29.4" height="42.0" fill="#477284" rx="1"/><polyline points="523.5999999999999,70 523.5999999999999,102.64" fill="none" stroke="#a9c8d5" stroke-width="1" stroke-linejoin="round" /><text x="523.5999999999999" y="64" text-anchor="middle" font-size="14" fill="white" font-weight="600">Qa</text><rect x="540.4" y="105.64" width="29.4" height="42.0" fill="#477284" rx="1"/><polyline points="555.1,36 555.1,102.64" fill="none" stroke="#a9c8d5" stroke-width="1" stroke-linejoin="round" /><text x="555.1" y="30" text-anchor="middle" font-size="14" fill="white" font-weight="600">Wa</text><rect x="571.9" y="105.64" width="29.4" height="42.0" fill="#477284" rx="1"/><text x="586.6" y="176" text-anchor="middle" font-size="14" fill="white" font-weight="600">PBS</text><polyline points="586.6,151 586.6,160" fill="none" stroke="#a9c8d5" stroke-width="1" stroke-linejoin="round" /><rect x="609.7" y="109.84" width="58.8" height="33.6" fill="#477284" rx="1"/><polyline points="639.1,36 639.1,106.84" fill="none" stroke="#a9c8d5" stroke-width="1" stroke-linejoin="round" /><text x="639.1" y="30" text-anchor="middle" font-size="14" fill="white" font-weight="600">O0</text><rect x="569.8000000000001" y="44.74" width="33.6" height="58.8" fill="#477284" rx="1"/><text x="586.6" y="64.14" text-anchor="middle" font-size="14" fill="white" font-weight="600">O1</text><rect x="443.79999999999995" y="149.73999999999998" width="33.6" height="58.8" fill="#477284" rx="1"/><text x="436.59999999999997" y="184.14" text-anchor="end" font-size="15" fill="white" font-weight="600">REF</text><polyline points="57,130 160,130 183,127 377,127 402,126.6 639,126.6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round" /><polyline points="461,127 461,179 461,179" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" /><polyline points="586.6,126.6 586.6,74.1" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" /><text x="663" y="236" text-anchor="middle" font-size="13" fill="#a9c8d5" font-weight="600">mm</text><text x="31" y="182" text-anchor="start" font-size="18" fill="#77dfcd" font-weight="600">M2   /   762,5 × 195 mm</text><text x="31" y="205" text-anchor="start" font-size="14" fill="#f6c779" font-weight="600">T0 · Eingangskontrolle   /   D · Ausgangskontrolle</text></svg></div>
+<figcaption>Der Entwurf reserviert 762,5 × 195 mm auf einem separaten Träger. Gold markiert die zwei neuen Prüfplätze. Die weissen Linien zeigen die Hauptrichtung und die Abzweige.</figcaption></figure>
+<p><strong>Vor der Wegmaske</strong> soll T0 eine Abbildung beider Strahlorte ermöglichen. Ein einzelner bewegter Fleck kann auf einer langen Aufnahme zwei Wege vortäuschen. Im Modellbeispiel müsste er dafür rund 1,994&nbsp;mm überstreichen. Um diese Erklärung auszuschliessen, muss eine unabhängige Messung die Bewegung während der Aufnahme enger begrenzen.</p>
+<p><strong>Nach dem zweiten Strahlversetzer</strong> soll D die Mitte und das Licht zu beiden Seiten getrennt erfassen. Die 19 reservierten Flächen haben im Plan mindestens 2,5&nbsp;mm Abstand. Ob die Halter in jeder Stellung hineinpassen und die realen Öffnungen ausreichen, ist offen.</p>
+<p>Die vier A4-Blätter der <a href="pruefung/X6_QGC_04_Stellprobe.pdf">Stellprobe</a> bei 100&nbsp;% drucken und beide Kontrollstrecken prüfen. Die Zeichnung dient der Platzkontrolle. Sie enthält keine Bohrfreigabe.</p>
+<p class="note"><strong>Entwurfsrechnung · Hardware NOT_RUN · P3 HOLD</strong><br>Integration NOT_READY · Montage HOLD · CHSH NOT_RUN. Die Rechnungen und die synthetischen Gegenproben liefern keinen experimentellen Nachweis für Quantengravitation.</p>
+</section>
+<section id="nachrechnen">
+<h2>Ergebnisse nachrechnen</h2>
+<p>Das <a href="X6_QGC_04.zip" download>Reproduktionspaket (417 kB)</a> enthält den elfseitigen Bericht, die Stellprobe, Tabellen, Herleitungen und Prüfprogramme. Im entpackten Ordner <code>X6_QGC_04</code> mit Python 3.12 ausführen.</p>
+<code class="hash">python3 -IBS verify.py</code>
+<p>Der Prüfer kontrolliert die SHA-256-Werte von 56 Dateien und wiederholt die Rechnungen offline. Die <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/pruefung/">Anleitung auf GitHub</a> beschreibt auch den Vergleich mit 24 Quelldateien.</p>
+<ul>
+<li><a href="pruefung/M2.csv">19 Einbaufelder</a> · <a href="pruefung/M2.txt">Strahlrechnung</a> · <a href="pruefung/q04_ort/Folge.csv">44 Ortsprüfungen</a></li>
+<li><a href="pruefung/Proben.csv">Neun Kalibrierstellungen</a> · <a href="pruefung/Gruppen.csv">Gruppenplan</a> · <a href="pruefung/q04_phase/Lauf.txt">Phasenbudget</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/pruefung/Moden.md">Herleitung der Faserkopplung</a> · <a href="pruefung/Moden.txt">Numerische Gegenproben</a></li>
+<li><a href="pruefung/Pruefplan.json">Prüfplan</a> · <a href="pruefung/Messbogen.json">Leerer Messbogen</a> · <a href="pruefung/SHA256SUMS">Prüfsummen im Paket</a> · <a href="SHA256SUMS">Prüfsummen der Veröffentlichung</a></li>
+</ul>
+<details><summary>SHA-256 des ZIP-Archivs</summary><code class="hash">07834cd91dba49b0a5b3fb3c1f8f1b74e531e1965b246b31dd583ac7796d9982</code></details>
+</section>
+</main>
+<footer><a href="../x6_qgc_03_v0_1/index.html">X6-QGC-03 · Wegprobe</a><a href="../x6_qgc_02_v0_1/index.html">X6-QGC-02 · Aufbau</a><a href="../x6_qgc_01_v0_1/index.html#mtp-p0">X6-QGC-01 · MTP-P0</a><a href="../../../../de/index.html#x6-qgc-04">Forschungsportal</a><a lang="en" href="../../../../index.html#x6-qgc-04">English portal</a></footer>
+</body></html>

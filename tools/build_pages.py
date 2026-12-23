@@ -33,6 +33,20 @@ ROOT_FILES = {
 # These two applications construct some data URLs dynamically. Keep the complete
 # app/ tree above and these external payloads; do not depend on JS string parsing.
 RUNTIME_FILES = {
+    # X6-QGC-04, spatial controls and independent phase reference.
+    'research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/X6_QGC_04.zip',
+    'research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/README.md',
+    'research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/pruefung/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/pruefung/Pruefplan.json',
+    'research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/pruefung/M2.csv',
+    'research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/pruefung/q04_ort/Folge.csv',
+    'research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/pruefung/Gruppen.csv',
+    'research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/pruefung/Proben.csv',
+    'research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/pruefung/Messbogen.json',
+    'research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/pruefung/Moden.txt',
+    'research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/pruefung/M2.txt',
+    'research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/pruefung/q04_phase/Lauf.txt',
     # X6-QGC-03, error budget and optical path tests.
     'research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/X6_QGC_03.zip',
     'research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/README.md',

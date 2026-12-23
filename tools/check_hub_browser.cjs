@@ -181,8 +181,28 @@ async function main() {
         ['pruefung/q03_spektrum/Lauf.txt', '987ad11daa7a125a3588d80630128b59d1c5c34d0e90b341fc7232fba9b43ba0'],
         ['pruefung/q03_test/Lauf.txt', 'ef3b2c5e50ec98240e60ce04e620aca07c67e3d24e60a50fd74cd5c8beab5347']
       ];
-      assert.match(await update.locator('a').innerText(), /X6-QGC-03/);
-      assert.equal(await update.locator('a').evaluate(a => a.href), testBase + 'index.html');
+      const integrationBase = base + 'research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/';
+      const integrationCard = page.locator('#x6-qgc-04');
+      const integrationFiles = [
+        ['pruefung/X6_QGC_04.html', '0d6cdbb67e0e5206ea8ab657c4b94ceb1179bd23b45b7b5cbd37885864bf90da'],
+        ['pruefung/X6_QGC_04_Stellprobe.pdf', 'f08e5d7b6c2d0f93398b31dda02cdea55fa223da143559d974c6fc7fc910057e'],
+        ['pruefung/X6_QGC_04.pdf', '7475a557aabac769973509656b4a47e4d509848370daa450818e53f3e72ef8fd'],
+        ['X6_QGC_04.zip', '07834cd91dba49b0a5b3fb3c1f8f1b74e531e1965b246b31dd583ac7796d9982'],
+        ['pruefung/SHA256SUMS', '41cd487d44a79e219fd67e02a4682151167d22ffad8ee999aa73545a2a2b2395'],
+        ['pruefung/Pruefplan.json', 'd19f663d605ef3c99fc68d34e993e64fa7bdf4bd50dc7977ebfad31bacacc61a'],
+        ['pruefung/M2.csv', '4e66e0fb47cd320c144fdb837c71f1b21e540d085c4aa97af45d47bc919197d3'],
+        ['pruefung/q04_ort/Folge.csv', 'a2c4a7d4a2efe6289972bcdc3cf0cad5b321ef24b3e7b0e84a168b672647075b'],
+        ['pruefung/Gruppen.csv', '59cd7b97da45dc39429352aa8f3efaeb1984757d21e9cb486941ce20111febf5'],
+        ['pruefung/Proben.csv', 'c230d5fe61a684ea5fb67aedebfee0535e545520c2fdbd43d81a5654fe83abc7'],
+        ['pruefung/Messbogen.json', '46b29f1b5145b82bf6b23f6e22d4a66b8c36ee750df57e0e31ffec4282fbc2f0'],
+        ['pruefung/Moden.txt', 'e77ecb5a24d42c3d99ed8577a0ca3da2f764da76b9ce0369eb25abbcf498ee8c']
+      ];
+      assert.match(await update.locator('a').innerText(), /X6-QGC-04/);
+      assert.equal(await update.locator('a').evaluate(a => a.href), integrationBase + 'index.html');
+      assert.match(await integrationCard.innerText(), /Hardware NOT_RUN · P3 HOLD/);
+      assert.deepEqual(await integrationCard.locator('a').evaluateAll(links => links.map(a => a.href)),
+                       ['index.html', integrationFiles[0][0] + '#s10', integrationFiles[1][0],
+                        integrationFiles[2][0], integrationFiles[3][0]].map(name => integrationBase + name));
       assert.match(await testCard.innerText(), /Hardware NOT_RUN · P3 HOLD/);
       assert.deepEqual(await testCard.locator('a').evaluateAll(links => links.map(a => a.href)),
                        ['index.html', testFiles[0][0] + '#s6', testFiles[0][0] + '#s10',
@@ -223,6 +243,28 @@ async function main() {
             assert.ok(innerSums.includes(digest + '  ' + name.slice('pruefung/'.length)), name);
         }
       };
+      await checkKit(integrationBase, integrationFiles, 56);
+      await page.locator('nav a[href$="#s10"]').click();
+      await page.waitForURL(integrationBase + integrationFiles[0][0] + '#s10', {waitUntil: 'domcontentloaded'});
+      assert.equal(page.url(), integrationBase + integrationFiles[0][0] + '#s10');
+      assert.ok(await page.locator('#s10 #calc').isVisible());
+      assert.equal(await page.locator('#resultPhase').innerText(), '4,4043 mrad');
+      assert.equal(await page.locator('#resultP').innerText(), '0,7564 Prozentpunkte');
+      await page.locator('#B').fill('50');
+      assert.equal(await page.locator('#resultP').innerText(), '1,0088 Prozentpunkte');
+      assert.match(await page.locator('#crit').innerText(), /überschritten/);
+      await page.locator('#T').fill('2');
+      assert.match(await page.locator('#motion').innerText(), /nicht ausgeschlossen/);
+      await page.locator('#O').fill('9.6');
+      assert.match(await page.locator('#width').innerText(), /^-/);
+      await page.locator('#reset').click();
+      assert.equal(await page.locator('#resultP').innerText(), '0,7564 Prozentpunkte');
+      assert.match(await page.locator('#crit').innerText(), /eingehalten/);
+      assert.match(await page.locator('#motion').innerText(), /Streng kleinere/);
+      assert.equal(await page.locator('#width').innerText(), '0,1655 mm je Seite');
+      checks.push('X6-QGC-04 M2 templates, motion bound, fibre phase, probability budget and offline kit');
+      await page.goto(base + lang);
+      await testCard.locator('a').first().click();
       await checkKit(testBase, testFiles, 50);
       await page.locator('nav a[href$="#s6"]').click();
       await page.waitForURL(testBase + testFiles[0][0] + '#s6', {waitUntil: 'domcontentloaded'});
