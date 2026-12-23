@@ -6,6 +6,10 @@
 
 [Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/) · [Interactive comparison (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_Pruefung.html) · [Research report (DE)](research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_Pruefung.pdf) · [Reproduction package](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_Pruefung.zip) · [Proofs and code](research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/pruefung/)
 
+[![X6-QGC-01 · AI concept of the planned optical bench and receiver](research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/bilder/01_X6_QGC_01_Labor.webp)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas)
+
+**X6-QGC-01 visual atlas.** Two AI concept illustrations and five technical diagrams. [All seven plates (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Atlas (PDF, DE)](research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Bildatlas.pdf) · [Images and verification code (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip) · [SHA-256](research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/SHA256SUMS)
+
 ## X6-SCALE I1.18 · How does event 6 acquire its role?
 
 **23 December 2026.** A new rule prepared at event 2 assigns one distinct role and two matching roles before birth. The original model predicts the weight difference Δ when its full equations are given. Using half the difference between the two early signals misses at least one branch in each of 108 pairs. **P3 HOLD.**
