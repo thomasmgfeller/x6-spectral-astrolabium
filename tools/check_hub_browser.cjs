@@ -139,11 +139,19 @@ async function main() {
         ['pruefung/review/Numerik.txt', '10c817ce85291d316286a78a12b9b87a4bcbd245a1d59cb84b47bd42981d125c'],
         ['pruefung/SHA256SUMS', 'de48e80de565e0f6e18d9a29d817f18352411767a9d031929c4d74d27ae3b301']
       ];
-      assert.match(await update.locator('a').innerText(), /X6-QGC-01/);
+      const mtp = [
+        ['mtp-p0/X6_QGC_01_MTP_P0.html', '7e061afe525d29ea9710e90eb3e9324a5510fb27af37d9e3216356ce5fedd23b'],
+        ['mtp-p0/X6_QGC_01_MTP_P0.pdf', '33a4da23eea8aceae2a971a61f5a794916e40f3a061d45d7dca76364d025b394'],
+        ['X6_QGC_01_MTP_P0.zip', 'c83d47513df4da7bf548eb2eeb97c6eeffd67aba557a0c1afddf13db31a30a6b'],
+        ['mtp-p0/SHA256SUMS', '4482849d76f42c6088319a9b2f97fd6df157279e1c0369f801d03d2988755e2d'],
+        ['mtp-p0/Stellungen.csv', 'e9e139f6013c5e3730d577963dedd67a66ee190451bbc9b0e5123002566de3ae'],
+        ['mtp-p0/Messplan.json', '90554590f2208514261cfd7f8b05f284cdc21a0e317e1b868d9297d4c75bd391']
+      ];
+      assert.match(await update.locator('a').innerText(), /X6-QGC-01.*MTP-P0/);
       assert.equal(await update.locator('a').evaluate(a => a.href), qgcBase + 'index.html');
       assert.match(await qgcCard.innerText(), /Hardware NOT_RUN · P3 HOLD/);
       assert.deepEqual(await qgcCard.locator('a').evaluateAll(links => links.map(a => a.href)),
-                       ['index.html', ...qgcFiles.slice(0, 3).map(([name]) => name)].map(name => qgcBase + name));
+                       ['index.html', mtp[0][0] + '#s5', mtp[1][0], mtp[2][0]].map(name => qgcBase + name));
       const atlasPdf = 'X6_QGC_01_Bildatlas.pdf';
       const atlasZip = 'X6_QGC_01_Visualisierungen.zip';
       const previews = page.locator('.hero-visual .qgc-preview a');
@@ -163,6 +171,13 @@ async function main() {
       assert.equal(qgcSums.status(), 200);
       const qgcEntries = (await qgcSums.text()).split(/\r?\n/);
       for (const [name, digest] of qgcFiles.slice(0, 3)) assert.ok(qgcEntries.includes(digest + '  ' + name));
+      assert.match(await page.locator('#mtp-p0').innerText(), /Hardware NOT_RUN · P3 HOLD/);
+      await checkDownloads(qgcBase, mtp.slice(1));
+      for (const [name, digest] of mtp.slice(0, 4)) assert.ok(qgcEntries.includes(digest + '  ' + name));
+      const mtpSums = (await (await page.request.get(qgcBase + mtp[3][0])).text()).trim().split(/\r?\n/);
+      assert.equal(mtpSums.length, 68);
+      for (const [name, digest] of [mtp[0], mtp[1], mtp[4], mtp[5]])
+        assert.ok(mtpSums.includes(digest + '  ' + name.slice('mtp-p0/'.length)));
       const plates = page.locator('#bildatlas figure a');
       assert.equal(await plates.count(), 7);
       const stems = await plates.evaluateAll(links => links.map(a => {
@@ -194,7 +209,25 @@ async function main() {
       const savedViewport = page.viewportSize();
       if (lang) await page.setViewportSize({width:360, height:800});
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-      await page.locator('nav a').first().click();
+      const mtpLink = page.locator('#mtp-p0 a[href$="#s5"]');
+      assert.equal(await mtpLink.evaluate(a => a.href), qgcBase + mtp[0][0] + '#s5');
+      const mtpView = await page.request.get(qgcBase + mtp[0][0]);
+      assert.equal(mtpView.status(), 200);
+      assert.equal(require('node:crypto').createHash('sha256').update(await mtpView.body()).digest('hex'), mtp[0][1]);
+      await mtpLink.click();
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      assert.equal(await page.locator('#degrees').innerText(), '90°');
+      for (const [index, x] of [[2, '0,0000'], [3, '1,0000']]) {
+        await page.locator('#model').selectOption({index});
+        assert.deepEqual(await page.locator('.readouts b').allTextContents(), [x, '0,0000', '0,0000', '0,5000']);
+      }
+      await page.locator('#demo').click();
+      assert.equal(await page.locator('#result p:last-child b').innerText(), '0,2000');
+      await page.locator('#reset').click();
+      assert.equal(await page.locator('#result p:last-child b').innerText(), '0,5000');
+      checks.push('MTP-P0 report, calculator, 15 settings, plan and 68 file checksums');
+      await page.goto(qgcBase + 'index.html');
+      await page.locator('nav a[href="X6_QGC_Pruefung.html"]').click();
       assert.equal(page.url(), qgcBase + qgcFiles[0][0]);
       assert.equal(await page.locator('#angle').innerText(), '90°');
       assert.deepEqual(await page.locator('#t0 td:last-child').allTextContents(), ['−1,000', '1,000', '0,000']);

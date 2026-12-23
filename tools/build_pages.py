@@ -40,6 +40,10 @@ RUNTIME_FILES = {
     'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/pruefung/Lauf.txt',
     'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/pruefung/review/Numerik.txt',
     'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_Pruefung.zip',
+    'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_MTP_P0.zip',
+    'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/Stellungen.csv',
+    'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/Messplan.json',
     # X6-SCALE I1.18, growth rule at 2 and the weight difference at 6.
     'research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/README.md',
     'research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/SHA256SUMS',

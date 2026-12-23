@@ -2,6 +2,10 @@
 
 ## X6-QGC-01 · What can a photonic experiment test?
 
+**MTP-P0 · One photon, two paths.** A proposed module splits the signal from a single fibre. The study tests 15 settings with synthetic time tags and shows how an X measurement can distinguish a quarter-turn phase error from dephasing. Hardware and CHSH remain NOT_RUN. P3 HOLD.
+
+[Experiment plan (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#mtp-p0) · [Interactive model (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/X6_QGC_01_MTP_P0.html#s5) · [11-page report (PDF, DE)](research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/X6_QGC_01_MTP_P0.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_MTP_P0.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/)
+
 **23 December 2026.** Three optical processes pass the same five path-count tests. One additional measurement distinguishes them. For a separate, finite CST-DUST readout, two calculations agree on 1,728 test probabilities across 60 ideal optical networks. **Model and software study · Hardware NOT_RUN · P3 HOLD.**
 
 [Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/) · [Interactive comparison (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_Pruefung.html) · [Research report (DE)](research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_Pruefung.pdf) · [Reproduction package](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_Pruefung.zip) · [Proofs and code](research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/pruefung/)

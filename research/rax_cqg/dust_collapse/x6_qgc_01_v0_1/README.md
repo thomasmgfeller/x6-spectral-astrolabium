@@ -4,6 +4,20 @@
 
 [Studienseite](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/) · [Interaktiver Vergleich](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_Pruefung.html) · [Forschungsbericht, 7 Seiten](X6_QGC_Pruefung.pdf) · [Reproduktionspaket](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_Pruefung.zip) · [SHA-256](SHA256SUMS)
 
+## MTP-P0 · Vom Polarisationsversuch zu zwei Pfaden
+
+Der Entwurf nutzt für die Vorprüfung die vier geplanten Wellenplatten. Ein Zusatzmodul hinter FC_A+ erzeugt anschliessend zwei räumliche Wege. Die X-Messung unterscheidet im Modell eine zusätzliche Viertelphase von vollständiger Ausgangsdephasierung. Die 15 Messstellungen wurden mit synthetischen Zeitmarken geprüft. **Integration NOT_READY · Hardware und CHSH NOT_RUN · P3 HOLD.**
+
+[Studienabschnitt](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#mtp-p0) · [Interferenzrechner](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/X6_QGC_01_MTP_P0.html#s5) · [Forschungsbericht, 11 Seiten](mtp-p0/X6_QGC_01_MTP_P0.pdf) · [Reproduktionspaket](X6_QGC_01_MTP_P0.zip) · [Quelltexte und Anleitung](mtp-p0/) · [Messplan](mtp-p0/Messplan.json) · [15 Stellungen](mtp-p0/Stellungen.csv)
+
+Im Verzeichnis `mtp-p0` oder im entpackten Ordner `X6_QGC_01_MTP_P0` mit Python 3.12 ausführen.
+
+```sh
+python3 -IBS verify.py
+```
+
+Die [68 Prüfsummen](mtp-p0/SHA256SUMS) beziehen sich auf den Inhalt des Pakets. SHA-256 des ZIP-Archivs ist `c83d47513df4da7bf548eb2eeb97c6eeffd67aba557a0c1afddf13db31a30a6b`.
+
 ## Bildatlas
 
 [Galerie mit sieben Tafeln](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Bildatlas, 9 Seiten, PDF, 7,08 MB](X6_QGC_01_Bildatlas.pdf) · [Bildpaket, ZIP, 21,81 MB](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip)

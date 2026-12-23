@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Was lässt sich mit Licht über X6 prüfen? · X6-QGC-01</title>
-<meta name="description" content="X6-QGC-01 untersucht drei optische Schaltungen und eine endliche Randauslese. Mit sieben Bildtafeln, interaktivem Vergleich, Forschungsbericht und reproduzierbarer Softwareprüfung.">
+<meta name="description" content="MTP-P0 untersucht einen Zweiwegeversuch am geplanten X6-Photonikaufbau. Mit Interferenzrechner, Messplan für 15 Einstellungen, Forschungsbericht und reproduzierbarer Softwareprüfung.">
 <link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/">
 <style>
 *{box-sizing:border-box}
@@ -43,7 +43,7 @@ summary{cursor:pointer;font-weight:650;color:#05675e;padding:.7em 0}
 ul{padding-left:1.3em}li+li{margin-top:.48em}
 code{overflow-wrap:anywhere;font-size:.9em}
 .hash{display:block;font-size:.88rem;padding:.6rem;background:#eaf3ef}
-#bildatlas{scroll-margin-top:1.1rem}
+#mtp-p0,#bildatlas{scroll-margin-top:1.1rem}
 .atlas-files{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.15rem 0}
 .atlas-files a{display:flex;flex:1 1 16rem;align-items:center;justify-content:space-between;gap:.6rem;background:#05675e;color:#fff;font-weight:650;text-decoration:none;border-radius:7px;padding:.7rem 1rem}
 .atlas-files a+a{background:#173c51}
@@ -71,15 +71,31 @@ th:nth-child(n+2),td{text-align:right}
 <a class="back" href="../../../../de/index.html#x6-qgc-01">← X6-Forschungsportal</a>
 <small>X6-QGC-01 · PHOTONIK · <time datetime="2026-12-23">23. Dezember 2026</time></small>
 <h1>Was lässt sich mit Licht über X6 prüfen?</h1>
-<p>Drei optische Schaltungen liefern dieselbe Zählkurve. Nur eine führt die gewünschte Operation aus. Eine zusätzliche Messung zeigt, wie man die drei im Modell unterscheiden kann.</p>
+<p>Ein Photon soll zwei Wege durchlaufen. Wie lässt sich prüfen, ob die geplante Optik die gewünschte Operation ausführt? MTP-P0 verbindet den Entwurf der Zwei-Qubit-Quelle mit einem neuen Messplan.</p>
 <nav aria-label="Versuch und Downloads">
+<a href="#mtp-p0">MTP-P0</a>
 <a href="X6_QGC_Pruefung.html">Schaltungen vergleichen</a>
 <a href="#bildatlas">Bildatlas</a>
-<a href="X6_QGC_Pruefung.pdf">Forschungsbericht · PDF</a>
-<a href="X6_QGC_Pruefung.zip" download>Prüfpaket · ZIP</a>
+<a href="#nachrechnen">Grundstudie und Dateien</a>
 </nav>
 </div></header>
 <main>
+<section id="mtp-p0" aria-labelledby="mtp-p0-title">
+<h2 id="mtp-p0-title">MTP-P0 · Ein Eingang, zwei Wege</h2>
+<p>Der erste Test nutzt die vier geplanten Wellenplatten in ihrer bisherigen Reihenfolge. So lassen sich die Zielzustände in der Polarisation nachbilden. Für den räumlichen Versuch soll ein separates Modul hinter der Faser FC_A+ die beiden Wege erzeugen und wieder zusammenführen. Vier Zeitkanäle erfassen die zwei Ausgänge und beide Partnerkanäle.</p>
+<div class="atlas-files">
+<a href="mtp-p0/X6_QGC_01_MTP_P0.html#s5">Interferenzrechner <span>Öffnen →</span></a>
+<a href="mtp-p0/X6_QGC_01_MTP_P0.pdf">Forschungsbericht <span>11 Seiten · PDF</span></a>
+<a href="X6_QGC_01_MTP_P0.zip" download>Reproduktionspaket <span>430 kB · ZIP</span></a>
+</div>
+<p class="rule"><strong>Warum eine dritte Messbasis?</strong><br>Im Rechner bei 90° zwischen «Ausgang dephasiert» und «Ausgang um 90° gedreht» wechseln. In beiden Fällen sind Y und Z null. Erst X trennt die beiden Beispiele mit den Werten 0 und +1.</p>
+<p><strong>Modell und synthetische Klickdaten · Hardware NOT_RUN · P3 HOLD</strong><br>Die 15 Einstellungen wurden rechnerisch geprüft. Die Kalibrierung und der physische Versuch stehen aus. Die CHSH-Prüfung bleibt ein eigener Versuch.</p>
+<p class="small"><a href="mtp-p0/Stellungen.csv">15 Einstellungen (CSV)</a> · <a href="mtp-p0/Messplan.json">Messplanentwurf (JSON)</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/">Prüfcode auf GitHub</a> · <a href="mtp-p0/SHA256SUMS">SHA-256</a></p>
+<details><summary>MTP-P0 offline nachrechnen</summary>
+<p>Das ZIP entpacken und im Ordner <code>X6_QGC_01_MTP_P0</code> den Prüfer mit Python 3.12 ausführen. Er kontrolliert 68 Dateien und wiederholt die Kernrechnungen mit der Standardbibliothek.</p>
+<code class="hash">python3 -IBS verify.py</code>
+<p>SHA-256 des ZIP-Archivs</p><code class="hash">c83d47513df4da7bf548eb2eeb97c6eeffd67aba557a0c1afddf13db31a30a6b</code></details>
+</section>
 <section id="ergebnis">
 <h2>Was die Zählkurve verbirgt</h2>
 <p>Im Referenzversuch verteilt sich ein Photon gleichphasig auf zwei Wege. Auf dem zweiten Weg ändert sich die Phase. Beim Zusammenführen hängt der Anteil am ersten Ausgang vom Kosinus dieser Phase ab. Dreht man die Phase in die Gegenrichtung, bleibt der Kosinus gleich. Auch wenn die Kohärenz erst nach dem Zusammenführen verloren geht, bleiben die beiden Zählanteile unverändert.</p>
@@ -168,7 +184,8 @@ th:nth-child(n+2),td{text-align:right}
 <p class="note"><strong>Modell und Software geprüft · Hardware NOT_RUN · P3 HOLD</strong><br>Die Rechnungen verwenden einen bekannten Referenzfall. Eine physische Messung, eine unabhängige externe Replikation und ein experimenteller Nachweis der Quantengravitation stehen aus.</p>
 </section>
 <section id="nachrechnen">
-<h2>Rechnung und Nachweise</h2>
+<h2>Grundstudie · Rechnung und Nachweise</h2>
+<p><a href="X6_QGC_Pruefung.pdf">Forschungsbericht zur Grundstudie · 7 Seiten (PDF)</a> · <a href="X6_QGC_Pruefung.html">Schaltungen vergleichen</a></p>
 <p>Das <a href="X6_QGC_Pruefung.zip" download>Reproduktionspaket</a> entpacken. Im Ordner <code>X6_QGC_Pruefung</code> prüft Python 3.12 mit der Standardbibliothek die 37 Dateien und wiederholt die Kernrechnung.</p>
 <code class="hash">python3 -IBS verify.py</code>
 <ul>
