@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.17 · How is the weight shared among events 4, 5 and 6?
+
+**23 December 2026.** With terminal connections left open, two stationary solutions share the same causal past and exactly the same total weight at 4, 5 and 6. They assign different weights to event 6. A restricted class allows reconstruction given the clock at 3, the assigned roles and the equations of the model. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_geschwister_4_5_6_v1_0/) · [Compare P and Q (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_geschwister_4_5_6_v1_0/X6_SCALE_I1_17.html) · [Report (DE)](research/rax_cqg/dust_collapse/x6_scale_i1_geschwister_4_5_6_v1_0/X6_SCALE_I1_17.pdf) · [Offline verification package](research/rax_cqg/dust_collapse/x6_scale_i1_geschwister_4_5_6_v1_0/X6_SCALE_I1_17_Pruefpaket.zip) · [Proofs and code](research/rax_cqg/dust_collapse/x6_scale_i1_geschwister_4_5_6_v1_0/pruefung/)
+
 ## X6-SCALE I1.16 · What can the causal past determine at events 6 and 7?
 
 **23 December 2026.** Two stationary solutions have the same past at event 6 but require different weights there when the terminal connections may vary. At event 7, the 18 predecessors and three early inputs determine the clock and required outgoing flow on the chosen time branches if the terminal events contribute nothing to the balances at 2, 3 and 15. The interactive comparison covers ten configurations. **P3 HOLD.**

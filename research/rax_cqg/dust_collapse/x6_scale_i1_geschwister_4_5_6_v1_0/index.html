@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wie verteilt sich das Gewicht auf 4, 5 und 6? · X6-SCALE I1.17</title>
+<meta name="description" content="X6-SCALE I1.17 · Zwei stationäre Lösungen mit gleicher Vergangenheit und gleicher Gewichtssumme. Vergleich der Aufteilung, bedingte Herleitung und vollständige Prüfdaten.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_geschwister_4_5_6_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1,h2,h3{text-wrap:balance;hyphens:auto}
+h1{font:500 clamp(2.1rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font:600 clamp(1.45rem,4vw,1.85rem)/1.22 Georgia,serif;margin:0 0 .55em}
+h3{color:#05675e;font-size:1.08em;line-height:1.35;margin:0 0 .65em}
+p{margin:.6em 0 1em}p,li,th,td{hyphens:auto}
+small{display:block;color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+a{color:#05675e;text-underline-offset:3px}
+header .back{display:inline-block;color:#bfebdf;margin-bottom:1.2rem;font-size:.96rem}
+header p{max-width:66ch}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:not(:first-child){background:transparent;color:white;border:1px solid #9fb8c9}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+:focus-visible{outline:3px solid #d87d28;outline-offset:4px}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}main p:last-child{margin-bottom:.35em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+article{min-width:0;background:white;border-top:4px solid #06746c;border-radius:8px;padding:1.1rem}
+article+article{border-color:#416d95}article+article h3{color:#335c81}
+article p{margin:0}article strong{display:block;font:600 clamp(1.35rem,4vw,1.65rem)/1.25 Georgia,serif;margin-bottom:.33em}
+table{border-collapse:collapse;width:100%;font-size:.96em;text-align:left;margin:.8em 0}
+caption{text-align:left;color:#415c68;font-size:.94em;padding-bottom:.5rem}
+th,td{padding:.62rem .8rem;vertical-align:top;border-bottom:1px solid #c9d8d5}
+thead{background:#102e40;color:white}tbody{background:white}tbody tr:nth-child(even){background:#eaf3ef}
+th,td{text-align:left}
+.note,.rule{padding:12px 16px;background:#fff1eb;border-left:4px solid #a54125;color:#68341e}
+.rule{background:#dcf2ec;border-color:#06746c;color:#103647}
+.small{font-size:.92em;color:#415c68}
+summary{cursor:pointer;font-weight:650;color:#05675e;padding:.7em 0}
+ul{padding-left:1.3em}li+li{margin-top:.48em}
+code{overflow-wrap:anywhere;font-size:.9em}
+.hash{display:block;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+footer{padding-top:0;font-size:.9em;display:flex;flex-wrap:wrap;gap:.75em 1.25em}
+@media(max-width:600px){.cols{grid-template-columns:1fr}nav a{width:100%;text-align:center}footer a{padding:.3rem 0}}
+th:nth-child(n+2),td{text-align:right}
+.eq{display:block;font:500 1.16em/1.5 Georgia,serif;margin:.4em 0}.eq span{display:block}
+td:last-child{white-space:normal;overflow-wrap:anywhere}th,td{font-variant-numeric:tabular-nums}
+@media(max-width:510px){body{font-size:16px}th,td{padding:.58rem .25rem}table{font-size:.9em;table-layout:fixed}th:first-child{width:26%}th:nth-child(2),th:nth-child(3){width:37%}}
+@media(max-width:370px){th,td{padding:.5rem .12rem}table{font-size:.82rem}}
+@media print{body{background:white;font-size:11pt}header{color:#102e40;background:white}header small,header .back,nav a,nav a:not(:first-child){color:#102e40}article,table,.note,.rule{break-inside:avoid}}
+td{white-space:nowrap}
+@media(max-width:410px){table{font-size:clamp(.69rem,3.22vw,.82rem)}}
+</style>
+</head>
+<body>
+<header><div>
+<a class="back" href="../../../../de/index.html#cst-dust-collapse">← X6-Forschungsportal</a>
+<small>X6-SCALE · I1.17 · <time datetime="2026-12-23">23. Dezember 2026</time> · P3 HOLD</small>
+<h1>Wie verteilt sich das Gewicht auf 4, 5 und 6?</h1>
+<p>Die Ereignisse 4, 5 und 6 haben dieselben vier Vorgänger. Auch wenn ihre Gewichtssumme feststeht, kann Ereignis 6 je nach späteren Anschlüssen einen anderen Anteil erhalten.</p>
+<nav aria-label="Vergleich und Nachweise">
+<a href="X6_SCALE_I1_17.html">P und Q vergleichen</a>
+<a href="X6_SCALE_I1_17.pdf">Bericht · 6 Seiten</a>
+<a href="X6_SCALE_I1_17_Pruefpaket.zip" download>Prüfpaket · ZIP</a>
+</nav>
+</div></header>
+<main>
+<section id="ergebnis">
+<h2>Gleiche Vergangenheit, gleiche Summe</h2>
+<p>In <a href="../x6_scale_i1_reaktionen_6_7_v1_0/index.html#ergebnis">I1.16</a> blieb das Gewicht bei 6 trotz identischer Vorgänger offen. Hier prüfen wir, ob es hilft, zusätzlich die Summe M der Gewichte von 4, 5 und 6 zu kennen. Zwei vollständige Lösungen P und Q zeigen die Grenze dieser Zusatzinformation.</p>
+<table>
+<caption>Gewichte im Stamm N26, Modus L, auf neun Nachkommastellen gerundet. Die Summe stimmt vor der Rundung exakt überein.</caption>
+<thead><tr><th scope="col">Ereignis</th><th scope="col">Lösung P</th><th scope="col">Lösung Q</th></tr></thead>
+<tbody>
+<tr><th scope="row">4</th><td>0,034261357</td><td>0,034243619</td></tr>
+<tr><th scope="row">5</th><td>0,034261357</td><td>0,034243619</td></tr>
+<tr><th scope="row">6</th><td>0,031131699</td><td>0,031167176</td></tr>
+<tr><th scope="row">Summe M</th><td>0,099654414</td><td>0,099654414</td></tr>
+</tbody>
+</table>
+<p>Der Anteil von 6 steigt von 31,23966 % auf 31,27526 %. Die Gewichte bei 4 und 5 sinken jeweils um die Hälfte des Zuwachses bei 6. Selbst die Gewichte bei 16 und 19, die Uhr bei 7 und der Mittelwert der beiden Enduhren sind in P und Q gleich.</p>
+<div class="rule"><strong>Den Unterschied selbst prüfen</strong>
+<p>Im <a href="X6_SCALE_I1_17.html">interaktiven Vergleich</a> zeigt ein Wechsel von P auf Q die geänderten Endanschlüsse und die Differenz für jedes Gewicht. Ein zweiter, gesonderter Versuch hält die Anschlüsse von sechs Enden fest. Mit dem Regler lässt sich verfolgen, wie sich die drei Gewichte und die Enduhren gemeinsam verschieben.</p></div>
+</section>
+<section id="herleitung">
+<h2>Was fehlt den drei Geschwistern?</h2>
+<p>Die Uhren der Vorgänger 0, 1, 2 und 3 legen die gemeinsame Uhr der Geschwister fest. In die vier frühen Reaktionen gehen die Gewichte nur als Summe M ein. Vor der Entstehung von 11 lassen sich die drei Geschwister anhand ihrer Vorgeschichte beliebig vertauschen. Erst 11 zeichnet 4 und 5 als seine beiden Eltern aus.</p>
+<p>Wenn 4 und 5 dieselben ausgehenden Kopplungen haben, sind ihre Gewichte gleich. Selbst bei bekannter Einzelrolle von 6 fehlt dann noch der Unterschied Δ = w₄ − w₆.</p>
+<div class="rule eq"><span>w₄ = w₅ = (M + Δ) / 3</span><span>w₆ = (M − 2Δ) / 3</span></div>
+<div class="cols">
+<article><h3>Offene Endanschlüsse</h3>
+<p><strong>Zwei zulässige Werte für Δ</strong>Beide Enden haben die Eltern 23 und 24 und tragen je das Gewicht 2⁻²¹. In P kommen bei A noch 11 und bei B noch 11 und 13 hinzu. In Q kommt bei A nur 12 und bei B nur 14 hinzu. Die 35 stationären Gleichungen gelten in beiden Lösungen.</p></article>
+<article><h3>Eingeschränkte Anschlüsse</h3>
+<p><strong>648 Gewichte rekonstruiert</strong>Mit der vorliegenden Uhr bei 3, den vorgegebenen Rollen, den Zeitästen und den Gleichungen des Modellstamms lassen sich alle drei Gewichte an 216 Referenzpunkten berechnen. Wie die Präparation selbst diese Uhr und die Rollen erzeugt, bleibt offen.</p></article>
+</div>
+<p>Eine Gleichteilung bei sonst festen Feldern verletzt an allen 216 Prüfpunkten die Reaktionen bei 4, 5 und 6. Zwischen den Prüfpunkten gibt es eine Ausnahme. Nur im Bereich L/N26 existiert für jedes feste Parameterpaar a und W genau ein Wert von D mit drei gleichen Gewichten.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Die Rechnung schliesst eine eindeutige Vorhersage für alle offen zugelassenen Fortsetzungen aus. Eine zusätzliche Wachstumsregel könnte die Fortsetzungen einschränken. Der Vergleich belegt keine physikalische Rückwirkung aus der Zukunft. Eine unabhängige Replikation steht aus.</p>
+</section>
+<section id="nachrechnen">
+<h2>Die Rechnung offline wiederholen</h2>
+<p>Das <a href="X6_SCALE_I1_17_Pruefpaket.zip" download>vollständige Prüfarchiv</a> entpacken und im Ordner <code>X6_SCALE_I1_17</code> mit Python 3.12 ausführen.</p>
+<p><code class="hash">python3 -IBS verify.py</code></p>
+<p>Die Python-Standardbibliothek genügt. Der Prüfer kontrolliert 408 SHA-256-Werte und wiederholt die sechs Untersuchungen sowie I1.16 mit seinen Vorstufen. Optional prüft <code>python3 -IBS ansicht.py --node</code> mit Node.js beide Lösungen und 2 501 Reglerstellungen.</p>
+<h3>Nachweise auf GitHub</h3>
+<ul>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_geschwister_4_5_6_v1_0/pruefung/Paar.md">Die Lösungen P und Q und der Nachweis der gleichen Summe</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_geschwister_4_5_6_v1_0/pruefung/Symmetrie.md">Rollen, Gleichteilung und ihre Ausnahme</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_geschwister_4_5_6_v1_0/pruefung/Lokal.md">Bedingte Herleitung mit der Uhr bei 3</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_geschwister_4_5_6_v1_0/pruefung/Sechsenden.md">Stetige Verschiebung mit sechs festen Endanschlüssen</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_geschwister_4_5_6_v1_0/pruefung/Asymmetrie.md">Wann sich die Gewichte bei 4 und 5 unterscheiden können</a></li>
+</ul>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_geschwister_4_5_6_v1_0/">Studie auf GitHub</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_geschwister_4_5_6_v1_0/pruefung/">Quelltexte und Nachweise</a> · <a href="pruefung/Lauf.txt">Prüfprotokoll</a> · <a href="pruefung/SHA256SUMS">SHA-256 der Prüfdateien</a> · <a href="SHA256SUMS">SHA-256 der Studie</a></p>
+<details>
+<summary>SHA-256 der drei Downloads</summary>
+<p>Interaktiver Vergleich<code class="hash">5717fa456016bfc143bfb69f1e703363b82bfd41da7015ac282767ef3da14471</code></p>
+<p>Forschungsbericht<code class="hash">b00b6f1efa9e3694f2e9c2fed44e16f7938f5b132f1c93193983871fd0de88ad</code></p>
+<p>Prüfpaket<code class="hash">43d1a2bfd85ab1b80a910521b56654269ca55823d801808d7aa0f49da9355641</code></p>
+</details>
+</section>
+</main>
+<footer><a href="../../../../de/index.html#cst-dust-collapse">Zum Forschungsportal</a><a lang="en" href="../../../../index.html#cst-dust-collapse">English research portal</a></footer>
+</body>
+</html>
