@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Was lässt sich mit Licht über X6 prüfen? · X6-QGC-01</title>
+<meta name="description" content="X6-QGC-01 untersucht drei optische Schaltungen und eine endliche Randauslese. Mit interaktivem Vergleich, Forschungsbericht und reproduzierbarer Softwareprüfung.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1,h2,h3{text-wrap:balance;hyphens:auto}
+h1{font:500 clamp(2.1rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font:600 clamp(1.45rem,4vw,1.85rem)/1.22 Georgia,serif;margin:0 0 .55em}
+h3{color:#05675e;font-size:1.08em;line-height:1.35;margin:0 0 .65em}
+p{margin:.6em 0 1em}p,li,th,td{hyphens:auto}
+small{display:block;color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+a{color:#05675e;text-underline-offset:3px}
+header .back{display:inline-block;color:#bfebdf;margin-bottom:1.2rem;font-size:.96rem}
+header p{max-width:66ch}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:not(:first-child){background:transparent;color:white;border:1px solid #9fb8c9}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+:focus-visible{outline:3px solid #d87d28;outline-offset:4px}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}main p:last-child{margin-bottom:.35em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+article{min-width:0;background:white;border-top:4px solid #06746c;border-radius:8px;padding:1.1rem}
+article+article{border-color:#416d95}article+article h3{color:#335c81}
+article p{margin:0}article strong{display:block;font:600 clamp(1.35rem,4vw,1.65rem)/1.25 Georgia,serif;margin-bottom:.33em}
+table{border-collapse:collapse;width:100%;font-size:.96em;text-align:left;margin:.8em 0}
+caption{text-align:left;color:#415c68;font-size:.94em;padding-bottom:.5rem}
+th,td{padding:.62rem .8rem;vertical-align:top;border-bottom:1px solid #c9d8d5}
+thead{background:#102e40;color:white}tbody{background:white}tbody tr:nth-child(even){background:#eaf3ef}
+th,td{text-align:left}
+.note,.rule{padding:12px 16px;background:#fff1eb;border-left:4px solid #a54125;color:#68341e}
+.rule{background:#dcf2ec;border-color:#06746c;color:#103647}
+.small{font-size:.92em;color:#415c68}
+summary{cursor:pointer;font-weight:650;color:#05675e;padding:.7em 0}
+ul{padding-left:1.3em}li+li{margin-top:.48em}
+code{overflow-wrap:anywhere;font-size:.9em}
+.hash{display:block;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+footer{padding-top:0;font-size:.9em;display:flex;flex-wrap:wrap;gap:.75em 1.25em}
+@media(max-width:600px){.cols{grid-template-columns:1fr}nav a{width:100%;text-align:center}footer a{padding:.3rem 0}}
+th:nth-child(n+2),td{text-align:right}
+
+@media(max-width:560px){body{font-size:16px}th,td{padding:.52rem .28rem}table{font-size:.88em;table-layout:fixed}th:first-child{width:48%}}
+@media print{body{background:white;font-size:11pt}header{background:white;color:#102e40}header small,header .back,nav a,nav a:not(:first-child){color:#102e40}article,table,.note,.rule{break-inside:avoid}}
+</style></head>
+<body>
+<header><div>
+<a class="back" href="../../../../de/index.html#x6-qgc-01">← X6-Forschungsportal</a>
+<small>X6-QGC-01 · PHOTONIK · <time datetime="2026-12-23">23. Dezember 2026</time></small>
+<h1>Was lässt sich mit Licht über X6 prüfen?</h1>
+<p>Drei optische Schaltungen liefern dieselbe Zählkurve. Nur eine führt die gewünschte Operation aus. Eine zusätzliche Messung zeigt, wie man die drei im Modell unterscheiden kann.</p>
+<nav aria-label="Versuch und Downloads">
+<a href="X6_QGC_Pruefung.html">Schaltungen vergleichen</a>
+<a href="X6_QGC_Pruefung.pdf">Forschungsbericht · PDF</a>
+<a href="X6_QGC_Pruefung.zip" download>Prüfpaket · ZIP</a>
+</nav>
+</div></header>
+<main>
+<section id="ergebnis">
+<h2>Was die Zählkurve verbirgt</h2>
+<p>Im Referenzversuch verteilt sich ein Photon gleichphasig auf zwei Wege. Auf dem zweiten Weg ändert sich die Phase. Beim Zusammenführen hängt der Anteil am ersten Ausgang vom Kosinus dieser Phase ab. Dreht man die Phase in die Gegenrichtung, bleibt der Kosinus gleich. Auch wenn die Kohärenz erst nach dem Zusammenführen verloren geht, bleiben die beiden Zählanteile unverändert.</p>
+<table>
+<caption>Idealer Eingang im Pluszustand bei 90° Phasenverschiebung. Die Spalte Y zeigt den Erwartungswert einer zusätzlichen Messung in einer anderen Basis.</caption>
+<thead><tr><th scope="col">Schaltung</th><th scope="col">Ausgang 0</th><th scope="col">Y</th></tr></thead>
+<tbody>
+<tr><th scope="row">Solloperation</th><td>50 %</td><td>−1</td></tr>
+<tr><th scope="row">Phase umgekehrt</th><td>50 %</td><td>+1</td></tr>
+<tr><th scope="row">Nachträglich dephasiert</th><td>50 %</td><td>0</td></tr>
+</tbody></table>
+<p class="rule"><strong>Selbst ausprobieren</strong><br>Im <a href="X6_QGC_Pruefung.html#p0">interaktiven Vergleich</a> zwischen 0° und 90° wechseln. Dann die kohärente Präparation ausschalten. Bei der Mischung verschwindet auch der Unterschied in Y.</p>
+<p>Die Zusatzmessung trennt diese drei Fälle. Für einen Nachweis einzelner Photonen braucht es weitere Kontrollen. Die CHSH-Prüfung der geplanten <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/experiments/photonic-two-qubit/">Zwei-Qubit-Quelle</a> bleibt ein eigener Versuch.</p>
+</section>
+<section id="abbildung">
+<h2>Wie aus 921 Datensätzen drei Wege werden</h2>
+<p>Die <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/boundary_readout_v0_1/">archivierte Randauslese</a> legt ein endliches Modell mit eigenen Phasen und Gewichten fest. Am gewählten Schnitt sind null, ein oder zwei neue Ereignisse entstanden. Für die untersuchten Messgrössen lässt sich jede dieser drei Klassen auf einen optischen Eingangsweg abbilden.</p>
+<div class="cols">
+<article><h3>Optische Umsetzung</h3><p><strong>60 Schaltungen</strong>Für zwölf Modellfälle wurden je fünf Varianten der Auslese berechnet. Ein zweiter Rechenweg überprüfte 1’728 Wahrscheinlichkeiten. Die maximale Abweichung von 9,44 × 10<sup>−16</sup> beschreibt die Rechengenauigkeit.</p></article>
+<article><h3>Empfindliche Gegenprobe</h3><p><strong>42,71 % oder 27,68 %</strong>Ein Phasenfehler durch komplexe Konjugation bleibt bei allen reellen Eingängen unsichtbar. Ein <a href="X6_QGC_Pruefung.html#drei">komplexer Prüfzustand</a> macht den Unterschied in einem Modellfall sichtbar.</p></article>
+</div>
+<h3>Wann genügen sechs Ausgänge?</h3>
+<p>A bezeichnet den Erfolg einer gemeinsamen kohärenten Projektion über alle Endzahlen. B addiert die Erfolgschancen der fünf getrennten Projektionen je Endzahl. Im <a href="X6_QGC_Pruefung.html#budget">Vergleich der Ausgänge</a> lässt sich die Messfrage variieren.</p>
+<table>
+<caption>Mindestens benötigte Signalmoden für eine feste verlustfreie Einphotonenschaltung je Einstellung und beliebige Eingänge auf drei Wegen.</caption>
+<thead><tr><th scope="col">Messfrage</th><th scope="col">2 Nullphasenfälle</th><th scope="col">10 weitere Fälle</th></tr></thead>
+<tbody>
+<tr><th scope="row">Nur A</th><td>3</td><td>4</td></tr>
+<tr><th scope="row">Nur B</th><td>5</td><td>6</td></tr>
+<tr><th scope="row">A und B direkt</th><td>5</td><td>7</td></tr>
+<tr><th scope="row">A und B mit fester Zufallsregel</th><td>3</td><td>4</td></tr>
+<tr><th scope="row">B mit einzelnen Endzahlen</th><td>7</td><td>8</td></tr>
+</tbody></table>
+<p>Bei einer Zufallsregel wird vor dem Lauf festgelegt, wie die Klicks der einzelnen Ausgänge statistisch zugeordnet werden. Ein separat erfasstes Partnersignal braucht einen zusätzlichen Zeitkanal. A und die vollständige Endzahlauslese von B erfordern getrennte Einstellungen.</p>
+</section>
+<section id="grenzen">
+<h2>Wo die physikalische Deutung offenbleibt</h2>
+<p>Die Nachzählung der <a href="../x6_scale_i1_wachstum_2_delta_v1_0/index.html">Geburtsfolgen aus I1.18</a> bestätigt 11’713’528’128 und 55’299’285’696 Folgen pro fester Rollenzuteilung. Die Zahlen legen keine relativen Quantenphasen fest. Fügt man der Wirkung jeder Ordnung eine eigene feldunabhängige Konstante hinzu, bleiben die stationären Gleichungen gleich. Eine kohärente Überlagerung könnte sich trotzdem ändern.</p>
+<p class="note"><strong>Modell und Software geprüft · Hardware NOT_RUN · P3 HOLD</strong><br>Die Rechnungen verwenden einen bekannten Referenzfall. Eine physische Messung, eine unabhängige externe Replikation und ein experimenteller Nachweis der Quantengravitation stehen aus.</p>
+</section>
+<section id="nachrechnen">
+<h2>Rechnung und Nachweise</h2>
+<p>Das <a href="X6_QGC_Pruefung.zip" download>Reproduktionspaket</a> entpacken. Im Ordner <code>X6_QGC_Pruefung</code> prüft Python 3.12 mit der Standardbibliothek die 37 Dateien und wiederholt die Kernrechnung.</p>
+<code class="hash">python3 -IBS verify.py</code>
+<ul>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/">Veröffentlichung auf GitHub</a> und <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/pruefung/">vollständige Quelltexte</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/pruefung/vertrag/ICD-001.md">Schnittstellen und Messvertrag</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/pruefung/technik/Technik.md">Technischer Befund</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/pruefung/optik/Optik.md">Optische Gegenproben</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/pruefung/modell/Abbildung.md">Beweis der Modenzahlen</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/pruefung/ordnung/Ordnung.md">Nachzählung</a></li>
+<li><a href="pruefung/Lauf.txt">Prüfprotokoll</a> · <a href="pruefung/review/Numerik.txt">Numerischer Vergleich</a> · <a href="pruefung/SHA256SUMS">Prüfsummen im Paket</a> · <a href="SHA256SUMS">Prüfsummen der Veröffentlichung</a></li>
+</ul>
+<details><summary>SHA-256 der drei Downloads</summary>
+<p>Interaktiver Vergleich<code class="hash">6b49ddc58578a069d615787d358627c62fa2ac4107a19a18dbe173f7c18703be</code></p>
+<p>Forschungsbericht<code class="hash">469bfac7d3c287cfc48b40bb631f2eba8930c2e59c98d69aed5fdf0c04e798cd</code></p>
+<p>Prüfpaket<code class="hash">206b9cb2db68078eab952ff04e66562c0ee9c181a8b0951b1fd0dc8a1b6655b7</code></p>
+</details>
+</section>
+</main>
+<footer><a href="../../../../de/index.html#x6-qgc-01">Zum Forschungsportal</a><a lang="en" href="../../../../index.html#x6-qgc-01">English research portal</a></footer>
+</body></html>

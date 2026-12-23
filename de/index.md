@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**23. Dezember 2026** · [X6-SCALE I1.18 · Wie erhält Ereignis 6 seine Rolle?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/)
+**23. Dezember 2026** · [X6-QGC-01 · Was lässt sich mit Licht über X6 prüfen?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/)
 
 [Photonik-Laborbuch öffnen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -57,6 +57,17 @@ Vier Einstellungen mit je 4.000 Zeitfenstern. In 8.972 der insgesamt 16.000 Fens
 Im Laborbuch „03 · Daten-Replay“ wählen und „Synthetisches Beispiel laden“ antippen.
 
 [Versuchsplanung und Prinzipschema ansehen →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/experiments/photonic-two-qubit/README.md)
+
+### X6-QGC-01 · PHOTONIK · Drei Schaltungen, dieselbe Zählkurve
+
+Beim Verändern der Phase bleiben zwei Fehler unsichtbar. Probieren Sie eine zweite Messbasis aus und prüfen Sie, wie viele Ausgänge ein endliches X6-Modell braucht.
+
+**Modell und Software geprüft · Hardware NOT_RUN · P3 HOLD**
+
+- [Studie und Downloads →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html)
+- [Schaltungen vergleichen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_Pruefung.html)
+- [Forschungsbericht (PDF) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_Pruefung.pdf)
+- [Reproduktionspaket (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_Pruefung.zip)
 
 ## RAX-CQG · CAUSAL-SET BENCHMARK 0.2.0 · 16.10.2026
 

@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QGC-01 · What can a photonic experiment test?
+
+**23 December 2026.** Three optical processes pass the same five path-count tests. One additional measurement distinguishes them. For a separate, finite CST-DUST readout, two calculations agree on 1,728 test probabilities across 60 ideal optical networks. **Model and software study · Hardware NOT_RUN · P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/) · [Interactive comparison (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_Pruefung.html) · [Research report (DE)](research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_Pruefung.pdf) · [Reproduction package](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_Pruefung.zip) · [Proofs and code](research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/pruefung/)
+
 ## X6-SCALE I1.18 · How does event 6 acquire its role?
 
 **23 December 2026.** A new rule prepared at event 2 assigns one distinct role and two matching roles before birth. The original model predicts the weight difference Δ when its full equations are given. Using half the difference between the two early signals misses at least one branch in each of 108 pairs. **P3 HOLD.**

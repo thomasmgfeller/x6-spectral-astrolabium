@@ -1,0 +1,243 @@
+X6-QGC | lokale Softwareprüfungen | dcb68de7474f44ef7260e22cba521fe3479a3314
+Python 3.12.16 NumPy 2.3.5 SciPy 1.17.0
+v24.24.0
+
+===== detection-qualification-v0.1 =====
+test_afterpulse_observed_window (test_analysis.Arithmetic.test_afterpulse_observed_window) ... ok
+test_conditional_deconvolution (test_analysis.Arithmetic.test_conditional_deconvolution) ... ok
+test_deconvolution_requires_independence (test_analysis.Arithmetic.test_deconvolution_requires_independence) ... ok
+test_frozen_linearity (test_analysis.Arithmetic.test_frozen_linearity) ... ok
+test_negative_afterpulse_estimate_preserved (test_analysis.Arithmetic.test_negative_afterpulse_estimate_preserved) ... ok
+test_no_negative_signal_clipping (test_analysis.Arithmetic.test_no_negative_signal_clipping) ... ok
+test_nonfinite_rejected (test_analysis.Arithmetic.test_nonfinite_rejected) ... ok
+test_nonpositive_deconvolution_unresolved (test_analysis.Arithmetic.test_nonpositive_deconvolution_unresolved) ... ok
+test_photon_flux (test_analysis.Arithmetic.test_photon_flux) ... ok
+test_poisson_invalid (test_analysis.Arithmetic.test_poisson_invalid) ... ok
+test_poisson_reference_values (test_analysis.Arithmetic.test_poisson_reference_values) ... ok
+test_poisson_zero (test_analysis.Arithmetic.test_poisson_zero) ... ok
+test_pulsed_efficiency (test_analysis.Arithmetic.test_pulsed_efficiency) ... ok
+test_recovery_is_probability_ratio (test_analysis.Arithmetic.test_recovery_is_probability_ratio) ... ok
+test_saturation_and_inconsistent_eta (test_analysis.Arithmetic.test_saturation_and_inconsistent_eta) ... ok
+test_zero_failure_bound (test_analysis.Arithmetic.test_zero_failure_bound) ... ok
+test_delay_applied_to_b (test_analysis.Coincidences.test_delay_applied_to_b) ... ok
+test_inclusive_window_and_outside (test_analysis.Coincidences.test_inclusive_window_and_outside) ... ok
+test_many_to_one_is_not_two_pairs (test_analysis.Coincidences.test_many_to_one_is_not_two_pairs) ... ok
+test_odd_width (test_analysis.Coincidences.test_odd_width) ... ok
+test_offsets_once (test_analysis.Coincidences.test_offsets_once) ... ok
+test_random_against_naive_graph (test_analysis.Coincidences.test_random_against_naive_graph) ... ok
+test_same_arm_never_pairs (test_analysis.Coincidences.test_same_arm_never_pairs) ... ok
+test_transitive_component (test_analysis.Coincidences.test_transitive_component) ... ok
+test_absent_evidence_hold (test_analysis.Screen.test_absent_evidence_hold) ... ok
+test_count_cancellation_cannot_pass (test_analysis.Screen.test_count_cancellation_cannot_pass) ... ok
+test_duplicate_evidence_rejected (test_analysis.Screen.test_duplicate_evidence_rejected) ... ok
+test_even_complete_screen_requires_review (test_analysis.Screen.test_even_complete_screen_requires_review) ... ok
+test_manual_rejection_fails (test_analysis.Screen.test_manual_rejection_fails) ... ok
+test_missing_measurement_hold (test_analysis.Screen.test_missing_measurement_hold) ... ok
+test_nan_rejected (test_analysis.Screen.test_nan_rejected) ... ok
+test_noninteger_counter_rejected (test_analysis.Screen.test_noninteger_counter_rejected) ... ok
+test_path_traversal_rejected (test_analysis.Screen.test_path_traversal_rejected) ... ok
+test_silent_filter_fails (test_analysis.Screen.test_silent_filter_fails) ... ok
+test_synthetic_never_qualified (test_analysis.Screen.test_synthetic_never_qualified) ... ok
+test_tampered_evidence_fails (test_analysis.Screen.test_tampered_evidence_fails) ... ok
+test_template_stays_hold (test_analysis.Screen.test_template_stays_hold) ... ok
+test_upper_uncertainty_crossing_fails (test_analysis.Screen.test_upper_uncertainty_crossing_fails) ... ok
+test_wrong_channelmap_fails (test_analysis.Screen.test_wrong_channelmap_fails) ... ok
+test_wrong_identity_vector_rejected (test_analysis.Screen.test_wrong_identity_vector_rejected) ... ok
+test_zero_timestamp_step_fails (test_analysis.Screen.test_zero_timestamp_step_fails) ... ok
+test_duplicate_pulse_id_rejected (test_analysis.Timing.test_duplicate_pulse_id_rejected) ... ok
+test_missing_is_not_zero (test_analysis.Timing.test_missing_is_not_zero) ... ok
+test_offset_is_frozen_not_fitted (test_analysis.Timing.test_offset_is_frozen_not_fitted) ... ok
+test_tails_not_window_cropped (test_analysis.Timing.test_tails_not_window_cropped) ... ok
+test_timestamp_overflow_rejected (test_analysis.Timing.test_timestamp_overflow_rejected) ... ok
+test_uint64_difference_before_float (test_analysis.Timing.test_uint64_difference_before_float) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 0.028s
+
+OK
+Exit status 0
+
+===== gaussian-layout-v0.1 =====
+✔ closed reference: both axes and directions focus at crystal centre (1.562262ms)
+✔ independent matrix propagation, curved and elliptical inputs (1.482393ms)
+✔ M2=1 matches ideal Gaussian waist and plane interface continuity (0.320817ms)
+✔ null, nonfinite and unphysical values rejected (0.483368ms)
+✔ direction convention and HWP thickness asymmetry (0.303601ms)
+✔ sensitivity snapshots and complete 32 corners (2.503351ms)
+✔ 4f matrix imaging and size-only mode overlap (0.313556ms)
+✔ drawing path lengths reconcile with propagation (0.563307ms)
+✔ surface normals implement stated mirror and PBS reflection paths (0.353906ms)
+✔ reserved component envelopes do not overlap except integrated fiber modules (0.656075ms)
+✔ SVG exact physical page, viewbox and deterministic regeneration (2.131227ms)
+✔ measurement template has no fabricated values (0.115642ms)
+✔ standalone HTML executes, updates, blocks missing data, resets (60.313433ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 205.889533
+PASS: six sheets, 88 formulas, cached reference values, blank measurements, scale, hashes and archive.
+Exit status 0
+
+===== laborbetrieb-v0.1 =====
+test_calibration_and_range (test_labor.Case.test_calibration_and_range) ... ok
+test_corrupt_crc_preserves_raw (test_labor.Case.test_corrupt_crc_preserves_raw) ... ok
+test_disk_reserve_and_config_guard (test_labor.Case.test_disk_reserve_and_config_guard) ... ok
+test_ell14_protocol_pty (test_labor.Case.test_ell14_protocol_pty) ... ok
+test_fixture_replay_and_seal (test_labor.Case.test_fixture_replay_and_seal) ... ok
+test_flags_latched (test_labor.Case.test_flags_latched) ... ok
+test_http_full_flow (test_labor.Case.test_http_full_flow) ... ok
+test_independent_archive_verifier (test_labor.Case.test_independent_archive_verifier) ... ok
+test_real_serial_path_via_pty (test_labor.Case.test_real_serial_path_via_pty) ... ok
+test_recovery_lock_and_hash (test_labor.Case.test_recovery_lock_and_hash) ... ok
+test_retries_concurrent_starts_and_stale_run (test_labor.Case.test_retries_concurrent_starts_and_stale_run) ... ok
+test_schedule_contract (test_labor.Case.test_schedule_contract) ... ok
+test_sdk_overflow_and_cleanup (test_labor.Case.test_sdk_overflow_and_cleanup) ... ok
+test_sdk_segment_contract (test_labor.Case.test_sdk_segment_contract) ... ok
+test_sequence_gap (test_labor.Case.test_sequence_gap) ... ok
+test_shutter_deactivate_requires_confirmed_output (test_labor.Case.test_shutter_deactivate_requires_confirmed_output) ... ok
+test_shutter_output_readback (test_labor.Case.test_shutter_output_readback) ... ok
+test_stop_aborts_partial_capture (test_labor.Case.test_stop_aborts_partial_capture) ... ok
+test_truncated_timeout (test_labor.Case.test_truncated_timeout) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.899s
+
+OK
+Exit status 0
+
+===== optikplan-v0.1 =====
+test_angle_sign_convention (test_chsh_check.Tests.test_angle_sign_convention) ... ok
+test_cp_endpoints (test_chsh_check.Tests.test_cp_endpoints) ... ok
+test_cp_monotonicity (test_chsh_check.Tests.test_cp_monotonicity) ... ok
+test_csv_duplicate_and_float_rejected (test_chsh_check.Tests.test_csv_duplicate_and_float_rejected) ... ok
+test_exact_coverage_finite_grid (test_chsh_check.Tests.test_exact_coverage_finite_grid) ... ok
+test_fixed_sign_reversed_state (test_chsh_check.Tests.test_fixed_sign_reversed_state) ... ok
+test_local_bound_not_accepted (test_chsh_check.Tests.test_local_bound_not_accepted) ... ok
+test_malformed_counts_rejected (test_chsh_check.Tests.test_malformed_counts_rejected) ... ok
+test_random_parity_not_accepted (test_chsh_check.Tests.test_random_parity_not_accepted) ... ok
+test_singlet_synthetic (test_chsh_check.Tests.test_singlet_synthetic) ... ok
+test_zero_and_small_n (test_chsh_check.Tests.test_zero_and_small_n) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.309s
+
+OK
+Exit status 0
+{
+  "protocol_id": "OPTIK-CHSH-0.1",
+  "data_kind": "synthetic",
+  "scope": "COUNT_ONLY_CONDITIONAL_STATISTICS",
+  "alpha": 0.01,
+  "alpha_each": 0.0025,
+  "n_min_each": 2000,
+  "rows": [
+    {
+      "setting": "00",
+      "counts_pp_pm_mp_mm": [
+        732,
+        4268,
+        4268,
+        732
+      ],
+      "n": 10000,
+      "favourable_k": 8536,
+      "E": -0.7072,
+      "q_hat": 0.8536,
+      "one_sided_CP_lower": 0.8434292163236086
+    },
+    {
+      "setting": "01",
+      "counts_pp_pm_mp_mm": [
+        732,
+        4268,
+        4268,
+        732
+      ],
+      "n": 10000,
+      "favourable_k": 8536,
+      "E": -0.7072,
+      "q_hat": 0.8536,
+      "one_sided_CP_lower": 0.8434292163236086
+    },
+    {
+      "setting": "10",
+      "counts_pp_pm_mp_mm": [
+        732,
+        4268,
+        4268,
+        732
+      ],
+      "n": 10000,
+      "favourable_k": 8536,
+      "E": -0.7072,
+      "q_hat": 0.8536,
+      "one_sided_CP_lower": 0.8434292163236086
+    },
+    {
+      "setting": "11",
+      "counts_pp_pm_mp_mm": [
+        4268,
+        732,
+        732,
+        4268
+      ],
+      "n": 10000,
+      "favourable_k": 8536,
+      "E": 0.7072,
+      "q_hat": 0.8536,
+      "one_sided_CP_lower": 0.8434292163236086
+    }
+  ],
+  "T_signed": 2.8288,
+  "abs_T_descriptive": 2.8288,
+  "T_lower_99_percent": 2.7474337305888685,
+  "statistical_criterion_met": true,
+  "statistical_status": "STATISTICAL_CRITERION_MET",
+  "hardware_validation": "NOT_ASSESSED",
+  "raw_data_integrity": "NOT_ASSESSED",
+  "model_assumptions": "NOT_ASSESSED",
+  "overall_CHSH_acceptance": "NOT_ASSESSED",
+  "warning": "No hardware or entanglement certification. Synthetic data are not experimental evidence."
+}
+
+===== optikplan-v0.2 =====
+test_calibration_replay_and_large_ticks (test_model.DesignChecks.test_calibration_replay_and_large_ticks) ... ok
+test_four_channels_with_synthetic_timestamps (test_model.DesignChecks.test_four_channels_with_synthetic_timestamps) ... ok
+test_interference_controls (test_model.DesignChecks.test_interference_controls) ... ok
+test_material_and_reference_range (test_model.DesignChecks.test_material_and_reference_range) ... ok
+test_overlap_of_two_gaussian_fields (test_model.DesignChecks.test_overlap_of_two_gaussian_fields) ... ok
+test_published_numbers_and_real_status (test_model.DesignChecks.test_published_numbers_and_real_status) ... ok
+test_spectral_phase_and_incomplete_grid (test_model.DesignChecks.test_spectral_phase_and_incomplete_grid) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.218s
+
+OK
+Exit status 0
+
+===== polarisation-filter-spektral-v0.1 =====
+test_equal_marginals_disjoint_joint_support (test_analysis.PhysicalChecks.test_equal_marginals_disjoint_joint_support) ... ok
+test_full_wave_pump_is_wrong_configuration (test_analysis.PhysicalChecks.test_full_wave_pump_is_wrong_configuration) ... ok
+test_full_width_and_four_pairs (test_analysis.PhysicalChecks.test_full_width_and_four_pairs) ... ok
+test_half_half_and_reverse_basis (test_analysis.PhysicalChecks.test_half_half_and_reverse_basis) ... ok
+test_identical_intensity_opposite_phase (test_analysis.PhysicalChecks.test_identical_intensity_opposite_phase) ... ok
+test_invalid_grid_negative_nan_plane (test_analysis.PhysicalChecks.test_invalid_grid_negative_nan_plane) ... ok
+test_leakage_independent_formula (test_analysis.PhysicalChecks.test_leakage_independent_formula) ... ok
+test_missing_tail_cannot_be_silently_normalized_away (test_analysis.PhysicalChecks.test_missing_tail_cannot_be_silently_normalized_away) ... ok
+test_nonuniform_grid_and_imbalance (test_analysis.PhysicalChecks.test_nonuniform_grid_and_imbalance) ... ok
+test_od_units_and_scaling (test_analysis.PhysicalChecks.test_od_units_and_scaling) ... ok
+test_phase_conjugation (test_analysis.PhysicalChecks.test_phase_conjugation) ... ok
+test_phase_missing_cannot_report_gamma (test_analysis.PhysicalChecks.test_phase_missing_cannot_report_gamma) ... ok
+test_reciprocal_pbs_ports (test_analysis.PhysicalChecks.test_reciprocal_pbs_ports) ... ok
+test_shared_filter_reduces_rate_not_overlap (test_analysis.PhysicalChecks.test_shared_filter_reduces_rate_not_overlap) ... ok
+test_unitary_nonideal_retarder (test_analysis.PhysicalChecks.test_unitary_nonideal_retarder) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.001s
+
+OK
+Exit status 0
