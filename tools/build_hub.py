@@ -167,9 +167,9 @@ def home(path, data, content, lang):
                    (qgc_base + 'X6_QGC_01_Visualisierungen.zip', atlas['zip'])]
     qgc_time = '<time datetime="' + QGC_01_DATE + '">' + E(qgc['date']) + '</time>'
     qgc_links = [(qgc_base + 'index.html', qgc['study']),
-                 (qgc_base + 'X6_QGC_Pruefung.html', qgc['view']),
-                 (qgc_base + 'X6_QGC_Pruefung.pdf', qgc['pdf']),
-                 (qgc_base + 'X6_QGC_Pruefung.zip', qgc['zip'])]
+                 (qgc_base + 'mtp-p0/X6_QGC_01_MTP_P0.html#s5', qgc['view']),
+                 (qgc_base + 'mtp-p0/X6_QGC_01_MTP_P0.pdf', qgc['pdf']),
+                 (qgc_base + 'X6_QGC_01_MTP_P0.zip', qgc['zip'])]
     inventory = dust.get('inventory')
     i1_growth_delta = dust['i1GrowthDelta']
     i1_growth_delta_base = dust_path + 'x6_scale_i1_wachstum_2_delta_v1_0/'

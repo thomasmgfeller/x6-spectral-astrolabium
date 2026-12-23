@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**23. Dezember 2026** · [X6-QGC-01 · Was lässt sich mit Licht über X6 prüfen?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/)
+**23. Dezember 2026** · [X6-QGC-01 · MTP-P0 mit dem geplanten Photonikaufbau](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/)
 
 **X6-QGC-01 · Bildatlas** · [Alle 7 Tafeln ansehen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Bildatlas · PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Bildatlas.pdf) · [Bildpaket und Prüfcode · ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip)
 
@@ -60,16 +60,16 @@ Im Laborbuch „03 · Daten-Replay“ wählen und „Synthetisches Beispiel lade
 
 [Versuchsplanung und Prinzipschema ansehen →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/experiments/photonic-two-qubit/README.md)
 
-### X6-QGC-01 · PHOTONIK · Drei Schaltungen, dieselbe Zählkurve
+### X6-QGC-01 · MTP-P0 · Ein Photon, zwei Wege
 
-Beim Verändern der Phase bleiben zwei Fehler unsichtbar. Probieren Sie eine zweite Messbasis aus und prüfen Sie, wie viele Ausgänge ein endliches X6-Modell braucht.
+Ein Zusatzmodul soll das Licht einer Faser auf zwei Wege verteilen. Der Rechner zeigt, wie eine dritte Messbasis Phasenfehler von verlorener Kohärenz unterscheiden kann.
 
-**Modell und Software geprüft · Hardware NOT_RUN · P3 HOLD**
+**15 Einstellungen im Modell · Hardware NOT_RUN · P3 HOLD**
 
-- [Studie und Downloads →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html)
-- [Schaltungen vergleichen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_Pruefung.html)
-- [Forschungsbericht (PDF) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_Pruefung.pdf)
-- [Reproduktionspaket (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_Pruefung.zip)
+- [Versuchsplan ansehen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html)
+- [Interferenz ausprobieren →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/X6_QGC_01_MTP_P0.html#s5)
+- [MTP-P0 · Bericht (PDF) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/X6_QGC_01_MTP_P0.pdf)
+- [MTP-P0 · Prüfpaket (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_MTP_P0.zip)
 
 ## RAX-CQG · CAUSAL-SET BENCHMARK 0.2.0 · 16.10.2026
 

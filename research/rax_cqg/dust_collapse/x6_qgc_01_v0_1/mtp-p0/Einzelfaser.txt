@@ -1,0 +1,11 @@
+SYNTHETIC_ONLY | FC_A+ | B+ empty | B- | N=1000/setting | WZ WY WX
+PASS | ideal 45000 tags | 1 1 0
+PASS | phase_reversed 45000 tags | 1 -1 0
+PASS | output_dephased 45000 tags | 1 0 0
+PASS | output_quarter_phase 45000 tags | 1 0 1
+PASS | eta_20_80 37500 tags | 1/2 1/2 0
+PASS | zero_overlap 45000 tags | 0 0 0
+iid | n=10000 | three contrasts 99% half-width 0.0252922 | 60 cell shares 99% half-width 0.0216710
+iid | n=100000 | three contrasts 99% half-width 0.0079981 | 60 cell shares 99% half-width 0.0068530
+iid | for half-width <=0.01 | three contrasts n=63970 | 60 cell shares n=46964
+PASS | double and empty give 0, zero denominator rejected. Hardware NOT_RUN.
