@@ -1,0 +1,46 @@
+PASS SHA-256 325 Dateien.
+--- lauf/probe.py
+N 25 Ideale 452 Eltern [23] Hauptmeldungen [23]
+N 25 L Präfixe 506 ab U 215 Folgen 11713528128 minimale Leser [7, 23]
+N 25 B Präfixe 506 ab U 215 Folgen 11713528128 minimale Leser [7, 23]
+N 25 U Präfixe 506 ab U 215 Folgen 11713528128 minimale Leser [7, 23]
+N 26 Ideale 488 Eltern [11, 13, 23, 24] Hauptmeldungen [23, 24]
+N 26 L Präfixe 518 ab U 227 Folgen 55299285696 minimale Leser [7, 23, 24]
+N 26 B Präfixe 518 ab U 227 Folgen 55299285696 minimale Leser [7, 23, 24]
+N 26 U Präfixe 518 ab U 227 Folgen 55299285696 minimale Leser [7, 23, 24]
+PASS | 180 Läufe mit Signalen aus der Vergangenheit, alle Präfixe an sechs Kontrollpunkten
+--- schluss/schluss.py
+N 25 Ideale 452 Eltern [23] Hauptmeldungen [23]
+L N 25 Zeitabstand ×10⁶ [4402047, 4475893] Abweichung vom Endpolynom ×10³⁰ ≤ 5864392
+B N 25 Zeitabstand ×10⁶ [4420230, 4496980] Abweichung vom Endpolynom ×10³⁰ ≤ 122196
+U N 25 Zeitabstand ×10⁶ [4419507, 4419529] Abweichung vom Endpolynom ×10³⁰ ≤ 1
+N 26 Ideale 488 Eltern [11, 13, 23, 24] Hauptmeldungen [23, 24]
+L N 26 Zeitabstand ×10⁶ [1947628, 1989058] Abweichung vom Endpolynom ×10³⁰ ≤ 3523730
+B N 26 Zeitabstand ×10⁶ [1957830, 2000889] Abweichung vom Endpolynom ×10³⁰ ≤ 59276
+U N 26 Zeitabstand ×10⁶ [1957424, 1957437] Abweichung vom Endpolynom ×10³⁰ ≤ 1
+PASS | 6 Quader, alle Spreizungen, J der Hauptkinder identisch null
+--- grenzen/grenzen.py
+V0 | Änderungen Q, K, K-H, K-h*Q mal 10^20 [-6694517892128385, -6694517892128384] [27960302823, 27960302824] [6041549078, 6041549079] [6042891314, 6042891315]
+V1 | Änderungen Q, K, K-H, K-h*Q mal 10^20 [-13058375528023784, -13058375528023783] [54542059896, 54542059897] [11784689787, 11784689788] [11789796821, 11789796822]
+V0 und V1 | Halbe Abstände für Q, K, K-H, K-h*Q mal 10^12, 10^17, 10^18, 10^18 [31819288, 31819289] [13290878, 13290879] [28715703, 28715704] [28734527, 28734528]
+Referenz und V1 | Halbe Abstände für Q, K, K-H, K-h*Q mal 10^12, 10^17, 10^18, 10^18 [65291877, 65291878] [27271029, 27271030] [58923448, 58923449] [58948984, 58948985]
+Optimale Zentrierung mal 10^14 [-417678752, -417678751]
+Kleinster maximaler Fehler mal 10^22 [63796984, 63796985]
+PASS | Exakte Bindung von w16, getrennte Antworten und universelle lineare Zentrierung.
+--- lauf/band.py
+N 25 Ideale 452 Eltern [23] Hauptmeldungen [23]
+L 25 direkt zu T0 ×10^36 ≤ 134664436527 D×10^3 ≥ 177379 ×10^36 obere Schranken 2520403 282897 5886800984277 93525894 Paar ×10^60 ≤ 21022878213
+B 25 direkt zu T0 ×10^36 ≤ 3516601503 D×10^3 ≥ 177379 ×10^36 obere Schranken 29188 5907 122916539583 1952823 Paar ×10^60 ≤ 461926482
+U 25 direkt zu T0 ×10^36 ≤ 36 D×10^3 ≥ 177379 ×10^36 obere Schranken 1 1 81 1 Paar ×10^60 ≤ 1
+N 26 Ideale 488 Eltern [11, 13, 23, 24] Hauptmeldungen [23, 24]
+L 26 direkt zu T0 ×10^36 ≤ 87036353460 D×10^3 ≥ 319970 ×10^36 obere Schranken 2722974 170926 3556800150447 31607857 Paar ×10^60 ≤ 25403991587
+B 26 direkt zu T0 ×10^36 ≤ 1854946076 D×10^3 ≥ 319970 ×10^36 obere Schranken 25228 2895 60222228858 535171 Paar ×10^60 ≤ 452635945
+U 26 direkt zu T0 ×10^36 ≤ 21 D×10^3 ≥ 319970 ×10^36 obere Schranken 1 1 47 1 Paar ×10^60 ≤ 1
+PASS | 6 Quader, Kinduhren und Gewichte lokal, Schnittfehler Q < 3,64e-18 und K < 7,75e-19
+--- rang/rang.py
+N25 | Rang 7, Projektion 2, Kerndimension 5. L/B/U je 4 Momentproben und w12 bestanden.
+N26 | Rang 7, Projektion 2, Kerndimension 5. L/B/U je 4 Momentproben und w12 bestanden.
+PASS | 24 unsichtbare Momentfehler, 6 Tests mit unveränderten U-Konten.
+PASS | I1.13. Bedingte Bilanz, keine autonome Auswahl. P3 HOLD.
+Referenz Schnittbilanz PASS Schnittbilanzen. Beide Protokolle bestätigt. P3 HOLD.
+PASS I1.13. Beide Protokolle bestätigt. P3 HOLD.

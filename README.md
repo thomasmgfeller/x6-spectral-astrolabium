@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.14 · How does event 21 get its weight?
+
+**23 December 2026.** Under the pairing rule, event 21 can compute its clock and weight from earlier data without a lookup table for either value. The calculation passes 180 forward runs. If endpoints can choose their parents freely, two stationary solutions with identical pasts at 21 require different weights. The rule and the early weights at 16 and 19 still need a physical explanation. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_gewicht_21_v1_0/) · [Calculate the weight (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_gewicht_21_v1_0/X6_SCALE_I1_14.html) · [Report (DE)](research/rax_cqg/dust_collapse/x6_scale_i1_gewicht_21_v1_0/X6_SCALE_I1_14.pdf) · [Offline verification package](research/rax_cqg/dust_collapse/x6_scale_i1_gewicht_21_v1_0/X6_SCALE_I1_14_Pruefpaket.zip) · [Proofs and code](research/rax_cqg/dust_collapse/x6_scale_i1_gewicht_21_v1_0/pruefung/)
+
 ## X6-SCALE I1.13 · When can both cut balances be computed?
 
 **22 December 2026.** Given the clock at 3 and the weight at 19, a common successor can compute the two target sums from past data. The verification covers 180 forward runs. Three stationary continuations share the data available before those fields are chosen and yield different totals. The early choice remains open. **P3 HOLD.**
