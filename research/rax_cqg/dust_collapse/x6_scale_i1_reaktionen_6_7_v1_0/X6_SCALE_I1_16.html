@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Endanschlüsse vergleichen · X6-SCALE I1.16</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f3b;--sea:#00675e;--sand:#a84219;--line:#cad8d5}
+body{margin:0;background:#f3f6f3;color:var(--ink);font:17px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1060px;margin:auto;padding:clamp(14px,3.4vw,36px)}
+header{background:#102f3b;color:#fcfcf5;border-top:5px solid #7fdfc4}
+h1,h2,p{margin:0 0 .55em}
+h1{font:normal clamp(30px,5vw,48px)/1.08 Georgia,serif;text-wrap:balance}
+h2{font-size:1.16em;line-height:1.22}
+header p{max-width:72ch;color:#e1eeee}
+small{display:flex;justify-content:space-between;color:#a1eed6;letter-spacing:.065em;font-size:.76rem;font-weight:700;margin-bottom:14px}
+.meta{font-size:.9rem;color:#a8e5d6}
+.controls,.actions{display:flex;flex-wrap:wrap;gap:.55rem}
+button,select{font:inherit;color:inherit;min-height:46px;cursor:pointer;background:white;border:1px solid #9eb6b2;border-radius:8px;padding:.5em .8em}
+button{font-size:.91rem;font-weight:600}
+button:hover,button:focus{background:#ddf4ea}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c24e07;outline-offset:3px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+article,.sheet,details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(12px,2vw,20px);min-width:0}
+article{color:var(--sea);border-top:4px solid currentColor}
+article+article{color:var(--sand)}
+label{font-size:.92rem;font-weight:650}
+select{width:100%;margin:5px 0 8px;font-size:1rem;font-weight:650;background:#f9faf8}
+svg{display:block;width:100%;max-height:162px}
+.pair{font-weight:600;color:var(--ink);text-align:center;font-size:.87rem}
+.note{color:#425961;font-size:.9rem}
+.callout{border-left:4px solid var(--sea);padding:.8em 1em;background:#def1e9;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:clamp(.82rem,1.74vw,1rem)}
+th,td{border-bottom:1px solid #d9e2df;text-align:right;padding:.68em .35em}
+th:first-child{text-align:left}
+td:last-child{font-weight:650;background:#edf5f2;color:var(--sea);white-space:nowrap}
+tr:nth-child(-n+2) th[scope=row]{color:var(--sea)}
+thead th:nth-child(2){color:var(--sea)}
+thead th:nth-child(3){color:var(--sand)}
+summary{cursor:pointer;min-height:44px;display:list-item;font-weight:650;padding:.5em 0}
+details{margin:14px 0;padding-block:.55rem}
+.interval{border-top:1px solid var(--line);padding:.5em 0;overflow-wrap:anywhere}
+footer{padding:1.2em 0;color:#425961;font-size:.92rem}
+strong{font-weight:680}
+@media(max-width:730px){
+body{font-size:16px}.compare{gap:9px}
+table,tbody,tr{display:block}
+thead{display:none}
+tr{padding:.38rem 0;border-bottom:1px solid var(--line)}
+th,td{display:flex;justify-content:space-between;padding:.2rem .42rem;border:none;font-size:.96rem}
+td::before{content:attr(data-label);font-weight:500}
+td:last-child{white-space:normal;flex-wrap:wrap}
+}
+@media(max-width:570px){.compare{grid-template-columns:1fr}svg{height:124px}.pair{font-size:.84rem}.actions button{flex:1 1 auto}}
+@media print{.actions{display:none}header,header p,small,.meta{color:#102f3b;background:white}article,tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div>
+<small><span>X6-SCALE &nbsp; / &nbsp; I1.16</span><span>P3 HOLD</span></small>
+<h1>Was ändert eine Verbindung am Ende?</h1>
+<p>Vergleichen Sie zwei von zehn stationären Lösungen. Beide Enden haben dieselbe Uhr und dasselbe Gewicht. Wählen Sie, welche Eltern zu 23 und 24 hinzukommen.</p>
+<div class="meta">N26 · Modus L · D = 1941 · a = 0 · s = +1 · W = 2049 · je 2⁻²¹</div>
+</div></header>
+<main>
+<noscript>Bitte JavaScript aktivieren. Die Datei arbeitet offline.</noscript>
+<h2>Endeltern auswählen</h2>
+<div class="actions">
+<button id="remove13">13 → A entfernen</button><button id="remove11">11 → A entfernen</button>
+<button id="balance">Gleiche Anzahlen</button><button id="swap">Fälle tauschen ⇄</button>
+</div>
+<div class="compare">
+<article><label for="a">Ausgangsfall</label><select id="a"></select><div id="ga"></div><div class="pair" id="pa"></div></article>
+<article><label for="b">Vergleichsfall</label><select id="b"></select><div id="gb"></div><div class="pair" id="pb"></div></article>
+</div>
+<p class="note">Die erste Ziffer steht für Ende A, die zweite für B. 0 bedeutet keine weiteren Eltern, 1 nur 11, 2 nur 13 und 3 beide. Paar 33 folgt der festen Paarregel. Die Linien zeigen alle direkten Anschlüsse.</p>
+<div class="callout" id="finding" role="status"></div>
+<section class="sheet">
+<h2>Ausgangssummen, Gewichte und Uhren</h2>
+<p class="note">Die Differenz ist der Vergleichswert abzüglich des Ausgangswerts. Die vorzeichenbehafteten Summen A₆ und A₇ ergeben sich aus den Bilanzen. Das Sollgesetz bleibt in allen Fällen gleich.</p>
+<p><strong>A₆ = w₆ G₆</strong> &nbsp; · &nbsp; <strong>A₇ = w₇ G₇ + 2²¹(t₇ − 7)</strong></p>
+<table aria-label="Stationäre Werte und Differenzen">
+<thead><tr><th>Grösse</th><th id="ha"></th><th id="hb"></th><th>Differenz</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<p class="note" style="margin-top:1em">T ist die gemeinsame Uhr beider Enden im jeweiligen Fall. Alle Anzeigefehler liegen unter einer Einheit der letzten gezeigten Stelle. Die Differenzen werden vor der Rundung bestimmt.</p>
+</section>
+<details><summary>Strikte Grenzen für die Differenzen</summary>
+<p>Die Datei enthält 80 mit Brüchen geprüfte Intervalle der Breite 10⁻¹⁸. Für zwei verschiedene Fälle wird von der unteren Grenze die obere des Ausgangsfalls abgezogen und umgekehrt. Bei identischer Wahl ist die Differenz exakt null.</p>
+<div id="bounds"></div></details>
+<section class="sheet">
+<h2>Was die frühen Daten verraten</h2>
+<p>Die zehn Fälle haben dieselbe Präparation. Die Uhr t₃ unterscheidet sich jedoch in jedem Fall. Damit unterscheiden sich auch die Felder der strikten Vergangenheit von 6 und 7. Die zehn Ergebnisse zeigen, warum die Präparation allein bei freier Anschlusswahl nicht genügt.</p>
+<p><strong>Gesonderte Gegenprobe bei 6.</strong> In zwei weiteren Lösungen mit verschiedenen Enduhren bleiben alle Felder vor 6 einschliesslich t₃ identisch. Eine zusätzliche Verbindung von 13 zu A ändert dennoch w₆ um mehr als 1,8556 · 10⁻⁵.</p>
+<p><strong>Rekonstruktion bei 7.</strong> Die Enden tragen hier zu den Reaktionen an 2, 3 und 15 nichts bei. Unter dieser Bedingung lässt sich t₇ auf den gewählten Zeitästen aus den Uhren und Gewichten der 18 strikten Vorgänger von 7 sowie den frühen Vorgaben s, j₂ und W rekonstruieren. Die Daten müssen eine zulässige Fortsetzung haben.</p>
+</section>
+<footer>Interne Modellprüfung · Offene Variante A · P3 HOLD<br>Die Ansicht vergleicht zertifizierte Lösungen. Im Prüfarchiv erläutern Abschlussprobe.md, Sechs.md, Projektion.md und Sieben.md die jeweiligen Voraussetzungen. Die Zahlen lassen sich dort mit <strong>python3 -IBS ansicht.py</strong> prüfen.</footer>
+</main>
+<script id="data" type="text/plain">
+00 -36212652684739720 287462710209530166 40953465862471487 6535910765052570 3166665284340800879 7000000057175430140 8410109855600707295 31043107472990663
+01 -36241859006253917 289798260854392528 40953466164191403 6535910776665520 3166665284471443949 7000000058289107444 8410109855187742861 31068144436163457
+02 -36212692219351594 257890646043196480 40953470392618576 6535910824534848 3166665283995078462 7000000043074371652 8410109827768171621 31043141373030527
+03 -36288055607810158 286433619544094472 40953466685516727 6535910783579087 3166665284433032243 7000000056684721507 8410109851997678894 31107746232707197
+11 -36271065328212344 292133811662298023 40953466465911298 6535910788278470 3166665284602087021 7000000059402784827 8410109854774778564 31093181399711457
+12 -36241898539997475 260226196333634290 40953470694338548 6535910836147798 3166665284125721527 7000000044188048788 8410109827355206844 31068178335466377
+13 -36317261929667762 288769170312189511 40953466987236629 6535910795192036 3166665284563675315 7000000057798398870 8410109851584714558 31132783196165156
+22 -36212731753955936 228318582973127738 40953474922765407 6535910884017121 3166665283649356048 7000000028973313687 8410109799935637335 31043175273063952
+23 -36288095141267612 256861555147951844 40953471215663844 6535910843061364 3166665284087309822 7000000042583662909 8410109824165143034 31107780131776594
+33 -36363458531057711 285404528976246350 40953467508561956 6535910802105603 3166665284525263609 7000000056194012920 8410109848394650569 31172384992565339
+</script>
+<script id="math">
+const ids=['A₆','A₇','w₁₆','w₁₉','t₃','t₇','T','w₆'];
+const values=Object.fromEntries(document.getElementById('data').textContent.trim().split('\n').map(line=>{const [k,...v]=line.trim().split(/\s+/);return [k,v.map(BigInt)]}));
+const keys=Object.keys(values).sort();
+function decimal(x,n=18,sign=false){
+ let a=(x<0n?-x:x).toString().padStart(n+1,'0');
+ return (x<0n?'−':sign&&x>0n?'+':'')+a.slice(0,-n)+','+a.slice(-n);
+}
+function number(x){return decimal((x+(x<0n?-50n:50n))/100n,16)}
+function delta(x){
+ if(!x)return '0';
+ let k=(x<0n?-x:x).toString().length-1, p=10n**BigInt(k-5);
+ return decimal((x+(x<0n?-p:p)/2n)/p,5,true)+' · 10'+String(k-18).split('').map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('')
+}
+function compare(a,b){
+ return values[a].map((v,i)=>{let w=values[b][i], d=w-v;
+ return {a:number(v),b:number(w),d:delta(d),l:d-(a===b?0n:1n),h:d+(a===b?0n:1n)}
+ })
+}
+</script>
+<script>
+const el=id=>document.getElementById(id),extra=['ohne','11','13','11 + 13'];
+for(const side of ['a','b'])for(const key of keys)el(side).add(new Option(key+' · A '+extra[key[0]]+' / B '+extra[key[1]],key));
+function graph(side,k){
+ let lines='',nodes='',caption=[];
+ for(let j=0;j<2;j++){
+  let x=j?285:35,name='AB'[j],u=[11,13,23,24].filter((n,i)=>i>=2||(+k[j]&(1<<i)));
+  caption.push(name+' ← '+u.join(', '));
+  nodes+='<circle cx="'+x+'" cy="80" r="18" fill="currentColor"/><text x="'+x+'" y="85" fill="white">'+name+'</text>';
+  for(let n of u){
+   let y=[20,60,100,140][[11,13,23,24].indexOf(n)];
+   lines+='<path d="M160 '+y+' C'+(j?230:90)+' '+y+' '+(j?220:100)+' 80 '+x+' 80" fill="none" stroke="currentColor" stroke-width="'+(n<20?3:2)+'" opacity="'+(n<20?1:.42)+'"/>';
+  }
+ }
+ for(let i=0;i<4;i++){
+  const y=20+40*i;
+  nodes+='<rect x="138" y="'+(y-15)+'" width="44" height="30" rx="8" fill="'+(i<2?'#113541':'#e7efed')+'"/><text x="160" y="'+(y+5)+'" fill="'+(i<2?'white':'#113541')+'">'+[11,13,23,24][i]+'</text>';
+ }
+ el('g'+side).innerHTML='<svg viewBox="0 0 320 160" aria-hidden="true" text-anchor="middle" font-size="15" font-weight="600">'+lines+nodes+'</svg>';
+ el('p'+side).textContent=caption.join('　');
+}
+function update(){
+ const a=el('a').value,b=el('b').value;
+ graph('a',a);graph('b',b);
+ el('ha').textContent='Ausgang '+a;el('hb').textContent='Vergleich '+b;
+ const changed=[];
+ for(let j=0;j<2;j++)for(let i=0;i<2;i++){
+  const mask=1<<i;
+  if((+a[j]^+b[j])&mask)changed.push([11,13][i]+' → '+'AB'[j]+((+b[j]&mask)?' hinzugefügt':' entfernt'));
+ }
+ el('finding').textContent=a===b?'Beide Fälle sind gleich. Alle Differenzen sind exakt null.':
+ [a,b].sort().join()==='03,12'?'11 und 13 haben je eine Verbindung. In 03 treffen beide dasselbe Ende, in 12 verschiedene. Die Ausgangssummen ändern sich trotzdem.':
+ changed.join(' · ')+'. Auch die Uhr bei 3 ändert sich.';
+ let rows='',bounds='';
+ compare(a,b).forEach((r,i)=>{
+  rows+='<tr><th scope="row">'+ids[i]+'</th><td data-label="Ausgang '+a+'">'+r.a+'</td><td data-label="Vergleich '+b+'">'+r.b+'</td><td data-label="Differenz">'+r.d+'</td></tr>';
+  bounds+='<div class="interval">'+(a===b?'Δ'+ids[i]+' = 0':decimal(r.l)+' &lt; Δ'+ids[i]+' &lt; '+decimal(r.h))+'</div>';
+ });
+ el('rows').innerHTML=rows;el('bounds').innerHTML=bounds;
+}
+function choose(a,b){el('a').value=a;el('b').value=b;update()}
+el('a').onchange=el('b').onchange=update;
+el('swap').onclick=()=>choose(el('b').value,el('a').value);
+el('balance').onclick=()=>choose('03','12');
+el('remove11').onclick=()=>choose('33','23');
+el('remove13').onclick=()=>choose('33','13');
+choose('33','13');
+</script>
+</body>
+</html>

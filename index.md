@@ -3,7 +3,7 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
-**23 December 2026** · [X6-SCALE I1.15 · How can we calculate the weights at 16 and 19?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_autonome_gewichte_v1_0/)
+**23 December 2026** · [X6-SCALE I1.16 · What can the causal past determine at 6 and 7?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_reaktionen_6_7_v1_0/)
 
 [Open photonics lab notebook (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,17 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 ## CST-DUST · Dust ball · How does classical, dynamical spacetime with matter emerge from discrete events?
 
 A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
+
+### I1.16 · Reaction conditions at events 6 and 7
+
+23 December 2026
+
+Changing one terminal connection can alter the weight at 6 even when its entire past stays the same. At 7, the 18 predecessors and three early inputs determine the clock and required outgoing flow on the chosen time branches if the terminal events do not affect the balances at 2, 3 and 15.
+
+**P3 HOLD · With the terminal connections open, the early preparation alone is insufficient.**
+
+- [Study and verification package (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_reaktionen_6_7_v1_0/index.html)
+- [Compare ten configurations (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_reaktionen_6_7_v1_0/X6_SCALE_I1_16.html)
 
 ### I1.15 · Weights at events 16 and 19 without recalibration
 
