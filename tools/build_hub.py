@@ -21,6 +21,7 @@ E = html.escape
 QGC_01_DATE = '2026-12-23'
 QGC_02_DATE = '2026-12-23'
 QGC_03_DATE = '2026-12-23'
+QGC_04_DATE = '2026-12-23'
 I1_GROWTH_DELTA_DATE = '2026-12-23'
 I1_SIBLINGS_DATE = '2026-12-23'
 I1_REACTIONS_DATE = '2026-12-23'
@@ -94,7 +95,7 @@ def page(path, title, description, body, lang='en', translations=None, script=Fa
                   'description': description, 'url': canonical(path), 'inLanguage': lang,
                   'isPartOf': {'@type': 'WebSite', 'name': 'X6 Spectral Astrolabium', 'url': BASE}}
     if path in {'index.html', 'de/index.html'}:
-        structured['dateModified'] = QGC_03_DATE
+        structured['dateModified'] = QGC_04_DATE
     if software:
         structured['about'] = {'@type': 'SoftwareSourceCode', 'name': 'X6 Spectral Astrolabium',
                                'codeRepository': REPO, 'description': description,
@@ -161,6 +162,14 @@ def home(path, data, content, lang):
     dust = t['dust_collapse']
     dust_app = 'app/staubball/index.html?lang=' + lang
     dust_path = 'research/rax_cqg/dust_collapse/'
+    qgc4 = t['qgc04']
+    qgc4_base = dust_path + 'x6_qgc_04_v0_1/'
+    qgc4_time = '<time datetime="' + QGC_04_DATE + '">' + E(qgc4['date']) + '</time>'
+    qgc4_links = [(qgc4_base + 'index.html', qgc4['study']),
+                  (qgc4_base + 'pruefung/X6_QGC_04.html#s10', qgc4['view']),
+                  (qgc4_base + 'pruefung/X6_QGC_04_Stellprobe.pdf', qgc4['template']),
+                  (qgc4_base + 'pruefung/X6_QGC_04.pdf', qgc4['pdf']),
+                  (qgc4_base + 'X6_QGC_04.zip', qgc4['zip'])]
     qgc3 = t['qgc03']
     qgc3_base = dust_path + 'x6_qgc_03_v0_1/'
     qgc3_time = '<time datetime="' + QGC_03_DATE + '">' + E(qgc3['date']) + '</time>'
@@ -372,8 +381,8 @@ def home(path, data, content, lang):
     body = ('<section class="hero hero-visual"><div class="hero-copy hero-heading">'
             + '<p class="eyebrow">OPEN RESEARCH · PUBLIC PREVIEW</p><h1>' + E(t['headline']) + '</h1></div>'
             + atlas_preview(path, qgc_base, atlas) + '<div class="hero-copy hero-intro">' + p(t['lead']))
-    body += ('<p class="hub-update"><strong>' + qgc3_time + '</strong> · '
-             + link(rel(path, qgc3_links[0][0]), qgc3['brief']) + '</p>')
+    body += ('<p class="hub-update"><strong>' + qgc4_time + '</strong> · '
+             + link(rel(path, qgc4_links[0][0]), qgc4['brief']) + '</p>')
     body += ('<div class="actions atlas-links">'
              + link(rel(path, atlas_links[0][0]), atlas['show'], **{'class': 'button'})
              + link(rel(path, atlas_links[1][0]), atlas['pdf'], **{'class': 'button secondary'})
@@ -385,6 +394,7 @@ def home(path, data, content, lang):
     eigenzeit_links = [(rel(path, item['path']) if 'path' in item else item['url'], item['label'])
                        for item in eigenzeit['links']]
     for number, study, published, study_links in (
+            ('04', qgc4, qgc4_time, qgc4_links),
             ('03', qgc3, qgc3_time, qgc3_links),
             ('02', qgc2, qgc2_time, qgc2_links),
             ('01', qgc, qgc_time, qgc_links)):
@@ -664,7 +674,7 @@ def home(path, data, content, lang):
     body += '<p>' + link(rel(path, 'docs/MODULE_REGISTRY.md'), t['register']) + ' · ' + link(rel(path, 'MODULE_REGISTRY.json'), 'JSON') + '</p>'
     body += p(t['window']) + '<p><time datetime="' + data['agent_window']['stop_local'] + '">19 October 2026, 00:00 Europe/Zurich</time> · <code>' + data['agent_window']['stop_utc'] + '</code></p></section>'
     md = '# ' + t['headline'] + '\n\n' + t['lead'] + '\n\n'
-    md += '**' + qgc3['date'] + '** · [' + qgc3['brief'] + '](' + canonical(qgc3_links[0][0]) + ')\n\n'
+    md += '**' + qgc4['date'] + '** · [' + qgc4['brief'] + '](' + canonical(qgc4_links[0][0]) + ')\n\n'
     md += ('**' + atlas['label'] + '** · '
            + ' · '.join('[' + label + '](' + BASE + target + ')' for target, label in atlas_links) + '\n\n')
     md += '[' + visual['launch'] + '](' + canonical(PHOTONICS_NOTEBOOK) + ')\n\n'
@@ -674,7 +684,7 @@ def home(path, data, content, lang):
         md += '- [' + label + '](' + canonical(target) + ')\n'
     md += '\n## ' + eigenzeit['title'] + '\n\n' + eigenzeit['date'] + '\n\n' + eigenzeit['text'] + '\n\n' + eigenzeit['status'] + '\n\n' + eigenzeit['previous'] + '\n\n' + ''.join('- [' + item['label'] + '](' + (BASE + item['path'] if 'path' in item else item['url']) + ')\n' for item in eigenzeit['links'])
     md += '\n## ' + visual['title'] + '\n\n![' + visual['alt'] + '](' + BASE + SETUP_IMAGE + ')\n\n' + visual['caption'] + '\n\n' + visual['sample'] + '\n\n' + visual['replay'] + '\n\n[' + visual['details'] + '](' + REPO + '/blob/main/experiments/photonic-two-qubit/README.md)\n'
-    for study, study_links in ((qgc3, qgc3_links), (qgc2, qgc2_links), (qgc, qgc_links)):
+    for study, study_links in ((qgc4, qgc4_links), (qgc3, qgc3_links), (qgc2, qgc2_links), (qgc, qgc_links)):
         md += ('\n### ' + study['label'] + ' · ' + study['title'] + '\n\n' + study['text'] + '\n\n**'
                + study['status'] + '**\n\n' + ''.join('- [' + label + '](' + BASE + target + ')\n'
                                                      for target, label in study_links))

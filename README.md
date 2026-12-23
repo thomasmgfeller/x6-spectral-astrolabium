@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QGC-04 · From optical path to fibre phase
+
+**23 December 2026.** A model with a perfectly centred phase reading and 99.782% visibility can still produce a 5.818 mrad error in a displaced output fibre. The M2 layout adds two diagnostic stations. The study defines spatial controls and an independent phase test for both output modes. Design calculations only. Hardware and CHSH remain NOT_RUN. P3 HOLD.
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/) · [Tolerance calculator (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/pruefung/X6_QGC_04.html#s10) · [Full-scale layout (PDF, DE)](research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/pruefung/X6_QGC_04_Stellprobe.pdf) · [11-page report (PDF, DE)](research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/pruefung/X6_QGC_04.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/X6_QGC_04.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/)
+
 ## X6-QGC-03 · What can the optical path test establish?
 
 **23 December 2026.** The study combines local wave plate errors, dispersion and detection losses in the MTP-P0 design. A 24-setting test probes incoherent addition and scalar attenuation. A polarisation-selective mask can mimic the target in one beam, so spatial measurements remain essential. Model calculations only. Hardware and CHSH remain NOT_RUN. P3 HOLD.

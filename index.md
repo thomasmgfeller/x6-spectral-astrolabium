@@ -3,7 +3,7 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
-**23 December 2026** · [X6-QGC-03 · What can the optical path test establish?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/)
+**23 December 2026** · [X6-QGC-04 · From optical path to fibre phase](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/)
 
 **X6-QGC-01 · Visual atlas** · [View all 7 plates (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Visual atlas · PDF (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Bildatlas.pdf) · [Images and verification code · ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip)
 
@@ -59,6 +59,18 @@ Four settings, each with 4,000 time windows. In 8,972 of the 16,000 windows, exa
 Choose “03 · Daten-Replay” in the German notebook, then select “Synthetisches Beispiel laden” to load the example.
 
 [Explore the design and schematic →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/experiments/photonic-two-qubit/README.md)
+
+### X6-QGC-04 · MTP-P0 · What phase reaches the fibre?
+
+In the model, the pilot shows zero error while the phase in the fibre misses its target by 5.82 mrad. Adjust the fibre position and tilt to see when the error stays below 5 mrad.
+
+**Design study · Hardware NOT_RUN · P3 HOLD**
+
+- [Open study (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/index.html)
+- [Check tolerances (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/pruefung/X6_QGC_04.html#s10)
+- [Full-scale layout (PDF, DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/pruefung/X6_QGC_04_Stellprobe.pdf)
+- [Research report (PDF, DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/pruefung/X6_QGC_04.pdf)
+- [Reproduction kit (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_04_v0_1/X6_QGC_04.zip)
 
 ### X6-QGC-03 · MTP-P0 · How precise must the optics be?
 
