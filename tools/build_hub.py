@@ -132,6 +132,21 @@ def page(path, title, description, body, lang='en', translations=None, script=Fa
 '''
 
 
+def atlas_preview(path, folder, copy):
+    plates = [('lab', '01_X6_QGC_01_Labor', 1280, 720),
+              ('receiver', '02_QDM_01', 850, 476),
+              ('network', '07_QGC_01_Auslese', 850, 531)]
+    html = '<div class="qgc-preview" role="group" aria-label="' + E(copy['label']) + '">'
+    for key, stem, width, height in plates:
+        title, category, alt = map(E, copy[key])
+        src = rel(path, folder + 'bilder/' + stem)
+        priority = ' fetchpriority="high"' if key == 'lab' else ''
+        html += (f'<a href="{src}.png" title="{E(copy["expand"])}">'
+                 f'<img src="{src}.webp" width="{width}" height="{height}"{priority} alt="{alt}">'
+                 f'<span><strong>{title}</strong><small>{category}</small></span></a>')
+    return html + '</div>'
+
+
 def home(path, data, content, lang):
     t = content[lang]
     guide = 'de/guide.html' if lang == 'de' else 'guide/index.html'
@@ -146,6 +161,10 @@ def home(path, data, content, lang):
     dust_path = 'research/rax_cqg/dust_collapse/'
     qgc = t['qgc01']
     qgc_base = dust_path + 'x6_qgc_01_v0_1/'
+    atlas = qgc['atlas']
+    atlas_links = [(qgc_base + 'index.html#bildatlas', atlas['show']),
+                   (qgc_base + 'X6_QGC_01_Bildatlas.pdf', atlas['pdf']),
+                   (qgc_base + 'X6_QGC_01_Visualisierungen.zip', atlas['zip'])]
     qgc_time = '<time datetime="' + QGC_01_DATE + '">' + E(qgc['date']) + '</time>'
     qgc_links = [(qgc_base + 'index.html', qgc['study']),
                  (qgc_base + 'X6_QGC_Pruefung.html', qgc['view']),
@@ -333,16 +352,19 @@ def home(path, data, content, lang):
     dust_guide = REPO + '/blob/main/' + dust_path + 'README.md'
     eigenzeit = t['eigenzeit_results']
     stability = t['stability_lab']
-    body = '<section class="hero hero-visual"><div class="hero-copy"><p class="eyebrow">OPEN RESEARCH · PUBLIC PREVIEW</p><h1>' + E(t['headline']) + '</h1>' + p(t['lead'])
+    body = ('<section class="hero hero-visual"><div class="hero-copy hero-heading">'
+            + '<p class="eyebrow">OPEN RESEARCH · PUBLIC PREVIEW</p><h1>' + E(t['headline']) + '</h1></div>'
+            + atlas_preview(path, qgc_base, atlas) + '<div class="hero-copy hero-intro">' + p(t['lead']))
     body += ('<p class="hub-update"><strong>' + qgc_time + '</strong> · '
              + link(rel(path, qgc_links[0][0]), qgc['brief']) + '</p>')
-    body += '<div class="actions">' + link(rel(path, PHOTONICS_NOTEBOOK), visual['launch'], **{'class': 'button photonics-launch'})
+    body += ('<div class="actions atlas-links">'
+             + link(rel(path, atlas_links[0][0]), atlas['show'], **{'class': 'button'})
+             + link(rel(path, atlas_links[1][0]), atlas['pdf'], **{'class': 'button secondary'})
+             + '</div><p class="atlas-package">'
+             + link(BASE + atlas_links[2][0], atlas['zip'], download='') + ' · 22 MB</p></div></section>')
+    body += '<div class="actions hub-shortcuts">' + link(rel(path, PHOTONICS_NOTEBOOK), visual['launch'], **{'class': 'button photonics-launch'})
     body += link('#cst-dust-collapse', dust['jump'], **{'class': 'button secondary'})
-    body += link(rel(path, 'app/causal-stability/index.html'), stability['launch'], **{'class': 'button stability-launch'}) + link(rel(path, dust_app), dust['launch'], **{'class': 'button dust-launch'}) + link(rel(path, gauge_app), gauge['launch'], **{'class': 'button gauge-launch'}) + link(rel(path, 'app/index.html'), t['launch_astrolabium'], **{'class': 'button'}) + link(rel(path, 'app/signal-lab.html'), t['launch'], **{'class': 'button secondary'}) + link(rel(path, 'app/proper-time.html'), t['launch_proper_time'], **{'class': 'button'}) + link(rel(path, 'modules/index.html'), t['browse'], **{'class': 'button secondary'}) + link(rel(path, 'wiki/' + lang + '/index.html'), 'X6 verständlich erklärt →' if lang == 'de' else 'X6 explained simply →', **{'class': 'button secondary'}) + link('#eigenzeit-results', eigenzeit['jump'], **{'class': 'button secondary'}) + '</div></div>'
-    body += '<figure class="setup-visual"><a href="' + rel(path, SETUP_IMAGE) + '" aria-label="' + E(visual['expand'], quote=True) + '"><img src="' + rel(path, SETUP_IMAGE) + '" width="1536" height="1024" fetchpriority="high" alt="' + E(visual['alt'], quote=True) + '"></a><figcaption><span class="eyebrow">' + E(visual['label']) + '</span><strong>' + E(visual['title']) + '</strong>' + p(visual['caption'])
-    body += ('<details class="photonics-sample"><summary>' + E(visual['sample_title']) + '</summary>'
-             + p(visual['sample']) + p(visual['replay']) + '</details>')
-    body += link(REPO + '/blob/main/experiments/photonic-two-qubit/README.md', visual['details']) + '</figcaption></figure></section>'
+    body += link(rel(path, 'app/causal-stability/index.html'), stability['launch'], **{'class': 'button stability-launch'}) + link(rel(path, dust_app), dust['launch'], **{'class': 'button dust-launch'}) + link(rel(path, gauge_app), gauge['launch'], **{'class': 'button gauge-launch'}) + link(rel(path, 'app/index.html'), t['launch_astrolabium'], **{'class': 'button'}) + link(rel(path, 'app/signal-lab.html'), t['launch'], **{'class': 'button secondary'}) + link(rel(path, 'app/proper-time.html'), t['launch_proper_time'], **{'class': 'button'}) + link(rel(path, 'modules/index.html'), t['browse'], **{'class': 'button secondary'}) + link(rel(path, 'wiki/' + lang + '/index.html'), 'X6 verständlich erklärt →' if lang == 'de' else 'X6 explained simply →', **{'class': 'button secondary'}) + link('#eigenzeit-results', eigenzeit['jump'], **{'class': 'button secondary'}) + '</div>'
     eigenzeit_links = [(rel(path, item['path']) if 'path' in item else item['url'], item['label'])
                        for item in eigenzeit['links']]
     body += ('<section class="research-feature" id="x6-qgc-01" aria-labelledby="qgc-01-title">'
@@ -352,6 +374,10 @@ def home(path, data, content, lang):
              + '<p class="feature-status">' + E(qgc['status']) + '</p></div><div class="feature-links">'
              + ''.join(link(rel(path, target), label, **{'class': 'button' if i == 0 else 'feature-link'})
                        for i, (target, label) in enumerate(qgc_links)) + '</div></section>')
+    body += '<figure class="setup-visual"><a href="' + rel(path, SETUP_IMAGE) + '" aria-label="' + E(visual['expand'], quote=True) + '"><img src="' + rel(path, SETUP_IMAGE) + '" width="1536" height="1024" loading="lazy" alt="' + E(visual['alt'], quote=True) + '"></a><figcaption><span class="eyebrow">' + E(visual['label']) + '</span><strong>' + E(visual['title']) + '</strong>' + p(visual['caption'])
+    body += ('<details class="photonics-sample"><summary>' + E(visual['sample_title']) + '</summary>'
+             + p(visual['sample']) + p(visual['replay']) + '</details>')
+    body += link(REPO + '/blob/main/experiments/photonic-two-qubit/README.md', visual['details']) + '</figcaption></figure>'
     body += '<section class="research-feature stability-feature" id="causal-stability" aria-labelledby="stability-title"><div><p class="eyebrow">' + E(stability['label']) + '</p><h2 id="stability-title">Causal Stability Lab</h2><p class="feature-intro">' + E(stability['text']) + '</p><p class="feature-status">' + E(stability['scope']) + '</p><div class="feature-links">' + link(rel(path, 'app/causal-stability/index.html'), stability['launch'], **{'class': 'button'}) + link(REPO + '/blob/main/docs/research/cspp/causal-stability-lab/README.md', stability['docs'], **{'class': 'feature-link'}) + '</div></div><a class="stability-preview" href="' + rel(path, 'app/causal-stability/index.html') + '" aria-label="' + E(stability['launch'], quote=True) + '"><img src="' + rel(path, 'assets/causal-stability-preview.png') + '" width="1348" height="926" loading="lazy" alt="' + E(stability['alt'], quote=True) + '"></a></section>'
     body += '<section class="research-feature" id="eigenzeit-results" aria-labelledby="eigenzeit-title"><div><p class="eyebrow">' + E(eigenzeit['date']) + '</p><h2 id="eigenzeit-title">' + E(eigenzeit['title']) + '</h2><p class="feature-intro">' + E(eigenzeit['text']) + '</p><p class="feature-intro">' + E(eigenzeit['status']) + '</p><p class="feature-status">' + E(eigenzeit['previous']) + '</p></div><div class="feature-links">'
     body += ''.join(link(url, label, **{'class': 'button' if i == 0 else 'feature-link'}) for i, (url, label) in enumerate(eigenzeit_links)) + '</div></section>'
@@ -617,6 +643,8 @@ def home(path, data, content, lang):
     body += p(t['window']) + '<p><time datetime="' + data['agent_window']['stop_local'] + '">19 October 2026, 00:00 Europe/Zurich</time> · <code>' + data['agent_window']['stop_utc'] + '</code></p></section>'
     md = '# ' + t['headline'] + '\n\n' + t['lead'] + '\n\n'
     md += '**' + qgc['date'] + '** · [' + qgc['brief'] + '](' + canonical(qgc_links[0][0]) + ')\n\n'
+    md += ('**' + atlas['label'] + '** · '
+           + ' · '.join('[' + label + '](' + BASE + target + ')' for target, label in atlas_links) + '\n\n')
     md += '[' + visual['launch'] + '](' + canonical(PHOTONICS_NOTEBOOK) + ')\n\n'
     md += '[' + ('Wiki: X6 verständlich erklärt' if lang == 'de' else 'Wiki: X6 explained simply') + '](' + canonical('wiki/' + lang + '/index.html') + ')\n\n'
     md += '## Causal Stability Lab\n\n' + stability['text'] + '\n\n' + stability['scope'] + '\n\n[' + stability['launch'] + '](' + canonical('app/causal-stability/index.html') + ') · [' + stability['docs'] + '](' + REPO + '/blob/main/docs/research/cspp/causal-stability-lab/README.md)\n\n'

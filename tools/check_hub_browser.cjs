@@ -8,7 +8,7 @@ const {chromium} = require('playwright');
 const root = path.resolve(__dirname, '..');
 const siteRoot = process.env.X6_HUB_SITE_ROOT ? path.resolve(process.env.X6_HUB_SITE_ROOT) : root;
 const prefix = '/x6-spectral-astrolabium/';
-const mime = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.mjs':'application/javascript; charset=utf-8','.json':'application/json','.xml':'application/xml','.md':'text/plain; charset=utf-8','.txt':'text/plain; charset=utf-8'};
+const mime = {'.webp':'image/webp','.png':'image/png','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.mjs':'application/javascript; charset=utf-8','.json':'application/json','.xml':'application/xml','.md':'text/plain; charset=utf-8','.txt':'text/plain; charset=utf-8'};
 async function main() {
   const output = process.argv[2];
   assert(output, 'Usage: node tools/check_hub_browser.cjs NEW_OUTPUT_DIRECTORY');
@@ -144,12 +144,53 @@ async function main() {
       assert.match(await qgcCard.innerText(), /Hardware NOT_RUN · P3 HOLD/);
       assert.deepEqual(await qgcCard.locator('a').evaluateAll(links => links.map(a => a.href)),
                        ['index.html', ...qgcFiles.slice(0, 3).map(([name]) => name)].map(name => qgcBase + name));
+      const atlasPdf = 'X6_QGC_01_Bildatlas.pdf';
+      const atlasZip = 'X6_QGC_01_Visualisierungen.zip';
+      const previews = page.locator('.hero-visual .qgc-preview a');
+      const originals = ['01_X6_QGC_01_Labor', '02_QDM_01', '07_QGC_01_Auslese'];
+      assert.deepEqual(await previews.evaluateAll(links => links.map(a => a.href)),
+                       originals.map(id => qgcBase + 'bilder/' + id + '.png'));
+      assert.deepEqual(await previews.locator('img').evaluateAll(images =>
+        images.map(img => [img.currentSrc, img.naturalWidth > 0, !!img.alt])),
+        originals.map(id => [qgcBase + 'bilder/' + id + '.webp', true, true]));
+      assert.equal(await page.locator('.atlas-links a').first().evaluate(a => a.href), qgcBase + 'index.html#bildatlas');
+      assert.equal(await page.locator('.atlas-links a').last().evaluate(a => a.href), qgcBase + atlasPdf);
+      assert.equal(await page.locator('.atlas-package a').evaluate(a => a.href),
+                   'https://thomasmgfeller.github.io/x6-spectral-astrolabium/' + qgcBase.slice(base.length) + atlasZip);
       await update.locator('a').click();
       await checkStudy(qgcBase, qgcFiles, latest);
       const qgcSums = await page.request.get(qgcBase + 'SHA256SUMS');
       assert.equal(qgcSums.status(), 200);
       const qgcEntries = (await qgcSums.text()).split(/\r?\n/);
       for (const [name, digest] of qgcFiles.slice(0, 3)) assert.ok(qgcEntries.includes(digest + '  ' + name));
+      const plates = page.locator('#bildatlas figure a');
+      assert.equal(await plates.count(), 7);
+      const stems = await plates.evaluateAll(links => links.map(a => {
+        const img = a.querySelector('img');
+        return [a.href, img.src, img.alt.trim().length, a.closest('figure').querySelector('figcaption').innerText];
+      }));
+      for (const [i, [full, preview, alt, caption]] of stems.entries()) {
+        assert.ok(full.startsWith(qgcBase + 'bilder/0' + (i + 1) + '_') && full.endsWith('.png'));
+        assert.equal(preview, full.slice(0, -4) + '.webp');
+        assert.ok(alt > 10 && caption.length > 20);
+      }
+      const atlasFiles = [[atlasPdf, '5ed9709ef7cd09bf68becacf5603516b342ef071af822c72a0a3b430b8645763']];
+      const zipHash = 'f612e3b93c438cd0598483313518886e7d9af2b538854b86502d412a40e9b3df';
+      // Pages reconstructs the ZIP. The repository checkout stores its three parts.
+      if (process.env.X6_HUB_SITE_ROOT) {
+        atlasFiles.push([atlasZip, zipHash]);
+      } else {
+        const hash = require('node:crypto').createHash('sha256');
+        for (const suffix of ['.001', '.002', '.003']) {
+          const part = await page.request.get(qgcBase + atlasZip + suffix);
+          assert.equal(part.status(), 200);
+          hash.update(await part.body());
+        }
+        assert.equal(hash.digest('hex'), zipHash);
+      }
+      await checkDownloads(qgcBase, atlasFiles);
+      assert.ok(qgcEntries.includes(atlasFiles[0][1] + '  ' + atlasPdf));
+      checks.push('X6-QGC-01 previews, seven plates, atlas PDF and offline archive verified');
       const savedViewport = page.viewportSize();
       if (lang) await page.setViewportSize({width:360, height:800});
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
