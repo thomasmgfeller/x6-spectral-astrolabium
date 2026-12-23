@@ -1,0 +1,14 @@
+{
+ "id":"X6-QGC-03","version":"0.1","date":"2026-12-23",
+ "stage":"DESIGN_ONLY","hardware":"NOT_RUN","CHSH":"NOT_RUN",
+ "integration":"NOT_READY","CST-DUST-P3":"HOLD","assembly":"HOLD",
+ "contains_device_commands":false,"preregistered":false,
+ "original":"quelle/Pruefplan.json","cells":"Stellungen.csv",
+ "documentation":"Nachweis.md","counts":["empty","only0","only1","double"],
+ "denominator":"all eligible B-","partner_controls":["B+","B-"],
+ "precision_scenario":{"signal_filter_nm":3,"partner_filter_nm":3,"tau_ps":0.05,"beta_ps2":0.005,"local_axis_deg":0.05,"retardance_error_waves":"1/300","extra_analyser_error_deg":0.01,"residual_scalar_phase_mrad":5,"target_internal_pp":1},
+ "direction_test":{"axis":"X90","pairs":200,"window_ms":90,"mask_order":"independent fair HV/VH","corruptions_per_port":2,"alpha_if_gates_hold":0.002,"all_pairs_required":true},
+ "joint_test":{"mask_order_for_l":["O","H","V"],"n":27000,"l":[5,4,4],"lambda":0.4,"t":0.7,"threshold":500,"eligible":2808000,"alpha_if_gates_hold":0.002,"kappa":1.5,"background_difference_error":0.000002,"extra_analyser_error_deg":0.05,"gain_error":0.005,"trace_norm_limit":0.001,"max_retardance_error_Wa_waves":"1/300","early_positive_stop":false},
+ "planning_only":{"mean_eligible_per_second":10000,"additional_transmission":[0.20,0.10],"background_means":[0.00002,0.00004],"open_contrast":0.95,"leakage":0.01,"port_flip":0.03},
+ "unresolved":["mechanics and BD2 aperture","source, safety and heralding","spatial profiles and non-selective masking","spectral and temporal pilot transfer","ensemble and analyser stability","multipairs, dead time, detector response and replay","independent CHSH reference","confirmatory randomisation and combined error budget"]
+}

@@ -1,0 +1,41 @@
+X6-QGC-03 | Frequenzabhängige Restphase | DESIGN_ONLY | Hardware NOT_RUN
+P 0.18277242 THz | W 1.37079313 THz | Δng 0.10515585 | g 0.10
+E = |1−Γ| | Beispielgrenze sin(0,003) = 0.0029999955 | Zeiten ps, Dispersion ps²
+Beide Filter [nm] | relative spektrale Paarmasse | E[f²] THz² | τ bei E | β bei E | τ bei V=0.99 | β bei V=0.99
+3.0  1.00000000  0.017267549  0.09404136  0.00880436  0.17266049  0.16293743
+2.0  0.93251982  0.012176239  0.11189462  0.01248340  0.20503030  0.28451216
+1.0  0.73092877  0.006790727  0.14972543  0.02238133  0.27388850  0.72921089
+0.5  0.44110431  0.003423559  0.21084923  0.04439334  0.38561240  1.53486658
+Hinreichend im symmetrischen 3-nm-Modell | τ²+|β| ≤ 0.008801570 ps² (abgerundet)
+τ | β | Re Γ | Im Γ | |Γ| | arg Γ [mrad] | max Δp [Prozentpunkte] | E-Schranke
+0.050  0.00500000  0.99913551  +0.00169020  0.99913694  +1.69166  0.094923  0.00255636
+0.080  0.00500000  0.99781312  +0.00166888  0.99781451  +1.67254  0.137547  0.00388566
+0.090  0.00000000  0.99725121  +0.00000000  0.99725121  +0.00000  0.137440  0.00276087
+0.000  0.00800000  0.99996451  +0.00272584  0.99996822  +2.72593  0.136303  0.00272678
+0.090  0.00800000  0.99721852  +0.00265499  0.99722205  +2.66239  0.192260  0.00548765
+0.250  0.00000000  0.97939080  +0.00000000  0.97939080  +0.00000  1.030460  0.02130298
+0.000  0.01000000  0.99994457  +0.00340664  0.99995037  +3.40681  0.170354  0.00340848
+0.000  0.10000000  0.99508125  +0.03252949  0.99561281  +32.67865  1.644963  0.03408478
+0.000  0.31830989  0.97053616  +0.08469274  0.97422446  +87.04337  4.483575  0.10849521
+Nur Filter B verschoben [nm] | Paarmasse relativ | E[f] THz | E[f²] THz² | τ bei E | arg Γ(0.05,0) [mrad]
++0.0  1.00000000  +0.00000000  0.017267549  0.09404136  +0.000000
++0.1  0.99717093  +0.00260947  0.017290987  0.08806135  +0.818473
++1.0  0.75346803  +0.02683739  0.019756580  0.01778208  +8.416351
+-1.0  0.75346803  -0.02683739  0.019756580  0.01778208  -8.416351
+Synthetische Spektralprobe | τ=0.05, β=0.005 | ±1 THz | Kalibrierung 0.0002, Gewichtsfehler ℓ1 0.00005
+Punkte | Aussenmasse | Krümmung [THz⁻²] | geschätzte Sehne im Band | Interpolationsbudget | obere E-Schranke
+ 9  0.0002128258  0.32778433  0.003012727  0.002560815  0.006299193
+17  0.0002128258  0.32778433  0.002157244  0.000640204  0.003523099
+33  0.0002128258  0.32778433  0.001942288  0.000160051  0.002827990
+65  0.0002128258  0.32778433  0.001888543  0.000040013  0.002654207
+Gegenbeispiel β=1/π ps² | −1, 0, +1 THz alle phasengleich | ±1/√2 THz gegenphasig
+Vergleich mit früherem linearen Modell | 18 Punkte | max < 2e-10
+2D-Gitter 160 × 160 | 6 Szenarien | max(abs(ΔΓ), relativer Massenfehler) < 1e-10
+2D-Gitter 320 × 320 | 6 Szenarien | max(abs(ΔΓ), relativer Massenfehler) < 1e-10
+Konditionierung n= 48 | Γ(0,1/π) = 0.9705059512 +0.0846869263i
+Konditionierung n= 96 | Γ(0,1/π) = 0.9705361629 +0.0846927418i
+Konditionierung n=192 | Γ(0,1/π) = 0.9705361629 +0.0846927418i
+Konditionierung n=384 | Γ(0,1/π) = 0.9705361629 +0.0846927418i
+16 Schwellen | (192, ±9σ) gegen (384, ±10σ) | Änderung < 1e-9 in ps bzw. ps²
+Vier Prüfraster | n=384 und 768 | Aussenmassen und obere Sehnengrenzen | Änderung < 1e-10
+75 Tests für Betrag, gemeinsame Schranke und Phasenumkehr bestanden.

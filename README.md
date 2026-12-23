@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QGC-03 · What can the optical path test establish?
+
+**23 December 2026.** The study combines local wave plate errors, dispersion and detection losses in the MTP-P0 design. A 24-setting test probes incoherent addition and scalar attenuation. A polarisation-selective mask can mimic the target in one beam, so spatial measurements remain essential. Model calculations only. Hardware and CHSH remain NOT_RUN. P3 HOLD.
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/) · [Error budget (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/pruefung/X6_QGC_03.html#s6) · [Loss calculator (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/pruefung/X6_QGC_03.html#s10) · [11-page report (PDF, DE)](research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/pruefung/X6_QGC_03.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/X6_QGC_03.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/)
+
 ## X6-QGC-02 · How can we verify two optical paths?
 
 **23 December 2026.** A detachable module at FC_A+ reproduces all 15 MTP-P0 settings in the ideal model. Removing both beam displacers leaves the same output probabilities in 2,166 comparisons. The proposed test adds spatial imaging, independent path blocking and absolute power accounting. Hardware and CHSH remain NOT_RUN. P3 HOLD.

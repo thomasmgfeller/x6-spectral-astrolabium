@@ -33,6 +33,20 @@ ROOT_FILES = {
 # These two applications construct some data URLs dynamically. Keep the complete
 # app/ tree above and these external payloads; do not depend on JS string parsing.
 RUNTIME_FILES = {
+    # X6-QGC-03, error budget and optical path tests.
+    'research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/X6_QGC_03.zip',
+    'research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/README.md',
+    'research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/pruefung/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/pruefung/Stellungen.csv',
+    'research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/pruefung/Pruefplan.json',
+    'research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/pruefung/Zeuge.txt',
+    'research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/pruefung/Analyse.txt',
+    'research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/pruefung/q03_kontrolle/Lauf.txt',
+    'research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/pruefung/q03_spektrum/Lauf.txt',
+    'research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/pruefung/q03_optik/Grenzen.txt',
+    'research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/pruefung/q03_test/Lauf.txt',
+    'research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/pruefung/q03_halter/Lauf.txt',
     # X6-QGC-02, optical design and offline checks.
     'research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/X6_QGC_02.zip',
     'research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/README.md',
