@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6-QGC-03 · Was die Wegprobe zeigen kann</title>
+<meta name="description" content="Wie genau muss die Optik sein? X6-QGC-03 prüft Phasenfehler, Lichtverluste und die Aussagekraft der Wegprobe für MTP-P0. Mit zwei interaktiven Rechnern, Forschungsbericht und Reproduktionspaket.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1,h2,h3{text-wrap:balance;hyphens:auto}
+h1{font:500 clamp(2.1rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font:600 clamp(1.45rem,4vw,1.85rem)/1.22 Georgia,serif;margin:0 0 .55em}
+h3{color:#05675e;font-size:1.08em;line-height:1.35;margin:0 0 .65em}
+p{margin:.6em 0 1em}p,li,th,td{hyphens:auto}
+small{display:block;color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+a{color:#05675e;text-underline-offset:3px}
+header .back{display:inline-block;color:#bfebdf;margin-bottom:1.2rem;font-size:.96rem}
+header p{max-width:66ch}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:not(:first-child){background:transparent;color:white;border:1px solid #9fb8c9}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+:focus-visible{outline:3px solid #d87d28;outline-offset:4px}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}main p:last-child{margin-bottom:.35em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+article{min-width:0;background:white;border-top:4px solid #06746c;border-radius:8px;padding:1.1rem}
+article+article{border-color:#416d95}article+article h3{color:#335c81}
+article p{margin:0}article strong{display:block;font:600 clamp(1.35rem,4vw,1.65rem)/1.25 Georgia,serif;margin-bottom:.33em}
+table{border-collapse:collapse;width:100%;font-size:.96em;text-align:left;margin:.8em 0}
+caption{text-align:left;color:#415c68;font-size:.94em;padding-bottom:.5rem}
+th,td{padding:.62rem .8rem;vertical-align:top;border-bottom:1px solid #c9d8d5}
+thead{background:#102e40;color:white}tbody{background:white}tbody tr:nth-child(even){background:#eaf3ef}
+th,td{text-align:left}
+.note,.rule{padding:12px 16px;background:#fff1eb;border-left:4px solid #a54125;color:#68341e}
+.rule{background:#dcf2ec;border-color:#06746c;color:#103647}
+.small{font-size:.92em;color:#415c68}
+summary{cursor:pointer;font-weight:650;color:#05675e;padding:.7em 0}
+ul{padding-left:1.3em}li+li{margin-top:.48em}
+code{overflow-wrap:anywhere;font-size:.9em}
+.hash{display:block;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+@media(min-width:601px) and (max-width:855px){nav a{flex:1 1 42%;text-align:center}}
+@media(min-width:856px){nav{font-size:.94em;gap:.58rem}nav a{padding:.8em .85em}}
+footer{padding-top:0;font-size:.9em;display:flex;flex-wrap:wrap;gap:.75em 1.25em}
+@media(max-width:600px){.cols{grid-template-columns:1fr}nav a{width:100%;text-align:center}footer a{padding:.3rem 0}}
+th:nth-child(n+2),td{text-align:right}
+
+@media(max-width:560px){body{font-size:16px}th,td{padding:.52rem .28rem}table{font-size:.88em;table-layout:fixed}th:first-child{width:48%}}
+@media print{body{background:white;font-size:11pt}header{background:white;color:#102e40}header small,header .back,nav a,nav a:not(:first-child){color:#102e40}article,table,.note,.rule{break-inside:avoid}}
+figure{margin:1.5rem 0}.diagram{overflow:auto;border-radius:.55rem}svg{width:100%;min-width:560px;height:auto;display:block}
+figcaption{margin-top:.6rem;font-size:.93em;color:#415c68}.cols a{display:inline-block;margin-top:.8em;font-weight:600}
+@media(max-width:560px){th:first-child{width:38%}}@media print{.diagram{overflow:visible}svg{min-width:0}}
+@media(max-width:560px){th:first-child{width:36%}}@media(min-width:856px){nav a{flex:1 1 42%;text-align:center}}
+.budget{padding:1rem 1.15rem;background:#fff;border-radius:8px;margin:1.25rem 0}
+.budget .track{display:flex;height:1rem;margin:.4rem 0 1rem;background:#e3eeed;position:relative}
+.track::after{content:"";position:absolute;height:1.6rem;left:33.333333%;top:-.3rem;border-left:2px dashed #102e40}
+.track span{background:#416d95}.track:last-of-type span{background:#06746c}
+.measure{display:flex;justify-content:space-between;gap:.6rem;font-size:.94em}.measure strong{white-space:nowrap}
+.budget figcaption{font-size:.87em}.budget .small{margin-bottom:.4rem}
+</style></head>
+<body>
+<header><div>
+<a class="back" href="../../../../de/index.html#x6-qgc-03">← X6-Forschungsportal</a>
+<small>X6-QGC-03 · MTP-P0 · <time datetime="2026-12-23">23. Dezember 2026</time></small>
+<h1>Was die Wegprobe zeigen kann</h1>
+<p>Eine Interferenzkurve mit 99,995 % Sichtbarkeit kann im Modell den zulässigen Phasenfehler überschreiten. Wie genau müssen wir die Optik einstellen, damit der Versuch aussagekräftig wird?</p>
+<nav aria-label="Studie und Dateien">
+<a href="pruefung/X6_QGC_03.html#s6">Fehler berechnen</a>
+<a href="pruefung/X6_QGC_03.html#s10">Verluste prüfen</a>
+<a href="pruefung/X6_QGC_03.pdf">Forschungsbericht · PDF</a>
+<a href="X6_QGC_03.zip" download>Reproduktionspaket · ZIP</a>
+</nav></div></header>
+<main>
+<section id="ergebnis">
+<h2>Wie viel Spielraum bleibt?</h2>
+<p>Im <a href="../x6_qgc_02_v0_1/index.html">Entwurf mit zwei Strahlversetzern</a> sollen die beiden Wege in der Mitte wieder zusammentreffen. Für diesen Teil der Optik setzen wir uns als Rechenziel höchstens einen Prozentpunkt Fehler in der Ausgangswahrscheinlichkeit.</p>
+<figure class="budget">
+<div class="measure"><span>Referenzfall</span><strong>2,977</strong></div>
+<div class="track" aria-hidden="true"><span style="width:99.2464%"></span></div>
+<div class="measure"><span>Engere Winkeltoleranzen und genauere Platten</span><strong>1,376</strong></div>
+<div class="track" aria-hidden="true"><span style="width:45.8704%"></span></div>
+<div class="measure"><span>Zusätzlich höchstens 5 mrad übrige Phase</span><strong>0,952</strong></div>
+<div class="track" aria-hidden="true"><span style="width:31.7256%"></span></div>
+<figcaption>Berechnete obere Grenzen in Prozentpunkten, gerundet. Die gestrichelte Linie markiert das Ziel von 1,000. Die Rechnung gilt für die ausgewählte Mitte vor der Detektion.</figcaption>
+</figure>
+<p>Nur im dritten Fall bleibt die errechnete Grenze unter dem Ziel. Die Reserve beträgt weniger als 0,049 Prozentpunkte. Präparation, Versetzer, räumliche Überlagerung und Teile der Auslese sind noch idealisiert.</p>
+<p class="rule"><strong>Im Fehlerrechner ausprobieren</strong><br>Erhöhen Sie bei einem zusätzlichen Stellfehler von 0,01° die übrige Phase von 5 auf 6 mrad. Die Reserve wird negativ. Damit reicht die Rechnung für die angestrebte Genauigkeitsgarantie nicht mehr aus.</p>
+<p><a href="pruefung/X6_QGC_03.html">Interaktiven Forschungsbericht von Anfang an lesen →</a></p>
+</section>
+<section>
+<h2>Was sich mit einer Blende prüfen lässt</h2>
+<p>Wir vergleichen beide offenen Wege mit jeder der zwei Einzelöffnungen. Die Analyseplatten nehmen je acht Winkelpaare ein. Die gemeinsame Auswertung prüft, ob eine inkohärente Summe oder eine blosse Abschwächung die Signale erklären könnte.</p>
+<div class="cols">
+<article><h3>Richtungswechsel</h3><strong>200 Fensterpaare</strong><p>Wechseln die bevorzugten Ausgänge mit der Blende? Im Beispielszenario erreicht die untere Grenze der Teststärke 98,14 %.</p><a href="pruefung/X6_QGC_03.html#s7">Vorzeichentest ansehen</a></article>
+<article><h3>Gemeinsame Gegenprobe</h3><strong>2 808 000 Partnerereignisse</strong><p>Bei 20 % und 10 % zusätzlichem Durchlass beträgt die Teststärke im Modell mindestens 95,67 %.</p><a href="pruefung/X6_QGC_03.html#s8">Grenzen der Aussage prüfen</a></article>
+</div>
+<table><caption>Geplante Zahl geeigneter B−-Ereignisse für die gemeinsame Gegenprobe</caption>
+<thead><tr><th scope="col">Offener Weg</th><th scope="col">Je Stellung</th><th scope="col">Gesamt</th></tr></thead>
+<tbody><tr><th scope="row">Beide</th><td>135 000</td><td>1 080 000</td></tr>
+<tr><th scope="row">Nur H</th><td>108 000</td><td>864 000</td></tr>
+<tr><th scope="row">Nur V</th><td>108 000</td><td>864 000</td></tr></tbody></table>
+<p>Eine polarisationsselektive Blende kann dieselben Signale auch in einem einzigen Lichtstrahl erzeugen. Deshalb müssen die Strahlorte und die Wirkung der Blende unabhängig vermessen werden.</p>
+<p class="note"><strong>Entwurfsrechnung · Hardware NOT_RUN · P3 HOLD</strong><br>Die Zahlen gelten unter den Annahmen des Prüfplans. Die Integration bleibt NOT_READY. Der CHSH-Referenzversuch steht separat aus. Die Studie liefert keinen experimentellen Nachweis für Quantengravitation.</p>
+</section>
+<section id="nachrechnen">
+<h2>Ergebnisse selbst prüfen</h2>
+<p>Das <a href="X6_QGC_03.zip" download>Reproduktionspaket (354 kB)</a> enthält den elfseitigen Bericht, die beiden Rechner, die Herleitungen und alle Prüfprogramme. Nach dem Entpacken im Ordner <code>X6_QGC_03</code> mit Python 3.12 ausführen.</p>
+<code class="hash">python3 -IBS verify.py</code>
+<p>Der Prüfer vergleicht 50 Dateien mit ihren SHA-256-Werten und wiederholt die Modellrechnungen offline. Eine separate Dezimalrechnung prüft die statistische Grenze. Die <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/pruefung/">Anleitung auf GitHub</a> beschreibt den Abgleich mit 21 Quelldateien.</p>
+<ul>
+<li><a href="pruefung/Stellungen.csv">Winkelstellungen (CSV)</a> · <a href="pruefung/Pruefplan.json">Prüfplan (JSON)</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/pruefung/Nachweis.md">Mathematische Herleitung</a></li>
+<li><a href="pruefung/q03_halter/Lauf.txt">Mechanik</a> · <a href="pruefung/q03_optik/Grenzen.txt">Plattentoleranzen</a> · <a href="pruefung/q03_spektrum/Lauf.txt">Spektrum</a> · <a href="pruefung/Analyse.txt">Analyseplatten</a></li>
+<li><a href="pruefung/q03_test/Lauf.txt">Richtungswechsel</a> · <a href="pruefung/Zeuge.txt">Gegenprobe</a> · <a href="pruefung/q03_kontrolle/Lauf.txt">Dezimalrechnung</a></li>
+<li><a href="pruefung/SHA256SUMS">Prüfsummen im Paket</a> · <a href="SHA256SUMS">Prüfsummen der Veröffentlichung</a></li>
+</ul>
+<details><summary>SHA-256 des ZIP-Archivs</summary><code class="hash">97e3a259ef4d6a98612aae006c2f08a79a208af3a4e072dbacc44fe5069ac737</code></details>
+</section>
+</main>
+<footer><a href="../x6_qgc_02_v0_1/index.html">X6-QGC-02 · Aufbau</a><a href="../x6_qgc_01_v0_1/index.html#mtp-p0">X6-QGC-01 · MTP-P0</a><a href="../../../../de/index.html#x6-qgc-03">Forschungsportal</a><a lang="en" href="../../../../index.html#x6-qgc-03">English portal</a></footer>
+</body></html>

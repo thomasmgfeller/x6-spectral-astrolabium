@@ -122,6 +122,7 @@ async function main() {
         }
       };
       const checkStudy = async (folder, downloads, date = previous) => {
+        await page.waitForURL(folder + 'index.html', {waitUntil: 'domcontentloaded'});
         assert.equal(page.url(), folder + 'index.html');
         assert.ok(await page.locator('time[datetime="' + date + '"]').count() > 0);
         assert.ok(await page.locator('#ergebnis').isVisible());
@@ -163,8 +164,29 @@ async function main() {
         ['pruefung/Kontrast.txt', 'ef6f2ccd1e544156539d621cb085e7e8bc222a57b776018efe4f610174c3ebac'],
         ['pruefung/Oeffnung.txt', '63eb3312e65fa50e01cc6ef295c993333b2a72dc7f672aa3d63dd33f751c2faa']
       ];
-      assert.match(await update.locator('a').innerText(), /X6-QGC-02/);
-      assert.equal(await update.locator('a').evaluate(a => a.href), designBase + 'index.html');
+      const testBase = base + 'research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/';
+      const testCard = page.locator('#x6-qgc-03');
+      const testFiles = [
+        ['pruefung/X6_QGC_03.html', '8f585941c8d63aee4b845e33d57313703b3db20ef9294bac9c3a5dbfcc9a43b0'],
+        ['pruefung/X6_QGC_03.pdf', '62c99b9661ed276b5b3cfc2f8f30f6365ffa47a787bc15c7f1c5b58fc5b05167'],
+        ['X6_QGC_03.zip', '97e3a259ef4d6a98612aae006c2f08a79a208af3a4e072dbacc44fe5069ac737'],
+        ['pruefung/Analyse.txt', 'dc5fa96bc0f30c2ff242ed5c3f99e1852f204a1211fbb225764a31e446d8d81b'],
+        ['pruefung/Pruefplan.json', 'a3a8a54d06cc0c0cb0b6e490652fe81d1e05b9b6b0ca77fd24b0e5741ed82223'],
+        ['pruefung/SHA256SUMS', 'df871c038d7d25cc8c139b8e3e32c6b00ba0fd18246d6acebe983b6f85f5b28f'],
+        ['pruefung/Stellungen.csv', '994a90960a91d6356ec725a092a2b6786009d44e089f6c224bc308b0fd081380'],
+        ['pruefung/Zeuge.txt', '192809d5b0c9c03585722dadebf15781413a339c9f0608f7a9b69869806f6aab'],
+        ['pruefung/q03_halter/Lauf.txt', '222dd642a9a0fa1a27cb3c60e0bf8b066702615e5f9cf11a09fb51e5a8caac33'],
+        ['pruefung/q03_kontrolle/Lauf.txt', '1295f05c3ae76d267e69321ac55ae01ce4c798e98642cf37899d9e010703b3ad'],
+        ['pruefung/q03_optik/Grenzen.txt', '0935db5eb72364aec04c9017d6e1fd35d47b6212934bcf96f7d48145c06c7528'],
+        ['pruefung/q03_spektrum/Lauf.txt', '987ad11daa7a125a3588d80630128b59d1c5c34d0e90b341fc7232fba9b43ba0'],
+        ['pruefung/q03_test/Lauf.txt', 'ef3b2c5e50ec98240e60ce04e620aca07c67e3d24e60a50fd74cd5c8beab5347']
+      ];
+      assert.match(await update.locator('a').innerText(), /X6-QGC-03/);
+      assert.equal(await update.locator('a').evaluate(a => a.href), testBase + 'index.html');
+      assert.match(await testCard.innerText(), /Hardware NOT_RUN · P3 HOLD/);
+      assert.deepEqual(await testCard.locator('a').evaluateAll(links => links.map(a => a.href)),
+                       ['index.html', testFiles[0][0] + '#s6', testFiles[0][0] + '#s10',
+                        testFiles[1][0], testFiles[2][0]].map(name => testBase + name));
       assert.match(await design.innerText(), /Hardware NOT_RUN · P3 HOLD/);
       assert.deepEqual(await design.locator('a').evaluateAll(links => links.map(a => a.href)),
                        ['index.html', designFiles[0][0] + '#weg', designFiles[1][0], designFiles[2][0]].map(name => designBase + name));
@@ -185,21 +207,42 @@ async function main() {
       assert.equal(await page.locator('.atlas-package a').evaluate(a => a.href),
                    'https://thomasmgfeller.github.io/x6-spectral-astrolabium/' + qgcBase.slice(base.length) + atlasZip);
       await update.locator('a').click();
-      await checkStudy(designBase, designFiles, latest);
-      const readSums = async url => {
-        const response = await page.request.get(url);
-        assert.equal(response.status(), 200);
-        return (await response.text()).trim().split(/\r?\n/);
+      const checkKit = async (folder, files, count) => {
+        await checkStudy(folder, files, latest);
+        const readSums = async name => {
+          const response = await page.request.get(folder + name);
+          assert.equal(response.status(), 200);
+          return (await response.text()).trim().split(/\r?\n/);
+        };
+        const publicSums = await readSums('SHA256SUMS');
+        const innerSums = await readSums('pruefung/SHA256SUMS');
+        assert.equal(innerSums.length, count);
+        for (const [name, digest] of files) {
+          assert.ok(publicSums.includes(digest + '  ' + name), name);
+          if (name.startsWith('pruefung/') && name !== 'pruefung/SHA256SUMS')
+            assert.ok(innerSums.includes(digest + '  ' + name.slice('pruefung/'.length)), name);
+        }
       };
-      const designSums = await readSums(designBase + 'SHA256SUMS');
-      const innerSums = await readSums(designBase + 'pruefung/SHA256SUMS');
-      assert.equal(innerSums.length, 49);
-      for (const [name, digest] of designFiles) {
-        assert.ok(designSums.includes(digest + '  ' + name), name);
-        if (name.startsWith('pruefung/') && name !== 'pruefung/SHA256SUMS')
-          assert.ok(innerSums.includes(digest + '  ' + name.slice('pruefung/'.length)), name);
-      }
+      await checkKit(testBase, testFiles, 50);
+      await page.locator('nav a[href$="#s6"]').click();
+      await page.waitForURL(testBase + testFiles[0][0] + '#s6', {waitUntil: 'domcontentloaded'});
+      assert.equal(page.url(), testBase + testFiles[0][0] + '#s6');
+      assert.equal(await page.locator('.live:visible').count(), 2);
+      assert.equal(await page.locator('#gesamt').innerText(), '0,952 Pp.');
+      await page.locator('#phase').fill('6');
+      assert.match(await page.locator('#rest').innerText(), /^-/);
+      assert.equal(await page.locator('#power').innerText(), '95,67 %');
+      await page.locator('#t0').fill('0.05');
+      assert.equal(await page.locator('#power').innerText(), '0,00 %');
+      await page.locator('#reset').click();
+      assert.equal(await page.locator('#power').innerText(), '95,67 %');
+      assert.equal(await page.locator('#gesamt').innerText(), '0,952 Pp.');
+      checks.push('X6-QGC-03 optical budget, test power, reset and offline kit');
+      await page.goto(base + lang);
+      await design.locator('a').first().click();
+      await checkKit(designBase, designFiles, 49);
       await page.locator('nav a[href$="#weg"]').click();
+      await page.waitForURL(designBase + designFiles[0][0] + '#weg', {waitUntil: 'domcontentloaded'});
       assert.equal(page.url(), designBase + designFiles[0][0] + '#weg');
       assert.equal(await page.locator('.live:visible').count(), 3);
       await page.locator('#ret').selectOption('.75');
@@ -1411,6 +1454,7 @@ async function main() {
                      expectedDigest, name);
       }
       await page.locator('nav a').first().click();
+      await page.waitForURL(scaleReport, {waitUntil: 'domcontentloaded'});
       assert.equal(page.url(), scaleReport);
       assert.equal(await page.locator('section[id^="s"]').count(), 12);
       assert.match(await page.locator('h1').innerText(), /Wirkung des diskreten Staubmodells/);

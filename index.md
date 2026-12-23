@@ -3,7 +3,7 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
-**23 December 2026** · [X6-QGC-02 · How can we verify two optical paths?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/)
+**23 December 2026** · [X6-QGC-03 · What can the optical path test establish?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/)
 
 **X6-QGC-01 · Visual atlas** · [View all 7 plates (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Visual atlas · PDF (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Bildatlas.pdf) · [Images and verification code · ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip)
 
@@ -59,6 +59,18 @@ Four settings, each with 4,000 time windows. In 8,972 of the 16,000 windows, exa
 Choose “03 · Daten-Replay” in the German notebook, then select “Synthetisches Beispiel laden” to load the example.
 
 [Explore the design and schematic →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/experiments/photonic-two-qubit/README.md)
+
+### X6-QGC-03 · MTP-P0 · How precise must the optics be?
+
+Even at 99.995% visibility, the model can exceed the phase error budget. Vary the phase or transmission to see how the predicted accuracy and statistical power change.
+
+**Design study · Hardware NOT_RUN · P3 HOLD**
+
+- [Open study (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/index.html)
+- [Error budget (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/pruefung/X6_QGC_03.html#s6)
+- [Loss calculator (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/pruefung/X6_QGC_03.html#s10)
+- [Research report (PDF, DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/pruefung/X6_QGC_03.pdf)
+- [Reproduction kit (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_03_v0_1/X6_QGC_03.zip)
 
 ### X6-QGC-02 · MTP-P0 · What the count curve leaves open
 
