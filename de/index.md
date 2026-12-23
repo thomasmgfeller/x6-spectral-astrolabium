@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**23. Dezember 2026** · [X6-SCALE I1.16 · Was bestimmt die kausale Vergangenheit bei 6 und 7?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_reaktionen_6_7_v1_0/)
+**23. Dezember 2026** · [X6-SCALE I1.17 · Wie verteilt sich das Gewicht auf 4, 5 und 6?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_geschwister_4_5_6_v1_0/)
 
 [Photonik-Laborbuch öffnen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
@@ -80,6 +80,17 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 ## CST-DUST · Staubball · Wie lässt sich der Radius eines Staubballs aus Kausaldaten bestimmen?
 
 Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
+
+### I1.17 · Gewichtsaufteilung bei 4, 5 und 6
+
+23. Dezember 2026
+
+Zwei stationäre Lösungen haben dieselbe Vorgeschichte und dieselbe Gewichtssumme bei 4, 5 und 6. Bei anderen Endanschlüssen erhält Ereignis 6 einen anderen Anteil. Der interaktive Vergleich zeigt, welche Grössen dabei gleich bleiben.
+
+**P3 HOLD · Die Rekonstruktion erfordert zusätzliche Modellannahmen und die Uhr bei 3.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_geschwister_4_5_6_v1_0/index.html)
+- [P und Q vergleichen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_geschwister_4_5_6_v1_0/X6_SCALE_I1_17.html)
 
 ### I1.16 · Reaktionsbedingungen bei 6 und 7
 

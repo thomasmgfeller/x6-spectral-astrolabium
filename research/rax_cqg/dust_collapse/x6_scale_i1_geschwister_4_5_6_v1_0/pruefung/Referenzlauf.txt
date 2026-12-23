@@ -1,0 +1,53 @@
+PASS SHA-256 387 Dateien.
+--- projektion.py
+N 25 | Spalten 452 neutral 73 mit Kind 18 | neutrale ungeordnete Paare mit allen Kindern 1161
+Ohne 7 und Ausgänge in der Endvergangenheit 440 61 14 763
+N 26 | Spalten 488 neutral 109 mit Kind 54 | neutrale ungeordnete Paare mit allen Kindern 2133
+Ohne 7 und Ausgänge in der Endvergangenheit 468 89 42 1351
+Grenzfall Y | Fehler Uhr × 1e16 [1118233577602, 1118233577603] Fehler A7 × 1e10 [2345105884310, 2345105884311]
+PASS | 216 Fälle, maximale Abweichung Uhr < 3.3e-92, A7 < 6.8e-86.
+--- frei.py
+PASS | 37 Gleichungen, alle Zielpaare des Rechtecks, Bild < 0.801, q < 0.00022.
+A6 in [-0.036298, -0.036278], A7 in [0.285434, 0.287434], 0.33 < Anteil A < 0.67.
+--- sechs.py
+V0 t3* | 10^12 tA,tB ab 9221220252876 7598999446513 | 10^16 w6 ab 311612286679263
+V1 t3* | 10^12 tA,tB ab 9238776549399 7581443152452 | 10^16 w6 ab 311426724753436
+PASS | gleiche P6 und t6 | w6(V0)-w6(V1) > 1.85561925826e-5 | Bilanzabstand > 2.16463173938e-5
+V0 t3-Polynom | 10^12 tA,tB ab 9221220252876 7598999446513 | 10^16 w6 ab 311612286679263
+V1 t3-Polynom | 10^12 tA,tB ab 9238776549399 7581443152452 | 10^16 w6 ab 311426724753436
+PASS | gleiche P6 und t6 | w6(V0)-w6(V1) > 1.85561925826e-5 | Bilanzabstand > 2.16463173938e-5
+PASS | gleicher Anteil 0.87501364586502... | t3*, w16*, w18*, w19* | w6*-w6 > 3.01612314945e-6 | w21-w21* > 2.84489346699e-8
+--- sieben.py
+PASS | N26 Determinante [-27240, -27217] | beide Spaltenmuster und alle Nenner getrennt.
+L 25 | Ideale 506 | Einzelschritte 1563
+L 26 | Ideale 518 | Einzelschritte 1591
+B 25 | Ideale 506 | Einzelschritte 1563
+B 26 | Ideale 518 | Einzelschritte 1591
+U 25 | Ideale 506 | Einzelschritte 1563
+U 26 | Ideale 518 | Einzelschritte 1591
+PASS | 3072 Ideale und 9462 legale Schritte an sechs Kontrollpunkten.
+Obere Schranken in Einheiten 1e-110, 1e-85, 1e-92, 1e-92, 1e-101
+N | Uhr 7 | Uhren 8–10 | Gewichte 8–10 | Rest | normierte Differenz
+25 | 239 | 225 | 396 | 809 | 539
+26 | 312 | 87 | 265 | 541 | 361
+PASS | 216 Vorwärtsläufe, 7344 Gleichungen, 216 Eingriffe bei 7.
+--- abschlussprobe.py
+33 | Werte x 10^16 ab -363634585310578 2854045289762463 409534675085619 65359108021056
+AB | Differenz zu 33 ab | A6 x 10^10 | A7 x 10^8 | w16 x 10^15 | w19 x 10^16
+00 1508058 205818 -1646091 -370531
+01 1215995 439373 -1344371 -254401
+02 1507663 -2751389 2884056 224292
+03 754029 102909 -823046 -185266
+11 923932 672928 -1042651 -138272
+12 1215599 -2517834 3185776 340421
+13 461966 336464 -521326 -69136
+22 1507267 -5708595 7414203 819115
+23 753633 -2854298 3707101 409557
+PASS | je Rang 2 der Differenzen fuer A6, A7 und w16, w19.
+PASS | 10 Ordnungen, 45 Paare. Mindestabstaende A6 A7 w16 w19 t3 t7 T w6 > 3.9533e-8 1.02909e-3 2.196e-10 4.699e-12 3.841e-11 4.907e-10 4.129e-10 3.3899e-8
+PASS | 10 Meldungen exakt. Mit I1.6-Fehlerzielen 3 fuer das Paar, 2 allein fuer w19.
+--- ansicht.py
+PASS | HTML. 10 Endpaare, 80 strikte Intervalle der Breite 1e-18.
+PASS I1.16 | Frühe Präparation allein reicht nicht. Bedingte Rekonstruktion bei 7. P3 HOLD.
+Referenz I1.15 PASS I1.15. Beide Protokolle bestätigt. P3 HOLD.
+PASS I1.16. Beide Protokolle bestätigt. P3 HOLD.

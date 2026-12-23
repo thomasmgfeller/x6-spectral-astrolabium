@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie verteilt sich die Summe auf 4, 5 und 6? · X6-SCALE I1.17</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#12344a;--green:#00655e;--rust:#984021;--line:#cddedc;--paper:#f3f6f3}
+body{margin:0;font:17px/1.52 system-ui,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+header{background:#103248;color:white;border-top:5px solid #6ad9bf}
+main,header>div,footer{max-width:900px;margin:auto;padding:clamp(15px,4vw,36px)}
+h1,h2{font:500 clamp(1.75rem,5vw,2.5rem)/1.12 Georgia,serif;text-wrap:balance;margin:.35em 0}
+h2{font-size:clamp(1.55rem,4.3vw,2rem)}
+h3{font-size:1rem;margin:.4em 0}
+p{margin:.55rem 0 .95rem;max-width:76ch}
+header p{color:#e2f5f3}
+.eyebrow{font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:.78rem;color:var(--green)}
+header .eyebrow{color:#9eedda;display:flex;justify-content:space-between}
+small,.hint{display:block;color:#42616c;font-size:.9rem}
+section+section{border-top:2px solid var(--line);margin-top:30px;padding-top:26px}
+.card,details{padding:clamp(12px,2.4vw,22px);background:white;border:1px solid var(--line);border-radius:11px;margin:14px 0}
+details{padding-block:6px}
+summary{font-weight:650;cursor:pointer;padding:.68em 0}
+.controls{display:flex;flex-wrap:wrap;gap:.55em}
+button{color:var(--ink);font:600 .98rem system-ui;background:white;min-height:47px;cursor:pointer;border:1px solid #86a9a7;border-radius:7px;padding:.55em .9em}
+button:hover{background:#e9f5f0}
+button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+:focus-visible{outline:3px solid #d6732c;outline-offset:3px}
+.total,.choice{display:flex;align-items:center;justify-content:space-between;gap:.6em;flex-wrap:wrap}
+.total{background:#dcf2ec;border-left:4px solid var(--green);padding:.6em .8em;border-radius:4px}
+.total strong{color:var(--green);font-size:1.23em}
+table{font-size:.96rem;border-collapse:collapse;width:100%;margin:.55rem 0 1rem;text-align:right}
+th,td{border-bottom:1px solid var(--line);padding:.5em .35em}
+th:first-child{text-align:left}
+td{white-space:nowrap}
+thead{color:#496372;font-size:.9em}
+thead th{font-weight:600}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:none}
+.emph{background:#e6f4ef;color:var(--green);font-weight:700}
+.accent{font-weight:700;color:var(--rust)}
+.stack{height:16px;border-radius:6px;overflow:hidden;display:flex;margin-top:1rem}
+.stack div{background:var(--green);border-right:2px solid white}
+.stack div+div{background:#4286a4}
+.stack div:last-child{background:var(--rust);border:0}
+.legend{display:flex;justify-content:space-around;font-size:.9em;margin-top:4px;font-weight:650}
+.legend span:first-child{color:var(--green)}
+.legend span:nth-child(2){color:#296783}
+.legend span:last-child{color:var(--rust)}
+.end{padding:.6em .15em;font-size:.95em;line-height:1.6}
+label{font-weight:650}
+input[type=range]{width:100%;accent-color:var(--green);min-height:46px;margin:0;cursor:pointer}
+.range{display:flex;justify-content:space-between;color:#45626e;font-size:.82em;margin-top:-.4em}
+output{color:var(--green);font-weight:700}
+.callout{padding:.8em 1em;border-left:4px solid #bc6134;background:#fbefe5}
+#clock td:first-of-type{text-align:left}
+#clock th:first-child{width:8%}
+footer{padding-top:0}
+@media(max-width:625px){
+body{font-size:16px}
+table{font-size:clamp(.84rem,3.3vw,.98rem)}
+td,th{padding:.54em .15em}
+#pairtab, #pairtab tbody,#pairtab tr,#pairtab th,#pairtab td{display:block}
+#pairtab thead{display:none}
+#pairtab tr{padding:.35rem 0;border-bottom:1px solid var(--line)}
+#pairtab td{display:flex;justify-content:space-between;border:0;padding:.18rem .35rem}
+#pairtab td:before{content:attr(data-case)}
+#pairtab th{padding:.1rem .35rem;border:0}
+.controls button{flex:auto;padding:.45rem}
+.total strong{font-size:1.06em}
+}
+@media(max-width:380px){body{font-size:15px}main{padding:11px}.card,details{padding-inline:9px}table{font-size:.8rem}}
+@media print{section+section{break-before:page}.controls,input,.range{display:none}tr,.card{break-inside:avoid}header,header p,header .eyebrow{color:var(--ink);background:white}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="eyebrow"><span>X6-SCALE · I1.17</span><span>P3 HOLD</span></div>
+<h1>Wie verteilt sich die Summe auf 4, 5 und 6?</h1>
+<p>Die drei Geschwister kennen dieselbe Vergangenheit. Selbst wenn sie auch die gemeinsame Gewichtssumme kennen, bleibt ihre Aufteilung offen. Zwei Versuche zeigen, was sich ändern kann.</p>
+<div class="eyebrow">N26 · L · D = 1941 · a = 0 · s = +1 · W = 2049</div>
+</div></header>
+<main>
+<noscript>Bitte JavaScript aktivieren. Diese Datei arbeitet vollständig offline.</noscript>
+<section>
+<div class="eyebrow">01 · Zwei gleich schwere Enden</div>
+<h2>Gleiche Summe, zwei Verteilungen</h2>
+<p>Wechseln Sie zwischen den stationären Lösungen P und Q. Die direkten Eltern der Enden ändern sich. Der Gesamtbetrag M und die Felder der vier Vorgänger bleiben exakt gleich.</p>
+<div class="card">
+<div class="choice"><div class="controls" aria-label="Lösung wählen"><button type="button" id="p" aria-pressed="true">Fall P</button><button type="button" id="q" aria-pressed="false">Fall Q</button></div><strong>Je Ende 2⁻²¹</strong></div>
+<div class="end" id="parents"></div>
+<div class="total"><span>Summe M in P und Q</span><strong id="shared"></strong></div>
+<table id="pairtab" aria-label="Gewichte im direkten Vergleich">
+<thead><tr><th>Gewicht</th><th>Fall P</th><th>Fall Q</th><th>Q − P</th></tr></thead>
+<tbody id="pair"></tbody></table>
+<div class="stack" aria-hidden="true"><div></div><div></div><div></div></div>
+<div class="legend" id="legend"></div>
+<p role="status" id="shift"></p>
+<small>Die Balken zeigen Anteile an M im tatsächlichen Massstab. Die kleinen Unterschiede sind in der Spalte Q − P genauer erkennbar.</small>
+</div>
+<details><summary>Uhren, Gewichte und gemeinsame Werte</summary>
+<table aria-label="Gemeinsame Werte"><tbody id="common"></tbody></table>
+<table aria-label="Enduhren"><thead><tr><th>Uhr</th><th>Fall P</th><th>Fall Q</th></tr></thead><tbody id="ends"></tbody></table>
+<p class="hint">A und B sind die beiden Enden dieses Versuchs. Ihre einzelnen Uhren unterscheiden sich. Das arithmetische Mittel ist exakt gleich. Die Gleichheiten folgen aus dem gemeinsamen System mit 72 Gleichungen und den bewiesenen Identitäten.</p>
+</details>
+<p class="callout">Wer bei Ereignis 6 aus der gemeinsamen Vorgeschichte und der Summe nur einen Wert vorhersagt, weicht in mindestens einem Fall um mehr als 0,0000177386 ab.</p>
+</section>
+<section>
+<div class="eyebrow">02 · Erweiterung mit sechs Enden</div>
+<h2>Feste Anschlüsse, bewegliche Enduhren</h2>
+<p>Hier gilt eine andere Ordnung mit einem eigenen Ausgangswert für M. Die Verbindungen und die Gewichte aller sechs Enden stehen nun fest. Verändern Sie den Betrag δ. Die Gewichte bei 4 und 5 steigen jeweils um δ, das bei 6 sinkt um 2δ. Gleichzeitig verschieben sich die sechs Enduhren.</p>
+<div class="card">
+<div class="total"><span>Summe M für jedes δ</span><strong id="sum6"></strong></div>
+<table aria-label="Veränderte Aufteilung"><thead><tr><th>Ereignis</th><th>Gewicht</th><th>Anteil an M</th></tr></thead><tbody id="weights"></tbody></table>
+<div class="choice"><label for="slider">Änderung δ</label><output id="delta" for="slider" aria-live="polite"></output></div>
+<input type="range" min="-1250" max="1250" value="0" step="1" id="slider">
+<div class="range"><span>−1,25 · 10⁻⁶</span><span>0</span><span>+1,25 · 10⁻⁶</span></div>
+<div class="controls" style="margin-top:1rem"><button type="button" id="left">Minimum</button><button type="button" id="zero">Nullpunkt</button><button type="button" id="right">Maximum</button></div>
+<p class="hint">Ein Schritt entspricht 10⁻⁹. Der Nachweis umfasst alle Zwischenwerte des Intervalls, auch zwischen den 2 501 Reglerstellungen.</p>
+</div>
+<div class="card">
+<h3>Die sechs Enduhren</h3>
+<p class="hint">Alle sechs Enden haben 23 und 24 als direkte Eltern. Die zweite Spalte nennt die zusätzlichen Eltern. λ ist der jeweilige Anteil am festen Endgewicht H = 2⁻²⁰.</p>
+<table id="clock" aria-label="Enduhren und Gewichtsanteile"><thead><tr><th>Nr.</th><th>Zusatz</th><th>λ</th><th>Enduhr</th></tr></thead><tbody id="times"></tbody></table>
+<div class="total"><span>Gewichtetes Uhrenmittel</span><strong id="mean"></strong></div>
+<p class="hint">Das gewichtete Mittel bleibt konstant. Sämtliche 35 stationären Gleichungen bleiben erfüllt. Die Rechnung vergleicht verschiedene vollständige Lösungen.</p>
+</div>
+<details><summary>Wie werden die Anzeigen berechnet?</summary>
+<p>Für k von −1250 bis 1250 gilt δ = k · 10⁻⁹. Aus den Ausgangsgewichten x, x, y werden x + δ, x + δ, y − 2δ. In der Reihenfolge der Tabelle gelten r = (−1, 5, 1, −5, −4, 4) und</p>
+<p><strong>Tᵢ = T + B rᵢ δ / (64 H λᵢ)</strong></p>
+<p id="constants"></p>
+<p>Im Ausgangspunkt zeigen alle Enduhren T. Die Verschiebungen gleichen sich im gewichteten Mittel aus, weil die Summe der sechs rᵢ null ist. Die zusätzlichen Eltern und Anteile sind in diesem Versuch fest vorgegeben.</p>
+</details>
+</section>
+</main>
+<footer><p><strong>Interne Modellprüfung · Offene Variante A</strong></p>
+<p class="hint">Die Ansicht verwendet geprüfte Ausgangsdaten und rechnet die angegebenen Änderungen mit ganzen Zahlen nach. Sie löst die stationären Gleichungen nicht neu. Eingebettet sind untere Grenzen von Intervallen der Breite 10⁻¹⁸. Der Anzeigefehler liegt unter einer Einheit der letzten gezeigten Stelle. Rundungen können sichtbare Summen geringfügig verändern.</p>
+<p class="hint">Im vollständigen Prüfpaket enthalten paar.py und sechsenden.py die mathematischen Prüfungen. ansicht.py gleicht die Ausgangsdaten mit dem Prüfprotokoll ab. Aus den Vergleichen folgt keine physikalische Rückwirkung aus der Zukunft.</p></footer>
+<script id="data" type="text/plain">
+3166665284564726964 3869268483317856741 99654413897927064 34261357476021892 34261357476021892 31131698945883279 8534432407097569308 8285787296248115308 8410109851672842308 40953466972818241 6535910795000293 7000000057842628581
+3166665284564726964 3869268483317856741 99654413897927064 34243618856143230 34243618856143230 31167176185640604 9205968638769560888 7614251064576123728 8410109851672842308 40953466972818241 6535910795000293 7000000057842628581
+3166665283585554099 3869268483907615422 99654406631600067 34334209136430460 34334209136430460 30985988358739145 8410109804751921762 1166527954483991599 6452682644880110128
+</script>
+<script id="math">
+const [P,Q,R]=document.getElementById('data').textContent.trim().split(/\n/).map(row=>row.trim().split(/\s+/).map(BigInt));
+const E=10n**18n, factor=[-1n,5n,1n,-5n,-4n,4n], units=[9n,9n,9n,9n,2n,2n];
+function num(x,k=12,den=E,plus=false){
+ const a=x<0n?-x:x;
+ const u=((a*10n**BigInt(k)+den/2n)/den).toString().padStart(k+1,'0');
+ return (x<0n?'−':plus&&x>0n?'+':'')+u.slice(0,-k)+','+u.slice(-k);
+}
+function perc(x,m){return num(100n*x,6,m)+' %'}
+function weights(u,m){return u.map(x=>[num(x),perc(x,m)])}
+function pair(i){
+ const data=i?Q:P;
+ return {sum:num(data[2]),rows:weights(data.slice(3,6),data[2]),
+   diff:[3,4,5].map(j=>num(Q[j]-P[j],12,E,true))};
+}
+function six(k){
+ const n=BigInt(k),d=n*10n**9n;
+ const clocks=factor.map((a,j)=>{
+   const v=64n*10n**9n*units[j];
+   return num(R[6]*v+R[7]*n*a*40n*1048576n,10,E*v)
+ });
+ return {delta:num(d,9,E,true),sum:num(R[2]),mean:num(R[6]),clocks,
+   rows:weights([R[3]+d,R[4]+d,R[5]-2n*d],R[2])};
+}
+</script>
+<script>
+const el=id=>document.getElementById(id);
+const row=(a,b)=>'<tr><th scope="row">'+a+'</th>'+b.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+function choose(i){
+ el('p').setAttribute('aria-pressed',String(!i));el('q').setAttribute('aria-pressed',String(!!i));
+ const use=pair(i),base=pair(0),alt=pair(1);
+ el('shared').textContent=use.sum;
+ el('parents').textContent=i?'A ← 12, 23, 24　 B ← 14, 23, 24':'A ← 11, 23, 24　 B ← 11, 13, 23, 24';
+ const cell=(label,value,cls)=>'<td data-case="'+label+'" class="'+cls+'">'+value+'</td>';
+ el('pair').innerHTML=['w₄','w₅','w₆'].map((name,j)=>'<tr><th scope="row">'+name+'</th>'+
+  cell('Fall P',base.rows[j][0],i?'':'emph')+cell('Fall Q',alt.rows[j][0],i?'emph':'')+
+  cell('Q − P',use.diff[j],j===2?'accent':'')+'</tr>').join('');
+ el('legend').innerHTML=use.rows.map((r,j)=>'<span>'+ (4+j)+' · '+r[1]+'</span>').join('');
+ document.querySelectorAll('.stack div').forEach((e,j)=>e.style.width=use.rows[j][1].replace(',','.').replace(' ',''));
+ el('shift').textContent='Fall '+(i?'Q':'P')+' weist Ereignis 6 das Gewicht '+use.rows[2][0]+' zu. In Q ist es um '+use.diff[2].slice(1)+' grösser als in P.';
+}
+el('common').innerHTML=['Uhr bei 3','Uhr bei 4, 5 und 6','Gewicht bei 16','Gewicht bei 19','Uhr bei 7','Endmittel'].map((x,j)=>row(x,[num(P[[0,1,9,10,11,8][j]])])).join('');
+el('ends').innerHTML=[6,7].map((j,i)=>row('AB'[i],[num(P[j],9),num(Q[j],9)])).join('');
+el('p').onclick=()=>choose(0);el('q').onclick=()=>choose(1);choose(0);
+function set(k){
+ const res=six(k);
+ el('slider').value=k;el('slider').setAttribute('aria-valuetext',res.delta);
+ for(const id of ['delta','mean'])el(id).textContent=res[id];
+ el('sum6').textContent=res.sum;
+ el('weights').innerHTML=res.rows.map((v,j)=>row(j+4,v)).join('');
+ el('times').innerHTML=res.clocks.map((t,j)=>row(j+1,[['–','11','13','11, 13','12','12, 13'][j],units[j]+'/40',t])).join('');
+}
+el('slider').oninput=()=>set(el('slider').value);
+for(const [id,k] of [['left',-1250],['zero',0],['right',1250]])el(id).onclick=()=>set(k);
+el('constants').textContent='T = '+num(R[6])+', B = '+num(R[7])+'. Die gemeinsame Uhr der Ereignisse 23 und 24 beträgt '+num(R[8])+'.';
+set(0);
+</script>
+</body></html>

@@ -33,6 +33,12 @@ ROOT_FILES = {
 # These two applications construct some data URLs dynamically. Keep the complete
 # app/ tree above and these external payloads; do not depend on JS string parsing.
 RUNTIME_FILES = {
+    # X6-SCALE I1.17, weight distribution among siblings 4, 5 and 6.
+    'research/rax_cqg/dust_collapse/x6_scale_i1_geschwister_4_5_6_v1_0/README.md',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_geschwister_4_5_6_v1_0/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_geschwister_4_5_6_v1_0/pruefung/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_geschwister_4_5_6_v1_0/pruefung/Lauf.txt',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_geschwister_4_5_6_v1_0/X6_SCALE_I1_17_Pruefpaket.zip',
     # X6-SCALE I1.16, reaction conditions at events 6 and 7.
     'research/rax_cqg/dust_collapse/x6_scale_i1_reaktionen_6_7_v1_0/README.md',
     'research/rax_cqg/dust_collapse/x6_scale_i1_reaktionen_6_7_v1_0/SHA256SUMS',
