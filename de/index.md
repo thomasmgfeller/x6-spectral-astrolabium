@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**23. Dezember 2026** · [X6-QGC-01 · MTP-P0 mit dem geplanten Photonikaufbau](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/)
+**23. Dezember 2026** · [X6-QGC-02 · Wie lassen sich zwei Lichtwege nachweisen?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/)
 
 **X6-QGC-01 · Bildatlas** · [Alle 7 Tafeln ansehen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Bildatlas · PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Bildatlas.pdf) · [Bildpaket und Prüfcode · ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip)
 
@@ -59,6 +59,17 @@ Vier Einstellungen mit je 4.000 Zeitfenstern. In 8.972 der insgesamt 16.000 Fens
 Im Laborbuch „03 · Daten-Replay“ wählen und „Synthetisches Beispiel laden“ antippen.
 
 [Versuchsplanung und Prinzipschema ansehen →](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/experiments/photonic-two-qubit/README.md)
+
+### X6-QGC-02 · MTP-P0 · Was die Zählkurve offenlässt
+
+Im Modell liefert das Licht dieselbe Zählkurve, selbst wenn beide Strahlversetzer fehlen. Sperren Sie im Rechner einen Weg und vergleichen Sie die beiden Ausgänge.
+
+**15 Einstellungen im Modell · Hardware NOT_RUN · P3 HOLD**
+
+- [Studie öffnen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/index.html)
+- [Wegprobe ausprobieren →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/pruefung/X6_QGC_02.html#weg)
+- [Forschungsbericht (PDF) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/pruefung/X6_QGC_02.pdf)
+- [Reproduktionspaket (ZIP) ↓](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/X6_QGC_02.zip)
 
 ### X6-QGC-01 · MTP-P0 · Ein Photon, zwei Wege
 

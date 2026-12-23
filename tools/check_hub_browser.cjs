@@ -147,8 +147,27 @@ async function main() {
         ['mtp-p0/Stellungen.csv', 'e9e139f6013c5e3730d577963dedd67a66ee190451bbc9b0e5123002566de3ae'],
         ['mtp-p0/Messplan.json', '90554590f2208514261cfd7f8b05f284cdc21a0e317e1b868d9297d4c75bd391']
       ];
-      assert.match(await update.locator('a').innerText(), /X6-QGC-01.*MTP-P0/);
-      assert.equal(await update.locator('a').evaluate(a => a.href), qgcBase + 'index.html');
+      const designBase = base + 'research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/';
+      const design = page.locator('#x6-qgc-02');
+      const designFiles = [
+        ['pruefung/X6_QGC_02.html', '6054305cc54acc40917d5e6d4fae006ba99758507c5f5cf0f52d16ad8fae207d'],
+        ['pruefung/X6_QGC_02.pdf', 'e538cef9575619a5b0171995b826379f62a560ccbde9058f980c322b39e4ddfd'],
+        ['X6_QGC_02.zip', 'f4e1d6eb3511ee9812bda83a1321a104add01d935f2a8df51cb95b0e3ba4e9d1'],
+        ['pruefung/X6_QGC_02_Stellprobe.pdf', 'fbcd6b3879df07565c76768a6fe1747fac32811cd3dfb649741abcb0c5014a54'],
+        ['pruefung/SHA256SUMS', 'ed9128d12ffee1b2f9f5eae6680de05e1b0b29769d3a7a221485f70cfd7d989f'],
+        ['pruefung/Winkel.csv', '99c9fa4f88096b14b9427169a5959365ce169ac17a8fff338a74246f39fbbb64'],
+        ['pruefung/Pruefplan.json', 'f33fa74e6e719d547b8b7dcde9e03a0c7ef338e18b32bd6a7885df6af6bd3d64'],
+        ['pruefung/Stueckliste.json', '1e820bae5f6d4ee02ced0f310ac89936cdb5e81360ded0dd2dcb57297eea3868'],
+        ['pruefung/Optik.txt', '8c574fd8d6b839dd836d6f2ef54a05d55efe66c3daf6a30acd6366747c3bcaba'],
+        ['pruefung/Budget.txt', 'e7104437e89378276564507b1351834d1e7755c4beaec8ec1969ee5d509c1012'],
+        ['pruefung/Kontrast.txt', 'ef6f2ccd1e544156539d621cb085e7e8bc222a57b776018efe4f610174c3ebac'],
+        ['pruefung/Oeffnung.txt', '63eb3312e65fa50e01cc6ef295c993333b2a72dc7f672aa3d63dd33f751c2faa']
+      ];
+      assert.match(await update.locator('a').innerText(), /X6-QGC-02/);
+      assert.equal(await update.locator('a').evaluate(a => a.href), designBase + 'index.html');
+      assert.match(await design.innerText(), /Hardware NOT_RUN · P3 HOLD/);
+      assert.deepEqual(await design.locator('a').evaluateAll(links => links.map(a => a.href)),
+                       ['index.html', designFiles[0][0] + '#weg', designFiles[1][0], designFiles[2][0]].map(name => designBase + name));
       assert.match(await qgcCard.innerText(), /Hardware NOT_RUN · P3 HOLD/);
       assert.deepEqual(await qgcCard.locator('a').evaluateAll(links => links.map(a => a.href)),
                        ['index.html', mtp[0][0] + '#s5', mtp[1][0], mtp[2][0]].map(name => qgcBase + name));
@@ -166,6 +185,33 @@ async function main() {
       assert.equal(await page.locator('.atlas-package a').evaluate(a => a.href),
                    'https://thomasmgfeller.github.io/x6-spectral-astrolabium/' + qgcBase.slice(base.length) + atlasZip);
       await update.locator('a').click();
+      await checkStudy(designBase, designFiles, latest);
+      const readSums = async url => {
+        const response = await page.request.get(url);
+        assert.equal(response.status(), 200);
+        return (await response.text()).trim().split(/\r?\n/);
+      };
+      const designSums = await readSums(designBase + 'SHA256SUMS');
+      const innerSums = await readSums(designBase + 'pruefung/SHA256SUMS');
+      assert.equal(innerSums.length, 49);
+      for (const [name, digest] of designFiles) {
+        assert.ok(designSums.includes(digest + '  ' + name), name);
+        if (name.startsWith('pruefung/') && name !== 'pruefung/SHA256SUMS')
+          assert.ok(innerSums.includes(digest + '  ' + name.slice('pruefung/'.length)), name);
+      }
+      await page.locator('nav a[href$="#weg"]').click();
+      assert.equal(page.url(), designBase + designFiles[0][0] + '#weg');
+      assert.equal(await page.locator('.live:visible').count(), 3);
+      await page.locator('#ret').selectOption('.75');
+      assert.deepEqual(await page.locator('#signals b').allTextContents(), ['0,854', '0,000', '0,146', '0,000']);
+      await page.locator('#arms').selectOption('00');
+      assert.match(await page.locator('#cond').innerText(), /nicht definiert/);
+      await page.locator('#pol').fill('0');
+      assert.match(await page.locator('#needed').innerText(), /unerreichbar/);
+      assert.equal(await page.locator('#subtotal b').last().innerText(), '16');
+      checks.push('X6-QGC-02 path test, transmission, open prices, 1:1 templates and reproduction kit');
+      await page.goto(base + lang);
+      await qgcCard.locator('a').first().click();
       await checkStudy(qgcBase, qgcFiles, latest);
       const qgcSums = await page.request.get(qgcBase + 'SHA256SUMS');
       assert.equal(qgcSums.status(), 200);

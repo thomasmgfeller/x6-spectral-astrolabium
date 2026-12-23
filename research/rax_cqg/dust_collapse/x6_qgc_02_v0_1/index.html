@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6-QGC-02 · Wie lassen sich zwei Lichtwege nachweisen?</title>
+<meta name="description" content="Ein optischer Entwurf für MTP-P0 hinter FC_A+. Die Wegprobe zeigt, warum eine Interferenzkurve allein die Trennung der beiden Strahlen nicht belegt. Mit Forschungsbericht, Stellprobe und Reproduktionspaket.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1,h2,h3{text-wrap:balance;hyphens:auto}
+h1{font:500 clamp(2.1rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font:600 clamp(1.45rem,4vw,1.85rem)/1.22 Georgia,serif;margin:0 0 .55em}
+h3{color:#05675e;font-size:1.08em;line-height:1.35;margin:0 0 .65em}
+p{margin:.6em 0 1em}p,li,th,td{hyphens:auto}
+small{display:block;color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+a{color:#05675e;text-underline-offset:3px}
+header .back{display:inline-block;color:#bfebdf;margin-bottom:1.2rem;font-size:.96rem}
+header p{max-width:66ch}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:not(:first-child){background:transparent;color:white;border:1px solid #9fb8c9}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+:focus-visible{outline:3px solid #d87d28;outline-offset:4px}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}main p:last-child{margin-bottom:.35em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+article{min-width:0;background:white;border-top:4px solid #06746c;border-radius:8px;padding:1.1rem}
+article+article{border-color:#416d95}article+article h3{color:#335c81}
+article p{margin:0}article strong{display:block;font:600 clamp(1.35rem,4vw,1.65rem)/1.25 Georgia,serif;margin-bottom:.33em}
+table{border-collapse:collapse;width:100%;font-size:.96em;text-align:left;margin:.8em 0}
+caption{text-align:left;color:#415c68;font-size:.94em;padding-bottom:.5rem}
+th,td{padding:.62rem .8rem;vertical-align:top;border-bottom:1px solid #c9d8d5}
+thead{background:#102e40;color:white}tbody{background:white}tbody tr:nth-child(even){background:#eaf3ef}
+th,td{text-align:left}
+.note,.rule{padding:12px 16px;background:#fff1eb;border-left:4px solid #a54125;color:#68341e}
+.rule{background:#dcf2ec;border-color:#06746c;color:#103647}
+.small{font-size:.92em;color:#415c68}
+summary{cursor:pointer;font-weight:650;color:#05675e;padding:.7em 0}
+ul{padding-left:1.3em}li+li{margin-top:.48em}
+code{overflow-wrap:anywhere;font-size:.9em}
+.hash{display:block;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+@media(min-width:601px) and (max-width:855px){nav a{flex:1 1 42%;text-align:center}}
+@media(min-width:856px){nav{font-size:.94em;gap:.58rem}nav a{padding:.8em .85em}}
+footer{padding-top:0;font-size:.9em;display:flex;flex-wrap:wrap;gap:.75em 1.25em}
+@media(max-width:600px){.cols{grid-template-columns:1fr}nav a{width:100%;text-align:center}footer a{padding:.3rem 0}}
+th:nth-child(n+2),td{text-align:right}
+
+@media(max-width:560px){body{font-size:16px}th,td{padding:.52rem .28rem}table{font-size:.88em;table-layout:fixed}th:first-child{width:48%}}
+@media print{body{background:white;font-size:11pt}header{background:white;color:#102e40}header small,header .back,nav a,nav a:not(:first-child){color:#102e40}article,table,.note,.rule{break-inside:avoid}}
+figure{margin:1.5rem 0}.diagram{overflow:auto;border-radius:.55rem}svg{width:100%;min-width:560px;height:auto;display:block}
+figcaption{margin-top:.6rem;font-size:.93em;color:#415c68}.cols a{display:inline-block;margin-top:.8em;font-weight:600}
+@media(max-width:560px){th:first-child{width:38%}}@media print{.diagram{overflow:visible}svg{min-width:0}}
+</style></head>
+<body>
+<header><div>
+<a class="back" href="../../../../de/index.html#x6-qgc-02">← X6-Forschungsportal</a>
+<small>X6-QGC-02 · MTP-P0 · <time datetime="2026-12-23">23. Dezember 2026</time></small>
+<h1>Wie lassen sich zwei Lichtwege nachweisen?</h1>
+<p>Im Modell bleibt die Zählkurve gleich, wenn man beide Strahlversetzer entfernt. Eine Blende zwischen den Kristallen macht den Unterschied prüfbar.</p>
+<nav aria-label="Studie und Dateien">
+<a href="pruefung/X6_QGC_02.html#weg">Wegprobe ausprobieren</a>
+<a href="pruefung/X6_QGC_02.pdf">Bericht · PDF</a>
+<a href="X6_QGC_02.zip" download>Prüfpaket · ZIP</a>
+<a href="pruefung/X6_QGC_02_Stellprobe.pdf">Stellprobe · A4</a>
+</nav></div></header>
+<main>
+<section id="ergebnis">
+<h2>Warum die Ortsmessung zählt</h2>
+<p>Das abnehmbare Modul soll hinter der Einzelfaser FC_A+ des geplanten Zwei-Qubit-Aufbaus sitzen. BD1 trennt die beiden Polarisationen räumlich. Drei gemeinsame Platten stellen die Phase ein und tauschen die Polarisationen. BD2 führt die Nutzfelder zusammen.</p>
+<figure><div class="diagram" role="region" aria-label="Optisches Schema, auf kleinen Bildschirmen seitlich verschiebbar" tabindex="0"><svg viewBox="0 0 760 234" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gemeinsame Platten auf zwei getrennten Wegen zwischen BD1 und BD2. Abgriff vor Wmix, dann getrennte Projektionen.">
+    <rect width="760" height="234" fill="#102d40"/>
+    <g font-family="Liberation Sans,Arial,sans-serif" text-anchor="middle" font-size="15" fill="#f3faf9">
+    <path d="M21 162 H135 L185 64 H666 H736 M666 64 V16" stroke="#60e0ce" stroke-width="3" fill="none"/>
+    <path d="M495 64 V162" stroke="#ffcb83" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <path d="M135 162 H408 L451 64" stroke="#8eb9ff" stroke-width="3" fill="none"/>
+    <g fill="#264e64" stroke="#77a6ba">
+    <rect x="125" y="44" width="65" height="136" rx="6" opacity=".62"/><rect x="400" y="44" width="63" height="136" rx="6" opacity=".62"/>
+    <rect x="40" y="140" width="19" height="44" rx="3"/><rect x="85" y="140" width="19" height="44" rx="3"/>
+    <rect x="213" y="46" width="10" height="36"/><rect x="213" y="144" width="10" height="36"/>
+    <rect x="258" y="43" width="15" height="140" rx="4"/><rect x="310" y="43" width="17" height="140" rx="4" fill="#b76d38"/><rect x="364" y="43" width="15" height="140" rx="4"/>
+    <rect x="488" y="46" width="14" height="36" rx="3"/><rect x="538" y="43" width="17" height="42" rx="3"/><rect x="580" y="43" width="17" height="42" rx="3"/><rect x="617" y="43" width="17" height="42" rx="3"/><rect x="650" y="48" width="32" height="32" rx="3"/>
+    </g><path d="M651 79 L681 49" stroke="#8fe2d5" stroke-width="2"/>
+    <g fill="#60e0ce"><circle cx="733" cy="64" r="5"/><circle cx="666" cy="16" r="5"/></g>
+    <circle cx="495" cy="162" r="5" fill="#ffcb83"/><text x="49" y="129">POL</text><text x="94" y="129">Wprep</text><text x="156" y="29">BD1</text><text x="218" y="29">Test</text><text x="265" y="29">Q+</text><text x="318" y="29">Wθ</text><text x="371" y="29">Q−</text><text x="431" y="29">BD2</text><text x="495" y="29">Tap</text><text x="546" y="29">Wmix</text><text x="589" y="29">Qa</text><text x="626" y="29">Wa</text><text x="666" y="104">PBS</text><text x="727" y="44">O0</text><text x="692" y="22">O1</text><text x="495" y="188">REF</text><text x="214" y="109">0 · H</text><text x="214" y="134">1 · V</text><text x="59" y="211">FC_A+</text><text x="316" y="211">φ = 4θ − π</text><text x="639" y="211">MTP-P0   /   810 nm</text></g></svg></div>
+<figcaption>Funktionsschema für 810 nm. Die Maske bei «Test» sperrt die Wege einzeln. REF bezeichnet den separaten Pilotweg für die Phasenmessung. Der Abstand ist vergrössert. Für die Lage der Ausgänge gilt der Grundriss auf Seite 5 des Berichts.</figcaption></figure>
+<p>Alle 15 logischen Einstellungen stimmen im Idealmodell mit MTP-P0 überein. In 2 166 Vergleichen lieferten auch die Platten allein dieselben Ausgangswerte. Deshalb verlangt der Prüfplan zusätzlich räumlich aufgelöste Bilder, die Polarisation beider Strahlen und vier Maskenstellungen.</p>
+<table><caption>Wegprobe für den Pluszustand bei 90° in der X-Basis. Die Werte gelten je präpariertem Eingang vor Detektorverlusten.</caption>
+<thead><tr><th scope="col">Offener Weg</th><th scope="col">O0</th><th scope="col">O1</th><th scope="col">Gesperrt</th></tr></thead>
+<tbody>
+<tr><th scope="row">Beide</th><td>½</td><td>½</td><td>0</td></tr>
+<tr><th scope="row">Nur H</th><td>½</td><td>0</td><td>½</td></tr>
+<tr><th scope="row">Nur V</th><td>0</td><td>½</td><td>½</td></tr>
+<tr><th scope="row">Keiner</th><td>0</td><td>0</td><td>1</td></tr>
+</tbody></table>
+<p class="rule"><strong>Im Rechner ausprobieren</strong><br>Bei beiden offenen Wegen, Phase 0° und Auslese Z die Retardanz der mittleren Platte von π auf 3π/4 ändern. Der bedingte Anteil an O0 bleibt bei 100 %. Gleichzeitig gehen 14,64 % des Lichts in die beiden Seitenorte.</p>
+<p><a href="pruefung/X6_QGC_02.html">Vollständigen Bericht mit drei Rechnern öffnen →</a></p>
+</section>
+<section>
+<h2>Was der Aufbau noch braucht</h2>
+<div class="cols">
+<article><h3>Platzmodell</h3><strong>680 × 195 mm</strong><p>Die 17 Stationen inklusive Pilotkoppler brauchen im Modell einen eigenen Träger. Stellwege, Kabel und Einhausung kommen hinzu.</p><a href="pruefung/X6_QGC_02_Stellprobe.pdf">Vier A4-Schablonen im Massstab 1:1</a></article>
+<article><h3>Fehlerprobe</h3><strong>4,99 Prozentpunkte</strong><p>So stark verschiebt ein synthetischer Phasenpuls am Scheitel die Wahrscheinlichkeit, obwohl beide Randmessungen unauffällig bleiben.</p><a href="pruefung/X6_QGC_02.html#s7">Grenzen der Phasenprüfung</a></article>
+</div>
+<p><a href="pruefung/X6_QGC_02.html#s8">Verluste berechnen</a> · <a href="pruefung/X6_QGC_02.html#s10">Kosten und offene Preise prüfen</a></p>
+<p class="note"><strong>Modell und Software · Hardware NOT_RUN · P3 HOLD</strong><br>Die reale Quelle, die räumliche Trennung, die Stabilität zwischen Pilotmessungen und die Detektoren sind noch zu qualifizieren. Integration NOT_READY. CHSH bleibt ein eigener Versuch. Die Rechnung liefert keinen Nachweis für Quantengravitation.</p>
+</section>
+<section id="nachrechnen">
+<h2>Ergebnisse selbst prüfen</h2>
+<p>Das <a href="X6_QGC_02.zip" download>Reproduktionspaket (383 kB)</a> enthält den elfseitigen Bericht, die interaktive Fassung, die Stellprobe, den Quellcode und die Referenzausgaben. Im entpackten Ordner <code>X6_QGC_02</code> mit Python 3.12 ausführen.</p>
+<code class="hash">python3 -IBS verify.py</code>
+<p>Der Prüfer kontrolliert 49 Dateien und wiederholt die Rechnungen ohne Netzwerk oder Messgeräte. Der zusätzliche Abgleich mit dem Projektstand ist in der <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/pruefung/">Anleitung auf GitHub</a> dokumentiert.</p>
+<ul>
+<li><a href="pruefung/Winkel.csv">Winkel (CSV)</a> · <a href="pruefung/Pruefplan.json">Prüfplan (JSON)</a> · <a href="pruefung/Stueckliste.json">Stückliste (JSON)</a></li>
+<li><a href="pruefung/Optik.txt">Optik</a> · <a href="pruefung/Oeffnung.txt">Apertur</a> · <a href="pruefung/Budget.txt">Verlustrechnung</a> · <a href="pruefung/Kontrast.txt">Teststärke</a></li>
+<li><a href="pruefung/SHA256SUMS">Prüfsummen im Paket</a> · <a href="SHA256SUMS">Prüfsummen der Veröffentlichung</a></li>
+</ul>
+<details><summary>SHA-256 des ZIP-Archivs</summary><code class="hash">f4e1d6eb3511ee9812bda83a1321a104add01d935f2a8df51cb95b0e3ba4e9d1</code></details>
+</section>
+</main>
+<footer><a href="../x6_qgc_01_v0_1/index.html#mtp-p0">X6-QGC-01 · MTP-P0</a><a href="../x6_qgc_01_v0_1/index.html#bildatlas">Bildatlas</a><a href="../../../../de/index.html#x6-qgc-02">Forschungsportal</a><a lang="en" href="../../../../index.html#x6-qgc-02">English portal</a></footer>
+</body></html>

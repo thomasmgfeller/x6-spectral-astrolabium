@@ -19,6 +19,7 @@ BASE = 'https://thomasmgfeller.github.io/x6-spectral-astrolabium/'
 REPO = 'https://github.com/thomasmgfeller/x6-spectral-astrolabium'
 E = html.escape
 QGC_01_DATE = '2026-12-23'
+QGC_02_DATE = '2026-12-23'
 I1_GROWTH_DELTA_DATE = '2026-12-23'
 I1_SIBLINGS_DATE = '2026-12-23'
 I1_REACTIONS_DATE = '2026-12-23'
@@ -92,7 +93,7 @@ def page(path, title, description, body, lang='en', translations=None, script=Fa
                   'description': description, 'url': canonical(path), 'inLanguage': lang,
                   'isPartOf': {'@type': 'WebSite', 'name': 'X6 Spectral Astrolabium', 'url': BASE}}
     if path in {'index.html', 'de/index.html'}:
-        structured['dateModified'] = QGC_01_DATE
+        structured['dateModified'] = QGC_02_DATE
     if software:
         structured['about'] = {'@type': 'SoftwareSourceCode', 'name': 'X6 Spectral Astrolabium',
                                'codeRepository': REPO, 'description': description,
@@ -159,6 +160,13 @@ def home(path, data, content, lang):
     dust = t['dust_collapse']
     dust_app = 'app/staubball/index.html?lang=' + lang
     dust_path = 'research/rax_cqg/dust_collapse/'
+    qgc2 = t['qgc02']
+    qgc2_base = dust_path + 'x6_qgc_02_v0_1/'
+    qgc2_time = '<time datetime="' + QGC_02_DATE + '">' + E(qgc2['date']) + '</time>'
+    qgc2_links = [(qgc2_base + 'index.html', qgc2['study']),
+                  (qgc2_base + 'pruefung/X6_QGC_02.html#weg', qgc2['view']),
+                  (qgc2_base + 'pruefung/X6_QGC_02.pdf', qgc2['pdf']),
+                  (qgc2_base + 'X6_QGC_02.zip', qgc2['zip'])]
     qgc = t['qgc01']
     qgc_base = dust_path + 'x6_qgc_01_v0_1/'
     atlas = qgc['atlas']
@@ -355,8 +363,8 @@ def home(path, data, content, lang):
     body = ('<section class="hero hero-visual"><div class="hero-copy hero-heading">'
             + '<p class="eyebrow">OPEN RESEARCH · PUBLIC PREVIEW</p><h1>' + E(t['headline']) + '</h1></div>'
             + atlas_preview(path, qgc_base, atlas) + '<div class="hero-copy hero-intro">' + p(t['lead']))
-    body += ('<p class="hub-update"><strong>' + qgc_time + '</strong> · '
-             + link(rel(path, qgc_links[0][0]), qgc['brief']) + '</p>')
+    body += ('<p class="hub-update"><strong>' + qgc2_time + '</strong> · '
+             + link(rel(path, qgc2_links[0][0]), qgc2['brief']) + '</p>')
     body += ('<div class="actions atlas-links">'
              + link(rel(path, atlas_links[0][0]), atlas['show'], **{'class': 'button'})
              + link(rel(path, atlas_links[1][0]), atlas['pdf'], **{'class': 'button secondary'})
@@ -367,13 +375,16 @@ def home(path, data, content, lang):
     body += link(rel(path, 'app/causal-stability/index.html'), stability['launch'], **{'class': 'button stability-launch'}) + link(rel(path, dust_app), dust['launch'], **{'class': 'button dust-launch'}) + link(rel(path, gauge_app), gauge['launch'], **{'class': 'button gauge-launch'}) + link(rel(path, 'app/index.html'), t['launch_astrolabium'], **{'class': 'button'}) + link(rel(path, 'app/signal-lab.html'), t['launch'], **{'class': 'button secondary'}) + link(rel(path, 'app/proper-time.html'), t['launch_proper_time'], **{'class': 'button'}) + link(rel(path, 'modules/index.html'), t['browse'], **{'class': 'button secondary'}) + link(rel(path, 'wiki/' + lang + '/index.html'), 'X6 verständlich erklärt →' if lang == 'de' else 'X6 explained simply →', **{'class': 'button secondary'}) + link('#eigenzeit-results', eigenzeit['jump'], **{'class': 'button secondary'}) + '</div>'
     eigenzeit_links = [(rel(path, item['path']) if 'path' in item else item['url'], item['label'])
                        for item in eigenzeit['links']]
-    body += ('<section class="research-feature" id="x6-qgc-01" aria-labelledby="qgc-01-title">'
-             + '<div><p class="eyebrow">' + E(qgc['label']) + ' · ' + qgc_time + '</p>'
-             + '<h2 id="qgc-01-title">' + E(qgc['title']) + '</h2>'
-             + '<p class="feature-intro">' + E(qgc['text']) + '</p>'
-             + '<p class="feature-status">' + E(qgc['status']) + '</p></div><div class="feature-links">'
-             + ''.join(link(rel(path, target), label, **{'class': 'button' if i == 0 else 'feature-link'})
-                       for i, (target, label) in enumerate(qgc_links)) + '</div></section>')
+    for number, study, published, study_links in (
+            ('02', qgc2, qgc2_time, qgc2_links), ('01', qgc, qgc_time, qgc_links)):
+        title_id = 'qgc-' + number + '-title'
+        body += ('<section class="research-feature" id="x6-qgc-' + number + '" aria-labelledby="' + title_id + '">'
+                 + '<div><p class="eyebrow">' + E(study['label']) + ' · ' + published + '</p>'
+                 + '<h2 id="' + title_id + '">' + E(study['title']) + '</h2>'
+                 + '<p class="feature-intro">' + E(study['text']) + '</p>'
+                 + '<p class="feature-status">' + E(study['status']) + '</p></div><div class="feature-links">'
+                 + ''.join(link(rel(path, target), label, **{'class': 'button' if i == 0 else 'feature-link'})
+                           for i, (target, label) in enumerate(study_links)) + '</div></section>')
     body += '<figure class="setup-visual"><a href="' + rel(path, SETUP_IMAGE) + '" aria-label="' + E(visual['expand'], quote=True) + '"><img src="' + rel(path, SETUP_IMAGE) + '" width="1536" height="1024" loading="lazy" alt="' + E(visual['alt'], quote=True) + '"></a><figcaption><span class="eyebrow">' + E(visual['label']) + '</span><strong>' + E(visual['title']) + '</strong>' + p(visual['caption'])
     body += ('<details class="photonics-sample"><summary>' + E(visual['sample_title']) + '</summary>'
              + p(visual['sample']) + p(visual['replay']) + '</details>')
@@ -642,7 +653,7 @@ def home(path, data, content, lang):
     body += '<p>' + link(rel(path, 'docs/MODULE_REGISTRY.md'), t['register']) + ' · ' + link(rel(path, 'MODULE_REGISTRY.json'), 'JSON') + '</p>'
     body += p(t['window']) + '<p><time datetime="' + data['agent_window']['stop_local'] + '">19 October 2026, 00:00 Europe/Zurich</time> · <code>' + data['agent_window']['stop_utc'] + '</code></p></section>'
     md = '# ' + t['headline'] + '\n\n' + t['lead'] + '\n\n'
-    md += '**' + qgc['date'] + '** · [' + qgc['brief'] + '](' + canonical(qgc_links[0][0]) + ')\n\n'
+    md += '**' + qgc2['date'] + '** · [' + qgc2['brief'] + '](' + canonical(qgc2_links[0][0]) + ')\n\n'
     md += ('**' + atlas['label'] + '** · '
            + ' · '.join('[' + label + '](' + BASE + target + ')' for target, label in atlas_links) + '\n\n')
     md += '[' + visual['launch'] + '](' + canonical(PHOTONICS_NOTEBOOK) + ')\n\n'
@@ -652,9 +663,10 @@ def home(path, data, content, lang):
         md += '- [' + label + '](' + canonical(target) + ')\n'
     md += '\n## ' + eigenzeit['title'] + '\n\n' + eigenzeit['date'] + '\n\n' + eigenzeit['text'] + '\n\n' + eigenzeit['status'] + '\n\n' + eigenzeit['previous'] + '\n\n' + ''.join('- [' + item['label'] + '](' + (BASE + item['path'] if 'path' in item else item['url']) + ')\n' for item in eigenzeit['links'])
     md += '\n## ' + visual['title'] + '\n\n![' + visual['alt'] + '](' + BASE + SETUP_IMAGE + ')\n\n' + visual['caption'] + '\n\n' + visual['sample'] + '\n\n' + visual['replay'] + '\n\n[' + visual['details'] + '](' + REPO + '/blob/main/experiments/photonic-two-qubit/README.md)\n'
-    md += ('\n### ' + qgc['label'] + ' · ' + qgc['title'] + '\n\n' + qgc['text'] + '\n\n**'
-           + qgc['status'] + '**\n\n' + ''.join('- [' + label + '](' + BASE + target + ')\n'
-                                              for target, label in qgc_links))
+    for study, study_links in ((qgc2, qgc2_links), (qgc, qgc_links)):
+        md += ('\n### ' + study['label'] + ' · ' + study['title'] + '\n\n' + study['text'] + '\n\n**'
+               + study['status'] + '**\n\n' + ''.join('- [' + label + '](' + BASE + target + ')\n'
+                                                     for target, label in study_links))
     md += '\n## RAX-CQG · ' + feature['label'] + '\n\n' + feature['text'] + '\n\n' + feature['status'] + '\n\n'
     for target, label in [(BASE + 'app/rax-cqg-lab.html', feature['benchmark']), (BASE + CQG_BENCHMARK_PATH + 'RAX_CQG_Benchmark_v0_2_0.zip', feature['package']), (BASE + 'modules/rax-cqg-benchmark.html', feature['scope']), (BASE + CQG_PATH + CQG_DOCUMENT + '.pdf', feature['pdf']), (REPO + '/blob/main/' + CQG_PATH + 'ARCHITECTURE.md', feature['read']), (BASE + CQG_PATH + CQG_DOCUMENT + '.docx', feature['word'])]:
         md += '- [' + label + '](' + target + ')\n'

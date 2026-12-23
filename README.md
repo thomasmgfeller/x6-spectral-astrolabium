@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QGC-02 · How can we verify two optical paths?
+
+**23 December 2026.** A detachable module at FC_A+ reproduces all 15 MTP-P0 settings in the ideal model. Removing both beam displacers leaves the same output probabilities in 2,166 comparisons. The proposed test adds spatial imaging, independent path blocking and absolute power accounting. Hardware and CHSH remain NOT_RUN. P3 HOLD.
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/) · [Interactive path test (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/pruefung/X6_QGC_02.html#weg) · [11-page report (PDF, DE)](research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/pruefung/X6_QGC_02.pdf) · [1:1 templates (PDF)](research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/pruefung/X6_QGC_02_Stellprobe.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/X6_QGC_02.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_qgc_02_v0_1/)
+
 ## X6-QGC-01 · What can a photonic experiment test?
 
 **MTP-P0 · One photon, two paths.** A proposed module splits the signal from a single fibre. The study tests 15 settings with synthetic time tags and shows how an X measurement can distinguish a quarter-turn phase error from dephasing. Hardware and CHSH remain NOT_RUN. P3 HOLD.
