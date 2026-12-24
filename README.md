@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.19 · What sets the clock at event 3?
+
+**24 December 2026.** With three open ends, an additional rule sets the clock using two inputs from event 2 over a limited range. With four open ends, reassigning the same clock values can change the clock at event 3 even when all four values lie between 8.409 and 8.411. Internal model study. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_uhr_3_enduhren_v1_0/) · [Clock calculator (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_uhr_3_enduhren_v1_0/X6_SCALE_I1_19.html#s4) · [Swap experiment (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_uhr_3_enduhren_v1_0/X6_SCALE_I1_19.html#s5) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_i1_uhr_3_enduhren_v1_0/X6_SCALE_I1_19.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_uhr_3_enduhren_v1_0/X6_SCALE_I1_19_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_i1_uhr_3_enduhren_v1_0/)
+
 ## X6-QGC-04 · From optical path to fibre phase
 
 **23 December 2026.** A model with a perfectly centred phase reading and 99.782% visibility can still produce a 5.818 mrad error in a displaced output fibre. The M2 layout adds two diagnostic stations. The study defines spatial controls and an independent phase test for both output modes. Design calculations only. Hardware and CHSH remain NOT_RUN. P3 HOLD.
