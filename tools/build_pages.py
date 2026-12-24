@@ -84,6 +84,12 @@ RUNTIME_FILES = {
     'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/SHA256SUMS',
     'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/Stellungen.csv',
     'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/Messplan.json',
+    # X6-SCALE I1.22, A pointer from event 0 to event 1.
+    'research/rax_cqg/dust_collapse/x6_scale_i1_traeger_0_1_v1_0/README.md',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_traeger_0_1_v1_0/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_traeger_0_1_v1_0/pruefung/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_traeger_0_1_v1_0/pruefung/Lauf.txt',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_traeger_0_1_v1_0/X6_SCALE_I1_22_Pruefpaket.zip',
     # X6-SCALE I1.21, relaying the source parameter from event 0 to event 3.
     'research/rax_cqg/dust_collapse/x6_scale_i1_quelleninformation_0_3_v1_0/README.md',
     'research/rax_cqg/dust_collapse/x6_scale_i1_quelleninformation_0_3_v1_0/SHA256SUMS',

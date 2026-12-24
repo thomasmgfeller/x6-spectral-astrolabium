@@ -3,7 +3,7 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
-**24 December 2026** · [X6-SCALE I1.21 · How can source information reach event 3?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_quelleninformation_0_3_v1_0/)
+**25 December 2026** · [X6-SCALE I1.22 · A pointer from event 0 to event 1](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_traeger_0_1_v1_0/)
 
 **X6-QGC-01 · Visual atlas** · [View all 7 plates (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Visual atlas · PDF (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Bildatlas.pdf) · [Images and verification code · ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip)
 
@@ -129,13 +129,24 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 
 A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
 
+### I1.22 · A pointer from event 0 to event 1
+
+25 December 2026
+
+A mechanical pointer can carry the source parameter from 0 to 1. Replacing the time-dependent link term preserves the action and its first derivatives at unit duration. With a 1% longer duration, the message stays correct while both clock responses change.
+
+**P3 HOLD · The carrier is a model assumption. Handover at event 1 remains open.**
+
+- [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_traeger_0_1_v1_0/index.html)
+- [Vary the duration (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_traeger_0_1_v1_0/X6_SCALE_I1_22.html#rechner)
+
 ### I1.21 · A message from event 0 to event 3
 
 24 December 2026
 
 If event 0 knows the source parameter a, it can pass the message through 1 and 2 to 3. With exact switch data and the specified auxiliary clocks, 19 extra bits keep the error in the outgoing sum below 10⁻¹¹. With 18 bits, some inputs miss that target.
 
-**P3 HOLD · The physical mechanism for storing and relaying the message remains open.**
+**P3 HOLD · I1.22 tests a mechanical carrier.**
 
 - [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_quelleninformation_0_3_v1_0/index.html)
 - [Compare 18 and 19 bits (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_quelleninformation_0_3_v1_0/X6_SCALE_I1_21.html#rechner)

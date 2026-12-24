@@ -1,0 +1,35 @@
+--- bestand22/bestand.py
+PASS Quellen | 4 Hilfsimpulse, Eliminierung, Wert auf der Präparation
+PASS N25 | Ableitungen an allen 27 Orten | 12 F-Zeilen, 21 J-Zeilen | Eingang 01
+PASS N26 | Ableitungen an allen 28 Orten | 13 F-Zeilen, 22 J-Zeilen | Eingang 01
+PASS frühe Kopplungen | Rang 6 von 7 | eine Dreiecksrichtung | Zusatztest Rang 7
+--- grenze22/grenze.py
+Ersatz 01 | E = B = 1/16 | Wert -1/16 | Randlasten +1/8, -1/8
+Wirkungsdifferenz | 4 tau (S_neu - S_alt)/w = (tau-1)^2 (2 tau+1)
+Abzug mit Leerlauf | Minimax bei E = 1/16 | Rest 1/32
+Lineare Übertragung +1 | 19 Zeichen | Grenzfaktor 247/4 pi^2 | Amplitude bei E=1/16, tau=1 in (1012678,1012679)/10^8
+Lineare Übertragung -1 | 19 Zeichen | Grenzfaktor 95/4 pi^2 | Amplitude bei E=1/16, tau=1 in (1632895,1632896)/10^8
+--- kopie22/kopie.py
+PASS | V ist C3 | V/(m pi^2) <= 54 | Kraftnorm/(m pi^2) < 988 | Ableitungen 96078 6570090
+PASS | sigma 1 | Frequenzen/pi 2 4 | Energie/(m pi^2) 13/2 | vier Zeitpunkte
+PASS | sigma -1 | Frequenzen/pi 3 5 | Energie/(m pi^2) 13/2 | vier Zeitpunkte
+PASS | Schlauch 1/40, 1/4 | freie Endimpulse null, |Delta-1| <= 1/1024
+PASS | 524288 Woerter | Kopie, lokale Auslese und Rueckstellung | Energie/(m pi^2) 247/2
+PASS | I1.21 | Abstand > 1.84e-11 | Fehler mit Rundung auf 1e-13 < 9.789e-12
+PASS | I1.22 | Klassische mechanische Kopie, Rueckwirkung und Grenzen
+--- nachweis.py
+Hub | Integral der quadrierten Geschwindigkeit = 1393376/969969 | m/w = 969969/2786752 | globale Potentialgrenze unten 0
+Kräfte | pro w kleiner als 2000, 1000, 4000 (x, y, z) | auf der Bahn bei w=1/8 kleiner als 0.758
+Gradient | erkannter Quereffekt bei x=0 und t=1/2 | Kraft 8729721/87086000000 | Potentialzuwachs 8729721/174172000000000000
+Bahn | 1105 rationale Kontrollen und 27 Randfälle | J0 = +1/8, J1 = -1/8 für den Ersatzanteil
+Dauer 101/100 | Differenz Wirkung +1/160000 | Differenz J0 -1/800 und J1 +1/800
+A3 | Koordinatenfehler 9/10000000 | Stufen ideal | Grenze kleiner als 23/2500000000000
+A3 | Koordinatenfehler 1/40000000 | Stufen 524288 | Grenze kleiner als 1999/200000000000000
+Anschluss | 4824 Vergleiche mit I1.21 inklusive beider Zweige
+--- dynamik.py
+RK4 1024 | Zustandsfehler < 5e-08 | Energiedrift pro w < 2e-09
+RK4 2048 | Zustandsfehler < 3e-09 | Energiedrift pro w < 8e-11
+RK4 4096 | Zustandsfehler < 2e-10 | Energiedrift pro w < 6e-12
+Rückhub | drei Tests mit Zustandsfehler < 8e-10 und Energiedrift pro w < 6e-12
+Startfehler 1e-6 | x-Endwert zwischen -1.254e-6 und -1.253e-6 | 28 Ableitungsvergleiche
+PASS I1.22 | Mechanischer Ersatz bei Dauer 1, Grenzen der Rückwirkungsfreiheit. P3 HOLD.
