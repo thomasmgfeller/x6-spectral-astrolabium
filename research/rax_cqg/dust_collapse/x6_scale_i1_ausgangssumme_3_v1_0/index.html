@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Was bestimmt die Ausgangssumme bei Ereignis 3? · X6-SCALE I1.20</title>
+<meta name="description" content="X6-SCALE I1.20 untersucht die Ausgangssumme bei Ereignis 3. Feste Hilfsuhren erlauben einen direkten Vergleich. Der Rechner zeigt, wie ein unbekannter Quellenanteil die Vorhersage begrenzt.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_ausgangssumme_3_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1,h2,h3{text-wrap:balance;hyphens:auto}
+h1{font:500 clamp(2.1rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font:600 clamp(1.45rem,4vw,1.85rem)/1.22 Georgia,serif;margin:0 0 .55em}
+h3{color:#05675e;font-size:1.08em;line-height:1.35;margin:0 0 .65em}
+p{margin:.6em 0 1em}p,li,th,td{hyphens:auto}
+small{display:block;color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+a{color:#05675e;text-underline-offset:3px}
+header .back{display:inline-block;color:#bfebdf;margin-bottom:1.2rem;font-size:.96rem}
+header p{max-width:66ch}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:not(:first-child){background:transparent;color:white;border:1px solid #9fb8c9}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+:focus-visible{outline:3px solid #d87d28;outline-offset:4px}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}main p:last-child{margin-bottom:.35em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+article{min-width:0;background:white;border-top:4px solid #06746c;border-radius:8px;padding:1.1rem}
+article+article{border-color:#416d95}article+article h3{color:#335c81}
+article p{margin:0}article strong{display:block;font:600 clamp(1.35rem,4vw,1.65rem)/1.25 Georgia,serif;margin-bottom:.33em}
+table{border-collapse:collapse;width:100%;font-size:.96em;text-align:left;margin:.8em 0}
+caption{text-align:left;color:#415c68;font-size:.94em;padding-bottom:.5rem}
+th,td{padding:.62rem .8rem;vertical-align:top;border-bottom:1px solid #c9d8d5}
+thead{background:#102e40;color:white}tbody{background:white}tbody tr:nth-child(even){background:#eaf3ef}
+th,td{text-align:left}
+.note,.rule{padding:12px 16px;background:#fff1eb;border-left:4px solid #a54125;color:#68341e}
+.rule{background:#dcf2ec;border-color:#06746c;color:#103647}
+.small{font-size:.92em;color:#415c68}
+summary{cursor:pointer;font-weight:650;color:#05675e;padding:.7em 0}
+ul{padding-left:1.3em}li+li{margin-top:.48em}
+code{overflow-wrap:anywhere;font-size:.9em}
+.hash{display:block;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+footer{padding-top:0;font-size:.9em;display:flex;flex-wrap:wrap;gap:.75em 1.25em}
+@media(max-width:600px){.cols{grid-template-columns:1fr}nav a{width:100%;text-align:center}footer a{padding:.3rem 0}}
+
+section{scroll-margin-top:1.2rem}
+article strong{font-variant-numeric:lining-nums tabular-nums}
+article h3{margin-bottom:.5rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.8em 0}
+.pair a{font-weight:650;background:#e1f3ec;border:1px solid #b1d8ce;padding:.72em .88em;text-align:center;border-radius:.38em}
+.pair a:hover{background:#c9e9dd}
+.math{white-space:nowrap}
+table{font-size:1rem}
+thead th{font-size:.92em;line-height:1.32;vertical-align:bottom}
+tbody td{text-align:right;white-space:nowrap}thead th+th{text-align:right}
+tbody th{white-space:nowrap}
+figure{margin:1.2rem 0 1.5rem;padding:1.1rem;background:white;border:1px solid #c9d8d5;border-radius:.45em}
+figure svg{display:block;width:100%;max-width:480px;margin:auto}
+figcaption{text-align:center;margin-top:.6em;font-size:.9em;color:#415c68}
+@media(max-width:600px){.pair{grid-template-columns:1fr;gap:.6em}th,td{padding:.64rem .38rem}body{font-size:16px}table{font-size:clamp(.81rem,3.6vw,.96rem)}figure{padding:.8rem .4rem}}
+@media(max-width:360px){table{font-size:.76rem}th,td{padding:.5rem .17rem}}
+@media print{body{background:white;font-size:11pt}header{color:#102e40;background:white}header small,header .back,nav a,nav a:not(:first-child){color:#102e40}article,table,figure,.note,.rule{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div>
+<a class="back" href="../../../../de/index.html#cst-dust-collapse">← X6-Forschungsportal</a>
+<small>X6-SCALE · I1.20 · <time datetime="2026-12-24">24. Dezember 2026</time> · P3 HOLD</small>
+<h1>Was bestimmt die Ausgangssumme bei Ereignis 3?</h1>
+<p>Beide Hilfsuhren lassen sich für jeden Zweig vorab einstellen. Trotzdem kann Ereignis 3 aus den bekannten Eingängen seine Ausgangssumme nicht genau vorhersagen. Ihm fehlt eine Angabe über die Verteilung der Quellen.</p>
+<nav aria-label="Studie und Downloads">
+<a href="X6_SCALE_I1_20.html">Interaktiver Bericht</a>
+<a href="X6_SCALE_I1_20.pdf">Bericht · 6 Seiten</a>
+<a href="X6_SCALE_I1_20_Pruefpaket.zip" download>Prüfpaket · ZIP</a>
+</nav>
+</div></header>
+<main>
+<section id="ergebnis">
+<h2>Was ändert sich bei gleichen Eingängen?</h2>
+<p>Die Ausgangssumme A₃ zählt alle Beiträge von Ereignis 3 zu seinen Nachfolgern mit ihrem jeweiligen Vorzeichen. In <a href="../x6_scale_i1_uhr_3_enduhren_v1_0/index.html#uhr">I1.19</a> war die Uhr bei 3 vorgegeben. Diesmal stellen wir die beiden Hilfsuhren vorab ein und berechnen die Uhr bei 3 zusammen mit den übrigen freien Grössen.</p>
+<div class="pair">
+<a href="X6_SCALE_I1_20.html#rechner">Quellenanteil im Rechner ändern</a>
+<a href="X6_SCALE_I1_20.html#s3">Hilfsuhren vergleichen</a>
+</div>
+<p>Die Vorgänger 0, 1 und 2 behalten ihre Uhren und Gewichte. Der Schalter gibt dieselben Werte aus. Wir ändern nur den Anteil <i>a</i> an den Quellen 17, 20 und 22. Ihre Summe bleibt dabei gleich. Keine dieser Quellen liegt in der Vergangenheit von 3.</p>
+<table>
+<caption>Ausgangssumme A₃ bei D = 1941 und festen Hilfsuhren je Zweig. Gerundete Näherungen für a = −1,5 · 10⁻⁹ und a = +1,5 · 10⁻⁹.</caption>
+<thead><tr><th scope="col">Zweig</th><th scope="col">Negatives a</th><th scope="col">Positives a</th></tr></thead>
+<tbody>
+<tr><th scope="row">N25</th><td>0,222362124</td><td>0,222371824</td></tr>
+<tr><th scope="row">N26</th><td>0,141039246</td><td>0,141049457</td></tr>
+</tbody>
+</table>
+<div class="rule"><strong>So lässt sich die fehlende Angabe erkennen</strong>
+<p>Wähle im Rechner einen Zweig und bewege nur den Regler für <i>a</i>. Die Prognose ohne Meldung von <i>a</i> bleibt gleich. Die zweite Prognose berücksichtigt die veränderte Verteilung. Der rote Punkt zeigt, wie weit die beiden Werte auseinanderliegen.</p></div>
+</section>
+<section id="genauigkeit">
+<h2>Wie genau kann die frühe Prognose sein?</h2>
+<p>Wer den Quellenanteil nicht kennt, kann für beide Randfälle nur einen gemeinsamen Wert angeben. Die beste Wahl ist die Mitte zwischen den beiden genauen Ausgangssummen. Sie hält den grössten absoluten Fehler so klein wie möglich.</p>
+<div class="cols">
+<article><h3>N25 · Schalter −1</h3><p><strong>4,84975 bis 4,84999</strong>In diesem Bereich liegt der kleinste erreichbare maximale Fehler in Millionsteln der Modellgrösse A₃.</p></article>
+<article><h3>N26 · Schalter +1</h3><p><strong>5,10551 bis 5,10556</strong>Auch auf diesem Zweig bleibt ein Fehler von mehreren Millionsteln, wenn die Meldung fehlt.</p></article>
+</div>
+<p>Die Grenzen gelten bei festem Präparationswert D und bekanntem Versatz im jeweils geprüften Band. Erhält der Rechner zusätzlich <i>a</i>, liegt sein Fehler bei den beiden mittleren Versätzen vor dem Runden unter <span class="math">10⁻¹¹</span>. Die <a href="X6_SCALE_I1_20.html#s5">Näherungsformel</a> wurde aus den vollständigen Modellgleichungen gewonnen. Wie die zusätzliche Information zu 3 gelangt, bleibt offen.</p>
+</section>
+<section id="hilfsuhren">
+<h2>Warum jeder Zweig ein eigenes Paar braucht</h2>
+<p>Im Aufbau mit drei Enden bleibt die Hauptuhr T frei. Die Hilfsuhren U und V sind den Elternpaaren (2, 17) und (2, 20) zugeordnet. Ihr Mittel ist <span class="math">m = (U + V)/2</span>, ihr halber Unterschied <span class="math">δ = (V − U)/2</span>.</p>
+<p>Aus diesen beiden Zahlen bilden wir die Prüfgrösse <span class="math">B = 10¹² δ − 0,707 (m − 8)</span>. Ein festes Uhrenpaar hat in beiden Zweigen dasselbe B. Die stationären Gleichungen verlangen jedoch getrennte Bereiche.</p>
+<figure>
+<svg viewBox="0 0 360 156" role="img" aria-labelledby="bereichTitel bereichText" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="14" fill="#132f40">
+<title id="bereichTitel">Notwendige Bereiche der Prüfgrösse B</title>
+<desc id="bereichText">N25 erfordert B zwischen 8,66 und 9,03. N26 erfordert B zwischen 4,72 und 5,13. Die offenen Intervalle sind getrennt. Die geprüften mittleren Versätze bei m gleich 8 liegen bei 8,96 und 5,05.</desc>
+<g fill="none" stroke="#dce6e4"><path d="M54 20V123 M102 20V123 M150 20V123 M198 20V123 M246 20V123 M294 20V123 M342 20V123"/></g>
+<g stroke="#becfce"><path d="M54 39H342 M54 95H342 M54 123H342"/></g>
+<g font-weight="650"><text x="2" y="44">N25</text><text x="2" y="100">N26</text></g>
+<g fill="#05675e"><text x="337" y="19" text-anchor="end" font-weight="650">8,66 bis 9,03</text><rect x="277.68" y="33" width="17.76" height="12"/><circle cx="292.08" cy="39" r="4" fill="#fff" stroke="#05675e" stroke-width="2"/></g>
+<g fill="#335c81"><text x="61" y="75" font-weight="650">4,72 bis 5,13</text><rect x="88.56" y="89" width="19.68" height="12"/><circle cx="104.4" cy="95" r="4" fill="#fff" stroke="#335c81" stroke-width="2"/></g>
+<g text-anchor="middle"><text x="20" y="144" font-weight="650">B</text><text x="54" y="144">4</text><text x="102" y="144">5</text><text x="150" y="144">6</text><text x="198" y="144">7</text><text x="246" y="144">8</text><text x="294" y="144">9</text><text x="342" y="144">10</text></g>
+</svg>
+<figcaption>Die Balken zeigen notwendige Grenzen für B. Die Kreise markieren die beiden Einstellungen im Rechner bei m = 8.</figcaption>
+</figure>
+<p>Damit scheidet ein gemeinsames Paar aus, selbst wenn sein Mittel frei gewählt werden darf. Für m = 8 lässt sich hingegen jeder der folgenden Halbversätze über das ganze untersuchte Intervall festhalten.</p>
+<table>
+<caption>Hinreichende Bereiche für δ einschliesslich beider Grenzen. Die äusseren Grenzen für die Hauptuhr T sind offen.</caption>
+<thead><tr><th scope="col">Zweig</th><th scope="col">10¹² δ</th><th scope="col">Hauptuhr T</th></tr></thead>
+<tbody>
+<tr><th scope="row">N25</th><td>8,95 bis 8,97</td><td>16,52 bis 16,56</td></tr>
+<tr><th scope="row">N26</th><td>5,04 bis 5,06</td><td>11,58 bis 11,61</td></tr>
+</tbody>
+</table>
+<p class="small">Alle Zeiten sind Modelleinheiten. Der Vergleich verwendet Modus L mit 1941 ≤ D ≤ 1942,75, |a| ≤ 1,5 · 10⁻⁹ und W = 2049. Alle drei Enduhren liegen bei höchstens 17. Die Einstellungen orientieren sich an I1.19.</p>
+</section>
+<section id="bilanz">
+<h2>Welcher Beitrag fehlt in der Bilanz?</h2>
+<p>Eine einfache Gleichsetzung von Ausgängen und Eingängen würde A₃ über 4 verlangen. Die geprüften Gleichungen erzwingen bei einer gewichteten mittleren Enduhr von höchstens 17 dagegen A₃ unter 0,26. Auch die untersuchten zeitgewichteten <a href="X6_SCALE_I1_20.html#s2">Erhaltungsbedingungen</a> scheitern.</p>
+<p>Die drei unmittelbaren Kinder 4, 5 und 6 sowie sämtliche offenen Enden erklären die Ausgangssumme zusammen nur teilweise. In der ursprünglichen Zuordnung muss auch <a href="X6_SCALE_I1_20.html#s6">Ereignis 11</a> einen positiven Beitrag erhalten. Die Prüfung umfasst alle 452 möglichen Vorgängermengen eines Endes in N25 und alle 488 in N26.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Die Rechnung vergleicht stationäre Modelllösungen. Die physikalische Herkunft der Hilfsuhren und eine unabhängige Replikation bleiben offen. Als Nächstes ist zu prüfen, ob die Präparation bei 0 den fehlenden Anteil vor der Schalterwahl über einen vorhandenen Kanal an 3 weitergeben kann.</p>
+</section>
+<section id="nachrechnen">
+<h2>Die Rechnung offline wiederholen</h2>
+<p>Das <a href="X6_SCALE_I1_20_Pruefpaket.zip" download>vollständige Prüfarchiv</a> entpacken und im Ordner <code>X6_SCALE_I1_20</code> mit Python 3.12 ausführen.</p>
+<p><code class="hash">python3 -IBS verify.py</code></p>
+<p>Die Standardbibliothek genügt. Der Prüfer kontrolliert 477 SHA-256-Einträge, wiederholt die neuen Untersuchungen und die Referenzrechnung I1.19 und vergleicht beide Ausgaben mit den Protokollen. Für die neuen Rechnungen allein genügt <code>python3 -IBS verify.py --kurz</code>.</p>
+<p>Optional vergleicht <code>python3 -IBS ansicht.py</code> mit Node.js die 80 802 Eingabekombinationen des Rechners mit einer rationalen Python-Rechnung.</p>
+<h3>Nachweise auf GitHub</h3>
+<ul>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_ausgangssumme_3_v1_0/pruefung/Bilanz.md">Schnittbilanz und Grenzen der Erhaltung</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_ausgangssumme_3_v1_0/pruefung/anteil20/Nachweis.md">Zusätzlicher Beitrag von 3 nach 11</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_ausgangssumme_3_v1_0/pruefung/Versatz.md">Warum ein gemeinsames Hilfsuhrenpaar ausscheidet</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_ausgangssumme_3_v1_0/pruefung/schranke20/Sekanten.md">Was der Wechsel des Quellenanteils erzwingt</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_ausgangssumme_3_v1_0/pruefung/lokal20/Feste_Uhren.md">Eindeutige Lösungen mit festen Hilfsuhren je Zweig</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_ausgangssumme_3_v1_0/pruefung/lokal20/Rechner.md">Fehlergrenzen der frühen Vorhersage</a></li>
+</ul>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_ausgangssumme_3_v1_0/">Studie auf GitHub</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_ausgangssumme_3_v1_0/pruefung/">Quelltexte und Nachweise</a> · <a href="pruefung/Lauf.txt">Prüfprotokoll</a> · <a href="pruefung/SHA256SUMS">SHA-256 der Prüfdateien</a> · <a href="SHA256SUMS">SHA-256 der Studie</a></p>
+<details>
+<summary>SHA-256 der drei Downloads</summary>
+<p>Interaktiver Bericht<code class="hash">f64695afd1bcd0ef72674b990c54b19427b52fa79d173eff9cf9b4fde9dfc11b</code></p>
+<p>Forschungsbericht<code class="hash">1e51abc7f7197383729c6a2f00eaa89217b78c4a633755a7b7ed7c9853f00bad</code></p>
+<p>Prüfpaket<code class="hash">327acc2ef5ffe6053e864775926d265b4aa7c3aed22a3f0dc297b7d1e2ea0fea</code></p>
+</details>
+</section>
+</main>
+<footer><a href="../../../../de/index.html#cst-dust-collapse">Zum Forschungsportal</a><a lang="en" href="../../../../index.html#cst-dust-collapse">English research portal</a></footer>
+</body>
+</html>

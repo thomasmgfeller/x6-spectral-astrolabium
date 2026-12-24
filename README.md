@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.20 · What determines the outgoing sum at event 3?
+
+**24 December 2026.** Each branch admits a fixed pair of auxiliary clocks over the tested range. With those clocks and the same early inputs, changing one unreported source parameter still changes the outgoing sum at event 3. The calculator lets you vary that parameter and compare both predictions. Internal model study. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_ausgangssumme_3_v1_0/) · [Interactive comparison (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_ausgangssumme_3_v1_0/X6_SCALE_I1_20.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_i1_ausgangssumme_3_v1_0/X6_SCALE_I1_20.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_ausgangssumme_3_v1_0/X6_SCALE_I1_20_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_i1_ausgangssumme_3_v1_0/)
+
 ## X6-SCALE I1.19 · What sets the clock at event 3?
 
 **24 December 2026.** With three open ends, an additional rule sets the clock using two inputs from event 2 over a limited range. With four open ends, reassigning the same clock values can change the clock at event 3 even when all four values lie between 8.409 and 8.411. Internal model study. **P3 HOLD.**

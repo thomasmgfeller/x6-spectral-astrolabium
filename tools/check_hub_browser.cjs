@@ -56,6 +56,9 @@ async function main() {
       const update = page.locator('.hub-update');
       assert.equal(await update.locator('time').getAttribute('datetime'), latest);
       assert.equal(await update.locator('time').innerText(), latestLabel);
+      const i1Sum3 = page.locator('article.dust-case[aria-labelledby="dust-i1-sum3-title"]');
+      const sum3Base = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_ausgangssumme_3_v1_0/';
+      const sum3View = sum3Base + 'X6_SCALE_I1_20.html#rechner';
       const i1Clock3 = page.locator('article.dust-case[aria-labelledby="dust-i1-clock3-title"]');
       const clock3Base = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_uhr_3_enduhren_v1_0/';
       const clock3View = clock3Base + 'X6_SCALE_I1_19.html';
@@ -96,24 +99,25 @@ async function main() {
       const decisionView = decisionBase + 'X6_SCALE_I1_Endentscheidung.html';
       const transferView = transferBase + 'X6_SCALE_I1_Transfer.html';
       for (const [position, card, heading, folder, view] of [
-        [0, i1Clock3, 'dust-i1-clock3-title', clock3Base, clock3View + '#s4'],
-        [1, i1GrowthDelta, 'dust-i1-growth-delta-title', growthDeltaBase, growthDeltaView],
-        [2, i1Siblings, 'dust-i1-siblings-title', siblingsBase, siblingsView],
-        [3, i1Reactions, 'dust-i1-reactions-title', reactionsBase, reactionsView],
-        [4, i1Autonomy, 'dust-i1-autonomy-title', autonomyBase, autonomyView],
-        [5, i1Weight21, 'dust-i1-weight21-title', weight21Base, weight21View],
-        [6, i1Balance, 'dust-i1-balance-title', balanceBase, balanceView],
-        [7, i1Channel, 'dust-i1-channel-title', channelBase, channelView],
-        [8, i1Boundary, 'dust-i1-boundary-title', boundaryBase, boundaryView],
-        [9, i1Preservation, 'dust-i1-preservation-title', preservationBase, preservationView],
-        [10, i1Retention, 'dust-i1-retention-title', retentionBase, retentionView],
-        [11, i1Decision, 'dust-i1-decision-title', decisionBase, decisionView],
-        [12, i1Transfer, 'dust-i1-transfer-title', transferBase, transferView]
+        [0, i1Sum3, 'dust-i1-sum3-title', sum3Base, sum3View],
+        [1, i1Clock3, 'dust-i1-clock3-title', clock3Base, clock3View + '#s4'],
+        [2, i1GrowthDelta, 'dust-i1-growth-delta-title', growthDeltaBase, growthDeltaView],
+        [3, i1Siblings, 'dust-i1-siblings-title', siblingsBase, siblingsView],
+        [4, i1Reactions, 'dust-i1-reactions-title', reactionsBase, reactionsView],
+        [5, i1Autonomy, 'dust-i1-autonomy-title', autonomyBase, autonomyView],
+        [6, i1Weight21, 'dust-i1-weight21-title', weight21Base, weight21View],
+        [7, i1Balance, 'dust-i1-balance-title', balanceBase, balanceView],
+        [8, i1Channel, 'dust-i1-channel-title', channelBase, channelView],
+        [9, i1Boundary, 'dust-i1-boundary-title', boundaryBase, boundaryView],
+        [10, i1Preservation, 'dust-i1-preservation-title', preservationBase, preservationView],
+        [11, i1Retention, 'dust-i1-retention-title', retentionBase, retentionView],
+        [12, i1Decision, 'dust-i1-decision-title', decisionBase, decisionView],
+        [13, i1Transfer, 'dust-i1-transfer-title', transferBase, transferView]
       ]) {
         assert.equal(await page.locator('article.dust-case').nth(position).getAttribute('aria-labelledby'), heading);
-        assert.equal(await card.locator('time').getAttribute('datetime'), position === 0 ? latest : position <= 5 ? dec23 : previous);
+        assert.equal(await card.locator('time').getAttribute('datetime'), position <= 1 ? latest : position <= 6 ? dec23 : previous);
         assert.equal(await card.locator('time').innerText(),
-                     position === 0 ? latestLabel : position <= 5 ? dec23Label : previousLabel);
+                     position <= 1 ? latestLabel : position <= 6 ? dec23Label : previousLabel);
         assert.match(await card.innerText(), /P3 HOLD/);
         assert.equal(await card.locator('a').count(), 2);
         assert.equal(await card.locator('a').first().evaluate(a => a.href), folder + 'index.html');
@@ -204,9 +208,10 @@ async function main() {
         ['pruefung/Messbogen.json', '46b29f1b5145b82bf6b23f6e22d4a66b8c36ee750df57e0e31ffec4282fbc2f0'],
         ['pruefung/Moden.txt', 'e77ecb5a24d42c3d99ed8577a0ca3da2f764da76b9ce0369eb25abbcf498ee8c']
       ];
-      assert.match(await update.locator('a').innerText(), /X6-SCALE I1\.19\b/);
+      assert.match(await update.locator('a').innerText(), /X6-SCALE I1\.20\b/);
+      assert.match(await i1Sum3.locator('#dust-i1-sum3-title').innerText(), /\bI1\.20\b/);
       assert.match(await i1Clock3.locator('#dust-i1-clock3-title').innerText(), /\bI1\.19\b/);
-      assert.equal(await update.locator('a').evaluate(a => a.href), clock3Base + 'index.html');
+      assert.equal(await update.locator('a').evaluate(a => a.href), sum3Base + 'index.html');
       assert.match(await integrationCard.innerText(), /X6-QGC-04/);
       assert.equal(await integrationCard.locator('a').first().evaluate(a => a.href), integrationBase + 'index.html');
       assert.match(await integrationCard.innerText(), /Hardware NOT_RUN · P3 HOLD/);
@@ -237,6 +242,72 @@ async function main() {
       assert.equal(await page.locator('.atlas-package a').evaluate(a => a.href),
                    'https://thomasmgfeller.github.io/x6-spectral-astrolabium/' + qgcBase.slice(base.length) + atlasZip);
       await update.locator('a').click();
+      await checkStudy(sum3Base, [
+        ['X6_SCALE_I1_20.html', 'f64695afd1bcd0ef72674b990c54b19427b52fa79d173eff9cf9b4fde9dfc11b'],
+        ['X6_SCALE_I1_20.pdf', '1e51abc7f7197383729c6a2f00eaa89217b78c4a633755a7b7ed7c9853f00bad'],
+        ['X6_SCALE_I1_20_Pruefpaket.zip', '327acc2ef5ffe6053e864775926d265b4aa7c3aed22a3f0dc297b7d1e2ea0fea'],
+        ['pruefung/Lauf.txt', '48c58125637f0f2c27e2e543fb1e64a1db4874eb4ad437db222fa1dcbc2c8e57']
+      ], latest);
+      assert.match(await page.locator('header').innerText(), /P3 HOLD/);
+      assert.match(await page.locator('h1').innerText(), /Ausgangssumme bei Ereignis 3/);
+      assert.ok(await page.locator('#hilfsuhren figure svg').isVisible());
+      assert.equal(await page.locator('#ergebnis a[href$="#uhr"]').evaluate(a => a.href), clock3Base + 'index.html#uhr');
+      const openSum3 = page.locator('#ergebnis a[href$="#rechner"]');
+      assert.equal(await openSum3.evaluate(a => a.href), sum3View);
+      await openSum3.click();
+      await page.waitForURL(sum3View, {waitUntil: 'domcontentloaded'});
+      const calc20 = page.locator('#rechner');
+      assert.ok(await calc20.isVisible());
+      const size20 = page.viewportSize();
+      if (lang) await page.setViewportSize({width:360, height:800});
+      const check20 = async (branch, d, a, expected) => {
+        const state = await calc20.evaluate(box => {
+          const el = id => box.querySelector('#' + id);
+          return {
+            pressed: ['m', 'p'].map(id => el(id).getAttribute('aria-pressed')),
+            sliders: ['d', 'a'].map(id => [el(id).value, el(id).getAttribute('aria-valuetext')]),
+            readings: ['pair', 'D', 'J', 'source', 'guess', 'full', 'bias', 'clock'].map(id => el(id).textContent),
+            fits: document.documentElement.scrollWidth <= innerWidth + 1 && box.scrollWidth <= box.clientWidth + 1
+          };
+        });
+        assert.deepEqual(state.pressed, branch === 25 ? ['true', 'false'] : ['false', 'true']);
+        assert.deepEqual(state.sliders, [[String(d), expected[1]], [String(a), expected[3] + ' mal zehn hoch minus neun']]);
+        assert.deepEqual(state.readings, expected);
+        assert.ok(state.fits, 'I1.20 calculator overflow on N' + branch);
+      };
+      const start20 = () => check20(25, -100, -100, [
+        '8,96', '1941,00000', '0,3286550000000', '−1,500', '0,222366973847', '0,222362123880', '−4,849967', '3,166665322319051'
+      ]);
+      await start20();
+      await calc20.locator('#a').press('End');
+      await check20(25, -100, 100, [
+        '8,96', '1941,00000', '0,3286550000000', '1,500', '0,222366973847', '0,222371823814', '4,849967', '3,166665322323676'
+      ]);
+      await calc20.locator('#p').click();
+      await check20(26, -100, 100, [
+        '5,05', '1941,00000', '0,3883940000000', '1,500', '0,141044351876', '0,141049457402', '5,105526', '3,166665283546169'
+      ]);
+      await calc20.locator('#a').press('Home');
+      await check20(26, -100, -100, [
+        '5,05', '1941,00000', '0,3883940000000', '−1,500', '0,141044351876', '0,141039246349', '−5,105526', '3,166665283541300'
+      ]);
+      await calc20.locator('#d').press('End');
+      await check20(26, 100, -100, [
+        '5,05', '1942,75000', '0,3995947000000', '−1,500', '0,125707976975', '0,125702871439', '−5,105536', '3,166665276228350'
+      ]);
+      await calc20.locator('#m').click();
+      await calc20.locator('#a').fill('0');
+      await calc20.locator('#d').fill('0');
+      await check20(25, 0, 0, [
+        '8,96', '1941,87500', '0,3341845625000', '0,000', '0,214793847896', '0,214793847896', '0,000000', '3,166665318710217'
+      ]);
+      await calc20.locator('#p').click();
+      await calc20.locator('#reset').click();
+      await start20();
+      await page.setViewportSize(size20);
+      checks.push((lang || 'en') + ' I1.20 hub update, first dust card, four digests, source reversal, both branches and reset');
+      await page.goto(base + lang);
+      await i1Clock3.locator('a').first().click();
       await checkStudy(clock3Base, [
         ['X6_SCALE_I1_19.html', '259948d8337c6a428a4c0fa601187263986864375ca772cdb1e7d5fe7b583835'],
         ['X6_SCALE_I1_19.pdf', '01417179081a18d110edd5cecdc3c919b4eee93c81b3d616499c61ff926121a3'],
@@ -270,7 +341,7 @@ async function main() {
       assert.equal(await page.locator('#gap').innerText(), 'Abstand grösser als 1,69200 · 10⁻¹⁴');
       assert.equal(await page.locator('#tp').innerText(), '3,166665284279368387');
       assert.equal(await page.locator('#tq').innerText(), '3,166665284279385316');
-      checks.push((lang || 'en') + ' I1.19 hub update, first dust card, three download digests, clock branches and both swap families');
+      checks.push((lang || 'en') + ' I1.19 second dust card, three download digests, clock branches and both swap families');
       await page.goto(base + lang);
       await integrationCard.locator('a').first().click();
       const checkKit = async (folder, files, count) => {
@@ -1091,7 +1162,7 @@ async function main() {
       const i1Growth = page.locator('article.dust-case[aria-labelledby="dust-i1-growth-title"]');
       const growthBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/';
       const growthView = growthBase + 'X6_SCALE_I1_Wachstumsregel.html';
-      assert.equal(await page.locator('article.dust-case').nth(13).getAttribute('aria-labelledby'), 'dust-i1-growth-title');
+      assert.equal(await page.locator('article.dust-case').nth(14).getAttribute('aria-labelledby'), 'dust-i1-growth-title');
       assert.equal(await i1Growth.locator('time').getAttribute('datetime'), previous);
       assert.equal(await i1Growth.locator('time').innerText(), previousLabel);
       assert.match(await i1Growth.innerText(), /16.*19/s);
@@ -1145,7 +1216,7 @@ async function main() {
       const i1End = page.locator('article.dust-case[aria-labelledby="dust-i1-end-title"]');
       const endBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/';
       const endView = endBase + 'X6_SCALE_I1_Endverknuepfung.html';
-      assert.equal(await page.locator('article.dust-case').nth(14).getAttribute('aria-labelledby'), 'dust-i1-end-title');
+      assert.equal(await page.locator('article.dust-case').nth(15).getAttribute('aria-labelledby'), 'dust-i1-end-title');
       assert.equal(await i1End.locator('time').getAttribute('datetime'), previous);
       assert.equal(await i1End.locator('time').innerText(), previousLabel);
       assert.match(await i1End.innerText(), /N26/);
@@ -1794,6 +1865,8 @@ async function main() {
       'research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/X6_SCALE_I1_18.html',
       'research/rax_cqg/dust_collapse/x6_scale_i1_uhr_3_enduhren_v1_0/index.html',
       'research/rax_cqg/dust_collapse/x6_scale_i1_uhr_3_enduhren_v1_0/X6_SCALE_I1_19.html',
+      'research/rax_cqg/dust_collapse/x6_scale_i1_ausgangssumme_3_v1_0/index.html',
+      'research/rax_cqg/dust_collapse/x6_scale_i1_ausgangssumme_3_v1_0/X6_SCALE_I1_20.html#rechner',
       ...wikiUrls]) {
       await page.setViewportSize({width:360,height:800});
       await page.goto(base+url);

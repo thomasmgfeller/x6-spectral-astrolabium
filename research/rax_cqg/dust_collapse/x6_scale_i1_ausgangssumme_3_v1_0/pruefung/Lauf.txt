@@ -1,0 +1,43 @@
+--- bilanz.py
+N 25 | A3 untere Schranke x 1e6 140559 | J3 obere Schranke x 1e6 -3788540
+N 26 | A3 untere Schranke x 1e6 79198 | J3 obere Schranke x 1e6 -3830784
+PASS | Konvexes Maximum x 1e8 kleiner als 6730828
+--- anteil20/anteil.py
+N25 | 452 Ideale | 33 Z-Intervalle | 6.999 < t7 < 7.001 | alpha x 10^6 <= 543788000
+PASS U/L1941 | x 10^6 | b <= 3902615 | A3-F456 > 130200 | Stammrest > 129900 | w11 > 5180
+PASS L1941..1942.75 | x 10^6 | b <= 3919059 | A3-F456 > 113700 | Stammrest > 113500 | w11 > 4520
+N26 | 488 Ideale | 33 Z-Intervalle | 6.999 < t7 < 7.001 | alpha x 10^6 <= 552380000
+PASS U/L1941 | x 10^6 | b <= 3989357 | A3-F456 > 43300 | Stammrest > 43000 | w11 > 1710
+PASS L1941..1942.75 | x 10^6 | b <= 4006003 | A3-F456 > 26600 | Stammrest > 26400 | w11 > 1050
+PASS | I1.20 | Nicht unmittelbare Ausgaenge bei 3, Tmittel <= 17
+--- versatz.py
+N 25 Z x 10^6 [-2844024, -2817150] B x 10^6 [8500049, 9191859]
+N 25 Z x 10^6 [-2843309, -2817212] B x 10^6 [8664282, 9027612]
+A3 x 10^6 [198355, 224451]
+N 26 Z x 10^6 [-2926861, -2898464] B x 10^6 [4571963, 5255304]
+N 26 Z x 10^6 [-2925665, -2898509] B x 10^6 [4727722, 5120143]
+A3 x 10^6 [115998, 143154]
+--- schranke20/sekante.py
+N 25 | Tmax 17 | C_a, C_Z, C_delta [-69275046, -66115081] [18509, 23109] [-608220967205278, -608072583858235]
+t3/a x 1e9, A3/a, delta/a x 1e12, t3/delta [1364267, 1784685] [2861, 3743] [-113926, -108702] [12547, 15670]
+N 26 | Tmax 17 | C_a, C_Z, C_delta [-68394056, -66476527] [17704, 22120] [-589408778043532, -589270510073443]
+t3/a x 1e9, A3/a, delta/a x 1e12, t3/delta [1433057, 1842024] [3005, 3864] [-116066, -112785] [12703, 15875]
+N 25 | Tmax 250 | C_a, C_Z, C_delta [-81766675, -35446607] [18508, 23109] [-608220967205278, -608072583858235]
+t3/a x 1e9, A3/a, delta/a x 1e12, t3/delta [731427, 2106514] [1533, 4418] [-134469, -58279] [12547, 15670]
+Hauptuhr <=250 | ganzes Z-Intervall | C_a, C_Z, C_delta [-82334918, -34877805] [-23620, 65232] [-621781833580705, -594444304540496]
+N 26 | Tmax 250 | C_a, C_Z, C_delta [-86190110, -58132541] [17704, 22120] [-589408778043532, -589270510073443]
+t3/a x 1e9, A3/a, delta/a x 1e12, t3/delta [1253167, 2321355] [2628, 4869] [-146266, -98628] [12702, 15875]
+Hauptuhr <=250 | ganzes Z-Intervall | C_a, C_Z, C_delta [-86843319, -57477286] [-22604, 62423] [-602007252287706, -576609088929656]
+PASS | Exakte Sekanten der stationären Reaktionen. Die Hilfsuhrensumme ist im Paar konstant, ihr Wert ist frei.
+--- lokal20/fest.py
+N25 | delta-Zentrum x 1e14 896 +/- 1 | 35 Zeilen | m < 0.801 | q < 0.00028 | kappa < 0.70
+  D 1941 | A3 bei alpha=-1,+1 (('0.22236206', '0.22236214'), ('0.22237176', '0.22237184')) | E(A3) in 4.84975e-6 4.84999e-6
+  PASS | 441 Kontrollen | Fehler mit a x 1e15 kleiner als 9225
+N26 | delta-Zentrum x 1e14 505 +/- 1 | 37 Zeilen | m < 0.801 | q < 0.00028 | kappa < 0.70
+  D 1941 | A3 bei alpha=-1,+1 (('0.14103918', '0.14103926'), ('0.14104939', '0.14104947')) | E(A3) in 5.10551e-6 5.10556e-6
+  PASS | 441 Kontrollen | Fehler mit a x 1e15 kleiner als 9623
+N25 | delta-Zentrum x 1e14 0 +/- 1 | 35 Zeilen | m < 0.801 | q < 0.00028 | kappa < 0.70
+  Keine zulaessige Loesung | X10 - w10 t7 < -0.35
+N26 | delta-Zentrum x 1e14 0 +/- 1 | 37 Zeilen | m < 0.801 | q < 0.00028 | kappa < 0.70
+  Keine zulaessige Loesung | X10 - w10 t7 < -0.35
+PASS I1.20 | Feste Hilfsuhren, Ausgangssumme und Informationsgrenze. P3 HOLD.
