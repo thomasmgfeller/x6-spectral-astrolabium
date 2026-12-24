@@ -415,7 +415,7 @@ async function main() {
       await calc20.locator('#reset').click();
       await start20();
       await page.setViewportSize(size20);
-      checks.push((lang || 'en') + ' I1.20 second dust card, four digests, source reversal, both branches and reset');
+      checks.push((lang || 'en') + ' I1.20 dust card, four digests, source reversal, both branches and reset');
       await page.goto(base + lang);
       await i1Clock3.locator('a').first().click();
       await checkStudy(clock3Base, [
@@ -451,7 +451,7 @@ async function main() {
       assert.equal(await page.locator('#gap').innerText(), 'Abstand grösser als 1,69200 · 10⁻¹⁴');
       assert.equal(await page.locator('#tp').innerText(), '3,166665284279368387');
       assert.equal(await page.locator('#tq').innerText(), '3,166665284279385316');
-      checks.push((lang || 'en') + ' I1.19 third dust card, three download digests, clock branches and both swap families');
+      checks.push((lang || 'en') + ' I1.19 dust card, three download digests, clock branches and both swap families');
       await page.goto(base + lang);
       await integrationCard.locator('a').first().click();
       const checkKit = async (folder, files, count) => {
@@ -1272,7 +1272,7 @@ async function main() {
       const i1Growth = page.locator('article.dust-case[aria-labelledby="dust-i1-growth-title"]');
       const growthBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/';
       const growthView = growthBase + 'X6_SCALE_I1_Wachstumsregel.html';
-      assert.equal(await page.locator('article.dust-case').nth(15).getAttribute('aria-labelledby'), 'dust-i1-growth-title');
+      assert.equal(await page.locator('article.dust-case').nth(16).getAttribute('aria-labelledby'), 'dust-i1-growth-title');
       assert.equal(await i1Growth.locator('time').getAttribute('datetime'), previous);
       assert.equal(await i1Growth.locator('time').innerText(), previousLabel);
       assert.match(await i1Growth.innerText(), /16.*19/s);
@@ -1326,7 +1326,7 @@ async function main() {
       const i1End = page.locator('article.dust-case[aria-labelledby="dust-i1-end-title"]');
       const endBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/';
       const endView = endBase + 'X6_SCALE_I1_Endverknuepfung.html';
-      assert.equal(await page.locator('article.dust-case').nth(16).getAttribute('aria-labelledby'), 'dust-i1-end-title');
+      assert.equal(await page.locator('article.dust-case').nth(17).getAttribute('aria-labelledby'), 'dust-i1-end-title');
       assert.equal(await i1End.locator('time').getAttribute('datetime'), previous);
       assert.equal(await i1End.locator('time').innerText(), previousLabel);
       assert.match(await i1End.innerText(), /N26/);
