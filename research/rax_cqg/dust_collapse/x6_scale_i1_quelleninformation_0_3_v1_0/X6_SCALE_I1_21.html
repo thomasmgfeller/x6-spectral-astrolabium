@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X6-SCALE I1.21 · Wie erreicht die Quelleninformation Ereignis 3?</title>
+<style>
+:root{--ink:#152f3e;--muted:#46606a;--sea:#006c65;--rust:#9d4228;--ice:#e6f3ef;--line:#cad9d8;--cream:#f9f0e7}
+*{box-sizing:border-box}body{margin:0;background:#e8eeec;color:var(--ink);font:17px/1.46 Lato,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:870px;margin:0 auto}section{background:white;margin:18px 0;padding:42px 6%;box-shadow:0 3px 14px #102f4010}
+header,footer,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,.eyebrow,footer,th,.smallcap{font-size:.75em;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+header{border-top:4px solid var(--ink);padding-top:11px;color:var(--muted);margin:0 0 2em}header b,.eyebrow,.smallcap{color:var(--sea)}footer{color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:2.5em;letter-spacing:.04em;text-transform:none}
+h1,h2,h3,.hero{letter-spacing:-.022em;line-height:1.13}h1,h2{font-family:Lora,Georgia,serif;font-weight:600;margin:.32em 0 .48em}h1{font-size:2.75em}h2{font-size:2.04em}h3{font-size:1.2em;margin:1.15em 0 .35em}p{margin:.46em 0 .78em}.lead{font-size:1.19em;line-height:1.4;margin-bottom:1.05em}.note,figcaption{font-size:.875em;color:var(--muted);line-height:1.38}
+a{color:var(--sea);text-underline-offset:.18em}nav{background:var(--ink);padding:14px 20px;flex-wrap:wrap}nav a{color:white;font-size:14px}
+.strong,.warn,.formula,.experiment{margin:1.05em 0;padding:1em 1.16em;background:var(--ice);border-left:4px solid var(--sea)}.warn{background:var(--cream);border-color:var(--rust)}.strong p:last-child,.warn p:last-child,.experiment p:last-child{margin-bottom:0}.strong b,.teal{color:var(--sea)}.warn b,.red{color:var(--rust)}
+.formula{background:#f3f6f6;border-left:0;font:1.08em/1.5 "DejaVu Serif",Georgia,serif;padding:.72em 1em;text-align:center}
+table{width:100%;border-collapse:collapse;margin:.72em 0 1em;font-size:.95em;text-align:left}td,th{border-bottom:1px solid var(--line);padding:.58em .5em;vertical-align:top}th{background:#eef3f3;color:var(--muted);font-size:.8em;letter-spacing:.045em}td:first-child{font-weight:700}
+.viz{width:100%;display:block;margin:.6em 0}.hero{font-size:1.75em;color:var(--sea);margin:.18em 0 .15em;font-weight:700}.experiment{border:0;background:#eef5f4}.buttons{display:flex;gap:6px;flex-wrap:wrap;margin:.45em 0 .75em}button{border:1px solid var(--sea);border-radius:5px;background:white;color:var(--sea);font:inherit;font-weight:700;padding:.5em .8em;min-height:44px;cursor:pointer}button[aria-pressed=true]{background:var(--sea);color:white}input[type=range]{accent-color:var(--sea);display:block;width:100%;height:34px;cursor:pointer}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:.6em 0}.out b{font-size:1.05em;display:block}.stat{padding:13px;background:white;border-radius:5px}code{font-size:.85em}svg text{font-family:Lato,Arial,sans-serif}figure{margin:.6em 0 1em}p,td,th{overflow-wrap:anywhere}ol{padding-left:1.35em}li{margin:.4em 0}
+@media screen and (max-width:650px){body{font-size:16px}section{margin:9px 0;padding:26px 5%}h1{font-size:2.17em}h2{font-size:1.72em}header{margin-bottom:1.5em;font-size:.69em}.hero{font-size:1.3em}table{font-size:.84em}td,th{padding:.5em .3em}nav{justify-content:flex-start;font-size:.88em}.formula{font-size:.94em}.line{flex-wrap:wrap}.experiment{padding:.85em}.out{grid-template-columns:1fr}.viz{min-width:515px}.scroll{overflow-x:auto}footer{font-size:.69em}}
+@page{size:A4;margin:0}
+@media print{body{font-size:11.15pt;line-height:1.405;background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{max-width:none}section{margin:0;padding:14mm 17.5mm 14mm;width:210mm;height:297mm;box-shadow:none;position:relative;break-after:page}section:last-child{break-after:auto}header{margin-bottom:1.8em}footer{position:absolute;bottom:12mm;left:17.5mm;right:17.5mm}nav,.online{display:none!important}.lead{font-size:1.16em}h3{margin-top:1.02em}h1{font-size:2.64em}h2{font-size:2em}a{color:inherit;text-decoration:underline}td,th{padding:.51em .48em}}
+
+.viz{min-width:0}.axis{position:relative;height:7px;background:#bccdca;margin:22px 8px 10px;border-radius:4px}.axis:before{content:"";position:absolute;top:-5px;height:17px;left:50%;border-left:2px solid #152f3e}
+#dot{border:2px solid white;border-radius:50%;height:21px;width:21px;position:absolute;top:-7px;transform:translateX(-50%);background:var(--rust)}.numbers{font-size:.88em;display:flex;justify-content:space-between}.stat b{font-size:1.11em}.stat{overflow-wrap:anywhere}.experiment label{font-weight:bold;display:block}.out{grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr))}.buttons button:last-child{margin-left:auto}
+@media(max-width:520px){table{font-size:.8em}th,td{padding:.55em .26em}h1{font-size:2em}.buttons button:last-child{margin-left:0}.viz{min-width:420px}}
+@media print{section{height:auto;min-height:275mm;break-inside:auto}footer{position:static;margin-top:12mm}figure,table,.strong,.warn{break-inside:avoid}}
+
+select{max-width:100%;font:inherit;background:white;padding:9px;border:1px solid #456c69;color:var(--ink);border-radius:5px}
+label{display:block;font-weight:bold;margin:14px 0 4px}.stat b{font-size:1em;overflow-wrap:anywhere}.experiment h3{margin-top:0}
+.experiment .out{grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr))}.buttons{margin-top:9px}.buttons button:last-child{margin-left:0}
+.notice{padding:.65em 0}.viz{min-width:0}
+@media(max-width:535px){.viz{min-width:480px}.experiment{padding:.85em}.out{font-size:.94em}section{padding:22px 5%}}
+</style></head><body><main><nav aria-label="Kapitel"><a href="#s1">Befund</a><a href="#s2">Reihenfolge</a><a href="#s3">Bilanz</a><a href="#s4">Rechner</a><a href="#s5">Mindestbedarf</a><a href="#s6">Grenzen</a></nav><section id="s1"><header><b>X6 &nbsp; / &nbsp; Spectral Astrolabium</b><span>X6-SCALE &nbsp; · &nbsp; I1.21</span></header><div class="eyebrow">Forschungsbericht &nbsp; / &nbsp; 24. Dezember 2026</div><h1>Wie erreicht die Quelleninformation Ereignis 3?</h1>
+<p class="lead">Ereignis 0 kann den Anteil a vorbereiten, bevor bei 2 die Wahl fällt. Im Vorwärtslauf von I1.6 gibt es dafür schon einen Nachrichtenweg. Die frühen Uhren und Gewichte allein tragen die Angabe nicht.</p><figure><div class="scroll"><svg class="viz" role="img" aria-label="Ausschnitt der Kausalordnung. Die grünen Pfeile zeigen die angenommene Weiterleitung. Die grauen Pfeile führen zu den Quellen. Von dort führt kein Pfeil zurück zum Schalter oder zu 3." viewBox="0 0 650 203"><line x1="67.0" x2="199.0" y1="57.0" y2="57.0" stroke="#006c65" stroke-width="2.6"/><line x1="199.0" x2="191.0" y1="57.0" y2="61.0" stroke="#006c65" stroke-width="2.5"/><line x1="199.0" x2="191.0" y1="57.0" y2="53.0" stroke="#006c65" stroke-width="2.5"/><line x1="245.0" x2="391.0" y1="57.0" y2="57.0" stroke="#006c65" stroke-width="2.6"/><line x1="391.0" x2="383.0" y1="57.0" y2="61.0" stroke="#006c65" stroke-width="2.5"/><line x1="391.0" x2="383.0" y1="57.0" y2="53.0" stroke="#006c65" stroke-width="2.5"/><line x1="437.0" x2="577.0" y1="57.0" y2="57.0" stroke="#006c65" stroke-width="2.6"/><line x1="577.0" x2="569.0" y1="57.0" y2="61.0" stroke="#006c65" stroke-width="2.5"/><line x1="577.0" x2="569.0" y1="57.0" y2="53.0" stroke="#006c65" stroke-width="2.5"/><circle cx="45" cy="57" r="20" fill="#006c65"/><text x="45" y="63" font-size="18" fill="white" text-anchor="middle" font-weight="700">0</text><text x="45" y="18" font-size="15" fill="#152f3e" text-anchor="middle" font-weight="700">Präparation</text><circle cx="223" cy="57" r="20" fill="#006c65"/><text x="223" y="63" font-size="18" fill="white" text-anchor="middle" font-weight="700">1</text><text x="223" y="18" font-size="15" fill="#152f3e" text-anchor="middle" font-weight="700">Weitergabe</text><circle cx="415" cy="57" r="20" fill="#9d4228"/><text x="415" y="63" font-size="18" fill="white" text-anchor="middle" font-weight="700">2</text><text x="415" y="18" font-size="15" fill="#152f3e" text-anchor="middle" font-weight="700">Schalterwahl</text><circle cx="601" cy="57" r="20" fill="#006c65"/><text x="601" y="63" font-size="18" fill="white" text-anchor="middle" font-weight="700">3</text><text x="601" y="18" font-size="15" fill="#152f3e" text-anchor="middle" font-weight="700">Auswertung</text><line x1="64.01566342960629" x2="134.25563989497496" y1="68.06365872268003" y2="108.9305541207127" stroke="#46606a" stroke-width="2.6"/><line x1="134.25563989497496" x2="125.3292788800854" y1="108.9305541207127" y2="108.3647988451211" stroke="#46606a" stroke-width="2.5"/><line x1="134.25563989497496" x2="129.3524275065145" y1="108.9305541207127" y2="101.45001214344609" stroke="#46606a" stroke-width="2.5"/><line x1="176.69714466380935" x2="298.3303876394807" y1="124.6378446142914" y2="145.03144223895484" stroke="#46606a" stroke-width="2.6"/><line x1="298.3303876394807" x2="289.7790905591334" y1="145.03144223895484" y2="147.65352504535966" stroke="#46606a" stroke-width="2.5"/><line x1="298.3303876394807" x2="291.10194314614847" y1="145.03144223895484" y2="139.7636542585199" stroke="#46606a" stroke-width="2.5"/><line x1="59.66558934430098" x2="139.00117526076258" y1="73.39879535771837" y2="162.11040506430723" stroke="#46606a" stroke-width="2.6"/><line x1="139.00117526076258" x2="130.68663452506797" y1="162.11040506430723" y2="158.81367754228253" stroke="#46606a" stroke-width="2.5"/><line x1="139.00117526076258" x2="136.64983283696557" y1="162.11040506430723" y2="153.48073596253673" stroke="#46606a" stroke-width="2.5"/><line x1="176.6304842977037" x2="298.4031080388687" y1="175.98476039982745" y2="153.3802613820064" stroke="#46606a" stroke-width="2.6"/><line x1="298.4031080388687" x2="291.267520948826" y1="153.3802613820064" y2="158.77316383619709" stroke="#46606a" stroke-width="2.5"/><line x1="298.4031080388687" x2="289.8074338214906" y1="153.3802613820064" y2="150.90753318248667" stroke="#46606a" stroke-width="2.5"/><line x1="239.11565780533851" x2="304.41928239417615" y1="71.97616684940549" y2="132.6623634370122" stroke="#46606a" stroke-width="2.6"/><line x1="304.41928239417615" x2="295.8361037650702" y1="132.6623634370122" y2="130.14660418365358" stroke="#46606a" stroke-width="2.5"/><line x1="304.41928239417615" x2="301.2819826193995" y1="132.6623634370122" y2="124.2863649817123" stroke="#46606a" stroke-width="2.5"/><circle cx="155" cy="121" r="20" fill="#46606a"/><text x="155" y="127" font-size="18" fill="white" text-anchor="middle" font-weight="700">17</text><circle cx="155" cy="180" r="20" fill="#46606a"/><text x="155" y="186" font-size="18" fill="white" text-anchor="middle" font-weight="700">20</text><circle cx="322" cy="149" r="20" fill="#46606a"/><text x="322" y="155" font-size="18" fill="white" text-anchor="middle" font-weight="700">22</text><text x="411" y="132" font-size="16" fill="#006c65" text-anchor="start" font-weight="700">a liegt am Eingang von 2</text><text x="411" y="155" font-size="16" fill="#152f3e" text-anchor="start" font-weight="400">bereits vor. Erst dann</text><text x="411" y="178" font-size="16" fill="#152f3e" text-anchor="start" font-weight="400">fällt die Wahl des Zweigs.</text></svg></div><figcaption>Ausschnitt der Kausalordnung. Die grünen Pfeile zeigen die angenommene Weiterleitung. Die grauen Pfeile führen zu den Quellen. Von dort führt kein Pfeil zurück zum Schalter oder zu 3.</figcaption></figure>
+<h3>Was der Versuch entscheidet</h3>
+<p>In I1.20 führten gleiche frühe Angaben zu verschiedenen Ausgangssummen A₃. Wir geben den beiden Fällen jetzt dieselbe Leitung, lassen aber verschiedene Nachrichten zu. Die zwei Hilfsuhren bleiben je Zweig vorab eingestellt.</p><table><thead><tr><th>Frage</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Wann liegt a vor?</td><td>Bei 2 schon vor der Schalterwahl, bei 3 erst danach.</td></tr><tr><td>Wie viel Information fehlt?</td><td>Für einen Fehler unter 10⁻¹¹ in A₃ sind für beide Zweige zusammen 19 Bit über a nötig und ausreichend, wenn die Schalterdaten exakt vorliegen.</td></tr><tr><td>Ist die Leitung physikalisch erklärt?</td><td>Offen. Die Weitergabe setzt einen lesbaren und kopierbaren Zustand voraus.</td></tr></tbody></table>
+<div class="warn"><b>Interne Modellprüfung · P3 HOLD</b><p>Die Rechnung zeigt, welche Information wann ausreicht. Wie ein physikalischer Träger sie speichert und weitergibt, ist damit noch ungeklärt.</p></div><footer><span>24. Dezember 2026 &nbsp; / &nbsp; Offene Variante A</span><span>1 von 6</span></footer></section>
+<section id="s2"><header><b>X6 &nbsp; / &nbsp; Spectral Astrolabium</b><span>X6-SCALE &nbsp; · &nbsp; I1.21</span></header><div class="eyebrow">01 &nbsp; / &nbsp; Herkunft und Reihenfolge</div><h2>Die Nachricht muss bei 0 beginnen</h2>
+<p>Die Präparation bestimmt, wie sich drei Beiträge auf die Quellen 17, 20 und 22 verteilen. Ihre Summe ist null. Der Parameter D bestimmt den Unterschied zwischen den ersten beiden, der Anteil a ihre Summe.</p>
+<div class="formula">p₁₇ = (a − D/10¹⁷)/2 &nbsp;&nbsp; p₂₀ = (a + D/10¹⁷)/2 &nbsp;&nbsp; p₂₂ = −a</div>
+<p>Allein Ereignis 0 liegt in der gemeinsamen strikten Vergangenheit der drei Quellen und von 3. Würde a erst bei einer der Quellen frei gewählt, könnte keine von ihnen diese Wahl kausal zu 3 übertragen.</p>
+<h3>Was I1.6 bereits vorsieht</h3><table><thead><tr><th>Ort</th><th>Lesen, wählen und weitergeben</th></tr></thead><tbody><tr><td>0 · Vorbereitung</td><td>Legt Modus L, D und a fest. Die spätere Schalterwahl ist offen.</td></tr><tr><td>1 · Weitergabe</td><td>Übernimmt die Nachricht von 0 und reicht sie an 2 weiter.</td></tr><tr><td>2 · Wahl</td><td>Ergänzt die Stellung s und den Stellwert W. Beides kommt zur bereits vorliegenden Nachricht hinzu.</td></tr><tr><td>3 · Auswertung</td><td>Liest die Nachricht von 2. Hier genügen s, der Sollwert j₂ und die Angabe über a.</td></tr></tbody></table>
+<p>Die Prüfung hat den früheren Vorwärtslauf 36-mal aufgerufen. Sie übernimmt aus ihm nur den Weg der Eingaben. Die Uhr bei 3 wird mit den Gleichungen von I1.20 neu berechnet.</p>
+<h3>Auch eine andere Geburtsfolge hilft nicht</h3>
+<p>Für die beiden Ordnungen mit drei offenen Enden gibt es 807 683 506 104 zulässige Reihenfolgen in N25 und 4 930 101 576 576 in N26. Darunter kommen alle drei Quellen in rund 42 bzw. 280 Milliarden Folgen vor 3 an die Reihe.</p>
+<div class="strong"><b>Früher an der Reihe heisst noch nicht kausal erreichbar</b><p>In jeder dieser Reihenfolgen hat Ereignis 3 genau die Vorgänger 0, 1 und 2. Die Nummer des Rechenschritts darf deshalb keine Nachricht der drei Quellen ersetzen.</p></div>
+<p class="note">Die Zählung berücksichtigt die Ordnung und unterscheidet die benannten Ereignisse. Sie legt keine Wahrscheinlichkeiten fest. N25 und N26 bezeichnen die Herkunft der Stämme. Der Aufbau mit drei Enden umfasst 27 bzw. 28 Ereignisse.</p><footer><span>24. Dezember 2026 &nbsp; / &nbsp; Offene Variante A</span><span>2 von 6</span></footer></section>
+<section id="s3"><header><b>X6 &nbsp; / &nbsp; Spectral Astrolabium</b><span>X6-SCALE &nbsp; · &nbsp; I1.21</span></header><div class="eyebrow">02 &nbsp; / &nbsp; Bestehende Felder und Bilanzen</div><h2>Warum der bisherige Fluss nicht reicht</h2>
+<p class="lead">Ein Beitrag von 0 nach 3 steht bereits in den Gleichungen. Um ihn als Nachricht zu verwenden, müsste sein Wert vor der Wahl der Uhr bei 3 bekannt sein.</p>
+<p>Bei den frühen Uhren 0, 1 und b = 2 + 32/2²¹ und Gewichten von je 1/8 sind die Beiträge auf den direkten Verbindungen von 0 zu 1 und von 1 zu 2 fest. Setzen wir für die noch unbekannte Uhr bei 3 einen Prüfwert v ein, lauten die drei Eingangsterme</p>
+<div class="formula">f₀₃(v) = 2v &nbsp;&nbsp;&nbsp; f₁₃(v) = −9(v − 1)/8 &nbsp;&nbsp;&nbsp; f₂₃(v) = (v − b)/8</div>
+<p>Keine dieser Funktionen hängt von a ab. Der tatsächlich realisierte Beitrag f₀₃ = 2t₃ verrät die Uhr erst, wenn ihr Wert schon feststeht. Vor der Schalterwahl unterscheiden sich die beiden möglichen späteren Werte von f₀₃ um mehr als 6,24 · 10⁻⁸.</p>
+<h3>Lässt sich eine Nachricht durch Ausgleich verbergen?</h3>
+<p>Für eine Gegenprobe erlauben wir auf allen sechs frühen Relationen zusätzliche positive oder negative Beiträge. Jeder Ort soll dieselbe Nettoreaktion behalten. Wir prüfen zusätzlich, ob die mit der Ausgangszeit gewichteten Summen an jedem Schnitt unverändert bleiben.</p><table><thead><tr><th>Vorgabe</th><th>Freie Richtungen</th><th>Folge für die Übertragung</th></tr></thead><tbody><tr><td>Nur Nettoreaktionen</td><td>3 von 6</td><td>Ein Ausgleich ist rechnerisch möglich. Er verändert die Einzelbeiträge.</td></tr><tr><td>Auch alle ersten Zeitmomente</td><td>1 von 6</td><td>Am einzigen Eingang von 1 verschwindet das Signal. Die verbleibende Richtung lässt sich so nicht lokal weitergeben.</td></tr><tr><td>Auch das zweite Moment vor 3</td><td>0 von 6</td><td>Alle sechs Zusatzbeiträge verschwinden.</td></tr></tbody></table>
+<div class="warn"><b>Geltungsbereich</b><p>Dieser Ausschluss betrifft die sechs frühen Beiträge bei festen Feldern und die genannten Bedingungen. Ein zusätzlicher physikalischer Zustand bräuchte eine eigene Bilanz.</p></div><footer><span>24. Dezember 2026 &nbsp; / &nbsp; Offene Variante A</span><span>3 von 6</span></footer></section>
+<section id="s4"><header><b>X6 &nbsp; / &nbsp; Spectral Astrolabium</b><span>X6-SCALE &nbsp; · &nbsp; I1.21</span></header><div class="eyebrow">03 &nbsp; / &nbsp; Kontrollversuch</div><h2>Dieselbe Nachricht für beide Zweige</h2>
+<p>Ereignis 0 legt den Anteil a fest, bevor die Wahl des Zweigs fällt. Der Sender teilt das Intervall für a in gleich breite Zellen. Er übermittelt nur die Zellnummer zusätzlich zu D. Ereignis 3 setzt für a die Mitte der gemeldeten Zelle ein.</p>
+<div id="rechner" class="online experiment">
+<h3>Zuerst senden, dann den Schalter wählen</h3>
+<label for="d">Präparation D = <span id="D"></span></label>
+<input type="range" id="d" min="-10" max="10" step="1" value="-10">
+<label for="a">Quelle a = <span id="a0"></span> · 10⁻⁹</label>
+<input type="range" id="a" min="-100" max="100" value="-100" step="1">
+<label for="k">Zusätzliche Meldung über a</label>
+<select id="k">
+<option value="1">Keine · Schätzung bei a = 0</option>
+<option value="262144">18 Bit · 262 144 Zellen</option>
+<option value="510554">Minimum · 510 554 Zellen</option>
+<option value="524288" selected>19 Bit · 524 288 Zellen</option>
+<option value="0">Ideale Übertragung von a</option>
+</select>
+<p class="notice">Meldung vor der Wahl &nbsp; <b id="msg"></b></p>
+<div class="buttons"><button id="m" aria-pressed="true">N25 · −1</button><button id="p" aria-pressed="false">N26 · +1</button><button id="reset">Zurücksetzen</button></div>
+<p>Sollwert j₂ = <b id="J"></b><br>Feste Hilfsuhren &nbsp; 8 ± <b id="pair"></b> · 10⁻¹²</p>
+<div class="out" aria-live="polite">
+<div class="stat">A₃ aus der Nachricht<b id="guess"></b></div>
+<div class="stat">Vergleich mit bekanntem a<b id="ref"></b></div>
+<div class="stat">Differenz in 10⁻¹²<b id="diff"></b></div>
+<div class="stat">Fehlergrenze in 10⁻¹²<b id="limit"></b></div></div>
+<p><b id="verdict"></b></p>
+<p class="note">Wechsle nur den Zweig. Die Meldung über a bleibt gleich. Die Differenz ist die erste Anzeige abzüglich der zweiten, vor dem Runden berechnet. Die aufgerundete Grenze gilt im gesamten Bereich des gewählten Zweigs. Ein einzelner guter Wert genügt dafür nicht. Das Ziel ist ein Fehler unter 10 Einheiten von 10⁻¹².</p>
+<noscript>Der Rechner benötigt JavaScript mit BigInt. Die Tabelle darunter bleibt lesbar.</noscript></div>
+<h3>Was bei D = 1941 und a = −1,5 · 10⁻⁹ ankommt</h3>
+<p>Beide Zweige erhalten die Zellnummer 0. Das Wechseln des Schalters verändert den Sollwert j₂ und die Vorhersage. Der tatsächliche Quellenanteil an den Ereignissen 17, 20 und 22 bleibt dabei gleich.</p><table><thead><tr><th>Zweig</th><th>Meldung</th><th>A₃ bei 3, gerundet</th><th>Abweichung in 10⁻¹²</th></tr></thead><tbody><tr><td>N25</td><td>18 Bit</td><td>0,222362123898873</td><td>18,501</td></tr><tr><td>N25</td><td>19 Bit</td><td>0,222362123889622</td><td>9,251</td></tr><tr><td>N26</td><td>18 Bit</td><td>0,141039246369036</td><td>19,476</td></tr><tr><td>N26</td><td>19 Bit</td><td>0,141039246359298</td><td>9,738</td></tr></tbody></table>
+<p class="note">Abweichungen gegenüber derselben Näherungsformel mit unverkürzter Meldung. Ihr Fehler gegenüber der stationären Lösung liegt unter 10⁻¹⁸. Die Differenzen in der Tabelle wurden vor dem Runden gebildet.</p><figure><div class="scroll"><svg class="viz" role="img" aria-label="Strenge obere Fehlergrenzen des Rechners bei Nutzung aller Codes, aufgerundet in Einheiten von 10⁻¹². Der Zielwert 10 entspricht 10⁻¹¹. Der Beweis der Mindestzahl folgt auf Seite 5." viewBox="0 0 650 168"><line x1="121" x2="121" y1="23" y2="140" stroke="#d6e3e0" stroke-width="1"/><text x="121" y="160" font-size="15" fill="#46606a" text-anchor="middle" font-weight="400">0</text><line x1="236" x2="236" y1="23" y2="140" stroke="#d6e3e0" stroke-width="1"/><text x="236" y="160" font-size="15" fill="#46606a" text-anchor="middle" font-weight="400">5</text><line x1="351" x2="351" y1="23" y2="140" stroke="#9d4228" stroke-width="2"/><text x="351" y="160" font-size="15" fill="#46606a" text-anchor="middle" font-weight="400">10</text><line x1="466" x2="466" y1="23" y2="140" stroke="#d6e3e0" stroke-width="1"/><text x="466" y="160" font-size="15" fill="#46606a" text-anchor="middle" font-weight="400">15</text><line x1="581" x2="581" y1="23" y2="140" stroke="#d6e3e0" stroke-width="1"/><text x="581" y="160" font-size="15" fill="#46606a" text-anchor="middle" font-weight="400">20</text><text x="351" y="15" font-size="15" fill="#9d4228" text-anchor="middle" font-weight="700">Ziel</text><text x="0" y="41" font-size="15" fill="#152f3e" text-anchor="start" font-weight="700">18 Bit · N25</text><line x1="121" x2="546.546" y1="36" y2="36" stroke="#152f3e" stroke-width="8"/><text x="553.546" y="41" font-size="15" fill="#152f3e" text-anchor="start" font-weight="700">18,502</text><text x="0" y="69" font-size="15" fill="#152f3e" text-anchor="start" font-weight="700">18 Bit · N26</text><line x1="121" x2="568.971" y1="64" y2="64" stroke="#152f3e" stroke-width="8"/><text x="575.971" y="69" font-size="15" fill="#152f3e" text-anchor="start" font-weight="700">19,477</text><text x="0" y="97" font-size="15" fill="#006c65" text-anchor="start" font-weight="700">19 Bit · N25</text><line x1="121" x2="333.773" y1="92" y2="92" stroke="#006c65" stroke-width="8"/><text x="340.773" y="97" font-size="15" fill="#006c65" text-anchor="start" font-weight="700">9,251</text><text x="0" y="125" font-size="15" fill="#006c65" text-anchor="start" font-weight="700">19 Bit · N26</text><line x1="121" x2="344.997" y1="120" y2="120" stroke="#006c65" stroke-width="8"/><text x="351.997" y="125" font-size="15" fill="#006c65" text-anchor="start" font-weight="700">9,739</text></svg></div><figcaption>Strenge obere Fehlergrenzen des Rechners bei Nutzung aller Codes, aufgerundet in Einheiten von 10⁻¹². Der Zielwert 10 entspricht 10⁻¹¹. Der Beweis der Mindestzahl folgt auf Seite 5.</figcaption></figure>
+<div class="strong"><b>Was wird gezählt?</b><p>Die 19 Bit betreffen nur den Anteil a. Die Schalterdaten sind exakt verfügbar und die beiden Hilfsuhren je Zweig vorab eingestellt. Mit endlich vielen Meldungen lässt sich nicht jedes reelle a exakt übertragen.</p></div><footer><span>24. Dezember 2026 &nbsp; / &nbsp; Offene Variante A</span><span>4 von 6</span></footer></section>
+<section id="s5"><header><b>X6 &nbsp; / &nbsp; Spectral Astrolabium</b><span>X6-SCALE &nbsp; · &nbsp; I1.21</span></header><div class="eyebrow">04 &nbsp; / &nbsp; Informationsbedarf</div><h2>Warum 18 Bit nicht ausreichen</h2>
+<p class="lead">Ein schlechtes Ergebnis mit 18 Bit könnte an der gewählten Einteilung liegen. Für den Ausschluss aller Einteilungen genügt die Spannweite der möglichen Antworten.</p>
+<h3>Untere Grenze für jeden Sender</h3>
+<p>Halte den Zweig und D fest. Die Ausgangssumme A₃ wächst stetig mit a. Jede einzelne Antwort kann einen Bereich der Länge höchstens zweimal 10⁻¹¹ abdecken, wenn ihr Fehler unter 10⁻¹¹ bleiben soll. Damit ist die kleinste Zahl der Antworten mindestens die halbe Spannweite geteilt durch die Fehlertoleranz.</p><table><thead><tr><th>Zweig</th><th>Untere Grenze für die Zahl der Antworten</th><th>Kleinste ausreichende ganze Zahl</th></tr></thead><tbody><tr><td>N25</td><td>grösser als 484 996,673</td><td>484 997</td></tr><tr><td>N26</td><td>grösser als 510 553,587</td><td>510 554</td></tr></tbody></table>
+<p>Die untere Grenze folgt in N25 bei D = 1941 und in N26 bei D = 1942,75. Auch beliebig ungleich breite oder unterbrochene Gruppen von Quellenwerten ändern diese Grenze nicht.</p>
+<h3>Konstruktion für das ganze Intervall</h3>
+<p>Der Sender setzt u = a / (1,5 · 10⁻⁹) und wählt K gleich breite Zellen auf dem Intervall von −1 bis 1. Die Nummer k beginnt bei null. Die Mitte jeder Zelle ist höchstens 1/K vom wahren u entfernt.</p>
+<div class="formula">k = min(K − 1, ⌊K(u + 1)/2⌋) &nbsp;&nbsp;&nbsp; u(k) = (2k + 1 − K)/K</div>
+<p>Die Änderung der Näherungsformel pro Einheit u ist in beiden Zweigen kleiner als 5,105536 · 10⁻⁶. Hinzu kommt ihr eigener Fehler unter 10⁻¹⁸. Mit K = 510 554 bleibt die Summe aus beiden Fehlern unter 10⁻¹¹. Der Sender benötigt dafür weder den späteren Zweig noch eine spätere Messung.</p>
+<div class="strong"><b>Ein gemeinsamer Sender genügt</b><p>18 Bit erlauben 262 144 Meldungen. Mit 19 Bit sind 524 288 möglich. Nutzt man alle, bleibt der Fehler in A₃ unter 9,739 · 10⁻¹². Die Fehlergrenze für die Uhr ist um den Faktor 2 097 153 kleiner.</p></div>
+<p class="note">Für die Rechnung mit bekanntem a haben wir die Näherung aus I1.20 verfeinert. Der neue Prüfer setzt Polynome in die vollständigen Gleichungen ein und begrenzt den Rest über das ganze Parameterintervall. Genauigkeit.md enthält den Beweis.</p><footer><span>24. Dezember 2026 &nbsp; / &nbsp; Offene Variante A</span><span>5 von 6</span></footer></section>
+<section id="s6"><header><b>X6 &nbsp; / &nbsp; Spectral Astrolabium</b><span>X6-SCALE &nbsp; · &nbsp; I1.21</span></header><div class="eyebrow">05 &nbsp; / &nbsp; Reichweite und Anschlussversuch</div><h2>Was für eine physikalische Leitung fehlt</h2>
+<p>Die Übertragung lässt die Sollwerte j₀, j₁ und j₂ sowie die Schalterbilanz unverändert. Dafür genügt es, dass ein separater Datensatz mitgeführt wird. Wie viel Energie das Speichern, Übertragen und Auslesen kostet, geht aus den bisherigen Gleichungen für Uhren und Gewichte nicht hervor.</p>
+<h3>Kann eine einzige Zahl D und a zugleich tragen?</h3>
+<p>Wäre eine einzige stetige Zahl die gesamte Mitteilung vor dem Schalter, müssten verschiedene D getrennte Wertebereiche erhalten. Sonst könnte der Schalter seinen Sollwert nicht exakt setzen. Würde die Zahl bei festem D mit a variieren, träfen sich die Bereiche benachbarter D wegen der Stetigkeit. Deshalb bleibt bei dieser Vorgabe kein Platz für eine Veränderung mit a.</p>
+<h3>Unter welchen Annahmen das Ergebnis gilt</h3>
+<p>Modus L, W = 2049, 1941 ≤ D ≤ 1942,75 und |a| ≤ 1,5 · 10⁻⁹. In N25 sind die Hilfsuhren 8 ± 8,96 · 10⁻¹², in N26 sind es 8 ± 5,05 · 10⁻¹². Die Hauptuhr bleibt frei. Der Rechner erhält den Sollwert von Ereignis 2. Eine spätere Messung der gesamten Reaktion wäre unzulässig.</p>
+<p>Das Modell mit einer idealen Nachricht erhält den genauen Eingang. Die digitale Variante schätzt A₃ für die wahre Quelle. Sie liefert im Allgemeinen keine exakte stationäre Lösung. Die Koeffizienten beider Varianten stammen aus der vollständigen Modellrechnung.</p>
+<div class="warn"><b>Vorschlag für I1.22</b><p>Kann ein bereits vorhandener lokaler Zustand den Anteil a unterscheidbar speichern und bei 1 weitergeben? Zu prüfen sind eine konkrete Senderegel, die Energie der Auslese und die Rückwirkung auf die bisherigen Reaktionen. Der Test muss auch bei vertauschten Namen gleichwertiger Ereignisse funktionieren.</p></div>
+<h3>Nachrechnen</h3>
+<p>Im entpackten Ordner X6_SCALE_I1_21 mit Python 3.12 den Befehl <code>python3 -IBS verify.py</code> ausführen. Der vollständige Lauf wiederholt die Vorgängerstudie. Die Standardbibliothek genügt.</p>
+<p class="note">Grundlage ist <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/623">X6-SCALE I1.20 · GitHub PR 623</a>. Die Übertragungsregel stammt aus I1.6. Interne Modellrechnung. Eine unabhängige Replikation und ein physikalischer Träger stehen aus. P3 bleibt auf HOLD.</p><footer><span>24. Dezember 2026 &nbsp; / &nbsp; Offene Variante A</span><span>6 von 6</span></footer></section>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id);
+const C=[
+ [[0n,0n,2147938478958825261286n],[0n,1n,48498700874519543n],[0n,2n,22538686n],[1n,0n,-75730999618600546434n],[1n,1n,-966461686470n],[1n,2n,-6374n],[2n,0n,259892673170711n],[2n,1n,3572685n],[3n,0n,-933115676n],[3n,1n,-14n],[4n,0n,3477n]],
+ [[0n,0n,1333761375860010198103n],[0n,1n,51055310940668306n],[0n,2n,3862919n],[1n,0n,-76681874504881732543n],[1n,1n,47857111591n],[1n,2n,1800n],[2n,0n,268392799940336n],[2n,1n,-114793n],[3n,0n,-982595926n],[4n,0n,3732n]]
+];
+const N=10n**22n;
+function dec(n,d,k,up=false){
+ const z=n<0n?-n:n;
+ const v=(z*10n**BigInt(k)+(up?d-1n:d/2n))/d;
+ const t=String(v).padStart(k+1,'0');
+ return (v>0n&&n<0n?'−':'')+t.slice(0,-k)+','+t.slice(-k);
+}
+function sende(u,K){
+ if(!K)return [u,100n,'a unverändert'];
+ const j=u===100n?K-1n:(u+100n)*K/200n;
+ return [2n*j+1n-K,K,K===1n?'keine Angabe':String(j)+' von 0 … '+String(K-1n)];
+}
+function wert(c,x,u,d){
+ let n=0n,h=0n;
+ for(const [i,j,b] of c){
+  n+=b*x**i*10n**(4n-i)*u**j*d**(2n-j);
+  h+=j*(b>0n?b:-b);
+ }
+ return [n,N*10000n*d*d,h];
+}
+let branch=0;
+function render(){
+ const x=BigInt($('d').value),u=BigInt($('a').value),K=BigInt($('k').value);
+ const [r,d,msg]=sende(u,K);
+ const c=C[branch];
+ const [n,b,h]=wert(c,x,r,d);
+ const [ref,base]=wert(c,x,u,100n);
+ const jd=[3286550n,3883940n][branch]*1000000n+[63195n,64004n][branch]*(875000n+87500n*x);
+ const errN=(K?h:0n)+10000n*d,errD=N*d;
+ const ok=errN*10n**11n<errD;
+ const vals={D:dec(19418750n+875n*x,10000n,4),a0:dec(15n*u,1000n,3),
+  msg,J:dec(jd,10n**13n,13),guess:dec(n,b,15),ref:dec(ref,base,15),
+  diff:dec((n*base-ref*b)*10n**12n,b*base,6),limit:dec(errN*10n**12n,errD,6,true),
+  pair:branch?'5,05':'8,96',verdict:ok?'Garantie erfüllt':'Keine Garantie für alle a'};
+ for(const [id,t] of Object.entries(vals))$(id).textContent=t;
+ $('verdict').className=ok?'teal':'red';
+ $('m').setAttribute('aria-pressed',String(!branch));
+ $('p').setAttribute('aria-pressed',String(!!branch));
+ $('d').setAttribute('aria-valuetext',vals.D);
+ $('a').setAttribute('aria-valuetext',vals.a0+' mal zehn hoch minus neun');
+}
+$('m').onclick=()=>{branch=0;render()};
+$('p').onclick=()=>{branch=1;render()};
+$('d').oninput=$('a').oninput=$('k').onchange=render;
+$('reset').onclick=()=>{branch=0;$('a').value='-100';$('d').value='-10';$('k').value='524288';render()};
+render();
+</script></body></html>

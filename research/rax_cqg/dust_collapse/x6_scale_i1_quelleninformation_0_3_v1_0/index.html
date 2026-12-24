@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wie erreicht die Quelleninformation Ereignis 3? · X6-SCALE I1.21</title>
+<meta name="description" content="Welchen Weg kann eine Nachricht von Ereignis 0 zu 3 nehmen? Vergleiche im Rechner, wie genau 18 und 19 Bit die Ausgangssumme in beiden Zweigen bestimmen.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_quelleninformation_0_3_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1,h2,h3{text-wrap:balance;hyphens:auto}
+h1{font:500 clamp(2.1rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font:600 clamp(1.45rem,4vw,1.85rem)/1.22 Georgia,serif;margin:0 0 .55em}
+h3{color:#05675e;font-size:1.08em;line-height:1.35;margin:0 0 .65em}
+p{margin:.6em 0 1em}p,li,th,td{hyphens:auto}
+small{display:block;color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+a{color:#05675e;text-underline-offset:3px}
+header .back{display:inline-block;color:#bfebdf;margin-bottom:1.2rem;font-size:.96rem}
+header p{max-width:66ch}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:not(:first-child){background:transparent;color:white;border:1px solid #9fb8c9}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+:focus-visible{outline:3px solid #d87d28;outline-offset:4px}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}main p:last-child{margin-bottom:.35em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+article{min-width:0;background:white;border-top:4px solid #06746c;border-radius:8px;padding:1.1rem}
+article+article{border-color:#416d95}article+article h3{color:#335c81}
+article p{margin:0}article strong{display:block;font:600 clamp(1.35rem,4vw,1.65rem)/1.25 Georgia,serif;margin-bottom:.33em}
+table{border-collapse:collapse;width:100%;font-size:.96em;text-align:left;margin:.8em 0}
+caption{text-align:left;color:#415c68;font-size:.94em;padding-bottom:.5rem}
+th,td{padding:.62rem .8rem;vertical-align:top;border-bottom:1px solid #c9d8d5}
+thead{background:#102e40;color:white}tbody{background:white}tbody tr:nth-child(even){background:#eaf3ef}
+th,td{text-align:left}
+.note,.rule{padding:12px 16px;background:#fff1eb;border-left:4px solid #a54125;color:#68341e}
+.rule{background:#dcf2ec;border-color:#06746c;color:#103647}
+.small{font-size:.92em;color:#415c68}
+summary{cursor:pointer;font-weight:650;color:#05675e;padding:.7em 0}
+ul{padding-left:1.3em}li+li{margin-top:.48em}
+code{overflow-wrap:anywhere;font-size:.9em}
+.hash{display:block;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+footer{padding-top:0;font-size:.9em;display:flex;flex-wrap:wrap;gap:.75em 1.25em}
+@media(max-width:600px){.cols{grid-template-columns:1fr}nav a{width:100%;text-align:center}footer a{padding:.3rem 0}}
+
+section{scroll-margin-top:1.2rem}
+article strong{font-variant-numeric:lining-nums tabular-nums}
+article h3{margin-bottom:.5rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.8em 0}
+.pair a{font-weight:650;background:#e1f3ec;border:1px solid #b1d8ce;padding:.72em .88em;text-align:center;border-radius:.38em}
+.pair a:hover{background:#c9e9dd}
+.math{white-space:nowrap}
+table{font-size:1rem}
+thead th{font-size:.92em;line-height:1.32;vertical-align:bottom}
+tbody td{text-align:right;white-space:nowrap}thead th+th{text-align:right}
+tbody th{white-space:nowrap}
+figure{margin:1.2rem 0 1.5rem;padding:1.1rem;background:white;border:1px solid #c9d8d5;border-radius:.45em}
+figure svg{display:block;width:100%;max-width:480px;margin:auto}
+figcaption{text-align:center;margin-top:.6em;font-size:.9em;color:#415c68}
+@media(max-width:600px){.pair{grid-template-columns:1fr;gap:.6em}th,td{padding:.64rem .38rem}body{font-size:16px}table{font-size:clamp(.81rem,3.6vw,.96rem)}figure{padding:.8rem .4rem}}
+@media(max-width:360px){table{font-size:.76rem}th,td{padding:.5rem .17rem}}
+@media print{body{background:white;font-size:11pt}header{color:#102e40;background:white}header small,header .back,nav a,nav a:not(:first-child){color:#102e40}article,table,figure,.note,.rule{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div>
+<a class="back" href="../../../../de/index.html#cst-dust-collapse">← X6-Forschungsportal</a>
+<small>X6-SCALE · I1.21 · <time datetime="2026-12-24">24. Dezember 2026</time> · P3 HOLD</small>
+<h1>Wie erreicht die Quelleninformation Ereignis 3?</h1>
+<p>Kennt Ereignis 0 den Quellenanteil <i>a</i> schon bei der Vorbereitung, kann es die Nachricht über 1 und 2 an 3 weitergeben. Die Wahl bei 2 bleibt frei. Der Rechner zeigt, wie genau die Nachricht sein muss.</p>
+<nav aria-label="Studie und Downloads">
+<a href="X6_SCALE_I1_21.html">Interaktiver Bericht</a>
+<a href="X6_SCALE_I1_21.pdf">PDF · 6 Seiten</a>
+<a href="X6_SCALE_I1_21_Pruefpaket.zip" download>Prüfpaket · ZIP</a>
+</nav>
+</div></header>
+<main>
+<section id="ergebnis">
+<h2>Ein Weg für beide Zweige</h2>
+<p>In <a href="../x6_scale_i1_ausgangssumme_3_v1_0/index.html#ergebnis">I1.20</a> führten dieselben frühen Uhren, Gewichte und Schalterdaten zu verschiedenen Ausgangssummen bei Ereignis 3. Den Unterschied machte die Verteilung der Quellen. Die Rechenregel aus I1.6 kann die fehlende Angabe <i>a</i> bereits bei 0 mitgeben.</p>
+<figure>
+<svg viewBox="0 0 380 177" role="img" aria-labelledby="wegTitel wegText" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="13" fill="#132f40">
+<title id="wegTitel">Die Nachricht von 0 an 3 und die getrennten Quellen</title>
+<desc id="wegText">Die Nachricht erreicht über 1 das Ereignis 2 vor der Schalterwahl. Nach der Wahl gibt 2 sie an 3 weiter. Von 17, 20 und 22 gibt es keinen Weg zu 3.</desc>
+<defs>
+<marker id="spitze" markerWidth="6" markerHeight="6" refX="5.3" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#047366"/></marker>
+<marker id="grau" markerWidth="6" markerHeight="6" refX="5.3" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#627683"/></marker>
+</defs>
+<g text-anchor="middle" font-weight="600">
+<text x="35" y="17">Start</text><text x="137" y="17">Weitergabe</text><text x="242" y="17">Wahl</text><text x="344" y="17">Auslesen</text></g>
+<g stroke="#047366" stroke-width="2.5" marker-end="url(#spitze)"><path d="M55 49H114"/><path d="M157 49H219"/><path d="M262 49H321"/></g>
+<g stroke="#627683" stroke-width="1.9" marker-end="url(#grau)"><path d="M50 60L91 91"/><path d="M46 65L95 136"/><path d="M151 63L203 113"/><path d="M128 106L197 123"/><path d="M128 148L197 132"/></g>
+<g fill="#047366"><circle cx="35" cy="49" r="19"/><circle cx="137" cy="49" r="19"/><circle cx="242" cy="49" r="19" fill="#9d4228"/><circle cx="344" cy="49" r="19"/></g>
+<g fill="#49606c"><circle cx="110" cy="102" r="17"/><circle cx="110" cy="152" r="17"/><circle cx="218" cy="127" r="17"/></g>
+<g fill="white" text-anchor="middle" font-size="15" font-weight="650">
+<text x="35" y="54">0</text><text x="137" y="54">1</text><text x="242" y="54">2</text><text x="344" y="54">3</text>
+<text x="110" y="107">17</text><text x="110" y="157">20</text><text x="218" y="132">22</text></g>
+<text x="253" y="113" fill="#49606c">Kein Weg</text><text x="253" y="131" fill="#49606c">von den Quellen</text><text x="253" y="149" fill="#49606c">zurück zu 3</text>
+</svg>
+<figcaption>Ausschnitt der Kausalordnung. Bei 2 liegt die Nachricht vor der Schalterwahl vor. Bei 3 kommt sie zusammen mit der Wahl an.</figcaption>
+</figure>
+<p>Von allen Ereignissen liegt nur 0 in der gemeinsamen Vergangenheit von 3 und den Quellen 17, 20 und 22. Entstünde die Information erst an einer dieser Quellen, könnte sie 3 nicht mehr erreichen. Auch eine andere Reihenfolge der Berechnung ändert daran nichts.</p>
+<div class="pair">
+<a href="X6_SCALE_I1_21.html#rechner">18 und 19 Bit vergleichen</a>
+<a href="X6_SCALE_I1_21.html#s2">Weg der Nachricht verfolgen</a>
+</div>
+</section>
+<section id="genauigkeit">
+<h2>Wie viel muss Ereignis 0 mitteilen?</h2>
+<p>Der Sender teilt den möglichen Bereich von <i>a</i> in gleich breite Abschnitte ein. Er meldet, in welchem Abschnitt der wahre Wert liegt. Ereignis 3 rechnet mit der Mitte dieses Abschnitts. Die Werte an den Quellen selbst bleiben unverändert.</p>
+<div class="cols">
+<article><h3>18 Bit</h3><p><strong>262 144 Meldungen</strong>Auch die beste Einteilung kann den geforderten Fehler für alle Eingaben nicht einhalten.</p></article>
+<article><h3>19 Bit</h3><p><strong>524 288 Meldungen</strong>Mit allen verfügbaren Meldungen bleibt der absolute Fehler in der Ausgangssumme A₃ unter 9,739 · 10⁻¹².</p></article>
+</div>
+<table>
+<caption>Für den Test verlangen wir einen absoluten Fehler unter 10⁻¹¹ in A₃. Die letzte Spalte zeigt die Anzahl der Bit bei fester Wortlänge.</caption>
+<thead><tr><th scope="col">Zweig</th><th scope="col">Mindestens nötige Meldungen</th><th scope="col">Bit</th></tr></thead>
+<tbody><tr><th scope="row">N25</th><td>484 997</td><td>19</td></tr>
+<tr><th scope="row">N26</th><td>510 554</td><td>19</td></tr>
+<tr><th scope="row">Beide</th><td>510 554</td><td>19</td></tr></tbody>
+</table>
+<p>Der Sender kennt den späteren Zweig noch nicht. Trotzdem reicht für beide dieselbe Einteilung in 510 554 Abschnitte. Der <a href="X6_SCALE_I1_21.html#s5">Beweis der Mindestzahl</a> gilt auch für ungleich breite oder getrennte Bereiche mit derselben Meldung.</p>
+<div class="rule"><strong>Im Rechner ausprobieren</strong>
+<p>Wähle zuerst 18 Bit und wechsle dann zu 19 Bit. Der angezeigte Einzelwert zeigt die Abweichung für die gewählten Eingaben. Die Fehlergrenze gilt für alle erlaubten Eingaben des Zweigs. Wechsle von N25 zu N26 und beobachte, welche Angaben sich ändern und welche Meldung gleich bleibt.</p></div>
+<p class="small">Die 19 Bit betreffen nur <i>a</i>. Der Test verwendet exakte Schalterdaten und die mittleren festen Hilfsuhrenpaare aus I1.20. In Modus L gelten W = 2049, 1941 ≤ D ≤ 1942,75 und |a| ≤ 1,5 · 10⁻⁹. Endlich viele Meldungen reichen für eine Näherung. Eine exakte Übertragung jedes reellen Wertes erfordert mehr Information.</p>
+</section>
+<section id="grenzen">
+<h2>Was trägt die Nachricht?</h2>
+<p>Der Modellbeitrag von 0 nach 3 ist das Doppelte der Uhrzeit bei 3. Wer daraus die Quelleninformation lesen wollte, müsste die gesuchte Uhrzeit schon kennen. Auch die früheren Uhren und Gewichte verraten den Anteil <i>a</i> nicht.</p>
+<p>Die <a href="X6_SCALE_I1_21.html#s3">Gegenprobe mit zusätzlichen Flüssen</a> zeigt, warum gleiche Nettoreaktionen allein nicht genügen. Sollen auch alle ersten Zeitmomente erhalten bleiben, kommt am einzigen Eingang von Ereignis 1 kein veränderliches Signal mehr an.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Der Vorwärtslauf setzt eine lesbare und kopierbare Nachricht voraus. Ob ein vorhandener lokaler Zustand sie bei 0 speichern und bei 1 weitergeben kann, bleibt offen. Als Nächstes sind Energiebedarf und Rückwirkung beim Auslesen zu prüfen. Eine unabhängige Replikation steht aus.</p>
+</section>
+<section id="nachrechnen">
+<h2>Die Rechnung offline wiederholen</h2>
+<p>Das <a href="X6_SCALE_I1_21_Pruefpaket.zip" download>vollständige Prüfarchiv</a> entpacken und im Ordner <code>X6_SCALE_I1_21</code> mit Python 3.12 ausführen.</p>
+<p><code class="hash">python3 -IBS verify.py</code></p>
+<p>Die Standardbibliothek genügt. Der Prüfer kontrolliert 498 SHA-256-Einträge, wiederholt die neuen Untersuchungen und die Referenzrechnung I1.20 und vergleicht beide Ausgaben mit den Protokollen. Für die neuen Rechnungen allein genügt <code>python3 -IBS verify.py --kurz</code>.</p>
+<p>Optional vergleicht <code>python3 -IBS ansicht.py</code> mit Node.js die 42 210 Eingabekombinationen des Rechners mit einer rationalen Python-Rechnung.</p>
+<h3>Nachweise auf GitHub</h3>
+<ul>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_quelleninformation_0_3_v1_0/pruefung/herkunft21/Herkunft.md">Was die Präparation und die Schalterdaten enthalten</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_quelleninformation_0_3_v1_0/pruefung/wege21/Wege.md">Kausalordnung und Zählung aller Geburtsfolgen</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_quelleninformation_0_3_v1_0/pruefung/strom21/Strom.md">Was die Flüsse und ihre Zeitmomente erlauben</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_quelleninformation_0_3_v1_0/pruefung/Genauigkeit.md">Beweis der Mindestzahl und der Fehlergrenzen</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_quelleninformation_0_3_v1_0/pruefung/kanal.py">Sender und Empfänger in Python</a></li>
+</ul>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_quelleninformation_0_3_v1_0/">Studie auf GitHub</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_quelleninformation_0_3_v1_0/pruefung/">Quelltexte und Nachweise</a> · <a href="pruefung/Lauf.txt">Prüfprotokoll</a> · <a href="pruefung/SHA256SUMS">SHA-256 der Prüfdateien</a> · <a href="SHA256SUMS">SHA-256 der Studie</a></p>
+<details>
+<summary>SHA-256 der drei Downloads</summary>
+<p>Interaktiver Bericht<code class="hash">387c3c7ed4daef1b4658a52a0c687e992d915c9ebe25729934353cdd2ee13c14</code></p>
+<p>Forschungsbericht<code class="hash">a0ef0fb97f245b3e87d7fe3e5f2dfed300ec32f774cb1246884e2263503f2721</code></p>
+<p>Prüfpaket<code class="hash">b425300b1a64858d4dce62c742541019b29d004fc865d4861c2d505b0087c34e</code></p>
+</details>
+</section>
+</main>
+<footer><a href="../../../../de/index.html#cst-dust-collapse">Zum Forschungsportal</a><a lang="en" href="../../../../index.html#cst-dust-collapse">English research portal</a></footer>
+</body>
+</html>

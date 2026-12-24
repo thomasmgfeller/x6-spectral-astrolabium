@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.21 · How can source information reach event 3?
+
+**24 December 2026.** A source parameter prepared at event 0 can travel through 1 and reach 2 before the switch is set. Event 3 receives the message after the choice. With exact switch data and the specified auxiliary clocks, 19 extra bits are necessary and sufficient to keep the absolute error in the outgoing sum below 10⁻¹¹ across both branches. The model assumes a readable message. Its physical carrier remains open. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_quelleninformation_0_3_v1_0/) · [Compare 18 and 19 bits (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_quelleninformation_0_3_v1_0/X6_SCALE_I1_21.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_i1_quelleninformation_0_3_v1_0/X6_SCALE_I1_21.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_quelleninformation_0_3_v1_0/X6_SCALE_I1_21_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_i1_quelleninformation_0_3_v1_0/)
+
 ## X6-SCALE I1.20 · What determines the outgoing sum at event 3?
 
 **24 December 2026.** Each branch admits a fixed pair of auxiliary clocks over the tested range. With those clocks and the same early inputs, changing one unreported source parameter still changes the outgoing sum at event 3. The calculator lets you vary that parameter and compare both predictions. Internal model study. **P3 HOLD.**
