@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.23 · A local handover at event 1
+
+**25 December 2026.** Event 1 can copy the pointer direction to 2 without consulting 0 again. Preserving the clock responses requires an extra 1/524,288 model energy units at event 1. Carrying an extra charged store from 0 changes the responses. The source of this local energy input remains open. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_uebergabe_1_2_v1_0/) · [Compare clocks and energy supply (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_uebergabe_1_2_v1_0/X6_SCALE_I1_23.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_i1_uebergabe_1_2_v1_0/X6_SCALE_I1_23.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_uebergabe_1_2_v1_0/X6_SCALE_I1_23_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_i1_uebergabe_1_2_v1_0/)
+
 ## X6-SCALE I1.22 · A pointer from event 0 to event 1
 
 **25 December 2026.** A mechanical pointer can carry the source parameter from 0 to 1. Replacing the time-dependent link term preserves the action and its first derivatives at unit duration. With a 1% longer duration, the message stays correct while both clock responses change. The carrier is a model assumption. Handover at event 1 remains open. **P3 HOLD.**

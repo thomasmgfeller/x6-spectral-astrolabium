@@ -3,7 +3,7 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
-**25 December 2026** · [X6-SCALE I1.22 · A pointer from event 0 to event 1](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_traeger_0_1_v1_0/)
+**25 December 2026** · [X6-SCALE I1.23 · A local handover at event 1](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_uebergabe_1_2_v1_0/)
 
 **X6-QGC-01 · Visual atlas** · [View all 7 plates (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Visual atlas · PDF (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Bildatlas.pdf) · [Images and verification code · ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip)
 
@@ -129,13 +129,24 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 
 A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
 
+### I1.23 · A local handover at event 1
+
+25 December 2026
+
+Event 1 can copy the pointer direction to 2 without consulting 0 again. Preserving the clock responses requires an extra 1/524,288 model energy units at event 1. Carrying an extra charged store from 0 changes the responses.
+
+**P3 HOLD · The source of this local energy input remains open.**
+
+- [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_uebergabe_1_2_v1_0/index.html)
+- [Compare clocks and energy supply (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_uebergabe_1_2_v1_0/X6_SCALE_I1_23.html#rechner)
+
 ### I1.22 · A pointer from event 0 to event 1
 
 25 December 2026
 
 A mechanical pointer can carry the source parameter from 0 to 1. Replacing the time-dependent link term preserves the action and its first derivatives at unit duration. With a 1% longer duration, the message stays correct while both clock responses change.
 
-**P3 HOLD · The carrier is a model assumption. Handover at event 1 remains open.**
+**P3 HOLD · I1.23 tests a local handover.**
 
 - [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_traeger_0_1_v1_0/index.html)
 - [Vary the duration (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_traeger_0_1_v1_0/X6_SCALE_I1_22.html#rechner)

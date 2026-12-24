@@ -22,6 +22,7 @@ QGC_01_DATE = '2026-12-23'
 QGC_02_DATE = '2026-12-23'
 QGC_03_DATE = '2026-12-23'
 QGC_04_DATE = '2026-12-23'
+I1_HANDOVER_DATE = '2026-12-25'
 I1_CARRIER_DATE = '2026-12-25'
 I1_RELAY3_DATE = '2026-12-24'
 I1_SUM3_DATE = '2026-12-24'
@@ -99,7 +100,7 @@ def page(path, title, description, body, lang='en', translations=None, script=Fa
                   'description': description, 'url': canonical(path), 'inLanguage': lang,
                   'isPartOf': {'@type': 'WebSite', 'name': 'X6 Spectral Astrolabium', 'url': BASE}}
     if path in {'index.html', 'de/index.html'}:
-        structured['dateModified'] = I1_CARRIER_DATE
+        structured['dateModified'] = I1_HANDOVER_DATE
     if software:
         structured['about'] = {'@type': 'SoftwareSourceCode', 'name': 'X6 Spectral Astrolabium',
                                'codeRepository': REPO, 'description': description,
@@ -201,6 +202,11 @@ def home(path, data, content, lang):
                  (qgc_base + 'mtp-p0/X6_QGC_01_MTP_P0.pdf', qgc['pdf']),
                  (qgc_base + 'X6_QGC_01_MTP_P0.zip', qgc['zip'])]
     inventory = dust.get('inventory')
+    i1_handover = dust['i1Handover']
+    i1_handover_base = dust_path + 'x6_scale_i1_uebergabe_1_2_v1_0/'
+    i1_handover_time = '<time datetime="' + I1_HANDOVER_DATE + '">' + E(i1_handover['date']) + '</time>'
+    i1_handover_links = [(i1_handover_base + 'index.html', i1_handover['study']),
+                       (i1_handover_base + 'X6_SCALE_I1_23.html#rechner', i1_handover['report'])]
     i1_carrier = dust['i1Carrier']
     i1_carrier_base = dust_path + 'x6_scale_i1_traeger_0_1_v1_0/'
     i1_carrier_time = '<time datetime="' + I1_CARRIER_DATE + '">' + E(i1_carrier['date']) + '</time>'
@@ -405,8 +411,8 @@ def home(path, data, content, lang):
     body = ('<section class="hero hero-visual"><div class="hero-copy hero-heading">'
             + '<p class="eyebrow">OPEN RESEARCH · PUBLIC PREVIEW</p><h1>' + E(t['headline']) + '</h1></div>'
             + atlas_preview(path, qgc_base, atlas) + '<div class="hero-copy hero-intro">' + p(t['lead']))
-    body += ('<p class="hub-update"><strong>' + i1_carrier_time + '</strong> · '
-             + link(rel(path, i1_carrier_links[0][0]), i1_carrier['brief']) + '</p>')
+    body += ('<p class="hub-update"><strong>' + i1_handover_time + '</strong> · '
+             + link(rel(path, i1_handover_links[0][0]), i1_handover['brief']) + '</p>')
     body += ('<div class="actions atlas-links">'
              + link(rel(path, atlas_links[0][0]), atlas['show'], **{'class': 'button'})
              + link(rel(path, atlas_links[1][0]), atlas['pdf'], **{'class': 'button secondary'})
@@ -462,7 +468,13 @@ def home(path, data, content, lang):
         + link(rel(path, dust_methods), dust['paper'], **{'class': 'feature-link' if inventory else 'button'})
         + link(dust_proof, dust['proof'], **{'class': 'feature-link'}) + '</div>'
         + '<p class="feature-status">' + E(dust['scope']) + '</p></div>'
-        + '<div><div class="dust-cases"><article class="dust-case" aria-labelledby="dust-i1-carrier-title">'
+        + '<div><div class="dust-cases"><article class="dust-case" aria-labelledby="dust-i1-handover-title">'
+        + '<p>' + i1_handover_time + '</p><h3 id="dust-i1-handover-title">' + E(i1_handover['title']) + '</h3>'
+        + p(i1_handover['text']) + '<p><strong>' + E(i1_handover['status']) + '</strong></p>'
+        + '<div class="feature-links">'
+        + ''.join(link(rel(path, target), label, **({'class': 'button'} if i == 0 else {}))
+                  for i, (target, label) in enumerate(i1_handover_links))
+        + '</div></article><article class="dust-case" aria-labelledby="dust-i1-carrier-title">'
         + '<p>' + i1_carrier_time + '</p><h3 id="dust-i1-carrier-title">' + E(i1_carrier['title']) + '</h3>'
         + p(i1_carrier['text']) + '<p><strong>' + E(i1_carrier['status']) + '</strong></p>'
         + '<div class="feature-links">'
@@ -722,7 +734,7 @@ def home(path, data, content, lang):
     body += '<p>' + link(rel(path, 'docs/MODULE_REGISTRY.md'), t['register']) + ' · ' + link(rel(path, 'MODULE_REGISTRY.json'), 'JSON') + '</p>'
     body += p(t['window']) + '<p><time datetime="' + data['agent_window']['stop_local'] + '">19 October 2026, 00:00 Europe/Zurich</time> · <code>' + data['agent_window']['stop_utc'] + '</code></p></section>'
     md = '# ' + t['headline'] + '\n\n' + t['lead'] + '\n\n'
-    md += '**' + i1_carrier['date'] + '** · [' + i1_carrier['brief'] + '](' + canonical(i1_carrier_links[0][0]) + ')\n\n'
+    md += '**' + i1_handover['date'] + '** · [' + i1_handover['brief'] + '](' + canonical(i1_handover_links[0][0]) + ')\n\n'
     md += ('**' + atlas['label'] + '** · '
            + ' · '.join('[' + label + '](' + BASE + target + ')' for target, label in atlas_links) + '\n\n')
     md += '[' + visual['launch'] + '](' + canonical(PHOTONICS_NOTEBOOK) + ')\n\n'
@@ -744,6 +756,9 @@ def home(path, data, content, lang):
            + '[' + gauge['report'] + '](' + BASE + gauge_report + ') · '
            + '[' + gauge['archive'] + '](' + BASE + gauge_archive + ')\n')
     md += ('\n## ' + dust['label'] + ' · ' + dust['title'] + '\n\n' + dust['text'] + '\n\n'
+           + '### ' + i1_handover['title'] + '\n\n' + i1_handover['date'] + '\n\n'
+           + i1_handover['text'] + '\n\n**' + i1_handover['status'] + '**\n\n'
+           + ''.join('- [' + label + '](' + BASE + target + ')\n' for target, label in i1_handover_links) + '\n'
            + '### ' + i1_carrier['title'] + '\n\n' + i1_carrier['date'] + '\n\n'
            + i1_carrier['text'] + '\n\n**' + i1_carrier['status'] + '**\n\n'
            + ''.join('- [' + label + '](' + BASE + target + ')\n' for target, label in i1_carrier_links) + '\n'
