@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.22 · A pointer from event 0 to event 1
+
+**25 December 2026.** A mechanical pointer can carry the source parameter from 0 to 1. Replacing the time-dependent link term preserves the action and its first derivatives at unit duration. With a 1% longer duration, the message stays correct while both clock responses change. The carrier is a model assumption. Handover at event 1 remains open. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_traeger_0_1_v1_0/) · [Vary the duration (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_traeger_0_1_v1_0/X6_SCALE_I1_22.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_i1_traeger_0_1_v1_0/X6_SCALE_I1_22.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_traeger_0_1_v1_0/X6_SCALE_I1_22_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_i1_traeger_0_1_v1_0/)
+
 ## X6-SCALE I1.21 · How can source information reach event 3?
 
 **24 December 2026.** A source parameter prepared at event 0 can travel through 1 and reach 2 before the switch is set. Event 3 receives the message after the choice. With exact switch data and the specified auxiliary clocks, 19 extra bits are necessary and sufficient to keep the absolute error in the outgoing sum below 10⁻¹¹ across both branches. The model assumes a readable message. Its physical carrier remains open. **P3 HOLD.**

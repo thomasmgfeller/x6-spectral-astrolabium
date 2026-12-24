@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**24. Dezember 2026** · [X6-SCALE I1.21 · Wie erreicht die Quelleninformation Ereignis 3?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_quelleninformation_0_3_v1_0/)
+**25. Dezember 2026** · [X6-SCALE I1.22 · Ein Zeiger für den Weg von 0 zu 1](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_traeger_0_1_v1_0/)
 
 **X6-QGC-01 · Bildatlas** · [Alle 7 Tafeln ansehen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Bildatlas · PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Bildatlas.pdf) · [Bildpaket und Prüfcode · ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip)
 
@@ -129,13 +129,24 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 
 Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
 
+### I1.22 · Ein Zeiger für den Weg von 0 zu 1
+
+25. Dezember 2026
+
+Ein mechanischer Zeiger kann den bei 0 vorbereiteten Quellenanteil an 1 weitergeben. Ersetzt das Gerät den zeitabhängigen Beitrag der Verbindung, bleiben bei Dauer 1 der Wirkungswert und alle ersten Ableitungen erhalten. Eine um 1 % längere Laufzeit verändert die Reaktionen beider Uhren trotz korrekter Nachricht.
+
+**P3 HOLD · Der Träger ist eine zusätzliche Modellannahme. Die Übergabe bei 1 bleibt offen.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_traeger_0_1_v1_0/index.html)
+- [Laufzeit verändern →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_traeger_0_1_v1_0/X6_SCALE_I1_22.html#rechner)
+
 ### I1.21 · Die Nachricht von Ereignis 0 an Ereignis 3
 
 24. Dezember 2026
 
 Kennt Ereignis 0 den Quellenanteil a, kann die Nachricht über 1 und 2 zu 3 gelangen. Bei exakten Schalterdaten und den vorab eingestellten Hilfsuhren genügen 19 zusätzliche Bit, um den Fehler in der Ausgangssumme unter 10⁻¹¹ zu halten. 18 Bit reichen dafür nicht aus.
 
-**P3 HOLD · Wie ein physikalischer Träger die Nachricht speichert und weitergibt, bleibt offen.**
+**P3 HOLD · I1.22 prüft einen mechanischen Träger.**
 
 - [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_quelleninformation_0_3_v1_0/index.html)
 - [18 und 19 Bit vergleichen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_quelleninformation_0_3_v1_0/X6_SCALE_I1_21.html#rechner)
