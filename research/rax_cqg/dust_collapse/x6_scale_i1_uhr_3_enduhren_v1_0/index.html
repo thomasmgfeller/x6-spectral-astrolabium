@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Was legt die Uhr bei Ereignis 3 fest? · X6-SCALE I1.19</title>
+<meta name="description" content="X6-SCALE I1.19 untersucht die Uhr bei Ereignis 3 unter beschränkten Enduhren. Eine frühe Regel gelingt in einem Teilbereich. Der Tauschversuch zeigt, warum selbst gleiche Endwerte die Uhr nicht eindeutig festlegen.">
+<link rel="canonical" href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_uhr_3_enduhren_v1_0/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#132f40;font:17px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header{background:#102e40;color:white;border-top:6px solid #52c4a8}
+header>div,main,footer{max-width:880px;margin:auto;padding:clamp(19px,5vw,40px)}
+h1,h2,h3{text-wrap:balance;hyphens:auto}
+h1{font:500 clamp(2.1rem,6vw,3.2rem)/1.1 Georgia,serif;margin:.4em 0}
+h2{font:600 clamp(1.45rem,4vw,1.85rem)/1.22 Georgia,serif;margin:0 0 .55em}
+h3{color:#05675e;font-size:1.08em;line-height:1.35;margin:0 0 .65em}
+p{margin:.6em 0 1em}p,li,th,td{hyphens:auto}
+small{display:block;color:#a1e6d6;letter-spacing:.07em;font-weight:650}
+a{color:#05675e;text-underline-offset:3px}
+header .back{display:inline-block;color:#bfebdf;margin-bottom:1.2rem;font-size:.96rem}
+header p{max-width:66ch}
+nav{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.4em}
+nav a{padding:.7em .9em;border-radius:6px;background:#abefd9;color:#103647;text-decoration:none;font-weight:650}
+nav a:not(:first-child){background:transparent;color:white;border:1px solid #9fb8c9}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+:focus-visible{outline:3px solid #d87d28;outline-offset:4px}
+section{padding-bottom:1em;margin-bottom:1.55em;border-bottom:1px solid #c9d8d5}
+section:last-child{margin-bottom:0}main p:last-child{margin-bottom:.35em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+article{min-width:0;background:white;border-top:4px solid #06746c;border-radius:8px;padding:1.1rem}
+article+article{border-color:#416d95}article+article h3{color:#335c81}
+article p{margin:0}article strong{display:block;font:600 clamp(1.35rem,4vw,1.65rem)/1.25 Georgia,serif;margin-bottom:.33em}
+table{border-collapse:collapse;width:100%;font-size:.96em;text-align:left;margin:.8em 0}
+caption{text-align:left;color:#415c68;font-size:.94em;padding-bottom:.5rem}
+th,td{padding:.62rem .8rem;vertical-align:top;border-bottom:1px solid #c9d8d5}
+thead{background:#102e40;color:white}tbody{background:white}tbody tr:nth-child(even){background:#eaf3ef}
+th,td{text-align:left}
+.note,.rule{padding:12px 16px;background:#fff1eb;border-left:4px solid #a54125;color:#68341e}
+.rule{background:#dcf2ec;border-color:#06746c;color:#103647}
+.small{font-size:.92em;color:#415c68}
+summary{cursor:pointer;font-weight:650;color:#05675e;padding:.7em 0}
+ul{padding-left:1.3em}li+li{margin-top:.48em}
+code{overflow-wrap:anywhere;font-size:.9em}
+.hash{display:block;font-size:.88rem;padding:.6rem;background:#eaf3ef}
+footer{padding-top:0;font-size:.9em;display:flex;flex-wrap:wrap;gap:.75em 1.25em}
+@media(max-width:600px){.cols{grid-template-columns:1fr}nav a{width:100%;text-align:center}footer a{padding:.3rem 0}}
+
+section{scroll-margin-top:1.2rem}
+article strong{font-variant-numeric:lining-nums tabular-nums}
+article h3{margin-bottom:.5rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.8em 0}
+.pair a{font-weight:650;background:#e1f3ec;border:1px solid #b1d8ce;padding:.72em .88em;text-align:center;border-radius:.38em}
+.pair a:hover{background:#c9e9dd}
+.math{white-space:nowrap}
+table{font-size:1rem}
+thead th{font-size:.92em;line-height:1.32;vertical-align:bottom}
+tbody td{text-align:right;white-space:nowrap}thead th+th{text-align:right}
+tbody th{white-space:nowrap}
+figure{margin:1.2rem 0 1.5rem;padding:1.1rem;background:white;border:1px solid #c9d8d5;border-radius:.45em}
+figure svg{display:block;width:100%;max-width:480px;margin:auto}
+figcaption{text-align:center;margin-top:.6em;font-size:.9em;color:#415c68}
+@media(max-width:600px){.pair{grid-template-columns:1fr;gap:.6em}th,td{padding:.64rem .38rem}body{font-size:16px}table{font-size:clamp(.81rem,3.6vw,.96rem)}figure{padding:.8rem .4rem}}
+@media(max-width:360px){table{font-size:.76rem}th,td{padding:.5rem .17rem}}
+@media print{body{background:white;font-size:11pt}header{color:#102e40;background:white}header small,header .back,nav a,nav a:not(:first-child){color:#102e40}article,table,figure,.note,.rule{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div>
+<a class="back" href="../../../../de/index.html#cst-dust-collapse">← X6-Forschungsportal</a>
+<small>X6-SCALE · I1.19 · <time datetime="2026-12-24">24. Dezember 2026</time> · P3 HOLD</small>
+<h1>Was legt die Uhr bei Ereignis 3 fest?</h1>
+<p>Ein Schalter und sein Sollwert können die Uhr schon bei der Geburt des Ereignisses festlegen. Das gelingt in einem Modell mit drei eigens gewählten Enden. Selbst sehr enge Zeitgrenzen lassen jedoch mehrere Lösungen zu.</p>
+<nav aria-label="Studie und Downloads">
+<a href="X6_SCALE_I1_19.html">Interaktiver Bericht</a>
+<a href="X6_SCALE_I1_19.pdf">Bericht · 6 Seiten</a>
+<a href="X6_SCALE_I1_19_Pruefpaket.zip" download>Prüfpaket · ZIP</a>
+</nav>
+</div></header>
+<main>
+<section id="ergebnis">
+<h2>Welche Angaben liegen bei der Geburt vor?</h2>
+<p>Ereignis 3 hat genau drei Vorgänger. Das sind die Ereignisse 0, 1 und 2. Bei 2 werden die Schalterstellung <i>s</i> und der Sollwert <i>j₂</i> festgelegt. Kann man damit schon die Uhr <i>t₃</i> setzen und anschliessend alle Gleichungen erfüllen, wenn die Uhren am Ende begrenzt sind?</p>
+<div class="pair" aria-label="Versuche im Bericht">
+<a href="X6_SCALE_I1_19.html#s4">Uhrenrechner ausprobieren</a>
+<a href="X6_SCALE_I1_19.html#s5">Enduhren vertauschen</a>
+</div>
+<div class="cols">
+<article><h3>Drei offene Enden</h3><p><strong>Alle Uhren am Ende unter 17</strong>Eine zusätzliche Regel setzt die Uhr bei 3 für beide Zweige N25 und N26. Für einen ganzen Bereich der Präparation lassen sich die übrigen Modellgleichungen anschliessend erfüllen.</p></article>
+<article><h3>Vier offene Enden</h3><p><strong>Gleiche Werte, zwei Lösungen</strong>Selbst bei gleicher Präparation und Ordnung kann die Uhr bei 3 verschieden sein. Dazu genügt im geprüften Beispiel eine andere Zuordnung derselben vier Endwerte.</p></article>
+</div>
+<p class="small">Alle Zeitangaben sind Modelleinheiten. N25 und N26 bezeichnen die beiden ursprünglichen Stämme. Die Versuche ersetzen deren bisheriges Ende durch mehrere offene Enden.</p>
+</section>
+<section id="bilanz">
+<h2>Warum die drei Vorgänger allein nicht genügen</h2>
+<p>In <a href="../x6_scale_i1_wachstum_2_delta_v1_0/index.html#enduhren">I1.18</a> führte die Wahl <span class="math">t₃ = 19/6</span> zu sehr grossen Endzeiten. I1.19 prüft nun alle 452 möglichen Vorgängermengen eines Endes in N25 und alle 488 in N26. Für diese Uhrenwahl müsste die gewichtete mittlere Enduhr über 44 115 beziehungsweise 89 232 liegen.</p>
+<div class="rule"><strong>Was folgt bei kurzen Endzeiten?</strong>
+<p>Bei einer mittleren Enduhr von höchstens 17 muss die vorzeichenbehaftete Summe der ausgehenden Beiträge bei 3 in N25 grösser als 0,027 und in N26 grösser als 0,032 sein. Wer bei der Geburt nur die Eingänge zählt und alle Ausgänge gleich null setzt, verletzt die Bilanz.</p></div>
+<p>Unter der <a href="X6_SCALE_I1_19.html#s3">ursprünglichen Paarregel</a> bleibt der Quellenanteil <i>a</i> für den Schalter unsichtbar. Obwohl die Felder an 0, 1 und 2 und die Schalterausgaben gleich bleiben, liefern die beiden Extremwerte von <i>a</i> Uhren, die mehr als <span class="math">4,5 · 10⁻¹²</span> auseinanderliegen. Die vollständige Modellrechnung benötigt deshalb zusätzliche Angaben.</p>
+</section>
+<section id="uhr">
+<h2>Eine Uhr aus zwei frühen Angaben</h2>
+<p>Die Zusatzregel C gewinnt im Modus L den Präparationswert D aus <i>s</i> und <i>j₂</i>. Der <a href="X6_SCALE_I1_19.html#s4">Uhrenrechner</a> zeigt, wie sich die Uhr beim Wechsel des Zweigs ändert. Die Prüfung umfasst alle D von 1941 bis 1942,75 bei W = 2049 und <span class="math">|a| ≤ 1,5 · 10⁻⁹</span>.</p>
+<table>
+<caption>Regel C bei D = 1941. Die Uhr bei 3 ist auf zwölf Nachkommastellen gerundet.</caption>
+<thead><tr><th scope="col">Zweig</th><th scope="col">Schalter</th><th scope="col">Uhr bei 3</th></tr></thead>
+<tbody><tr><th scope="row">N25</th><td>−1</td><td>3,166665321986</td></tr>
+<tr><th scope="row">N26</th><td>+1</td><td>3,166665283839</td></tr></tbody>
+</table>
+<p>Ein Hauptende trägt die Hälfte des Endgewichts. Die beiden Hilfsenden erhalten je ein Viertel. Ihre Uhren müssen sich zu 16 addieren und liegen jeweils weniger als <span class="math">10⁻¹¹</span> von 8 entfernt. Nur die Uhr bei 3 wird früh gesetzt. Alle übrigen freien Felder folgen aus einer gemeinsamen stationären Rechnung.</p>
+<p>Auch benachbarte Uhren bei 3 sind zulässig. Für jede untersuchte Präparation enthält der mögliche Bereich ein Intervall der Breite <span class="math">9,5367431640625 · 10⁻¹¹</span>. Welche dieser Uhren physikalisch ausgewählt würde, bleibt offen.</p>
+</section>
+<section id="tausch">
+<h2>Was ändert die Zuordnung der Enduhren?</h2>
+<p>In einem eigenen N26-Versuch tragen vier Enden dasselbe Gewicht. Sie haben alle 23 und 24 als direkte Eltern. Was sie unterscheidet, sind ihre weiteren Eltern. Die Lösungen P und Q verteilen dieselben vier Uhrenwerte in umgekehrter Reihenfolge auf diese Enden.</p>
+<figure>
+<svg viewBox="0 0 360 196" role="img" aria-labelledby="tauschTitel tauschText" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="15" font-weight="550" fill="#132f40">
+<title id="tauschTitel">Vier Enduhren in den Lösungen P und Q</title>
+<desc id="tauschText">Von oben nach unten haben die vier Enden keine weiteren Eltern, nur 11, nur 13 sowie 11 und 13. Die Werte in P sind gerundet 8,99181926, 8,29986675, 8,28186675 und 8,06688660. In Q ist die Reihenfolge umgekehrt.</desc>
+<g font-size="14" font-weight="700"><text x="3" y="16" textLength="81" lengthAdjust="spacingAndGlyphs">Zusatzeltern</text><text x="94" y="16" fill="#05675e">Lösung P</text><text x="264" y="16" fill="#335c81">Lösung Q</text></g>
+<g stroke="#d9e4e2"><path d="M3 28H357 M3 68H357 M3 108H357 M3 148H357 M3 188H357"/></g>
+<g dominant-baseline="central">
+<g font-size="14"><text x="3" y="48">keine</text><text x="3" y="88">11</text><text x="3" y="128">13</text><text x="3" y="168">11 und 13</text></g>
+<g fill="#05675e"><text x="94" y="48" textLength="88" lengthAdjust="spacingAndGlyphs">8,99181926</text><text x="94" y="88" textLength="88" lengthAdjust="spacingAndGlyphs">8,29986675</text><text x="94" y="128" textLength="88" lengthAdjust="spacingAndGlyphs">8,28186675</text><text x="94" y="168" textLength="88" lengthAdjust="spacingAndGlyphs">8,06688660</text></g>
+<g stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M191 48L252 168 M191 168L252 48" stroke="#06746c"/><path d="M191 88L252 128 M191 128L252 88" stroke="#416d95" stroke-dasharray="5 4"/></g>
+<g fill="#335c81"><text x="264" y="48" textLength="88" lengthAdjust="spacingAndGlyphs">8,06688660</text><text x="264" y="88" textLength="88" lengthAdjust="spacingAndGlyphs">8,28186675</text><text x="264" y="128" textLength="88" lengthAdjust="spacingAndGlyphs">8,29986675</text><text x="264" y="168" textLength="88" lengthAdjust="spacingAndGlyphs">8,99181926</text></g>
+</g>
+</svg>
+<figcaption>Die Linien verbinden gleiche Uhrenwerte. Beispiel aus Familie I bei u = 1, auf acht Nachkommastellen gerundet.</figcaption>
+</figure>
+<p>Im <a href="X6_SCALE_I1_19.html#s5">Tauschversuch</a> kannst du beide Familien vergleichen. In Familie II liegen sogar alle vier Uhren zwischen 8,409 und 8,411. Bei u = 1 beträgt der Abstand der Uhren bei 3 dennoch mehr als <span class="math">1,692 · 10⁻¹⁴</span>. Das gewichtete Mittel und die ungeordnete Liste der Endwerte sind im jeweiligen Paar exakt gleich.</p>
+<p class="small">Die Gleichungen beschreiben zwei stationäre Lösungen. Der Vergleich liefert keinen Nachweis für eine Wirkung der Zukunft auf die Vergangenheit.</p>
+</section>
+<section id="transfer">
+<h2>Wo die zusätzliche Regel scheitert</h2>
+<p>In <a href="X6_SCALE_I1_19.html#s6">zwei weiteren Versuchen</a> bleibt die Vorschrift C samt den drei Enden unverändert. Bei D = 1939,25 in N26 und D = 1944,50 in N25 müsste das Gewicht bei Ereignis 10 negativ sein. Auf den geprüften Zeitästen gibt es für diese Eingaben keine zulässige zweite Lösung. Der genaue Gültigkeitsbereich bleibt offen.</p>
+<p class="note"><strong>P3 bleibt auf HOLD.</strong> Die Regel entstand bei einer Suche nach passenden Modelllösungen. Eine unabhängige Replikation steht aus. Als Nächstes ist zu prüfen, ob eine frühe Erhaltungsbedingung die Ausgangssumme bei 3 festlegt, ohne die Hilfsuhren nachzustellen.</p>
+</section>
+<section id="nachrechnen">
+<h2>Die Rechnung offline wiederholen</h2>
+<p>Das <a href="X6_SCALE_I1_19_Pruefpaket.zip" download>vollständige Prüfarchiv</a> entpacken und im Ordner <code>X6_SCALE_I1_19</code> mit Python 3.12 ausführen.</p>
+<p><code class="hash">python3 -IBS verify.py</code></p>
+<p>Die Standardbibliothek genügt. Der Prüfer kontrolliert 454 SHA-256-Einträge und vergleicht die neuen Rechenergebnisse und die wiederholte Referenzrechnung I1.18 mit den Protokollen. Für die neuen Rechnungen allein genügt <code>python3 -IBS verify.py --kurz</code>.</p>
+<p>Optional testet <code>python3 -IBS ansicht.py</code> mit Node.js alle 3 502 Einstellungen des Uhrenrechners und die 202 Einstellungen des Tauschversuchs.</p>
+<h3>Nachweise auf GitHub</h3>
+<ul>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_uhr_3_enduhren_v1_0/pruefung/grenze19/Schranken.md">Schranken für die Uhr und die Ausgangssumme bei 3</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_uhr_3_enduhren_v1_0/pruefung/Original.md">Benötigte Daten bei der ursprünglichen Paarregel</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_uhr_3_enduhren_v1_0/pruefung/lokal19/Nachweis.md">Konstruktion mit drei offenen Enden</a> und <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_uhr_3_enduhren_v1_0/pruefung/geburt.py">Berechnung der frühen Uhr</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_uhr_3_enduhren_v1_0/pruefung/Tausch.md">Zwei Familien mit vier vertauschten Enduhren</a></li>
+<li><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_i1_uhr_3_enduhren_v1_0/pruefung/lokal19/Transfer.md">Ausschluss der unveränderten Regel bei zwei weiteren Präparationen</a></li>
+</ul>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_uhr_3_enduhren_v1_0/">Studie auf GitHub</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_uhr_3_enduhren_v1_0/pruefung/">Quelltexte und Nachweise</a> · <a href="pruefung/Lauf.txt">Prüfprotokoll</a> · <a href="pruefung/SHA256SUMS">SHA-256 der Prüfdateien</a> · <a href="SHA256SUMS">SHA-256 der Studie</a></p>
+<details>
+<summary>SHA-256 der drei Downloads</summary>
+<p>Interaktiver Bericht<code class="hash">259948d8337c6a428a4c0fa601187263986864375ca772cdb1e7d5fe7b583835</code></p>
+<p>Forschungsbericht<code class="hash">01417179081a18d110edd5cecdc3c919b4eee93c81b3d616499c61ff926121a3</code></p>
+<p>Prüfpaket<code class="hash">6e91ccba6742590bb541a8a534a5a80795b8484d5638dc1be07404abfd662bbf</code></p>
+</details>
+</section>
+</main>
+<footer><a href="../../../../de/index.html#cst-dust-collapse">Zum Forschungsportal</a><a lang="en" href="../../../../index.html#cst-dust-collapse">English research portal</a></footer>
+</body>
+</html>

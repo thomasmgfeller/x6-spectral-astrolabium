@@ -84,6 +84,12 @@ RUNTIME_FILES = {
     'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/SHA256SUMS',
     'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/Stellungen.csv',
     'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/Messplan.json',
+    # X6-SCALE I1.19, clock at event 3 under bounded terminal clocks.
+    'research/rax_cqg/dust_collapse/x6_scale_i1_uhr_3_enduhren_v1_0/README.md',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_uhr_3_enduhren_v1_0/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_uhr_3_enduhren_v1_0/pruefung/SHA256SUMS',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_uhr_3_enduhren_v1_0/pruefung/Lauf.txt',
+    'research/rax_cqg/dust_collapse/x6_scale_i1_uhr_3_enduhren_v1_0/X6_SCALE_I1_19_Pruefpaket.zip',
     # X6-SCALE I1.18, growth rule at 2 and the weight difference at 6.
     'research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/README.md',
     'research/rax_cqg/dust_collapse/x6_scale_i1_wachstum_2_delta_v1_0/SHA256SUMS',
