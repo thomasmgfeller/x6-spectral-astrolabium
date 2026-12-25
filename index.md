@@ -3,7 +3,7 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
-**25 December 2026** · [X6-SCALE N13–N18 · Can connectivity explain collapse?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n13_n18_v1_0/)
+**25 December 2026** · [X6-SCALE N19–N24 · Does the same matter stay on the boundary?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n19_n24_v1_0/)
 
 **X6-QGC-01 · Visual atlas** · [View all 7 plates (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Visual atlas · PDF (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Bildatlas.pdf) · [Images and verification code · ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip)
 
@@ -128,6 +128,17 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 ## CST-DUST · Dust ball · How does classical, dynamical spacetime with matter emerge from discrete events?
 
 A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
+
+### X6-SCALE N19–N24 · Does the same matter stay on the boundary?
+
+25 December 2026
+
+One boundary rule gives a unique match in 132 of 164 cases. With equal splitting, only 1/81 of each tracer follows its assigned path without interruption for four steps.
+
+**P3 HOLD · An acceleration prediction from X6 remains open.**
+
+- [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n19_n24_v1_0/index.html)
+- [Compare distance and acceleration (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n19_n24_v1_0/index.html#rechner)
 
 ### X6-SCALE N13–N18 · Can connectivity explain collapse?
 

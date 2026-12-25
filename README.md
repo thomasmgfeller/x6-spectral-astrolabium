@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N19–N24 · Does the same matter stay on the boundary?
+
+**25 December 2026.** One boundary rule gives a unique match in 132 of 164 cases. With equal splitting, only 1/81 of each tracer follows its assigned path without interruption for four steps. **P3 HOLD · An acceleration prediction from X6 remains open.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n19_n24_v1_0/index.html) · [Calculator (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n19_n24_v1_0/index.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_n19_n24_v1_0/X6_SCALE_N19_N24.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n19_n24_v1_0/X6_SCALE_N19_N24_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_n19_n24_v1_0/)
+
 ## X6-SCALE N13–N18 · Can connectivity explain collapse?
 
 **25 December 2026.** All 164 defect cases gain sites per layer from height two onwards. In a separate classical test, a short-term quadratic forecast matches all 24 contraction distances and none of the 24 accelerations to within 0.1%. **P3 HOLD · An acceleration prediction from X6 remains open.**
