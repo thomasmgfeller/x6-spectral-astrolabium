@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N13–N18 · Can connectivity explain collapse?
+
+**25 December 2026.** All 164 defect cases gain sites per layer from height two onwards. In a separate classical test, a short-term quadratic forecast matches all 24 contraction distances and none of the 24 accelerations to within 0.1%. **P3 HOLD · An acceleration prediction from X6 remains open.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n13_n18_v1_0/index.html) · [Calculator (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n13_n18_v1_0/index.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_n13_n18_v1_0/X6_SCALE_N13_N18.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n13_n18_v1_0/X6_SCALE_N13_N18_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_n13_n18_v1_0/)
+
 ## X6-SCALE N7–N12 · What can three early radii tell us?
 
 **25 December 2026.** A quadratic forecast tracks contraction to within 0.04% in twelve withheld classical cases. At early times, the tested network still admits 13 interchangeable candidate boundary tracks. **P3 HOLD · An independent X6 area measurement remains open.**

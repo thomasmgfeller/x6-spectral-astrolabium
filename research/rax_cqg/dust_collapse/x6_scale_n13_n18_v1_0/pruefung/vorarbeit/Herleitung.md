@@ -1,0 +1,19 @@
+# Vorarbeit · Abgleich mit den Projektquellen
+
+Die [Ordnungsprobe](vorprobe.py) ist der unveränderte, hier umbenannte frühere Rechner X6_SCALE_Ordnungsprobe.py. Seine Ergebnisse waren vor dem Lauf N13–N18 bekannt. Der [Abgleich](test.py) prüft zuerst die SHA-256 des Rechners und führt ihn als Hauptprogramm aus. Über einen vorübergehenden Python-Profilierungsaufruf übernimmt er die vom Rechner tatsächlich verwendeten Eingangstabellen beim Verlassen der Funktionen. Die nachfolgenden Vergleiche greifen auf dieselben Werte zu.
+
+## Welche Information trägt die Ordnung?
+
+Aus dem [I1.36-System](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/41a80711225001fc3fcaef4713e744079c5bf102/research/rax_cqg/dust_collapse/x6_scale_i1_40_v1_0/pruefung/a36/test.py) werden die Relationen einschliesslich der beiden Hilfsenden bei D = 1941 und a = 0 aufgebaut. D wird ausdrücklich als Bruch eingesetzt, damit die kleine Quellendifferenz bei der Division durch 10¹⁷ exakt bleibt. Hasse-Kanten sind Paare, bei denen sich die strikte Zukunft des ersten Ortes und die strikte Vergangenheit des zweiten Ortes nicht schneiden. Ihre Listen stimmen vollständig mit dem früheren Rechner überein.
+
+Die Orte 3 und 15 haben dieselbe Vergangenheit und die eingehenden Koeffizienten 16, −9 und 1. Ihre Gewichte sind 1/8 und 0. Die Uhr bei 15 ist 196609/65536, während t₃ = 19/6 + z/2²¹ im Band von I1.36 mit −32 ≤ z ≤ 34 darüber liegt. Die vier Nullorte sind festgesetzt. Eine gemeinsame Vertauschung der Orte 17 und 20 samt Hilfsenden erhält die Relation, ändert aber die Kopplungen an 18. Bei N26 erhält der Tausch von 23 und 24 auch die Kopplungen. Aus den [Endpunkten](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/41a80711225001fc3fcaef4713e744079c5bf102/research/rax_cqg/dust_collapse/x6_scale_i1_40_v1_0/pruefung/a36/Lauf.txt) erhält der Rechner als halben Abstand der inneren Intervallgrenzen eine Untergrenze für den schlechtesten Fehler bei gemeinsamer Ausgabe für w₁₆. Der gesamte Paketlauf prüft die zugrunde liegenden Zertifikate.
+
+## Welche Information trägt das Kontrollnetz?
+
+Die [N6-Präparationen](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/41a80711225001fc3fcaef4713e744079c5bf102/research/rax_cqg/dust_collapse/x6_scale_n1_n6_v1_0/pruefung/n6/test.py) werden aus der Öffnung und dem Hash des Plans neu erzeugt. Der [Generator](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/41a80711225001fc3fcaef4713e744079c5bf102/research/rax_cqg/dust_collapse/x6_scale_n1_n6_v1_0/pruefung/n6/praeparieren.py) liefert für jedes der sechs Profile pro Auflösung dieselbe geordnete Kantenliste nach Sortierung. Die Prüfsummen und die letzten Takte der Spur n stimmen mit der Vorarbeit überein. Im Vakuum gibt es an dieser Spur keine materielle Randmarke. Auf den fünf positiven Profilen liefern H = 167935354934 und L = 165236999145 + 1 die inneren Schranken der extremen Endradien in Takteinheiten. Eine gemeinsame Flächenschätzung braucht wegen (1−e)H² ≤ (1+e)L² mindestens e = (H²−L²)/(H²+L²) > 1,61968 % relativen Fehler im ungünstigsten Fall.
+
+## Zusätzliche Vergleichsrechnungen der Vorarbeit
+
+Die 2²¹ Vorwärtsauswahlen auf sieben Orten liefern nach transitivem Abschluss 640, 1280 und 1024 Treffer auf die drei N5-Formen. [N13](../n13/Herleitung.md) untersucht die Vielfachheiten weiter. Bei drei neuen Geburten unter transitiver Perkolation mit p = 1/2 summiert die Vorprobe für jede der Startformen mit einem bzw. drei Elternorten 2²⁴ gleich wahrscheinliche Auswahlen. Die Mittelwerte der eingehenden Links steigen bei beiden Startformen. Die zweite Differenz ist beim ersten Start positiv, beim zweiten negativ. Linkzahl und Geburtsindex haben hier keine Flächen- oder Eigenzeiteichung.
+
+[Plan](Plan.md) · [Protokoll](Lauf.txt) · Interne Reproduktion, P3 HOLD.

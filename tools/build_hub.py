@@ -204,8 +204,13 @@ def home(path, data, content, lang):
                  (qgc_base + 'X6_QGC_01_MTP_P0.zip', qgc['zip'])]
     inventory = dust.get('inventory')
     relay_cards, relay_notes = [], []
-    for step in ('N12', None, *range(40, 23, -1)):
-        if step == 'N12':
+    for step in ('N18', 'N12', None, *range(40, 23, -1)):
+        if step == 'N18':
+            item = dust['scaleN18']
+            folder = dust_path + 'x6_scale_n13_n18_v1_0/'
+            heading = 'dust-scale-n18-title'
+            report = 'index.html#rechner'
+        elif step == 'N12':
             item = dust['scaleN12']
             folder = dust_path + 'x6_scale_n7_n12_v1_0/'
             heading = 'dust-scale-n12-title'
