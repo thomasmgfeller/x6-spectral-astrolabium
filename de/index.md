@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**25. Dezember 2026** · [X6-SCALE I1.35 · Wann muss sich die X6-Wirkung ändern?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_35_v1_0/)
+**25. Dezember 2026** · [X6-SCALE I1.40 · Was lässt sich aus der Vergangenheit bestimmen?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_40_v1_0/)
 
 **X6-QGC-01 · Bildatlas** · [Alle 7 Tafeln ansehen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Bildatlas · PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Bildatlas.pdf) · [Bildpaket und Prüfcode · ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip)
 
@@ -128,6 +128,61 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 ## CST-DUST · Staubball · Wie lässt sich der Radius eines Staubballs aus Kausaldaten bestimmen?
 
 Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
+
+### I1.40 · Was lässt sich aus der Vergangenheit bestimmen?
+
+25. Dezember 2026
+
+Die stationäre Referenz bleibt bestehen. Ein lokaler Generator kann bei identischem Eingang nicht alle verdeckt variierenden Randwerte treffen. Auch unabhängiger Zufall löst das Problem nicht.
+
+**P3 HOLD · Die autonome Gesamtdynamik bleibt offen.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_40_v1_0/index.html)
+- [Treffergrenze prüfen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_40_v1_0/X6_SCALE_I1_40.html#rechner)
+
+### I1.39 · Wo funktioniert lokales Wachstum?
+
+25. Dezember 2026
+
+Zwei neue Ordnungen mit 27 und 28 positiv gewichteten Orten erfüllen die freien Gleichungen des reinen Staubterms. Auf den vier älteren Stämmen scheitert dieselbe Regel schon an der zweiten Schicht.
+
+**P3 HOLD · Die neuen Beispiele haben eigene Randbedingungen.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_39_v1_0/index.html)
+- [Schichten prüfen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_39_v1_0/X6_SCALE_I1_39.html#rechner)
+
+### I1.38 · Was gleicht ein Randterm aus?
+
+25. Dezember 2026
+
+Eine freie Achse überträgt einen vorbereiteten Wert. Eine gemeinsame Randfunktion hebt den Wirkungsbeitrag und alle ersten Antworten auf der Bahn auf. Die Energie muss ein Geber bereitstellen.
+
+**P3 HOLD · Die mechanische Präparation bleibt offen.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_38_v1_0/index.html)
+- [Energie berechnen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_38_v1_0/X6_SCALE_I1_38.html#rechner)
+
+### I1.37 · Wie viele Bit braucht die Vorhersage?
+
+25. Dezember 2026
+
+Bei bekanntem Quellenanteil genügen 16 Bit für beide Gewichte mit einem absoluten Fehler von höchstens 10⁻¹¹. Fehlt der Quellenanteil bei 19, braucht der Leser trotz exaktem Gewicht bei 16 noch vier Bit.
+
+**P3 HOLD · Die beiden Versuche haben verschiedene Eingaben.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_37_v1_0/index.html)
+- [Genauigkeit prüfen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_37_v1_0/X6_SCALE_I1_37.html#rechner)
+
+### I1.36 · Welche Daten fehlen bei Ereignis 16?
+
+25. Dezember 2026
+
+Bei gleichem Schalter und identischer lokaler Vorgeschichte verlangen zwei zulässige Einstellungen der Hilfsuhren verschiedene Gewichte bei 16. Für 19 kann das Gewicht von 16 die fehlende Angabe liefern.
+
+**P3 HOLD · Die Aussage gilt bei bekannter Präparation und festem Zweig.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_36_v1_0/index.html)
+- [Versatz verändern →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_36_v1_0/X6_SCALE_I1_36.html#rechner)
 
 ### I1.35 · Wann muss sich die X6-Wirkung ändern?
 

@@ -204,7 +204,7 @@ def home(path, data, content, lang):
                  (qgc_base + 'X6_QGC_01_MTP_P0.zip', qgc['zip'])]
     inventory = dust.get('inventory')
     relay_cards, relay_notes = [], []
-    for step in range(35, 23, -1):
+    for step in range(40, 23, -1):
         item = dust[f'i1Step{step}']
         folder = dust_path + f'x6_scale_i1_{step}_v1_0/'
         heading = f'dust-i1-{step}-title'
