@@ -1,0 +1,5 @@
+# N22 · Prüfplan für die Uhr an der Randspur
+
+N22 bezeichnet hier den Arbeitsschritt zur Eigenzeit. Verwende alle Saaten und beide Randkriterien aus N20. Erhalte Ausfälle und leere Kontrollen. Für jede eindeutige vollständige Kantenverfolgung prüfe die Folge tatsächlich geborener Träger auf unmittelbare Vorgängerschaft, Anzahl der Schritte und längste Kette im Intervall zwischen erstem und letztem Träger. Keine Extrapolation über Höhe fünf.
+
+Kriterium für eine dimensionslose Uhr ist ein streng monotoner, umbenennungsinvarianter Zähler aus dem kausalen Präfix. Für physische Identifizierbarkeit darf unter den zugelassenen positiven, präfixbestimmten Tickdauern keine zweite Uhr dieselben Eichdaten mit anderer Anzeige erfüllen. Vergleiche konstante Dauern 1 und 2 sowie eine positive Wechseluhr, die Anfang, ersten Schritt und Endwert der Einheitsuhr respektiert. Prüfe eine Auflösungsgrenze bei unbekannter Phase innerhalb eines Ticks. Die Eichdaten sind Kontrollannahmen, ohne Einsatz von Zielradien. Unterscheide die bedingte Randspur von einer materiell nachgewiesenen Bahn.
