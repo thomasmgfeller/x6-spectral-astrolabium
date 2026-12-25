@@ -3,7 +3,7 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
-**25 December 2026** · [X6-SCALE I1.27 · From the switch at 2 to the clock at 3](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_27_v1_0/)
+**25 December 2026** · [X6-SCALE I1.31 · Two N22 cases rule out a universal clock test](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_31_v1_0/)
 
 **X6-QGC-01 · Visual atlas** · [View all 7 plates (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Visual atlas · PDF (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Bildatlas.pdf) · [Images and verification code · ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip)
 
@@ -128,6 +128,50 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 ## CST-DUST · Dust ball · How does classical, dynamical spacetime with matter emerge from discrete events?
 
 A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
+
+### I1.31 · Two N22 cases rule out a universal clock test
+
+25 December 2026
+
+In N22 the unchanged rule gives both targets a weight of 1/8, doubling the archived total. In N23 the assignments agree across the tested parameter ranges.
+
+**P3 HOLD · The rule fails to generalise across these models.**
+
+- [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_31_v1_0/index.html)
+- [Compare archived cases (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_31_v1_0/X6_SCALE_I1_31.html#rechner)
+
+### I1.30 · How does the choice at 2 reach event 21?
+
+25 December 2026
+
+The only path along links goes through 15. If only positive-weight sites can relay a message, one additional transmission from 2 to 16 reaches all positive-weight descendants of 2.
+
+**P3 HOLD · The choice remains an input.**
+
+- [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_30_v1_0/index.html)
+- [Compare paths (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_30_v1_0/X6_SCALE_I1_30.html#rechner)
+
+### I1.29 · How much energy is missing from 0 to 3?
+
+25 December 2026
+
+The two shortfalls add up to about 0.02083125 model units. Delivery must match the choice at 2. Carrying a store at rest changes the clock responses.
+
+**P3 HOLD · The source of energy remains open.**
+
+- [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_29_v1_0/index.html)
+- [Check the reserve (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_29_v1_0/X6_SCALE_I1_29.html#rechner)
+
+### I1.28 · How do events 3 and 15 get their weights?
+
+25 December 2026
+
+Both targets have the same predecessors. A local rule distinguishes them in N25 and N26 if each can already read its own clock when it receives its weight.
+
+**P3 HOLD · The origin of the clock readings remains open.**
+
+- [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_28_v1_0/index.html)
+- [Test the clock rule (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_28_v1_0/X6_SCALE_I1_28.html#rechner)
 
 ### I1.27 · From the switch at 2 to the clock at 3
 

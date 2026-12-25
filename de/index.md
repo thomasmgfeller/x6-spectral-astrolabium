@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**25. Dezember 2026** · [X6-SCALE I1.27 · Vom Schalter bei 2 zur Uhr bei 3](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_27_v1_0/)
+**25. Dezember 2026** · [X6-SCALE I1.31 · Die Uhrregel scheitert an zwei N22-Fällen](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_31_v1_0/)
 
 **X6-QGC-01 · Bildatlas** · [Alle 7 Tafeln ansehen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Bildatlas · PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Bildatlas.pdf) · [Bildpaket und Prüfcode · ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip)
 
@@ -128,6 +128,50 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 ## CST-DUST · Staubball · Wie lässt sich der Radius eines Staubballs aus Kausaldaten bestimmen?
 
 Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
+
+### I1.31 · Die Uhrregel scheitert an zwei N22-Fällen
+
+25. Dezember 2026
+
+Der unveränderte Test gibt bei N22 beiden Zielen das Gewicht 1/8. Damit verdoppelt sich die archivierte Summe. Bei N23 stimmt die Zuordnung auch über die geprüften Parameterbereiche.
+
+**P3 HOLD · Die Regel gilt nicht für alle geprüften Modelle.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_31_v1_0/index.html)
+- [Archivfälle vergleichen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_31_v1_0/X6_SCALE_I1_31.html#rechner)
+
+### I1.30 · Wie erreicht die Wahl bei 2 das Ereignis 21?
+
+25. Dezember 2026
+
+Der einzige direkte Linkpfad führt über 15. Falls nur Orte mit positivem Gewicht weitergeben dürfen, erreicht eine zusätzliche Übertragung von 2 nach 16 alle positiven Nachfolger von 2.
+
+**P3 HOLD · Die Wahl bleibt eine Eingabe.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_30_v1_0/index.html)
+- [Wege vergleichen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_30_v1_0/X6_SCALE_I1_30.html#rechner)
+
+### I1.29 · Wie viel Energie fehlt von 0 bis 3?
+
+25. Dezember 2026
+
+Die beiden Fehlbeträge ergeben zusammen rund 0,02083125 Modelleinheiten. Die Abgabe muss zur Wahl bei 2 passen. Ein ruhender Vorrat verschiebt die Uhrreaktionen.
+
+**P3 HOLD · Eine passende Energiequelle bleibt offen.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_29_v1_0/index.html)
+- [Vorrat prüfen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_29_v1_0/X6_SCALE_I1_29.html#rechner)
+
+### I1.28 · Wie entstehen die Gewichte von 3 und 15?
+
+25. Dezember 2026
+
+Beide Ziele haben dieselben Vorgänger. Eine lokale Regel trennt sie in N25 und N26, wenn sie bei der Gewichtswahl schon ihre eigene Uhr kennen.
+
+**P3 HOLD · Wie die Uhren entstehen, bleibt offen.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_28_v1_0/index.html)
+- [Uhrregel testen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_28_v1_0/X6_SCALE_I1_28.html#rechner)
 
 ### I1.27 · Vom Schalter bei 2 zur Uhr bei 3
 

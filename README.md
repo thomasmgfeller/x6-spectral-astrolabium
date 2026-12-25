@@ -1,5 +1,29 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.31 · Two N22 cases rule out a universal clock test
+
+**25 December 2026.** In N22 the unchanged rule gives both targets a weight of 1/8, doubling the archived total. In N23 the assignments agree across the tested parameter ranges. The rule fails to generalise across these models. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_31_v1_0/) · [Compare archived cases (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_31_v1_0/X6_SCALE_I1_31.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_i1_31_v1_0/X6_SCALE_I1_31.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_31_v1_0/X6_SCALE_I1_31_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_i1_31_v1_0/)
+
+## X6-SCALE I1.30 · How does the choice at 2 reach event 21?
+
+**25 December 2026.** The only path along links goes through 15. If only positive-weight sites can relay a message, one additional transmission from 2 to 16 reaches all positive-weight descendants of 2. The choice remains an input. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_30_v1_0/) · [Compare paths (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_30_v1_0/X6_SCALE_I1_30.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_i1_30_v1_0/X6_SCALE_I1_30.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_30_v1_0/X6_SCALE_I1_30_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_i1_30_v1_0/)
+
+## X6-SCALE I1.29 · How much energy is missing from 0 to 3?
+
+**25 December 2026.** The two shortfalls add up to about 0.02083125 model units. Delivery must match the choice at 2. Carrying a store at rest changes the clock responses. The source of energy remains open. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_29_v1_0/) · [Check the reserve (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_29_v1_0/X6_SCALE_I1_29.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_i1_29_v1_0/X6_SCALE_I1_29.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_29_v1_0/X6_SCALE_I1_29_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_i1_29_v1_0/)
+
+## X6-SCALE I1.28 · How do events 3 and 15 get their weights?
+
+**25 December 2026.** Both targets have the same predecessors. A local rule distinguishes them in N25 and N26 if each can already read its own clock when it receives its weight. The origin of the clock readings remains open. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_28_v1_0/) · [Test the clock rule (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_28_v1_0/X6_SCALE_I1_28.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_i1_28_v1_0/X6_SCALE_I1_28.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_28_v1_0/X6_SCALE_I1_28_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_i1_28_v1_0/)
+
 ## X6-SCALE I1.27 · From the switch at 2 to the clock at 3
 
 **25 December 2026.** After the choice at 2, the message must reach 3 in time. We test how the clock response changes and whether the sender can identify the recipient from the information already available. The shared past alone cannot distinguish 3 from 15. **P3 HOLD.**
