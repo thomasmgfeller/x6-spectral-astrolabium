@@ -1,0 +1,7 @@
+# N17 · Prüfplan vor der Randmessung
+
+N15/N16 liefern keine identifizierte Materie. Deshalb prüfen wir eine explizite, bedingte Grenzdefinition auf denselben Inzidenzhistorien. Für m = 12, 24, 48, 96 und d = 0, 1, 3 sowie alle anderen zugelassenen d bis m−4 lesen wir die sechs Höhen 0 bis 5. Der gesamte Plan ist vor der N17-Rechnung festgelegt, die Breiten von N16 sind bereits bekannt.
+
+Der Störungsbereich besteht aus allen Orten mit Grad ungleich zwei im rekonstruierten Schichtgraphen. Sein Rand besteht aus allen ungerichteten Kanten mit genau einem Ende im Bereich. Prüfe Leerheit im Kreis, Positivität bei Störung, Umbenennung, Ablesung ohne Zukunft ab Höhe 1 und Zusammenhalt benachbarter Ränder. Dafür muss die Geburt zu jeder Randkante wieder an einer Randkante liegen. Ein stärkerer Test verlangt eine Bijektion über diese Inzidenzen. Eine Zuordnung wird nicht anhand späterer Zielradien korrigiert. Prüfe die alternative Markierung mit Grad grösser zwei. Bestimme die Folgen und ihre Entartung bezüglich der Anfangsform.
+
+Vergleiche mit N7 bis N9 und dem exakten N6-Generator. Prüfe, ob ein Faktor je Kante eine runde Fläche und ein Zeitfaktor je Höhe eine mitbewegte Uhr im Modell selbst festlegen. Gegenprobe durch Verdopplung von Länge und/oder Zeit bei unveränderter Ordnung. Eine native Freigabe erfordert unabhängige Eichungen von Fläche, Eigenzeit und Masse in derselben X6-Historie. Andernfalls geht N18 nur als vorab separierte klassische Kontrolle ein.
