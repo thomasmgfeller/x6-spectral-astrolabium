@@ -84,6 +84,10 @@ RUNTIME_FILES = {
     'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/SHA256SUMS',
     'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/Stellungen.csv',
     'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/Messplan.json',
+    # I1.24–27. The reports are selected by their HTML and PDF suffixes.
+    *(f'research/rax_cqg/dust_collapse/x6_scale_i1_{n}_v1_0/{name}'
+      for n in range(24, 28)
+      for name in ('README.md', 'SHA256SUMS', f'X6_SCALE_I1_{n}_Pruefpaket.zip')),
     # X6-SCALE I1.23, A local handover at event 1.
     'research/rax_cqg/dust_collapse/x6_scale_i1_uebergabe_1_2_v1_0/README.md',
     'research/rax_cqg/dust_collapse/x6_scale_i1_uebergabe_1_2_v1_0/SHA256SUMS',

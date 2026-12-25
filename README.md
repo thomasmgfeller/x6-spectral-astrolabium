@@ -1,5 +1,29 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.27 · From the switch at 2 to the clock at 3
+
+**25 December 2026.** After the choice at 2, the message must reach 3 in time. We test how the clock response changes and whether the sender can identify the recipient from the information already available. The shared past alone cannot distinguish 3 from 15. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_27_v1_0/) · [Test the handover (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_27_v1_0/X6_SCALE_I1_27.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_i1_27_v1_0/X6_SCALE_I1_27.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_27_v1_0/X6_SCALE_I1_27_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_i1_27_v1_0/)
+
+## X6-SCALE I1.26 · Two inputs for the switch
+
+**25 December 2026.** The previous 19 bits assumed exact knowledge of D. With both a and D unknown, one fixed-length message before the choice requires 44 bits for the two possible outgoing sums at 3. Including the response at 2 raises the length to 49 bits. Error below 10⁻¹¹ with fixed auxiliary clocks. The energy supply remains open. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_26_v1_0/) · [Compare transmission errors (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_26_v1_0/X6_SCALE_I1_26.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_i1_26_v1_0/X6_SCALE_I1_26.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_26_v1_0/X6_SCALE_I1_26_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_i1_26_v1_0/)
+
+## X6-SCALE I1.25 · What does the relay from 0 to 2 cost?
+
+**25 December 2026.** A lighter receiving pointer copies the message without extra energy at 1. The action value and weight derivatives agree at the nominal point. The two clock responses at 1 and 2 still change by equal and opposite amounts. The discrepancies cancel only in the sum. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_25_v1_0/) · [Check the balance (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_25_v1_0/X6_SCALE_I1_25.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_i1_25_v1_0/X6_SCALE_I1_25.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_25_v1_0/X6_SCALE_I1_25_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_i1_25_v1_0/)
+
+## X6-SCALE I1.24 · Where does the energy at 1 come from?
+
+**25 December 2026.** The handover needs an extra 1/524,288 model energy units. In both branches, changing constant couplings can offset the clock responses of a preloaded store. The action value then falls short by 1/1,048,576. The exclusion applies to purely quadratic corrections. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_24_v1_0/) · [Compare clock responses (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_24_v1_0/X6_SCALE_I1_24.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_i1_24_v1_0/X6_SCALE_I1_24.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_24_v1_0/X6_SCALE_I1_24_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_i1_24_v1_0/)
+
 ## X6-SCALE I1.23 · A local handover at event 1
 
 **25 December 2026.** Event 1 can copy the pointer direction to 2 without consulting 0 again. Preserving the clock responses requires an extra 1/524,288 model energy units at event 1. Carrying an extra charged store from 0 changes the responses. The source of this local energy input remains open. **P3 HOLD.**

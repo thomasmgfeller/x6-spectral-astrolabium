@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**25. Dezember 2026** · [X6-SCALE I1.23 · Die Übergabe bei Ereignis 1](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_uebergabe_1_2_v1_0/)
+**25. Dezember 2026** · [X6-SCALE I1.27 · Vom Schalter bei 2 zur Uhr bei 3](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_27_v1_0/)
 
 **X6-QGC-01 · Bildatlas** · [Alle 7 Tafeln ansehen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Bildatlas · PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Bildatlas.pdf) · [Bildpaket und Prüfcode · ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip)
 
@@ -128,6 +128,50 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 ## CST-DUST · Staubball · Wie lässt sich der Radius eines Staubballs aus Kausaldaten bestimmen?
 
 Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
+
+### I1.27 · Vom Schalter bei 2 zur Uhr bei 3
+
+25. Dezember 2026
+
+Nach der Wahl bei 2 muss die Nachricht rechtzeitig bei 3 ankommen. Die Rechnung prüft, wie sich die Uhrreaktion ändert und ob der Sender sein Ziel mit den bis dahin verfügbaren Angaben erkennen kann.
+
+**P3 HOLD · Die Vorgeschichte allein unterscheidet 3 und 15 nicht.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_27_v1_0/index.html)
+- [Übergabe prüfen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_27_v1_0/X6_SCALE_I1_27.html#rechner)
+
+### I1.26 · Zwei Angaben für die Schalterwahl
+
+25. Dezember 2026
+
+Die früheren 19 Bit setzen ein exakt bekanntes D voraus. Sind a und D gemeinsam unbekannt, braucht eine Meldung vor der Wahl 44 Bit für die beiden möglichen Ausgangssummen bei 3. Für die zusätzliche Reaktion bei 2 steigt die Wortlänge auf 49 Bit.
+
+**P3 HOLD · Fehler unter 10⁻¹¹ bei festen Hilfsuhren. Die Energiezufuhr bleibt offen.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_26_v1_0/index.html)
+- [Übertragungsfehler vergleichen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_26_v1_0/X6_SCALE_I1_26.html#rechner)
+
+### I1.25 · Was kostet die Weitergabe von 0 bis 2?
+
+25. Dezember 2026
+
+Ein leichterer Zielzeiger kopiert die Nachricht ohne zusätzliche Energie bei 1. Am Nennpunkt stimmen der Wirkungswert und die Gewichtsableitungen. Die Uhrreaktion bei 1 sinkt um 1/524 288, jene bei 2 steigt um denselben Betrag.
+
+**P3 HOLD · Die beiden Abweichungen heben sich nur in der Summe auf.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_25_v1_0/index.html)
+- [Bilanz prüfen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_25_v1_0/X6_SCALE_I1_25.html#rechner)
+
+### I1.24 · Woher kommt die Energie bei 1?
+
+25. Dezember 2026
+
+Für die Übergabe fehlen 1/524 288 Modelleinheiten. In beiden Zweigen können geänderte konstante Kopplungen die Uhrreaktionen der Vorladung ausgleichen. Beim Wirkungswert bleibt dann ein Fehlbetrag von 1/1 048 576.
+
+**P3 HOLD · Der Ausschluss gilt für rein quadratische Korrekturen.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_24_v1_0/index.html)
+- [Uhrreaktionen vergleichen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_24_v1_0/X6_SCALE_I1_24.html#rechner)
 
 ### I1.23 · Die Übergabe bei Ereignis 1
 

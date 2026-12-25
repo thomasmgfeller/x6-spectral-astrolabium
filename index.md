@@ -3,7 +3,7 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
-**25 December 2026** · [X6-SCALE I1.23 · A local handover at event 1](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_uebergabe_1_2_v1_0/)
+**25 December 2026** · [X6-SCALE I1.27 · From the switch at 2 to the clock at 3](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_27_v1_0/)
 
 **X6-QGC-01 · Visual atlas** · [View all 7 plates (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Visual atlas · PDF (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Bildatlas.pdf) · [Images and verification code · ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip)
 
@@ -128,6 +128,50 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 ## CST-DUST · Dust ball · How does classical, dynamical spacetime with matter emerge from discrete events?
 
 A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
+
+### I1.27 · From the switch at 2 to the clock at 3
+
+25 December 2026
+
+After the choice at 2, the message must reach 3 in time. We test how the clock response changes and whether the sender can identify the recipient from the information already available.
+
+**P3 HOLD · The shared past alone cannot distinguish 3 from 15.**
+
+- [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_27_v1_0/index.html)
+- [Test the handover (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_27_v1_0/X6_SCALE_I1_27.html#rechner)
+
+### I1.26 · Two inputs for the switch
+
+25 December 2026
+
+The previous 19 bits assumed exact knowledge of D. With both a and D unknown, one fixed-length message before the choice requires 44 bits for the two possible outgoing sums at 3. Including the response at 2 raises the length to 49 bits.
+
+**P3 HOLD · Error below 10⁻¹¹ with fixed auxiliary clocks. The energy supply remains open.**
+
+- [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_26_v1_0/index.html)
+- [Compare transmission errors (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_26_v1_0/X6_SCALE_I1_26.html#rechner)
+
+### I1.25 · What does the relay from 0 to 2 cost?
+
+25 December 2026
+
+A lighter receiving pointer copies the message without extra energy at 1. The action value and weight derivatives agree at the nominal point. The two clock responses at 1 and 2 still change by equal and opposite amounts.
+
+**P3 HOLD · The discrepancies cancel only in the sum.**
+
+- [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_25_v1_0/index.html)
+- [Check the balance (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_25_v1_0/X6_SCALE_I1_25.html#rechner)
+
+### I1.24 · Where does the energy at 1 come from?
+
+25 December 2026
+
+The handover needs an extra 1/524,288 model energy units. In both branches, changing constant couplings can offset the clock responses of a preloaded store. The action value then falls short by 1/1,048,576.
+
+**P3 HOLD · The exclusion applies to purely quadratic corrections.**
+
+- [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_24_v1_0/index.html)
+- [Compare clock responses (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_24_v1_0/X6_SCALE_I1_24.html#rechner)
 
 ### I1.23 · A local handover at event 1
 
