@@ -3,7 +3,7 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
-**25 December 2026** · [X6-SCALE I1.31 · Two N22 cases rule out a universal clock test](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_31_v1_0/)
+**25 December 2026** · [X6-SCALE I1.35 · When must the X6 action change?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_35_v1_0/)
 
 **X6-QGC-01 · Visual atlas** · [View all 7 plates (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Visual atlas · PDF (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Bildatlas.pdf) · [Images and verification code · ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip)
 
@@ -128,6 +128,50 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 ## CST-DUST · Dust ball · How does classical, dynamical spacetime with matter emerge from discrete events?
 
 A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
+
+### I1.35 · When must the X6 action change?
+
+25 December 2026
+
+The fixed-boundary reference stands. Independent stationarity of the two weights requires a change. A cubic pair term solves the static subproblem using both target clocks.
+
+**P3 HOLD · Autonomous local dynamics remain open.**
+
+- [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_35_v1_0/index.html)
+- [Compare the actions (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_35_v1_0/X6_SCALE_I1_35.html#rechner)
+
+### I1.34 · A moving energy store from 0 to 3
+
+25 December 2026
+
+Two moving donors can transfer stored energy to the pointers. The overall energy balances, but both interior clock responses differ from their reference values.
+
+**P3 HOLD · The replacement fails to preserve the original action.**
+
+- [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_34_v1_0/index.html)
+- [Trace the energy (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_34_v1_0/X6_SCALE_I1_34.html#rechner)
+
+### I1.33 · What can event 15 relay?
+
+25 December 2026
+
+The clock coupling from 2 to 15 vanishes, while the one from 15 to 16 remains active. The stationary weights at 16 and 19 distinguish the branches. A moving auxiliary carrier changes the endpoint responses.
+
+**P3 HOLD · The origin of the message remains open.**
+
+- [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_33_v1_0/index.html)
+- [Test the carrier (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_33_v1_0/X6_SCALE_I1_33.html#rechner)
+
+### I1.32 · How do 3 and 15 share the weight?
+
+25 December 2026
+
+Given both clock readings and a joint cap of 1/8, minimising the negative dust action assigns all the weight to 3. This includes the two N22 counterexamples.
+
+**P3 HOLD · The cap and access to both clocks are additional assumptions.**
+
+- [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_32_v1_0/index.html)
+- [Vary the weights (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_32_v1_0/X6_SCALE_I1_32.html#rechner)
 
 ### I1.31 · Two N22 cases rule out a universal clock test
 

@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**25. Dezember 2026** · [X6-SCALE I1.31 · Die Uhrregel scheitert an zwei N22-Fällen](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_31_v1_0/)
+**25. Dezember 2026** · [X6-SCALE I1.35 · Wann muss sich die X6-Wirkung ändern?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_35_v1_0/)
 
 **X6-QGC-01 · Bildatlas** · [Alle 7 Tafeln ansehen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Bildatlas · PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Bildatlas.pdf) · [Bildpaket und Prüfcode · ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip)
 
@@ -128,6 +128,50 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 ## CST-DUST · Staubball · Wie lässt sich der Radius eines Staubballs aus Kausaldaten bestimmen?
 
 Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
+
+### I1.35 · Wann muss sich die X6-Wirkung ändern?
+
+25. Dezember 2026
+
+Die Referenz mit festen Randgewichten bleibt bestehen. Für unabhängig stationäre Gewichte braucht es eine Änderung. Ein kubischer Paarterm löst das statische Teilproblem und setzt beide Zieluhren voraus.
+
+**P3 HOLD · Eine autonome lokale Dynamik bleibt offen.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_35_v1_0/index.html)
+- [Wirkungen vergleichen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_35_v1_0/X6_SCALE_I1_35.html#rechner)
+
+### I1.34 · Ein bewegter Energiespeicher für 0 bis 3
+
+25. Dezember 2026
+
+Zwei bewegliche Geber können vorbereitete Energie an die Zeiger übertragen. Die Gesamtbilanz stimmt. Die beiden inneren Uhrreaktionen weichen von den Referenzwerten ab.
+
+**P3 HOLD · Die ursprüngliche Wirkung bleibt im geprüften Ersatzmodell unerreicht.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_34_v1_0/index.html)
+- [Energie verfolgen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_34_v1_0/X6_SCALE_I1_34.html#rechner)
+
+### I1.33 · Was kann Ereignis 15 weitergeben?
+
+25. Dezember 2026
+
+Der Uhrterm von 2 nach 15 verschwindet, der von 15 nach 16 bleibt wirksam. Die stationären Gewichte bei 16 und 19 unterscheiden die Zweige. Ein zusätzlicher bewegter Träger verändert die Randreaktionen.
+
+**P3 HOLD · Die Entstehung der Nachricht bleibt offen.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_33_v1_0/index.html)
+- [Träger testen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_33_v1_0/X6_SCALE_I1_33.html#rechner)
+
+### I1.32 · Wie teilen sich 3 und 15 das Gewicht?
+
+25. Dezember 2026
+
+Bei vorliegenden Zieluhren und einem gemeinsamen Höchstgewicht von 1/8 gibt das Minimum der negativen Staubwirkung das gesamte Gewicht an 3. Das gilt auch für beide N22-Gegenbeispiele.
+
+**P3 HOLD · Die Begrenzung und der gemeinsame Zugriff auf beide Uhren sind Zusatzannahmen.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_32_v1_0/index.html)
+- [Gewichte verschieben →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_32_v1_0/X6_SCALE_I1_32.html#rechner)
 
 ### I1.31 · Die Uhrregel scheitert an zwei N22-Fällen
 
