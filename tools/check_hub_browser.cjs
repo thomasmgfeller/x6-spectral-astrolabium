@@ -57,7 +57,7 @@ async function main() {
       const update = page.locator('.hub-update');
       assert.equal(await update.locator('time').getAttribute('datetime'), latest);
       assert.equal(await update.locator('time').innerText(), latestLabel);
-      const series = [31, 30, 29, 28, 27, 26, 25, 24].map((step, index) => {
+      const series = [35, 34, 33, 32, 31, 30, 29, 28, 27, 26, 25, 24].map((step, index) => {
         const heading = 'dust-i1-' + step + '-title';
         const card = page.locator('article.dust-case[aria-labelledby="' + heading + '"]');
         const folder = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_' + step + '_v1_0/';
@@ -117,28 +117,28 @@ async function main() {
       const transferView = transferBase + 'X6_SCALE_I1_Transfer.html';
       for (const [position, card, heading, folder, view] of [
         ...series,
-        [8, i1Handover, 'dust-i1-handover-title', handoverBase, handoverView],
-        [9, i1Carrier, 'dust-i1-carrier-title', carrierBase, carrierView],
-        [10, i1Relay3, 'dust-i1-relay3-title', relay3Base, relay3View],
-        [11, i1Sum3, 'dust-i1-sum3-title', sum3Base, sum3View],
-        [12, i1Clock3, 'dust-i1-clock3-title', clock3Base, clock3View + '#s4'],
-        [13, i1GrowthDelta, 'dust-i1-growth-delta-title', growthDeltaBase, growthDeltaView],
-        [14, i1Siblings, 'dust-i1-siblings-title', siblingsBase, siblingsView],
-        [15, i1Reactions, 'dust-i1-reactions-title', reactionsBase, reactionsView],
-        [16, i1Autonomy, 'dust-i1-autonomy-title', autonomyBase, autonomyView],
-        [17, i1Weight21, 'dust-i1-weight21-title', weight21Base, weight21View],
-        [18, i1Balance, 'dust-i1-balance-title', balanceBase, balanceView],
-        [19, i1Channel, 'dust-i1-channel-title', channelBase, channelView],
-        [20, i1Boundary, 'dust-i1-boundary-title', boundaryBase, boundaryView],
-        [21, i1Preservation, 'dust-i1-preservation-title', preservationBase, preservationView],
-        [22, i1Retention, 'dust-i1-retention-title', retentionBase, retentionView],
-        [23, i1Decision, 'dust-i1-decision-title', decisionBase, decisionView],
-        [24, i1Transfer, 'dust-i1-transfer-title', transferBase, transferView]
+        [12, i1Handover, 'dust-i1-handover-title', handoverBase, handoverView],
+        [13, i1Carrier, 'dust-i1-carrier-title', carrierBase, carrierView],
+        [14, i1Relay3, 'dust-i1-relay3-title', relay3Base, relay3View],
+        [15, i1Sum3, 'dust-i1-sum3-title', sum3Base, sum3View],
+        [16, i1Clock3, 'dust-i1-clock3-title', clock3Base, clock3View + '#s4'],
+        [17, i1GrowthDelta, 'dust-i1-growth-delta-title', growthDeltaBase, growthDeltaView],
+        [18, i1Siblings, 'dust-i1-siblings-title', siblingsBase, siblingsView],
+        [19, i1Reactions, 'dust-i1-reactions-title', reactionsBase, reactionsView],
+        [20, i1Autonomy, 'dust-i1-autonomy-title', autonomyBase, autonomyView],
+        [21, i1Weight21, 'dust-i1-weight21-title', weight21Base, weight21View],
+        [22, i1Balance, 'dust-i1-balance-title', balanceBase, balanceView],
+        [23, i1Channel, 'dust-i1-channel-title', channelBase, channelView],
+        [24, i1Boundary, 'dust-i1-boundary-title', boundaryBase, boundaryView],
+        [25, i1Preservation, 'dust-i1-preservation-title', preservationBase, preservationView],
+        [26, i1Retention, 'dust-i1-retention-title', retentionBase, retentionView],
+        [27, i1Decision, 'dust-i1-decision-title', decisionBase, decisionView],
+        [28, i1Transfer, 'dust-i1-transfer-title', transferBase, transferView]
       ]) {
         assert.equal(await page.locator('article.dust-case').nth(position).getAttribute('aria-labelledby'), heading);
-        assert.equal(await card.locator('time').getAttribute('datetime'), position <= 9 ? latest : position <= 12 ? dec24 : position <= 17 ? dec23 : previous);
+        assert.equal(await card.locator('time').getAttribute('datetime'), position <= 13 ? latest : position <= 16 ? dec24 : position <= 21 ? dec23 : previous);
         assert.equal(await card.locator('time').innerText(),
-                     position <= 9 ? latestLabel : position <= 12 ? dec24Label : position <= 17 ? dec23Label : previousLabel);
+                     position <= 13 ? latestLabel : position <= 16 ? dec24Label : position <= 21 ? dec23Label : previousLabel);
         assert.match(await card.innerText(), /P3 HOLD/);
         assert.equal(await card.locator('a').count(), 2);
         assert.equal(await card.locator('a').first().evaluate(a => a.href), folder + 'index.html');
@@ -229,7 +229,7 @@ async function main() {
         ['pruefung/Messbogen.json', '46b29f1b5145b82bf6b23f6e22d4a66b8c36ee750df57e0e31ffec4282fbc2f0'],
         ['pruefung/Moden.txt', 'e77ecb5a24d42c3d99ed8577a0ca3da2f764da76b9ce0369eb25abbcf498ee8c']
       ];
-      assert.match(await update.locator('a').innerText(), /X6-SCALE I1\.31\b/);
+      assert.match(await update.locator('a').innerText(), /X6-SCALE I1\.35\b/);
       assert.match(await i1Relay3.locator('#dust-i1-relay3-title').innerText(), /\bI1\.21\b/);
       assert.match(await i1Sum3.locator('#dust-i1-sum3-title').innerText(), /\bI1\.20\b/);
       assert.match(await i1Clock3.locator('#dust-i1-clock3-title').innerText(), /\bI1\.19\b/);
@@ -266,7 +266,7 @@ async function main() {
       await update.locator('a').click();
       for (const [index, card, heading, folder, view] of series) {
         if (index) await card.locator('a').first().click();
-        const step = 31 - index;
+        const step = 35 - index;
         const file = 'X6_SCALE_I1_' + step;
         const manifest = fs.readFileSync(path.join(root, folder.slice(base.length), 'SHA256SUMS'));
         const digests = new Map(manifest.toString('utf8').trim().split(/\r?\n/).map(line => {
@@ -1332,7 +1332,7 @@ async function main() {
       const i1Growth = page.locator('article.dust-case[aria-labelledby="dust-i1-growth-title"]');
       const growthBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/';
       const growthView = growthBase + 'X6_SCALE_I1_Wachstumsregel.html';
-      assert.equal(await page.locator('article.dust-case').nth(25).getAttribute('aria-labelledby'), 'dust-i1-growth-title');
+      assert.equal(await page.locator('article.dust-case').nth(29).getAttribute('aria-labelledby'), 'dust-i1-growth-title');
       assert.equal(await i1Growth.locator('time').getAttribute('datetime'), previous);
       assert.equal(await i1Growth.locator('time').innerText(), previousLabel);
       assert.match(await i1Growth.innerText(), /16.*19/s);
@@ -1386,7 +1386,7 @@ async function main() {
       const i1End = page.locator('article.dust-case[aria-labelledby="dust-i1-end-title"]');
       const endBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/';
       const endView = endBase + 'X6_SCALE_I1_Endverknuepfung.html';
-      assert.equal(await page.locator('article.dust-case').nth(26).getAttribute('aria-labelledby'), 'dust-i1-end-title');
+      assert.equal(await page.locator('article.dust-case').nth(30).getAttribute('aria-labelledby'), 'dust-i1-end-title');
       assert.equal(await i1End.locator('time').getAttribute('datetime'), previous);
       assert.equal(await i1End.locator('time').innerText(), previousLabel);
       assert.match(await i1End.innerText(), /N26/);
@@ -2043,7 +2043,7 @@ async function main() {
       'research/rax_cqg/dust_collapse/x6_scale_i1_traeger_0_1_v1_0/X6_SCALE_I1_22.html#rechner',
       'research/rax_cqg/dust_collapse/x6_scale_i1_quelleninformation_0_3_v1_0/index.html',
       'research/rax_cqg/dust_collapse/x6_scale_i1_quelleninformation_0_3_v1_0/X6_SCALE_I1_21.html#rechner',
-      ...[24, 25, 26, 27, 28, 29, 30, 31].flatMap(step => {
+      ...[24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35].flatMap(step => {
         const folder = 'research/rax_cqg/dust_collapse/x6_scale_i1_' + step + '_v1_0/';
         return [folder + 'index.html', folder + 'X6_SCALE_I1_' + step + '.html#rechner'];
       }),

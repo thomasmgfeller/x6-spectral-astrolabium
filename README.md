@@ -1,5 +1,29 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.35 · When must the X6 action change?
+
+**25 December 2026.** The fixed-boundary reference stands. Independent stationarity of the two weights requires a change. A cubic pair term solves the static subproblem using both target clocks. Autonomous local dynamics remain open. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_35_v1_0/) · [Compare the actions (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_35_v1_0/X6_SCALE_I1_35.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_i1_35_v1_0/X6_SCALE_I1_35.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_35_v1_0/X6_SCALE_I1_35_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_i1_35_v1_0/)
+
+## X6-SCALE I1.34 · A moving energy store from 0 to 3
+
+**25 December 2026.** Two moving donors can transfer stored energy to the pointers. The overall energy balances, but both interior clock responses differ from their reference values. The replacement fails to preserve the original action. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_34_v1_0/) · [Trace the energy (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_34_v1_0/X6_SCALE_I1_34.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_i1_34_v1_0/X6_SCALE_I1_34.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_34_v1_0/X6_SCALE_I1_34_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_i1_34_v1_0/)
+
+## X6-SCALE I1.33 · What can event 15 relay?
+
+**25 December 2026.** The clock coupling from 2 to 15 vanishes, while the one from 15 to 16 remains active. The stationary weights at 16 and 19 distinguish the branches. A moving auxiliary carrier changes the endpoint responses. The origin of the message remains open. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_33_v1_0/) · [Test the carrier (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_33_v1_0/X6_SCALE_I1_33.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_i1_33_v1_0/X6_SCALE_I1_33.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_33_v1_0/X6_SCALE_I1_33_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_i1_33_v1_0/)
+
+## X6-SCALE I1.32 · How do 3 and 15 share the weight?
+
+**25 December 2026.** Given both clock readings and a joint cap of 1/8, minimising the negative dust action assigns all the weight to 3. This includes the two N22 counterexamples. The cap and access to both clocks are additional assumptions. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_32_v1_0/) · [Vary the weights (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_32_v1_0/X6_SCALE_I1_32.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_i1_32_v1_0/X6_SCALE_I1_32.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_32_v1_0/X6_SCALE_I1_32_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_i1_32_v1_0/)
+
 ## X6-SCALE I1.31 · Two N22 cases rule out a universal clock test
 
 **25 December 2026.** In N22 the unchanged rule gives both targets a weight of 1/8, doubling the archived total. In N23 the assignments agree across the tested parameter ranges. The rule fails to generalise across these models. **P3 HOLD.**
