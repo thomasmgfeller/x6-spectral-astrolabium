@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**25. Dezember 2026** · [X6-SCALE I1.22 · Ein Zeiger für den Weg von 0 zu 1](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_traeger_0_1_v1_0/)
+**25. Dezember 2026** · [X6-SCALE I1.23 · Die Übergabe bei Ereignis 1](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_uebergabe_1_2_v1_0/)
 
 **X6-QGC-01 · Bildatlas** · [Alle 7 Tafeln ansehen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Bildatlas · PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Bildatlas.pdf) · [Bildpaket und Prüfcode · ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip)
 
@@ -129,13 +129,24 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 
 Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
 
+### I1.23 · Die Übergabe bei Ereignis 1
+
+25. Dezember 2026
+
+Ereignis 1 kann die empfangene Zeigerrichtung an 2 kopieren, ohne 0 erneut abzufragen. Um die bisherigen Uhrreaktionen zu erhalten, fehlen dem ersten Träger 1/524 288 Modelleinheiten. Ein schon ab 0 zusätzlich mitgeführter Speicher verändert die Bilanz.
+
+**P3 HOLD · Die Herkunft der lokalen Reserve bleibt offen.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_uebergabe_1_2_v1_0/index.html)
+- [Uhren und Vorrat vergleichen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_uebergabe_1_2_v1_0/X6_SCALE_I1_23.html#rechner)
+
 ### I1.22 · Ein Zeiger für den Weg von 0 zu 1
 
 25. Dezember 2026
 
 Ein mechanischer Zeiger kann den bei 0 vorbereiteten Quellenanteil an 1 weitergeben. Ersetzt das Gerät den zeitabhängigen Beitrag der Verbindung, bleiben bei Dauer 1 der Wirkungswert und alle ersten Ableitungen erhalten. Eine um 1 % längere Laufzeit verändert die Reaktionen beider Uhren trotz korrekter Nachricht.
 
-**P3 HOLD · Der Träger ist eine zusätzliche Modellannahme. Die Übergabe bei 1 bleibt offen.**
+**P3 HOLD · I1.23 prüft die lokale Übergabe.**
 
 - [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_traeger_0_1_v1_0/index.html)
 - [Laufzeit verändern →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_traeger_0_1_v1_0/X6_SCALE_I1_22.html#rechner)
