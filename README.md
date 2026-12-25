@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N7–N12 · What can three early radii tell us?
+
+**25 December 2026.** A quadratic forecast tracks contraction to within 0.04% in twelve withheld classical cases. At early times, the tested network still admits 13 interchangeable candidate boundary tracks. **P3 HOLD · An independent X6 area measurement remains open.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n7_n12_v1_0/index.html) · [Calculator (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n7_n12_v1_0/index.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_n7_n12_v1_0/X6_SCALE_N7_N12.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n7_n12_v1_0/X6_SCALE_N7_N12_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_n7_n12_v1_0/)
+
 ## X6-SCALE N1–N6 · What does the dust ball measure?
 
 **25 December 2026.** Order alone fixes neither a material trajectory nor its spatial volume. Even a stationary boundary passes the 5% radius test in the short classical control. Measuring the contraction exposes the error. **P3 HOLD · 64 classical comparisons, no native X6 radius prediction.**
