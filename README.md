@@ -1,5 +1,35 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE I1.40 · What can the past determine?
+
+**25 December 2026.** The stationary reference remains valid. With identical inputs, a local generator cannot match every hidden boundary choice. Independent randomisation cannot resolve the ambiguity. Autonomous dynamics remain open. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_40_v1_0/) · [Explore the probability bound (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_40_v1_0/X6_SCALE_I1_40.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_i1_40_v1_0/X6_SCALE_I1_40.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_40_v1_0/X6_SCALE_I1_40_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_i1_40_v1_0/)
+
+## X6-SCALE I1.39 · Where does local growth work?
+
+**25 December 2026.** Two new orders with 27 and 28 positive weights satisfy the free equations of the dust term alone. The same generator misses the second layer on all four reference stems. The new examples have their own boundary conditions. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_39_v1_0/) · [Inspect the layers (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_39_v1_0/X6_SCALE_I1_39.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_i1_39_v1_0/X6_SCALE_I1_39.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_39_v1_0/X6_SCALE_I1_39_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_i1_39_v1_0/)
+
+## X6-SCALE I1.38 · What can a boundary term cancel?
+
+**25 December 2026.** A free coordinate carries a prepared value. A joint boundary function cancels the action increment and its first derivatives on the trajectory. A source must still supply the energy. Mechanical preparation remains open. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_38_v1_0/) · [Calculate energy (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_38_v1_0/X6_SCALE_I1_38.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_i1_38_v1_0/X6_SCALE_I1_38.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_38_v1_0/X6_SCALE_I1_38_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_i1_38_v1_0/)
+
+## X6-SCALE I1.37 · How many bits does prediction require?
+
+**25 December 2026.** With a known source parameter, 16 bits suffice for both weights within 10⁻¹¹. When that parameter is hidden at 19, four more bits are needed even with the exact weight at 16. These are separate input assumptions. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_37_v1_0/) · [Check the error bound (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_37_v1_0/X6_SCALE_I1_37.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_i1_37_v1_0/X6_SCALE_I1_37.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_37_v1_0/X6_SCALE_I1_37_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_i1_37_v1_0/)
+
+## X6-SCALE I1.36 · What information is missing at event 16?
+
+**25 December 2026.** Within each branch, identical local inputs at 16 require different weights as the auxiliary clocks vary. With known preparation, event 19 can use the weight at 16. The result concerns the specified local inputs. **P3 HOLD.**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_36_v1_0/) · [Vary the offset (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_36_v1_0/X6_SCALE_I1_36.html#rechner) · [Report (PDF, DE)](research/rax_cqg/dust_collapse/x6_scale_i1_36_v1_0/X6_SCALE_I1_36.pdf) · [Reproduction kit (ZIP)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_36_v1_0/X6_SCALE_I1_36_Pruefpaket.zip) · [Source and checksums](research/rax_cqg/dust_collapse/x6_scale_i1_36_v1_0/)
+
 ## X6-SCALE I1.35 · When must the X6 action change?
 
 **25 December 2026.** The fixed-boundary reference stands. Independent stationarity of the two weights requires a change. A cubic pair term solves the static subproblem using both target clocks. Autonomous local dynamics remain open. **P3 HOLD.**

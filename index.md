@@ -3,7 +3,7 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
-**25 December 2026** · [X6-SCALE I1.35 · When must the X6 action change?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_35_v1_0/)
+**25 December 2026** · [X6-SCALE I1.40 · What can the past determine?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_40_v1_0/)
 
 **X6-QGC-01 · Visual atlas** · [View all 7 plates (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Visual atlas · PDF (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Bildatlas.pdf) · [Images and verification code · ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip)
 
@@ -128,6 +128,61 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 ## CST-DUST · Dust ball · How does classical, dynamical spacetime with matter emerge from discrete events?
 
 A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
+
+### I1.40 · What can the past determine?
+
+25 December 2026
+
+The stationary reference remains valid. With identical inputs, a local generator cannot match every hidden boundary choice. Independent randomisation cannot resolve the ambiguity.
+
+**P3 HOLD · Autonomous dynamics remain open.**
+
+- [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_40_v1_0/index.html)
+- [Explore the probability bound (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_40_v1_0/X6_SCALE_I1_40.html#rechner)
+
+### I1.39 · Where does local growth work?
+
+25 December 2026
+
+Two new orders with 27 and 28 positive weights satisfy the free equations of the dust term alone. The same generator misses the second layer on all four reference stems.
+
+**P3 HOLD · The new examples have their own boundary conditions.**
+
+- [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_39_v1_0/index.html)
+- [Inspect the layers (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_39_v1_0/X6_SCALE_I1_39.html#rechner)
+
+### I1.38 · What can a boundary term cancel?
+
+25 December 2026
+
+A free coordinate carries a prepared value. A joint boundary function cancels the action increment and its first derivatives on the trajectory. A source must still supply the energy.
+
+**P3 HOLD · Mechanical preparation remains open.**
+
+- [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_38_v1_0/index.html)
+- [Calculate energy (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_38_v1_0/X6_SCALE_I1_38.html#rechner)
+
+### I1.37 · How many bits does prediction require?
+
+25 December 2026
+
+With a known source parameter, 16 bits suffice for both weights within 10⁻¹¹. When that parameter is hidden at 19, four more bits are needed even with the exact weight at 16.
+
+**P3 HOLD · These are separate input assumptions.**
+
+- [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_37_v1_0/index.html)
+- [Check the error bound (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_37_v1_0/X6_SCALE_I1_37.html#rechner)
+
+### I1.36 · What information is missing at event 16?
+
+25 December 2026
+
+Within each branch, identical local inputs at 16 require different weights as the auxiliary clocks vary. With known preparation, event 19 can use the weight at 16.
+
+**P3 HOLD · The result concerns the specified local inputs.**
+
+- [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_36_v1_0/index.html)
+- [Vary the offset (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_36_v1_0/X6_SCALE_I1_36.html#rechner)
 
 ### I1.35 · When must the X6 action change?
 
