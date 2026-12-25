@@ -1,0 +1,19 @@
+GitHub: https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/97f4a153ea9f578864e01c57aff5ced15969a415
+Nach Freigabe und vor Erzeugung der Zielwerte geprüft. Nachrechnung der beiden Siegel und der geöffneten Werte:
+$ sha256sum -c Prognosesiegel.txt
+Referenzplan.md: OK
+commitment.txt: OK
+inputs.json: OK
+Plan.md: OK
+predict.py: OK
+test.py: OK
+forecast.json: OK
+$ sha256sum -c commitment.txt
+Referenzplan.md: OK
+seed.txt: OK
+generator.py: OK
+inputs.json: OK
+$ sha256sum targets.json
+3c2c3f1ffc2175c1b8c43ec77bc7ef5360177c3ef0b50d45c9a000892f4a9bf2  targets.json
+$ python3 -IBS generator.py
+N12 reference PASS | commitment | 13 cases | 78 exact rounding checks
