@@ -1,0 +1,8 @@
+# N16 · Plan vor der Rechnung
+
+Verwende das in N15 festgelegte Modell. Vergleiche den Kreis, das kurze Blatt und als zusätzliche Kontrolle einen um drei Knoten verkürzten Kreis mit angehängtem Weg aus drei Kanten. Kontrolle und kurzes Blatt besitzen dieselbe Gradverteilung. Auswertebereich m = 12, 24, 48, 96, Höhen 0 bis 5. Dieselben Anzahlen an Saatorten und gerichteten Saatlinks sind Pflicht.
+
+* Primärwert ist die Zahl nₜ der Orte auf Höhe t. Prüfe nₜ/m und beide Differenzen. Schrumpfung des Werts verlangt eine negative erste Differenz. Eine negative zweite Differenz allein genügt nicht. Untersuche zusätzlich den Defektwert Dₜ des erschlossenen Graphen Gₜ. Teste, ob er als additive, durch Schichten transportierte Ladung konstant bleibt.
+* Reaktion bedeutet Unterschied zur Kreisprobe bei mindestens einer späteren Höhe. Zum Test der Eindeutigkeit prüfen wir, ob die gleichen Anfänge (n₀, n₁, D₀) identische Folgewerte erzwingen. Für Skalenübertragbarkeit verlangen wir gleiche relative Reaktion bei allen vier Grössen im festen Höhenfenster. Als weitere Kontrolle betrachte die deterministische Spreizung über alle einfachen angehängten Pfade der Längen 1 bis m−4. Das ist eine Variationsbreite und kein Konfidenzintervall.
+* Alle Rechnungen sind deterministisch und ganzzahlig bzw. rational. Überprüfe direkt und per Gradrekursion, vertausche die Ortsnamen und vergleiche die so induzierte Entwicklung. Die getrennte Vorprüfung der transitiven Perkolation mit p = 1/2 ist eine frühere Diagnose und keine weitere Realisierung dieser Regel.
+* Es gibt keinen vorab kalibrierten Zusammenhang zwischen nₜ, der Eigenzeit, einer Fläche und einer physikalischen Masse. Aussagen über Modellwerte sind auf den entsprechenden Kanal einzuschränken.
