@@ -12,6 +12,6 @@
 <p class="paper note"><a href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_i1_37_v1_0/">Studie und Prüfpaket</a> &nbsp; · &nbsp; <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_37_v1_0/pruefung/a37/Herleitung.md">Vollständige Herleitung</a></p>
 <nav><a href="index.html">Zur Studie</a><a href="X6_SCALE_I1_37.pdf">PDF</a><a href="X6_SCALE_I1_37_Pruefpaket.zip">Prüfpaket</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_i1_37_v1_0/pruefung/a37/Herleitung.md">Herleitung</a></nav><footer><span>Interne Modellprüfung &nbsp; · &nbsp; <span class="tag">P3 HOLD</span></span><span>I1.37 &nbsp; / &nbsp; 2 von 2</span></footer></section></main>
 <script>const slider=document.getElementById("regler"),output=document.getElementById("wert");
-function result(z){let e=4.286802e-7/(2**z); return z+" Bit · "+(2**z).toLocaleString("de-CH")+" Zellen · Fehler < "+e.toExponential(6)+(e<=1e-11?" · Ziel erreicht":" · Grenze zu hoch");}
+function result(z){let e=4.286802e-7/(2**z); return z+" Bit · "+(2**z).toLocaleString("de-CH")+(z===0?" Zelle":" Zellen")+" · Fehler < "+e.toExponential(6)+(e<=1e-11?" · Ziel erreicht":" · Grenze zu hoch");}
 function refresh(){output.textContent=result(Number(slider.value));}
 slider.addEventListener("input",refresh);document.getElementById("reset").addEventListener("click",()=>{slider.value=16;refresh();});refresh();</script></body></html>

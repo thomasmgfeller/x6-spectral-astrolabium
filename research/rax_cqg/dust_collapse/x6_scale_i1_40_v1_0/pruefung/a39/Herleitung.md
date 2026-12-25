@@ -90,7 +90,7 @@ Als gesonderte Kontrolle nutzen wir die frühere Uhrregel aus I1.28. Sie erhält
 | N23 schwer und leicht, je Nennpunkt und Rechteck | 1/8, 1/8 | 1/8, 0 | 1/8, 0 |
 | N25 und N26 mit Hilfsenden | 1/8, 1/8 | 1/8, 0 | 1/8, 0 |
 
-N23-Nennpunkte gehören zu ihren jeweiligen Rechtecken. N25 und N26 nutzen die beiden Zeitformeln samt ganzem Z-Suchintervall aus I1.28. Der Zugriff auf bereits bestimmte Uhren ist kein Nachweis ihrer Erzeugung. Die Quellen liegen in [I1.31](../ref/ref/a31/Herleitung.md) und [I1.28](../ref/ref/a28/Herleitung.md). Die älteren Boxen und der Generator werden über den mitgelieferten Code geladen.
+N23-Nennpunkte gehören zu ihren jeweiligen Rechtecken. N25 und N26 nutzen die beiden Zeitformeln samt ganzem Z-Suchintervall aus I1.28. Der Zugriff auf bereits bestimmte Uhren ist kein Nachweis ihrer Erzeugung. Die Quellen liegen in [I1.31](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/7288be71c7bfac1b40a574c1db7093c71d047368/research/rax_cqg/dust_collapse/x6_scale_i1_31_v1_0/pruefung/a31/Herleitung.md) und [I1.28](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/7288be71c7bfac1b40a574c1db7093c71d047368/research/rax_cqg/dust_collapse/x6_scale_i1_31_v1_0/pruefung/a28/Herleitung.md). Die älteren Boxen und der Generator werden über den mitgelieferten Code geladen.
 
 ## 5. Reichweite und Nachrechnung
 
