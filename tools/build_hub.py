@@ -204,13 +204,20 @@ def home(path, data, content, lang):
                  (qgc_base + 'X6_QGC_01_MTP_P0.zip', qgc['zip'])]
     inventory = dust.get('inventory')
     relay_cards, relay_notes = [], []
-    for step in range(40, 23, -1):
-        item = dust[f'i1Step{step}']
-        folder = dust_path + f'x6_scale_i1_{step}_v1_0/'
-        heading = f'dust-i1-{step}-title'
+    for step in (None, *range(40, 23, -1)):
+        if step is None:
+            item = dust['scaleN']
+            folder = dust_path + 'x6_scale_n1_n6_v1_0/'
+            heading = 'dust-scale-n-title'
+            report = 'index.html#rechner'
+        else:
+            item = dust[f'i1Step{step}']
+            folder = dust_path + f'x6_scale_i1_{step}_v1_0/'
+            heading = f'dust-i1-{step}-title'
+            report = f'X6_SCALE_I1_{step}.html#rechner'
         stamp = '<time datetime="' + I1_RELAY_SERIES_DATE + '">' + E(item['date']) + '</time>'
         targets = [(folder + 'index.html', item['study']),
-                   (folder + f'X6_SCALE_I1_{step}.html#rechner', item['report'])]
+                   (folder + report, item['report'])]
         if not relay_cards:
             latest_relay, latest_time, latest_href = item, stamp, targets[0][0]
         relay_cards.append(
