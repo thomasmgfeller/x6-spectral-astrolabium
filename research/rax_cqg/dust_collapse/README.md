@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N46–N50 · Neun Geometrien am selben Rand
+
+**26. Dezember 2026** · Neun Geometrien erzeugen dieselben Randreaktionen. Alle Dreierproben zusammen unterscheiden sie. Eine spätere Sonde verändert aber die bisherigen Uhrgleichungen. **P3 HOLD · Autonomes Wachstum bleibt offen.**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n46_n50_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n46_n50_v1_0/X6_SCALE_N46_N50.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n46_n50_v1_0/X6_SCALE_N46_N50_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n46_n50_v1_0/)
+
 ## X6-SCALE N41–N45 · Wann bleiben die Uhren geordnet?
 
 **26. Dezember 2026** · Mit einer Zusatzwirkung und fest gewähltem Lösungszweig erreichen alle 75 Kettenläufe 128 Schritte. Zwei verschiedene verbundene Endordnungen haben dieselbe Wirkung und dieselben alten Reaktionen. **P3 HOLD · Die Geometriewahl bleibt offen.**
