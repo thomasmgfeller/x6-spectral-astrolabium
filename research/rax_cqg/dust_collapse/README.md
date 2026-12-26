@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N51–N55 · Wann wird eine Uhr frei?
+
+**26. Dezember 2026** · Mit einer Zusatzregel gleichen sich vier Beiträge an jeder der neun Uhren aus. Die fünfte Zeit liegt auf dem gewählten Zweig im vorhergesagten Fenster. **P3 HOLD · Ein lokaler Testfall.**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n51_n55_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n51_n55_v1_0/X6_SCALE_N51_N55.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n51_n55_v1_0/X6_SCALE_N51_N55_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n51_n55_v1_0/)
+
 ## X6-SCALE N46–N50 · Neun Geometrien am selben Rand
 
 **26. Dezember 2026** · Neun Geometrien erzeugen dieselben Randreaktionen. Alle Dreierproben zusammen unterscheiden sie. Eine spätere Sonde verändert aber die bisherigen Uhrgleichungen. **P3 HOLD · Autonomes Wachstum bleibt offen.**

@@ -1,0 +1,15 @@
+# N54 · Welche Ereignisse werden erzeugt?
+
+Wir testen eine explizite zusätzliche Regel, die aus dem erfolgreichen Profil von N53 abgelesen wurde. Die präparierte Schicht aus neun Kindern ist gegeben. Über jeder Menge von fünf Kindern mit insgesamt sechs verschiedenen Armen, zweimal einfacher und viermal doppelter Beteiligung, entsteht ein eigener Ort. Die jeweilige strikte Vergangenheit dieses Orts enthält die nötigen Armpaare. Wir verwenden keine Liste zulässiger Endgraphen. Die Regel, jede passende Menge genau einmal zu realisieren, die gemeinsame Startschicht und die unverzweigten Folgeketten sind Eingaben. Eine physikalische Einrichtung zum Auffinden aller Mengen fehlt.
+
+## Komposition
+
+Jede Umbenennung bildet die Mengen bijektiv ab und bewahrt die sechs Inzidenzzahlen bis auf Permutation. Gleiche Armpaare bezeichnen getrennte Kinder. test.py prüft pro Vertreter eine Transposition und einen Sechserzyklus der Arme sowie die acht benachbarten Vertauschungen der Kinder. Die algebraische Aussage gilt für alle Namen.
+
+Zwei verschiedene Fünfergruppen unter neun Kindern schneiden sich zwangsläufig. Kein Folgeort eines anderen Strangs liegt zwischen einem alten Ort und einem neuen Ort dieses Strangs. Die Spalten sehen also dieselben Intervalle wie allein. Ihre Gradienten addieren sich, auch an gemeinsamen Eingängen. Jede Kette darf intern nur der Reihe nach aufgebaut werden. Zwei benachbarte unvergleichbare Ergänzungen vertauschen, da sie weder die Eingaben noch die Spalten des anderen Strangs ändern. Jede erlaubte Reihenfolge lässt sich durch solche Vertauschungen in jede andere überführen, indem man das nächste gewünschte Element über die davorliegenden unvergleichbaren Elemente nach vorne zieht. Die Freigabe aller Kinduhren am Schnitt nach vier Schichten bleibt davon unberührt. Wer eine Teilrechnung vorzeitig als geschlossen ansieht, hätte diese Garantie nicht. Der Programmtest zählt die Inzidenzen aller 12’471 Paare von Strängen, die Gesamtprüfung addiert die tatsächlichen Reaktionen.
+
+## Grenzen der Auswahl
+
+In Reihenfolge der Eingabedatei entstehen 81, 63, 45, 45, 51, 54, 42, 39 und 45 Stränge. Alle Kinder sind berücksichtigt. Die 465 Stränge verteilen sich auf neun alternative Experimente. Eine disjunkte Zerlegung aller neun Kinder in Fünfergruppen wäre unmöglich.
+
+Eine zweite Regel behält jeden zulässigen Strang mit Wahrscheinlichkeit 1/2 unabhängig bei. Bei n möglichen Strängen erhält jede Teilmenge einschliesslich der leeren Masse 2^(-n). Normierung folgt aus dem binomischen Satz. Die Produktmasse ist unabhängig von der Abarbeitungsreihenfolge. Weggelassene Beiträge sind null und die ausgewählten löschen jeweils ihre eigene Kindreaktion. Schon diese Alternative belegt die fehlende Eindeutigkeit unter den genannten Tests. Es gibt weder eine hergeleitete Präferenz für das Erzeugen aller Stränge noch eine Auswahl zwischen den neun vorbereiteten Ordnungen. Die neue Regel wählt nur eine Erweiterung je gegebener Ausgangsordnung. Die Gruppengrösse fünf ist durch den N53-Versuch motiviert, nicht aus einer allgemeinen Wachstumstheorie abgeleitet.

@@ -1,0 +1,3 @@
+# Explorative Ergänzung nach der Filterzählung
+
+Die 584 verbleibenden Masken motivieren einen konstruktiven Test. Wähle in K₃,₃ zwei Sterne der gleichen Seite, sechs Kinder. Verschiebe beide zugehörigen Armspitzen von 56 auf 56−ε. Der Rest der Arme ist unverändert. Dies ändert die Dirichlet-Präparation, löst nicht die alten vorgegebenen Reaktionen und ist keine Vorhersage. Prüfe für 0<ε≤1 die Existenz einer symmetrischen Lösung für die zehn freien Orte mit δ = u_z − u_Kind in (0,2ε), sowie alle Gewichte, die vollständigen Randreaktionen und deren Bilanz am Beispiel ε=1. Rechne die vollständige Ordnung gesondert nach. Unterscheide diese Änderung der Vorbereitung vom ursprünglichen Randproblem.
