@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**25. Dezember 2026** · [X6-SCALE N19–N24 · Bleibt dieselbe Materie am Rand?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n19_n24_v1_0/)
+**26. Dezember 2026** · [X6-SCALE N25–N30 · Verändert Materie das nächste Ereignis?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n25_n30_v1_0/)
 
 **X6-QGC-01 · Bildatlas** · [Alle 7 Tafeln ansehen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Bildatlas · PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Bildatlas.pdf) · [Bildpaket und Prüfcode · ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip)
 
@@ -128,6 +128,17 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 ## CST-DUST · Staubball · Wie lässt sich der Radius eines Staubballs aus Kausaldaten bestimmen?
 
 Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
+
+### X6-SCALE N25–N30 · Verändert Materie das nächste Ereignis?
+
+26. Dezember 2026
+
+Mit Zusatzwissen kann eine neue Regel die Probe am Rand halten. Im geprüften Wachstumsmodell bleibt bei zusätzlicher Ladung jede Elternmenge gleich.
+
+**P3 HOLD · Physikalische Rückwirkung offen.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n25_n30_v1_0/index.html)
+- [Uhrensignale vergleichen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n25_n30_v1_0/index.html#rechner)
 
 ### X6-SCALE N19–N24 · Bleibt dieselbe Materie am Rand?
 

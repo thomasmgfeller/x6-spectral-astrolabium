@@ -1,0 +1,21 @@
+# Vorprüfung · Was darf eine lokale Regel wissen?
+
+Vor den Hauptversuchen prüfen wir an einem endlichen Beispiel Identität, Komposition, Umbenennung, Zwischenmessung und Vergröberung. Jede exakte Gleichung muss stimmen. Ein willkürlich ausgewählter Anschluss, eine fehlende Quelle und eine Vergröberung ohne Verträglichkeit müssen als Gegenbeispiele erkannt werden.
+
+## Objekte und Abbildungen
+
+Ein Präfix ist eine endliche, nach unten abgeschlossene Teilordnung mit den bis dahin gesetzten Daten. Isomorphismen erhalten Ordnung, Markierungen und die für die Beobachtung ausgewiesene Stelle. Sie bilden ein Gruppoid. Präfixeinbettungen mit nach unten abgeschlossenem Bild dürfen nur auf bereits definierte Daten einschränken. Die Einschränkung auf die Vergangenheit eines Trägers samt Träger vergisst insbesondere gleichzeitig geborene Nachbarn. Ein vollständiger Schichtpräfix ist eine stärkere Eingabe. Einen Ausgang dürfen wir beim Entscheiden nur anhand vorher begründeter Anschlussdaten unterscheiden. Eine erst nach der Geburt ablesbare Eigenschaft ist als Auswahlhilfe unzulässig. Wachstum muss mit Umbenennungen verträglich sein. Es wird kein Funktor auf beliebigen Teilgraphen unterstellt.
+
+Auf dem Gruppoid der lokalen Situationen C ordnet der Ausgangsfunktor jeder Situation ihre endliche Anschlussmenge zu. Eine deterministische natürliche Wahl ist ein Schnitt vom konstanten Einpunktfunktor in diesen Funktor. Auf jedem Isomorphietyp muss der gewählte Anschluss unter allen Automorphismen fest sein. Umgekehrt lässt sich ein solcher Fixpunkt durch einen beliebigen Isomorphismus transportieren, weil sich zwei Transporte nur durch einen Automorphismus unterscheiden. Für Wahrscheinlichkeiten gilt derselbe Beweis mit invarianten Verteilungen. Ihre Werte sind auf jeder Bahn konstant. Für garantierten Erfolg muss der Träger der Verteilung in der Schnittmenge aller über die Beobachtung identifizierten Erfolgsmengen liegen. Die Fixpunktbedingung alleine reicht dafür nicht.
+
+## Entwicklung und Beobachtung
+
+Entlang einer festgelegten Historie bilden vollständige Schnitte eine Zeitordnung. Jedem Schnitt ordnen wir eine endliche Zustandsmenge zu, jedem Übergang einen zeilenstochastischen Kern. Gedächtnis muss im Zustand enthalten sein. Die Identität ist die Einheitsmatrix. Hintereinanderschaltung entspricht Matrixmultiplikation. Bei Zeilenvektoren gilt q' = qK + s. Quellen s werden getrennt bilanziert. Die Entwicklung von Proben ist auch bei deterministischer Teilung so darstellbar. Eine zufällige Einzelbahn ist eine weitere Deutung. Für Rand und Uhr braucht man die gemeinsame Herkunft, nicht nur die getrennten Verteilungen. Für eine Projektion P prüfen wir KP = PL mit einem gröberen Kern L nur dort, wo die Gruppenbildung eine solche Entwicklung zulässt.
+
+Beim Vergessen U aller Ladungsdaten testen wir, ob U nach der vollständigen Geburt F bis auf präfixfeste natürliche Isomorphie mit einer rein geometrischen Geburt G nach U übereinstimmt. Ein geometrisch verschiedener Ausgang bei demselben zulässigen geometrischen Eingang widerlegt die Faktorisierung. Der Schluss aus einem übereinstimmenden Paar in Gegenrichtung ist ungültig.
+
+Methodische Anregungen liefern [Fritz, Markov-Kategorien](https://arxiv.org/abs/1908.07021) und [Gogioso, Stasinou und Coecke, Entwicklung auf kausalen Schnitten](https://arxiv.org/abs/2003.13271). Wir verwenden eine endliche klassische Spezialisierung. Die Wahl der Eingaben, Tests und Gegenbeispiele liegt bei dieser Studie. Aus Komposition folgt keine physikalische Bewegungsgleichung.
+
+## Auswertung der Kontrollrechnung
+
+Die Spiegelung der Plätze 0 und 2 erhält K. Im unmarkierten Zweierorbit bricht die Auswahl von 0 diese Symmetrie. Der Test permutiert zusätzlich alle Beschriftungen samt Kern. Für die Projektion auf die Blöcke {0,2} und {1} stimmen die projizierten Zeilen von 0 und 2 überein. Ersetzt man allein die dritte Zeile durch Verbleib bei 2, unterscheiden sie sich. Die gröbere Entwicklung ist dann für beliebige Startzustände nicht wohldefiniert. Mit Start in 0 beträgt die gemeinsame Wahrscheinlichkeit für zweimal 0 genau 1/4, das Produkt der Randwahrscheinlichkeiten dagegen 1/8. Ein Quellbeitrag von 1/7 ergibt am Ende 8/7. Alle Kontrollen bestanden.

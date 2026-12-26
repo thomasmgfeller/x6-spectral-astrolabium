@@ -1,0 +1,3 @@
+# N30 · Uhrenvergleich ausserhalb der Materie
+
+Zwei statische Beobachter im Vakuum bei arealen Radien 10 und 20, äussere Messung des inneren Taktes. Der Quellkörper sei kleiner als 10. In Einheiten G=c=1 sind die Referenzmassen 0, 1/4, 1 und 4 vorgegeben. Vergleiche das statische Schwarzschild-Aussenfeld, eine Newton-Referenz mit absoluter Zeit und frequenztreuer Übermittlung sowie eine zusätzliche Näherung erster Ordnung im Potential. Prüfe Umkehrung, Zwischenstation bei 15, Vakuum und Skalenwechsel. Zähle strikt getrennte Messbänder bei symmetrischem absolutem Fehler 0,001 bzw. 0,01 je Modell im Frequenzverhältnis. Rationale Quadrate entscheiden, Dezimalzahlen dienen der Anzeige. Kein Vergleich mit einem bewegten Sender auf der Oberfläche. Kein beobachteter Versuch.

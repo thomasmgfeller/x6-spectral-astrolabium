@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N25–N30 · Can matter change the next event?
+
+**26 December 2026** · A new routing rule can keep a tracer on a boundary under additional assumptions. In the tested growth model, adding charge leaves every parent set unchanged. **P3 HOLD · Physical feedback remains open.**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n25_n30_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n25_n30_v1_0/X6_SCALE_N25_N30.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n25_n30_v1_0/X6_SCALE_N25_N30_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n25_n30_v1_0/)
+
 ## X6-SCALE N19–N24 · Does the same matter stay on the boundary?
 
 **25 December 2026.** One boundary rule gives a unique match in 132 of 164 cases. With equal splitting, only 1/81 of each tracer follows its assigned path without interruption for four steps. **P3 HOLD · An acceleration prediction from X6 remains open.**
