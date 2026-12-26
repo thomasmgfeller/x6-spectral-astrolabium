@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N31–N35 · Welche Fortsetzung lässt der Rand zu?
+
+**26. Dezember 2026** · Im reduzierten Staubmodell erfüllen zwei verschiedene Ordnungen dieselben Randlasten. Bei festen früheren Feldern scheitert die nächste freie Schicht. **P3 HOLD · Physikalischer Skalentest ausgesetzt.**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n31_n35_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n31_n35_v1_0/X6_SCALE_N31_N35.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n31_n35_v1_0/X6_SCALE_N31_N35_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n31_n35_v1_0/)
+
 ## X6-SCALE N25–N30 · Verändert Materie das nächste Ereignis?
 
 **26. Dezember 2026** · Mit Zusatzwissen kann eine neue Regel die Probe am Rand halten. Im geprüften Wachstumsmodell bleibt bei zusätzlicher Ladung jede Elternmenge gleich. **P3 HOLD · Physikalische Rückwirkung offen.**

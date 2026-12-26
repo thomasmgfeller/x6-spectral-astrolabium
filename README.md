@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N31–N35 · Which outcomes fit the same boundary data?
+
+**26 December 2026** · Two different orders satisfy the same boundary reactions in a reduced dust model. With earlier fields held fixed, a further free layer fails. **P3 HOLD · Physical scaling untested.**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n31_n35_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n31_n35_v1_0/X6_SCALE_N31_N35.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n31_n35_v1_0/X6_SCALE_N31_N35_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n31_n35_v1_0/)
+
 ## X6-SCALE N25–N30 · Can matter change the next event?
 
 **26 December 2026** · A new routing rule can keep a tracer on a boundary under additional assumptions. In the tested growth model, adding charge leaves every parent set unchanged. **P3 HOLD · Physical feedback remains open.**
