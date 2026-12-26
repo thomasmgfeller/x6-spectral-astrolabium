@@ -1,0 +1,3 @@
+# N57 · Gemeinsame vierte Zeiten
+
+Pro Klasse werden alle Gruppen beibehalten. Wie in N56 bleiben die ersten drei Folgezeiten eines Strangs durch die mittlere Startlücke bestimmt. Die vierten Zeiten dürfen gemeinsam auf dem frühen Zweig reagieren. Die Gewichte folgen weiter aus der Variation. Prüfe die Ränge der Kind-Gruppen-Matrizen mit exakter Elimination. Am synchronen Punkt vergleiche die Ableitung der neun Gleichungen nach den vierten Zeiten mit diesem Rang. Untersuche auch Rangverluste. Prüfe lokale Existenz oder Ausschluss und die Dimension eines etwaigen Lösungsraums. Eine Lösung für diese grössere Variablenmenge ergibt noch keine lokale Wachstumsregel.

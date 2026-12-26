@@ -205,8 +205,13 @@ def home(path, data, content, lang):
                  (qgc_base + 'X6_QGC_01_MTP_P0.zip', qgc['zip'])]
     inventory = dust.get('inventory')
     relay_cards, relay_notes = [], []
-    for step in ('N55', 'N50', 'N45', 'N40', 'N35', 'N30', 'N24', 'N18', 'N12', None, *range(40, 23, -1)):
-        if step == 'N55':
+    for step in ('N60', 'N55', 'N50', 'N45', 'N40', 'N35', 'N30', 'N24', 'N18', 'N12', None, *range(40, 23, -1)):
+        if step == 'N60':
+            item = dust['scaleN60']
+            folder = dust_path + 'x6_scale_n56_n60_v1_0/'
+            heading = 'dust-scale-n60-title'
+            report = 'index.html#vergleich'
+        elif step == 'N55':
             item = dust['scaleN55']
             folder = dust_path + 'x6_scale_n51_n55_v1_0/'
             heading = 'dust-scale-n55-title'
@@ -261,7 +266,7 @@ def home(path, data, content, lang):
             folder = dust_path + f'x6_scale_i1_{step}_v1_0/'
             heading = f'dust-i1-{step}-title'
             report = f'X6_SCALE_I1_{step}.html#rechner'
-        stamp = '<time datetime="' + (DEC26_DATE if step in ("N30", "N35", "N40", "N45", "N50", "N55") else I1_RELAY_SERIES_DATE) + '">' + E(item['date']) + '</time>'
+        stamp = '<time datetime="' + (DEC26_DATE if step in ("N30", "N35", "N40", "N45", "N50", "N55", "N60") else I1_RELAY_SERIES_DATE) + '">' + E(item['date']) + '</time>'
         targets = [(folder + 'index.html', item['study']),
                    (folder + report, item['report'])]
         if not relay_cards:

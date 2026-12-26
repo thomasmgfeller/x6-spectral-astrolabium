@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N56–N60 · Wie lange trägt der Ausgleich?
+
+**26. Dezember 2026** · Eine gemeinsame Rechnung gleicht neun Uhren in 18 Störfällen aus. Bei vier offenen Uhren je Strang enden alle geprüften Wege vor Schicht acht. **P3 HOLD · Kollektive Zusatzregel.**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n56_n60_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n56_n60_v1_0/X6_SCALE_N56_N60.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n56_n60_v1_0/X6_SCALE_N56_N60_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n56_n60_v1_0/)
+
 ## X6-SCALE N51–N55 · Wann wird eine Uhr frei?
 
 **26. Dezember 2026** · Mit einer Zusatzregel gleichen sich vier Beiträge an jeder der neun Uhren aus. Die fünfte Zeit liegt auf dem gewählten Zweig im vorhergesagten Fenster. **P3 HOLD · Ein lokaler Testfall.**
