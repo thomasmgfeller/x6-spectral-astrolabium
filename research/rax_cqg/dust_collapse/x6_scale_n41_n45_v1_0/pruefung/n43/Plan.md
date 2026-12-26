@@ -1,0 +1,3 @@
+# N43 · Kontrolle des Randes
+
+Prüfe im Kettenmodell die Ableitung nach dem freien Gewicht bei jeder differenzierbaren, davon unabhängigen Zusatzfunktion. Vergleiche geänderte Anfangssteigungen und eine postulierte elastische Anschlusswirkung −K(d−4)²/2 für den ältesten Abstand d, K=0,1,2. Prüfe an t=(0,1,2,3) sowie jeder einzelnen Störung ±10⁻⁴ bei p=(32,−16,2,1)/8 und p/2 exakt die Zeit, Gewichtsgrenzen, ausgehende Summe und korrigierte Momentbilanz. Prüfe eine unzulässige Anfangslast und die erzwungene Gleichschaltung der Uhr als Gegenkontrollen. Erfolg als Stabilisierung verlangt eine Änderung der instabilen Abstandsbewegung ohne Fixierung durch spätere Werte. Die Kette ist vorgegeben. Ein elastisches Vorbild liefert keine Energiekalibrierung.
