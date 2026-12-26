@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N46–N50 · Nine geometries at the same boundary
+
+**26 December 2026** · Nine geometries give the same boundary reactions. A comparison of all triples distinguishes them, but adding a later probe changes the earlier clock equations. **P3 HOLD · No autonomous growth law.**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n46_n50_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n46_n50_v1_0/X6_SCALE_N46_N50.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n46_n50_v1_0/X6_SCALE_N46_N50_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n46_n50_v1_0/)
+
 ## X6-SCALE N41–N45 · When do the clocks stay in order?
 
 **26 December 2026** · With an added action term and a prescribed solution branch, all 75 chain runs reach 128 steps. Two different connected final orders have the same action and the same reactions at earlier sites. **P3 HOLD · Choice of geometry unresolved.**

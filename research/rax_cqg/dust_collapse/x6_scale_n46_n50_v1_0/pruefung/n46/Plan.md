@@ -1,0 +1,7 @@
+# N46 · Prüfplan
+
+Vor der Auswertung festgelegt. Basis ist N45, geometrie, mit sechs gleich vorbereiteten Viererketten bei (17,32,48,56), mit oder ohne gemeinsame Wurzel bei 0. Jede einfache ungerichtete Kante bezeichnet ein Kind bei 64 mit genau den zwei zugehörigen Kettenspitzen als Eltern. Keine weiteren Kinder. Die alten Felder bleiben fest. Verglichen werden die Anteile der Wirkung und die armweise Reaktionsänderung bei b=1/8, k=2048 und h²=19/3528.
+
+1. Berechne die Spaltenbeiträge exakt. Prüfe an allen einfachen Graphen auf sechs benannten Armen, ob in dieser Familie die gemessene Gleichheit der Zuwächse bei fester Identität der Arme genau der Gleichheit der Gradvektoren entspricht. Prüfe als Negativkontrolle gleiche Kantenzahl bei verschiedenen Gradfolgen.
+2. Quotientiere durch alle 720 Umbenennungen. Prüfe Vollständigkeit, Disjunktheit, Bahn und Stabilisator. Berechne die Häufigkeit verschiedener Gradfolgen unter den Isomorphieklassen. Rekonstruiere die Klassen des kubischen Falls, ihre Darstellungshäufigkeiten und Dreieckszahlen. Rechne die vollen Wirkungsanteile und Randzuwächse dort auch aus allen Intervallen der Ordnungen mit und ohne Wurzel nach.
+3. Gib auch das Gegenbeispiel bei Grad zwei an. Bei einer Abweichung begrenze die Aussage auf tatsächlich bestandene Prüfungen. Keine Verallgemeinerung auf beliebige Ursachenmengen, Uhren, autonome Entstehung oder physikalische Kalibrierung.
