@@ -1,0 +1,3 @@
+# Interne Gegenrechnung N60
+
+Nach der Festlegung N60 prüfen wir A und B für alle neun Klassen. Wir verwenden die Graphkonstruktion aus N56 und berechnen die Spaltenbeiträge aus den offenen Intervallen. Die gemeinsame Korrektur erfolgt mit rational bestimmter Inverser. Nach der vierten Schicht werden die neun Summen und nach der frühen fünften Schicht zusätzlich die Reaktionen an allen ersten Folgeorten direkt geprüft. Wir kontrollieren die Eingangslasten, die offenen Uhren, Zeitordnung, Gewichtsgleichungen, Verschiebungs- und Momentbilanz an beiden Schnitten, ausserdem den gezielten Fehler am ersten Strang. Wiederholung bei höherer Genauigkeit. Die Gegenrechnung erfasst keinen vollständigen Baum und ist eine interne Prüfung mit gemeinsamer Graphbasis.

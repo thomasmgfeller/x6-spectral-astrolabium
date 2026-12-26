@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N56–N60 · How long does cancellation last?
+
+**26 December 2026** · A shared calculation balances the nine clocks in 18 perturbed cases. With four open clocks per chain, all tested paths end before layer eight. **P3 HOLD · Added collective rule.**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n56_n60_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n56_n60_v1_0/X6_SCALE_N56_N60.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n56_n60_v1_0/X6_SCALE_N56_N60_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n56_n60_v1_0/)
+
 ## X6-SCALE N51–N55 · When does a clock become free?
 
 **26 December 2026** · With an added rule, four contributions cancel at each of the nine clocks. The fifth time falls inside the predicted interval on the chosen branch. **P3 HOLD · One local test case.**
