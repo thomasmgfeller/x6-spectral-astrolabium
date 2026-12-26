@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N41–N45 · When do the clocks stay in order?
+
+**26 December 2026** · With an added action term and a prescribed solution branch, all 75 chain runs reach 128 steps. Two different connected final orders have the same action and the same reactions at earlier sites. **P3 HOLD · Choice of geometry unresolved.**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n41_n45_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n41_n45_v1_0/X6_SCALE_N41_N45.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n41_n45_v1_0/X6_SCALE_N41_N45_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n41_n45_v1_0/)
+
 ## X6-SCALE N36–N40 · How long can an open boundary sustain growth?
 
 **26 December 2026** · A fixed chain can grow indefinitely with uniform clock spacing and four open sites. In 24 perturbation tests, time ordering failed after one to eight successful steps. **P3 HOLD · Choice of geometry unresolved.**

@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N41–N45 · Wann bleiben die Uhren geordnet?
+
+**26. Dezember 2026** · Mit einer Zusatzwirkung und fest gewähltem Lösungszweig erreichen alle 75 Kettenläufe 128 Schritte. Zwei verschiedene verbundene Endordnungen haben dieselbe Wirkung und dieselben alten Reaktionen. **P3 HOLD · Die Geometriewahl bleibt offen.**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n41_n45_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n41_n45_v1_0/X6_SCALE_N41_N45.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n41_n45_v1_0/X6_SCALE_N41_N45_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n41_n45_v1_0/)
+
 ## X6-SCALE N36–N40 · Wie lange trägt ein offener Rand?
 
 **26. Dezember 2026** · Bei gleichen Uhrabständen wächst eine feste Kette mit vier offenen Orten unbegrenzt weiter. In 24 Störversuchen scheitert die Zeitordnung nach einem bis acht erfolgreichen Schritten. **P3 HOLD · Geometriewahl offen.**
