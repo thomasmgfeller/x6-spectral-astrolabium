@@ -62,31 +62,38 @@ async function main() {
       const scaleN12 = base + 'research/rax_cqg/dust_collapse/x6_scale_n7_n12_v1_0/';
       const scaleN18 = base + 'research/rax_cqg/dust_collapse/x6_scale_n13_n18_v1_0/';
       const scaleN24 = base + 'research/rax_cqg/dust_collapse/x6_scale_n19_n24_v1_0/';
+      const scaleN35 = base + 'research/rax_cqg/dust_collapse/x6_scale_n31_n35_v1_0/';
+      const leadStudy = page.locator('article.dust-case').first();
+      assert.equal(await leadStudy.getAttribute('aria-labelledby'), 'dust-scale-n35-title');
+      assert.equal(await leadStudy.locator('time').innerText(), releaseLabel);
+      assert.match(await leadStudy.innerText(), /P3 HOLD/);
+      assert.deepEqual(await leadStudy.locator('a').evaluateAll(links => links.map(a => a.href)),
+                       [scaleN35 + 'index.html', scaleN35 + 'index.html#rechner']);
       const scaleN30 = base + 'research/rax_cqg/dust_collapse/x6_scale_n25_n30_v1_0/';
-      const cover = page.locator('article.dust-case').first();
+      const cover = page.locator('article.dust-case').nth(1);
       assert.equal(await cover.getAttribute('aria-labelledby'), 'dust-scale-n30-title');
       assert.equal(await cover.locator('time').innerText(), releaseLabel);
       assert.match(await cover.innerText(), /P3 HOLD/);
       assert.deepEqual(await cover.locator('a').evaluateAll(links => links.map(a => a.href)),
                        [scaleN30 + 'index.html', scaleN30 + 'index.html#rechner']);
-      const topStudy = page.locator('article.dust-case').nth(1);
+      const topStudy = page.locator('article.dust-case').nth(2);
       assert.equal(await topStudy.getAttribute('aria-labelledby'), 'dust-scale-n24-title');
       assert.equal(await topStudy.locator('time').innerText(), latestLabel);
       assert.match(await topStudy.innerText(), /P3 HOLD/);
       assert.deepEqual(await topStudy.locator('a').evaluateAll(links => links.map(a => a.href)),
                        [scaleN24 + 'index.html', scaleN24 + 'index.html#rechner']);
-      const currentStudy = page.locator('article.dust-case').nth(2);
+      const currentStudy = page.locator('article.dust-case').nth(3);
       assert.equal(await currentStudy.getAttribute('aria-labelledby'), 'dust-scale-n18-title');
       assert.equal(await currentStudy.locator('time').innerText(), latestLabel);
       assert.match(await currentStudy.innerText(), /P3 HOLD/);
       assert.deepEqual(await currentStudy.locator('a').evaluateAll(links => links.map(a => a.href)),
                        [scaleN18 + 'index.html', scaleN18 + 'index.html#rechner']);
-      const newest = page.locator('article.dust-case').nth(3);
+      const newest = page.locator('article.dust-case').nth(4);
       assert.equal(await newest.getAttribute('aria-labelledby'), 'dust-scale-n12-title');
       assert.match(await newest.innerText(), /P3 HOLD/);
       assert.deepEqual(await newest.locator('a').evaluateAll(links => links.map(a => a.href)),
                        [scaleN12 + 'index.html', scaleN12 + 'index.html#rechner']);
-      const firstStudy = page.locator('article.dust-case').nth(4);
+      const firstStudy = page.locator('article.dust-case').nth(5);
       assert.equal(await firstStudy.getAttribute('aria-labelledby'), 'dust-scale-n-title');
       assert.match(await firstStudy.innerText(), /P3 HOLD/);
       assert.deepEqual(await firstStudy.locator('a').evaluateAll(links => links.map(a => a.href)),
@@ -169,7 +176,7 @@ async function main() {
         [32, i1Decision, 'dust-i1-decision-title', decisionBase, decisionView],
         [33, i1Transfer, 'dust-i1-transfer-title', transferBase, transferView]
       ]) {
-        assert.equal(await page.locator('article.dust-case').nth(position + 5).getAttribute('aria-labelledby'), heading);
+        assert.equal(await page.locator('article.dust-case').nth(position + 6).getAttribute('aria-labelledby'), heading);
         assert.equal(await card.locator('time').getAttribute('datetime'), position <= 18 ? latest : position <= 21 ? dec24 : position <= 26 ? dec23 : previous);
         assert.equal(await card.locator('time').innerText(),
                      position <= 18 ? latestLabel : position <= 21 ? dec24Label : position <= 26 ? dec23Label : previousLabel);
@@ -263,11 +270,11 @@ async function main() {
         ['pruefung/Messbogen.json', '46b29f1b5145b82bf6b23f6e22d4a66b8c36ee750df57e0e31ffec4282fbc2f0'],
         ['pruefung/Moden.txt', 'e77ecb5a24d42c3d99ed8577a0ca3da2f764da76b9ce0369eb25abbcf498ee8c']
       ];
-      assert.match(await update.locator('a').innerText(), /X6-SCALE N25–N30\b/);
+      assert.match(await update.locator('a').innerText(), /X6-SCALE N31–N35\b/);
       assert.match(await i1Relay3.locator('#dust-i1-relay3-title').innerText(), /\bI1\.21\b/);
       assert.match(await i1Sum3.locator('#dust-i1-sum3-title').innerText(), /\bI1\.20\b/);
       assert.match(await i1Clock3.locator('#dust-i1-clock3-title').innerText(), /\bI1\.19\b/);
-      assert.equal(await update.locator('a').evaluate(a => a.href), scaleN30 + 'index.html');
+      assert.equal(await update.locator('a').evaluate(a => a.href), scaleN35 + 'index.html');
       assert.match(await integrationCard.innerText(), /X6-QGC-04/);
       assert.equal(await integrationCard.locator('a').first().evaluate(a => a.href), integrationBase + 'index.html');
       assert.match(await integrationCard.innerText(), /Hardware NOT_RUN · P3 HOLD/);
@@ -298,6 +305,17 @@ async function main() {
       assert.equal(await page.locator('.atlas-package a').evaluate(a => a.href),
                    'https://thomasmgfeller.github.io/x6-spectral-astrolabium/' + qgcBase.slice(base.length) + atlasZip);
       await update.locator('a').click();
+      await checkStudy(scaleN35, [
+        ['SHA256SUMS', '5726a7f5784a0ef578e311298ab9557106de1e2950a8e877121430b2860fc419'],
+        ['X6_SCALE_N31_N35.pdf', '371321d3948623667a23fd6f31f71ef0092e9a73ac79c0a4849d6251cf55fef5'],
+        ['X6_SCALE_N31_N35_Pruefpaket.zip', 'da61f7871570ae6908759d7fdc0ca25e729fad6f00b6692401acfa0415da5fe6']
+      ], release);
+      assert.equal(await page.locator('#wert2').innerText(), '15,63 %');
+      await page.locator('#quelle').fill('75');
+      assert.equal(await page.locator('#wert').innerText(), '75,00 %');
+      assert.equal(await page.locator('#wert2').innerText(), '84,38 %');
+      checks.push((lang || 'en') + ' N31–N35 source probabilities and downloads');
+      await page.goto(scaleN30 + 'index.html');
       await checkStudy(scaleN30, [
         ['SHA256SUMS', 'a47acd81d90c7de29aa837676df5b8bcbe7b226505dad7d3eccc96ad83f80939'],
         ['X6_SCALE_N25_N30.pdf', 'd571c141db1e342eb537cc33d8f15e2d5acad903470a7eb6a9c306bcdfca11cc'],
@@ -1437,7 +1455,7 @@ async function main() {
       const i1Growth = page.locator('article.dust-case[aria-labelledby="dust-i1-growth-title"]');
       const growthBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_wachstumsregel_v1_0/';
       const growthView = growthBase + 'X6_SCALE_I1_Wachstumsregel.html';
-      assert.equal(await page.locator('article.dust-case').nth(39).getAttribute('aria-labelledby'), 'dust-i1-growth-title');
+      assert.equal(await page.locator('article.dust-case').nth(40).getAttribute('aria-labelledby'), 'dust-i1-growth-title');
       assert.equal(await i1Growth.locator('time').getAttribute('datetime'), previous);
       assert.equal(await i1Growth.locator('time').innerText(), previousLabel);
       assert.match(await i1Growth.innerText(), /16.*19/s);
@@ -1491,7 +1509,7 @@ async function main() {
       const i1End = page.locator('article.dust-case[aria-labelledby="dust-i1-end-title"]');
       const endBase = base + 'research/rax_cqg/dust_collapse/x6_scale_i1_endverknuepfung_v1_0/';
       const endView = endBase + 'X6_SCALE_I1_Endverknuepfung.html';
-      assert.equal(await page.locator('article.dust-case').nth(40).getAttribute('aria-labelledby'), 'dust-i1-end-title');
+      assert.equal(await page.locator('article.dust-case').nth(41).getAttribute('aria-labelledby'), 'dust-i1-end-title');
       assert.equal(await i1End.locator('time').getAttribute('datetime'), previous);
       assert.equal(await i1End.locator('time').innerText(), previousLabel);
       assert.match(await i1End.innerText(), /N26/);

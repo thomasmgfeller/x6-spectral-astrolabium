@@ -1,0 +1,10 @@
+# Interne Gegenprobe · Was verrät eine einzelne Schicht?
+
+Ausgang ist ein Viererkreis auf der letzten Schicht. Er entsteht aus vier kreisförmig angeordneten Paaren einer unteren Antikette. Die obere Schicht wird frei präpariert. Die Ladungen sind dimensionslos und nichtnegativ. Nach der Präparation kommen keine Quellen hinzu. Die Testklasse ergänzt pro benachbartem Paar höchstens ein zweites Kind. Bei a+b>0 prüfen wir die unabhängigen Bernoulli-Entscheidungen mit p=4ab/(a+b)² oder p=(a−b)²/(a+b)². Im Vakuum gilt p=0. Jeder Elternort gibt gleich viel an jedes seiner tatsächlichen Kinder. Prüfungen erfolgen mit ganzen Zahlen und exakten Brüchen.
+
+1. Bestimme die gemeinsame Verteilung aller vier Vielfachheiten durch ganzzahlige Gewichte. Normierung, Einzelwahrscheinlichkeiten, Erhaltung pro Ausgang, Spiegelungen und Drehungen müssen stimmen. Vergleiche auch nach Zusammenfassung der Ausgänge unter allen acht Kreissymmetrien. Verwende die auf Summe eins normierten Profile (1,1,2,2) und (1,2,1,2) sowie die Kontrolle ohne Zusatzkinder.
+2. Vergleiche (1,2,3,4) und die komponentenweisen Kehrwerte, jeweils normiert. Prüfe auf gleiche Verteilungen im ersten Schritt. Prüfe anschliessend auf dem gemeinsamen Zweig mit nur Einzelkindern die nächste Verteilung. Der Zweig muss in beiden Fällen positive Wahrscheinlichkeit besitzen. Berichte, ob schon die erwartete Kinderzahl trennt. Ein bedingter Vergleich betrifft das gemeinsame Protokoll beider Schritte.
+3. Verändere bei festen ersten zwei Orten das übrige Profil von (1,0,1,0) auf (1,0,0,1), jeweils normiert. Vergleiche die Ladung pro Kind des ersten Paars. Eine Änderung bei unveränderter eigener markierter Vergangenheit widerlegt die Bestimmbarkeit aus dieser Vergangenheit bei Gleichteilung.
+4. Vergleiche die beiden positiven Eingaben aus Punkt 1 mit ihrem 10⁻¹²-Fachen und mit null. Eine reine Änderung der Normierung darf keine positive Eingabe trennen. Prüfe die Stetigkeit am Vakuum auch analytisch.
+
+Dies ist eine gesonderte interne Prüfung des Zusatzmodells. Sie setzt weder eine stationäre Lösung noch physikalische Masseneinheiten voraus.

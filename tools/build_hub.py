@@ -22,7 +22,7 @@ QGC_01_DATE = '2026-12-23'
 QGC_02_DATE = '2026-12-23'
 QGC_03_DATE = '2026-12-23'
 QGC_04_DATE = '2026-12-23'
-N30_DATE = '2026-12-26'
+DEC26_DATE = '2026-12-26'
 I1_RELAY_SERIES_DATE = '2026-12-25'
 I1_HANDOVER_DATE = '2026-12-25'
 I1_CARRIER_DATE = '2026-12-25'
@@ -102,7 +102,7 @@ def page(path, title, description, body, lang='en', translations=None, script=Fa
                   'description': description, 'url': canonical(path), 'inLanguage': lang,
                   'isPartOf': {'@type': 'WebSite', 'name': 'X6 Spectral Astrolabium', 'url': BASE}}
     if path in {'index.html', 'de/index.html'}:
-        structured['dateModified'] = N30_DATE
+        structured['dateModified'] = DEC26_DATE
     if software:
         structured['about'] = {'@type': 'SoftwareSourceCode', 'name': 'X6 Spectral Astrolabium',
                                'codeRepository': REPO, 'description': description,
@@ -205,8 +205,13 @@ def home(path, data, content, lang):
                  (qgc_base + 'X6_QGC_01_MTP_P0.zip', qgc['zip'])]
     inventory = dust.get('inventory')
     relay_cards, relay_notes = [], []
-    for step in ('N30', 'N24', 'N18', 'N12', None, *range(40, 23, -1)):
-        if step == 'N30':
+    for step in ('N35', 'N30', 'N24', 'N18', 'N12', None, *range(40, 23, -1)):
+        if step == 'N35':
+            item = dust['scaleN35']
+            folder = dust_path + 'x6_scale_n31_n35_v1_0/'
+            heading = 'dust-scale-n35-title'
+            report = 'index.html#rechner'
+        elif step == 'N30':
             item = dust['scaleN30']
             folder = dust_path + 'x6_scale_n25_n30_v1_0/'
             heading = 'dust-scale-n30-title'
@@ -236,7 +241,7 @@ def home(path, data, content, lang):
             folder = dust_path + f'x6_scale_i1_{step}_v1_0/'
             heading = f'dust-i1-{step}-title'
             report = f'X6_SCALE_I1_{step}.html#rechner'
-        stamp = '<time datetime="' + (N30_DATE if step == "N30" else I1_RELAY_SERIES_DATE) + '">' + E(item['date']) + '</time>'
+        stamp = '<time datetime="' + (DEC26_DATE if step in ("N30", "N35") else I1_RELAY_SERIES_DATE) + '">' + E(item['date']) + '</time>'
         targets = [(folder + 'index.html', item['study']),
                    (folder + report, item['report'])]
         if not relay_cards:
