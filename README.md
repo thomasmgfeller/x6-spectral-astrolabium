@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N51–N55 · When does a clock become free?
+
+**26 December 2026** · With an added rule, four contributions cancel at each of the nine clocks. The fifth time falls inside the predicted interval on the chosen branch. **P3 HOLD · One local test case.**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n51_n55_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n51_n55_v1_0/X6_SCALE_N51_N55.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n51_n55_v1_0/X6_SCALE_N51_N55_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n51_n55_v1_0/)
+
 ## X6-SCALE N46–N50 · Nine geometries at the same boundary
 
 **26 December 2026** · Nine geometries give the same boundary reactions. A comparison of all triples distinguishes them, but adding a later probe changes the earlier clock equations. **P3 HOLD · No autonomous growth law.**
