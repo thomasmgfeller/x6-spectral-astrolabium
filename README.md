@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N61–N65 · Which chain can keep growing?
+
+**27 December 2026** · Four open clocks sustain a uniform grid. A conserved sum of reactions prevents the tested five-child starts from approaching it. **P3 HOLD · Internal model test.**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n61_n65_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n61_n65_v1_0/X6_SCALE_N61_N65.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n61_n65_v1_0/X6_SCALE_N61_N65_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n61_n65_v1_0/)
+
 ## X6-SCALE N56–N60 · How long does cancellation last?
 
 **26 December 2026** · A shared calculation balances the nine clocks in 18 perturbed cases. With four open clocks per chain, all tested paths end before layer eight. **P3 HOLD · Added collective rule.**
