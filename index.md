@@ -139,6 +139,7 @@ Two orders on 41 sites have the same action and first derivatives. Perturbing tw
 
 - [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n139_n148_v1_0/index.html)
 - [Compare parent ranks (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n139_n148_v1_0/index.html#rechner)
+- [Addendum · 1,000 steps (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n148_nachtrag_v1_0/index.html)
 
 ### X6-SCALE N129–N138 · Can energy arrive in time?
 

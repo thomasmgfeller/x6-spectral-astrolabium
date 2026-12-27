@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Was bleibt nach dem letzten Impuls? · X6-SCALE</title>
+<meta name="description" content="Vier Zählversuche über 1000 Takte, die Bilanz der Paararbeit und der Vierzeilenbeweis für die 41-Orte-Gabel.">
+<style>
+:root{--fg:#102e38;--paper:#f5f4ee;--green:#006f63;--light:#d9e7e4;--rust:#993f23;--line:#c3cfca}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--paper);color:var(--fg);font:17px/1.55 system-ui,sans-serif}
+main,nav,footer{max-width:1000px;margin:auto;padding:22px clamp(16px,4vw,46px)}
+nav,footer,.controls,.read{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+nav,footer{font-size:.86rem}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+h1,h2{font:normal clamp(2.45rem,6vw,4.4rem)/1.05 Georgia,serif;letter-spacing:-.036em;max-width:19ch;margin:12px 0 18px}
+h2{font-size:clamp(1.85rem,4vw,2.6rem);max-width:30ch}
+p{max-width:76ch;margin:12px 0}
+.over{font:700 .78rem/1.4 system-ui;letter-spacing:.105em;text-transform:uppercase;color:var(--rust)}
+.lead{font-size:1.18rem;max-width:65ch}
+section{padding:30px 0;border-top:1px solid var(--line);margin-top:30px}
+.panel{background:white;border:1px solid var(--line);padding:clamp(12px,3vw,26px);margin:24px 0 15px;border-radius:9px}
+select,input{font:inherit;accent-color:var(--green)}select{border:1px solid #87a59d;color:var(--fg);background:#f7faf9;padding:9px 14px;border-radius:5px;margin-left:5px}
+label{font-size:.94rem;font-weight:600}select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+svg{display:block;width:100%;margin:14px 0 0}
+.read{font-variant-numeric:tabular-nums;background:#e9f3ef;padding:14px;border-radius:5px}
+.read strong{font:600 1.4rem system-ui;display:block}.read span{font-size:.84rem}
+#zeit{width:100%;min-height:36px;margin:0;cursor:pointer}
+.chip{font-weight:700;color:var(--green)}.detail{font-size:.92rem;color:#36545b}
+table{font-variant-numeric:tabular-nums;text-align:right;border-collapse:collapse;width:100%;margin:20px 0;font-size:clamp(.82rem,1.85vw,1rem)}
+td,th{padding:10px 5px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}th{font-weight:600}
+.math{padding:15px 18px;border-left:3px solid var(--green);background:#e9eeea;font:1.13rem/1.8 Georgia,serif;overflow-wrap:anywhere}
+.math div+div{border-top:1px solid var(--line);padding-top:5px;margin-top:5px}
+.foot{font-size:.85rem;line-height:1.8}
+footer{border-top:1px solid var(--line);padding-bottom:36px}
+@media(max-width:540px){td,th{padding:9px 2px}table{font-size:.78rem}.read{display:grid;grid-template-columns:1fr 1fr;gap:10px}.read strong{font-size:1.14rem}.controls{display:grid;gap:8px}.math{font-size:1rem;padding:10px}nav{padding-bottom:0}select{padding:8px 10px}}
+@media print{nav,footer,.controls,input{display:none}section,.panel,table,.math{break-inside:avoid}body{font-size:11pt}main{padding:0}h1{font-size:30pt}h2{font-size:20pt}}
+</style></head>
+<body>
+<nav><a href="../../../../de/index.html">← X6 Spectral Astrolabium</a><span>27. Dezember 2026 · P3 HOLD</span></nav>
+<main>
+<div class="over">X6-SCALE &nbsp; / &nbsp; Nachtrag zu N142–N148</div>
+<h1>Was bleibt nach dem letzten Impuls?</h1>
+<p class="lead">Die letzte Marke entsteht in Takt 17. Drei Takte später trifft die letzte Rückgabe ein. In allen vier Versuchen bleiben die Zähler danach in Ruhe.</p>
+<p><a href="#bilanz">Energiebilanz und Λ</a> &nbsp; · &nbsp; <a href="#beweis">Vierzeilenbeweis</a> &nbsp; · &nbsp; <a href="X6_N148_Nachtrag.zip" download>Prüfpaket laden</a></p>
+<div class="panel">
+<div class="controls"><label>Schwelle je Arm <select id="q"><option value="256">E₀ / 256</option><option value="128">E₀ / 128</option></select></label>
+<label>Rückgabe <select id="r"><option value="0">0 %</option><option value="1" selected>50 %</option></select></label></div>
+<p class="detail">Marken beider Arme, kumuliert · Ausschnitt aus 1 000 Takten</p>
+<svg id="plot" viewBox="0 0 620 218" role="img" aria-label="Treppenkurve der kumulierten Marken von Takt 0 bis 20"></svg>
+<label for="zeit">Bilanz nach Takt <output id="nummer" class="chip">20</output></label>
+<input type="range" id="zeit" min="0" max="20" value="20">
+<div class="read" aria-live="polite"><span>Marken<strong id="anzahl">12</strong></span><span>Rest / E₀<strong id="rest">0,005197</strong></span><span>Unterwegs / E₀<strong id="weg">0,000000</strong></span><span>Gebunden / E₀<strong id="fest">0,023438</strong></span></div>
+<p class="detail" id="schluss">Takte 21 bis 999 · 12 Marken, keine weitere Bewegung.</p>
+<noscript>Die vollständigen Endwerte stehen in der Tabelle. Die Auswahl benötigt JavaScript.</noscript>
+</div>
+<p>Zwei Empfänger sammeln die Arbeit eines einzigen Impulses. Überschreitet oder erreicht das Guthaben die Schwelle, erzeugt der Empfänger so viele ganze Marken wie möglich. Ein Teil der Energie kann nach drei Takten zurückkehren. Ab Takt 15 gibt es keine neue Arbeit.</p>
+<table><thead><tr><th>Schwelle</th><th>Rück&shy;gabe</th><th>Marken</th><th>Letzte<br>Marke</th><th>Letzter<br>Rück&shy;lauf</th></tr></thead>
+<tbody><tr><td>E₀/256</td><td>0 %</td><td>6</td><td>11</td><td>–</td></tr><tr><td>E₀/256</td><td>50 %</td><td>12</td><td>17</td><td>20</td></tr>
+<tr><td>E₀/128</td><td>0 %</td><td>2</td><td>10</td><td>–</td></tr><tr><td>E₀/128</td><td>50 %</td><td>4</td><td>13</td><td>16</td></tr></tbody></table>
+<p><strong>Warum die Ruhe anhält.</strong> Bei einer Rückgabe r unter eins bindet jede Marke dauerhaft (1 − r)q. Die gesamte zugeführte Arbeit A eines Arms reicht daher für höchstens ⌊A/((1 − r)q)⌋ Marken. Sobald nach dem letzten Eingang die Leitung leer ist, liegt der Rest unter der Schwelle. Ein aktiver Grenzzyklus ist ausgeschlossen.</p>
+<p>Die halbe Rückgabe verdoppelt hier die Anzahl bei unveränderter gebundener Energie. Die Rechnung beschreibt den isolierten Zähler. Sie entscheidet weder über den Kollaps eines Universums noch über die Stabilität einer fortlaufend gespeisten Anlage.</p>
+<section id="bilanz"><div class="over">N142 / N143 &nbsp; · &nbsp; Paararbeit</div>
+<h2>Wo die Energie geblieben ist</h2>
+<p>Beim exakten Impuls +1/16384 geben die Stationen während der Takte 7 bis 14 zusammen <strong>0,02863415626 E₀</strong> ab. Das sind 5,727 % des Anfangsvorrats. Die auslaufenden Massenpaare tragen diesen Betrag. Die Restdifferenz in der mechanischen Bilanz ist null.</p>
+<div class="math">E<sub>Netz</sub> + E<sub>Tanks</sub> + W<sub>Paare</sub> = E₀ / 2</div>
+<p>Für eine identische Rückstellung fehlt diese über 32 Takte summierte Arbeit. Der Stopp in den Takten 12 und 15 gehört zum anderen Versuch mit +1/5000.</p>
+<h2>Folgt daraus dunkle Energie?</h2>
+<p>Das Modell verfügt über keinen Transfer ins Vakuum. Eine zusätzliche Kopplung müsste einen Anteil η der Arbeit W<sub>j</sub> den Paaren entziehen und einer Vakuumkomponente mit Druck p = −u zuführen. Bei festem physischem Volumen V gälte dann pro Takt</p>
+<div class="math">ΔΛ<sub>eff,j</sub> = (8πG / c⁴) η<sub>j</sub> W<sub>j</sub> / V.</div>
+<p>Eine feste positive Übertragung je Takt ergäbe bei immer kürzeren Takten eine divergente Rate. Mit höchstens zwei frischen Paaren aus Ruhe, fester Masse m und begrenzter physischer Kraft F pro Masse gilt dagegen W<sub>j</sub> ≤ 2F²Δt²/m. Die Rate geht bei festem V gegen null. Das sind zwei verschiedene Zusatzannahmen. Keine leitet eine endliche positive Änderung von Λ aus N143 her.</p>
+<p class="foot">Grundlagen · <a href="https://web.mit.edu/8.286/www/lecn18/ln07-euf18.pdf#page=3">Guth, Gl. 7.2–7.5</a> · <a href="https://arxiv.org/pdf/1203.6776#page=2">Wands u. a., Gl. 8, 10 und 11</a></p></section>
+<section id="beweis"><div class="over">N144 / N146 &nbsp; · &nbsp; 41 Orte</div>
+<h2>Warum beide Wirkungen übereinstimmen</h2>
+<p>Cᵢⱼ ist die Differenz der Anzahlen neuer Spitzen am Elternpaar (i, j) mit Rängen von 5 bis 9. Die Diagonale zählt nach der Rangsumme. Die doppelten Nullstellen löschen die ersten beiden Momente jeder Zeile und Spalte.</p>
+<div class="math">
+<div>P = ∑ᵢⱼ Cᵢⱼ xⁱ⁻⁵ yʲ⁻⁵ = (x−1)²(y−1)²(x−y)².</div>
+<div>P(t,t) ≡ 0 &nbsp;⇒&nbsp; ∑<sub>i+j=s</sub> Cᵢⱼ = 0 für jedes s.</div>
+<div>P(x,1) = ∂ᵧP(x,1) = 0 &nbsp;⇒&nbsp; ∑ⱼ Cᵢⱼ (1,j) = 0, analog für Spalten.</div>
+<div>⇒ ∑ᵢⱼ Cᵢⱼ [F(i+j) + aᵢ + bᵢ j + dⱼ + eⱼ i] = 0.</div>
+</div>
+<p>Die vier Schichtkoeffizienten (1, −9, 16, −8) ergeben Dᵢⱼ = 2(i+j) − 74. Der neue Wirkungsbeitrag hängt nur von i+j ab. Die Lasten an den alten Uhren sind je Zeile oder Spalte affin. Deshalb stimmen am untersuchten Zustand die Wirkung und nach Zuordnung der Spitzen alle ersten Feldableitungen überein.</p>
+<p>Dies gilt für die vorgegebenen Randuhren und zugelassene gleiche Vergangenheiten. Beim kleineren Paar mit 21 Orten unterscheiden sich zwölf alte Lasten.</p></section>
+<div class="over">Nachrechnung &nbsp; / &nbsp; Python 3</div>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n148_nachtrag_v1_0/marken.py">marken.py</a> &nbsp; · &nbsp; <a href="X6_N148_Nachtrag.zip" download>ZIP mit Prüfcode</a> &nbsp; · &nbsp; <a href="SHA256SUMS">SHA-256</a> &nbsp; · &nbsp; <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n148_nachtrag_v1_0">Beweise und Zahlen</a></p>
+<p class="detail">Zwei interne Rechenwege · Physisches Wachstum NOT_RUN · Pilotradien 0/8 · P3 0/60 NOT_RUN</p>
+</main>
+<footer><a href="../x6_scale_n139_n148_v1_0/index.html">← Studie N139–N148</a><span>X6-SCALE · 27.12.2026</span></footer>
+<script type="application/json" id="daten">{"256-0":[[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.005168472141,0.0,0.0],[0,0.007262283049,0.0,0.0],[2,0.001564809036,0.0,0.0078125],[4,0.007759386675,0.0,0.015625],[6,0.000331465795,0.0,0.0234375],[6,0.00240674149,0.0,0.0234375],[6,0.00450743232,0.0,0.0234375],[6,0.005196656261,0.0,0.0234375],[6,0.005196656261,0.0,0.0234375],[6,0.005196656261,0.0,0.0234375],[6,0.005196656261,0.0,0.0234375],[6,0.005196656261,0.0,0.0234375],[6,0.005196656261,0.0,0.0234375],[6,0.005196656261,0.0,0.0234375]],"256-1":[[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.005168472141,0.0,0.0],[0,0.007262283049,0.0,0.0],[2,0.001564809036,0.00390625,0.00390625],[4,0.007759386675,0.0078125,0.0078125],[6,0.000331465795,0.01171875,0.01171875],[6,0.00631299149,0.0078125,0.01171875],[8,0.00450743232,0.0078125,0.015625],[10,0.001290406261,0.0078125,0.01953125],[10,0.001290406261,0.0078125,0.01953125],[10,0.005196656261,0.00390625,0.01953125],[12,0.001290406261,0.00390625,0.0234375],[12,0.001290406261,0.00390625,0.0234375],[12,0.001290406261,0.00390625,0.0234375],[12,0.005196656261,0.0,0.0234375]],"128-0":[[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.005168472141,0.0,0.0],[0,0.007262283049,0.0,0.0],[0,0.009377309036,0.0,0.0],[2,0.007759386675,0.0,0.015625],[2,0.008143965795,0.0,0.015625],[2,0.01021924149,0.0,0.015625],[2,0.01231993232,0.0,0.015625],[2,0.013009156261,0.0,0.015625],[2,0.013009156261,0.0,0.015625],[2,0.013009156261,0.0,0.015625],[2,0.013009156261,0.0,0.015625],[2,0.013009156261,0.0,0.015625],[2,0.013009156261,0.0,0.015625],[2,0.013009156261,0.0,0.015625]],"128-1":[[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.0,0.0,0.0],[0,0.005168472141,0.0,0.0],[0,0.007262283049,0.0,0.0],[0,0.009377309036,0.0,0.0],[2,0.007759386675,0.0078125,0.0078125],[2,0.008143965795,0.0078125,0.0078125],[2,0.01021924149,0.0078125,0.0078125],[4,0.00450743232,0.0078125,0.015625],[4,0.005196656261,0.0078125,0.015625],[4,0.005196656261,0.0078125,0.015625],[4,0.013009156261,0.0,0.015625],[4,0.013009156261,0.0,0.015625],[4,0.013009156261,0.0,0.015625],[4,0.013009156261,0.0,0.015625],[4,0.013009156261,0.0,0.015625]]}</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const daten=JSON.parse(el('daten').textContent);
+function zeichne(){
+  const a=daten[el('q').value+'-'+el('r').value], j=Number(el('zeit').value);
+  const x=i=>42+27.8*i,y=m=>178-12.5*m;
+  let d='M42 178',g='';
+  for (let i=0;i<=20;i++) d+=' H'+x(i)+' V'+y(a[i][0]);
+  for (const m of [0,4,8,12]) g+='<path d="M42 '+y(m)+' H598" stroke="#d4dfdb"/><text x="28" y="'+(y(m)+6)+'" text-anchor="end">'+m+'</text>';
+  for (const i of [0,5,10,15,20]) g+='<text x="'+x(i)+'" y="206" text-anchor="middle">'+i+'</text>';
+  el('plot').innerHTML='<g fill="#36545b" font-family="system-ui" font-size="19">'+g+'</g><path d="'+d+'" fill="none" stroke="#006f63" stroke-width="4"/><path stroke="#993f23" stroke-width="2" stroke-dasharray="5 4" d="M'+x(j)+' 14V178"/><circle fill="#993f23" stroke="white" stroke-width="2" cx="'+x(j)+'" cy="'+y(a[j][0])+'" r="7"/>';
+  el('nummer').value=j;
+  el('anzahl').textContent=a[j][0];
+  ['rest','weg','fest'].forEach((id,i)=>el(id).textContent=a[j][i+1].toFixed(6).replace('.',','));
+  el('schluss').textContent='Takte 21 bis 999 · '+a[20][0]+' Marken, keine weitere Bewegung. Energien auf sechs Nachkommastellen gerundet.';
+}
+for(const id of ['q','r','zeit']) el(id).addEventListener('input',zeichne);
+zeichne();
+</script>
+</body></html>

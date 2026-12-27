@@ -6,6 +6,8 @@
 
 [Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n139_n148_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n139_n148_v1_0/X6_SCALE_N139_N148.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n139_n148_v1_0/X6_SCALE_N139_N148_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n139_n148_v1_0/)
 
+[Nachtrag · Vierzeilenbeweis, Energiebilanz und 1 000 Takte](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n148_nachtrag_v1_0/)
+
 ## X6-SCALE N129–N138 · Reicht die Energie rechtzeitig?
 
 **27. Dezember 2026** · Zwei Stationen haben zusammen genug Energie. Bei einem Testimpuls fehlt einer von ihnen im entscheidenden Schritt die nötige Arbeit. Wie viel hilft eine zusätzliche Leitung? **P3 HOLD**
