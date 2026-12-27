@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N139–N148 · Can the same action describe two futures?
+
+**27 December 2026** · Two orders on 41 sites have the same action and first derivatives. Perturbing two clocks distinguishes them when the weights stay fixed. **P3 HOLD**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n139_n148_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n139_n148_v1_0/X6_SCALE_N139_N148.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n139_n148_v1_0/X6_SCALE_N139_N148_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n139_n148_v1_0/)
+
 ## X6-SCALE N129–N138 · Can energy arrive in time?
 
 **27 December 2026** · Two stations have enough energy between them. One runs short just when it has to act. The study tests a second transfer line and the cost of rounding sensor readings. **P3 HOLD**
