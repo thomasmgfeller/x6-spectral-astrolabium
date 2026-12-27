@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N80–N88 · Was verändert eine schwankende Geburtsrate?
+
+**27. Dezember 2026** · Bei gleicher mittlerer Armzahl verschieben Schwankungen eine innere Uhr. Dieselben Zählraten sind mit ruhendem Raum, abbremsender und beschleunigter Expansion vereinbar. **P3 HOLD**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n80_n88_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n80_n88_v1_0/X6_SCALE_N80_N88.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n80_n88_v1_0/X6_SCALE_N80_N88_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n80_n88_v1_0/)
+
 ## X6-SCALE N73–N79 · Kann die Gabel im Staubuniversum wachsen?
 
 **27. Dezember 2026** · Von 196 Ordnungen lässt nur die Gabel ohne Quervergleiche die gemeinsame Uhr im Gleichgewicht. In den untersuchten Staubräumen müssen sich die beiden mitbewegten Arme spätestens in Schicht vier erreichen. **P3 HOLD · Interne Modellprüfung.**
