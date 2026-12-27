@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reicht die Energie rechtzeitig? · X6-SCALE N129–N138</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e6eeef;color:#123044;font:17px/1.55 system-ui,sans-serif}nav,main,footer{max-width:910px;margin:auto}
+nav,header,footer{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}nav,footer{padding:19px 10px;font-size:.9em}a{color:#006759;text-underline-offset:3px}
+section{margin-bottom:20px;background:white;padding:clamp(17px,5vw,60px);border-top:5px solid #117469}header{color:#006659;font:bold .8em/1.3 system-ui;letter-spacing:.065em}
+h1,h2{font:normal clamp(32px,5vw,52px)/1.08 Georgia,serif;letter-spacing:-.025em;margin:.65em 0 .45em;text-wrap:balance}h3{font-size:1.1em;margin:1.2em 0 .25em}p{margin:.45em 0 1em}
+.lead{font-size:1.2em;line-height:1.48}aside,figure{margin:1.3em 0;padding:1.2em;background:#edf6f3}aside{border-left:4px solid #147668}small,figcaption{display:block;color:#415c6c;font-size:.84em;line-height:1.45}
+table{width:100%;border-collapse:collapse;font-size:.92em;font-variant-numeric:tabular-nums;margin:1em 0}td,th{text-align:right;padding:.62em .32em;border-bottom:1px solid #bed1d2}th{font-size:.88em;color:#345469}td:first-child,th:first-child{text-align:left}
+.bars{display:grid;grid-template-columns:6.2em 1fr 6.6em;gap:.55em;align-items:center;font-size:.9em;font-variant-numeric:tabular-nums;margin:1em 0}.bars i{display:block;height:1.1em;background:#147968}.bars b{text-align:right}.bad{color:#a23b12}.bars i.short{background:#b34a20}
+label,output{display:block;font-weight:bold}select{font:inherit;max-width:100%;padding:10px;border:1px solid #006759;border-radius:5px;margin:10px 0;color:inherit;background:white}#rechner{scroll-margin:20px}.screen{background:#f3f6fa;padding:1em}footer{margin-bottom:30px}
+@media(max-width:530px){body{font-size:15px}table{font-size:.8em}td,th{padding:.48em .13em;overflow-wrap:anywhere}figure,.screen{padding:10px}.bars{grid-template-columns:5.4em 1fr 5em;gap:.3em}select{font-size:14px}}
+@page{size:A4;margin:16mm 18mm}
+@media print{body{font:11pt/1.42 Arial,sans-serif;background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}section{break-before:page;margin:0;padding:18px 0 0}section:first-child{break-before:auto}h1{font-size:33pt}h2{font-size:27pt}h3{margin-top:1.1em}header{font-size:9pt}nav,footer,.screen{display:none}aside,figure{margin:1em 0}a{text-decoration:none}p{margin:.45em 0 .8em}td,th{padding:.5em .28em}}
+</style></head><body>
+<nav><a href="../../../../de/index.html">← Forschungsportal</a><a href="X6_SCALE_N129_N138.pdf">Bericht als PDF</a><a href="X6_SCALE_N129_N138_Pruefpaket.zip">Prüfpaket ZIP</a><a href="SHA256SUMS">SHA-256</a></nav>
+<main>
+<section id="ergebnis"><header><span>X6-SCALE &nbsp; / &nbsp; N129–N138</span><time datetime="2026-12-27">27. Dezember 2026</time><span>01 / 04</span></header>
+<h1>Reicht die Energie rechtzeitig?</h1>
+<p class="lead">Zwei Stationen müssen denselben Zeitfehler ausgleichen. Zusammen haben sie in jedem Schritt genug Energie. Trotzdem kann Station A den vierten Befehl nicht mehr ausführen.</p>
+<p>Das zeigt ein gleichsinniger Impuls von 1/5000 im erweiterten linearen Modell. Beide Antriebe bleiben unter ihrer Kraftgrenze. Der Engpass ist die Verteilung der Energie. Selbst eine ideale Zusatzleitung braucht drei Schritte und schafft den Ausgleich hier zu spät.</p>
+<figure><strong>Schritt 10 · Gutschriften und benötigte Arbeit je Arm</strong>
+<div class="bars" id="bars"></div>
+<figcaption>Kumuliert ab dem Start, in Einheiten der Referenzenergie E₀. Die für A und B gleich grosse Arbeit ist jeweils mit dem eigenen Guthaben zu vergleichen. Nachträglich gewähltes Gegenbeispiel.</figcaption></figure>
+<h3>Wie gross darf ein einzelner Impuls sein?</h3>
+<table><thead><tr><th>Bewegung</th><th>Lokale Tanks</th><th>Mit Zusatzleitung</th><th>Sofort geteilt</th></tr></thead><tbody>
+<tr><td>Gleichsinnig</td><td>0,00017190</td><td>0,00018675</td><td>0,00020037</td></tr>
+<tr><td>Gegensinnig</td><td>0,09494518</td><td>0,09494518</td><td>0,09908493</td></tr></tbody></table>
+<small>Beträge der Grenzamplituden, auf acht Nachkommastellen abgerundet. Reine Einzelimpulse aus Ruhe, exakte Messung, Befehl nach N124. Sofortiges Teilen ist ein rechnerischer Vergleich ohne Transportzeit.</small>
+<aside><strong>Entscheid N138</strong><br>Der Antrieb kann einzelne Impulse aus einem endlichen Vorrat bezahlen. Für einen allgemeinen autonomen Betrieb reicht die geprüfte Kopplung nicht aus. Insbesondere bleibt offen, wie die Steuerung mechanisch auf die Zeitgleichung wirkt.</aside>
+<small>Thomas Gfeller · X6 Spectral Astrolabium · Interne Modellprüfung<br>P3 HOLD · Pilotradien 0/8 · Prüfpunkte 0/60 · Keine externe Replikation</small>
+</section>
+<section><header><span>N129–N132 &nbsp; / &nbsp; Arbeit und Transport</span><span>02 / 04</span></header>
+<h2>Wo bleibt die Arbeit?</h2>
+<p class="lead">Wir geben jedem Befehl einen mechanischen Preis. Eine Station beschleunigt zwei gleich schwere Massen aus der Ruhe in entgegengesetzte Richtungen.</p>
+<p>Jede Masse m erhält in der Dauer τ einen Impuls vom Betrag J₀|u|. Die Kräfte heben sich für das Paar auf. Die kinetischen Energien addieren sich. Für dieses Stellglied kostet ein Befehl u genau E₀u² mit E₀ = J₀²/m. Die Kraftgrenze je Masse beträgt J₀/τ. Andere Antriebe können bei gleicher Stelllast andere Arbeit leisten.</p>
+<h3>Die Entnahme verändert spätere Signale</h3>
+<p>Am Anfang liegt eine halbe Energieeinheit in der Leitung nach A. An jeder Station mischen sich der eintreffende Wert r und der Speicher z zu h = (3z + 4r)/5 und zum Ausgang (−4z + 3r)/5. Bei einem Befehl ungleich null bleiben 3h/5 im Speicher. Der Tank erhält 8h²/25. Bei null bleibt h erhalten. Auch kleinste Befehle lösen damit die volle Entnahme aus.</p>
+<p>Bei Schritt 7 ändert sich der lokale Speicher, bei 8 der Ausgang und bei 11 das Signal am anderen Ort. Für 1/16384 gleichsinnig ergibt sich nach 32 Schritten die folgende Bilanz.</p>
+<table><tr><th>Verbleib</th><th>Energie / E₀</th></tr><tr><td>Speicher und beide Leitungen</td><td>0,164314</td></tr><tr><td>Tank A</td><td>0,146028</td></tr><tr><td>Tank B</td><td>0,161024</td></tr><tr><td>Abgegebene Massenpaare</td><td>0,028634</td></tr><tr><td><strong>Summe</strong></td><td><strong>0,500000</strong></td></tr></table>
+<h3>Warum ein grösserer Impuls scheitert</h3>
+<p>Bei 1/4096 würden alle acht Befehlspaare rund 0,458147 kosten. Bereits in Schritt 9 braucht jeder Arm 0,016920. A hat noch 0,013309 und B nur 0,002509. Eine zusätzliche Rechnung über 16 Schaltfolgen schliesst unter derselben Versorgung sogar andere rein gleichsinnige Befehle aus, wenn die lineare Zeitantwort für beliebig lange Fortsetzung beschränkt bleiben soll.</p>
+<div class="screen" id="rechner"><label for="puls">Lokale Deckung ohne Zusatzleitung</label><select id="puls"></select><output id="wert" aria-live="polite"></output>
+<table><thead><tr><th>Schritt</th><th>Tank A</th><th>Tank B</th><th>Bedarf je Arm</th></tr></thead><tbody id="werte"></tbody></table>
+<small>Alle Werte kumuliert in E₀. Rot markierte Gutschriften unterschreiten den Bedarf. Ab dem ersten Stopp zeigt die Tabelle den hypothetischen Verlauf bei vollständiger Befehlsfolge. Entscheidungen beruhen auf exakten Brüchen im Prüfpaket.</small></div>
+</section>
+<section><header><span>N132–N135 &nbsp; / &nbsp; Messung und Stopp</span><span>03 / 04</span></header>
+<h2>Wie teuer ist ein gerundeter Messwert?</h2>
+<p class="lead">Beim Impuls 1/16384 genügt ein feineres Messraster, um die 32 Schritte zu finanzieren. Mit 24 Nachkommabits braucht das Gerät dafür noch mehr als das Dreizehnfache der Arbeit bei exakter Messung.</p>
+<table><tr><th>Nachkommabits</th><th>Lokaler Vorrat</th><th>Paararbeit / E₀</th></tr>
+<tr><td>20</td><td>Stopp bei 9</td><td>abgebrochen</td></tr><tr><td>24</td><td>gedeckt</td><td>0,388819</td></tr><tr><td>28</td><td>gedeckt</td><td>0,030958</td></tr><tr><td>32</td><td>gedeckt</td><td>0,028709</td></tr><tr><td>Exakt</td><td>gedeckt</td><td>0,028634</td></tr></table>
+<small>Gleichsinniger Einzelimpuls. Übertragung und Messgerät werden getrennt versorgt. Diese nachträgliche Kombination der Versuche prüft einen endlichen Zeitraum.</small>
+<h3>Was selbst bei unbegrenztem Vorrat schiefgeht</h3>
+<p>Beide Stationen warten drei Schichten auf die Messungen. Den Impuls bei 0 sehen sie zuerst als Zeitfehler bei 4. Bei 7 können sie erstmals reagieren. Bei einem Messraster von 2⁻²⁰ und mit Kraftgrenze 1 scheitern alle vier getesteten positiven gleichsinnigen Impulse im fortgesetzten linearen Modell.</p>
+<p>Für 1/4096 ist schon nach Befehl 9 keine beschränkte Fortsetzung mehr möglich. Der erste Befehl erreicht die Kappung erst bei 11. Der Nachweis nutzt eine Nullstelle der Bewegungsgleichung. Selbst wenn ab jetzt jeder spätere Befehl maximal hilft, reicht sein möglicher Beitrag zur Korrektur nicht mehr. Diese Aussage gilt für den bisherigen Verlauf mit dieser Rundung. Die nichtlineare Bewegung bleibt offen.</p>
+<h3>Was der Stopp zurücklässt</h3>
+<p>Im Bereich ±1/16 erfordern 20 Nachkommabits ein Wort von 18 Bits einschliesslich beider Grenzen. Zwei Richtungen und 32 Takte ergeben 1152 Bitübertragungen. Am Schnitt sind 108 Bits unterwegs. Die Trägerenergie hängt vom Gerät ab. Eine Station kann einen lokalen Ausfall erst mit Verzögerung melden.</p>
+<p>Bei einem Neustart fehlen ohne Rückgewinnung mindestens die abgegebenen Paarenergien. Auch die Zeitbasis, die Schalter und der Umgang mit gespeicherter Information brauchen eine eigene Bilanz.</p>
+</section>
+<section><header><span>N136–N138 &nbsp; / &nbsp; Grenzen und Gegenprüfung</span><span>04 / 04</span></header>
+<h2>Was kann das Modell selbst erzeugen?</h2>
+<p class="lead">Die ideale Steuerung löscht nach spätestens 20 Schritten ohne weitere Eingaben jede gemeinsame Registerbelegung. Ein geschlossenes umkehrbares Gerät müsste die verlorene Information an einem anderen Ort erhalten.</p>
+<h3>Ein Hindernis für die gemeinsame Wirkung</h3>
+<p>Für die beiden linearen Zustandsmatrizen gilt A¹⁹ ≠ 0 und A²⁰ = 0. Damit kann A auf dem ganzen Register weder eine nicht entartete symplektische Form noch eine positiv definite quadratische Energie erhalten. Ein kleinerer physikalischer Zustandsraum, speziell präparierte Hilfsgrössen oder auslaufende Träger bleiben prüfbar. Die bisherige stationäre Wirkung bleibt als Randproblem bestehen.</p>
+<h3>Zwei Zählregeln für dieselbe Bewegung</h3>
+<p>Ein zusätzlicher Empfänger sammelt die Energie der abgegebenen Paare. Jedes Mal, wenn eine volle Portion zusammenkommt, setzt er eine Marke und bindet diese Energie. Bei 1/16384 und exakter Messung erhalten wir insgesamt sechs Marken für E₀/256 und zwei für E₀/128. Die Stationsbewegung bleibt gleich. Die Regeln legen selbst fest, was als Marke zählt. Neue Raumzeitereignisse und ihre kausalen Beziehungen sind damit offen.</p>
+<h3>Was die zweite Rechnung bestätigt</h3>
+<p>Eine getrennte interne Rechnung mit ganzzahligen Matrizen bestätigt die exakten lokalen Grenzen und alle zehn Stoppentscheidungen. Die Zusatzleitung verbessert die gleichsinnige Grenze um rund 8,6 Prozent. Gegensinnig bindet B bereits bei Schritt 9, bevor eine zusätzliche Sendung eintreffen kann.</p>
+<aside><strong>Nächster Prüfentscheid</strong><br>Eine stetige Entnahme erproben und den Weg der Last sowie die Reaktion am Antrieb gemeinsam berechnen. Am Ende müssen Energie und Information der Rückstellung auffindbar sein.</aside>
+<small>Interne Modellstudie im gleichförmigen linearen Innern · CST-DUST-MC-001 unverändert · Alle acht physikalischen Entscheidungen HOLD · Autonomes Wachstum und astronomische Tests NOT_RUN.</small>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n129_n138_v1_0/pruefung">Herleitungen, Prüfplan und Quellcode auf GitHub</a></p>
+</section></main>
+<footer><a href="../x6_scale_n119_n128_v1_0/index.html">← N119–N128</a><a href="#ergebnis">Zum Ergebnis ↑</a></footer>
+<script>
+const data=[["Gleichsinnig · 1/5000", "Stopp bei 10 · A · lokale Energie fehlt", [[7, 0.05623453844294861, 0.046246920192, 0.02774802352020912], [8, 0.06801552138833683, 0.0594614616588288, 0.03898908523705345], [9, 0.07140759486086383, 0.06060695332205888, 0.05034404454039252], [10, 0.0927491550260191, 0.15928473146406916, 0.12554397000838566], [11, 0.10543903655770218, 0.1605755580746751, 0.12760866343442745], [12, 0.12229578828352716, 0.16816805595745168, 0.13875021498468174], [13, 0.14855440403937292, 0.17523685964143532, 0.15002821300151842], [14, 0.16034511343266736, 0.17534099234871006, 0.15372845585973194]]], ["Gleichsinnig · 1/4096", "Stopp bei 9 · A und B · lokale Energie fehlt", [[7, 0.05623453844294861, 0.046246920192, 0.041347777128531216], [8, 0.06801552138833683, 0.0594614616588288, 0.05809826439179995], [9, 0.07140759486086383, 0.06060695332205888, 0.0750184722846635], [10, 0.0927491550260191, 0.15928473146406916, 0.18707509340105302], [11, 0.10543903655770218, 0.1605755580746751, 0.19015172635678565], [12, 0.12229578828352716, 0.16816805595745168, 0.2067539319167759], [13, 0.14855440403937292, 0.17523685964143532, 0.2235594585560537], [14, 0.16034511343266736, 0.17534099234871006, 0.229073250084716]]], ["Gleichsinnig · 1/16384", "Alle acht Befehle sind gedeckt.", [[7, 0.05623453844294861, 0.046246920192, 0.002584236070533201], [8, 0.06801552138833683, 0.0594614616588288, 0.003631141524487497], [9, 0.07140759486086383, 0.06060695332205888, 0.004688654517791469], [10, 0.0927491550260191, 0.15928473146406916, 0.011692193337565814], [11, 0.10543903655770218, 0.1605755580746751, 0.011884482897299103], [12, 0.12229578828352716, 0.16816805595745168, 0.012922120744798494], [13, 0.14855440403937292, 0.17523685964143532, 0.013972466159753356], [14, 0.16034511343266736, 0.17534099234871006, 0.01431707813029475]]], ["Gleichsinnig · 1/1024", "Stopp bei 7 · A und B · lokale Energie fehlt", [[7, 0.05623453844294861, 0.046246920192, 0.6615644340564995], [8, 0.06801552138833683, 0.0594614616588288, 0.9295722302687992], [9, 0.07140759486086383, 0.06060695332205888, 1.200295556554616], [10, 0.0927491550260191, 0.15928473146406916, 2.9932014944168484], [11, 0.10543903655770218, 0.1605755580746751, 3.0424276217085704], [12, 0.12229578828352716, 0.16816805595745168, 3.3080629106684145], [13, 0.14855440403937292, 0.17523685964143532, 3.576951336896859], [14, 0.16034511343266736, 0.17534099234871006, 3.665172001355456]]], ["Gleichsinnig · 1", "Stopp bei 7 · A und B · Kraft überschritten", [[7, 0.05623453844294861, 0.046246920192, 693700.588005228], [8, 0.06801552138833683, 0.0594614616588288, 974727.1309263364], [9, 0.07140759486086383, 0.06060695332205888, 1258601.113509813], [10, 0.0927491550260191, 0.15928473146406916, 3138599.250209641], [11, 0.10543903655770218, 0.1605755580746751, 3190216.585860686], [12, 0.12229578828352716, 0.16816805595745168, 3468755.3746170434], [13, 0.14855440403937292, 0.17523685964143532, 3750705.325037961], [14, 0.16034511343266736, 0.17534099234871006, 3843211.3964932985]]], ["Gegensinnig · 49/500", "Stopp bei 9 · B · lokale Energie fehlt", [[7, 0.05623453844294861, 0.046246920192, 0.00402522656195582], [8, 0.06801552138833683, 0.0594614616588288, 0.03433030626934544], [9, 0.07140759486086383, 0.06060695332205888, 0.0645696890731627], [10, 0.0927491550260191, 0.15928473146406916, 0.08867039223147254], [11, 0.10543903655770218, 0.1605755580746751, 0.08899109003232163], [12, 0.12229578828352716, 0.16816805595745168, 0.09472060118265292], [13, 0.14855440403937292, 0.17523685964143532, 0.10817747354896579], [14, 0.16034511343266736, 0.17534099234871006, 0.11513647258016788]]], ["Gegensinnig · 1/1024", "Alle acht Befehle sind gedeckt.", [[7, 0.05623453844294861, 0.046246920192, 3.997037890309763e-07], [8, 0.06801552138833683, 0.0594614616588288, 3.408989104897461e-06], [9, 0.07140759486086383, 0.06060695332205888, 6.411750737964656e-06], [10, 0.0927491550260191, 0.15928473146406916, 8.804943325366892e-06], [11, 0.10543903655770218, 0.1605755580746751, 8.836788520701934e-06], [12, 0.12229578828352716, 0.16816805595745168, 9.405727257648433e-06], [13, 0.14855440403937292, 0.17523685964143532, 1.074199064320753e-05], [14, 0.16034511343266736, 0.17534099234871006, 1.1433017157571693e-05]]], ["Gegensinnig · 1", "Stopp bei 7 · A und B · lokale Energie fehlt", [[7, 0.05623453844294861, 0.046246920192, 0.419119800286945], [8, 0.06801552138833683, 0.0594614616588288, 3.57458415965696], [9, 0.07140759486086383, 0.06060695332205888, 6.723207941812027], [10, 0.0927491550260191, 0.15928473146406916, 9.232652252339914], [11, 0.10543903655770218, 0.1605755580746751, 9.266044359883551], [12, 0.12229578828352716, 0.16816805595745168, 9.862619864915963], [13, 0.14855440403937292, 0.17523685964143532, 11.26379358069198], [14, 0.16034511343266736, 0.17534099234871006, 11.988387399017896]]]];
+const el=id=>document.getElementById(id), fmt=x=>x.toLocaleString('de-DE',{maximumSignificantDigits:6});
+const example=data[0][2][3].slice(1);
+example.forEach((v,i)=>{
+ const name=['Tank A','Tank B','Bedarf'][i];
+ el('bars').insertAdjacentHTML('beforeend','<span>'+name+'</span><i class="'+(i===0?'short':'')+'" style="width:'+100*v/Math.max(...example)+'%"></i><b>'+v.toFixed(5).replace('.',',')+'</b>');
+});
+data.forEach(([s],i)=>el('puls').add(new Option(s,i)));
+function show(){
+ const [,message,rows]=data[+el('puls').value];
+ el('wert').textContent=message;
+ el('werte').innerHTML=rows.map(([j,a,b,c])=>'<tr><td>'+j+'</td>'+[a,b,c].map((x,i)=>'<td class="'+(i<2&&x<c?'bad':'')+'">'+fmt(x)+'</td>').join('')+'</tr>').join('');
+}
+el('puls').addEventListener('change',show);show();
+</script></body></html>

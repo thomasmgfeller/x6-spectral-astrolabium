@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N129–N138 · Reicht die Energie rechtzeitig?
+
+**27. Dezember 2026** · Zwei Stationen haben zusammen genug Energie. Bei einem Testimpuls fehlt einer von ihnen im entscheidenden Schritt die nötige Arbeit. Wie viel hilft eine zusätzliche Leitung? **P3 HOLD**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n129_n138_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n129_n138_v1_0/X6_SCALE_N129_N138.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n129_n138_v1_0/X6_SCALE_N129_N138_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n129_n138_v1_0/)
+
 ## X6-SCALE N119–N128 · Wie lange wirkt ein Impuls nach?
 
 **27. Dezember 2026** · Ein zusätzlicher Regler begrenzt den Zeitfehler auf sieben Antwortwerte pro Impuls. Eine kleine Änderung der Nachbarkopplung kann das lineare Modell erneut destabilisieren. Die Energieversorgung bleibt offen. **P3 HOLD**
