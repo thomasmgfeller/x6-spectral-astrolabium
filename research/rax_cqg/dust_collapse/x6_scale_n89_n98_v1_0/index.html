@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X6-SCALE N89–N98 · Was verraten drei Pulse über den Raum?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9efed;color:#132f3e;font:17px/1.54 system-ui,sans-serif}
+main{max-width:890px;margin:auto}section{background:#fff;margin:22px 0;padding:clamp(18px,6vw,65px);border-top:5px solid #126d6c}
+h1,h2,h3{line-height:1.13;letter-spacing:-.025em}h1,h2{font-family:Georgia,serif;font-weight:normal;text-wrap:balance}h1{font-size:clamp(34px,6vw,57px)}h2{font-size:clamp(29px,5vw,44px)}h3{margin-top:1.5em;font-size:1.13em}
+header,footer{color:#106363;font-size:.8em;letter-spacing:.075em;font-weight:700;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer{margin-top:2em;border-top:1px solid #adc8c7;padding-top:12px}strong{color:#075953}
+aside{padding:1em 1.15em;border-left:4px solid #cc7c35;background:#fff4e8;margin:1.4em 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.93em}th,td{padding:.6em .35em;text-align:right;border-bottom:1px solid #bad1ce}th{background:#e4f1ee}td:first-child,th:first-child{text-align:left}
+a{color:#075f69;text-underline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:.6em;margin:1.4em 0}nav a{padding:.52em .8em;background:#0c4957;color:white;text-decoration:none;border-radius:.3em}
+figure{margin:1em 0;background:#edf6f4;padding:1em}figcaption,small{font-size:.86em}input{width:100%;accent-color:#096c66;height:2em}output{font-weight:bold;color:#075953}
+.eq{font:1.15em Georgia,serif;text-align:center;padding:.7em;background:#edf6f4}svg{display:block;width:100%;max-height:195px}code{font-size:.94em}
+@media(max-width:520px){th,td{overflow-wrap:anywhere}body{font-size:16px}table{font-size:.78em}section{margin:8px 0}td,th{padding:.5em .22em}}
+@page{size:A4;margin:16mm 17mm}
+@media print{body{background:white;font-size:11pt;line-height:1.45;print-color-adjust:exact}section{padding:5mm 0 0;margin:0;break-before:page}section:first-child{break-before:auto}h1{font-size:31pt}h2{font-size:25pt}h3{margin-top:1.1em}nav,.live{display:none}footer{margin-top:5mm}a{color:#075953}svg{height:45mm}p{margin:.8em 0}}
+</style>
+<main>
+<section id="ergebnis"><header><span>X6-SCALE &nbsp; / &nbsp; N89–N98</span><time datetime="2026-12-27">27. Dezember 2026</time></header>
+<h1>Was verraten drei Pulse über den Raum?</h1>
+<p><strong>Zwei baugleiche Uhren können beim Anlaufen eine Frequenzänderung anzeigen, obwohl der Signalweg gleich bleibt.</strong> Im Modell sendet A drei Pulse bei den eigenen Uhrständen 0, 2 und 4. Jeder Puls erreicht B genau drei Kettenschritte später. Verglichen werden die Zeitabstände auf den beiden Anzeigen.</p>
+<nav><a href="#rechner">Uhrregel ändern</a><a href="X6_SCALE_N89_N98.pdf">Bericht als PDF</a><a href="X6_SCALE_N89_N98_Pruefpaket.zip">Prüfpaket</a><a href="SHA256SUMS">SHA-256</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n89_n98_v1_0/pruefung">Herleitungen</a></nav>
+<figure>
+<svg viewBox="0 0 570 170" role="img" aria-label="A sendet an den Orten 0, 2 und 4. B empfängt jeweils drei Schritte später an 3, 5 und 7.">
+<defs><g id="track" fill="#829fa3"><path stroke="#829fa3" stroke-width="2" d="M0 0h462"/><circle r="5"/><circle cx="66" r="5"/><circle cx="132" r="5"/><circle cx="198" r="5"/><circle cx="264" r="5"/><circle cx="330" r="5"/><circle cx="396" r="5"/><circle cx="462" r="5"/></g>
+<g id="pulse" fill="#006962"><path stroke="#006962" stroke-width="3" d="M0 0l198 86"/><circle r="8"/><path d="M198 86l-20 -1 7 -14z"/></g></defs>
+<use href="#track" x="56" y="42"/><use href="#track" x="56" y="128"/>
+<use href="#pulse" x="56" y="42"/><use href="#pulse" x="188" y="42"/><use href="#pulse" x="320" y="42"/>
+<g fill="#132f3e" font-size="22" text-anchor="middle"><text x="17" y="49">A</text><text x="17" y="135">B</text><text x="56" y="24">0</text><text x="188" y="24">2</text><text x="320" y="24">4</text><text x="254" y="159">3</text><text x="386" y="159">5</text><text x="518" y="159">7</text></g>
+</svg><figcaption>Die Zahlen bezeichnen Orte entlang jeder Kette. Wie viel Zeit eine Uhr pro Schritt addiert, bestimmt ihre Ableseregel.</figcaption></figure>
+<table><thead><tr><th>Uhrregel</th><th>Abstand bei A</th><th>Abstand bei B</th><th>Rate B / A</th></tr></thead><tbody>
+<tr><td>r = 2/3</td><td>2</td><td>4/3</td><td>3/2</td></tr>
+<tr><td>r = 1</td><td>2</td><td>2</td><td>1</td></tr>
+<tr><td>r = 4/3</td><td>2</td><td>8/3</td><td>3/4</td></tr></tbody></table>
+<p>Jede Zeile verwendet dieselbe Regel an beiden Stationen. Am selben Kettenindex stimmen ihre Anzeigen überein. Die Pulse vergleichen jedoch frühe Schritte des Senders mit späteren Schritten des Empfängers. Für Sendepaare ab Index 3 ist die relative Rate in allen drei Fällen genau eins.</p>
+<aside><strong>Entscheid N98.</strong> Die X6-Wirkung wählt bisher keine dieser Ableseregeln aus. Aus der inneren Uhrverschiebung X allein folgt daher keine eindeutige astronomische Vorhersage.</aside>
+<footer><span>Thomas Gfeller · Spectral Astrolabium</span><span>Interne Modellprüfung · 01 / 05</span></footer></section>
+
+<section><header><span>N89–N90 &nbsp; / &nbsp; Wachstum</span><span>01 &nbsp; → &nbsp; 03 Arme</span></header>
+<h2>Wann steht die Uhr der Gabel fest?</h2>
+<p>In der Vorserie verzweigt sich eine Kette am Ort F in gleich lange Arme. Die Feldzeit an F ist 3 + X. Die vier folgenden Zeiten auf jedem Arm sind 4, 5, 6 und 7. Löst man die stationäre Gleichung einzeln und mittelt anschliessend, ist der Mittelwert von X bei schwankender positiver Armzahl mit Mittel zwei strikt positiv.</p>
+<h3>Wie wahrscheinlich ist diese Vorbereitung?</h3>
+<p>Als Vergleich verwenden wir die transitive Perkolation von Rideout und Sorkin. Jedes neue Ereignis wählt jeden alten Ort unabhängig mit Wahrscheinlichkeit p. Vorgänger gewählter Orte gehören ebenfalls zur Vergangenheit. Die resultierenden Gewichte summieren sich zu eins. Alle zulässigen Geburtsfolgen derselben Ordnung haben gleiches Pfadgewicht.</p>
+<p>Wir stoppen mit gleicher Wahrscheinlichkeit nach 4, 8 oder 12 zusätzlichen Geburten und behalten nur reine Gabeln mit je vier Orten pro Arm. Für diese spezielle Auswahl bleibt die mittlere Armzahl für jedes 0 &lt; p &lt; 1 unter <strong>1,0016</strong>. Bei p = ½ beträgt sie rund 1,0000334. Das benötigte Mittel zwei ist in der folgenden Signalprobe eine eigene Vorgabe.</p>
+<h3>Eine einzige weitere Geburt entscheidet</h3>
+<p>Wir lockern jetzt die Stoppregel. Ein Arm hat zwei Orte, der andere drei. Wir hängen einen Ort an und lösen die Gleichung für X am neuen Abschluss. Die kürzere und die längere Kette liefern verschiedene Antworten.</p>
+<table><thead><tr><th>Armlängen</th><th>Zusatz</th><th>X gerundet</th></tr></thead><tbody>
+<tr><td>2 und 3</td><td>Ausgangslage</td><td>+0,145091</td></tr><tr><td>3 und 3</td><td>am kurzen Arm</td><td>+0,331839</td></tr><tr><td>2 und 4</td><td>am langen Arm</td><td>−0,099192</td></tr></tbody></table>
+<p>Jede zuvor festgeschriebene Schätzung verfehlt mindestens einen Schlusswert um mehr als 0,2155. Bei 31 von 34 untersuchten Formen gibt es genau eine zulässige Lösung. In allen 42 geprüften Einzelschritten zwischen lösbaren Formen ändert sie sich.</p>
+<aside>Ein bekannter Plan mit garantierten Endzeiten macht den endgültigen Wert vorausberechenbar. Ob die Wirkung eine solche Präparation selbst erzeugt, bleibt offen.</aside>
+<footer><span>Gegenrechnung aus der reduzierten Wirkung</span><span>02 / 05</span></footer></section>
+
+<section id="rechner"><header><span>N91, N93 &nbsp; / &nbsp; Uhrvergleich</span><span>Drei Pulse</span></header>
+<h2>Welchen Takt liest das Gerät?</h2>
+<p>Wir setzen beide Stationen hinter die vollständigen Viererarme. Damit liegen mindestens vier Zwischenereignisse zwischen F und jeder Station. Der direkte Beitrag zur Gleichung von F verschwindet. <strong>X bleibt erhalten.</strong> Die Stationsgewichte tragen dennoch Information über die Armzahl.</p>
+<p>Beide Ketten erhalten feste Feldzeiten 7 + (n + 1)/16. Wir verwenden die positiven skalierten Gewichte U aus der Variation der Wirkung. Bei konstant drei Schritten Übertragungszeit ergibt die Rechnung für V = 256 U und m Arme die folgenden Werte.</p>
+<table><thead><tr><th>Index n</th><th>V</th><th>Uhrzuwachs</th></tr></thead><tbody><tr><td>1</td><td>17 537 − 4 100 m</td><td>1</td></tr><tr><td>2</td><td>17 501 − 2 744 m</td><td>1</td></tr><tr><td>3</td><td>17 654</td><td>2 − r</td></tr><tr><td>ab 4</td><td>17 782</td><td>r</td></tr></tbody></table>
+<p>Die dritte Spalte ist eine konstruierte Zusatzregel. Das Gerät unterscheidet die Fälle am lokalen Gewicht. Seine Anzeige steigt für 0 &lt; r &lt; 2 streng an. A löst jeden Puls selbst beim Erreichen einer Schwelle aus. B liest 4 − r, 4 + r und 4 + 3r ab. Die relative Frequenz ist daher 1/r.</p>
+<figure class="live"><label for="takt"><strong>Takt nach dem Anlaufen</strong> · r = <output id="r" for="takt">1</output></label>
+<input id="takt" type="range" min="1" max="5" step="1" value="3">
+<p>Anzeige B bei den drei Empfängen<br><output id="ankunft">3 · 5 · 7</output></p>
+<output id="wert" aria-live="polite">Relative Frequenz 1</output>
+<figcaption>Nach links sinkt der späte Uhrzuwachs. Der Kanal bleibt gleich. Der Regler verändert beide Uhren gemeinsam.</figcaption></figure>
+<h3>Kann Streuung den Effekt einschalten?</h3>
+<p>Für zwei Arme setzen wir r = 1. Für einen oder drei Arme wählt jedes Gerät anhand des ersten Gewichts denselben vorab festgelegten Wert 2/3 oder 4/3. Bei gleich häufig einem oder drei Armen ergibt das in jedem Lauf den Faktor 3/2 oder in jedem Lauf 3/4. Die Gerätevorschrift bestimmt die Richtung.</p>
+<aside>Auch eine einfachere Uhr, die pro Schritt U addiert, reagiert auf die Streuung. Bei dieser Wahl steigt das mittlere Periodenverhältnis, während das mittlere Frequenzverhältnis konstant bleibt. Wer erst mittelt und dann den Kehrwert nimmt, misst etwas anderes.</aside>
+<footer><span>Baugleiche Modelluhren · kein physischer Oszillator</span><span>03 / 05</span></footer></section>
+
+<section><header><span>N92, N94–N95 &nbsp; / &nbsp; Signalweg</span><span>Echo und Distanz</span></header>
+<h2>Was kann ein Echo entscheiden?</h2>
+<p>Jetzt zählen beide Stationen wieder einen Takt pro Ort. Der erste Puls erreicht die Gegenseite nach drei Schritten. Bei allen folgenden Pulsen wählen wir dieselbe feste Verzögerung d in beiden Richtungen. Der Empfänger spiegelt sofort. Die halbe Zahl der Schritte bis zum Echo ergibt eine interne Laufzeit.</p>
+<table><thead><tr><th>d</th><th>Empfang bei B</th><th>Echo bei A</th><th>Erste halbe Laufzeit</th></tr></thead><tbody><tr><td>2</td><td>3, 4, 6</td><td>5, 6, 8</td><td>2,5</td></tr><tr><td>3</td><td>3, 5, 7</td><td>6, 8, 10</td><td>3</td></tr><tr><td>4</td><td>3, 6, 8</td><td>7, 10, 12</td><td>3,5</td></tr></tbody></table>
+<p>Alle drei Fortsetzungen derselben Gabel lassen deren Uhrwert unverändert. Sie verändern die Kontakte der Stationen. Die gleiche Pulsfolge wäre auch mit einem festen schnellen Kanal und unterschiedlich langer Pufferung möglich. Die Ausbreitung eines physikalischen Lichtsignals bleibt zu erklären.</p>
+<h3>Eine zweite Probe mit externen Raumzeiten</h3>
+<p>In drei flachen, homogenen Vergleichsräumen hängt der Skalenfaktor a von der konformen Zeit η ab. Mit einer Ereignisdichte proportional zu a⁻⁴ lässt sich dieselbe zufällige Punktmenge mit denselben Kausalkontakten benutzen. Die Dichte kompensiert den Faktor a⁴ im Vierervolumen. Eine universelle konstante Dichte würde diese Freiheit einschränken.</p>
+<p>Wir setzen nun ideale mitbewegte Uhren ein. Licht läuft ab η = 0 zum Empfänger bei η = ½ und zurück bis η = 1. Die expandierenden Referenzen beginnen mit derselben Vorgeschichte und demselben Anfangswert der Expansionsrate. Der Faktor 1 + z vergleicht Wellenperioden auf dem Hinweg.</p>
+<table><thead><tr><th>Referenz</th><th>1 + z</th><th>Radar<wbr>distanz</th><th>Kontakt<wbr>verhältnis</th></tr></thead><tbody><tr><td>Statisch</td><td>1</td><td>1/2</td><td>1</td></tr><tr><td>Staub</td><td>25/16</td><td>19/24</td><td>91/76</td></tr><tr><td>Beschleunigt</td><td>16/9</td><td>1</td><td>4/3</td></tr></tbody></table>
+<p>Das Kontaktverhältnis vergleicht die Reichweiten zweier Empfangskegel, normiert mit den externen Zeitabständen. Die Geometrien sind hier vorgegeben. X wurde am abgeschlossenen Anfang ausgewertet.</p>
+<footer><span>Getrennte Referenzrechnung · c = 1</span><span>04 / 05</span></footer></section>
+
+<section><header><span>N96–N98 &nbsp; / &nbsp; Entscheidung</span><span>P3 HOLD</span></header>
+<h2>Wo fehlt die physikalische Regel?</h2>
+<h3>Bilanz an der Gabel</h3>
+<p>Bei zwei Armen ist die über die Gabel summierte Zeitreaktion in Einheiten k für alle drei Signalwege exakt −704157/512. Die letzten Stationsorte benötigen je nach Kanal unterschiedliche Randreaktionen, die in allen Fällen von null abweichen. Die gemeinsame Schnittbilanz legt den Signalweg also nicht fest. Die Energie zum Betreiben der Geräte und zur Übertragung der Pulse ist offen.</p>
+<h3>Bilanz in den Raumzeiten</h3>
+<p>Die abbremsende Staubreferenz hat den Verzögerungsparameter q = +½, das beschleunigte Beispiel q = −½. Beide lassen sich mit den homogenen Einstein-Gleichungen beschreiben, wenn man die passende Aufteilung auf Staub und Vakuum vorgibt. Im beschleunigten Beispiel erhält der Staub Energie aus dem Vakuumanteil. Beim Wechsel aus dem gemeinsamen Vorlauf ist ein zusätzlicher Transfer nötig.</p>
+<p>Man kann sogar q = X oder q = −X einsetzen und die zugehörigen Bilanzen erfüllen. Damit gibt man die Richtung der Anfangsbeschleunigung von aussen vor. Eine lokale Übertragung der Information von F auf einen homogenen Druck wäre eigens zu begründen.</p>
+<aside><strong>N98 · Astronomischer Test ausgesetzt.</strong> Eine eigenständige Vorhersage erfordert eine begründete Uhrregel, einen Signalweg und die dynamische Bilanz der beteiligten Geräte. Erst dann kann ein Vergleich mit Beobachtungen die Theorie prüfen. Es wurde kein Datenfit durchgeführt.</aside>
+<h3>Nachrechnung und Quellen</h3>
+<p>Sechs Programme prüfen unter Python 3.12 mit exakten Brüchen unter anderem 34 Armformen, neun Stationsordnungen, 18 Pulszüge und drei externe Geometrien. Die allgemeinen Aussagen sind in den Herleitungen begründet. Alle Prüfungen sind intern. Für den separaten Staubball bleiben alle acht Entscheidungen offen. Pilotradien 0/8 und P3-Prüfpunkte 0/60.</p>
+<small><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n89_n98_v1_0/pruefung/Entscheidung.md">Entscheidung und Prüfcode</a> · <a href="https://arxiv.org/abs/gr-qc/9904062">Rideout und Sorkin</a> · <a href="https://arxiv.org/abs/0708.0170">Perlick</a> · <a href="https://arxiv.org/abs/astro-ph/9905116">Hogg</a> · <a href="https://arxiv.org/abs/1203.6776">Wands et al.</a> · <a href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n80_n88_v1_0/index.html">Vorserie</a> · <a href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/de/index.html">Projekt</a></small>
+<footer><span>X6-SCALE · Abschluss der Serie N89–N98</span><span>05 / 05</span></footer></section></main>
+<script>
+const input=document.querySelector('#takt');
+function fmt(a,b){return a%b===0 ? String(a/b) : a+'/'+b}
+function update(){
+ const j=input.valueAsNumber;
+ document.querySelector('#r').textContent=fmt(j,3);
+ document.querySelector('#ankunft').textContent=[12-j,12+j,12+3*j].map(a=>fmt(a,3)).join(' · ');
+ document.querySelector('#wert').textContent='Relative Frequenz '+fmt(3,j);
+}
+input.addEventListener('input',update);update();
+</script></html>
