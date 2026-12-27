@@ -1,0 +1,77 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wie lange wirkt ein Impuls nach? · X6-SCALE N119–N128</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e6edeb;color:#142d38;font:17px/1.52 Arial,sans-serif}main,nav{max-width:890px;margin:auto}section{background:white;padding:clamp(18px,5vw,62px);margin:20px 0;border-top:5px solid #127267}header,nav,footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.8em;font-weight:bold;color:#12645d}header{letter-spacing:.06em}nav,footer{padding:20px}h1,h2{font:normal clamp(32px,5vw,51px)/1.07 Georgia,serif;margin:25px 0 18px;letter-spacing:-.025em}h2{font-size:clamp(27px,4vw,38px)}h3{font-size:1.13em;margin:1.3em 0 .4em}p{margin:.6em 0 1em}a{color:#085f74;text-underline-offset:3px;overflow-wrap:anywhere}.lead{font:1.25em/1.45 Georgia,serif}aside,figure{margin:1.3em 0;padding:1em;background:#edf6f3;border-left:4px solid #118272}figure{border:0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.92em}th,td{text-align:right;padding:.48em .32em;border-bottom:1px solid #c5d8d7}td:first-child,th:first-child{text-align:left}th{color:#176459}small,figcaption{display:block;font-size:.84em;color:#425a67;margin-top:.7em}input{width:100%;accent-color:#157565;min-height:37px}output{display:block;font-weight:bold}.row{display:grid;grid-template-columns:50px auto 78px;align-items:center;gap:.6em;font-size:.86em}.row i{display:block;background:#197467;height:15px}.row b{text-align:right}.row.active i{background:#ba5321}.meter{display:flex;color:white;text-align:center;font-weight:bold}.meter div{padding:12px 0;background:#11766d}.meter div+div{background:#435469}strong{color:#0f6459}.meta{color:#784021;font-size:.88em} @media(max-width:500px){body{font-size:16px}table{font-size:13px}section{margin:8px 0}.row{grid-template-columns:40px auto 62px}header{font-size:11px}}
+@page{size:A4;margin:15mm 17mm}
+@media print{body{font-size:11pt;line-height:1.4;background:white;-webkit-print-color-adjust:exact}section{break-before:page;padding:16px 0 0;margin:0}section:first-child{break-before:auto}nav,footer,.screen{display:none}h1{font-size:31pt}h2{font-size:24pt}h3{margin:1em 0 .4em}p{margin:.5em 0 .85em}figure,aside{margin:1em 0}a{color:inherit}header{font-size:9pt}}
+.bars{display:flex;align-items:center;height:137px;position:relative;background:linear-gradient(transparent 49.6%,#839b99 49.6% 50.4%,transparent 50.4%)}.bars div{flex:1;position:relative;height:100%}.bars i{width:55%;position:absolute;left:22%;background:#137469}.bars .neg{background:#b14b26;top:50%}.bars .pos{bottom:50%}.bars span{position:absolute;bottom:-21px;left:0;width:100%;text-align:center;font-size:13px}.bars+figcaption{margin-top:32px}td,th{overflow-wrap:anywhere}.bars i{min-height:1px}figure{margin:1em 0} @media print{.bars{height:110px}footer{display:none}} </style>
+<nav><a href="../../../../de/index.html">← Forschungsportal</a><a href="X6_SCALE_N119_N128.pdf">Bericht als PDF</a><a href="X6_SCALE_N119_N128_Pruefpaket.zip">Prüfpaket ZIP</a><a href="SHA256SUMS">SHA-256</a></nav>
+<main><section id="ergebnis"><header><span>X6-SCALE &nbsp; / &nbsp; N119–N128</span><time datetime="2026-12-27">27. Dezember 2026</time><span>01 / 04</span></header>
+<h1>Wie lange wirkt ein Impuls nach?</h1>
+<p class="lead">Zwei Stationsketten empfangen eine Störung. Ihre Zeitfehler wachsen, wenn man die bisherigen Gleichungen frei vorwärts rechnet. Ein zusätzlicher Regler begrenzt die Antwort auf sieben Zeitwerte.</p>
+<p>Die Ketten tauschen Messungen über Wege aus, die drei Schichten brauchen. Der Regler kennt die Zukunft nicht. Er schätzt die fehlenden Werte aus älteren Messungen und seinen letzten sechs Befehlen. Für das gleichförmige Innere aus N112 ergibt sich eine exakte lineare Lösung.</p>
+<figure><div class="bars" aria-label="Gleichsinnige Antwort an den Schichten 4 bis 10, Vorzeichen abwechselnd und Betrag zunehmend">
+<div title="-0.00174768"><i class="neg" style="height:0.1486%"></i><span>4</span></div>
+<div title="0.00368628"><i class="pos" style="height:0.3133%"></i><span>5</span></div>
+<div title="-0.00970053"><i class="neg" style="height:0.8245%"></i><span>6</span></div>
+<div title="0.02471875"><i class="pos" style="height:2.1011%"></i><span>7</span></div>
+<div title="-0.07065150"><i class="neg" style="height:6.0054%"></i><span>8</span></div>
+<div title="0.19317592"><i class="pos" style="height:16.4200%"></i><span>9</span></div>
+<div title="-0.53155322"><i class="neg" style="height:45.1820%"></i><span>10</span></div>
+</div><figcaption>Zeitfehler nach einem gleichsinnigen Einheitsimpuls bei Schicht 0. Die erste Abweichung bei 4 beträgt −0,00175, die letzte bei 10 rund −0,532. Ab 11 ist sie null. Die Stellbefehle laufen noch bis 14.</figcaption></figure>
+<table><thead><tr><th>Bewegung der Arme</th><th>Grösster Stellbetrag</th><th>Summe der Stellquadrate</th></tr></thead><tbody>
+<tr><td>Gleichsinnig</td><td>1 371,13</td><td>3 843 211,40</td></tr><tr><td>Gegensinnig</td><td>1,78</td><td>11,99</td></tr></tbody></table>
+<small>Pro Kanal, gerundet. Amplitude eins auf beiden Armen mit gleichem oder entgegengesetztem Vorzeichen. Die Lastquadrate sind keine Energieangaben.</small>
+<aside><strong>Entscheid N128</strong><br>Wir behalten die stationäre Wirkung für vorgegebene Ränder und die aktive Lösung als mathematischen Vergleich. Ein autonomer Antrieb mit geschlossener physikalischer Bilanz bleibt offen.</aside>
+<p class="meta">Interne Prüfung · P3 HOLD · Pilotradien 0/8 · Prüfpunkte 0/60</p></section>
+<section><header><span>N119–N121 &nbsp; / &nbsp; Speicher</span><span>02 / 04</span></header>
+<h2>Was kommt zum Sender zurück?</h2>
+<p class="lead">Zuerst prüfen wir einen getrennten Versuch. Jede Station behält einen Teil des eingehenden Signals. Den übrigen Anteil schickt sie zur Gegenseite.</p>
+<p>Der lokale Speicher z ist anfangs leer. Bei jedem Kontakt mischt die Station ihn mit dem Eingang u nach derselben Regel. y ist der Ausgang.</p>
+<aside>Neuer Speicher &nbsp; (3z + 4u) / 5<br>Ausgang &nbsp; (−4z + 3u) / 5</aside>
+<p>Das Quadrat des Speicherwerts plus das Quadrat des Signals bleibt erhalten. Mit der Modellenergie E(v) = v²/2 gilt damit an jedem Schnitt, dass der Zuwachs im Speicher genau der zugeführten Energie abzüglich der abgegebenen entspricht. Bei offenem Ende muss man die Restladung mitzählen.</p>
+<h3>Geschlossener Versuch mit zwei Leitungen</h3>
+<p>Jede der beiden Leitungen enthält drei Plätze. Nur der erste Platz auf dem Weg zu A trägt anfangs den Wert eins. Die Gesamtenergie der acht Plätze einschliesslich beider Speicher bleibt bei 1/2.</p>
+<table><tr><th>Schicht</th><th>Eingang A</th><th>Eingang B</th></tr>
+<tr><td>0</td><td>1</td><td>0</td></tr><tr><td>3</td><td>0</td><td>3/5</td></tr><tr><td>6</td><td>9/25</td><td>−144/625</td></tr></table>
+<p>Der Rücklauf erreicht A nach sechs Schichten. Die Bewegung bleibt beschränkt und kann dauerhaft weiterlaufen. Bei offener Ansteuerung prüfen wir zusätzlich alle 9 840 nichtleeren Folgen mit bis zu acht Eingaben aus −1, 0 und 1.</p>
+<h3>Die Grenze aus N110 bleibt</h3>
+<p>Gleiche bisherige Eingänge führen zum gleichen Speicherzustand. Bei unbekanntem Ende kann die sofort benötigte Last an A₁₄ dennoch unterschiedlich sein. Der kleinste maximale Fehler bleibt 737953/4096 in Einheiten von zk. Die Energie der alten Stützen und des Schalters bleibt unbestimmt.</p>
+</section>
+<section><header><span>N122–N124 &nbsp; / &nbsp; Stabilität</span><span>03 / 04</span></header>
+<h2>Wie genau muss der Regler das Modell kennen?</h2>
+<p class="lead">Jetzt kehren wir zu den Zeitgleichungen von N112 zurück. Die aktive Regel benutzt weder die Energie noch die beiden Speicher aus dem ersten Versuch.</p>
+<p>Der erste messbare Zeitfehler entsteht vier Schritte nach dem Impuls. Beide Stationen warten drei weitere Schritte auf gemeinsame Messdaten. Erst dann können sie reagieren. Die verzögerte Gegenwirkung ist teuer.</p>
+<table><tr><th>Erste Reaktion</th><th>Gleichsinnig</th><th>Gegensinnig</th></tr>
+<tr><td>Nach 4 Schritten</td><td>&gt; 2 787,79</td><td>&gt; 1,06</td></tr>
+<tr><td>Nach 7 Schritten</td><td>&gt; 1 190 198,09</td><td>&gt; 2,69</td></tr></table>
+<small>Notwendige Untergrenzen der Summe der Stellquadrate bei beschränkter Antwort auf den Einheitsimpuls aus Ruhe. Der Regler sieht nur Zeitfehler und hat keinen direkten Zugang zur Störung.</small>
+<h3 id="rechner">Eine zusätzliche Nachbarkopplung</h3>
+<p>Wir erhöhen den zentralen Koeffizienten der mit 128 multiplizierten Gleichung um 2κ. Die beiden Nachbarwerte erhalten je −κ zusätzlich. Der Regler erfährt davon nichts. Das ergibt einen genau bestimmbaren Übergang.</p>
+<aside class="screen"><label for="k">Kopplung κ von 0 bis 50</label><input id="k" type="range" min="0" max="50" step="0.01" value="38"><output id="wert" for="k" aria-live="polite"></output></aside>
+<p><strong>Die Grenze liegt bei κ = 38,312622…</strong> Für kleinere nichtnegative Werte bleiben beide Antworten auf beschränkte Eingaben beschränkt. Genau an der Grenze erzeugt ein wechselndes Vorzeichen der Anregung eine unbeschränkte Antwort. Bei κ = 39 reicht dazu schon ein Impuls im gleichsinnigen Kanal.</p>
+<p>Für den Beweis genügt die Summe M der sieben absoluten Antwortwerte. Der kleinere Wert von 32/M entscheidet hier, weil im gleichsinnigen Kanal die Vorzeichen exakt wechseln. Die Grenze gilt nur für diesen Zusatzterm.</p>
+<small>Der Einheitstest normiert eine lineare Rechnung. Seine grösste Zeitabweichung übersteigt bereits den Hintergrundschritt 1/16. Der Test liefert keine nichtlineare Stabilitätsgarantie.</small>
+</section>
+<section><header><span>N125–N128 &nbsp; / &nbsp; Reichweite</span><span>04 / 04</span></header>
+<h2>Eine Schichtzahl ist noch keine Eigenzeit</h2>
+<p>Im geschlossenen Speicherexperiment hat der vollständig gekürzte Wert an A nach j Schritten den Nenner 5<sup>j</sup>. Damit lässt sich das Alter seit der Präparation exakt ablesen, wenn man beliebig grosse Nenner unterscheiden kann. Bei einer Auflösung von 1/128 fallen bereits die Werte der Schichten 19 und 23 in dasselbe Intervall. Die Dauer eines Schritts bleibt frei.</p>
+<h3>Drei Geometrien für dieselbe Zählregel</h3>
+<p>Wir setzen versuchsweise eine Ereignisintensität f, die vom Speicher abhängt. In der konformen Vergleichsgeometrie gilt f = n a⁴. Wir wählen den Skalenfaktor a = 1 + η + cη²/2 und die Dichte n = f/a⁴. Bei gleicher Anfangsrate und identischen Zählstatistiken ergeben sich drei Möglichkeiten.</p>
+<table><tr><th>c</th><th>q am Anfang</th><th>Expansion am Anfang</th></tr>
+<tr><td>0</td><td>+1</td><td>gebremst</td></tr><tr><td>1</td><td>0</td><td>gleichförmig</td></tr><tr><td>2</td><td>−1</td><td>beschleunigt</td></tr></table>
+<p>Die Dichten sind eigens für diesen Vergleich konstruiert. Ein physikalisches Dichtegesetz aus X6 und eine astronomische Vorhersage stehen aus.</p>
+<h3>Gegenrechnung und nächster Test</h3>
+<p>Eine zweite Rechnung gewinnt beide freien Instabilitäten direkt aus der Wirkung. Für die aktive Regel ergibt eine separate Matrixrechnung in beiden Kanälen A¹⁹ ≠ 0 und A²⁰ = 0. Spätestens nach 20 Schritten ohne weitere Störung ist der gemeinsame Registerzustand leer. Diese interne Prüfung setzt exakte Koeffizienten und zuverlässige Übertragung voraus.</p>
+<aside><strong>Nächste Frage</strong><br>Kann ein Stellglied mit begrenzter Kraft und endlichem Energievorrat die verlangten Lasten aufbringen, wenn auch Rückwirkung, Kommunikation und Rücksetzung in seiner Bilanz stehen?</aside>
+<small>27. Dezember 2026 · X6 Spectral Astrolabium · Keine externe Replikation.<br><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n119_n128_v1_0/pruefung">Herleitungen, Prüfcode und Laufprotokolle auf GitHub</a> · Python 3.12 · python3 -IBS verify.py</small>
+</section></main>
+<script>
+const slider=document.getElementById('k'), label=document.getElementById('wert');
+function update(){
+ const k=Number(slider.value), m=0.8352338757794339;
+ const msg=k*m<32?'Beide Kanäle bleiben beschränkt. Obere Schranke für die gleichsinnige Spitzenverstärkung '+(m/(1-k*m/32)).toLocaleString('de-DE',{maximumFractionDigits:3,roundingMode:'ceil'}):'Der gleichsinnige Kanal wird instabil. Ein Impuls genügt.';
+ label.textContent='κ = '+k.toFixed(2).replace('.',',')+' · '+msg;
+}
+slider.addEventListener('input',update);update();
+</script></html>
