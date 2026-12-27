@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N89–N98 · What can three pulses tell us about space?
+
+**27 December 2026** · Two identical clocks exchange three pulses. The clock rule alone can change the measured frequency ratio at fixed causal order and signal delay. **P3 HOLD**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n89_n98_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n89_n98_v1_0/X6_SCALE_N89_N98.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n89_n98_v1_0/X6_SCALE_N89_N98_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n89_n98_v1_0/)
+
 ## X6-SCALE N80–N88 · What changes when the birth count fluctuates?
 
 **27 December 2026** · At the same mean arm count, fluctuations shift an internal clock. The same event rates can occur with static, decelerating or accelerating geometry. **P3 HOLD**
