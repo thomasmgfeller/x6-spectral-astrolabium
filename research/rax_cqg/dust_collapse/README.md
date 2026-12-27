@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N149–N158 · Was verraten zwei alte Uhren?
+
+**27. Dezember 2026** · Dieselben Lasten an den alten Uhren erlauben drei Fortsetzungen. Bei stationär nachgeführten Gewichten trennt die Antwort an A₈ und B₈ alle drei. Welche eintritt, bleibt offen. **P3 HOLD**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n149_n158_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n149_n158_v1_0/X6_SCALE_N149_N158.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n149_n158_v1_0/X6_SCALE_N149_N158_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n149_n158_v1_0/)
+
 ## X6-SCALE N139–N148 · Welche Zukunft passt zur gleichen Wirkung?
 
 **27. Dezember 2026** · Zwei Ordnungen mit je 41 Orten stimmen in der Wirkung und allen ersten Feldableitungen überein. Ein Eingriff an zwei Uhren trennt die Fälle bei festen Gewichten. **P3 HOLD**
