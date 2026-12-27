@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N73–N79 · Kann die Gabel im Staubuniversum wachsen?
+
+**27. Dezember 2026** · Von 196 Ordnungen lässt nur die Gabel ohne Quervergleiche die gemeinsame Uhr im Gleichgewicht. In den untersuchten Staubräumen müssen sich die beiden mitbewegten Arme spätestens in Schicht vier erreichen. **P3 HOLD · Interne Modellprüfung.**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n73_n79_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n73_n79_v1_0/X6_SCALE_N73_N79.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n73_n79_v1_0/X6_SCALE_N73_N79_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n73_n79_v1_0/)
+
 ## X6-SCALE N66–N72 · Was verrät eine wachsende Kette?
 
 **27. Dezember 2026** · Der untersuchte Fünferstart erlaubt keine unendliche Einzelkette mit beschränkten Uhrabständen. Eine Sonde trennt zwei mögliche Expansionsgeschichten und verändert die Reaktionen. **P3 HOLD · Interne Modellprüfung.**
