@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**27. Dezember 2026** · [X6-SCALE N149–N158 · Was verraten zwei alte Uhren?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n149_n158_v1_0/)
+**28. Dezember 2026** · [X6-SCALE N159–N168 · Wann wird eine Spitze frei?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n159_n168_v1_0/)
 
 **X6-QGC-01 · Bildatlas** · [Alle 7 Tafeln ansehen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Bildatlas · PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Bildatlas.pdf) · [Bildpaket und Prüfcode · ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip)
 
@@ -128,6 +128,17 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 ## CST-DUST · Staubball · Wie lässt sich der Radius eines Staubballs aus Kausaldaten bestimmen?
 
 Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
+
+### X6-SCALE N159–N168 · Wann wird eine Spitze frei?
+
+28. Dezember 2026
+
+Zwei aufeinanderfolgende Geburten können eine Spitze entlasten, wenn die neuen Uhren festgehalten werden. Viele Wachstumsregeln erhalten das Verhältnis 720 zu 1 zwischen zwei Varianten. Eine dritte kann beide überholen.
+
+**P3 HOLD · Interne Modellprüfung.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n159_n168_v1_0/index.html)
+- [Wachstumsregeln vergleichen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n159_n168_v1_0/index.html#rechner)
 
 ### X6-SCALE N149–N158 · Was verraten zwei alte Uhren?
 

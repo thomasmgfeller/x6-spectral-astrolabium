@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N159–N168 · When can a tip balance?
+
+**28 December 2026** · Two successive births can balance a tip if the new clocks are held fixed. Many growth rules preserve the odds of 720 to 1 between two variants. A third can overtake both. **P3 HOLD**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n159_n168_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n159_n168_v1_0/X6_SCALE_N159_N168.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n159_n168_v1_0/X6_SCALE_N159_N168_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n159_n168_v1_0/)
+
 ## X6-SCALE N149–N158 · What can two old clocks reveal?
 
 **27 December 2026** · The same loads on the old clocks admit three extensions. Their responses at A₈ and B₈ differ when weights are recomputed at stationarity. Which extension occurs remains open. **P3 HOLD**

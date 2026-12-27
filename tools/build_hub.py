@@ -22,6 +22,7 @@ QGC_01_DATE = '2026-12-23'
 QGC_02_DATE = '2026-12-23'
 QGC_03_DATE = '2026-12-23'
 QGC_04_DATE = '2026-12-23'
+DEC28_DATE = '2026-12-28'
 DEC27_DATE = '2026-12-27'
 DEC26_DATE = '2026-12-26'
 I1_RELAY_SERIES_DATE = '2026-12-25'
@@ -103,7 +104,7 @@ def page(path, title, description, body, lang='en', translations=None, script=Fa
                   'description': description, 'url': canonical(path), 'inLanguage': lang,
                   'isPartOf': {'@type': 'WebSite', 'name': 'X6 Spectral Astrolabium', 'url': BASE}}
     if path in {'index.html', 'de/index.html'}:
-        structured['dateModified'] = DEC27_DATE
+        structured['dateModified'] = DEC28_DATE
     if software:
         structured['about'] = {'@type': 'SoftwareSourceCode', 'name': 'X6 Spectral Astrolabium',
                                'codeRepository': REPO, 'description': description,
@@ -206,8 +207,13 @@ def home(path, data, content, lang):
                  (qgc_base + 'X6_QGC_01_MTP_P0.zip', qgc['zip'])]
     inventory = dust.get('inventory')
     relay_cards, relay_notes = [], []
-    for step in ('N158', 'N148', 'N138', 'N128', 'N118', 'N108', 'N98', 'N88', 'N79', 'N72', 'N65', 'N60', 'N55', 'N50', 'N45', 'N40', 'N35', 'N30', 'N24', 'N18', 'N12', None, *range(40, 23, -1)):
-        if step == 'N158':
+    for step in ('N168', 'N158', 'N148', 'N138', 'N128', 'N118', 'N108', 'N98', 'N88', 'N79', 'N72', 'N65', 'N60', 'N55', 'N50', 'N45', 'N40', 'N35', 'N30', 'N24', 'N18', 'N12', None, *range(40, 23, -1)):
+        if step == 'N168':
+            item = dust['scaleN168']
+            folder = dust_path + 'x6_scale_n159_n168_v1_0/'
+            heading = 'dust-scale-n168-title'
+            report = 'index.html#rechner'
+        elif step == 'N158':
             item = dust['scaleN158']
             folder = dust_path + 'x6_scale_n149_n158_v1_0/'
             heading = 'dust-scale-n158-title'
@@ -322,7 +328,7 @@ def home(path, data, content, lang):
             folder = dust_path + f'x6_scale_i1_{step}_v1_0/'
             heading = f'dust-i1-{step}-title'
             report = f'X6_SCALE_I1_{step}.html#rechner'
-        stamp = '<time datetime="' + (DEC27_DATE if step in ("N65", "N72", "N79", "N88", "N98", "N108", "N118", "N128", "N138", "N148", "N158") else DEC26_DATE if step in ("N30", "N35", "N40", "N45", "N50", "N55", "N60") else I1_RELAY_SERIES_DATE) + '">' + E(item['date']) + '</time>'
+        stamp = '<time datetime="' + (DEC28_DATE if step == 'N168' else DEC27_DATE if step in ("N65", "N72", "N79", "N88", "N98", "N108", "N118", "N128", "N138", "N148", "N158") else DEC26_DATE if step in ("N30", "N35", "N40", "N45", "N50", "N55", "N60") else I1_RELAY_SERIES_DATE) + '">' + E(item['date']) + '</time>'
         targets = [(folder + 'index.html', item['study']),
                    (folder + report, item['report'])]
         if step == 'N148':

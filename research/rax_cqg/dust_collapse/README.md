@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N159–N168 · Wann wird eine Spitze frei?
+
+**28. Dezember 2026** · Zwei aufeinanderfolgende Geburten können eine Spitze entlasten, wenn die neuen Uhren festgehalten werden. Viele Wachstumsregeln erhalten das Verhältnis 720 zu 1 zwischen zwei Varianten. Eine dritte kann beide überholen. **P3 HOLD**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n159_n168_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n159_n168_v1_0/X6_SCALE_N159_N168.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n159_n168_v1_0/X6_SCALE_N159_N168_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n159_n168_v1_0/)
+
 ## X6-SCALE N149–N158 · Was verraten zwei alte Uhren?
 
 **27. Dezember 2026** · Dieselben Lasten an den alten Uhren erlauben drei Fortsetzungen. Bei stationär nachgeführten Gewichten trennt die Antwort an A₈ und B₈ alle drei. Welche eintritt, bleibt offen. **P3 HOLD**
