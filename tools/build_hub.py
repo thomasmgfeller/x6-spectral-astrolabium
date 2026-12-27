@@ -320,6 +320,8 @@ def home(path, data, content, lang):
         stamp = '<time datetime="' + (DEC27_DATE if step in ("N65", "N72", "N79", "N88", "N98", "N108", "N118", "N128", "N138", "N148") else DEC26_DATE if step in ("N30", "N35", "N40", "N45", "N50", "N55", "N60") else I1_RELAY_SERIES_DATE) + '">' + E(item['date']) + '</time>'
         targets = [(folder + 'index.html', item['study']),
                    (folder + report, item['report'])]
+        if step == 'N148':
+            targets.append((dust_path + 'x6_scale_n148_nachtrag_v1_0/index.html', item['supplement']))
         if not relay_cards:
             latest_relay, latest_time, latest_href = item, stamp, targets[0][0]
         relay_cards.append(

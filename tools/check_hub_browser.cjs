@@ -70,12 +70,13 @@ async function main() {
       const scaleN60 = base + 'research/rax_cqg/dust_collapse/x6_scale_n56_n60_v1_0/';
       const scaleN65 = base + 'research/rax_cqg/dust_collapse/x6_scale_n61_n65_v1_0/';
       const scaleN148 = base + 'research/rax_cqg/dust_collapse/x6_scale_n139_n148_v1_0/';
+      const note148 = base + 'research/rax_cqg/dust_collapse/x6_scale_n148_nachtrag_v1_0/';
       const orderCard148 = page.locator('article.dust-case').first();
       assert.equal(await orderCard148.getAttribute('aria-labelledby'), 'dust-scale-n148-title');
       assert.equal(await orderCard148.locator('time').innerText(), todayLabel);
       assert.match(await orderCard148.innerText(), /P3 HOLD/);
       assert.deepEqual(await orderCard148.locator('a').evaluateAll(links => links.map(a => a.href)),
-                       [scaleN148 + 'index.html', scaleN148 + 'index.html#rechner']);
+                       [scaleN148 + 'index.html', scaleN148 + 'index.html#rechner', note148 + 'index.html']);
       const scaleN138 = base + 'research/rax_cqg/dust_collapse/x6_scale_n129_n138_v1_0/';
       const energyCard = page.locator('article.dust-case').nth(1);
       assert.equal(await energyCard.getAttribute('aria-labelledby'), 'dust-scale-n138-title');
@@ -424,6 +425,19 @@ async function main() {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await page.setViewportSize(orderView);
       checks.push((lang || 'en') + ' N139–N148 mixed response and downloads');
+      await page.goto(note148 + 'index.html');
+      for (const [q, r, marks] of [['256','1','12'], ['128','0','2'], ['128','1','4'], ['256','0','6']]) {
+        await page.selectOption('#q', q);
+        await page.selectOption('#r', r);
+        assert.equal(await page.locator('#anzahl').innerText(), marks);
+        assert.equal(await page.locator('#weg').innerText(), '0,000000');
+      }
+      await page.locator('#zeit').press('Home');
+      assert.equal(await page.locator('#anzahl').innerText(), '0');
+      await page.setViewportSize({width:320,height:680});
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await page.setViewportSize(orderView);
+      checks.push((lang || 'en') + ' N148 addendum, four counter histories');
       await page.goto(scaleN138 + 'index.html');
       await checkStudy(scaleN138, [
         ['SHA256SUMS', '1b8b8af9a6b554afd782d934d4c9828221f4e93f2bd35bb0156dcc141a5229f4'],

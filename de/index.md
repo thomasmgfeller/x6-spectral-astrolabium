@@ -139,6 +139,7 @@ Zwei Ordnungen mit je 41 Orten stimmen in der Wirkung und allen ersten Feldablei
 
 - [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n139_n148_v1_0/index.html)
 - [Elternränge vergleichen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n139_n148_v1_0/index.html#rechner)
+- [Nachtrag · 1 000 Takte →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n148_nachtrag_v1_0/index.html)
 
 ### X6-SCALE N129–N138 · Reicht die Energie rechtzeitig?
 

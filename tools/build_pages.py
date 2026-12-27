@@ -84,6 +84,9 @@ RUNTIME_FILES = {
     'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/SHA256SUMS',
     'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/Stellungen.csv',
     'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/Messplan.json',
+    # N148 supplement. Static interactive ledger and offline verification.
+    *(f'research/rax_cqg/dust_collapse/x6_scale_n148_nachtrag_v1_0/{name}'
+      for name in ('README.md', 'SHA256SUMS', 'X6_N148_Nachtrag.zip')),
     # N139–N148. HTML and PDF are included by suffix.
     *(f'research/rax_cqg/dust_collapse/x6_scale_n139_n148_v1_0/{name}'
       for name in ('README.md', 'SHA256SUMS', 'X6_SCALE_N139_N148_Pruefpaket.zip')),
