@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N129–N138 · Can energy arrive in time?
+
+**27 December 2026** · Two stations have enough energy between them. One runs short just when it has to act. The study tests a second transfer line and the cost of rounding sensor readings. **P3 HOLD**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n129_n138_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n129_n138_v1_0/X6_SCALE_N129_N138.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n129_n138_v1_0/X6_SCALE_N129_N138_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n129_n138_v1_0/)
+
 ## X6-SCALE N119–N128 · How long does a pulse persist?
 
 **27 December 2026** · An added controller limits the timing response to seven samples per pulse. A small change in neighbour coupling can destabilise the linear model again. The energy supply remains open. **P3 HOLD**
