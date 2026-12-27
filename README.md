@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N73–N79 · Can the fork grow in a dust universe?
+
+**27 December 2026** · Only one of 196 orders balances the shared clock. It has no cross-relations. In the tested dust backgrounds, the two fixed comoving arms must reach each other by layer four. **P3 HOLD · Internal model test.**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n73_n79_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n73_n79_v1_0/X6_SCALE_N73_N79.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n73_n79_v1_0/X6_SCALE_N73_N79_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n73_n79_v1_0/)
+
 ## X6-SCALE N66–N72 · What can a growing chain tell us?
 
 **27 December 2026** · The tested five-child start rules out an infinite single chain with bounded clock gaps. A probe distinguishes two expansion histories and changes the reactions. **P3 HOLD · Internal model test.**
