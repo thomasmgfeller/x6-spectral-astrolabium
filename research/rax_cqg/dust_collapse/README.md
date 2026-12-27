@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N61–N65 · Welche Kette kann weiterwachsen?
+
+**27. Dezember 2026** · Vier offene Uhren tragen ein gleichmässiges Gitter. Eine erhaltene Reaktionssumme verhindert bei den untersuchten Fünferstarts die Annäherung an dieses Gitter. **P3 HOLD · Interne Modellprüfung.**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n61_n65_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n61_n65_v1_0/X6_SCALE_N61_N65.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n61_n65_v1_0/X6_SCALE_N61_N65_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n61_n65_v1_0/)
+
 ## X6-SCALE N56–N60 · Wie lange trägt der Ausgleich?
 
 **26. Dezember 2026** · Eine gemeinsame Rechnung gleicht neun Uhren in 18 Störfällen aus. Bei vier offenen Uhren je Strang enden alle geprüften Wege vor Schicht acht. **P3 HOLD · Kollektive Zusatzregel.**

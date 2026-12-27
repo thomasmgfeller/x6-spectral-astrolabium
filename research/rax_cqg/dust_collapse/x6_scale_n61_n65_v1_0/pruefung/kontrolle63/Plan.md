@@ -1,0 +1,3 @@
+# Plan der Gegenprüfung zu N63
+
+Für die erste N56-Ordnung und die Fünfergruppe 25,26,28,29,31 prüfen wir den gesamten Faktorbereich [49/200,401/200]² mit rationalen Intervallen. Eigener Ansatz aus der vollständigen Ordnung, ohne Übernahme der polynomialen Schranke von N63. Bilde eine gemeinsame untere Schranke der an den Strang abgegebenen Reaktionssumme aus Armbeiträgen. Verkleinere die Rechtecke bei Bedarf durch Halbierung, brich nach zwölf Teilungstiefen mit offenem Ergebnis ab. Prüfe die Armreaktionen zusätzlich punktweise aus vollständigen Vergangenheiten. Vergleiche mit dem Maximum der gleichförmigen Strangreaktion. Unterscheide die bedingte Folgerung bei tatsächlicher Freigabe aller Kinder von der Existenz einer Freigabe.
