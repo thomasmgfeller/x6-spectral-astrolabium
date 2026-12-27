@@ -1,0 +1,9 @@
+# N108 · Vorabfestlegung der bedingten Kontrolle
+
+27.12.2026. Erst nach dem ersten Git-Commit dieses Plans und der Funktion prognose wird ein getrennt arbeitender Agent die Fälle erzeugen. Es gibt keine beobachteten Daten. Die autonome astronomische X6-Prognose setzt eine abgeleitete Messdynamik voraus und wird separat beurteilt.
+
+Vergleich in drei Raumdimensionen, räumlich flach, konforme Zeit η, konstante positive Poisson-Dichte n, c = 1. Für einen achsengleichen kausalen Diamanten von 0 bis L sei Y(L) der Erwartungswert der Ereigniszahl geteilt durch n π L⁴/24. Modell F = a⁴ = 1 + bη + c₂η² + c₃η³. Eingaben sind nur Y bei L = 1,2,3,4. prognose liefert Y(5), Y(6) und den Verzögerungsparameter q(0) im Grenzwert von rechts. Sie verwendet die normierten Momente des Schnittvolumens und die Beziehung dT = a dη. Rationale Rechnung, kein Nachfit.
+
+Für i = 0,…,31 und j = 1,…,4 sei uⱼ das erste Byte von SHA-256 der ASCII-Zeichenkette S/i/j (S ist der vollständige Kleinbuchstaben-SHA des Plancommits, i und j dezimal ohne führende Nullen). Setze b=(1+u₁)/256, c₂=u₂/512, c₃=u₃/4096. Dazu je eine Gegenprobe mit zusätzlichem Term (1+u₄)η⁴/65536. Der Zielgenerator rechnet direkt mit Schnittvolumina auf beiden Hälften, ohne Import der Prognose, und bestimmt q separat über die Eigenzeitableitungen. Alle Eingaben, Prognosen und Ziele werden protokolliert.
+
+Bestehen verlangt exakte Übereinstimmung aller drei Grössen in allen 32 kubischen Fällen. Zusätzlich müssen bei allen 32 quartischen Fällen beide vorhergesagten Zählmittel abweichen. Unterschiede bei q in dieser zweiten Gruppe sind explorativ. Kein Ausschluss von Fällen. Dies prüft die Implementierung einer bedingten mathematischen Identität an neuen Eingaben. Die vier Erwartungswerte sind weder vier einzelne Zählungen noch eine X6-Herleitung der Modellfamilie.
