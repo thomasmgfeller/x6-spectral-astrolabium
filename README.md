@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N99–N108 · Ten counts, two possible signs
+
+**27 December 2026** · Two expanding spaces at the same constant event density give ten counts with the same joint distribution. One accelerates while the other slows down. The study also tests how a clock responds to a load. P3 HOLD · Internal model test.
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n99_n108_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n99_n108_v1_0/X6_SCALE_N99_N108.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n99_n108_v1_0/X6_SCALE_N99_N108_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n99_n108_v1_0/)
+
 ## X6-SCALE N89–N98 · What can three pulses tell us about space?
 
 **27 December 2026** · Two identical clocks exchange three pulses. The clock rule alone can change the measured frequency ratio at fixed causal order and signal delay. **P3 HOLD**
