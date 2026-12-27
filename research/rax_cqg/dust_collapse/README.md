@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N99–N108 · Zehn Zählungen, zwei mögliche Vorzeichen
+
+**27. Dezember 2026** · Zwei expandierende Räume liefern bei gleicher konstanter Dichte dieselbe Verteilung von zehn Zählungen. Einer beschleunigt, der andere bremst ab. Die Studie untersucht auch die Reaktion einer Uhr auf eine Last. P3 HOLD · Interne Modellprüfung.
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n99_n108_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n99_n108_v1_0/X6_SCALE_N99_N108.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n99_n108_v1_0/X6_SCALE_N99_N108_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n99_n108_v1_0/)
+
 ## X6-SCALE N89–N98 · Was verraten drei Pulse über den Raum?
 
 **27. Dezember 2026** · Zwei baugleiche Uhren tauschen drei Pulse aus. Bei gleicher Ordnung und gleicher Laufzeit kann schon die Ableseregel das gemessene Frequenzverhältnis ändern. **P3 HOLD**
