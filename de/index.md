@@ -3,7 +3,7 @@ Die Evidenz prüfen.
 
 X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und kausale Ordnungen. Beginne mit einem Browserexperiment, erkunde einen Forschungszweig oder rechne eine endliche Referenz nach.
 
-**27. Dezember 2026** · [X6-SCALE N139–N148 · Welche Zukunft passt zur gleichen Wirkung?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n139_n148_v1_0/)
+**27. Dezember 2026** · [X6-SCALE N149–N158 · Was verraten zwei alte Uhren?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n149_n158_v1_0/)
 
 **X6-QGC-01 · Bildatlas** · [Alle 7 Tafeln ansehen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Bildatlas · PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Bildatlas.pdf) · [Bildpaket und Prüfcode · ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip)
 
@@ -128,6 +128,17 @@ Auf dem Vier-Ereignis-Diamanten bleibt die Flussphase bei allen 6 144 Kontrollen
 ## CST-DUST · Staubball · Wie lässt sich der Radius eines Staubballs aus Kausaldaten bestimmen?
 
 Wie gross sind zwei anfangs gleich grosse Staubkugeln verschiedener Masse nach derselben Staubeigenzeit? Die klassischen Zielradien liegen bei 9,578868 und 8,254818. Für die diskrete Vorhersage müssen Masse, Eigenzeit und Oberfläche auf derselben Historie bestimmt werden.
+
+### X6-SCALE N149–N158 · Was verraten zwei alte Uhren?
+
+27. Dezember 2026
+
+Dieselben Lasten an den alten Uhren erlauben drei Fortsetzungen. Bei stationär nachgeführten Gewichten trennt die Antwort an A₈ und B₈ alle drei. Welche eintritt, bleibt offen.
+
+**P3 HOLD · Interne Modellprüfung.**
+
+- [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n149_n158_v1_0/index.html)
+- [25 Uhrenpaare testen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n149_n158_v1_0/index.html#rechner)
 
 ### X6-SCALE N139–N148 · Welche Zukunft passt zur gleichen Wirkung?
 

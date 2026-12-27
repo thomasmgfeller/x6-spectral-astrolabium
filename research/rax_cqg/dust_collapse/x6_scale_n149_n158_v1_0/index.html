@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Was verraten zwei alte Uhren? · X6-SCALE N149–N158</title>
+<meta name="description" content="Rekonstruktion einer Kausalordnung aus stationären Reaktionen, drei exakte Elternmatrizen und die Grenzen einer Auswahl durch Fluktuationen.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8eeed;color:#132e3b;font:17px/1.5 system-ui,sans-serif}
+main,nav{max-width:930px;margin:auto}
+nav,header,footer,.controls,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px 16px}
+nav{font-size:.9rem;padding:20px 12px 2px}
+a{color:#006459;text-underline-offset:3px}
+section{background:white;padding:clamp(16px,5vw,56px);margin:20px 0}
+header,footer{font-weight:650;letter-spacing:.07em;font-size:.77em;text-transform:uppercase;color:#00665d}
+header{padding-bottom:12px;border-bottom:2px solid}
+footer{margin-top:24px;padding-top:12px;border-top:1px solid #acbfbd}
+h1,h2{font:normal clamp(34px,5.35vw,53px)/1.08 Georgia,serif;letter-spacing:-.031em;margin:.58em 0 .4em}
+h2{font-size:clamp(28px,4vw,38px)}h3{font-size:1.12em;margin:1.2em 0 .32em}
+p{margin:.38em 0 .8em}.lead{font:1.25em/1.42 Georgia,serif}
+.label{font-size:.83em;color:#435c67}.note,.math{background:#e8f4f1;padding:13px 16px;border-left:4px solid #01776b;margin:1em 0}
+.math{font:1.12em/1.55 Georgia,serif;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:14px 0;font-size:.94em}
+td,th{padding:8px 7px;border-bottom:1px solid #c7d4d3;text-align:right}td:first-child,th:first-child{text-align:left}th{font-size:.88em;background:#f0f4f3}
+.controls{background:#eff4f4;padding:15px 18px;border-radius:6px;margin:14px 0;font-size:.93em;font-weight:bold}
+select{background:white;border:1px solid #829b99;color:inherit;border-radius:4px;font:inherit;padding:9px;max-width:100%}
+:focus-visible{outline:3px solid #ca6530;outline-offset:3px}
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,30px);margin:18px 0}
+figure{margin:0}figcaption{text-align:center;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);aspect-ratio:1;gap:3px;margin:5px 0}
+.grid span{display:grid;place-items:center;line-height:1;font-weight:650;border-radius:2px}
+.axis{font-size:.8em;color:#455f66}.v0{color:#657787;background:#eef3f3}.v1{background:#b8ded4}.v2{background:#6abaaa}.v3,.v4,.v6{background:#00695f;color:white}.v4{background:#015153}.v6{background:#122d3c}
+span.hit{outline:3px solid #be4b16;outline-offset:-2px}
+output{display:block;font:700 1.6em/1.3 Georgia,serif;text-align:center;color:#a33d10;background:#fcf3ea;border-radius:3px;padding:3px}
+.badge{color:#94401b}.row a{font-weight:600}small{font-size:.85em}
+@media(max-width:620px){body{font-size:16px}.panels{grid-template-columns:1fr;gap:14px}figure{display:grid;grid-template-columns:1fr 2fr;column-gap:12px;align-items:center}figcaption{align-self:end}output{align-self:start;margin-top:8px;font-size:1.32em}.grid{grid-column:2;grid-row:1/3;font-size:.9em;max-width:230px;width:100%}.controls{justify-content:start}td,th{font-size:.84em;padding:6px 3px}td:first-child,th:first-child{overflow-wrap:anywhere}.data td:not(:first-child){white-space:nowrap}select{padding:7px}.math{font-size:1.04em}nav{justify-content:flex-start}}
+@page{size:A4;margin:0}
+@media print{
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:white;font:10.7pt/1.42 Arial,sans-serif}
+main{width:auto}nav,.screen,.controls{display:none}
+section{margin:0;width:210mm;height:296.7mm;break-after:page;position:relative;padding:15mm 16mm 18mm}
+section:last-child{break-after:auto}
+footer{position:absolute;bottom:12mm;left:16mm;right:16mm}h1{font-size:29pt}h2{font-size:24pt}h3{margin-top:1em}
+.lead{font-size:13pt}.panels{gap:7mm;margin:10px 0}.grid{margin:4px 0}td,th{padding:6px}.label{font-size:9.5pt}.note,.math{margin:10px 0;padding:10px 13px}
+}
+</style></head><body>
+<nav><a href="../../../../de/index.html">← X6 Forschungsübersicht</a><a href="X6_SCALE_N149_N158.pdf">PDF</a><a href="X6_SCALE_N149_N158_Pruefpaket.zip" download>Prüfpaket</a><a href="SHA256SUMS">SHA-256</a></nav>
+<main><section>
+<header><span>X6-SCALE &nbsp; / &nbsp; N149–N158</span><time datetime="2026-12-27">27. Dezember 2026</time></header>
+<h1>Was verraten zwei alte Uhren?</h1>
+<p class="lead" id="ergebnis">Dieselben Lasten an den bisherigen Uhren lassen drei Fortsetzungen zu. Eine gemeinsame Probe an den achten Uhren beider Arme unterscheidet sie. Welche Fortsetzung entsteht, bleibt offen.</p>
+<p>Die Gabel aus 23 Orten besteht aus einem Stamm mit Verzweigungspunkt und zwei Armen A und B. Jede neue Spitze hat je einen Elternort pro Arm. Die Tabellen zeigen, wie viele Spitzen zu jedem Elternpaar gehören. Alle drei Fälle haben 18 Spitzen und denselben Wirkungswert.</p>
+<h3 id="rechner">Kreuzreaktion am Rand</h3>
+<p>Wie ändert sich die Reaktion an einer Uhr von B, wenn eine Uhr von A verschoben wird? Alle anderen Uhren bleiben fest. Die Zahlen unter den Matrizen sind die gemischten Ableitungen in Einheiten von z²/2048.</p>
+<div class="controls">
+<label>Arm A <select id="armA"><option>5</option><option>6</option><option>7</option><option selected>8</option><option>9</option></select></label>
+<label>Arm B <select id="armB"><option>5</option><option>6</option><option>7</option><option selected>8</option><option>9</option></select></label>
+<label>Gewichte <select id="modus"><option value="nach">Stationär angepasst</option><option value="fix">Festgehalten</option></select></label>
+</div>
+<div class="panels" aria-live="polite"><figure><figcaption>Variante I</figcaption><div class="grid"><span class="axis">A/B</span><span class="axis">5</span><span class="axis">6</span><span class="axis">7</span><span class="axis">8</span><span class="axis">9</span><span class="axis">5</span><span class="v0" data-ij="5,5">0</span><span class="v0" data-ij="5,6">0</span><span class="v1" data-ij="5,7">1</span><span class="v0" data-ij="5,8">0</span><span class="v1" data-ij="5,9">1</span><span class="axis">6</span><span class="v0" data-ij="6,5">0</span><span class="v0" data-ij="6,6">0</span><span class="v2" data-ij="6,7">2</span><span class="v2" data-ij="6,8">2</span><span class="v0" data-ij="6,9">0</span><span class="axis">7</span><span class="v1" data-ij="7,5">1</span><span class="v2" data-ij="7,6">2</span><span class="v0" data-ij="7,7">0</span><span class="v2" data-ij="7,8">2</span><span class="v1" data-ij="7,9">1</span><span class="axis">8</span><span class="v0" data-ij="8,5">0</span><span class="v2" data-ij="8,6">2</span><span class="v2" data-ij="8,7">2</span><span class="v0 hit" data-ij="8,8">0</span><span class="v0" data-ij="8,9">0</span><span class="axis">9</span><span class="v1" data-ij="9,5">1</span><span class="v0" data-ij="9,6">0</span><span class="v1" data-ij="9,7">1</span><span class="v0" data-ij="9,8">0</span><span class="v0" data-ij="9,9">0</span></div><output id="r0" aria-label="Reaktion I">0</output></figure><figure><figcaption>Variante II</figcaption><div class="grid"><span class="axis">A/B</span><span class="axis">5</span><span class="axis">6</span><span class="axis">7</span><span class="axis">8</span><span class="axis">9</span><span class="axis">5</span><span class="v0" data-ij="5,5">0</span><span class="v0" data-ij="5,6">0</span><span class="v0" data-ij="5,7">0</span><span class="v2" data-ij="5,8">2</span><span class="v0" data-ij="5,9">0</span><span class="axis">6</span><span class="v0" data-ij="6,5">0</span><span class="v2" data-ij="6,6">2</span><span class="v0" data-ij="6,7">0</span><span class="v0" data-ij="6,8">0</span><span class="v2" data-ij="6,9">2</span><span class="axis">7</span><span class="v0" data-ij="7,5">0</span><span class="v0" data-ij="7,6">0</span><span class="v6" data-ij="7,7">6</span><span class="v0" data-ij="7,8">0</span><span class="v0" data-ij="7,9">0</span><span class="axis">8</span><span class="v2" data-ij="8,5">2</span><span class="v0" data-ij="8,6">0</span><span class="v0" data-ij="8,7">0</span><span class="v2 hit" data-ij="8,8">2</span><span class="v0" data-ij="8,9">0</span><span class="axis">9</span><span class="v0" data-ij="9,5">0</span><span class="v2" data-ij="9,6">2</span><span class="v0" data-ij="9,7">0</span><span class="v0" data-ij="9,8">0</span><span class="v0" data-ij="9,9">0</span></div><output id="r1" aria-label="Reaktion II">−8</output></figure><figure><figcaption>Variante III</figcaption><div class="grid"><span class="axis">A/B</span><span class="axis">5</span><span class="axis">6</span><span class="axis">7</span><span class="axis">8</span><span class="axis">9</span><span class="axis">5</span><span class="v0" data-ij="5,5">0</span><span class="v0" data-ij="5,6">0</span><span class="v1" data-ij="5,7">1</span><span class="v0" data-ij="5,8">0</span><span class="v1" data-ij="5,9">1</span><span class="axis">6</span><span class="v0" data-ij="6,5">0</span><span class="v1" data-ij="6,6">1</span><span class="v0" data-ij="6,7">0</span><span class="v3" data-ij="6,8">3</span><span class="v0" data-ij="6,9">0</span><span class="axis">7</span><span class="v1" data-ij="7,5">1</span><span class="v0" data-ij="7,6">0</span><span class="v4" data-ij="7,7">4</span><span class="v0" data-ij="7,8">0</span><span class="v1" data-ij="7,9">1</span><span class="axis">8</span><span class="v0" data-ij="8,5">0</span><span class="v3" data-ij="8,6">3</span><span class="v0" data-ij="8,7">0</span><span class="v1 hit" data-ij="8,8">1</span><span class="v0" data-ij="8,9">0</span><span class="axis">9</span><span class="v1" data-ij="9,5">1</span><span class="v0" data-ij="9,6">0</span><span class="v1" data-ij="9,7">1</span><span class="v0" data-ij="9,8">0</span><span class="v0" data-ij="9,9">0</span></div><output id="r2" aria-label="Reaktion III">−4</output></figure></div>
+<p class="label">Zeile = Rang auf A, Spalte = Rang auf B. Orange markiert das gewählte Rangpaar. Für allgemeine Ränge tragen auch andere Zellen zur Antwort bei.</p>
+<div class="note" id="befund">Bei A₈ und B₈ zählt nur die markierte Zelle. Jede gemeinsame Spitze trägt −4 bei. Die drei Antworten sind verschieden.</div>
+<p><strong>Die Grenze des Versuchs.</strong> Wir vergleichen benachbarte stationäre Lösungen mit verschiedenen Randdaten. Eine Änderung an A sendet damit noch kein physisches Signal an B.</p>
+<p class="screen row"><a href="#auswahl">Warum drei Möglichkeiten?</a><a href="../x6_scale_n148_nachtrag_v1_0/index.html">Nachtrag zu N148</a></p>
+<footer><span>01 &nbsp; / &nbsp; Randprobe</span><span>Interne Modellprüfung · P3 HOLD</span></footer></section>
+
+<section id="auswahl">
+<header><span>X6-SCALE &nbsp; / &nbsp; N149–N153</span><span>Variation und Spektrum</span></header>
+<h2>Der festgehaltene Rand entscheidet, was sichtbar ist</h2>
+<p class="lead">Für die Varianten I und II ist die Wirkung in allen 40 freien Variablen dasselbe Polynom. Selbst höhere Ableitungen in diesen Variablen können die beiden Fälle daher nicht trennen.</p>
+<h3>Welche Grössen sind frei?</h3>
+<p>Vier Stammorte führen zum Verzweigungspunkt F. Die beiden Arme tragen je neun Uhren mit Zeiten 4 bis 12. Alle Spitzen stehen auf 13. Die drei Zeiten F, A₁ und B₁ sowie die 37 Gewichte ausserhalb des Stamms sind frei. Die Wirkung der Vorserie lautet mit z = 1062/137</p>
+<div class="math">S = ∑ⱼ [1024(wⱼ − 1/8)² − wⱼ(19 + zDⱼ)/2]<br>Dⱼ = ∑ᵢ≺ⱼ c(mᵢⱼ)(tⱼ − tᵢ)², &nbsp; c = (1, −9, 16, −8, 0, …).</div>
+<p>Die Zahl mᵢⱼ zählt strikte Zwischenorte. Für eine Spitze mit Elternrängen i und j von 5 bis 9 tragen nur die letzten vier Orte pro Arm bei. Die früheste beteiligte Armuhr hat Rang 2 und ist fest. Der Schichtterm der Spitze ist 2(i+j) − 74. Jede Rangsumme kommt in I und II gleich oft vor. Ordnet man so die neuen Gewichte einander zu, stimmen alle Terme überein.</p>
+<h3>Wie viele positive, negative und verschwindende Richtungen gibt es?</h3>
+<table class="data"><thead><tr><th>Untersuchte Variablen</th><th>I &nbsp; (+, −, 0)</th><th>II &nbsp; (+, −, 0)</th></tr></thead>
+<tbody><tr><td>Alle 82 Felder, auch am Rand</td><td>45, 36, 1</td><td>46, 35, 1</td></tr>
+<tr><td>Alle 41 Zeiten, Gewichte fest</td><td>15, 16, 10</td><td>15, 14, 12</td></tr>
+<tr><td>Alle 41 Zeiten, 37 Gewichte angepasst</td><td>4, 36, 1</td><td>5, 35, 1</td></tr>
+<tr><td><strong>Die 40 freien Felder von N146</strong></td><td><strong>37, 3, 0</strong></td><td><strong>37, 3, 0</strong></td></tr>
+<tr><td>Drei freie Uhren, Gewichte fest</td><td>1, 1, 1</td><td>1, 1, 1</td></tr>
+<tr><td>Drei freie Uhren, 37 Gewichte angepasst</td><td>0, 3, 0</td><td>0, 3, 0</td></tr></tbody></table>
+<p>Die gemeinsame Zeitverschiebung ist eine Nullrichtung, wenn alle Uhren geändert werden dürfen. Der vorgegebene Rand schliesst sie aus. Auf dem freien Raum liegt ein Sattel. Nach stationärer Elimination der Gewichte ist die reduzierte Zeitwirkung lokal maximal.</p>
+<div class="note">Die zweite Variation beschreibt statische Krümmung. Ein zeitliches Stabilitätsurteil erfordert zusätzlich eine Bewegungsgleichung oder eine Fortschreibungsregel für die Felder.</div>
+<footer><span>02 &nbsp; / &nbsp; Freie und vorgegebene Felder</span><span>N149–N153</span></footer></section>
+
+<section>
+<header><span>X6-SCALE &nbsp; / &nbsp; N151 und N154</span><span>Explorative Zusatzproben</span></header>
+<h2>Drei Lösungen für dieselben Lasten</h2>
+<p class="lead">Wir erlauben jedes Elternpaar mit Rängen 5 bis 9 und beliebig viele Spitzen mit gleicher Vergangenheit. Die Rechnung setzt weder 18 neue Orte noch Symmetrie voraus.</p>
+<h3>Von den Lasten zur vollständigen Liste</h3>
+<p>Die stationären Gewichte der Spitzen sind z[4(i+j) − 11]/8192. Die alten Lasten legen die gewichteten Zeilen- und Spaltensummen auf jeweils (82, 172, 270, 188, 98) in Einheiten z/8192 fest. Für die fünf Zeilen bleiben 2, 7, 18, 7 und 2 Möglichkeiten. Genau drei der 3 528 Kombinationen erfüllen auch die Spaltenbedingungen.</p>
+<p>Eine Gegenrechnung nutzt den Rest eins aller Gewichtszähler bei Division durch vier. Zusammen mit den kleinsten und grössten möglichen Gewichten folgen 2, 4, 6, 4 und 2 Spitzen pro Zeile. Schon diese Schranken erzwingen 18 Spitzen. Die anschliessende Rückwärtssuche liefert dieselben drei Matrizen.</p>
+<table><thead><tr><th>Zähler 4(i+j) − 11</th><th>37</th><th>41</th><th>45</th><th>49</th><th>53</th></tr></thead>
+<tbody><tr><td>Häufigkeit in I und II</td><td>2</td><td>4</td><td>6</td><td>4</td><td>2</td></tr><tr><td>Häufigkeit in III</td><td>3</td><td>0</td><td>12</td><td>0</td><td>3</td></tr></tbody></table>
+<p>Die Summe der quadrierten Zähler ist in allen drei Fällen 36 834. Der Wirkungszuwachs ist jeweils 39 088 750 887 / 153 755 648. Die Gewichtsliste der neuen Spitzen schliesst III aus, falls sie wie in N146 vorgegeben ist.</p>
+<h3>Die Elternmatrix aus alten Randreaktionen rekonstruieren</h3>
+<p>Wenn alle anderen Uhren fest bleiben und die 37 Gewichte stationär folgen, gilt für den normierten Block der 25 gemischten Ableitungen R und die Elternmatrix M</p>
+<div class="math">R = −L M Lᵀ, &nbsp; Lₖᵢ = (10 − k)c(i − k), &nbsp; det L = 120.</div>
+<p>Ausserhalb der Schichten 0 bis 3 ist c null. Die Dreiecksmatrix L ist invertierbar. Damit bestimmt R die Elternmatrix in dieser Klasse eindeutig. Bei festen Gewichten verschwindet der gesamte Kreuzblock. Ein anderer Versuch an den Enduhren mit Auslesung der Spitzengruppe 14 ergibt in I fest 2, angepasst 74/45, in II jeweils 0.</p>
+<div class="note"><strong>Wie genau müsste man ablesen?</strong> Für A₈/B₈ genügen vier Modellwirkungswerte bei Verschiebungen ±1/64. Beträgt der Fehler pro Wert weniger als 0,0000143, bleiben alle drei Antworten trennbar. Die Rechnung setzt exakte Verschiebungen voraus.</div>
+<footer><span>03 &nbsp; / &nbsp; Eindeutigkeit im Rangfenster</span><span>Getrennte Zählkontrolle</span></footer></section>
+
+<section>
+<header><span>X6-SCALE &nbsp; / &nbsp; N154–N158</span><span>Auswahl und Wachstum</span></header>
+<h2>Welches Gesetz wählt eine Zukunft?</h2>
+<h3>Die Fluktuationen geben I und II denselben Faktor</h3>
+<p>Für den freien Hesseblock gilt det H = 2048³⁷ det K mit der reduzierten Dreiermatrix K. Beide Varianten liefern dieselbe Determinante ungleich null und dieselbe Signatur 34. Mit identischem Integrationsmass ist der lokale Phasenfaktor für exp(+iλS) gleich i. Auf identischen Gebieten stimmen die Integrale über die freien Felder bei gleichem Mass und gleicher Amplitude sogar exakt überein.</p>
+<p>Gleiche Gewichtung unmarkierter Ordnungen ergibt 1 zu 1. Gewichtet man stattdessen mit dem Kehrwert der Zahl strukturerhaltender Umbenennungen, ergibt sich 720 zu 1 für I gegenüber II. Die Gruppen haben 128 und 92 160 Elemente. Das zusätzliche Mass bestimmt den Unterschied. Daraus folgt keine gemessene Wahrscheinlichkeit.</p>
+<h3>Geburten aus einer gemeinsamen Vergangenheit</h3>
+<p>Eine festgelegte Schicht bei Zeit 13 kann aus den beiden Elternvergangenheiten nach zwei verschiedenen Regeln erzeugt werden. Das Vorzeichen des Koeffizientenpolynoms wählt die Regel. Der Armtausch verhindert dagegen eine deterministische Einzelwahl ausserhalb der Diagonale ohne zusätzliche Asymmetrie. Eine zufällige Reihenfolge mit vorgegebenen Restzahlen benötigt das ganze bisherige Präfix.</p>
+<h3>Gleiche erste Hälfte, verschiedene Endvolumina</h3>
+<p>Drei externe Vergleichsgeometrien stimmen bis zur Hälfte exakt überein. Bei freier Dichte n = a⁻⁴ haben sie danach dieselbe kausale Ordnung, denselben Koordinatenpunktprozess und dieselbe gesamte Eigenzeit. Für die zweite Hälfte setzen wir u = 2η − 1 und a = 1 + s(5u⁴ − 4u³)/2. Das Integral des Zusatzterms verschwindet.</p>
+<table><thead><tr><th>Parameter s</th><th>−1</th><th>0</th><th>+1</th></tr></thead><tbody>
+<tr><td>Enddichte</td><td>16</td><td>1</td><td>16/81</td></tr><tr><td>Endvolumen / Anfang</td><td>1/8</td><td>1</td><td>27/8</td></tr></tbody></table>
+<p>Diese Beispiele setzen Geometrien von aussen. Aus der Gabel ist weder ein Dichtegesetz noch eine kosmologische Expansion abgeleitet.</p>
+<div class="note"><strong>N158 · Interne Gegenrechnung.</strong> Die Feldproben bestätigen 14 Vergleiche von Trägheit und Determinante sowie neun Spurmomente. Der Nachtrag zu N148 reproduziert die 0,028634 E₀ Paararbeit ohne Vakuumtransfer und vier Zähler, die spätestens nach Takt 20 ruhen. Physisches Wachstum bleibt ungeprüft.</div>
+<p class="label"><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n149_n158_v1_0/pruefung">Herleitungen, Quellen und Prüfcode</a> · <a href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n148_nachtrag_v1_0/">N148 mit Vorprüfungen</a> · <a href="https://math.stanford.edu/~andras/205C-2.pdf">Stationäre Phase, Gl. 9</a></p>
+<footer><span>04 &nbsp; / &nbsp; Keine externe Replikation</span><span>Pilotradien 0/8 · P3 0/60 · HOLD</span></footer></section></main>
+<script>
+'use strict';
+const tab=Array.from(document.querySelectorAll('.grid'),el=>Array.from(el.querySelectorAll('[data-ij]')));
+const el=id=>document.getElementById(id);
+const c=k=>[1,-9,16,-8][k]||0;
+function update(){
+ const a=Number(el('armA').value),b=Number(el('armB').value),fixed=el('modus').value==='fix';
+ const vals=tab.map((cells,k)=>{
+   let r=0;
+   for (const cell of cells) {
+     const [i,j]=cell.dataset.ij.split(',').map(Number);
+     cell.classList.toggle('hit',i===a&&j===b);
+     if(!fixed)r-=(10-a)*(10-b)*c(i-a)*c(j-b)*Number(cell.textContent);
+   }
+   el('r'+k).value=r<0?'−'+Math.abs(r):String(r);
+   return r;
+ });
+ const count=new Set(vals).size;
+ el('befund').textContent=fixed?'Bei festen Gewichten bleibt die Kreuzreaktion der alten Arme null.':a===8&&b===8?'Bei A₈ und B₈ zählt nur die markierte Zelle. Jede gemeinsame Spitze trägt −4 bei. Die drei Antworten sind verschieden.':count===3?'Dieses Uhrenpaar trennt alle drei Varianten.':count===2?'Zwei Varianten liefern dieselbe Antwort. Ein anderes Uhrenpaar kann sie trennen.':'Alle drei Antworten stimmen überein.';
+}
+for(const id of ['armA','armB','modus'])el(id).addEventListener('change',update);
+update();
+</script></body></html>

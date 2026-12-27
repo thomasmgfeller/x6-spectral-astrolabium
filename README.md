@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N149–N158 · What can two old clocks reveal?
+
+**27 December 2026** · The same loads on the old clocks admit three extensions. Their responses at A₈ and B₈ differ when weights are recomputed at stationarity. Which extension occurs remains open. **P3 HOLD**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n149_n158_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n149_n158_v1_0/X6_SCALE_N149_N158.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n149_n158_v1_0/X6_SCALE_N149_N158_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n149_n158_v1_0/)
+
 ## X6-SCALE N139–N148 · Can the same action describe two futures?
 
 **27 December 2026** · Two orders on 41 sites have the same action and first derivatives. Perturbing two clocks distinguishes them when the weights stay fixed. **P3 HOLD**
