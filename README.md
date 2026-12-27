@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N109–N118 · When is the boundary load known?
+
+**27 December 2026** · The same history can require different loads at station A₁₄. With an end signal at each layer the load can be calculated three steps later. Disturbances can grow even with cross-links. **P3 HOLD**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n109_n118_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n109_n118_v1_0/X6_SCALE_N109_N118.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n109_n118_v1_0/X6_SCALE_N109_N118_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n109_n118_v1_0/)
+
 ## X6-SCALE N99–N108 · Ten counts, two possible signs
 
 **27 December 2026** · Two expanding spaces at the same constant event density give ten counts with the same joint distribution. One accelerates while the other slows down. The study also tests how a clock responds to a load. P3 HOLD · Internal model test.

@@ -1,0 +1,71 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wann steht die Randlast fest? · X6-SCALE N109–N118</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e6edeb;color:#142d38;font:17px/1.52 Arial,sans-serif}main,nav{max-width:890px;margin:auto}section{background:white;padding:clamp(18px,5vw,62px);margin:20px 0;border-top:5px solid #127267}header,nav,footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.8em;font-weight:bold;color:#12645d}header{letter-spacing:.06em}nav,footer{padding:20px}h1,h2{font:normal clamp(32px,5vw,51px)/1.07 Georgia,serif;margin:25px 0 18px;letter-spacing:-.025em}h2{font-size:clamp(27px,4vw,38px)}h3{font-size:1.13em;margin:1.3em 0 .4em}p{margin:.6em 0 1em}a{color:#085f74;text-underline-offset:3px;overflow-wrap:anywhere}.lead{font:1.25em/1.45 Georgia,serif}aside,figure{margin:1.3em 0;padding:1em;background:#edf6f3;border-left:4px solid #118272}figure{border:0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.92em}th,td{text-align:right;padding:.48em .32em;border-bottom:1px solid #c5d8d7}td:first-child,th:first-child{text-align:left}th{color:#176459}small,figcaption{display:block;font-size:.84em;color:#425a67;margin-top:.7em}input{width:100%;accent-color:#157565;min-height:37px}output{display:block;font-weight:bold}.row{display:grid;grid-template-columns:50px auto 78px;align-items:center;gap:.6em;font-size:.86em}.row i{display:block;background:#197467;height:15px}.row b{text-align:right}.row.active i{background:#ba5321}.meter{display:flex;color:white;text-align:center;font-weight:bold}.meter div{padding:12px 0;background:#11766d}.meter div+div{background:#435469}strong{color:#0f6459}.meta{color:#784021;font-size:.88em} @media(max-width:500px){body{font-size:16px}table{font-size:13px}section{margin:8px 0}.row{grid-template-columns:40px auto 62px}header{font-size:11px}}
+@page{size:A4;margin:15mm 17mm}
+@media print{body{font-size:11pt;line-height:1.4;background:white;-webkit-print-color-adjust:exact}section{break-before:page;padding:16px 0 0;margin:0}section:first-child{break-before:auto}nav,footer,.screen{display:none}h1{font-size:31pt}h2{font-size:24pt}h3{margin:1em 0 .4em}p{margin:.5em 0 .85em}figure,aside{margin:1em 0}a{color:inherit}header{font-size:9pt}}
+</style>
+<nav><a href="../../../../de/index.html">← Forschungsportal</a><a href="X6_SCALE_N109_N118.pdf">Bericht als PDF</a><a href="X6_SCALE_N109_N118_Pruefpaket.zip">Prüfpaket ZIP</a><a href="SHA256SUMS">SHA-256</a></nav>
+<main><section id="ergebnis"><header><span>X6-SCALE &nbsp; / &nbsp; N109–N118</span><time datetime="2026-12-27">27. Dezember 2026</time><span>01 / 04</span></header>
+<h1>Wann steht die Randlast fest?</h1>
+<p class="lead">An Station A₁₄ ist die bisherige Geschichte bekannt. Wie stark muss man die Uhr dort festhalten? Die Antwort hängt davon ab, wie viele Stationen noch folgen.</p>
+<p>Wir betrachten zwei parallele Ketten mit Querverbindungen. Die Zeiten sind vorgegeben. Eine Last bezeichnet hier den Zusatz zur Ableitung der Wirkung, der die innere Reaktion ausgleicht. Im Versuch mit 43 Orten sind 28 Zeitlasten ungleich null. Zwei Rechenwege stimmen an allen Orten überein.</p>
+<figure id="rechner"><strong>Eine Vergangenheit, fünf mögliche Lasten</strong>
+<figcaption>Letzte Station &nbsp;·&nbsp; Last an A₁₄ in Einheiten zk, gerundet</figcaption>
+<div class="row"><span>14</span><i style="width:79.52%"></i><b>286,53</b></div>
+<div class="row"><span>15</span><i style="width:78.31%"></i><b>282,19</b></div>
+<div class="row active"><span>16</span><i style="width:100%"></i><b>360,33</b></div>
+<div class="row"><span>17</span><i style="width:38.55%"></i><b>138,92</b></div>
+<div class="row"><span>≥ 18</span><i style="width:0"></i><b>0,00</b></div>
+<div class="screen"><label for="ende">Ende wählen (18 steht für 18 oder später)</label><input type="range" min="14" max="18" value="16" id="ende"><output id="wert" for="ende"></output></div>
+<figcaption>Die höchste Last entsteht zwei Schritte vor dem Ende. Ab vier weiteren Schritten gleichen sich alle Beiträge an A₁₄ aus.</figcaption></figure>
+<h3>Was sich im Voraus garantieren lässt</h3>
+<p>Selbst wenn die Fortsetzung über 14 hinaus feststeht, bleiben die Enden 16 und 18 möglich. Sie verlangen 737953/2048 und 0. Der beste feste Kompromiss liegt genau in der Mitte. Sein grösster Fehler beträgt <strong>737953/4096 ≈ 180,16</strong>.</p>
+<p>Mit einer verlässlichen Stoppmeldung pro abgeschlossener Schicht sinkt der kleinste garantierbare Maximalfehler nach zwei Schichten auf 8891/128 und nach drei auf null. Dann lässt sich die Last nachtragen. Die ursprüngliche Stütze hätte bereits an A₁₄ wirken müssen.</p>
+<small>N109–N110 · z = 1062/137, k = z/4096. Alle Lasten sind dimensionslose Modellgrössen. <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n109_n118_v1_0/pruefung/rand/Herleitung.md">Inventar und Vorzeichen</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n109_n118_v1_0/pruefung/kontrolle/Herleitung.md">Gegenrechnung</a></small>
+</section>
+<section><header><span>N110–N112 &nbsp; / &nbsp; GERÄT UND STABILITÄT</span><span>02 / 04</span></header>
+<h2>Wer trägt die Gegenlast?</h2>
+<p class="lead">Die Schwinger geben ihre Energie vollständig weiter. Die Kräfte, welche die Stationszeiten festhalten, bleiben dennoch zu erklären.</p>
+<p>Ein zusätzlicher Schalter an B₃ aktiviert eine gewichtsabhängige Kopplung. Bei gleichem Eingabebit +1 verschiebt er die benötigte Last an A₀ um 81/5120000 in Einheiten z. Das vergleicht zwei fertig gelöste Randprobleme. Daraus folgt keine Nachricht in die Vergangenheit.</p>
+<p>Die acht einlaufenden Wege des Zusatzgeräts tragen insgesamt die Energie ω, davon sechs anfangs null. Dieselbe Energie verteilt sich am Ende auf zwei lokale und sechs quer auslaufende Wege. Alle 300 Schnittprüfungen bestehen. Auch die Summe der X6-Zeitlasten ist null. Für eine physikalische Arbeitsbilanz fehlen Bewegungen, Speicher und Energieaufwand der Stützen und des Schalters.</p>
+<h3>Wie ein einzelner Ausschlag zurückgenommen werden kann</h3>
+<p>Auf einem gleichförmigen Arm ohne Querwege berechnen wir die Zeiten vom Anfang aus. Ein einzelner unkompensierter Impuls regt wachsende Störungen an. Für endliche rationale Lastfolgen aus Ruhe lässt sich die kleinste nötige Spanne exakt bestimmen.</p>
+<table><tr><th>Gewünschte lineare Antwort</th><th>Positionen</th></tr><tr><td>Lineare Drift noch erlaubt</td><td>7</td></tr><tr><td>Beschränkt, bleibender Versatz erlaubt</td><td>8</td></tr><tr><td>Vollständige Rückkehr nach endlicher Zeit</td><td>9</td></tr></table>
+<p>Die Spanne zählt vom ersten bis zum letzten von null verschiedenen Lastwert. Auch die volle nichtlineare Rechnung liefert für eine isolierte Verschiebung um 1/256 neun Lasten. Ihre Erzeugung wird von aussen vorgegeben.</p>
+<aside><strong>Zusatzprüfung mit Querwegen</strong><br>Im verlängerten Stationspaar ohne Zusatzgerät wachsen sowohl gleichsinnige als auch gegensinnige lineare Störungen. Bei einer gleichsinnigen Mode wechselt das Vorzeichen und der Betrag wächst pro Schritt um einen Faktor über 2,618. Das ist eine lokale Stabilitätsaussage für das gleichförmige Innere.</aside>
+<small><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n109_n118_v1_0/pruefung/stabil/Herleitung.md">Arm und Rückkehr</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n109_n118_v1_0/pruefung/quer/Herleitung.md">Beide Bewegungsrichtungen</a> · Geregelte Stützen könnten das Ergebnis verändern.</small>
+</section>
+<section><header><span>N113–N117 &nbsp; / &nbsp; GRENZEN DER REKONSTRUKTION</span><span>03 / 04</span></header>
+<h2>Gleiche Zählungen, anderer Druck</h2>
+<p class="lead">Ohne autonome Uhr und stabile Randdynamik bleibt der kosmologische Test ausgesetzt. Wir prüfen getrennt, welche Angaben eine Rekonstruktion mehrdeutig lassen.</p>
+<h3>Eine verborgene Umdrehung</h3>
+<p>Im Zusatzgerät drehen sich die Schwinger pro Schritt um eine ganze Zahl von Vierteldrehungen. Erhöhen wir diese Zahl um vier, treffen alle abgetasteten Zustände bei fester Mischung unverändert ein. Zwischen den Ablesungen läuft der Schwinger schneller. Eine unabhängige Energieeichung könnte den Unterschied sichtbar machen.</p>
+<h3>Drei mögliche Gesetze für die Ereignisdichte</h3>
+<p>In einer extern vorgegebenen flachen Raumzeit schreiben wir ℓ = log a für den logarithmischen Skalenfaktor und n für die Dichte je physischem Vierervolumen. Ein Strich bezeichnet die Ableitung nach der konformen Zeit η. Alle drei Modelle starten mit a = n = 1.</p>
+<aside>ℓ′ = 1/(1 − bℓ) &nbsp; · &nbsp; n′ = −(3 + bℓ)nℓ′<br>Für alle drei Werte von b gilt auf |η| ≤ 1/2 dieselbe Ereignisintensität <strong>n a⁴ = exp(η)</strong>.</aside>
+<p>Auch die Anfangssteigungen von n und dem räumlichen Volumen V = a³ stimmen überein. Die zweiten Ableitungen unterscheiden sich. Unter den zusätzlich eingesetzten flachen Friedmann-Gleichungen mit 8πG = c = 1 erhalten wir bei η = 0 und H = 1 folgende Werte.</p>
+<table><tr><th>b</th><th>n″</th><th>V″</th><th>Verzögerung q</th><th>Druck p</th></tr><tr><td>−1/2</td><td>11</td><td>7,5</td><td>+1/2</td><td>0</td></tr><tr><td>0</td><td>9</td><td>9</td><td>0</td><td>−1</td></tr><tr><td>+1/2</td><td>7</td><td>10,5</td><td>−1/2</td><td>−2</td></tr></table>
+<p>Die untersuchten Zählungen können diese Modelle auch bei perfekter Kenntnis der Intensität nicht trennen. Die Dichtegesetze sind konstruierte Gegenmodelle. Welches Gesetz X6 selbst erzeugt, bleibt offen.</p>
+<small><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n109_n118_v1_0/pruefung/skala/Herleitung.md">Herleitung und Quellen</a> · Die Ereignisdichte n und die Energiedichte des Vergleichsfluids sind verschiedene Grössen.</small>
+</section>
+<section><header><span>N116 UND N118 &nbsp; / &nbsp; BEDINGTER TEST</span><span>04 / 04</span></header>
+<h2>Wann darf man entscheiden?</h2>
+<p class="lead">Für drei Messfenster können wir das Vorzeichen der Beschleunigung eingrenzen, wenn bekannt ist, wie schnell sich die Krümmung der Intensitätskurve ändern darf.</p>
+<p>Hier gilt eine andere, engere Modellklasse. Wir setzen n = 1, f = a⁴ und f(0) = f′(0) = 1 voraus. Die zweite Ableitung von f darf sich höchstens um M je Zeiteinheit ändern. Drei normierte Zählmittel L, Z und R bei −s, 0 und s haben jeweils Halbbreite s und maximalen Fehler δ.</p>
+<aside>Schätzwert für q &nbsp; <strong>4[1 − (L − 2Z + R)/s²]</strong><br>Fehlerradius &nbsp; <strong>4[(41/105) M s + 4δ/s²]</strong><br>Enthält das Intervall null, bleibt die Richtung offen.</aside>
+<p>Kleinere Fenster verringern den Fehler durch Mittelung und verstärken zugleich Messfehler. Die Annahme über M begrenzt die Breite einer Störung abhängig von ihrer Stärke. Eine universelle kleinste Länge folgt daraus nicht.</p>
+<figure><strong>540 synthetische Fälle bei M = 1</strong><div class="meter"><div style="width:51.48%">278 richtig</div><div style="width:48.52%">262 offen</div></div><figcaption>139 positive und 139 negative q-Werte korrekt erkannt. Bei 108 der 262 Enthaltungen war q genau null. Alle 540 Intervalle enthielten ihr Ziel.</figcaption></figure>
+<p>In zwei weiteren Fällen war die tatsächliche Änderungsgrenze viermal so gross. Beide Male meldete die Regel eine Richtung, obwohl q = 0 galt. Die Grenze muss unabhängig begründet werden. Die Fallzahlen messen keine astronomische Trefferquote.</p>
+<p class="meta"><b>P3 HOLD</b> · Pilotradien 0/8 · P3 0/60 · Keine astronomische Prognose oder externe Replikation. Die Energiebilanz des Gesamtsystems bleibt offen.</p>
+<small>Interne Studie vom 27. Dezember 2026 · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n109_n118_v1_0/pruefung/probe/Plan.md">Prüfplan</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n109_n118_v1_0/pruefung/probe/Auswertung.md">Auswertung</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n109_n118_v1_0/pruefung/Entscheidung.md">Einzelentscheidungen</a><br>Reproduktion im entpackten Ordner mit Python 3.12 und <code>python3 -IBS verify.py</code>. <a href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n109_n118_v1_0/">Studie mit Download</a></small>
+</section></main><footer><a href="../x6_scale_n99_n108_v1_0/index.html">← N99–N108</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n109_n118_v1_0/pruefung/Entscheidung.md">Prüfentscheid auf GitHub</a></footer>
+<script>
+const slider=document.getElementById('ende');
+function show(){
+ const i=Number(slider.value)-14;
+ document.querySelectorAll('.row').forEach((r,j)=>r.classList.toggle('active',i===j));
+ document.getElementById('wert').textContent='Exakte Last H/(zk) = '+['293403/1024','577915/2048','737953/2048','8891/64','0'][i];
+}
+slider.addEventListener('input',show);show();
+</script></html>

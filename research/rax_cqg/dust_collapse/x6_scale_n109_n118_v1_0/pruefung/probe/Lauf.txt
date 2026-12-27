@@ -1,0 +1,17 @@
+s delta degree | cases inside positive negative abstain wrong q=lo q=hi lo=0 hi=0 q=0
+1/8 0 3 | 10 10 3 3 4 0 5 5 1 1 2
+1/8 0 4 | 10 10 2 2 6 0 0 0 0 0 2
+1/8 1/65536 3 | 80 80 24 24 32 0 5 5 1 1 16
+1/8 1/65536 4 | 80 80 16 16 48 0 0 0 0 0 16
+1/16 0 3 | 10 10 3 3 4 0 5 5 1 1 2
+1/16 0 4 | 10 10 4 4 2 0 0 0 0 0 2
+1/16 1/65536 3 | 80 80 23 23 34 0 5 5 2 2 16
+1/16 1/65536 4 | 80 80 20 20 40 0 0 0 0 0 16
+1/32 0 3 | 10 10 4 4 2 0 5 5 1 1 2
+1/32 0 4 | 10 10 4 4 2 0 0 0 0 0 2
+1/32 1/65536 3 | 80 80 18 18 44 0 5 5 3 3 16
+1/32 1/65536 4 | 80 80 18 18 44 0 0 0 0 0 16
+total | 540 540 139 139 262 0 30 30 9 9 108
+outside | coefficient -4 | q lo hi direction 0 41/70 41/42 1
+outside | coefficient 4 | q lo hi direction 0 -41/42 -41/70 -1
+PASS N118 | conditional intervals only | outside misses 2 | autonomous NOT_RUN
