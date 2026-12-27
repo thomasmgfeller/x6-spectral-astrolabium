@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wann wird eine Spitze frei? · X6-SCALE N159–N168</title>
+<meta name="description" content="Zwei neue Orte entlasten eine Uhr. Prüfungen zu Randlast, Fehlerkorrektur und Wachstum mit interaktivem Vergleich der Chancen.">
+<style>
+
+*{box-sizing:border-box}body{margin:0;background:#e8eeed;color:#132e3b;font:17px/1.5 system-ui,sans-serif}
+main,nav{max-width:930px;margin:auto}
+nav,header,footer,.controls,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px 16px}
+nav{font-size:.9rem;padding:20px 12px 2px}
+a{color:#006459;text-underline-offset:3px}
+section{background:white;padding:clamp(16px,5vw,56px);margin:20px 0}
+header,footer{font-weight:650;letter-spacing:.07em;font-size:.77em;text-transform:uppercase;color:#00665d}
+header{padding-bottom:12px;border-bottom:2px solid}
+footer{margin-top:24px;padding-top:12px;border-top:1px solid #acbfbd}
+h1,h2{font:normal clamp(34px,5.35vw,53px)/1.08 Georgia,serif;letter-spacing:-.031em;margin:.58em 0 .4em}
+h2{font-size:clamp(28px,4vw,38px)}h3{font-size:1.12em;margin:1.2em 0 .32em}
+p{margin:.38em 0 .8em}.lead{font:1.25em/1.42 Georgia,serif}
+.label{font-size:.83em;color:#435c67}.note,.math{background:#e8f4f1;padding:13px 16px;border-left:4px solid #01776b;margin:1em 0}
+.math{font:1.12em/1.55 Georgia,serif;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:14px 0;font-size:.94em}
+td,th{padding:8px 7px;border-bottom:1px solid #c7d4d3;text-align:right}td:first-child,th:first-child{text-align:left}th{font-size:.88em;background:#f0f4f3}
+.controls{background:#eff4f4;padding:15px 18px;border-radius:6px;margin:14px 0;font-size:.93em;font-weight:bold}
+select{background:white;border:1px solid #829b99;color:inherit;border-radius:4px;font:inherit;padding:9px;max-width:100%}
+:focus-visible{outline:3px solid #ca6530;outline-offset:3px}
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,30px);margin:18px 0}
+figure{margin:0}figcaption{text-align:center;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);aspect-ratio:1;gap:3px;margin:5px 0}
+.grid span{display:grid;place-items:center;line-height:1;font-weight:650;border-radius:2px}
+.axis{font-size:.8em;color:#455f66}.v0{color:#657787;background:#eef3f3}.v1{background:#b8ded4}.v2{background:#6abaaa}.v3,.v4,.v6{background:#00695f;color:white}.v4{background:#015153}.v6{background:#122d3c}
+span.hit{outline:3px solid #be4b16;outline-offset:-2px}
+output{display:block;font:700 1.6em/1.3 Georgia,serif;text-align:center;color:#a33d10;background:#fcf3ea;border-radius:3px;padding:3px}
+.badge{color:#94401b}.row a{font-weight:600}small{font-size:.85em}
+@media(max-width:620px){body{font-size:16px}.panels{grid-template-columns:1fr;gap:14px}figure{display:grid;grid-template-columns:1fr 2fr;column-gap:12px;align-items:center}figcaption{align-self:end}output{align-self:start;margin-top:8px;font-size:1.32em}.grid{grid-column:2;grid-row:1/3;font-size:.9em;max-width:230px;width:100%}.controls{justify-content:start}td,th{font-size:.84em;padding:6px 3px}td:first-child,th:first-child{overflow-wrap:anywhere}.data td:not(:first-child){white-space:nowrap}select{padding:7px}.math{font-size:1.04em}nav{justify-content:flex-start}}
+@page{size:A4;margin:0}
+@media print{
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:white;font:10.7pt/1.42 Arial,sans-serif}
+main{width:auto}nav,.screen,.controls{display:none}
+section{margin:0;width:210mm;height:296.7mm;break-after:page;position:relative;padding:15mm 16mm 18mm}
+section:last-child{break-after:auto}
+footer{position:absolute;bottom:12mm;left:16mm;right:16mm}h1{font-size:29pt}h2{font-size:24pt}h3{margin-top:1em}
+.lead{font-size:13pt}.panels{gap:7mm;margin:10px 0}.grid{margin:4px 0}td,th{padding:6px}.label{font-size:9.5pt}.note,.math{margin:10px 0;padding:10px 13px}
+}
+
+h1,h2{font-weight:400}td,th{overflow-wrap:anywhere}b,strong{font-weight:700}
+.track{background:#edf1f2;display:block;height:14px;position:relative;overflow:hidden}.track span{display:block;height:100%;background:#007266}
+.trio{display:grid;grid-template-columns:30px auto 86px;align-items:center;gap:10px 12px;padding:15px 0}
+.trio strong{text-align:right;font-variant-numeric:tabular-nums}
+.trio .track:nth-child(5) span{background:#384c64}.trio .track:nth-child(8) span{background:#ae4d20}
+.controls input{accent-color:#006459;width:100%}
+.strip{display:flex;align-items:center;gap:12px;justify-content:space-between;margin:16px 0 12px}
+.node{flex:1;text-align:center;background:#f0f4f3;padding:12px 5px;border-top:4px solid #006459}
+.node b{display:block;font:1.45em Georgia,serif;margin-bottom:5px}.new{background:#e4f3ef}.edge{background:#fff1e4;border-color:#ad471b}
+@media(max-width:530px){.strip{gap:4px;flex-wrap:wrap}.node{flex:1 0 43%;font-size:14px}header,footer{font-size:11px}.trio{grid-template-columns:24px auto 77px}td,th{font-size:13px}h1{font-size:35px}}
+@media print{body{font-size:11.4pt;line-height:1.46}.trio{padding:8px 0}a{text-decoration:none}h3{font-size:13pt}h1{font-size:31pt}.node b{font-size:18pt}footer{font-size:9pt}}
+</style></head><body>
+<nav><a href="../../../../de/index.html">← Forschungsübersicht</a><a href="X6_SCALE_N159_N168.pdf">PDF</a><a href="X6_SCALE_N159_N168_Pruefpaket.zip" download>Prüfpaket</a><a href="SHA256SUMS">SHA-256</a></nav>
+<main>
+<section>
+<header>X6-SCALE &nbsp; / &nbsp; N159–N168 <time datetime="2026-12-28">28. Dezember 2026</time></header>
+<h1>Wann wird eine Spitze frei?</h1>
+<p class="lead" id="ergebnis">Eine einzelne weitere Geburt erhöht die Last oder lässt sie bestehen. Zwei aufeinanderfolgende Geburten können sie genau ausgleichen. Die neuen Enden müssen dabei gehalten werden.</p>
+<p>Eine Gabel mit 23 Orten besteht aus einem Stamm und zwei Armen. Jede der 18 neuen Spitzen verbindet einen Elternort von jedem Arm. Drei Anordnungen I, II und III belasten alle alten Uhren gleich. Wir prüfen, was geschieht, wenn jede Spitze zwei eigene Nachfolger erhält.</p>
+<div class="strip" aria-label="Aufbau und Zahl der Orte">
+<div class="node"><b>23</b>alte Orte</div><div class="node new"><b>+ 18</b>Spitzen e</div><div class="node edge"><b>+ 18</b>Nachfolger f</div><div class="node edge"><b>+ 18</b>Enden g</div></div>
+<p class="label">77 Orte im erweiterten Modell. Die 18 Zeiten der früheren Spitzen sind stationär. Die 36 neuen Uhren f und g tragen Randlasten.</p>
+<h3>Eine alte Uhr unterscheidet die drei Fälle</h3>
+<p>Wir vergleichen die Reaktion an der achten Uhr von Arm A vor und nach dem Anbau. Zwei getrennte Rechenwege bestätigen die folgenden Änderungen in Modelleinheiten.</p>
+<table><thead><tr><th>Variante</th><th>Änderung an A₈</th><th>Frühere Spitzen mit R = 0</th></tr></thead>
+<tbody><tr><td>I</td><td>131,003676</td><td>18 von 18</td></tr><tr><td>II</td><td>167,409030</td><td>18 von 18</td></tr><tr><td>III</td><td>138,824212</td><td>18 von 18</td></tr></tbody></table>
+<p>Die Werte sind gerundet. Der kleinste Abstand ist grösser als 7,8205. Selbst bei einem absoluten Gesamtfehler von 3,91 auf die Änderung bleiben die drei Bereiche getrennt.</p>
+<div class="note"><strong>Was das zeigt.</strong> Der Vergleich zweier stationärer Lösungen unterscheidet die Anordnungen. Er setzt feste Randzeiten voraus. Wie sich diese Uhren einstellen und wie man die Änderung mit endlicher Signallaufzeit misst, bleibt offen.</div>
+<p class="screen"><a href="#rechner">Zum interaktiven Vergleich der Geburtsregeln ↓</a></p>
+<footer><span>X6-SCALE · Interne Prüfung</span><span>1 / 6</span></footer>
+</section>
+<section>
+<header>N159 und N160 <span>Sprung und Weitergabe</span></header>
+<h2>Wohin geht die Reaktion?</h2>
+<p>Für eine freie Uhr bedeutet Stationarität, dass die Ableitung R der Wirkung S nach ihrem Wert t verschwindet. Das ist eine statische Bedingung. Ein äusserer Halter darf eine von null verschiedene Reaktion aufnehmen.</p>
+<h3>N159 · Die erste Bilanz</h3>
+<p>Ein maximales Ereignis e ändert keine älteren Intervalle. Mit z = 1062/137 aus der Präparation in N68, den Gewichten w und dem Koeffizienten c für die Zahl strikter Zwischenorte gilt bei unveränderten alten Uhren</p>
+<div class="math">ΔR<sub>k</sub> = zw<sub>e</sub> c(n<sub>ke</sub>)(t<sub>e</sub> − t<sub>k</sub>) für Vorgänger k.<br>R<sub>e</sub> + Σ<sub>k alt</sub> ΔR<sub>k</sub> = 0.</div>
+<p>Die Faktoren 1, −9, 16, −8 erfassen die letzten vier Vorgänger je Arm. Sie liefern pro Arm das erste Moment −1. Alle Elternränge liegen zwischen 5 und 9. Die drei freien alten Uhren F, A₁ und B₁ liegen ausser Reichweite. Damit ist ihr Summensprung J null. Die neue Spitze trägt +2zw<sub>e</sub>, der alte Rand −2zw<sub>e</sub>.</p>
+<p>Wenn nach einer Geburt alle inneren Uhren einschliesslich e wieder stationär werden und der Rand gleich bleibt, ist die Summe der Randreaktionen vor und nach der Einstellung jeweils null. Einzelne Randwerte dürfen sich ändern. Der sofortige Sprung allein belegt keinen Energieverlust.</p>
+<h3>N160 · Warum zwei weitere Orte genügen</h3>
+<p>Ein unmittelbarer Nachfolger liefert bei positivem Gewicht und wachsender Zeit einen positiven Beitrag. Erst der zweite Ort einer Kette e vor f vor g nutzt den negativen Koeffizienten −9. Wir setzen t<sub>e</sub> = 13, t<sub>f</sub> = 13 + x mit x = 1/64 und t<sub>g</sub> = 13 + y. Mit U, V, W als Gewichten in Einheiten z/4096 lautet die Bedingung</p>
+<div class="math">2U + xV − 9yW(y) = 0, &nbsp; x &lt; y &lt; 1/4.</div>
+<p>Das Polynom fällt im Intervall streng und wechselt an dessen Enden das Vorzeichen für 22 von 25 Elternpaaren. Bei den drei übrigen Paaren würde das Gewicht von f negativ. Alle 19 tatsächlich belegten Typen bestehen. R<sub>f</sub> ist positiv, R<sub>g</sub> negativ.</p>
+<p class="note">Zwei ist die kleinste Zahl neuer Orte zur Entlastung einer einzelnen Spitze bei den festen alten Zeiten. Ob sich Nachfolger zwischen Spitzen teilen lassen, ist hier offen.</p>
+<footer><span>X6-SCALE · Interne Prüfung</span><span>2 / 6</span></footer>
+</section>
+<section>
+<header>N161 und N164 <span>Energie und Störung</span></header>
+<h2>Wie viel Ruhe kaufen zwei Marken?</h2>
+<p class="lead">Ein eigener Versuch trennt statische Entlastung und zeitliche Rückstellung. Hier bleibt die Spitze maximal. Sie erhält ein zusätzliches mechanisches Modell.</p>
+<h3>N161 · Eine vorgespannte Feder als Kontrolle</h3>
+<p>Für die Elternränge i, j setze g = 4(i+j) − 11 und x = t<sub>e</sub> − 13. Bei nachgeführten Gewichten hat das reduzierte Potential die Steigung b(g) − z²x/512 mit b(g) = z²g/4096. Allein hat es negative Krümmung. Eine Feder muss steifer als z²/512 sein, um das Vorzeichen zu wechseln.</p>
+<p>Wir setzen die Masse eins, die Steifigkeit 1 + z²/512 und die Vorspannkraft b(h). Für h = g kompensiert die Feder die Last bei x = 0. Der beste gemeinsame Wert h = 45 lässt eine Verschiebung bis rund 0,1174 zu. Die Elternränge sind an der Spitze bekannt.</p>
+<div class="note"><strong>Endlicher Vorrat.</strong> Zu Beginn stehen zwei Marken zu je 1/256 Geräteeinheiten bereit. Jede Aktion bindet ihren Preis im Speicher. Ein frischer ruhender Träger übernimmt den Impuls und führt seine Energie ab. Zu jedem Zeitpunkt zwischen den Stössen und nach jeder Buchung stimmt die Bilanz.</div>
+<h3>N164 · Gleiche Anfangskasse, verschiedene Eingriffe</h3>
+<p>Der Prüfer durchläuft 11 760 Kombinationen über je zwölf Takte. Die Störungen liegen in einer Scheibe mit Radius 1/8 um die jeweilige Ruhelage. Alle Zeiten bleiben streng geordnet und alle Gewichte positiv. Die Tabelle gibt den grösstmöglichen Anteil der verbleibenden Störenergie an.</p>
+<table><thead><tr><th>Kontaktabstand</th><th>Kein Tausch</th><th>Ein Tausch</th><th>Zwei Tausche</th></tr></thead><tbody>
+<tr><td>Viertelperiode</td><td>100 %</td><td>100 %</td><td>0 %</td></tr><tr><td>Phasenwinkel mit cos = 3/5</td><td>100 %</td><td>100 %</td><td>36 %</td></tr></tbody></table>
+<p>Bei einer Viertelperiode tragen die auslaufenden Impulse die negierte ursprüngliche Auslenkung und den negierten Anfangsimpuls. Die Störinformation bleibt im Auslauf zugänglich. Die Tauschstösse sind idealisiert. Endliche Kontaktkräfte und eine selbsttätige Schaltung sind offen.</p>
+<p class="label">Die 0,02863415626 E₀ aus N143 sind bereits Arbeit an Massenpaaren über 32 Takte. Diese Arbeit wird hier nicht nochmals zur Finanzierung der Marken verwendet.</p>
+<footer><span>X6-SCALE · Interne Prüfung</span><span>3 / 6</span></footer>
+</section>
+<section>
+<header>N162 und N163 <span>Fehler und Auslese</span></header>
+<h2>Ab wann lässt sich die Schicht erkennen?</h2>
+<p>Ein Leser kennt die geforderten Lasten und zählt die Geburten je Elternpaar. Aus den gewichteten Zeilen- und Spaltensummen ergeben sich genau drei mögliche Endtabellen. Die Bilder zeigen die Anzahl der Spitzen je Zelle. Zeilen und Spalten bezeichnen die Elternränge auf Arm A und B.</p>
+<div class="panels"><figure><figcaption>Variante I</figcaption><div class="grid"><span class="axis">A/B</span><span class="axis">5</span><span class="axis">6</span><span class="axis">7</span><span class="axis">8</span><span class="axis">9</span><span class="axis">5</span><span class="v0">0</span><span class="v0">0</span><span class="v1">1</span><span class="v0">0</span><span class="v1">1</span><span class="axis">6</span><span class="v0">0</span><span class="v0">0</span><span class="v2">2</span><span class="v2">2</span><span class="v0">0</span><span class="axis">7</span><span class="v1">1</span><span class="v2">2</span><span class="v0">0</span><span class="v2">2</span><span class="v1">1</span><span class="axis">8</span><span class="v0">0</span><span class="v2">2</span><span class="v2">2</span><span class="v0">0</span><span class="v0">0</span><span class="axis">9</span><span class="v1">1</span><span class="v0">0</span><span class="v1">1</span><span class="v0">0</span><span class="v0">0</span></div></figure><figure><figcaption>Variante II</figcaption><div class="grid"><span class="axis">A/B</span><span class="axis">5</span><span class="axis">6</span><span class="axis">7</span><span class="axis">8</span><span class="axis">9</span><span class="axis">5</span><span class="v0">0</span><span class="v0">0</span><span class="v0">0</span><span class="v2">2</span><span class="v0">0</span><span class="axis">6</span><span class="v0">0</span><span class="v2">2</span><span class="v0">0</span><span class="v0">0</span><span class="v2">2</span><span class="axis">7</span><span class="v0">0</span><span class="v0">0</span><span class="v6">6</span><span class="v0">0</span><span class="v0">0</span><span class="axis">8</span><span class="v2">2</span><span class="v0">0</span><span class="v0">0</span><span class="v2">2</span><span class="v0">0</span><span class="axis">9</span><span class="v0">0</span><span class="v2">2</span><span class="v0">0</span><span class="v0">0</span><span class="v0">0</span></div></figure><figure><figcaption>Variante III</figcaption><div class="grid"><span class="axis">A/B</span><span class="axis">5</span><span class="axis">6</span><span class="axis">7</span><span class="axis">8</span><span class="axis">9</span><span class="axis">5</span><span class="v0">0</span><span class="v0">0</span><span class="v1">1</span><span class="v0">0</span><span class="v1">1</span><span class="axis">6</span><span class="v0">0</span><span class="v1">1</span><span class="v0">0</span><span class="v3">3</span><span class="v0">0</span><span class="axis">7</span><span class="v1">1</span><span class="v0">0</span><span class="v4">4</span><span class="v0">0</span><span class="v1">1</span><span class="axis">8</span><span class="v0">0</span><span class="v3">3</span><span class="v0">0</span><span class="v1">1</span><span class="v0">0</span><span class="axis">9</span><span class="v1">1</span><span class="v0">0</span><span class="v1">1</span><span class="v0">0</span><span class="v0">0</span></div></figure></div>
+<h3>N162 · Zehn Geburten können noch identisch sein</h3>
+<p>Die Varianten I und III teilen zehn Plätze. Ab der elften Geburt ist die Endklasse bei vollständiger fehlerfreier Zählung eindeutig. Mit Fehlern entscheidet der kleinste Abstand der möglichen Zwischenstände.</p>
+<table><thead><tr><th>Falsche Zellen bis</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+<tr><td>Frühester sicherer Stand von 18</td><td>11</td><td>13</td><td>15</td><td>17</td><td>18</td></tr>
+<tr><td>Benötigte feste Zellen am Ende</td><td>1</td><td>3</td><td>5</td><td>9</td><td>13</td></tr></tbody></table>
+<p>Eine einzelne Spitze kennt ihre unvergleichbaren Nachbarn nicht. Ohne Vorgabe der Endlasten entfällt sogar die Garantie für einen Fehler. Eine Anwendung erfordert einen Leser mit Zugang zu den benötigten Daten.</p>
+<h3>N163 · Was die zusätzliche Quantenkodierung leistet</h3>
+<p>13 ausgewählte Zellen reichen für vier reine Verschiebungen modulo sieben. Eine lokale Phase bei (7,7) unterscheidet die Wörter jedoch sofort. In einem zusätzlichen Modell werden die drei Wörter in der Fourierbasis auf drei oder neun Blöcke verteilt. Das Knill-Laflamme-Kriterium ergibt Distanz 3 oder 9. Mit 39 oder 117 Siebenerregistern lassen sich damit ein oder vier beliebige Registerfehler korrigieren. Die Wirkung liefert weder Register noch Decoder.</p>
+<footer><span>X6-SCALE · Interne Prüfung</span><span>4 / 6</span></footer>
+</section>
+<section id="rechner">
+<header>N165 und N166 <span>Geburtswahrscheinlichkeiten</span></header>
+<h2>Was sagt 720 zu 1 voraus?</h2>
+<p><strong>N165.</strong> Gewichtet man jede mögliche Vergangenheit mit dem Kehrwert der Symmetriegruppengrösse der neuen Ordnung, hängt das Ergebnis vom Weg ab. Für dieselbe Dreierordnung mit einer Beziehung und einem isolierten Punkt entstehen pro zulässiger Nummerierung 4/15, 1/8 und 1/8. Bei Gewichtung je Kindklasse sind es 4/15, 1/10 und 1/10. Beide Vorschläge verfehlen die geforderte Pfadgleichheit.</p>
+<p><strong>N166.</strong> Bei der klassischen sequentiellen Regel von Rideout und Sorkin hat jede Auswahl von k bisherigen Orten Gewicht t<sub>k</sub>. Ihre Vorgänger werden einbezogen. Die Parameter sind vorgegeben. Für positive Gewichte haben I und II immer dieselben Faktoren je Folge bis auf ihre Reihenfolge. I besitzt 720-mal so viele Folgen wie II.</p>
+<h3>Eine einzige Kopplung verändern</h3>
+<p>Wir setzen alle Gewichte auf eins ausser t₂₁ = 1 + y · 2¹⁹. Innerhalb der drei Endklassen verhalten sich die Chancen wie 2160 zu 3 zu 160(1 + y). Der Schieber verändert nur die Vorschrift für 21 ausgewählte Orte.</p>
+<div class="controls screen"><label for="factor">y = <span id="value">0</span></label><input id="factor" type="range" min="0" max="14" step="0.5" value="0"></div>
+<div class="trio" aria-live="polite">
+<b>I</b><div class="track"><span style="width:92.98%"></span></div><strong>92,98 %</strong>
+<b>II</b><div class="track"><span style="width:0.13%"></span></div><strong>0,13 %</strong>
+<b>III</b><div class="track"><span style="width:6.89%"></span></div><strong>6,89 %</strong></div>
+<p class="label" id="ratio">y = 0 · Relative Gewichte 2160 / 3 / 160</p>
+<table><thead><tr><th>y</th><th>t₂₁</th><th>I zu II zu III</th><th>Vorn</th></tr></thead><tbody>
+<tr><td>0</td><td>1</td><td>2160 : 3 : 160</td><td>I</td></tr><tr><td>12,5</td><td>6 553 601</td><td>720 : 1 : 720</td><td>I und III</td></tr><tr><td>14</td><td>7 340 033</td><td>720 : 1 : 800</td><td>III</td></tr></tbody></table>
+<p class="note"><strong>Wie selten ist die gesamte Auswahl?</strong> Vom festen Start mit 23 Orten beträgt die Chance für eine der drei exakten Ordnungen nach 18 weiteren Geburten weniger als 3,91 · 10⁻²⁹ in der geprüften positiven Familie. Bei transitiver Perkolation liegt das Maximum bei p = 4/29 und rund 3,602 · 10⁻³². Die Balken gelten nur unter der Bedingung, dass eine dieser Ordnungen erreicht ist.</p>
+<footer><span>X6-SCALE · Interne Prüfung</span><span>5 / 6</span></footer>
+</section>
+<section>
+<header>N167 und N168 <span>Statistik und Gegenprüfung</span></header>
+<h2>Welche Spur bleibt am Ende?</h2>
+<p class="lead">Im Innern springt die Reaktionssumme bei jeder Geburt um null. Für eine überprüfbare Fluktuationsfrage betrachten wir daher die Last der neuen Spitze vor ihrer Entlastung.</p>
+<h3>N167 · Vertauschen verändert die gewichtete Summe</h3>
+<p>Wir ziehen die 18 Spitzen einer vorgegebenen Schicht in zufälliger Reihenfolge ohne Zurücklegen. Die Abweichung D = 4(i+j−14) ist die Last in Einheiten z²/4096 abzüglich 45. Jede Position hat Mittelwert null und Varianz 64/3. Verschiedene Positionen sind mit −1/17 korreliert. Alle 262 144 Teilmengen pro Variante wurden berücksichtigt.</p>
+<table><thead><tr><th>Grösse nach 18 Geburten</th><th>I und II</th><th>III</th></tr></thead><tbody>
+<tr><td>Summe aller D geteilt durch 41</td><td>0</td><td>0</td></tr>
+<tr><td>Grösste Summe der Dᵣ/(23+r)</td><td>≈ 0,414</td><td>≈ 0,361</td></tr>
+<tr><td>Viertes Moment je Position</td><td>1024</td><td>4096/3</td></tr></tbody></table>
+<p>Die erste Summe ist unabhängig vom Weg. Die zweite ändert sich bei Vertauschung ungleicher Werte. Das vierte Moment trennt III von den anderen Profilen. Der Vergleich definiert keine kosmologische Konstante. Dafür fehlen unter anderem physisches Volumen, ein integrierbarer Strom und die Einheit einer inversen Fläche.</p>
+<h3>N168 · Was unabhängig nachgerechnet wurde</h3>
+<p>Ein zweiter Rechenweg prüft die 54 Spitzen mit rationalen Differenzenquotienten und kubischer Interpolation. Ein weiterer zählt die 8 388 608 Teilmengen der 23 alten Orte nach den 105 möglichen Vergangenheiten. Die Gegenrechnungen bestätigen die Lastintervalle, das Verhältnis 720 zu 1 und den Rangwechsel von III. Dies sind interne Kontrollen.</p>
+<p class="note"><strong>P3 HOLD.</strong> Als nächstes wäre ein Mechanismus für die beiden neuen Randuhren mit endlicher Signallaufzeit und bilanziertem Antrieb zu prüfen. Der Staubballvertrag bleibt bei Λ = 0. Pilotradien 0/8 und P3 0/60 nicht ausgeführt.</p>
+<p class="label">Stand 28. Dezember 2026 · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n159_n168_v1_0/pruefung">Herleitungen und Protokolle</a> · <a href="https://arxiv.org/abs/gr-qc/9904062">Rideout und Sorkin</a> · <a href="https://arxiv.org/abs/quant-ph/9604034">Knill und Laflamme</a> · <a href="https://arxiv.org/abs/1604.04183">Josset et al.</a></p>
+<footer><span>X6-SCALE · Interne Prüfung</span><span>6 / 6</span></footer>
+</section></main>
+<script>
+const slider=document.getElementById('factor');
+function redraw(){
+ const y=Number(slider.value), w=[2160,3,160*(1+y)],sum=w.reduce((a,b)=>a+b);
+ const val=String(y).replace('.',',');
+ document.getElementById('value').textContent=val;
+ document.getElementById('ratio').textContent='y = '+val+' · Relative Gewichte '+w.join(' / ');
+ document.querySelectorAll('.trio strong').forEach((e,i)=>{
+   const percent=100*w[i]/sum;
+   e.textContent=percent.toFixed(2).replace('.',',')+' %';
+   e.previousElementSibling.firstElementChild.style.width=percent+'%';
+ });
+}
+slider.addEventListener('input',redraw);redraw();
+</script></body></html>
