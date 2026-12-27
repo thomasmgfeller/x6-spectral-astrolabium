@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N66–N72 · Was verrät eine wachsende Kette?
+
+**27. Dezember 2026** · Der untersuchte Fünferstart erlaubt keine unendliche Einzelkette mit beschränkten Uhrabständen. Eine Sonde trennt zwei mögliche Expansionsgeschichten und verändert die Reaktionen. **P3 HOLD · Interne Modellprüfung.**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n66_n72_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n66_n72_v1_0/X6_SCALE_N66_N72.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n66_n72_v1_0/X6_SCALE_N66_N72_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n66_n72_v1_0/)
+
 ## X6-SCALE N61–N65 · Welche Kette kann weiterwachsen?
 
 **27. Dezember 2026** · Vier offene Uhren tragen ein gleichmässiges Gitter. Eine erhaltene Reaktionssumme verhindert bei den untersuchten Fünferstarts die Annäherung an dieses Gitter. **P3 HOLD · Interne Modellprüfung.**
