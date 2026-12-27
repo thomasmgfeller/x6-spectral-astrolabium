@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N119–N128 · How long does a pulse persist?
+
+**27 December 2026** · An added controller limits the timing response to seven samples per pulse. A small change in neighbour coupling can destabilise the linear model again. The energy supply remains open. **P3 HOLD**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n119_n128_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n119_n128_v1_0/X6_SCALE_N119_N128.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n119_n128_v1_0/X6_SCALE_N119_N128_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n119_n128_v1_0/)
+
 ## X6-SCALE N109–N118 · When is the boundary load known?
 
 **27 December 2026** · The same history can require different loads at station A₁₄. With an end signal at each layer the load can be calculated three steps later. Disturbances can grow even with cross-links. **P3 HOLD**
