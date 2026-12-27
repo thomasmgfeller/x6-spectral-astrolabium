@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N109–N118 · Wann steht die Randlast fest?
+
+**27. Dezember 2026** · Gleiche Vorgeschichte, andere Last an Station A₁₄. Mit einer Stoppmeldung pro Schicht lässt sich die Last drei Schritte später genau berechnen. Auch mit Querwegen können Störungen wachsen. **P3 HOLD**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n109_n118_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n109_n118_v1_0/X6_SCALE_N109_N118.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n109_n118_v1_0/X6_SCALE_N109_N118_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n109_n118_v1_0/)
+
 ## X6-SCALE N99–N108 · Zehn Zählungen, zwei mögliche Vorzeichen
 
 **27. Dezember 2026** · Zwei expandierende Räume liefern bei gleicher konstanter Dichte dieselbe Verteilung von zehn Zählungen. Einer beschleunigt, der andere bremst ab. Die Studie untersucht auch die Reaktion einer Uhr auf eine Last. P3 HOLD · Interne Modellprüfung.
