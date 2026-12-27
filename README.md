@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N66–N72 · What can a growing chain tell us?
+
+**27 December 2026** · The tested five-child start rules out an infinite single chain with bounded clock gaps. A probe distinguishes two expansion histories and changes the reactions. **P3 HOLD · Internal model test.**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n66_n72_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n66_n72_v1_0/X6_SCALE_N66_N72.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n66_n72_v1_0/X6_SCALE_N66_N72_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n66_n72_v1_0/)
+
 ## X6-SCALE N61–N65 · Which chain can keep growing?
 
 **27 December 2026** · Four open clocks sustain a uniform grid. A conserved sum of reactions prevents the tested five-child starts from approaching it. **P3 HOLD · Internal model test.**
