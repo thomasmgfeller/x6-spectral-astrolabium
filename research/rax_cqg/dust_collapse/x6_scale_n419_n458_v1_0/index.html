@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de-CH">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wann entsteht der erste Kontakt? · X6-SCALE N419–N458</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f1;color:#152f38;font:17px/1.55 system-ui,sans-serif}main{margin:auto;max-width:920px;padding:1rem clamp(16px,4vw,52px) 3rem}header,footer,.row{display:flex;gap:1em;flex-wrap:wrap;align-items:center;justify-content:space-between}header,footer{padding:1em 0;border-bottom:1px solid #899c99;font-size:.86em;font-weight:650}a{color:#006457;text-underline-offset:4px}h1,h2{font:normal clamp(2rem,5vw,3.3rem)/1.08 Georgia,serif;letter-spacing:-.03em;margin:.4em 0}h2{font-size:clamp(1.8rem,4vw,2.5rem)}h3{margin-bottom:.3em}p{margin:.75em 0}.tag{margin-top:2.6em;font-size:.8em;letter-spacing:.13em;text-transform:uppercase;color:#006457;font-weight:750}.lead{font-size:1.18em}figure{margin:1.4em 0;padding:1.3em;background:#e2eee9;border-left:4px solid #0a7365}svg{display:block;width:100%;margin:.4em auto}button{padding:.6em .9em;font:inherit;background:white;border:1px solid #096454;color:#123d36;cursor:pointer;border-radius:4px}button[aria-pressed=true]{color:white;background:#096454}output{font-weight:bold;font-size:1.25em}table{width:100%;border-collapse:collapse;font-size:.94em;font-variant-numeric:tabular-nums}td,th{padding:.7em .28em;text-align:right;border-bottom:1px solid #b8c8c2}td:first-child,th:first-child{text-align:left}small{font-size:.86em}footer{border-top:1px solid #a7b7ae;border-bottom:0}#xnode{fill:#0a6658}.warn #xnode{fill:#a84226}.warn #wires{stroke-dasharray:6 6}
+@media(max-width:550px){body{font-size:16px}figure{padding:.85em}table{font-size:.8em}th,td{padding:.55em .12em;overflow-wrap:anywhere}.row,header,footer{gap:.5em}button{font-size:.9em}output{font-size:1.08em}}
+</style>
+<main>
+<header><span>X6-SCALE &nbsp; / &nbsp; N419–N458</span><time datetime="2026-12-28">28. Dezember 2026</time><a href="../../../../de/index.html">Forschungshub ↗</a></header>
+<p class="tag">01 &nbsp; · &nbsp; Elternwahl und Zeit &nbsp; / &nbsp; N419–428</p>
+<h1>Wann entsteht der erste Kontakt?</h1>
+<p id="ergebnis" class="lead">Zwei getrennte Stämme können im Modell einen gemeinsamen Nachfolger mit stationärer Uhr haben. Entscheidend ist, welche früheren Uhren der neue Ort übertreffen muss.</p>
+<p>Pro Stamm lassen wir vier der 16 maximalen Orte als Eltern zu. Die zwölf Vergleichsenden bleiben wie in der Vorserie ausgeschlossen. Drei tragen die Zeit 1,8 und einer die Zeit 4,696. Wir prüfen alle 255 nichtleeren Teilmengen dieser acht Orte. Die übrigen Uhren bleiben fest. Stationär heisst hier, dass die Ableitung der Wirkung nach der neuen Uhr verschwindet.</p>
+<figure id="rechner">
+<div class="row"><button id="local" aria-pressed="true">Später als die Eltern</button><button id="global" aria-pressed="false">Später als alle</button></div>
+<svg viewBox="0 0 560 175" role="img" aria-label="Beispiel mit einem Elternort je Stamm bei 1,8. Der gemeinsame Nachfolger liegt bei 2,671, vor der Zeitfront von 4,696.">
+<g stroke="#607975" fill="none" stroke-width="2"><path d="M76 130H520M76 44H520" stroke-dasharray="3 6"/><path d="M456 18V153"/><path id="wires" d="M152 44L270 87L152 130" stroke="#006855" stroke-width="3"/></g>
+<g font-family="system-ui" font-size="19" fill="#16363b"><text x="14" y="51">A</text><text x="14" y="137">B</text><text x="138" y="26">1,8</text><text x="138" y="160">1,8</text><text x="421" y="171">4,696</text><text x="242" y="132">2,671</text>
+<circle cx="152" cy="44" r="10"/><circle cx="152" cy="130" r="10"/><circle cx="456" cy="44" r="9"/><circle cx="456" cy="130" r="9"/><circle id="xnode" cx="270" cy="87" r="22"/><text x="263" y="94" fill="white">X</text></g></svg>
+<output id="count" aria-live="polite">62 Lösungen · 48 mit beiden Stämmen</output>
+<figcaption id="why">Die beiden späten Orte sind mit X unvergleichbar. X darf deshalb eine frühere Uhr tragen.</figcaption>
+</figure>
+<p>Die Skizze zeigt ein Elternpaar. Bei lokaler Zeitordnung können insgesamt ein bis fünf der sechs frühen Orte Eltern sein. Bei allen sechs wird das Gewicht negativ. Bei einer gemeinsamen Zeitfront scheitern auch die übrigen Kandidaten. Die 48 verbindenden Elternmengen sind beschriftete Fälle. Ihre Anzahl liefert keine Geburtswahrscheinlichkeit.</p>
+<p class="tag">02 &nbsp; · &nbsp; Wirkung und Auswahl &nbsp; / &nbsp; N429–448</p>
+<h2>Welche Fortsetzung hat die kleinste Wirkung?</h2>
+<p>Jetzt halten wir die neue Uhr bei 4,80 fest. Jeder beteiligte Stamm stellt alle vier Eltern. Der Preis dafür ist eine äussere Reaktion an der Uhr.</p>
+<table><thead><tr><th>Geburt</th><th>Gewicht</th><th>ΔS</th><th>Reaktion X</th></tr></thead><tbody>
+<tr><td>Keine</td><td>–</td><td>0</td><td>–</td></tr>
+<tr><td>A oder B</td><td>0,26374</td><td>−55,23</td><td>−7 136,06</td></tr>
+<tr><td>Gemeinsam</td><td>0,39783</td><td>−146,07</td><td>−21 528,82</td></tr></tbody></table>
+<p>Wer eine Geburt erlaubt und den kleinsten Wert sucht, wählt hier den gemeinsamen Ort. Wer Kopien zulässt, findet unter derselben Lastgrenze von 25 000 ein anderes Minimum. Je zwei einzelne Geburten an A und B und eine gemeinsame ergeben ΔS ≈ −366,97. Die Minimierung selbst ist eine Zusatzregel.</p>
+<h3>Was ändert ein dritter Stamm?</h3>
+<p>Bei drei identischen Stämmen vertauscht eine Umbenennung die möglichen Paare. Eine deterministische Wahl genau eines Paars kann dann nicht alle Symmetrien erhalten. Die Zählung mit 1 080 Farbzuweisungen prüft, welche zusätzlichen Merkmale Paare auszeichnen.</p>
+<p class="tag">03 &nbsp; · &nbsp; Eine Lesung auf der Gegenseite &nbsp; / &nbsp; N449–458</p>
+<h2>Was kommt bei B an?</h2>
+<p>Wir verändern bei A eine frühe Uhr um 0,001. Ein späterer Leser allein hinter X erhält ein unzulässiges Gewicht. Erst mit einem zweiten, nur an B angeschlossenen Ort gelingt die hier geprüfte Lesung.</p>
+<table><thead><tr><th>Leser bei 4,81</th><th>Ausgangsmasse</th><th>Änderung</th></tr></thead><tbody>
+<tr><td>Ohne Kopplung</td><td>271,46382</td><td>0</td></tr>
+<tr><td>Mit Kopplung</td><td>13,09348</td><td>+0,054171</td></tr>
+</tbody></table>
+<p>Die Rechnung in Gegenrichtung liefert dasselbe Ergebnis. Sie benutzt einen eigenen gespiegelten Aufbau. Die Uhr von X bleibt konstant. Der Unterschied stammt aus dem Beitrag eines früheren Ereignisses zur Lesermasse.</p>
+<figure><strong>Forschungsentscheid · P3 HOLD</strong><p>Die stationären Lösungen sind Sattelpunkte. Der Leserversuch braucht vorgegebene Kontakte und feste Zeiten. Eine autonome Elternwahl und die physikalische Energiebilanz bleiben offen.</p><small>Variante II · Λ = 0 gesetzt · keine Messung · 0/8 Pilotradien und 0/60 Kontrollpunkte ausgeführt</small></figure>
+<footer><a href="X6_SCALE_N419_N458.pdf">Bericht als PDF</a><a href="X6_SCALE_N419_N458_Pruefpaket.zip">Prüfpaket</a><a href="SHA256SUMS">SHA-256</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n419_n458_v1_0/pruefung">Herleitungen und Code ↗</a></footer>
+</main>
+<script>
+const get=id=>document.getElementById(id)
+function choose(local){
+ get('local').setAttribute('aria-pressed',local)
+ get('global').setAttribute('aria-pressed',!local)
+ get('rechner').classList.toggle('warn',!local)
+ get('count').textContent=local?'62 Lösungen · 48 mit beiden Stämmen':'0 Lösungen hinter der Zeitfront'
+ get('why').textContent=local?'Die beiden späten Orte sind mit X unvergleichbar. X darf deshalb eine frühere Uhr tragen.':'X müsste später als die späteste Uhr (rund 4,696) liegen. Alle 48 rechnerischen Wurzeln hinter der Front haben negative Masse.'
+}
+get('local').onclick=()=>choose(true)
+get('global').onclick=()=>choose(false)
+</script>
+</html>

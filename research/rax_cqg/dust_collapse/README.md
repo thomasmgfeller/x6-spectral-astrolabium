@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N419–N458 · Wann entsteht der erste Kontakt?
+
+Von 255 Elternmengen lassen 62 eine stationäre Uhr nach den eigenen Eltern zu. 48 davon verbinden beide Stämme. Muss die Uhr später als alle bisherigen liegen, bleibt kein Fall übrig. **P3 HOLD**
+
+[Studie](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n419_n458_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n419_n458_v1_0/X6_SCALE_N419_N458.pdf) · [Prüfpaket](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n419_n458_v1_0/X6_SCALE_N419_N458_Pruefpaket.zip) · [Herleitungen](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n419_n458_v1_0/pruefung)
+
 ## X6-SCALE N379–N418 · Wann darf ein Stamm entscheiden?
 
 Bei 128 Stämmen reichen 127 vorbereitete Verbindungen für die Nachbarwahl. Die Listen transportieren trotzdem 16 256 Marken. Fällt eine Nachricht aus, kann nur ein Teil des Baums fertig werden. **P3 HOLD**
