@@ -2536,6 +2536,18 @@ async function main() {
       assert.equal(await page.locator('#verdict').innerText(), 'Grenze verletzt');
       assert.match(await page.locator('#effect').innerText(), /Grenze eingehalten/);
     }
+    for (const lang of ['', 'de/']) {
+      await page.goto(base + lang);
+      await page.locator('.ns20-launch').click();
+      assert.equal(page.url(), base + 'app/causal-lab/ns11-20/index.html');
+      assert.equal(await page.locator('#events button').count(), 3);
+      await page.locator('#events button').nth(1).click();
+      assert.match(await page.locator('#question').innerText(), /zweiten Sensors/);
+      await page.locator('nav a[href="#archiv"]').click();
+      await page.locator('#spectra .record').first().waitFor();
+      assert.equal(await page.locator('#spectra .bar').count(), 14);
+    }
+    checks.push('Both portals open NS11–NS20, the event planner and two H1 comparisons');
     checks.push('Both portals open Causal Lab, including the signal guard and bridge exchange');
     await page.goto(base + 'app/signal-lab.html');
     await page.locator('#sl-run').click();

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>X6 Causal Lab · Messreihen und Prüfplan</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="stylesheet" href="workbench.css">
+<script defer src="../io.js"></script>
+<script defer src="ar.js"></script>
+<script defer src="caution.js"></script>
+<script defer src="planner.js"></script>
+<script defer src="replay.js"></script>
+<script defer src="demo.js"></script>
+<script defer src="spectrum.js"></script>
+<script defer src="workbench.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap mast">
+    <a href="../../../de/index.html">← Spectral Astrolabium</a>
+    <a href="../index.html">NS1–NS10 · Signale &amp; Brücken ↗</a>
+  </div>
+  <div class="wrap title"><h1><span>X6</span> Causal Lab</h1><span class="tag">NS11–NS20 · lokal im Browser</span></div>
+  <nav class="wrap" aria-label="Labor">
+    <a href="#reihe">Messreihe</a><a href="#plan">Prüfplan</a><a href="#archiv">Archiv</a><a href="#bilanz">Ergebnisse</a>
+  </nav>
+</header>
+<main class="wrap">
+<noscript>Für die lokale Analyse wird JavaScript benötigt.</noscript>
+<section id="reihe">
+  <div class="eyebrow">01 &nbsp; / &nbsp; Signalprüfung · AR(1)</div>
+  <h2>Impuls oder leise Verschiebung?</h2>
+  <p class="intro">Ein einzelner Ausschlag fällt sofort auf. Eine kleine Änderung des Pegels wird oft erst über viele Werte sichtbar. Wähle eine Meldung, um mögliche Ursachen zu prüfen.</p>
+  <div class="panel">
+    <div class="controls">
+      <label>Messreihe<select id="source">
+        <option value="mix">Demo · Impulse und Pegel</option>
+        <option value="null">Demo · Rauschen</option>
+        <option value="switch">Demo · Rauschwechsel</option>
+        <option value="periodic">Demo · Schwingung</option>
+        <option value="own">Eigene Messreihe</option>
+      </select></label>
+      <label>Referenzwerte am Anfang<input id="baseline" type="number" inputmode="numeric" min="512" max="99872" step="1" value="512" disabled></label>
+      <button id="run">Analysieren</button>
+    </div>
+    <div id="ownRow" hidden>
+      <div class="controls">
+        <label>Datei bis 8 MiB<input type="file" id="file" accept=".txt,.csv,.tsv"></label>
+        <label>Format<select id="format"><option value="single">Ein Wert je Zeile</option><option value="csv">Zeit,Wert</option><option value="semi">Zeit;Wert</option><option value="tab">Zeit und Wert mit Tabulator</option></select></label>
+      </div>
+      <label>Oder Werte einsetzen<textarea id="text" rows="5" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off"></textarea></label>
+      <p class="hint">Maximal 100 000 Werte in gleichen Zeitabständen. Mindestens 512 ungestörte Referenzwerte und 128 weitere Werte. Dezimalpunkt verwenden. Bei einer Spalte oder Semikolon ist auch das Dezimalkomma möglich. Eigene Daten bleiben auf diesem Gerät.</p>
+    </div>
+    <div role="status" id="message"></div>
+    <div id="display" hidden>
+      <div class="legend"><span class="ref">Referenz</span><span class="base">Messwert</span><span class="loud">Impuls</span><span class="quiet">Pegel</span></div>
+      <canvas id="trace" role="img" aria-label="Messwerte nach Index mit farbig markierter erster Meldung je Ereignis"></canvas>
+      <div class="hint" id="axis"></div>
+      <div id="stats" class="hint"></div>
+    </div>
+  </div>
+  <div id="findings" class="panel" hidden>
+    <div class="line"><h3 id="eventTitle"></h3><button class="secondary" id="save">Bericht speichern ↓</button></div>
+    <p class="hint">Der Index beginnt bei 0. Markiert wird die erste Meldung. Der tatsächliche Beginn kann früher liegen. Der blaue Balken markiert die Spanne der Pegelmeldungen. Die Höchstwerte sind normierte Prüfgrössen. Der JSON-Bericht enthält die gesamte Messreihe und die aktuellen Prüfangaben.</p>
+    <div id="events"></div>
+    <button id="more" class="secondary" hidden>Weitere Meldungen</button>
+  </div>
+  <aside>Explorative Suche. Bei wechselndem oder stark korreliertem Rauschen und seltenen grossen Störwerten sind Fehlalarme möglich. Eine fehlende Meldung schliesst eine Änderung nicht aus. <a href="#bilanz">Grenzen ansehen</a></aside>
+</section>
+<section id="plan" hidden>
+  <div class="eyebrow">02 &nbsp; / &nbsp; Hypothesen</div>
+  <h2>Was lässt sich als Nächstes prüfen?</h2>
+  <p id="empty" class="panel">Wähle zuerst eine Meldung in der <a href="#reihe">Messreihe</a>. Für abgelehnte oder gestoppte Reihen bleibt der Prüfplan gesperrt.</p>
+  <div id="active" hidden>
+    <div class="panel">
+      <div class="line"><h3 id="selected"></h3><a href="#reihe">Andere Meldung wählen</a></div>
+      <p id="scope"></p>
+      <aside>Das Modell setzt zwei gleich empfindliche Sensoren am selben Ort mit getrennten Leitungen und gemeinsamem Wandler voraus. Bei den Beispielen sind die Vergleichskanäle fiktiv. Antworten dienen dort zum Durchspielen des Plans.</aside>
+      <div id="question" role="status"></div>
+      <details id="edit"><summary>Alle Beobachtungen eingeben oder korrigieren</summary><div id="answers"></div></details>
+      <div class="line actions"><button id="reset" class="secondary">Antworten löschen</button><button id="savePlan">Bericht mit Daten ↓</button></div>
+    </div>
+    <div class="panel"><h3 id="remaining"></h3><p id="reason"></p><div id="hypotheses"></div></div>
+    <p class="hint">Die Prüfreihenfolge minimiert den grössten verbleibenden Aufwand bei verlässlichen Antworten. Die Punkte sind Annahmen. Weder ein Zeitbedarf noch eine Wahrscheinlichkeit wird geschätzt. Die Liste enthält mögliche Erklärungen innerhalb des Modells.</p>
+  </div>
+</section>
+<section id="archiv" hidden>
+  <div class="eyebrow">03 &nbsp; / &nbsp; Reale Messdaten</div>
+  <h2>Wo endet der Einsatzbereich?</h2>
+  <p class="intro">Bei 20 Lageraufnahmen aus Paderborn und zwei Hanford-Messfenstern scheitern beide allgemeinen Detektoren schon an der Referenz. Damit bleibt die Erkennungsrate für diese Daten offen.</p>
+  <div class="panel">
+    <h3>Hanford · gezielter Vergleich bei 235 Hz</h3>
+    <p>Für zwei bekannte, künstlich eingespeiste Testsignale vergleichen wir das lokale Amplitudenmaximum um den Katalogzeitpunkt mit sechs zeitversetzten Fenstern derselben Spur.</p>
+    <div id="spectra" aria-live="polite"></div>
+    <p class="hint">Die Balken zeigen maximale Amplituden in 10⁻²⁰ Dehnung, je Spur auf ihr Maximum skaliert. Suchbereiche ±125 ms, Hann-Fenster mit 256 Werten bei 4096 Hz. Die Verschiebung bezieht sich auf die Katalogzeit.</p>
+    <aside>Alle vier Sekunden tragen die Markierung HW_BURST. Auch Vergleichsfenster können Einspeisungen enthalten. Zwei bekannte Zeitpunkte erlauben weder eine Signifikanzangabe noch eine Aussage über unbekannte Signale.</aside>
+  </div>
+  <div class="panel"><h3>Warum die Referenzprüfung stoppt</h3><p>Pro Spur werden die ersten 16 384 Werte geprüft, davon 4 096 als Referenz. Bei den Lagern bleiben Abhängigkeiten zwischen den Restwerten. Bei Hanford liegt der geschätzte AR-Koeffizient nahe 1.</p>
+    <details><summary>Alle 22 Ablehnungen prüfen</summary><div id="refusals"></div></details>
+    <p class="hint">Daten von der <a href="https://mb.uni-paderborn.de/kat/forschung/bearing-datacenter">Universität Paderborn</a> und vom <a href="https://gwosc.org/s6hwburst/">Gravitational Wave Open Science Center</a>. <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/app/causal-lab/ns11-20/ARCHIVE.md">Protokoll und Lizenzen</a></p>
+  </div>
+</section>
+<section id="bilanz" hidden>
+  <div class="eyebrow">04 &nbsp; / &nbsp; Gegenproben</div>
+  <h2>Wie oft trifft der Detektor?</h2>
+  <p class="intro">Je Rauschmodell haben wir 256 synthetische Reihen mit identischer Referenz in vier Varianten geprüft. Zum unveränderten Rauschen kommen ein Impuls von ±8 Standardabweichungen, eine Verschiebung von ±0,8 über 192 Werte oder beides.</p>
+  <div class="panel">
+    <h3>11 264 Reihen · AR(1)</h3>
+    <p>Alle Treffer und Fehlalarme beziehen sich auf die zugelassenen Reihen. Ein Fehlalarm zählt einmal pro unveränderter Reihe, auch vor einem späteren Stopp. Bei „beide“ müssen beide Änderungen im selben Durchlauf erkannt sein.</p>
+    <div id="scores" role="region" aria-label="Erster Durchlauf" tabindex="0"></div>
+    <p class="hint">φ beschreibt die Abhängigkeit vom vorigen Wert. Bei Ablehnung aller 256 Referenzen entfällt die Wertung. Stopp zählt die nachträglich abgebrochenen Nullreihen. Nicht jeder Stopp kommt rechtzeitig.</p>
+    <aside>Beim Wechsel von unabhängigem zu korreliertem Rauschen wurden alle 252 zugelassenen Nullreihen gestoppt. In 114 Fällen gab es vorher bereits einen Alarm. Deshalb sperrt das Labor den Prüfplan nach einem Stopp.</aside>
+  </div>
+  <div class="panel">
+    <h3>Gegenprobe mit 256 verschiedenen Startpunkten</h3>
+    <p>Im ersten Durchlauf begannen die Pegelsprünge je Rauschmodell nur an 10 bis 12 verschiedenen Stellen. Ein zweiter Durchlauf mit neuen Zufallszahlen deckt die gesamte Prüfstrecke ab. Detektor und Schwellen bleiben gleich.</p>
+    <div id="stress" role="region" aria-label="Zweiter Durchlauf" tabindex="0"></div>
+    <p class="hint">Weitere 11 264 Reihen. Beide Tabellen zählen alle Meldungen bis zum Stopp. In der Anwendung lassen sich gestoppte Reihen nicht in einen Prüfplan übernehmen. <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/app/causal-lab/ns11-20/STRESS.md">Auswertung mit Sperre ansehen</a></p>
+  </div>
+  <div class="panel">
+    <h3>Wie zuverlässig ist ein einzelner Kandidat?</h3>
+    <p>Der Plan wurde für beide Meldungsarten mit je 1 024 Antwortkombinationen geprüft. Sensor und Leitung bleiben untrennbar. Bei je einer falschen Antwort in vollständigen Mustern bleiben in 8 von 30 Fällen ein falscher Einzelkandidat und in 2 Fällen eine falsche Zweiergruppe übrig.</p>
+    <p>Die sieben Erklärungen sind Modellannahmen. Der Plan hilft, weitere Beobachtungen auszuwählen. Einen Nachweis der tatsächlichen Ursache muss ein unabhängiger Versuch liefern.</p>
+    <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/app/causal-lab/ns11-20">Methoden, Vergleich mit NS1–NS10 und Prüfcode ↗</a>
+  </div>
+</section>
+</main>
+<footer class="wrap"><span>X6 · NS11–NS20 · P3 HOLD</span><a href="../index.html#modell">Zum Brückennetz</a><a href="../../../de/index.html">Zur Projektseite</a></footer>
+</body>
+</html>

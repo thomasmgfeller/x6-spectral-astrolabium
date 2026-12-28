@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6 Causal Lab · NS11–NS20
+
+**28 December 2026** · Screen local measurements for impulses and small sustained shifts, then choose a comparison that distinguishes possible explanations. The general detectors declined all 22 real reference blocks. A separate 235 Hz check reproduces two known test injections. Exploratory use only. **P3 HOLD**
+
+[Open lab (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/ns11-20/index.html) · [Replay the archive (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/ns11-20/index.html#archiv) · [Methods and tests](app/causal-lab/ns11-20/README.md)
+
 ## X6 Causal Lab · NS1–NS10
 
 **28 December 2026** · Inspect strong impulses, gradual shifts and changes in signal spread on a tablet. Explore a four-stem X6 network, ask a targeted question or compare a bridge exchange across every compatible tree. Input remains local. The detector is exploratory. Time correlation can produce frequent false alarms. No real-world causal attribution or P3 release.

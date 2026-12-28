@@ -11,6 +11,12 @@ X6 Spectral Astrolabium is an open research hub for signals, graphs and causal o
 
 [Wiki: X6 explained simply](https://thomasmgfeller.github.io/x6-spectral-astrolabium/wiki/en/)
 
+## X6 Causal Lab · NS11–NS20
+
+Screen correlated series for impulses and shifts, plan the next comparison and replay two known Hanford injections. All 22 real reference blocks failed the general detector checks. Exploratory only.
+
+[Open test planner (German)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/ns11-20/)
+
 ## X6 Causal Lab · NS1–NS10
 
 Screen local series for impulses and subtle shifts. Explore questions and interventions on a four-stem network. Exploratory use only.

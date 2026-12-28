@@ -11,6 +11,12 @@ X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und 
 
 [Wiki: X6 verständlich erklärt](https://thomasmgfeller.github.io/x6-spectral-astrolabium/wiki/de/)
 
+## X6 Causal Lab · NS11–NS20
+
+Bei korreliertem Rauschen Impulse und Pegeländerungen suchen, einen Prüfplan erstellen und zwei Hanford-Testsignale nachrechnen. Alle 22 realen Referenzen liegen ausserhalb des allgemeinen Detektormodells. Nur explorativ.
+
+[Messreihe und Prüfplan öffnen](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/ns11-20/)
+
 ## X6 Causal Lab · NS1–NS10
 
 Starke Impulse und schwache Signaländerungen in lokalen Messreihen suchen. Im Brückenmodell lassen sich Rückfragen und Eingriffe prüfen. Nur zur explorativen Sichtung.
