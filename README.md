@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N179–N188 · Where does the load go?
+
+**28 December 2026** · Two birth times restore balance at both tips. One gives a local minimum and the other a local maximum when only the two tip clocks vary. With all further growth through the shared successor and earlier times fixed, the three clocks on each branch cannot all balance even on average. **P3 HOLD**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n179_n188_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n179_n188_v1_0/X6_SCALE_N179_N188.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n179_n188_v1_0/X6_SCALE_N179_N188_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n179_n188_v1_0/)
+
 ## X6-SCALE N169–N178 · Will the tip stay balanced?
 
 **28 December 2026** · A third birth along a single chain fails the weight test in all 54 occupied cases. A shared successor can have positive weight, but it shifts the balance at every participating tip when the old times stay fixed. **P3 HOLD**
