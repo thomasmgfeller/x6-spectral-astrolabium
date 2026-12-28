@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N189–N198 · Sechs Uhren im Gleichgewicht
+
+**28. Dezember 2026** · Drei neue Ereignisse sind nötig und ausreichend, um sechs ausgewählte Uhren in Variante II zu entlasten. Zwei verlängern die Kette, eines verbindet die Zweige direkt. Die Lösung ist ein Sattelpunkt. An vier älteren Uhren ändern sich die Reaktionen stark. **P3 HOLD**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n189_n198_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n189_n198_v1_0/X6_SCALE_N189_N198.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n189_n198_v1_0/X6_SCALE_N189_N198_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n189_n198_v1_0/)
+
 ## X6-SCALE N179–N188 · Wo bleibt die Last?
 
 **28. Dezember 2026** · Zwei Geburtszeiten entlasten beide Spitzen. Auf der Fläche der beiden Spitzenzeiten ergibt sich einmal ein Minimum und einmal ein Maximum. Bei festen bisherigen Zeiten und weiterem Wachstum allein über den gemeinsamen Nachfolger bleibt selbst im Mittel mindestens eine der drei Uhren je Zweig belastet. **P3 HOLD**
