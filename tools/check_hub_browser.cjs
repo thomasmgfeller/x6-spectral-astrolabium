@@ -456,8 +456,8 @@ async function main() {
                    'https://thomasmgfeller.github.io/x6-spectral-astrolabium/' + qgcBase.slice(base.length) + atlasZip);
       await update.locator('a').click();
       await checkStudy(scaleN208, [
-        ['SHA256SUMS', '768eddf15c872471e64825b755effb39d9c22effdbe7a6eade72c8b02199d2fd'],
-        ['X6_SCALE_N199_N208.pdf', '9af0a96ef2bf47186de6da5d0668945396c59cc3ee3394d61d07707af48eabe6'],
+        ['SHA256SUMS', '7d0c5e200f1c88e54fb45e0cc7dd3c69936294465b1f8ce490285fec3e8a7ff4'],
+        ['X6_SCALE_N199_N208.pdf', 'f40ba9fbd3862d9a537c9831d15690e01c518af521bed070dcb2086ee4cd160a'],
         ['X6_SCALE_N199_N208_Pruefpaket.zip', '504e23aec5f42be04e6af3cfef6da2cd46521bcd0430be2f68cd6e15018582aa']
       ], dec28);
       await page.locator('#groups').selectOption('2');
