@@ -31,6 +31,13 @@ assert p.inside('4.695647901','4.695647902')
 G=Order()
 for _ in range(2):G.stem(6)
 G.check()
+maxima=set(range(len(G.t))).difference(*G.past)
+allowed=set(sum(G.pins,[]))
+assert allowed <= maxima and len(allowed)==8
+for start in (0,99):
+    section=maxima.intersection(range(start,start+99))
+    assert len(section)==16 and len(section-allowed)==12
+    assert all(G.names[i]=='g0' for i in section-allowed)
 near(G.peak()[1].mag()*Q(1,D),data['baseline']['peak'])
 def parents(mask):
     return [a for i,a in enumerate(sum(G.pins,[])) if mask>>i&1]

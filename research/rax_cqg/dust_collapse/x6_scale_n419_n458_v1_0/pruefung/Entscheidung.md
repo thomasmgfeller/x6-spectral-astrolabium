@@ -2,11 +2,11 @@
 
 28. Dezember 2026 · Variante II · Λ = 0 gesetzt · interne Modellprüfung
 
-**Entscheid.** Unter den 255 nichtleeren Elternmengen der acht maximalen Orte zweier präparierter Sechserstämme gibt es 62 zulässige stationäre neue Uhren bei lokaler Zeitordnung. 48 davon verbinden beide Stämme. Fordert man zusätzlich eine neue Uhr hinter der gesamten Front, bleibt keine übrig. Stationarität meint hier ausschliesslich den neuen Ort bei festen früheren Zeiten. Die lokalen Lösungen sind Sattelpunkte. Mehrere Anzahlen und Elternmengen sind möglich. Eine physikalische Erzeugungsregel bleibt offen.
+**Entscheid.** Unter den 255 nichtleeren Elternmengen der acht ausgewählten Anschlüsse unter 32 maximalen Orten zweier präparierter Sechserstämme gibt es 62 zulässige stationäre neue Uhren bei lokaler Zeitordnung. 48 davon verbinden beide Stämme. Fordert man zusätzlich eine neue Uhr hinter der gesamten Front, bleibt keine übrig. Stationarität meint hier ausschliesslich den neuen Ort bei festen früheren Zeiten. Die lokalen Lösungen sind Sattelpunkte. Mehrere Anzahlen und Elternmengen sind möglich. Eine physikalische Erzeugungsregel bleibt offen.
 
 | Schritte | Prüfung | Grenze |
 |---|---|---|
-| N419–428 | Vollzählung und quadratische Zeitgleichung | Nur maximale Eltern der beiden festen Stämme |
+| N419–428 | Vollzählung und quadratische Zeitgleichung | Nur die vier vorgegebenen Anschlüsse je Stamm |
 | N429–438 | Bei t = 4,80 schlägt ein gemeinsames X zwei getrennte Einzelgeburten im Wirkungsvergleich. Im Lastversuch mit Kopien gewinnt eine Schicht mit fünf Orten. | Zusätzliche Minimierung, festgehaltene Uhr und drei vollständige Anschlusstypen |
 | N439–448 | Kein einzelnes invariantes Paar ab drei identischen Stämmen. 1 080 Farbzuweisungen geprüft. | Ein unbeschrifteter Erweiterungstyp bleibt möglich. |
 | N449–458 | Bei 4,81 beträgt der Kontrast der Lesermasse 0,054171 für eine Änderung um 0,001. In der Kontrolle null. | Gespiegelte Versuche, zusätzlicher Ort, vorgegebene Auslese. Der Leser allein hinter X scheitert. |

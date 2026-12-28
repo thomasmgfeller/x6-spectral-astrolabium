@@ -6,7 +6,7 @@
 
 ## N419 · Welche Vergangenheit bleibt gleich?
 
-Wir übernehmen aus N410 die beiden Sechserstämme vor den vier P-Orten. Der unveränderte Kern baut je 99 Orte inklusive der 59 Vergleichsorte, der 18 Zieluhren und der vier maximalen Anschlüsse auf. Beide Kopien sind disjunkt. Alle bisherigen Zeiten bleiben im ersten Versuch fest. Die zugelassenen direkten Eltern sind ausschliesslich die acht maximalen Orte. Frühere Antiketten oder Veränderungen der inneren Stammstruktur sind damit nicht untersucht.
+Wir übernehmen aus N410 die beiden Sechserstämme vor den vier P-Orten. Der unveränderte Kern baut je 99 Orte inklusive der 59 Vergleichsorte, der 18 Zieluhren und der vier maximalen Anschlüsse p,r₁,r₂,r₃ auf. Beide Kopien sind disjunkt. Alle bisherigen Zeiten bleiben im ersten Versuch fest. Die zwölf Enden g der Vergleichstripel sind ebenfalls maximal. Aus den 16 maximalen Orten pro Stamm lassen wir nur die vier Anschlüsse aus N410 als direkte Eltern zu. Der Prüfer bestimmt die maximalen Orte aus der Relation. Die Beschränkung ist eine zusätzliche Randvorgabe. Sie löst die in N25–30 offene Wahl der Ordnung nicht. Eine Vollzählung aller 2³²−1 nichtleeren Teilmengen der gesamten Maxima entfällt, da wir hier nur die Anschlussregel der Vorserie prüfen. Frühere Antiketten oder Veränderungen der inneren Stammstruktur sind damit nicht untersucht.
 
 ## N420 · Was ist eine Geburt?
 
@@ -53,7 +53,7 @@ Für positive Masse erfordert die freie Uhr ct−b = 0. In allen 255 Fällen ist
 
 ## N428 · Was ändert die lokale Zeitordnung?
 
-Ohne p und mit n gewählten r ist die Wurzel immer t★ = (r−9q+32ℓ−16v)/8 ≈ 2,670704591. Damit ist m ≈ 68,5 − 12,6561841 n. Ein bis fünf r bestehen, sechs scheitern. Für Masken mit p gilt N427. Es bleiben 2⁶−2 = 62 beschriftete Elternmengen, davon 62−2·7 = 48 über beide Stämme. Sämtliche 62 erfüllen die Lastprüfung und erhalten die 36 Zielgleichungen. Jede ändert ältere Reaktionen. Das sind weder 48 physikalisch verschiedene Geometrien noch Wahrscheinlichkeiten.
+Ohne p und mit n gewählten r ist die Wurzel immer t★ = (r−9q+32ℓ−16v)/8 ≈ 2,670704591. Damit ist m ≈ 68,5 − 12,6561841 n. Ein bis fünf r bestehen, sechs scheitern. Für Masken mit p gilt N427. Es bleiben 2⁶−2 = 62 beschriftete Elternmengen, davon 62−2·7 = 48 über beide Stämme. Sämtliche 62 erfüllen die Lastprüfung und erhalten die 36 Zielgleichungen. Jede ändert ältere Reaktionen. Bei Maske 34 steigt R am ersten r jedes Stamms von −1 560,270757 auf −1 522,667087. Würde diese Uhr ohne äussere Last mitvariiert, wäre ihre Gleichung damit verletzt. Das sind weder 48 physikalisch verschiedene Geometrien noch Wahrscheinlichkeiten.
 
 ## N429 · Welche Wirkung wird verglichen?
 

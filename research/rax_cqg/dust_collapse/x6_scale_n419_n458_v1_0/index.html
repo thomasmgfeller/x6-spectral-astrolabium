@@ -11,7 +11,7 @@
 <p class="tag">01 &nbsp; · &nbsp; Elternwahl und Zeit &nbsp; / &nbsp; N419–428</p>
 <h1>Wann entsteht der erste Kontakt?</h1>
 <p id="ergebnis" class="lead">Zwei getrennte Stämme können im Modell einen gemeinsamen Nachfolger mit stationärer Uhr haben. Entscheidend ist, welche früheren Uhren der neue Ort übertreffen muss.</p>
-<p>Jeder Stamm hat vier mögliche Elternorte. Drei tragen die Zeit 1,8 und einer die Zeit 4,696. Wir prüfen alle 255 nichtleeren Teilmengen dieser acht Orte. Die übrigen Uhren bleiben fest. Stationär heisst hier, dass die Ableitung der Wirkung nach der neuen Uhr verschwindet.</p>
+<p>Pro Stamm lassen wir vier der 16 maximalen Orte als Eltern zu. Die zwölf Vergleichsenden bleiben wie in der Vorserie ausgeschlossen. Drei tragen die Zeit 1,8 und einer die Zeit 4,696. Wir prüfen alle 255 nichtleeren Teilmengen dieser acht Orte. Die übrigen Uhren bleiben fest. Stationär heisst hier, dass die Ableitung der Wirkung nach der neuen Uhr verschwindet.</p>
 <figure id="rechner">
 <div class="row"><button id="local" aria-pressed="true">Später als die Eltern</button><button id="global" aria-pressed="false">Später als alle</button></div>
 <svg viewBox="0 0 560 175" role="img" aria-label="Beispiel mit einem Elternort je Stamm bei 1,8. Der gemeinsame Nachfolger liegt bei 2,671, vor der Zeitfront von 4,696.">
@@ -50,7 +50,7 @@ function choose(local){
  get('global').setAttribute('aria-pressed',!local)
  get('rechner').classList.toggle('warn',!local)
  get('count').textContent=local?'62 Lösungen · 48 mit beiden Stämmen':'0 Lösungen hinter der Zeitfront'
- get('why').textContent=local?'Die beiden späten Orte sind mit X unvergleichbar. X darf deshalb eine frühere Uhr tragen.':'X müsste später als 4,696 liegen. Alle 48 rechnerischen Wurzeln hinter der Front haben negative Masse.'
+ get('why').textContent=local?'Die beiden späten Orte sind mit X unvergleichbar. X darf deshalb eine frühere Uhr tragen.':'X müsste später als die späteste Uhr (rund 4,696) liegen. Alle 48 rechnerischen Wurzeln hinter der Front haben negative Masse.'
 }
 get('local').onclick=()=>choose(true)
 get('global').onclick=()=>choose(false)
