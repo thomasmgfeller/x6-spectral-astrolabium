@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6 Causal Lab · NS21–NS30
+
+**28 December 2026** · Compare aligned measurement channels and test whether an independent tap separates a sensor fault from a cable fault. The adaptive noise detector met two of six criteria on 11,264 internally concealed synthetic traces. All 22 real reference blocks remain outside the detector model. Exploratory use only. **P3 HOLD**
+
+[Open lab (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/ns21-30/index.html) · [Results (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/ns21-30/index.html#studie) · [Methods and reproduction](app/causal-lab/ns21-30/README.md) · [Protocol committed before scoring](https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/90edffbd01924997f77d759a2379babd50dadd0b)
+
 ## X6 Causal Lab · NS11–NS20
 
 **28 December 2026** · Screen local measurements for impulses and small sustained shifts, then choose a comparison that distinguishes possible explanations. The general detectors declined all 22 real reference blocks. A separate 235 Hz check reproduces two known test injections. Exploratory use only. **P3 HOLD**

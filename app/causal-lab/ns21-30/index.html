@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>X6 Causal Lab · Mehrkanalprüfung</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="stylesheet" href="studio.css">
+<script defer src="../io.js"></script>
+<script defer src="../ns11-20/ar.js"></script>
+<script defer src="../ns11-20/planner.js"></script>
+<script defer src="../ns11-20/demo.js"></script>
+<script defer src="adaptive.js"></script>
+<script defer src="channels.js"></script>
+<script defer src="report.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap mast">
+    <a href="../../../de/index.html">← Spectral Astrolabium</a>
+    <a href="../ns11-20/index.html">NS11–NS20 · Prüfplan &amp; Archiv</a>
+  </div>
+  <div class="wrap title"><h1><span>X6</span> Causal Lab</h1><span class="tag">NS21–NS30 · Analyse auf diesem Gerät</span></div>
+  <nav class="wrap" aria-label="Arbeitsbereich">
+    <a href="#vergleich">Mehrkanal</a><a href="#signal">Rauschen</a><a href="#studie">Prüfergebnisse</a>
+  </nav>
+</header>
+<main class="wrap">
+<noscript>Für die lokale Auswertung ist JavaScript erforderlich.</noscript>
+<section id="vergleich">
+  <div class="eyebrow">NS26–NS29 &nbsp; / &nbsp; Messspuren vergleichen</div>
+  <h2>Sensor oder Leitung?</h2>
+  <p class="intro">Beide Fehler können auf der Primärspur gleich aussehen. Ein unabhängiger Abgriff vor der Leitung zeigt, ob der Ausschlag schon dort vorhanden war.</p>
+  <div class="panel">
+    <div class="controls">
+      <label>Aufzeichnung<select id="case">
+        <option value="sensor">Demo · Sensor</option><option value="cable">Demo · Leitung</option>
+        <option value="weakTap">Demo · zu schwacher Abgriff</option><option value="missing">Demo · ohne Abgriff</option><option value="source">Demo · Quelle</option>
+        <option value="local">Demo · Messort</option><option value="converter">Demo · Wandler</option>
+        <option value="delay">Demo · Zeitversatz</option><option value="conflict">Demo · Widerspruch</option>
+        <option value="quiet">Demo · nur Rauschen</option><option value="own">Eigene CSV-Datei</option>
+      </select></label>
+      <label>Signalform<select id="kind"><option value="impulse">Impuls</option><option value="level">Pegel (128)</option></select></label>
+      <label>Richtung<select id="direction"><option value="1">Aufwärts</option><option value="-1">Abwärts</option></select></label>
+    </div>
+    <div id="import" hidden>
+      <p>Erste Zeile <code>time,raw,twin,source,blank,tap</code>. Erforderlich sind Zeit, Primärspur und zweiter Sensor. Quellenmonitor, Referenzkanal und Abgriff sind optional. Dezimalpunkt und gleichmässiger Takt, maximal 100 000 Zeilen und 8 MiB.</p>
+      <div class="controls">
+        <label>CSV laden<input type="file" id="multiFile" accept=".txt,.csv"></label>
+        <label>Vorab festgelegter Index<input id="target" type="number" min="528" step="1" inputmode="numeric" placeholder="ab 528"></label>
+      </div>
+      <label>Messwerte einfügen<textarea rows="4" id="multiText" autocomplete="off" autocorrect="off" spellcheck="false"></textarea></label>
+      <p class="hint">Die ersten 512 Werte dienen als Referenz. Der Index beginnt bei 0 und bezeichnet den Impuls oder den Beginn des Pegelfensters. Links und rechts werden je 16 zusätzliche Werte benötigt. Ein nachträglich ausgewählter Treffer eignet sich nur zur Erkundung.</p>
+      <label class="check"><input type="checkbox" id="calibrated"><span>Die Messkanäle sind unabhängig geprüft. Takt, Laufzeiten und Polung stimmen überein. Die Empfindlichkeit reicht für einen Impuls von mindestens 8 oder einen Pegelsprung von mindestens 0,8 Referenzstandardabweichungen.</span></label>
+      <button id="compare">Kanäle vergleichen</button>
+    </div>
+    <div class="line" id="demoActions"><span class="hint">Simulierte Messung · Index 640</span><button id="csv" class="secondary">Beispieldaten ↓</button></div>
+    <div id="multiError" role="alert" class="note"></div>
+    <div id="dataPanel" hidden>
+      <div id="outcome" role="status"></div>
+      <div class="line caption"><strong>Gleichzeitige Messwerte</strong><span id="clock" class="hint"></span></div>
+      <canvas id="traces" role="img" aria-label="Zeitlich ausgerichtete Messkanäle. Der markierte Bereich ist das Prüffenster."></canvas>
+      <p class="hint">Jede Spur ist in Standardabweichungen ihrer Referenz dargestellt. Dunkle Linien zeigen Messwerte, Türkis markiert das Prüffenster. Die Entscheidung je Kanal steht darunter.</p>
+      <div id="evidence"></div>
+    </div>
+  </div>
+  <div id="diagnosis" class="panel" hidden>
+    <h3>Was ändert der Abgriff?</h3>
+    <div class="paired"><div><div class="eyebrow">Ohne Abgriff</div><div id="before"></div></div><div><div class="eyebrow">Mit verfügbarer Evidenz</div><div id="after"></div></div></div>
+    <p id="next"></p>
+    <button id="exportMulti">Vergleich als JSON ↓</button>
+  </div>
+  <aside>Das Modell setzt eine einzelne Störung und eine stabile, annähernd unabhängige Referenz je Kanal voraus. Ein falsch kalibrierter Kanal kann einen falschen Einzelkandidaten erzeugen. Keine Ursachenbestätigung. <a href="#studie">Fehlerfälle prüfen</a></aside>
+</section>
+<section id="signal" hidden>
+  <div class="eyebrow">NS21–NS23 &nbsp; / &nbsp; Eine Messreihe</div>
+  <h2>Wenn sich das Rauschen ändert</h2>
+  <p class="intro">Vergleiche die feste Referenz aus NS20 mit einem adaptiven Verfahren. Bei einer erkannten Veränderung setzt es die Wertung vorübergehend aus und schätzt Abhängigkeit und Streuung neu.</p>
+  <div class="panel">
+    <div class="controls">
+      <label>Messreihe<select id="source"><option value="switch">Demo · Rauschwechsel</option><option value="mix">Demo · zwei Signalarten</option><option value="null">Demo · nur Rauschen</option><option value="periodic">Demo · Schwingung</option><option value="own">Eigene Messreihe</option></select></label>
+      <label>Referenzlänge<input id="baseline" type="number" value="512" min="512" max="99872" inputmode="numeric" disabled></label>
+    </div>
+    <div id="singleInput" hidden>
+      <div class="controls">
+        <label>Messdatei bis 8 MiB<input type="file" id="singleFile" accept=".csv,.txt,.tsv"></label>
+        <label>Format<select id="format"><option value="single">Ein Wert je Zeile</option><option value="csv">Zeit,Wert</option><option value="semi">Zeit;Wert</option><option value="tab">Zeit und Wert mit Tabulator</option></select></label>
+      </div>
+      <label>Messwerte einfügen<textarea id="singleText" rows="4" autocomplete="off" autocorrect="off" spellcheck="false"></textarea></label>
+      <p class="hint">Äquidistante Zeitreihe mit mindestens 512 stabilen Referenzwerten und 128 weiteren Werten, maximal 100 000. Dezimalpunkt verwenden. Bei einer Spalte oder Semikolon ist auch das Dezimalkomma zulässig.</p>
+      <button id="run">Beide Verfahren anwenden</button>
+    </div>
+    <div class="note" id="singleError" role="alert"></div>
+    <div id="singleResults" hidden>
+      <div class="legend"><span class="ref">Referenz</span><span class="gap">Wertung ausgesetzt</span><span class="loud">Impuls</span><span class="quiet">Pegel</span></div>
+      <canvas id="series" role="img" aria-label="Eingangsreihe und Meldungen des adaptiven Versuchs. Der Index beginnt bei null."></canvas>
+      <p class="hint" id="seriesInfo"></p>
+      <div class="paired"><div id="fixed"></div><div id="adaptive"></div></div>
+      <div id="history"></div>
+      <button id="exportTrace">Vergleich als JSON ↓</button>
+    </div>
+  </div>
+  <aside>Beide Verfahren sind experimentell. Fehlalarme vor einer Pause bleiben sichtbar. In einer Lücke sind auch echte Ereignisse nicht beurteilbar. <a href="#studie">Verdeckten Test ansehen</a></aside>
+</section>
+<section id="studie" hidden>
+  <div class="eyebrow">NS24–NS30 &nbsp; / &nbsp; Auswertung</div>
+  <h2>Was hält der Gegenprobe stand?</h2>
+  <p class="intro">Vor dem Test haben wir Regeln und Programmversionen auf GitHub festgehalten. Entwicklung und Test lagen bei verschiedenen Agenten. Eine externe Replikation steht aus.</p>
+  <div id="studyState" role="status"></div>
+  <div id="findings" hidden>
+    <div class="panel">
+      <h3>Verdeckte Signale · 11 264 synthetische Reihen</h3>
+      <div id="gate"></div>
+      <div id="checks"></div>
+      <p>Pro Rauschtyp 256 Gruppen mit demselben Grundrauschen für vier Varianten. Ein Impuls, ein leiser Pegelsprung, die Kombination sowie eine Kontrolle ohne Eingriff.</p>
+      <label>Rauschtyp<select id="scenario"></select></label>
+      <div id="metrics"></div>
+      <p class="hint">Alle Zähler beziehen sich auf 256 Reihen der jeweiligen Variante. Fehlalarm zählt Nullreihen mit mindestens einer Meldung, auch vor einem späteren Stopp. Abdeckung misst den Anteil bewerteter Prüfwerte in allen Nullreihen. Ein Strich bedeutet, dass keine Referenz zugelassen wurde.</p>
+      <details><summary>Alle Rauschtypen vergleichen</summary><div id="allRows" class="scroll" tabindex="0"></div></details>
+    </div>
+    <div class="panel">
+      <h3>Mehrkanaltest · 2 240 simulierte Aufzeichnungen</h3>
+      <p>Bei vollständiger Information blieben 313 von 320 Zuordnungen richtig und eindeutig. Ohne Abgriff waren es 189. War der Abgriff unerkannt achtmal zu schwach, gab es 56 falsche Einzelzuordnungen. Die Demo „zu schwacher Abgriff“ macht den Fehler sichtbar.</p>
+      <label>Signalform<select id="testKind"><option value="impulse">Impuls</option><option value="level">Pegeländerung</option></select></label>
+      <div id="matrix" class="scroll" tabindex="0"></div>
+      <p class="hint">160 Fälle je Zeile. Die Spalten zeigen Einzelkandidaten, offene Gruppen, Widersprüche und Enthaltungen. Die Störtests verletzen bewusst die Modellannahmen. Bei gemeinsamer Störung bezieht sich „richtig“ nur auf den ursprünglichen Eingriff.</p>
+    </div>
+    <div class="panel"><h3>Rückprüfung · 22 reale Messblöcke</h3><p id="real"></p><a href="../ns11-20/index.html#archiv">Archiv und Herkunft der Aufnahmen</a></div>
+  </div>
+</section>
+<p class="privacy">Die Messdaten bleiben auf deinem Gerät. Der JSON-Export enthält die eingegebenen Daten und Auswertung. Vor der Weitergabe auf vertrauliche Inhalte prüfen.</p>
+</main>
+<footer class="wrap"><span>X6 · NS21–NS30 · P3 HOLD</span><a href="../index.html">NS1–NS10</a><a href="../ns11-20/index.html">NS11–NS20</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/app/causal-lab/ns21-30">Methoden &amp; Prüfcode</a></footer>
+</body>
+</html>
