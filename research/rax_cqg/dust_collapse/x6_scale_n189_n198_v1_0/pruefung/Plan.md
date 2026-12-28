@@ -1,0 +1,16 @@
+# Fragestellung und Versuchsplan
+
+28. Dezember 2026 · Interne explorative Modellprüfung. Der Plan beschreibt den tatsächlichen Ablauf einschliesslich der Erweiterungen. Keine externe Präregistrierung.
+
+**Eingang.** [PR 656](https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/656) · [N179–188](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/5428f08fa50eff052308de6a4fbd88ded4eef495/research/rax_cqg/dust_collapse/x6_scale_n179_n188_v1_0/pruefung/Entscheidung.md) · [Vertrag](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/5428f08fa50eff052308de6a4fbd88ded4eef495/research/rax_cqg/dust_collapse/model_contract_v0_1/CONTRACT.md). Die Prüfsummen und der Testlauf der Vorserie stehen in [Vorserie.txt](Vorserie.txt). Ausgang ist der Stand mit 78 Orten unmittelbar nach h. Der frühe und der späte k-Wert aus N184 hatten ein anderes Ziel. Keiner wird als bereits eingetreten vorausgesetzt.
+
+**Regeln.** Variante II mit festen bisherigen Zeiten und Gewichten. Wähle zwei der sechs Ketten mit Eltern A₇, B₇. Nur maximale Geburten, unveränderte alte Relationen, strikt wachsende Zeiten entlang der Ordnung. Die Gewichte der neuen Orte folgen stationär. Schichtfolge 1, −9, 16, −8, anschliessend null. Mit z=1062/137 zählen Gewichte in z/4096 und Reaktionen in z²/4096. Die Bedingung 0 < M < 4096/z gilt für jedes normierte neue Gewicht. Ziel sind die Gesamtreaktionen an den zwei Tripeln, inklusive aller Vorlasten.
+
+1. N189–191 beginnen mit einzelnen seitlichen Anbauten. Die Probe am Vorzeichen von D wird durch die vollständige Klassifikation der direkten Typen im Zweigpaar ergänzt.
+2. N192–193 erweitern die Suche auf Kombinationen aus seitlichem Anschluss und einer Kette über h. Die erste erfolgreiche Konstruktion motiviert zwei getrennte Minimalitätsuntersuchungen. Gezählt werden zusätzliche Ereignisse. Einmal sind beliebige zulässige Eltern erlaubt, einmal ausschliesslich direkte Anbauten an die beiden Tripel ohne Vertiefung. Unterscheide exakte Nullstellen und extern gemittelte Zustände.
+3. N194–197 prüfen Krümmung, kausale Auswahl und Übertragung der kleinen Konstruktion. Da das endliche Modell sechs gleichartige Ketten enthält, wird die Wiederholung an diesen Ketten und der Wechsel der Paarungen geprüft. Ein dimensionsspezifisches Gesetz oder eine unbegrenzte autonome Entwicklung wäre durch diese Stichprobe nicht begründet.
+4. N198 vergleicht die lokalen Gleichungen mit einer direkten Auswertung der Ordnung. Getrennte interne Rechnungen für Seitenschicht, Ausgleich und Gegenprobe arbeiteten parallel und tauschten Kandidaten aus. Ein Vorschlag zur Topologie kam auch aus der Gegenprüfung. Die Kontrolle ist damit methodisch getrennt, aber weder verblindet noch eine externe Replikation. Die Signatur und der Paarungsvergleich wurden zusätzlich separat berechnet.
+
+Der Modellvertrag setzt Λ = 0. P3 bleibt gesperrt. Keine Messdaten oder stochastischen Stichproben gehen ein.
+
+**Ergänzung nach dem ersten Treffer.** Für externe Mischungen wurde der Vergleich auf die maximale Anzahl neuer Ereignisse in einer einzelnen Alternative ausgedehnt. Dazu wurden im Verlauf gezielt weitere Eltern und grosse Abstände zugelassen. Die optionale Grenze 400 dient nur dazu, den Einfluss des Zeitbereichs zu zeigen. Sie ist keine physikalische Skala. Das Minimum des Erwartungswerts der Anzahl ist eine andere Frage.
