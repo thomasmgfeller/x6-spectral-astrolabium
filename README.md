@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N229–N238 · Which branches belong together?
+
+**28 December 2026** · With 18 branches, one shared final event exceeds the weight limit. Separate groups can balance all 54 target clocks. The result depends on which branches pair up. **P3 HOLD**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n229_n238_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n229_n238_v1_0/X6_SCALE_N229_N238.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n229_n238_v1_0/X6_SCALE_N229_N238_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n229_n238_v1_0/)
+
 ## X6-SCALE N219–N228 · How many copies form?
 
 **28 December 2026** · A second final event leaves all 18 clocks balanced and lowers the action. The balance equations constrain earlier counts, but leave the number of final events open. **P3 HOLD**
