@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N259–N298 · Wie viele Nachbarn verträgt ein Stamm?
+
+**28. Dezember 2026** · Bei direkter Kopplung sind höchstens zwei Nachbarn je Stamm zulässig. Bei gleicher Wirkung besteht der Viererpfad und der Stern scheitert. Ein getrennter Versuch überträgt ein Bit durch 16 Stämme. **P3 HOLD**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n259_n298_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n259_n298_v1_0/X6_SCALE_N259_N298.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n259_n298_v1_0/X6_SCALE_N259_N298_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n259_n298_v1_0/)
+
 ## X6-SCALE N239–N258 · Wie breit und wie tief kann das Netz werden?
 
 **28. Dezember 2026** · Bei Schlusszeit 5,48 statt 5,50 sind 18 Zweige zulässig. Geteilte Vorgänger erlauben jede endliche Tiefe. Die Last am gemeinsamen Stamm wächst mit der Breite. **P3 HOLD**
