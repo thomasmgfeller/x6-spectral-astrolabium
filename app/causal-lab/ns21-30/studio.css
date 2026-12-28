@@ -1,0 +1,51 @@
+nav{justify-content:space-between}
+nav a{min-height:44px;white-space:nowrap}
+#demoActions,.caption,.legend,#import,#singleInput{margin-top:18px}
+.controls+label{margin-bottom:14px}
+#singleInput .controls{margin-top:12px}
+#singleInput>label,#import>label{margin-top:14px}
+#traces{height:340px}
+#dataPanel,#diagnosis,#singleResults,#findings,code{overflow-wrap:anywhere}
+#outcome,#gate,.note:not(:empty),#studyState:not(:empty){background:#e2f5f1;border-left:4px solid var(--teal);padding:14px 16px;margin:18px 0;border-radius:4px 10px 10px 4px}
+#outcome strong,#gate strong{display:block;font-size:1.08rem;margin-bottom:4px}
+#outcome:not([data-status="single"]),#gate.warn,.note:not(:empty),#studyState:not(:empty){background:#fff1df;color:#75400f;border-color:#a45213}
+.paired{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:18px 0}
+.paired>div{padding:17px;background:#f1f5f5;border-radius:12px;min-width:0}
+.paired>div:nth-child(2){background:#e8f6f3}
+#before,#after{font-size:1.08rem;font-weight:650}
+.channel,.criterion,.entry{padding:12px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.channel{display:grid;align-items:start;grid-template-columns:minmax(9rem,1.25fr) 5rem 3fr;gap:10px}
+.channel small{display:block;color:var(--slate)}
+.badge,.flag{color:#4a5e6a;background:#e7edef;border-radius:6px;text-align:center;font-weight:650;font-size:.9rem;padding:4px 7px}
+.badge.yes,.flag.pass{color:#065951;background:#d6f4eb}
+.badge.unknown,.flag.fail{color:#85420f;background:#fff0dd}
+.criterion{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.criterion .flag{flex:none}
+.criterion small{display:block;font-size:.9rem;color:var(--slate)}
+.privacy{color:var(--slate);font-size:.92rem;margin-top:30px}
+#history{max-height:390px;overflow:auto;margin:14px 0}
+#history h3{padding:12px 0}
+#history .entry{font-size:.92rem}
+.gap{--swatch:#d88c4f}
+.scroll{overflow:auto}
+.scroll table{min-width:565px}
+.scroll tbody th{position:sticky;left:0;background:#e9f4f2;width:10rem}
+th,td{font-size:.94rem}
+td{text-align:right}
+#metrics table th:first-child{width:53%}
+#metrics thead th:not(:first-child){text-align:right}
+tbody tr:nth-child(odd){background:#f6f9fa}
+@media(max-width:650px){
+ .paired{grid-template-columns:1fr;gap:8px}
+ .paired>div{padding:13px}
+ .channel{grid-template-columns:1fr 5rem}
+ .channel .hint{grid-column:1 / -1}
+ #traces{height:305px}
+ .controls label:first-child,#import .controls label{flex-basis:100%}
+ #demoActions button,#exportMulti,#compare,#run,#exportTrace{width:100%}
+ .mast{gap:5px 10px}
+ .criterion{align-items:start;flex-direction:column}
+ nav{gap:6px;font-size:clamp(.77rem,3.6vw,.89rem)}
+ .caption{gap:3px}
+ #metrics td,#metrics th{font-size:.85rem;padding:8px 4px}
+}

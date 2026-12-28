@@ -2547,6 +2547,22 @@ async function main() {
       await page.locator('#spectra .record').first().waitFor();
       assert.equal(await page.locator('#spectra .bar').count(), 14);
     }
+    for (const lang of ['', 'de/']) {
+      await page.goto(base + lang);
+      await page.locator('.ns30-launch').click();
+      assert.equal(page.url(), base + 'app/causal-lab/ns21-30/index.html');
+      assert.equal(await page.locator('#evidence .channel').count(), 5);
+      assert.equal(await page.locator('#after').innerText(), 'Primärsensor');
+      await page.locator('#case').selectOption('weakTap');
+      assert.match(await page.locator('#outcome').innerText(), /Fehlzuordnung/);
+      await page.locator('nav a[href="#signal"]').click();
+      assert.match(await page.locator('#history').innerText(), /543–702/);
+      await page.locator('nav a[href="#studie"]').click();
+      await page.locator('#findings').waitFor();
+      assert.match(await page.locator('#gate').innerText(), /2 von 6/);
+      assert.equal(await page.locator('#checks .criterion').count(), 6);
+    }
+    checks.push('Both portals open NS21–NS30, the weak tap example, adaptive pause and concealed test');
     checks.push('Both portals open NS11–NS20, the event planner and two H1 comparisons');
     checks.push('Both portals open Causal Lab, including the signal guard and bridge exchange');
     await page.goto(base + 'app/signal-lab.html');

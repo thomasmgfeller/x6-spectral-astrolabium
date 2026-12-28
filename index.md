@@ -11,6 +11,12 @@ X6 Spectral Astrolabium is an open research hub for signals, graphs and causal o
 
 [Wiki: X6 explained simply](https://thomasmgfeller.github.io/x6-spectral-astrolabium/wiki/en/)
 
+## X6 Causal Lab · NS21–NS30
+
+Compare synchronized channels and two noise models. The adaptive candidate met two of six criteria in the internally concealed test. Exploratory only.
+
+[Open comparison (German)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/ns21-30/)
+
 ## X6 Causal Lab · NS11–NS20
 
 Screen correlated series for impulses and shifts, plan the next comparison and replay two known Hanford injections. All 22 real reference blocks failed the general detector checks. Exploratory only.

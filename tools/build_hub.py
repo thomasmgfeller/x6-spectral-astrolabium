@@ -615,6 +615,9 @@ def home(path, data, content, lang):
              + link(BASE + atlas_links[2][0], atlas['zip'], download='') + ' · 22 MB</p></div></section>')
     body += '<div class="actions hub-shortcuts">' + link(rel(path, PHOTONICS_NOTEBOOK), visual['launch'], **{'class': 'button photonics-launch'})
     body += link('#cst-dust-collapse', dust['jump'], **{'class': 'button secondary'})
+    body += link(rel(path, 'app/causal-lab/ns21-30/index.html'),
+                 'Causal Lab · Mehrkanalprüfung' if lang == 'de' else 'Causal Lab · Compare sensors (DE)',
+                 **{'class': 'button ns30-launch'})
     body += link(rel(path, 'app/causal-lab/ns11-20/index.html'),
                  'Causal Lab · Messreihe & Prüfplan' if lang == 'de' else 'Causal Lab · Data & test planner (DE)',
                  **{'class': 'button ns20-launch'})
@@ -941,6 +944,10 @@ def home(path, data, content, lang):
            + ' · '.join('[' + label + '](' + BASE + target + ')' for target, label in atlas_links) + '\n\n')
     md += '[' + visual['launch'] + '](' + canonical(PHOTONICS_NOTEBOOK) + ')\n\n'
     md += '[' + ('Wiki: X6 verständlich erklärt' if lang == 'de' else 'Wiki: X6 explained simply') + '](' + canonical('wiki/' + lang + '/index.html') + ')\n\n'
+    md += '## X6 Causal Lab · NS21–NS30\n\n'
+    md += ('Messkanäle vergleichen, Sensor und Leitung im Modell unterscheiden und bei wechselndem Rauschen zwei Detektoren prüfen. Im verdeckten Versuch wurden zwei von sechs Kriterien erfüllt. Nur explorativ.'
+           if lang == 'de' else 'Compare synchronized channels and two noise models. The adaptive candidate met two of six criteria in the internally concealed test. Exploratory only.')
+    md += '\n\n[' + ('Mehrkanalprüfung öffnen' if lang == 'de' else 'Open comparison (German)') + '](' + canonical('app/causal-lab/ns21-30/index.html') + ')\n\n'
     md += '## X6 Causal Lab · NS11–NS20\n\n'
     md += ('Bei korreliertem Rauschen Impulse und Pegeländerungen suchen, einen Prüfplan erstellen und zwei Hanford-Testsignale nachrechnen. Alle 22 realen Referenzen liegen ausserhalb des allgemeinen Detektormodells. Nur explorativ.'
            if lang == 'de' else 'Screen correlated series for impulses and shifts, plan the next comparison and replay two known Hanford injections. All 22 real reference blocks failed the general detector checks. Exploratory only.')
