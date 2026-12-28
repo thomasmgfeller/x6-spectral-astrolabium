@@ -1,0 +1,112 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wie breit und wie tief kann das Netz werden? · X6-SCALE N239–N258</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f1;color:#122e42;font:17px/1.56 system-ui,sans-serif}
+main,nav,footer{margin:auto;max-width:930px}nav,footer{padding:1.1rem 1.5rem;display:flex;flex-wrap:wrap;gap:1.4rem}
+a{color:#006564;text-underline-offset:3px}section{padding:clamp(19px,5vw,56px);background:white;margin:0 0 1.25rem;border-top:5px solid #017572}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.025em;margin:.45em 0}h1{font-size:clamp(34px,5.3vw,55px)}h2{font-size:clamp(29px,4vw,41px)}
+h3{font-size:1.14em;margin:1.25em 0 .35em}p{margin:.6em 0 1em}.k{color:#056764;text-transform:uppercase;letter-spacing:.08em;font-size:.8em;font-weight:700}.lead{font-size:1.16em}
+table{width:100%;border-collapse:collapse;font-size:.91em;line-height:1.36;font-variant-numeric:tabular-nums;margin:1.35em 0}th,td{text-align:right;padding:.66em .45em;border-bottom:1px solid #cedddc}th{background:#123247;color:white}th:first-child,td:first-child{text-align:left}tbody tr:nth-child(even){background:#f0f6f5}
+aside,.calc{border-left:4px solid #07756b;background:#e9f5f1;padding:1em 1.2em;margin:1.2em 0}.warn{background:#fff2e2;border-color:#aa5224}
+.links{display:flex;flex-wrap:wrap;gap:14px;font-weight:650;margin-top:1.2em}button,select{border:1px solid #397473;padding:.6em;font:inherit;border-radius:.4em;background:white;color:#124344;cursor:pointer}button[aria-pressed=true]{background:#056764;color:#fff}
+output{display:block;font-weight:bold;margin-top:.75em}small,.small{font-size:.87em;color:#435e70}.plot{background:#cadad6;margin:.7em 0;height:14px;position:relative}.plot:after{position:absolute;left:90.909%;top:-4px;height:22px;border-right:3px solid #142b3d;content:""}#bar{height:100%;background:#02746e;width:92.1%}
+.foot{margin-top:1.6em;color:#45626b;font-size:.82em}.formula{font:1.04em/1.45 Georgia,serif;background:#eef4f8;padding:.65em 1em}.steps{display:grid;grid-template-columns:1fr 1fr;gap:14px}.steps div{border-top:2px solid #9bccc2;padding:.55em 0}
+@media(max-width:560px){body{font-size:16px}table{font-size:.78em}th,td{padding:.6em .24em}.steps{display:block}nav{gap:1em}select{max-width:100%}}
+@page{size:A4;margin:16mm 17mm}
+@media print{body{background:white;font-size:10.6pt;line-height:1.37;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+nav,footer,.calc,.links{display:none}section{padding:5mm 0 0;margin:0;break-before:page}section:first-child{break-before:auto}
+h1{font-size:29pt}h2{font-size:24pt}h3{margin-top:1.1em}p{margin:.55em 0 .85em}a{color:#005452}table{font-size:10pt}}
+</style></head><body>
+<nav><a href="../../../../de/index.html">← X6 Übersicht</a><a href="../x6_scale_n229_n238_v1_0/index.html">N229–N238</a><a href="#rechner">Zeitwahl</a><a href="#netz">Netzvergleich</a></nav>
+<main>
+<section id="ergebnis"><div class="k">X6-SCALE &nbsp; / &nbsp; N239–N258 &nbsp; · &nbsp; <time datetime="2026-12-28">28. Dezember 2026</time></div>
+<h1>Wie breit und wie tief kann das Netz werden?</h1>
+<p class="lead">Mit 18 Zweigen scheitert ein gemeinsamer Abschluss bei der Zeit 5,50. Bei 5,48 gelingt er. Für die Tiefe entscheidet, ob mehrere Zeugen denselben Vorgänger nutzen dürfen.</p>
+<div class="links"><a href="X6_SCALE_N239_N258.pdf">Bericht als PDF</a><a href="X6_SCALE_N239_N258_Pruefpaket.zip">Prüfpaket als ZIP</a><a href="SHA256SUMS">SHA-256</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n239_n258_v1_0/pruefung">Herleitungen</a></div>
+<h3>Fünf vollständige Rechnungen</h3>
+<table><thead><tr><th>Aufbau</th><th>Zweige</th><th>Orte</th><th>Zielnullen</th></tr></thead><tbody>
+<tr><td>Eine Seite, d = 5,48</td><td>18</td><td>178</td><td>54</td></tr>
+<tr><td>Eine Seite, d = 4</td><td>144</td><td>997</td><td>432</td></tr>
+<tr><td>Drei Zwölfergruppen</td><td>36</td><td>297</td><td>108</td></tr>
+<tr><td>Drei Baumebenen</td><td>24</td><td>226</td><td>72</td></tr>
+<tr><td>Überlappende Gruppen</td><td>144</td><td>1086</td><td>432</td></tr></tbody></table>
+<p>Pro Zweig verfolgen wir drei Uhren e, f und g. Eine Zielnull bedeutet, dass die Ableitung der Wirkung nach einer dieser Uhren verschwindet. Weitere 59 Werte bleiben jeweils gegenüber dem Ausgangszustand derselben Breite erhalten. Sie können dabei gross sein.</p>
+<aside><b>Die wichtigste Einschränkung</b><br>Alle getesteten Aufbauten sind vorbereitet. Es gibt zulässige Beispiele für jede endliche Tiefe. Am gemeinsamen Stamm wächst der Betrag einer Reaktion um 1080 je zusätzlichem Zweig. Eine grössenunabhängige Lastgrenze ist dort ausgeschlossen.</aside>
+<h3>Was wir voraussetzen</h3>
+<p>In Variante II zählt n alle Ereignisse strikt zwischen zwei Orten. Die Kopplung c(n) durchläuft 1, −9, 16 und −8 und ist ab vier Zwischenorten null. Aus den Zeitabständen folgt die freie Gewichtsspalte M = 68,5 + Σ c(n) Δt². Ein Ort erhält das Gewicht M/L mit L = 4096 · 137 / 1062. Es muss strikt zwischen null und eins liegen. Die ersten vier Gewichte bleiben fest bei 1/8.</p>
+<p class="foot">01 / 05 &nbsp; · &nbsp; Interne Modellprüfung &nbsp; · &nbsp; Λ = 0 &nbsp; · &nbsp; P3 HOLD</p></section>
+<section id="rechner"><div class="k">N239–N244 &nbsp; / &nbsp; Zeitwahl</div>
+<h2>Die kleine Änderung, die 18 Zweige zulässt</h2>
+<p>Ein Seitenort p verbindet die e-Uhren. Für jedes Paar geht ein zweiter Weg über h, zwei parallele Folgen k und ℓ, dann q und r. Der Schlussort s folgt p und allen r. Alle Zeiten zählen ab 13. Die Uhren q und r stehen zunächst bei 1,7 und 1,8.</p>
+<div class="calc"><b>Alle 18 Zweige an einem p</b><p>Schlusszeit d wählen. Der Strich markiert die Obergrenze 1.</p>
+<button data-d="5.50" aria-pressed="true">5,50</button> <button data-d="5.48" aria-pressed="false">5,48</button> <button data-d="5.40" aria-pressed="false">5,40</button>
+<div class="plot"><div id="bar"></div></div><output id="state">Gewicht 1,013156 · abgelehnt</output>
+<small>Gerundete Anzeige. Das Prüfpaket berechnet rationale Einschliessungen.</small></div>
+<table><thead><tr><th>Zeit d</th><th>Gewicht s</th><th>Bereich bei ±0,001</th><th>Listen</th></tr></thead><tbody>
+<tr><td>5,50</td><td>1,013156</td><td>1,01108 – 1,01523</td><td>30 / 46</td></tr>
+<tr><td>5,48</td><td>0,997631</td><td>0,99557 – 0,99970</td><td>46 / 46</td></tr>
+<tr><td>5,40</td><td>0,936638</td><td>0,93463 – 0,93865</td><td>46 / 46</td></tr></tbody></table>
+<p>Die Gewichte gelten für einen p mit 18 Eingängen. Die letzte Spalte zählt robuste Grössenlisten mit einem oder mehreren p, mindestens vier Eingängen je p und gerader Gesamtzahl von 4 bis 18. Alle q, r und s dürfen unabhängig abweichen. Die p-Zeiten sind exakt.</p>
+<h3>Ein p setzt eine Grenze, mehrere p verschieben sie</h3>
+<p>Mit m Eingängen gilt u(68,5 + m u²) = T ≈ 942,861002. Damit folgt aus der oberen Gewichtsschranke für p die Bedingung m &lt; (L − 68,5)L²/T² ≈ 144,43493. Mit d = 5,5 für u ≥ 3,5 und sonst d = 4 gelingen alle 71 geraden Breiten von 4 bis 144. Bei 146 scheitert bereits p.</p>
+<p>Mehrere Zwölfergruppen können durch übergreifende Paarung einen Ring bilden. Bei C Gruppen lautet die Spalte des einzigen Abschlusses M = 68,5 + C F(d). Die spätere Nullstelle von F bei d ≈ 3,928425631192 liefert für jedes C dasselbe Gewicht 0,129638671875. Dafür braucht man die exakte Wurzel. Die Schlussreaktion wächst im Betrag um rund 4141,40 je Gruppe.</p>
+<h3>Wie viel hilft das Ablesen der Meldezeiten?</h3>
+<p>Die Mitte des zulässigen Zeitfensters maximiert die Reserve. Bei ±0,001 auf q, r und s und frei gewählter Sollzeit je Gruppenzahl sind ohne Ablesen höchstens 681 Zwölfergruppen garantiert möglich. Mit Kenntnis der tatsächlichen q- und r-Zeiten sind es 2181, mit fehlerfreien Meldungen 2183. Diese Grenzfälle folgen aus den quadratischen Gleichungen. Der Rechner setzt vollständige Meldungen voraus. Ihr physischer Empfang bleibt offen.</p>
+<p class="foot">02 / 05 &nbsp; · &nbsp; N239–N244 &nbsp; · &nbsp; Die Uhrregel ist eine zusätzliche Wahl.</p></section>
+<section id="netz"><div class="k">N245–N251 &nbsp; / &nbsp; Tiefe</div><h2>Wo der Baum endet und ein Netz weiterträgt</h2>
+<p>Ein zweiter Zeuge sieht neben den ersten Abschlüssen noch p, r, q und ℓ. Die negativen Terme der früheren p überwiegen die positiven der ersten Abschlüsse. Je zwei ℓ überwiegen den positiven q-Term. Deshalb gilt immer w₂ &lt; 0,129638671875 für diesen direkten Anschluss. Mit den ursprünglichen Zeiten wird w₂ sogar negativ.</p>
+<h3>Eine scharfe Grenze für getrennte Teilbäume</h3>
+<p>Vier Sechsergruppen, zwei Zeugen der zweiten Ebene und ein dritter Zeuge ergeben 226 Orte. Die Zeiten von q, r und den drei Zeugenebenen sind 1,66 / 4,60 / 4,80 / 4,90 / 10,50. Alle 72 Zielnullen bleiben bestehen. Die Schlussreaktion beträgt −138 175,16.</p>
+<p>Bei geraden Blattgrössen von 4 bis 16, p-Blöcken ab vier, festen Grundzeiten und mindestens zwei disjunkten Teilbäumen je höherem Zeugen ist Ebene vier unmöglich. Jeder höhere Zeuge erhält ausschliesslich direkte Vorgänger aus der vorherigen Ebene. Die Annahme M₄ &gt; 0 erzwingt M₃ &lt; −215,5. Der Beweis erlaubt unterschiedliche Meldezeiten.</p>
+<h3>Was die Überlappung ändert</h3>
+<p>In jeder Ebene mit sechs Zeugen erhält jeder alle Vorgänger ausser einem. Verschiedene Zeugen lassen verschiedene Vorgänger aus. Jeder Grosselternort hat mindestens vier Zwischenorte. Ab Ebene drei zählen nur fünf direkte Beiträge mit Abstand 0,1. Damit ist M = 68,55 auf jeder weiteren Ebene. Bei diesen Sollzeiten verschwinden die Reaktionen der inneren Zeugen ab Ebene drei. Die Wirkung fällt mit jeder ergänzten Schicht.</p>
+<div class="calc"><label for="graph">Geprüften Aufbau auswählen</label><p><select id="graph"><option value="0">Getrennter Baum</option><option value="1">Sechs je Ebene</option><option value="2">Fünferpakete</option><option value="3">Sechserpakete</option></select></p><output id="detail">226 Orte · 72 Zielnullen · 1 Abschluss</output></div>
+<table><thead><tr><th>Vier Ebenen</th><th>Orte</th><th>Zielnullen</th><th>R je Endort</th></tr></thead><tbody>
+<tr><td>Sechs je Ebene</td><td>323</td><td>108</td><td>−34,275</td></tr>
+<tr><td>Fünferpakete + Schluss</td><td>915</td><td>360</td><td>−34,275</td></tr>
+<tr><td>Sechserpakete + Schluss</td><td>1086</td><td>432</td><td>−41,136</td></tr></tbody></table>
+<p>In der Paketvariante werden ab Ebene drei jeweils zwei Pakete verbunden. Ein gemeinsamer Endort folgt zusätzlich. Die Regel setzt eine Zuordnung der Kontakte und Mehrfachnutzung voraus. Bei fünf Zeugen lassen sich zwölf gesetzte Einheiten gleichmässig ganzzahlig verteilen, bei sechs erfordert das bereits 12/5 pro Verbindung.</p>
+<p class="foot">03 / 05 &nbsp; · &nbsp; N245–N251 &nbsp; · &nbsp; Vollständiger Beweis im Prüfpaket, Ordner tiefe</p></section>
+<section><div class="k">N252–N254 &nbsp; / &nbsp; Kontakte und Ressourcen</div>
+<h2>Was eine gemeinsame Meldung kostet</h2>
+<h3>Wer wählt die Partner?</h3>
+<p>Die 18 gleichartigen Zweige sehen in ihrer Ausgangsordnung gleich aus. Eine deterministische Regel, die bei Umbenennung gleich arbeitet, kann daraus keine drei bestimmten Sechsergruppen auswählen. Bei d = 5,50 sind für eine solche Aufteilung 461 025 von 34 459 425 vollständigen Paarungen zulässig.</p>
+<p>Wenn beide Auswahlen einzeln gleichverteilt und gemeinsam sicher zulässig sind, benötigen sie mindestens log₂(51 051/683) ≈ 6,22 Bit gegenseitige Information. Bei 5,48 genügen unabhängige Wahlen. Die Zahl beschreibt eine Abhängigkeit der Auswahlen. Eine Zahl physischer Nachrichten oder ein Energiebedarf folgt daraus nicht.</p>
+<h3>Sechs Zusagen verhindern keinen Gleichstand</h3>
+<p>Zwei Anträge konkurrieren um sechs Einheiten. Jedes Register bindet seine erste Zusage. Bei drei Zusagen je Antrag führen 20 von 64 vollständigen Erstverteilungen zu zwei Ausgaben. Bei vier nötigen Zusagen blockieren genau diese 20 Fälle. Kein gemeinsames einstufiges Quorum garantiert zugleich Fortschritt und Einmaligkeit.</p>
+<h3>Ein positiver Versuch mit 42 Zwischenorten</h3>
+<p>Eine lineare Nachrichtenfolge vor h scheitert nach N238. Wir haben bei einem vorbereiteten Paar der sechs Zweige vier gemeinsame Orte eingefügt. Jeder hat vier Nachfolger. Die 16 Nachfolger führen zu 22 weiteren Orten, die gemeinsam h vorausgehen. Die drei Zeiten folgen aus einer lokal eingeschlossenen Nullstelle. Die neuen Orte gehen vollständig in die Wirkung ein.</p>
+<table><thead><tr><th>Versuch</th><th>Orte</th><th>Wirkung</th><th>Zielnullen</th></tr></thead><tbody>
+<tr><td>Referenz</td><td>100</td><td>−646,74</td><td>18</td></tr>
+<tr><td>Verzweigung</td><td>142</td><td>−2523,24</td><td>18</td></tr>
+<tr><td>Verzögerung 0,001</td><td>142</td><td>−2522,95</td><td>14</td></tr>
+<tr><td>Ausfall</td><td>141</td><td>−2310,97</td><td>14</td></tr>
+<tr><td>Kopie</td><td>143</td><td>−2751,25</td><td>14</td></tr></tbody></table>
+<aside class="warn"><b>Die Kosten hängen von der Ressourcenregel ab.</b> Bei strikt positivem ganzzahligem Fluss auf jeder direkten Verbindung sind 22 Einheiten nötig und ausreichend. Die bisher gesetzten zwei genügen nur bei Teilbarkeit. Die Paarwahl und die hervorgehobene Verzweigung sind vorgegeben.</aside>
+<p class="foot">04 / 05 &nbsp; · &nbsp; N252–N254 &nbsp; · &nbsp; Zusatzorte im Modell, keine Hardwaremessung</p></section>
+<section><div class="k">N255–N258 &nbsp; / &nbsp; Entscheidung</div><h2>Die Last bleibt am alten Stamm</h2>
+<p>Eine Reaktion R misst die normierte Ableitung der Wirkung nach einer Uhr. Die Summe aller R verschwindet. Das ist mit sehr grossen lokalen Beiträgen vereinbar. Auf dem gemeinsamen Stamm erreicht jeder zusätzliche Zweig den Armort A₄ mit dem Koeffizienten −8, Abstand 6 und M = 22,5. Dadurch gilt</p>
+<div class="formula">R(A₄) ≈ −11 661,76 − 1080 m &nbsp; bei m Zweigen.</div>
+<p>Die 59 Vergleichswerte bleiben beim Anbau an einen Startzustand gleicher Breite erhalten. Beim Wechsel der Breite ändert sich bereits der Startzustand. Der alte Arm und seine Vorgänger haben zusammen eine negative Reaktion, die Menge aller ursprünglichen Orte nach dem Anbau eine positive. In beide Mengen führt kein Fluss von aussen. Ein nichtnegativer Vorwärtsfluss mit genau dieser Divergenz ist deshalb bei beiden Vorzeichenkonventionen unmöglich.</p>
+<h3>Welche Art von Stabilität liegt vor?</h3>
+<p>Die zweite Rechnung bildet alle Ableitungen aus den Werten der vollständigen Wirkung. Die neun zugelassenen Vergleichsfälle sind im Bereich der Zieluhren Sättel. Verschiebt man nur die sechs inneren Zeugen der dritten Ebene des 323er-Netzes bei festem Rand, erhält man dagegen ein lokales Maximum mit den Krümmungen −686,50 und −686,02.</p>
+<p>Eine lineare Bewegung entlang des Wirkungsgradienten dämpft hier die Störungen, die Gegenrichtung verstärkt sie. Beide sind zusätzliche Regeln. Welche physikalische Bewegung tatsächlich gelten soll, bleibt offen.</p>
+<aside><b>N258 · Entscheidung</b><br>Als Nächstes getrennte lokale Stämme mit je begrenzter Zweigzahl prüfen. Erst danach Kontakte bilden und die Wirkung ihrer Träger mitrechnen. Bei jeder Verdopplung müssen die Zielgleichungen, Einmaligkeit und eine vorab festgelegte Lastschranke gemeinsam bestehen.</aside>
+<h3>Prüfung wiederholen</h3>
+<p>Das ZIP entpacken und im enthaltenen Ordner <code>python3 -IBS verify.py</code> ausführen. Python ab 3.10 genügt. Der Prüfer vergleicht vier Programme, sechs Gesamtwirkungen, 1342 neue Orte nach Rolle und 21 weitere Reaktionswerte. Die Herleitungen dokumentieren die Voraussetzungen aller 20 Schritte.</p>
+<p class="small"><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n239_n258_v1_0">Studienverzeichnis</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/60955f803fcc42b5a6501bf2f79c3d84660fcb1c/research/rax_cqg/dust_collapse/model_contract_v0_1/CONTRACT.md">Modellvertrag</a> · Vorserie #661 · Interne Gegenrechnung ohne externe Replikation. Pilotradien 0/8 und Kontrollpunkte 0/60 NOT_RUN.</p>
+<p class="foot">05 / 05 &nbsp; · &nbsp; X6 Spectral Astrolabium &nbsp; · &nbsp; Λ = 0 &nbsp; · &nbsp; P3 HOLD</p></section></main>
+<footer><a href="#ergebnis">Nach oben</a><a href="X6_SCALE_N239_N258.pdf">PDF</a><a href="X6_SCALE_N239_N258_Pruefpaket.zip">ZIP</a></footer>
+<script>
+const all=document.querySelectorAll('button[data-d]');
+function show(el){
+  const d=Number(el.dataset.d), u=3.4035895647348, v=1.1302535815693235, l=1.65467793842674;
+  const w=(68.5+(d-u)**2+9*((d-1.8)**2-9*(d-1.7)**2+32*(d-l)**2-16*(d-v)**2))*1062/(4096*137);
+  for(const b of all)b.setAttribute('aria-pressed',String(el===b));
+  const bar=document.getElementById('bar');bar.style.width=w/1.1*100+'%';bar.style.backgroundColor=w<1?'#02746e':'#af4b20';
+  document.getElementById('state').textContent='Gewicht '+w.toFixed(6).replace('.',',')+' · '+(w<1?'zulässig':'abgelehnt');
+}
+for(const b of all)b.addEventListener('click',()=>show(b));show(all[0]);
+const graph=document.getElementById('graph');
+graph.addEventListener('change',()=>{document.getElementById('detail').textContent=['226 Orte · 72 Zielnullen · 1 Abschluss','323 Orte · 108 Zielnullen · 6 Abschlüsse','915 Orte · 360 Zielnullen · 1 Abschluss','1086 Orte · 432 Zielnullen · 1 Abschluss'][graph.value]});
+</script></body></html>

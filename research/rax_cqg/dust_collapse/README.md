@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N239–N258 · Wie breit und wie tief kann das Netz werden?
+
+**28. Dezember 2026** · Bei Schlusszeit 5,48 statt 5,50 sind 18 Zweige zulässig. Geteilte Vorgänger erlauben jede endliche Tiefe. Die Last am gemeinsamen Stamm wächst mit der Breite. **P3 HOLD**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n239_n258_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n239_n258_v1_0/X6_SCALE_N239_N258.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n239_n258_v1_0/X6_SCALE_N239_N258_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n239_n258_v1_0/)
+
 ## X6-SCALE N229–N238 · Welche Zweige gehören zusammen?
 
 **28. Dezember 2026** · Bei 18 Zweigen überschreitet ein gemeinsamer Schlussort die Gewichtsgrenze. Getrennte Gruppen können alle 54 Zieluhren ausgleichen. Entscheidend ist die Paarung. **P3 HOLD**
