@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de-CH">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warum braucht der Leser eine Gegenkraft? · X6-SCALE N459–N498</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:960px;background:#f7f5ee;color:#152f39;font:17px/1.55 system-ui;padding:clamp(14px,4vw,40px)}
+header,nav,.controls,.data{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}header,footer{border-top:2px solid #183746;padding:16px 0;font-size:.9rem}
+a{color:#026961;text-underline-offset:4px}h1,h2{font-family:Georgia,serif;line-height:1.08;font-weight:500;margin-bottom:16px}h1{font-size:clamp(2.25rem,6vw,4.4rem);max-width:19ch}h2{font-size:clamp(1.65rem,4vw,2.45rem)}.lead{font-size:1.18em;max-width:66ch}
+section{margin:34px 0}#rechner{background:#103645;color:#f4f6ee;padding:clamp(14px,3vw,32px);border-radius:14px}#rechner h2{margin:0 0 22px}.controls label,.data div{flex:1 1 175px}select{display:block;margin-top:5px;font:inherit;font-size:1rem;color:#103645;width:100%;padding:10px;background:white;border-radius:5px}output{display:block;color:#9ee4d2;font-size:1.32rem;font-variant-numeric:tabular-nums}.data{margin:25px 0 12px;border-top:1px solid #567785;padding-top:16px}
+#verdict{color:#ffdb98}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:left;border-bottom:1px solid #acbbb8;padding:9px 4px}td:last-child,th:last-child{text-align:right;white-space:nowrap}nav{justify-content:flex-start}nav a{border:1px solid #12675e;border-radius:25px;padding:8px 14px;text-decoration:none}nav a:first-child{background:#04675d;color:white}small{display:block;line-height:1.5}footer{margin-top:30px}@media(max-width:480px){table{font-size:.89rem}header{font-size:.82rem}}
+</style>
+<header><a href="../../../../de/index.html">X6 · Forschungsportal</a><b>N459–N498</b><time datetime="2026-12-29">29. Dezember 2026</time></header>
+<main>
+<h1>Warum braucht der Leser eine Gegenkraft?</h1>
+<p id="ergebnis" class="lead">Zwei getrennte Stämme erhalten einen gemeinsamen Kontakt X. Ein späteres Ereignis Y liest dessen Vorgeschichte aus. Bei allen 48 untersuchten Kontakten reagiert Y auf eine Änderung am Sender. Seine eigene Uhr bleibt dabei auf eine äussere Gegenkraft angewiesen.</p>
+<nav><a href="X6_SCALE_N459_N498.pdf">Bericht · PDF</a><a href="X6_SCALE_N459_N498_Pruefpaket.zip">Prüfpaket · ZIP</a><a href="SHA256SUMS">SHA-256</a></nav>
+<section id="rechner">
+<h2>Welche Uhr ist frei?</h2>
+<div class="controls">
+<label>Eltern von X<select id="n"><option value="2">2 · neun Fälle</option><option value="3">3 · 18 Fälle</option><option value="4">4 · 15 Fälle</option><option value="5">5 · sechs Fälle</option></select></label>
+<label>Versuch<select id="mode"><option value="short">X und Y gehalten</option><option value="freeX">X frei, Y gehalten</option><option value="late">Y spät bei 4,81</option></select></label>
+<label>Eingriff am Sender<select id="eps"><option value="1">+0,001</option><option value="0">Unverändert</option><option value="-1">−0,001</option></select></label>
+</div>
+<div aria-live="polite">
+<div class="data"><div>Reaktion X<output id="rx">0,559626</output></div><div>Reaktion Y<output id="ry">892,614982</output></div><div>Änderung von mᵧ<output id="diff">+0,015843683</output></div></div>
+<p id="verdict">Beide Uhren werden gehalten. Der Leser reagiert auch bei fester Kontaktzeit.</p></div>
+<small>Die kurze Lesezeit liegt bei 2,680704591. Die Auswahl zeigt gerundete Ergebnisse der Intervallrechnung. Ohne Zugriff auf den Sender ist die Änderung der Lesermasse im kurzen Versuch null. Die Einheiten sind unkalibriert.</small>
+</section>
+<section><h2>Warum bleibt Y unter Last?</h2>
+<p>Als einziger direkter Vorgänger von Y liefert X einen positiven Beitrag zur Steigung der Lesermasse. Jeder beteiligte Zweig liefert einen grösseren negativen Beitrag. Bei strikter Zeitordnung kann sich die Summe nie aufheben. Selbst wenn sich die früheren Uhren mitbewegen, gilt bei positivem Lesergewicht daher Rᵧ &gt; 0.</p>
+<p>Bei festen früheren Zeiten prüften wir zusätzlich jede Wahl weiterer unbenutzter r-Anschlüsse. Keine der 360 Anordnungen einschliesslich der direkten Fälle erlaubt einen frei stationären letzten Leser. Andere Eltern oder ein Nachfolger von Y können die Gleichungen ändern.</p></section>
+<section><h2>Was begrenzt die Kontaktwahl?</h2>
+<p>Für diese Gegenprobe entfernen wir den Leser. Die beiden Stämme mit je 99 Orten bieten zusammen 32 maximale Orte als mögliche Eltern von X.</p>
+<table><thead><tr><th>Filter für ein neues X</th><th>Elternmengen</th></tr></thead><tbody>
+<tr><td>Alle nichtleeren Teilmengen</td><td>4 294 967 295</td></tr>
+<tr><td>Lokale Zeit und Gewicht zulässig</td><td>13 838 166</td></tr>
+<tr><td>Zusätzlich alle 36 Zielgleichungen und Lastgrenze erfüllt</td><td>13 836 882</td></tr>
+<tr><td>Davon mit Eltern beider Stämme</td><td>13 829 064</td></tr>
+<tr><td>Davon mit unveränderten Reaktionen an den ersten 59 Orten je Stamm</td><td><b>48</b></td></tr></tbody></table>
+<p>Die 1 284 Fälle hinter der gemeinsamen Zeitfront mit zulässigem Gewicht verändern je vier Zielreaktionen. Im <a href="../x6_scale_n419_n458_v1_0/index.html">früheren Test mit acht Anschlüssen</a> scheiterten die späten Fälle schon am Gewicht.</p></section>
+<section><h2>Gleiche Kosten, andere Erfolgschancen</h2>
+<p>Bei sechs erwarteten Links und höchstens einem Einsatz pro Elternort liefern drei gesetzte Regeln sehr verschiedene Chancen auf eine nichtleere, zulässige Verbindungsschicht. Beim gemeinsamen Schalter sind es 0 %, bei unabhängigen Versuchen rund 25,36 % und bei einer koordinierten vollständigen Paarung 100 %. Die Herkunft der Koordination bleibt offen.</p></section>
+</main>
+<footer><b>P3 HOLD</b> · Variante II · Λ = 0 gesetzt · Interne Modellprüfung ohne Messdaten. 0/8 Pilotradien und 0/60 Kontrollpunkte ausgeführt.<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n459_n498_v1_0/pruefung">Herleitung, Daten und Code</a></p></footer>
+<script>
+const rows={"freeX/2/-1": ["2.671341416", "43.189382048", "51.612321319", "0.000000000", "893.028663165", "-0.015860593"], "freeX/2/0": ["2.671399798", "43.187639610", "51.628181912", "0.000000000", "892.841453538", "0.000000000"], "freeX/2/1": ["2.671458176", "43.185899046", "51.644024511", "0.000000000", "892.653649108", "0.015842600"], "freeX/3/-1": ["2.671221658", "30.533197675", "43.176371242", "0.000000000", "1120.599537856", "-0.015860934"], "freeX/3/0": ["2.671261229", "30.531455251", "43.192232176", "0.000000000", "1120.624171612", "0.000000000"], "freeX/3/1": ["2.671300799", "30.529714744", "43.208075113", "0.000000000", "1120.648054268", "0.015842937"], "freeX/4/-1": ["2.671247643", "17.877016685", "34.740418416", "0.000000000", "1202.210253139", "-0.015861121"], "freeX/4/0": ["2.671277403", "17.875274253", "34.756279537", "0.000000000", "1202.447363300", "0.000000000"], "freeX/4/1": ["2.671307161", "17.873533758", "34.772122659", "0.000000000", "1202.683566315", "0.015843122"], "freeX/5/-1": ["2.671801062", "5.220872383", "26.304455922", "0.000000000", "1137.866790028", "-0.015861271"], "freeX/5/0": ["2.671824197", "5.219129832", "26.320317193", "0.000000000", "1138.316636091", "0.000000000"], "freeX/5/1": ["2.671847326", "5.217389230", "26.336160465", "0.000000000", "1138.765418984", "0.015843272"], "late/2/-1": ["2.670704591", "43.189374286", "-99.146038143", "-99.146038143"], "late/2/0": ["2.670704591", "43.187631877", "-99.091849143", "-99.091849143"], "late/2/1": ["2.670704591", "43.185891467", "-99.037678143", "-99.037678143"], "late/3/-1": ["2.670704591", "30.533190224", "-185.230255139", "-185.230255139"], "late/3/0": ["2.670704591", "30.531447815", "-185.176066139", "-185.176066139"], "late/3/1": ["2.670704591", "30.529707406", "-185.121895139", "-185.121895139"], "late/4/-1": ["2.670704591", "17.877006162", "-271.314472135", "-271.314472135"], "late/4/0": ["2.670704591", "17.875263753", "-271.260283135", "-271.260283135"], "late/4/1": ["2.670704591", "17.873523344", "-271.206112135", "-271.206112135"], "late/5/-1": ["2.670704591", "5.220822100", "-357.398689131", "-357.398689131"], "late/5/0": ["2.670704591", "5.219079691", "-357.344500131", "-357.344500131"], "late/5/1": ["2.670704591", "5.217339282", "-357.290329131", "-357.290329131"], "short/2/-1": ["2.670704591", "43.189374286", "51.612333650", "0.472933962", "892.996008460", "-0.015861683"], "short/2/0": ["2.670704591", "43.187631877", "51.628195333", "0.516281953", "892.805793354", "0.000000000"], "short/2/1": ["2.670704591", "43.185891467", "51.644039015", "0.559626282", "892.614981626", "0.015843683"], "short/3/-1": ["2.670704591", "30.533190224", "43.176381316", "0.401230623", "1120.577474211", "-0.015861683"], "short/3/0": ["2.670704591", "30.531447815", "43.192242999", "0.431922430", "1120.600409933", "0.000000000"], "short/3/1": ["2.670704591", "30.529707406", "43.208086681", "0.462610574", "1120.622593306", "0.015843683"], "short/4/-1": ["2.670704591", "17.877006162", "34.740428982", "0.329527284", "1202.191752897", "-0.015861683"], "short/4/0": ["2.670704591", "17.875263753", "34.756290665", "0.347562907", "1202.427839447", "0.000000000"], "short/4/1": ["2.670704591", "17.873523344", "34.772134348", "0.365594867", "1202.663017921", "0.015843683"], "short/5/-1": ["2.670704591", "5.220822100", "26.304476649", "0.257823944", "1137.838844517", "-0.015861683"], "short/5/0": ["2.670704591", "5.219079691", "26.320338331", "0.263203383", "1138.288081895", "0.000000000"], "short/5/1": ["2.670704591", "5.217339282", "26.336182014", "0.268579159", "1138.736255470", "0.015843683"]};
+const get=id=>document.getElementById(id);
+const fmt=(n,d)=>Number(n).toFixed(d).replace('.',',');
+function render(){
+ const mode=get('mode').value;
+ const v=rows[[mode,get('n').value,get('eps').value].join('/')];
+ const late=mode==='late';
+ get('rx').textContent=late?'–':fmt(v[3],6);
+ get('ry').textContent=late?'–':fmt(v[4],6);
+ get('diff').textContent=late?'–':(Number(v[5])>0?'+':'')+fmt(v[5],9);
+ get('verdict').textContent=late?'Versuch verworfen. Die Lesermasse ist negativ ('+fmt(v[2],6)+').':(mode==='freeX'?'Die Gleichung von X ist erfüllt. Y braucht weiterhin eine Gegenkraft.':'Beide Uhren werden gehalten.')+' Kontaktzeit '+fmt(v[0],9)+' · Lesermasse '+fmt(v[2],6);
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=render);render();
+</script></html>
