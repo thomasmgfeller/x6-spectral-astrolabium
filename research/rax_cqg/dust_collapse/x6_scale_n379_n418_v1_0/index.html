@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de-CH">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wann darf ein Stamm entscheiden? · X6-SCALE N379–N418</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7ef;color:#152f36;font:17px/1.55 system-ui,sans-serif}main{max-width:910px;margin:auto;padding:0 clamp(16px,5vw,52px)}header,footer,nav,.row{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}header,footer{font-size:.84em;font-weight:650;border-bottom:1px solid #848f88;padding:1.2em 0}section{padding:1em 0 2.5em}.tag{letter-spacing:.12em;text-transform:uppercase;font-weight:700;font-size:.77em;color:#00665d;margin:2.4em 0 1em}h1,h2{font:normal clamp(2.15rem,5vw,3.45rem)/1.07 Georgia,serif;letter-spacing:-.035em;margin:.35em 0}h3{font-size:1.15em;margin:1.35em 0 .4em}p{margin:.7em 0}.lead{font-size:1.17em}a{color:#00665d;text-underline-offset:3px}figure{margin:1.45em 0;padding:1em 1.35em;background:#e4eeea;border-left:4px solid #04766b}svg{display:block;max-width:100%;width:100%;margin:auto}button{color:#143c41;font:inherit;cursor:pointer;border:1px solid #12675d;background:#fff;padding:.4em .8em;border-radius:.3em}button[aria-pressed=true]{background:#125b55;color:#fff}table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.93em;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #b5c0bc;text-align:right;padding:.6em .32em}th:first-child,td:first-child{text-align:left}th{color:#075b53}small,.note{font-size:.87em;color:#39545b}input{width:100%;accent-color:#116d63}output{font-weight:bold;font-variant-numeric:tabular-nums}.bar{height:.7em;background:#c4d7d1;margin:.25em 0 .8em}.bar i{display:block;height:100%;background:#00675e}.bar:last-child i{background:#ad4927}footer{border-top:1px solid #85958c;border-bottom:0}.print{display:none}
+@media(max-width:550px){body{font-size:16px}figure{padding:.8em}table{font-size:.79em}td,th{padding:.5em .12em;overflow-wrap:anywhere}header{gap:.4rem}button{font-size:.9em}.tag{font-size:.72em}.row{gap:.4em}}
+@page{size:A4;margin:16mm 18mm}
+@media print{body{background:white;font:10.6pt/1.46 system-ui,sans-serif;print-color-adjust:exact}main{padding:0}section{break-after:page;padding:0}section:last-child{break-after:auto}.screen{display:none}.print{display:block}header{padding-top:0}.tag{margin-top:1.6em}h1,h2{font-size:30pt}figure{margin:1.1em 0}svg{max-width:520px}h3{margin-top:1.1em}footer{margin-top:.5em;padding:.45em 0}section:last-child table{margin:.65em 0}section:last-child td{padding:.46em .32em}}
+</style>
+<main>
+<section>
+<header><span>X6-SCALE &nbsp; / &nbsp; N379–N418</span><time datetime="2026-12-28">28. Dezember 2026</time><a class="screen" href="../../../../de/index.html">Forschungshub ↗</a></header>
+<div class="tag">01 &nbsp; · &nbsp; Der erste Kontakt &nbsp; / &nbsp; N379–398</div>
+<h1>Wann darf ein Stamm entscheiden?</h1>
+<p id="ergebnis" class="lead">Auf einem vorbereiteten Baum kann jeder Stamm seine Nachbarn in einer sortierten Folge finden. Er muss wissen, wie viele Anschlüsse er hat. Wie die erste Verbindung entsteht, bleibt offen.</p>
+<figure>
+<div class="row screen"><button id="ready" aria-pressed="true">Alle Pakete</button><button id="cut" aria-pressed="false">B → C fällt aus</button></div>
+<svg viewBox="0 0 540 124" role="img" aria-label="Zugangsbaum A bis E. Die Marken von links nach rechts sind 4, 1, 5, 2, 3.">
+<g fill="none" stroke="#475c61" stroke-width="3"><path d="M54 63H173M270 63H502"/><path id="edge" d="M155 63H270"/></g>
+<g id="nodes" text-anchor="middle" font-size="22" font-weight="650"></g>
+</svg>
+<figcaption id="case" aria-live="polite">Alle fünf entscheiden. In der Reihenfolge der Marken entsteht der Pfad B–D–E–A–C.</figcaption>
+</figure>
+<p>Jeder Kreis steht für einen Stamm mit einer Zahl als Marke. Auf der Leitung B → C reisen die Marken 1 und 4. Fehlt dieses Paket, können A und B trotzdem alle Werte erfahren. C, D und E warten. Die beiden fertigen Stämme sind im Zugang benachbart, im gewählten Pfad liegen sie auseinander.</p>
+<h3>Woher kommen die Leitungen?</h3>
+<p>Wir prüfen eine Zusatzregel. Hat ein früheres Ereignis genau zwei direkte Nachfolger an der gewählten Front, so gilt das Paar als möglicher Zugang. Damit lässt sich jeder Graph vorbereiten. Der Zeuge in der Vergangenheit erklärt noch keine spätere Nachrichtenübertragung.</p>
+<table><thead><tr><th>Stämme</th><th>Verbunden</th><th>Baum wählbar</th><th>Schon Baum</th></tr></thead><tbody>
+<tr><td>4</td><td>38</td><td>28</td><td>16</td></tr><tr><td>5</td><td>728</td><td>505</td><td>125</td></tr><tr><td>6</td><td>26 704</td><td>18 438</td><td>1 296</td></tr></tbody></table>
+<p class="note">Vollzählung beschrifteter Graphen. Der gewählte Spannbaum muss jede Symmetrie der Eingabe erhalten. Die Zahlen tragen kein physikalisches Wahrscheinlichkeitsmass.</p>
+<h3>Warum reicht eine feste Mitte manchmal nicht?</h3>
+<p>An einer Ecke eines Quadrats hängt ein Blatt. Eine Spiegelung vertauscht die zwei Wege von der gegenüberliegenden Ecke. Wer genau einen davon wählt, bricht die Symmetrie. N385 prüft für jede mögliche Mitte, ob sich alle übrigen Knoten schrittweise symmetrieverträglich anschliessen lassen.</p>
+</section>
+<section id="rechner">
+<header><span>X6-SCALE &nbsp; / &nbsp; N379–N418</span><span>Variante II &nbsp; · &nbsp; Λ = 0 gesetzt</span></header>
+<div class="tag">02 &nbsp; · &nbsp; Lokaler Abschluss &nbsp; / &nbsp; N399–408</div>
+<h2>Eine Entscheidung ist noch keine gemeinsame Freigabe</h2>
+<p class="lead">Jeder Stamm sendet über einen Anschluss, sobald alle anderen ihre Listen geliefert haben. Er fügt seine eigene Marke hinzu. Ein Blatt kann sofort anfangen.</p>
+<p>Jede Liste umfasst genau die Werte auf der Absenderseite des Schnitts. Wer eine Liste je Anschluss hat, kann also entscheiden. Doppelte Marken führen zur Ablehnung. Eine Paketkopie zählt am selben Anschluss nur einmal.</p>
+<figure>
+<div class="row"><label for="prob">Zustellchance je Richtung</label><output id="label" for="prob">99,0 %</output></div>
+<input id="prob" class="screen" type="range" min="95" max="100" value="99" step=".1">
+<p class="note">128 Stämme · unabhängige Zustellung · einmaliger Versuch</p>
+<div class="row">Mindestens einer fertig <output id="any">63,34 %</output></div><div class="bar"><i id="a" style="width:63.34%"></i></div>
+<div class="row">Ein bestimmter Stamm fertig <output id="one">27,90 %</output></div><div class="bar"><i id="b" style="width:27.90%"></i></div>
+<div class="row">Alle fertig <output id="all">7,79 %</output></div><div class="bar"><i id="c" style="width:7.79%"></i></div>
+</figure>
+<p>Die fertigen Stämme bilden im Zugangsbaum immer eine zusammenhängende Gruppe oder die leere Menge. Auf dem Weg zwischen zwei fertigen Stämmen ist jede benötigte Richtung schon durch eine ihrer beiden Entscheidungen belegt.</p>
+<table><thead><tr><th>Bei K Stämmen und Zustellchance p</th><th>Wahrscheinlichkeit</th></tr></thead><tbody>
+<tr><td>Ein bestimmter Stamm</td><td>p<sup>K−1</sup></td></tr><tr><td>Alle</td><td>p<sup>2K−2</sup></td></tr><tr><td>Mindestens einer</td><td>p<sup>K−1</sup> [K−(K−1)p]</td></tr></tbody></table>
+<p class="note">Hypothetisches Modell. Eine unabhängige Zustandszählung erfasst 55 308 Zustände auf allen 1 296 beschrifteten Sechserbäumen. Für bis zu fünf Stämme wurden alle Ausfallmasken geprüft.</p>
+<h3>Was geschieht, wenn die 2 verspätet eintrifft?</h3>
+<p>Zwischen 1 und 3 scheint eine direkte Nachbarschaft möglich. Kennt die 1 einen weiteren offenen Anschluss, wartet sie und wählt nach Eingang der 2 diese als Nachbarin. Kann ein bisher unbekannter Anschluss jederzeit hinzukommen, garantiert keine endliche Wartezeit die richtige endgültige Wahl.</p>
+</section>
+<section>
+<header><span>X6-SCALE &nbsp; / &nbsp; N379–N418</span><span>Interne Prüfung &nbsp; · &nbsp; P3 HOLD</span></header>
+<div class="tag">03 &nbsp; · &nbsp; Rückwirkung &nbsp; / &nbsp; N409–418</div>
+<h2>Was kostet ein später Empfang?</h2>
+<p class="lead">Im Achterpfad verzögern wir das erste Paket von Stamm 0 zu Stamm 1. Alle wählen dieselben Nachbarn wie zuvor. Die stärkste Reaktion tritt am Sammelort von Stamm 6 auf, sobald die Verzögerung gross genug ist.</p>
+<table><thead><tr><th>Zusatztakte</th><th>Betrag an T(6)</th><th>Prüfung</th></tr></thead><tbody>
+<tr><td>1 764</td><td>24 996,35</td><td>unter 25 000</td></tr><tr><td>1 765</td><td>25 034,42</td><td>über 25 000</td></tr><tr><td>1 934</td><td>verworfen</td><td>Gewicht unzulässig</td></tr></tbody></table>
+<p>Ein Takt entspricht 1/256 der Modellzeiteinheit. Am Sammelort treffen weit auseinanderliegende Vorgänger zusammen. Die quadratischen Zeitabstände erhöhen dort die Spaltenmasse und damit den Betrag der normierten Wirkungsableitung. Die Testgrenze gilt nur für diesen Modellversuch.</p>
+<h3>128 Stämme unter gleichen Eingabemarken</h3>
+<table><thead><tr><th>Zugang</th><th>Orte</th><th>Links¹</th><th>Vorrat²</th><th>Takte</th></tr></thead><tbody>
+<tr><td>Alle Paare</td><td>46 335</td><td>523 256</td><td>260 096</td><td>7</td></tr>
+<tr><td>Pfad</td><td>14 839</td><td>17 272</td><td>10 144</td><td>133</td></tr>
+<tr><td>Binärbaum</td><td>14 839</td><td>19 256</td><td>12 128</td><td>19</td></tr>
+<tr><td>Stern</td><td>14 839</td><td>269 272</td><td>262 144</td><td>8</td></tr></tbody></table>
+<p class="note">¹ Ab den Stammanschlüssen. ² Hinreichender ganzzahliger Fluss ohne Energieeichung. Die Tabellenwerte bei 128 folgen aus reduzierten Rechnungen. Für die neuen Bäume erfolgte der volle Vergleich bei 2, 4, 8 und 12 Stämmen.</p>
+<p>127 vorbereitete Leitungen tragen 254 Pakete mit insgesamt 16 256 Marken. Die Übertragung wächst bei diesem Verfahren quadratisch. Die Rechnung behandelt eine Liste als Paket. Die Erzeugung der Leitungen, der physische Bitspeicher und seine Rückstellung bleiben offen.</p>
+<figure><b>Forschungsentscheid</b><br>Die Nachbarwahl gelingt bedingt. Die erste Verbindung ist weiterhin vorausgesetzt. Alle acht Vertragsentscheidungen bleiben auf HOLD. 0 von 8 Pilotradien und 0 von 60 Kontrollpunkten wurden ausgeführt.</figure>
+<footer><nav class="screen"><a href="X6_SCALE_N379_N418.pdf">Bericht als PDF</a><a href="X6_SCALE_N379_N418_Pruefpaket.zip">Prüfpaket</a><a href="SHA256SUMS">SHA-256</a></nav><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n379_n418_v1_0/pruefung">Herleitungen und Quellcode</a></footer>
+</section></main>
+<script>
+const el=id=>document.getElementById(id)
+function paint(cut){
+ el('nodes').innerHTML=[4,1,5,2,3].map((v,i)=>'<g transform="translate('+(40+115*i)+' 63)"><text y="-35" fill="#153b40">'+'ABCDE'[i]+'</text><circle r="25" fill="'+(cut&&i>1?'#a84321':'#09675f')+'"/><text y="8" fill="white">'+v+'</text></g>').join('')
+ el('edge').setAttribute('stroke-dasharray',cut?'7 6':'none')
+ el('case').textContent=cut?'Nur A und B entscheiden. C, D und E warten auf die Liste mit 1 und 4. Das Paket von C nach B kommt an.':'Alle fünf entscheiden. In der Reihenfolge der Marken entsteht der Pfad B–D–E–A–C.'
+ el('cut').setAttribute('aria-pressed',cut)
+ el('ready').setAttribute('aria-pressed',!cut)
+}
+el('cut').onclick=()=>paint(true)
+el('ready').onclick=()=>paint(false)
+paint(false)
+el('prob').oninput=()=>{
+ const p=+el('prob').value/100
+ el('label').textContent=(p*100).toFixed(1).replace('.',',')+' %'
+ ;[p**127*(128-127*p),p**127,p**254].forEach((v,i)=>{
+ el(['any','one','all'][i]).textContent=(100*v).toFixed(2).replace('.',',')+' %'
+ el('abc'[i]).style.width=(100*v)+'%'
+ })
+}
+</script>
+</html>
