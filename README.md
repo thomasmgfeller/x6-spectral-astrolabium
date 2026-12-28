@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N209–N218 · What a final event can confirm
+
+**28 December 2026** · A final event can see the three pairs and the shared side event while 18 clocks balance. This takes a new preparation with 100 events. A duplicate side event can still go undetected. **P3 HOLD**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n209_n218_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n209_n218_v1_0/X6_SCALE_N209_N218.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n209_n218_v1_0/X6_SCALE_N209_N218_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n209_n218_v1_0/)
+
 ## X6-SCALE N199–N208 · One shared event for six branches
 
 **28 December 2026** · At 87 events, 18 selected clocks balance and the other 59 original reactions stay unchanged. All ten new events carry a load. The shared event cannot tell from its past whether all three pairs are complete. **P3 HOLD**
