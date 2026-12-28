@@ -1,0 +1,7 @@
+# N299–308 · Festlegung vor der Auswertung
+
+Prüfstand intern. N294–295 und die Sollgrenze aus N263 sind bekannt. Unabhängiges Programm in der Standardbibliothek, ohne Import der früheren Methoden. Abgrenzung der Eingabe vor jeder Auswahl. Disjunkte vorbereitete Stämme, gleiche innere Daten. Erweiterung um je ein lokales Merkmal, keine Kopplung der Klassen untereinander. Kein Rückgriff auf spätere Brücken. Die Kandidatenliste dient ausschliesslich der Auswertung.
+
+1. Lokale Ansichten bei p und r auf dem ungekoppelten N259-Stamm aus der Elternliste rekonstruieren. Prüfe Sichtbarkeit und Vertauschbarkeit. Unterschiede zwischen Rollen und zwischen Kopien getrennt behandeln.
+2. Erfolg eines direkten Kontaktgraphen bedeutet zusammenhängend und Maximalgrad höchstens zwei. N295 über leeren und vollständigen Graphen prüfen. Alle Klassengrössen bis K=7 bei freiem Tausch in jeder Klasse gegen alle Pfade und Ringe testen. Beweis unabhängig von der endlichen Prüfung erforderlich. Negative Kontrolle mit unzulässiger Nummernauswahl, Gegenkontrolle bei korrelierten Vertauschungen. Gruppen ohne interne Reihenfolge getrennt prüfen.
+3. N294 durch direkte Kantenwahl und Zusammenhang bis K=8 nachrechnen. Für die Zusatzregel |a−b|=1 sämtliche K^K Wörter für K=2 bis 6 getrennt nach Zusammenhang und Grad auswerten. Vollständiges paarweises Angebot ist nur eine Modellannahme. Prüfe alle benachbarten Vertauschungen und eine scheiternde Kontrolle. Keine Stichprobe. Gegenprüfungen betreffen Auswahl und Grapheneigenschaften, keine Neuberechnung der X6-Wirkung.

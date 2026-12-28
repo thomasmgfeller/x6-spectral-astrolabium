@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N299–N338 · How do stems find their neighbours?
+
+**28 December 2026** · At four stems, 66 of 256 assignments pass. From five onwards, a single freely swappable pair prevents a deterministic, relabelling-equivariant choice of a path or cycle. A separate relay uses coordinated clock readings. **P3 HOLD**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n299_n338_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n299_n338_v1_0/X6_SCALE_N299_N338.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n299_n338_v1_0/X6_SCALE_N299_N338_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n299_n338_v1_0/)
+
 ## X6-SCALE N259–N298 · How many neighbours can a stem support?
 
 **28 December 2026** · With direct contacts the test limit holds up to two neighbours per stem. A four-stem path passes and a star fails at equal total action. A separate relay carries one bit across 16 stems. **P3 HOLD**
