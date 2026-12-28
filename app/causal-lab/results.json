@@ -1,0 +1,590 @@
+{
+  "planSHA256": "239a801b2a2a697f715570c3f29ba407652e9b5f0d53144cdbb7628809a7b561",
+  "design": {
+    "seed": 852589241,
+    "length": 1024,
+    "base": 128,
+    "rho": [
+      0,
+      0.7
+    ],
+    "cases": [
+      "null",
+      "loud",
+      "quiet",
+      "both"
+    ],
+    "scale": [
+      0.0001,
+      1,
+      10000
+    ],
+    "impulseSD": [
+      6.5,
+      10
+    ],
+    "impulseN": [
+      1,
+      3
+    ],
+    "shiftSD": [
+      0.5,
+      1,
+      1.5
+    ],
+    "shiftN": [
+      96,
+      192
+    ],
+    "repetitions": 2
+  },
+  "detectorSHA256": "6e9f959750e8d33ecbf5c9b9a876ab9c57c74bb1fdc9d913cd6e8727b4bccd9c",
+  "records": 1152,
+  "fixtureSHA256": "986f9e4f5ad0921bf847d826c68b17e5f3ceafbc2b70511e45971cdb0d673e2c",
+  "result": {
+    "0": {
+      "point": {
+        "records": 576,
+        "nullRecords": 144,
+        "nullWithAlarm": 1,
+        "nullAlerts": 1,
+        "alerts": 302,
+        "backgroundN": 474048,
+        "outside": 4,
+        "duplicates": 5,
+        "loud": {
+          "targets": 288,
+          "hits": 284,
+          "delayMedian": 0,
+          "delayP90": 0
+        },
+        "quiet": {
+          "targets": 288,
+          "hits": 0,
+          "delayMedian": null,
+          "delayP90": null
+        },
+        "byStrength": {
+          "loud_6.5": [
+            140,
+            144
+          ],
+          "loud_10": [
+            144,
+            144
+          ],
+          "quiet_0.5": [
+            0,
+            96
+          ],
+          "quiet_1": [
+            0,
+            96
+          ],
+          "quiet_1.5": [
+            0,
+            96
+          ]
+        },
+        "byGroup": {
+          "loud_loud": [
+            143,
+            144
+          ],
+          "quiet_quiet": [
+            0,
+            144
+          ],
+          "both_loud": [
+            141,
+            144
+          ],
+          "both_quiet": [
+            0,
+            144
+          ]
+        },
+        "byScale": {
+          "0.0001_loud": [
+            95,
+            96
+          ],
+          "1_loud": [
+            95,
+            96
+          ],
+          "10000_loud": [
+            94,
+            96
+          ],
+          "0.0001_quiet": [
+            0,
+            96
+          ],
+          "1_quiet": [
+            0,
+            96
+          ],
+          "10000_quiet": [
+            0,
+            96
+          ]
+        },
+        "wrongOnly": 9,
+        "outsidePer1000": 0.008
+      },
+      "point64": {
+        "records": 576,
+        "nullRecords": 144,
+        "nullWithAlarm": 7,
+        "nullAlerts": 35,
+        "alerts": 868,
+        "backgroundN": 474048,
+        "outside": 190,
+        "duplicates": 155,
+        "loud": {
+          "targets": 288,
+          "hits": 284,
+          "delayMedian": 0,
+          "delayP90": 0
+        },
+        "quiet": {
+          "targets": 288,
+          "hits": 239,
+          "delayMedian": 34,
+          "delayP90": 63
+        },
+        "byStrength": {
+          "loud_6.5": [
+            140,
+            144
+          ],
+          "loud_10": [
+            144,
+            144
+          ],
+          "quiet_0.5": [
+            47,
+            96
+          ],
+          "quiet_1": [
+            96,
+            96
+          ],
+          "quiet_1.5": [
+            96,
+            96
+          ]
+        },
+        "byGroup": {
+          "loud_loud": [
+            143,
+            144
+          ],
+          "quiet_quiet": [
+            120,
+            144
+          ],
+          "both_loud": [
+            141,
+            144
+          ],
+          "both_quiet": [
+            119,
+            144
+          ]
+        },
+        "byScale": {
+          "0.0001_loud": [
+            95,
+            96
+          ],
+          "1_loud": [
+            95,
+            96
+          ],
+          "10000_loud": [
+            94,
+            96
+          ],
+          "0.0001_quiet": [
+            79,
+            96
+          ],
+          "1_quiet": [
+            77,
+            96
+          ],
+          "10000_quiet": [
+            83,
+            96
+          ]
+        },
+        "wrongOnly": 0,
+        "outsidePer1000": 0.401
+      },
+      "x6": {
+        "records": 576,
+        "nullRecords": 144,
+        "nullWithAlarm": 16,
+        "nullAlerts": 20,
+        "alerts": 691,
+        "backgroundN": 474048,
+        "outside": 99,
+        "duplicates": 64,
+        "loud": {
+          "targets": 288,
+          "hits": 260,
+          "delayMedian": 0,
+          "delayP90": 0
+        },
+        "quiet": {
+          "targets": 288,
+          "hits": 268,
+          "delayMedian": 19,
+          "delayP90": 63
+        },
+        "byStrength": {
+          "loud_6.5": [
+            116,
+            144
+          ],
+          "loud_10": [
+            144,
+            144
+          ],
+          "quiet_0.5": [
+            76,
+            96
+          ],
+          "quiet_1": [
+            96,
+            96
+          ],
+          "quiet_1.5": [
+            96,
+            96
+          ]
+        },
+        "byGroup": {
+          "loud_loud": [
+            131,
+            144
+          ],
+          "quiet_quiet": [
+            131,
+            144
+          ],
+          "both_loud": [
+            129,
+            144
+          ],
+          "both_quiet": [
+            137,
+            144
+          ]
+        },
+        "byScale": {
+          "0.0001_loud": [
+            89,
+            96
+          ],
+          "1_loud": [
+            86,
+            96
+          ],
+          "10000_loud": [
+            85,
+            96
+          ],
+          "0.0001_quiet": [
+            89,
+            96
+          ],
+          "1_quiet": [
+            89,
+            96
+          ],
+          "10000_quiet": [
+            90,
+            96
+          ]
+        },
+        "wrongOnly": 0,
+        "outsidePer1000": 0.209
+      }
+    },
+    "0.7": {
+      "point": {
+        "records": 576,
+        "nullRecords": 144,
+        "nullWithAlarm": 3,
+        "nullAlerts": 5,
+        "alerts": 326,
+        "backgroundN": 474048,
+        "outside": 16,
+        "duplicates": 16,
+        "loud": {
+          "targets": 288,
+          "hits": 275,
+          "delayMedian": 0,
+          "delayP90": 0
+        },
+        "quiet": {
+          "targets": 288,
+          "hits": 0,
+          "delayMedian": null,
+          "delayP90": null
+        },
+        "byStrength": {
+          "loud_6.5": [
+            131,
+            144
+          ],
+          "loud_10": [
+            144,
+            144
+          ],
+          "quiet_0.5": [
+            0,
+            96
+          ],
+          "quiet_1": [
+            0,
+            96
+          ],
+          "quiet_1.5": [
+            0,
+            96
+          ]
+        },
+        "byGroup": {
+          "loud_loud": [
+            136,
+            144
+          ],
+          "quiet_quiet": [
+            0,
+            144
+          ],
+          "both_loud": [
+            139,
+            144
+          ],
+          "both_quiet": [
+            0,
+            144
+          ]
+        },
+        "byScale": {
+          "0.0001_loud": [
+            92,
+            96
+          ],
+          "1_loud": [
+            91,
+            96
+          ],
+          "10000_loud": [
+            92,
+            96
+          ],
+          "0.0001_quiet": [
+            0,
+            96
+          ],
+          "1_quiet": [
+            0,
+            96
+          ],
+          "10000_quiet": [
+            0,
+            96
+          ]
+        },
+        "wrongOnly": 19,
+        "outsidePer1000": 0.034
+      },
+      "point64": {
+        "records": 576,
+        "nullRecords": 144,
+        "nullWithAlarm": 123,
+        "nullAlerts": 584,
+        "alerts": 2850,
+        "backgroundN": 474048,
+        "outside": 2159,
+        "duplicates": 167,
+        "loud": {
+          "targets": 288,
+          "hits": 275,
+          "delayMedian": 0,
+          "delayP90": 0
+        },
+        "quiet": {
+          "targets": 288,
+          "hits": 247,
+          "delayMedian": 34,
+          "delayP90": 66
+        },
+        "byStrength": {
+          "loud_6.5": [
+            131,
+            144
+          ],
+          "loud_10": [
+            144,
+            144
+          ],
+          "quiet_0.5": [
+            70,
+            96
+          ],
+          "quiet_1": [
+            84,
+            96
+          ],
+          "quiet_1.5": [
+            93,
+            96
+          ]
+        },
+        "byGroup": {
+          "loud_loud": [
+            136,
+            144
+          ],
+          "quiet_quiet": [
+            125,
+            144
+          ],
+          "both_loud": [
+            139,
+            144
+          ],
+          "both_quiet": [
+            122,
+            144
+          ]
+        },
+        "byScale": {
+          "0.0001_loud": [
+            92,
+            96
+          ],
+          "1_loud": [
+            91,
+            96
+          ],
+          "10000_loud": [
+            92,
+            96
+          ],
+          "0.0001_quiet": [
+            83,
+            96
+          ],
+          "1_quiet": [
+            83,
+            96
+          ],
+          "10000_quiet": [
+            81,
+            96
+          ]
+        },
+        "wrongOnly": 2,
+        "outsidePer1000": 4.554
+      },
+      "x6": {
+        "records": 576,
+        "nullRecords": 144,
+        "nullWithAlarm": 144,
+        "nullAlerts": 1367,
+        "alerts": 5457,
+        "backgroundN": 474048,
+        "outside": 4754,
+        "duplicates": 210,
+        "loud": {
+          "targets": 288,
+          "hits": 233,
+          "delayMedian": 0,
+          "delayP90": 0
+        },
+        "quiet": {
+          "targets": 288,
+          "hits": 254,
+          "delayMedian": 18,
+          "delayP90": 57
+        },
+        "byStrength": {
+          "loud_6.5": [
+            89,
+            144
+          ],
+          "loud_10": [
+            144,
+            144
+          ],
+          "quiet_0.5": [
+            82,
+            96
+          ],
+          "quiet_1": [
+            87,
+            96
+          ],
+          "quiet_1.5": [
+            85,
+            96
+          ]
+        },
+        "byGroup": {
+          "loud_loud": [
+            115,
+            144
+          ],
+          "quiet_quiet": [
+            132,
+            144
+          ],
+          "both_loud": [
+            118,
+            144
+          ],
+          "both_quiet": [
+            122,
+            144
+          ]
+        },
+        "byScale": {
+          "0.0001_loud": [
+            76,
+            96
+          ],
+          "1_loud": [
+            81,
+            96
+          ],
+          "10000_loud": [
+            76,
+            96
+          ],
+          "0.0001_quiet": [
+            86,
+            96
+          ],
+          "1_quiet": [
+            88,
+            96
+          ],
+          "10000_quiet": [
+            80,
+            96
+          ]
+        },
+        "wrongOnly": 6,
+        "outsidePer1000": 10.029
+      }
+    }
+  }
+}

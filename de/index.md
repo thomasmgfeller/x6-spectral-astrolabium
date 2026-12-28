@@ -11,6 +11,12 @@ X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und 
 
 [Wiki: X6 verständlich erklärt](https://thomasmgfeller.github.io/x6-spectral-astrolabium/wiki/de/)
 
+## X6 Causal Lab · NS1–NS10
+
+Starke Impulse und schwache Signaländerungen in lokalen Messreihen suchen. Im Brückenmodell lassen sich Rückfragen und Eingriffe prüfen. Nur zur explorativen Sichtung.
+
+[Labor öffnen](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/)
+
 ## Causal Stability Lab
 
 Was verstärkt eine Störung? Vergleiche vier Kontrollmodelle, verfolge kausale Pfade und untersuche, wann sich Beiträge aufheben oder interne Fehler verstärken. Mit CSPP-v0.25-Referenz, veränderbaren Parametern und JSON-/CSV-Export.

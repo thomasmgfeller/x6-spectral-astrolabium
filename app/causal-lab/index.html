@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>X6 Causal Lab · Signale und Brückennetze</title>
+<link rel="stylesheet" href="lab.css">
+<script defer src="signal.js"></script>
+<script defer src="guard.js"></script>
+<script defer src="io.js"></script>
+<script defer src="model.js"></script>
+<script defer src="language.js"></script>
+<script defer src="lab.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap mast">
+    <a class="back" href="../../de/index.html">← Spectral Astrolabium</a>
+    <span class="mono">NS1–NS10 &nbsp; / &nbsp; V1.0</span>
+  </div>
+  <div class="wrap title">
+    <h1><span>X6</span> Causal Lab</h1>
+    <span class="tag">Lokal im Browser</span>
+  </div>
+  <nav class="wrap" aria-label="Arbeitsbereich">
+    <a href="#signal">Signale</a><a href="#modell">Brückennetz</a><a href="#nachweis">Prüfbericht</a>
+  </nav>
+</header>
+<main class="wrap">
+<noscript>Die Berechnungen benötigen JavaScript. <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/app/causal-lab">Dokumentation lesen</a></noscript>
+<section id="signal">
+  <div class="line">
+    <div><div class="eyebrow">01 &nbsp; / &nbsp; Anomaliedetektion</div><h2>Was fällt in der Messreihe auf?</h2></div>
+    <button id="saveSignal" class="secondary">Bericht ↓</button>
+  </div>
+  <p class="intro">Einzelne starke Ausschläge und schwache Veränderungen über mehrere Messpunkte getrennt prüfen.</p>
+  <div class="panel">
+    <div class="controls">
+      <label>Messreihe<select id="source">
+        <option value="mix">Beispiel · Laut und leise</option>
+        <option value="null">Beispiel · Grundrauschen</option>
+        <option value="noise">Beispiel · Korreliertes Rauschen</option>
+        <option value="own">Eigene Daten …</option>
+      </select></label>
+      <label>Referenz zu Beginn<input type="number" min="128" max="99999" step="1" id="baseline" value="128" required></label>
+      <button id="analyse">Reihe prüfen</button>
+    </div>
+    <div id="ownRow" hidden>
+      <div class="controls">
+        <label>Spalten<select id="format">
+          <option value="single">Ein Wert pro Zeile</option><option value="csv">Zeit,Wert</option><option value="semi">Zeit;Wert</option><option value="tab">Zeit und Wert mit Tabulator</option>
+        </select></label>
+        <label>Datei lokal öffnen<input type="file" accept=".csv,.tsv,.txt,text/csv,text/plain" id="file"></label>
+      </div>
+      <label>Messdaten einfügen oder Datei laden<textarea id="samples" rows="4" spellcheck="false" placeholder="0.31&#10;-0.12&#10;0.17"></textarea></label>
+      <p class="hint">Gleichmässige Abstände, höchstens 100 000 Werte. Bei zwei durch Komma getrennten Spalten gilt der Dezimalpunkt. In den anderen Formaten ist auch das Dezimalkomma zulässig. Die Referenz muss einen stabilen Normalbetrieb abbilden. Der JSON-Bericht enthält die eingelesenen Messwerte und Zeitangaben.</p>
+      <label class="check"><input id="independent" type="checkbox">Ich habe geprüft, dass das Grundrauschen annähernd unabhängig ist und die Messbedingungen stabil sind.</label>
+    </div>
+    <p id="message" role="status"></p>
+    <div id="plotarea">
+      <div class="line"><h3 id="caption"></h3><button id="full" hidden class="secondary">Gesamte Reihe</button></div>
+      <div class="legend"><span class="ref">Referenz</span><span class="base">Messwert</span><span class="loud">Laut · Impuls</span><span class="quiet">Leise · Lage oder Streuung</span></div>
+      <canvas id="trace" role="img" aria-label="Amplitudenverlauf nach Messindex"></canvas>
+      <div class="line hint"><span id="range"></span><span id="stats"></span></div>
+    </div>
+  </div>
+  <div id="alarms" class="panel" hidden>
+    <div class="line"><h3>Gemeldete Zeitabschnitte</h3><span class="hint" id="total"></span></div>
+    <p class="hint">Ein Abschnitt beginnt mit der ersten Meldung. Die tatsächliche Änderung kann früher begonnen haben. Zeile antippen, um den Ausschnitt zu vergrössern.</p>
+    <div id="events"></div>
+    <div class="line" id="pager"><button id="prev" class="secondary">Zurück</button><span id="page"></span><button id="next" class="secondary">Weiter</button></div>
+    <p id="guidance"></p>
+  </div>
+  <aside><strong>Nur zur Sichtung.</strong> Schon mässig korreliertes Rauschen erzeugte in 86 von 248 zugelassenen Nullreihen Fehlalarme. Ein Hinweis belegt keine Ursache. Ohne Meldung kann trotzdem eine Störung vorliegen. <a href="#nachweis">Messgrenzen ansehen</a></aside>
+</section>
+<section id="modell" hidden>
+  <div class="line"><div><div class="eyebrow">02 &nbsp; / &nbsp; Modell N262–N264</div><h2>Bleibt die Spitze unter 25 000?</h2></div><button id="saveModel" class="secondary">Bericht ↓</button></div>
+  <p class="intro">Vier vorbereitete Stämme, drei direkte Brücken, ein zusammenhängendes Netz. Die Grenze gilt für den Betrag der Ortsreaktion im statischen X6-Modell.</p>
+  <div class="panel">
+    <div class="line"><h3>Bekannte Verbindungen</h3>
+      <select id="example" aria-label="Beispiel auswählen">
+      <option value="1??1??">Eine Frage genügt</option>
+      <option value="001?1?">Eingriff trotz Unsicherheit</option>
+      <option value="1??11?">Stern mit drei Ästen</option>
+      <option value="11?1??">Widerspruch</option>
+      <option value="??????">Alle offen</option>
+      <option value="user" disabled>Eigene Angaben</option>
+      </select>
+    </div>
+    <div id="edges"></div>
+    <details id="dictate">
+      <summary>Deutsche Aussagen einlesen</summary>
+      <p>Eine Aussage pro Satz, etwa „AB fehlt“ oder „A und C sind verbunden“. Nicht genannte Brücken bleiben offen. Ein kleines lokales neuronales Netz und feste Regeln prüfen die Formulierungen.</p>
+      <label>Aussagen<textarea id="statement" maxlength="2500" rows="3">A und B sind verbunden. B–C ist vorhanden. B–D ist unbekannt.</textarea></label>
+      <button id="translate" class="secondary">Vorschlag anzeigen</button>
+      <div role="status" id="review"></div><button id="adopt" hidden>Alle sechs Angaben ersetzen</button>
+    </details>
+  </div>
+  <div class="panel" id="inference">
+    <div class="line"><h3 id="verdict" aria-live="polite"></h3><span id="counts"></span></div>
+    <div id="worlds"></div>
+    <div id="question"></div>
+    <details id="fullset"><summary>Alle passenden Bäume</summary><ul id="compatible"></ul></details>
+  </div>
+  <div class="panel" id="changes">
+    <h3>Was hätte ein Brückentausch geändert?</h3>
+    <p>Jeder Versuch lässt alle anderen Brücken und Modellzeiten unverändert. Die ursprünglichen Angaben bleiben erhalten.</p>
+    <div class="controls">
+      <label>Entfernen<select id="remove"></select></label><label>Einsetzen<select id="add"></select></label>
+      <button id="suggest" class="secondary">Passenden Tausch suchen</button>
+    </div>
+    <p id="repair" role="status"></p>
+    <div id="effect" aria-live="polite"></div>
+    <details><summary>Einzelfälle vor und nach dem Tausch</summary><ul id="counter"></ul></details>
+  </div>
+  <aside>Die Eingriffe betreffen ausschliesslich den gewählten Modellaufbau. Messalarme bestimmen keine Brücken. Aus dem Gradkriterium ergibt sich kein Grenzwert für ein reales Gerät.</aside>
+</section>
+<section id="nachweis" hidden>
+  <div class="eyebrow">03 &nbsp; / &nbsp; Interne Prüfung</div>
+  <h2>Was trägt die Gegenrechnung?</h2>
+  <p class="intro">Die Tests verwenden synthetische Messreihen, deutsche Beispielsätze und eine festgelegte Familie von X6-Modellen. Eine externe Validierung steht aus.</p>
+  <article class="panel">
+    <h3>Signale mit und ohne zeitliche Abhängigkeit</h3>
+    <p>Im ersten Test mit 1 152 Reihen löste der Detektor bei starker positiver Korrelation in allen 144 störungsfreien Reihen aus. Deshalb prüft das Labor nun zuerst die Referenz. Eine neue Serie mit je 512 Beispielen pro Bedingung zeigt die verbleibenden Grenzen.</p>
+    <table><thead><tr><th>Rauschen</th><th>Enthaltung</th><th>Fehlalarm bei zugelassenen Nullreihen</th></tr></thead>
+    <tbody><tr><td>Unabhängig</td><td>5 / 512</td><td>9 / 507</td></tr><tr><td>Korrelation +0,3</td><td>264 / 512</td><td>86 / 248</td></tr><tr><td>Korrelation +0,7</td><td>512 / 512</td><td>Keine auswertbar</td></tr></tbody></table>
+    <p>Bei unabhängigem Rauschen wurden in den zugelassenen Reihen 503 von 507 starken Impulsen und 505 von 507 schwachen Lageänderungen erkannt. Diese Zahlen gelten für die geprüften Stärken und Dauern. Bei erst nach der Referenz auftretender starker Korrelation erhielten 491 von 504 zugelassenen Reihen eine Meldung.</p>
+    <p>Ein Pegelalarm zeigt an, wann genügend Hinweise vorliegen. Das blaue Band zeigt den Meldezeitraum. Das Quadrat markiert den höchsten Score, keinen geschätzten Beginn. Die Erkennung vergleicht neue Messwerte mit Median und robuster Streuung der Referenz. Die längeren Fenster umfassen 24, 64, 128 und 256 Messwerte. „Laut“ und „leise“ sind relative Signalveränderungen ohne Zuordnung zu Dezibel.</p>
+    <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/app/causal-lab/GUARD.md">Prüfregeln und vollständige Ergebnisse ↗</a>
+  </article>
+  <article class="panel">
+    <h3>Vom Satz zum Modellurteil</h3>
+    <p>Das lokale Netz ordnet kurze Sätze drei Zuständen zu. Eine feste Grammatik prüft den Vorschlag. In 200 internen Beispielen übernahm die Kombination 73 Zustände korrekt und wies 99 Eingaben wie erwartet zurück. Bei 27 auswertbaren Angaben enthielt sie sich. Einen Satz akzeptierte sie entgegen der Vorgabe. Die Bestätigung bleibt erforderlich. Ein separater Sprachmodell-Durchlauf erzielte 195 von 200 richtigen Urteilsklassen, sowohl allein als auch mit Gradprüfung oder X6-Vollrechnung. Nur acht Aufgaben hatten ein eindeutiges Lasturteil.</p>
+    <p>Die Modellprüfung zählt alle passenden Bäume. Ohne weitere Annahmen genügen höchstens vier Ja-Nein-Fragen zum Lasturteil. Die vollständige Berechnung umfasst alle 16 Bäume mit je 399 Orten. In 72 von 163 offenen Eingaben existiert ein Tausch, der unter allen passenden Ausgangsbedingungen die Grenze einhält.</p>
+    <p>Die Signalprüfung ist ein statistisches Verfahren. Der X6-Kern begründet die Lastregel im Brückenmodell. Ein zusätzlicher diagnostischer Nutzen für Messreihen ist offen. P3 bleibt auf HOLD.</p>
+    <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/app/causal-lab">NS1–NS10, Vergleich und Reproduktion ↗</a>
+  </article>
+</section>
+</main>
+<footer class="wrap"><span>X6 Spectral Astrolabium · Forschungswerkzeug</span><a href="../signal-lab.html">Signal Lab</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/app/causal-lab">Quellcode</a></footer>
+</body></html>
