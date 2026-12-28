@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N219–N228 · How many copies form?
+
+**28 December 2026** · A second final event leaves all 18 clocks balanced and lowers the action. The balance equations constrain earlier counts, but leave the number of final events open. **P3 HOLD**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n219_n228_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n219_n228_v1_0/X6_SCALE_N219_N228.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n219_n228_v1_0/X6_SCALE_N219_N228_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n219_n228_v1_0/)
+
 ## X6-SCALE N209–N218 · What a final event can confirm
 
 **28 December 2026** · A final event can see the three pairs and the shared side event while 18 clocks balance. This takes a new preparation with 100 events. A duplicate side event can still go undetected. **P3 HOLD**

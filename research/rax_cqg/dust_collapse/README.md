@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N219–N228 · Wie viele Kopien entstehen?
+
+**28. Dezember 2026** · Ein zweiter Schlussort lässt alle 18 Uhren im Gleichgewicht und senkt die Wirkung. Die Gleichungen grenzen frühere Anzahlen ein. Die Zahl der Schlussorte bleibt offen. **P3 HOLD**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n219_n228_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n219_n228_v1_0/X6_SCALE_N219_N228.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n219_n228_v1_0/X6_SCALE_N219_N228_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n219_n228_v1_0/)
+
 ## X6-SCALE N209–N218 · Was der Abschluss belegen kann
 
 **28. Dezember 2026** · Im vorbereiteten Aufbau mit 100 Orten sieht der Abschlussort alle drei Paare und den Seitenort. 18 Uhren sind im Gleichgewicht. Ein zweiter Seitenort kann unentdeckt bleiben. **P3 HOLD**
