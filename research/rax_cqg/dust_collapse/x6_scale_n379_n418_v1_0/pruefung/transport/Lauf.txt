@@ -1,0 +1,43 @@
+input (3, 1, 2, 0)
+round 1 {(0, 1): (3,), (3, 2): (0,)}
+round 2 {(1, 2): (1, 3), (2, 1): (0, 2)}
+round 3 {(1, 0): (0, 1, 2), (2, 3): (1, 2, 3)}
+output [(2,), (0, 2), (1, 3), (1,)]
+input (9, 2, 2, 1)
+round 1 {(0, 1): (9,), (3, 2): (1,)}
+round 2 {(1, 2): (2, 9), (2, 1): (1, 2)}
+round 3 {(1, 0): (1, 2, 2), (2, 3): (2, 2, 9)}
+output ['reject', 'reject', 'reject', 'reject']
+set mutant at 0 (2,)
+K trees assignments accepted serial_orders
+2 1 4 2 2
+3 3 81 18 18
+4 16 4096 384 432
+5 125 125 125 21600
+6 1296 1296 1296 -
+violated premise [(0, 1), (1, 2), (2, 0)] ({}, 0, ['pending', 'pending', 'pending']) target [(2,), (2,), (1, 3)]
+violated premise [(0, 1), (2, 3)] ({(0, 1): (1,), (1, 0): (3,), (2, 3): (2,), (3, 2): (4,)}, 1, [(3,), (1,), (4,), (2,)]) target [(2,), (2, 4), (1, 3), (3,)]
+path K, output hops, central load 2 1 1
+path K, output hops, central load 4 7 3
+path K, output hops, central load 6 17 5
+path K, output hops, central load 8 31 7
+path K, output hops, central load 128 8191 127
+K topology packets words max_packet max_sent_words rounds
+4 path 6 12 3 5 3
+4 star 6 12 3 9 2
+4 binary 6 12 3 5 3
+8 path 14 56 7 9 7
+8 star 14 56 7 49 2
+8 binary 14 56 7 17 5
+16 path 30 240 15 17 15
+16 star 30 240 15 225 2
+16 binary 30 240 15 33 7
+32 path 62 992 31 33 31
+32 star 62 992 31 961 2
+32 binary 62 992 31 65 9
+64 path 126 4032 63 65 63
+64 star 126 4032 63 3969 2
+64 binary 126 4032 63 129 11
+128 path 254 16256 127 129 127
+128 star 254 16256 127 16129 2
+128 binary 254 16256 127 257 13

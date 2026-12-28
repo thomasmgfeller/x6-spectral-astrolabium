@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N379–N418 · Wann darf ein Stamm entscheiden?
+
+Bei 128 Stämmen reichen 127 vorbereitete Verbindungen für die Nachbarwahl. Die Listen transportieren trotzdem 16 256 Marken. Fällt eine Nachricht aus, kann nur ein Teil des Baums fertig werden. **P3 HOLD**
+
+[Studie](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n379_n418_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n379_n418_v1_0/X6_SCALE_N379_N418.pdf) · [Prüfpaket](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n379_n418_v1_0/X6_SCALE_N379_N418_Pruefpaket.zip) · [Herleitungen](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n379_n418_v1_0/pruefung)
+
 ## X6-SCALE N339–N378 · Wer entscheidet am dritten Kontakt?
 
 Ein einziger Tausch zweier Angebote kann das Netz trennen. Ein Speicher kann nach vollständigem Vergleich einen Pfad auswählen. Schon die Vergleiche verbinden alle Stämme. Wie diese Kontakte entstehen, bleibt offen. **P3 HOLD**

@@ -18,6 +18,12 @@
 
 [Open lab (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/index.html) · [Tests and assumptions](app/causal-lab/README.md) · [Signal benchmark](app/causal-lab/BENCHMARK.md) · [Language comparison](app/causal-lab/LANGUAGE.md)
 
+## X6-SCALE N379–N418 · When can a stem decide?
+
+With 128 stems, 127 existing connections suffice for neighbour selection. The lists still carry 16,256 marks. Losing one message can leave part of the tree waiting. **P3 HOLD**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n379_n418_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n379_n418_v1_0/X6_SCALE_N379_N418.pdf) · [Reproduction kit](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n379_n418_v1_0/X6_SCALE_N379_N418_Pruefpaket.zip) · [Derivations](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n379_n418_v1_0/pruefung)
+
 ## X6-SCALE N339–N378 · Who gets the third contact?
 
 Swapping two admissible offers can disconnect the network. A memory can select a path once all pairs have been compared. Those comparisons already connect the stems. The origin of those contacts remains open. **P3 HOLD**
