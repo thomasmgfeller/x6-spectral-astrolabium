@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-SCALE N259–N298 · How many neighbours can a stem support?
+
+**28 December 2026** · With direct contacts the test limit holds up to two neighbours per stem. A four-stem path passes and a star fails at equal total action. A separate relay carries one bit across 16 stems. **P3 HOLD**
+
+[Study (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n259_n298_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n259_n298_v1_0/X6_SCALE_N259_N298.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n259_n298_v1_0/X6_SCALE_N259_N298_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n259_n298_v1_0/)
+
 ## X6-SCALE N239–N258 · How wide and deep can the network grow?
 
 **28 December 2026** · Changing the final time from 5.50 to 5.48 admits 18 branches. Sharing predecessors allows any finite depth. The response at the common stem grows with width. **P3 HOLD**
