@@ -1,0 +1,942 @@
+{
+  "schema": "x6.ns15.archive/1",
+  "protocol_sha256": "096021882e153eaa7fd446b079dedb07d8cfa184eeaa38aaaff743e89ed65ccd",
+  "source_sha256": {
+    "app/causal-lab/ns11-20/ar.js": "4c05aebf3b4ffa3cb57bb49a6980424bc01958d1c6547a354fb7319c96dd8e32",
+    "experiments/industrial-pilot/data/manifest.json": "3896fbbf3620720b4f2c1a398a67f2006f31fcc84552f5941a21d0781c3fc29b",
+    "app/causal-stability/hanford-data/index.json": "793223c3bacf1384d0088f8333a9fdd6dffc8e4513eae3265bdd016e8d557d6d",
+    "app/causal-lab/guard.js": "9b8f22b4d534e5dfd56d94c03da6998587b4594722f345a5f22f4ec5ac7bb05e",
+    "app/causal-lab/signal.js": "6e9f959750e8d33ecbf5c9b9a876ab9c57c74bb1fdc9d913cd6e8727b4bccd9c",
+    "app/causal-lab/ns11-20/archive.py": "fd4780dfa463221559d605f96fe322564aeb43c3c14386be4e808310646819a9",
+    "app/causal-lab/ns11-20/archive_runner.js": "4c642dcdaca5b19f10a76db4e7370a2f9e398007b6e5f369b4aefaed62e38732"
+  },
+  "baseline": 4096,
+  "block": 16384,
+  "summary": {
+    "bearings": {
+      "records": 20,
+      "v1": {
+        "admitted": 0,
+        "abstained": 20,
+        "stopped": 0,
+        "with_events": 0
+      },
+      "ar": {
+        "admitted": 0,
+        "abstained": 20,
+        "stopped": 0,
+        "with_events": 0
+      },
+      "v1_unchecked_stress_with_events": 20
+    },
+    "hanford": {
+      "records": 2,
+      "v1": {
+        "admitted": 0,
+        "abstained": 2,
+        "stopped": 0,
+        "with_events": 0
+      },
+      "ar": {
+        "admitted": 0,
+        "abstained": 2,
+        "stopped": 0,
+        "with_events": 0
+      },
+      "v1_unchecked_stress_with_events": 2
+    }
+  },
+  "bearings": [
+    {
+      "id": "K001",
+      "record": "N15_M07_F10_K001_1",
+      "split": "development",
+      "file": "K001.npz",
+      "sha256": "fc1330752d8814045cc1c5138ee411dc7da16d9456dad85fe8eeb2fdd766226d",
+      "signal_sha256": "c94fd2801f2b7a1c808a36fb4d651b21a8f13ab52934425135a6117d414300ae",
+      "block_sha256": "a68c202e6ea68fd9ea6122c2eaf5f92b4f8ff3072eed249b3962cbf00bcf6e1f",
+      "v1": {
+        "ok": false,
+        "reasons": [
+          "Zeitliche Abhängigkeit in der Referenz bei einem Abstand von 1 Abtastschritt.",
+          "Die Ausschläge in der Referenz ändern sich systematisch."
+        ],
+        "lag1": 0.32366209064,
+        "counts": null
+      },
+      "ar": {
+        "ok": false,
+        "reasons": [
+          "Extremwert in den Referenzinnovationen.",
+          "Restkorrelation in der Referenz bei Abstand 4.",
+          "Änderung von Lage oder Betrag in der Referenz."
+        ],
+        "phi": 0.15309733943,
+        "stopAt": null,
+        "stopReason": null,
+        "counts": null
+      },
+      "unchecked": {
+        "total": 362,
+        "impulse": 283,
+        "level": 3,
+        "spread": 76
+      }
+    },
+    {
+      "id": "K002",
+      "record": "N15_M07_F10_K002_1",
+      "split": "development",
+      "file": "K002.npz",
+      "sha256": "96ae8b8a7b1c33586868693bc46cdefc64f5b4be214aeb80c00f575915377362",
+      "signal_sha256": "b83e9ddc813989b79a4b6370450ba67d6b83f2754fc165adc888c1af500a92dd",
+      "block_sha256": "a2fc146d75e3969505d9abf9c11d942cd22436a90486b2fe4d944e4edcdd2f84",
+      "v1": {
+        "ok": false,
+        "reasons": [
+          "Zeitliche Abhängigkeit in der Referenz bei einem Abstand von 1 Abtastschritt.",
+          "Die Ausschläge in der Referenz ändern sich systematisch."
+        ],
+        "lag1": 0.59670150384,
+        "counts": null
+      },
+      "ar": {
+        "ok": false,
+        "reasons": [
+          "Extremwert in den Referenzinnovationen.",
+          "Restkorrelation in der Referenz bei Abstand 2.",
+          "Änderung von Lage oder Betrag in der Referenz."
+        ],
+        "phi": 0.43345797358,
+        "stopAt": null,
+        "stopReason": null,
+        "counts": null
+      },
+      "unchecked": {
+        "total": 244,
+        "impulse": 71,
+        "level": 76,
+        "spread": 97
+      }
+    },
+    {
+      "id": "K003",
+      "record": "N15_M07_F10_K003_1",
+      "split": "validation",
+      "file": "K003.npz",
+      "sha256": "197a237fca3fda31d47e98aa8aa760a5fec319f0ff8e4c0028ec2706c8f7ba7f",
+      "signal_sha256": "183f8795403f2ba8f92956ae3a4483e66107a06dcb827515f53259051ece479e",
+      "block_sha256": "3fe3c36057a2e8169d526b5a550779d91dbcf4c86789ea87f8f0e99132036b8a",
+      "v1": {
+        "ok": false,
+        "reasons": [
+          "Zeitliche Abhängigkeit in der Referenz bei einem Abstand von 1 Abtastschritt.",
+          "Die Ausschläge in der Referenz ändern sich systematisch."
+        ],
+        "lag1": 0.27324003248,
+        "counts": null
+      },
+      "ar": {
+        "ok": false,
+        "reasons": [
+          "Extremwert in den Referenzinnovationen.",
+          "Restkorrelation in der Referenz bei Abstand 6.",
+          "Änderung von Lage oder Betrag in der Referenz."
+        ],
+        "phi": 0.10671084098,
+        "stopAt": null,
+        "stopReason": null,
+        "counts": null
+      },
+      "unchecked": {
+        "total": 481,
+        "impulse": 400,
+        "level": 18,
+        "spread": 63
+      }
+    },
+    {
+      "id": "K004",
+      "record": "N15_M07_F10_K004_1",
+      "split": "validation",
+      "file": "K004.npz",
+      "sha256": "a8ac44e92ede2f8fdf140239ef72c705fe673d9e6a66f835a42fabe44e82dc32",
+      "signal_sha256": "2a1eff1bcad993218ef4239cba7cc3f91e511cb5afe44d606a1315ba66244da9",
+      "block_sha256": "b8f5be63dd32ed7d6f545988ddd2bebb3951ed142150f1a59f02d44808098368",
+      "v1": {
+        "ok": false,
+        "reasons": [
+          "Zeitliche Abhängigkeit in der Referenz bei einem Abstand von 1 Abtastschritt.",
+          "Die Ausschläge in der Referenz ändern sich systematisch."
+        ],
+        "lag1": 0.66896066851,
+        "counts": null
+      },
+      "ar": {
+        "ok": false,
+        "reasons": [
+          "Extremwert in den Referenzinnovationen.",
+          "Restkorrelation in der Referenz bei Abstand 5.",
+          "Änderung von Lage oder Betrag in der Referenz."
+        ],
+        "phi": 0.64720086597,
+        "stopAt": null,
+        "stopReason": null,
+        "counts": null
+      },
+      "unchecked": {
+        "total": 80,
+        "impulse": 6,
+        "level": 1,
+        "spread": 73
+      }
+    },
+    {
+      "id": "K005",
+      "record": "N15_M07_F10_K005_1",
+      "split": "evaluation",
+      "file": "K005.npz",
+      "sha256": "16c372153bab1fbdfa4b96d6da25ec4dd7e65c08b1822b3eb1562f2a6bb24e48",
+      "signal_sha256": "53caffe8738dc4ff6213949516c43f2f50b3714b17d87fce6777ff75fe3e322a",
+      "block_sha256": "f41bc537bcee1760ae17f3f7f0e43a9c86a8fae5700f53923231b5e95ad96a0a",
+      "v1": {
+        "ok": false,
+        "reasons": [
+          "Zeitliche Abhängigkeit in der Referenz bei einem Abstand von 1 Abtastschritt."
+        ],
+        "lag1": 0.70803480865,
+        "counts": null
+      },
+      "ar": {
+        "ok": false,
+        "reasons": [
+          "Extremwert in den Referenzinnovationen.",
+          "Restkorrelation in der Referenz bei Abstand 5.",
+          "Änderung von Lage oder Betrag in der Referenz."
+        ],
+        "phi": 0.68455094036,
+        "stopAt": null,
+        "stopReason": null,
+        "counts": null
+      },
+      "unchecked": {
+        "total": 94,
+        "impulse": 7,
+        "level": 15,
+        "spread": 72
+      }
+    },
+    {
+      "id": "K006",
+      "record": "N15_M07_F10_K006_1",
+      "split": "evaluation",
+      "file": "K006.npz",
+      "sha256": "01b6221188120945be52db6830f515417d8c5ac6f3ea9150fe525e8d482273fe",
+      "signal_sha256": "82502fd39dfff07bcbecddd0f068459db0390c9ed443f32d78ecbccb5917f088",
+      "block_sha256": "7cd9069fee6923223c494957cca1b6befde1ef7d93f7d1fbd6c16b110de2e09c",
+      "v1": {
+        "ok": false,
+        "reasons": [
+          "Zeitliche Abhängigkeit in der Referenz bei einem Abstand von 1 Abtastschritt.",
+          "Die Ausschläge in der Referenz ändern sich systematisch."
+        ],
+        "lag1": 0.3342188046,
+        "counts": null
+      },
+      "ar": {
+        "ok": false,
+        "reasons": [
+          "Extremwert in den Referenzinnovationen.",
+          "Restkorrelation in der Referenz bei Abstand 5.",
+          "Änderung von Lage oder Betrag in der Referenz."
+        ],
+        "phi": 0.20528056642,
+        "stopAt": null,
+        "stopReason": null,
+        "counts": null
+      },
+      "unchecked": {
+        "total": 276,
+        "impulse": 222,
+        "level": 5,
+        "spread": 49
+      }
+    },
+    {
+      "id": "KA04",
+      "record": "N15_M07_F10_KA04_5",
+      "split": "development",
+      "file": "KA04.npz",
+      "sha256": "51febb63ca59ad18e6c8433219332286761296b51fc924329850ac856c0dc094",
+      "signal_sha256": "776ea8e36a8a9a9b8ae1f0323ee380d6725ce3c5acc9899ef484b293819c32dc",
+      "block_sha256": "2ae9a547629e23179d745112adbd23c65ff267c7fa3bce1846f3e86a998fe20e",
+      "v1": {
+        "ok": false,
+        "reasons": [
+          "Zeitliche Abhängigkeit in der Referenz bei einem Abstand von 1 Abtastschritt.",
+          "Die Ausschläge in der Referenz ändern sich systematisch."
+        ],
+        "lag1": 0.84268458837,
+        "counts": null
+      },
+      "ar": {
+        "ok": false,
+        "reasons": [
+          "Extremwert in den Referenzinnovationen.",
+          "Restkorrelation in der Referenz bei Abstand 1.",
+          "Änderung von Lage oder Betrag in der Referenz."
+        ],
+        "phi": 0.8460033987,
+        "stopAt": null,
+        "stopReason": null,
+        "counts": null
+      },
+      "unchecked": {
+        "total": 141,
+        "impulse": 6,
+        "level": 72,
+        "spread": 63
+      }
+    },
+    {
+      "id": "KA15",
+      "record": "N15_M07_F10_KA15_4",
+      "split": "development",
+      "file": "KA15.npz",
+      "sha256": "4b3d21ce3855e9fb36ddaf7d0848d6c615904948cb9a1cdba5ff6c90f3d50097",
+      "signal_sha256": "bc34cdfe8652b6e3d9dd96ced1d46ded10ec13eab416aa95f820480274f09b87",
+      "block_sha256": "fe0cbcb6a81ff32e998b173e5a4cdc1d18da26427a4c944bfd29f1e51f37783d",
+      "v1": {
+        "ok": false,
+        "reasons": [
+          "Zeitliche Abhängigkeit in der Referenz bei einem Abstand von 1 Abtastschritt.",
+          "Die Ausschläge in der Referenz ändern sich systematisch."
+        ],
+        "lag1": 0.69891154314,
+        "counts": null
+      },
+      "ar": {
+        "ok": false,
+        "reasons": [
+          "Extremwert in den Referenzinnovationen.",
+          "Restkorrelation in der Referenz bei Abstand 4.",
+          "Änderung von Lage oder Betrag in der Referenz."
+        ],
+        "phi": 0.68612772943,
+        "stopAt": null,
+        "stopReason": null,
+        "counts": null
+      },
+      "unchecked": {
+        "total": 68,
+        "impulse": 0,
+        "level": 5,
+        "spread": 63
+      }
+    },
+    {
+      "id": "KA16",
+      "record": "N15_M07_F10_KA16_1",
+      "split": "validation",
+      "file": "KA16.npz",
+      "sha256": "0c05ed4aa3f4d1e480e653f13c071e06a6c98c591f62101d4d019e4c8294d2ae",
+      "signal_sha256": "c5c33bcfd63b600df0ee7a3d9ecddbca73625e6dbdf07870d7e1b0b03d40eb1f",
+      "block_sha256": "13a2486f5e690b4fae8703345ed1c5f3e5702381d1cb17105d3193ee5781967c",
+      "v1": {
+        "ok": false,
+        "reasons": [
+          "Zeitliche Abhängigkeit in der Referenz bei einem Abstand von 1 Abtastschritt.",
+          "Die Ausschläge in der Referenz ändern sich systematisch."
+        ],
+        "lag1": 0.74577318608,
+        "counts": null
+      },
+      "ar": {
+        "ok": false,
+        "reasons": [
+          "Extremwert in den Referenzinnovationen.",
+          "Restkorrelation in der Referenz bei Abstand 10.",
+          "Änderung von Lage oder Betrag in der Referenz."
+        ],
+        "phi": 0.68520056733,
+        "stopAt": null,
+        "stopReason": null,
+        "counts": null
+      },
+      "unchecked": {
+        "total": 223,
+        "impulse": 96,
+        "level": 81,
+        "spread": 46
+      }
+    },
+    {
+      "id": "KA22",
+      "record": "N15_M07_F10_KA22_1",
+      "split": "validation",
+      "file": "KA22.npz",
+      "sha256": "dea85c97f617a8458a915296b760756cf9a9f56e4786c16ea1d2497a1ebca982",
+      "signal_sha256": "3bf7ad6a7ff77cd11248440a23c8fb890005b24d08e250fc77c610d8865c2324",
+      "block_sha256": "83ba595a7332e8d9fe25c5c208483004d59f144b0c550987253444b2709f7058",
+      "v1": {
+        "ok": false,
+        "reasons": [
+          "Zeitliche Abhängigkeit in der Referenz bei einem Abstand von 1 Abtastschritt.",
+          "Die Ausschläge in der Referenz ändern sich systematisch."
+        ],
+        "lag1": 0.76756120259,
+        "counts": null
+      },
+      "ar": {
+        "ok": false,
+        "reasons": [
+          "Extremwert in den Referenzinnovationen.",
+          "Restkorrelation in der Referenz bei Abstand 5.",
+          "Änderung von Lage oder Betrag in der Referenz."
+        ],
+        "phi": 0.74885410283,
+        "stopAt": null,
+        "stopReason": null,
+        "counts": null
+      },
+      "unchecked": {
+        "total": 146,
+        "impulse": 2,
+        "level": 48,
+        "spread": 96
+      }
+    },
+    {
+      "id": "KA30",
+      "record": "N15_M07_F10_KA30_2",
+      "split": "evaluation",
+      "file": "KA30.npz",
+      "sha256": "14d7be7d92b91438a74e86e3b3b283cbef57edde36e0a68ef1d31c905fd5e5ca",
+      "signal_sha256": "52113efd0facd1beabf87c0e53bde644ddddba1ab2aa13247234bc93bb137733",
+      "block_sha256": "0e8d8244a366e91764f14341136f9ea08f4b2fe07f38045f6f0787446c98df5c",
+      "v1": {
+        "ok": false,
+        "reasons": [
+          "Zeitliche Abhängigkeit in der Referenz bei einem Abstand von 1 Abtastschritt.",
+          "Die Ausschläge in der Referenz ändern sich systematisch."
+        ],
+        "lag1": 0.77262961386,
+        "counts": null
+      },
+      "ar": {
+        "ok": false,
+        "reasons": [
+          "Extremwert in den Referenzinnovationen.",
+          "Restkorrelation in der Referenz bei Abstand 5."
+        ],
+        "phi": 0.76245993115,
+        "stopAt": null,
+        "stopReason": null,
+        "counts": null
+      },
+      "unchecked": {
+        "total": 119,
+        "impulse": 15,
+        "level": 15,
+        "spread": 89
+      }
+    },
+    {
+      "id": "KB23",
+      "record": "N15_M07_F10_KB23_1",
+      "split": "development",
+      "file": "KB23.npz",
+      "sha256": "bede7ac8a3965dd8bcb3727f7aa79aedf71aae1f46a4c5bfaf7cf5f5ec3f938f",
+      "signal_sha256": "94829c7ec6c7d69682625f831003bc1525c7dbcc3570b9d61baf327623309c5b",
+      "block_sha256": "b88242c4cd38c5c38562163dea913cd9c4d688fc4af696f4a7fac15fde8ce6f9",
+      "v1": {
+        "ok": false,
+        "reasons": [
+          "Zeitliche Abhängigkeit in der Referenz bei einem Abstand von 1 Abtastschritt.",
+          "Die Ausschläge in der Referenz ändern sich systematisch."
+        ],
+        "lag1": 0.7735597954,
+        "counts": null
+      },
+      "ar": {
+        "ok": false,
+        "reasons": [
+          "Extremwert in den Referenzinnovationen.",
+          "Restkorrelation in der Referenz bei Abstand 10.",
+          "Änderung von Lage oder Betrag in der Referenz."
+        ],
+        "phi": 0.77189216082,
+        "stopAt": null,
+        "stopReason": null,
+        "counts": null
+      },
+      "unchecked": {
+        "total": 170,
+        "impulse": 9,
+        "level": 91,
+        "spread": 70
+      }
+    },
+    {
+      "id": "KB24",
+      "record": "N15_M07_F10_KB24_1",
+      "split": "validation",
+      "file": "KB24.npz",
+      "sha256": "654f3b314a24f5f1316fb2710a85076ab4f3d3c49e3934e28257242a1f28765e",
+      "signal_sha256": "ae8de52a20fb872bfedec14a8220d1497545c8b898c9d51eadf682c8210de972",
+      "block_sha256": "c97ebd3490d90d3ce7d039a34c239f0cabecf0751d1d7c8f1bdcb196008f6cda",
+      "v1": {
+        "ok": false,
+        "reasons": [
+          "Zeitliche Abhängigkeit in der Referenz bei einem Abstand von 1 Abtastschritt.",
+          "Der mittlere Pegel der Referenz wirkt instabil.",
+          "Die Ausschläge in der Referenz ändern sich systematisch."
+        ],
+        "lag1": 0.71891615775,
+        "counts": null
+      },
+      "ar": {
+        "ok": false,
+        "reasons": [
+          "Restkorrelation in der Referenz bei Abstand 7.",
+          "Änderung von Lage oder Betrag in der Referenz."
+        ],
+        "phi": 0.75908175194,
+        "stopAt": null,
+        "stopReason": null,
+        "counts": null
+      },
+      "unchecked": {
+        "total": 210,
+        "impulse": 79,
+        "level": 80,
+        "spread": 51
+      }
+    },
+    {
+      "id": "KB27",
+      "record": "N15_M07_F10_KB27_1",
+      "split": "evaluation",
+      "file": "KB27.npz",
+      "sha256": "5cb322aedebba263d291344979fb698cbc69e9d8f67343f4f4d3fc0a5e4f2143",
+      "signal_sha256": "c1a7d57b98964e20fd90fe9a9bdcfb3567290fc9105667286ecc4a30261c0168",
+      "block_sha256": "e284492f77fd3a931c5ca1c57f21b4a8cd59d25309dfca5c5edc6956b591fef0",
+      "v1": {
+        "ok": false,
+        "reasons": [
+          "Zeitliche Abhängigkeit in der Referenz bei einem Abstand von 1 Abtastschritt.",
+          "Die Ausschläge in der Referenz ändern sich systematisch."
+        ],
+        "lag1": 0.73195704529,
+        "counts": null
+      },
+      "ar": {
+        "ok": false,
+        "reasons": [
+          "Restkorrelation in der Referenz bei Abstand 5.",
+          "Änderung von Lage oder Betrag in der Referenz."
+        ],
+        "phi": 0.71869689608,
+        "stopAt": null,
+        "stopReason": null,
+        "counts": null
+      },
+      "unchecked": {
+        "total": 76,
+        "impulse": 0,
+        "level": 7,
+        "spread": 69
+      }
+    },
+    {
+      "id": "KI04",
+      "record": "N15_M07_F10_KI04_1",
+      "split": "development",
+      "file": "KI04.npz",
+      "sha256": "69b87591020966efef4b0295567278578436c3002bad422fbad72c37dc4f8fab",
+      "signal_sha256": "45311d060dab99c1d73753dd718eb3721681fca43187aa4c5654c18a35325fe6",
+      "block_sha256": "01fbb336be2352d002122b20d60448e92ad3ec211683a807ab37509e832d7817",
+      "v1": {
+        "ok": false,
+        "reasons": [
+          "Zeitliche Abhängigkeit in der Referenz bei einem Abstand von 1 Abtastschritt.",
+          "Die Ausschläge in der Referenz ändern sich systematisch."
+        ],
+        "lag1": 0.71685825338,
+        "counts": null
+      },
+      "ar": {
+        "ok": false,
+        "reasons": [
+          "Extremwert in den Referenzinnovationen.",
+          "Restkorrelation in der Referenz bei Abstand 5.",
+          "Änderung von Lage oder Betrag in der Referenz."
+        ],
+        "phi": 0.70875631281,
+        "stopAt": null,
+        "stopReason": null,
+        "counts": null
+      },
+      "unchecked": {
+        "total": 105,
+        "impulse": 7,
+        "level": 36,
+        "spread": 62
+      }
+    },
+    {
+      "id": "KI14",
+      "record": "N15_M07_F10_KI14_2",
+      "split": "development",
+      "file": "KI14.npz",
+      "sha256": "a21cea4883fa438b7f5dc86184e236dfeb9f4e546daa8058254003db9a939be5",
+      "signal_sha256": "606a672b5f9a070e0efc4c98b978aad6f46def7d7e2a927bc7860ed50a5498f4",
+      "block_sha256": "7d5aa8c0ca7c65598c508823a791a22afa94410a3cf14b4c4dbc5d164c12f663",
+      "v1": {
+        "ok": false,
+        "reasons": [
+          "Zeitliche Abhängigkeit in der Referenz bei einem Abstand von 1 Abtastschritt.",
+          "Die Ausschläge in der Referenz ändern sich systematisch."
+        ],
+        "lag1": 0.69678022463,
+        "counts": null
+      },
+      "ar": {
+        "ok": false,
+        "reasons": [
+          "Extremwert in den Referenzinnovationen.",
+          "Restkorrelation in der Referenz bei Abstand 4.",
+          "Änderung von Lage oder Betrag in der Referenz."
+        ],
+        "phi": 0.67821838473,
+        "stopAt": null,
+        "stopReason": null,
+        "counts": null
+      },
+      "unchecked": {
+        "total": 65,
+        "impulse": 0,
+        "level": 3,
+        "spread": 62
+      }
+    },
+    {
+      "id": "KI16",
+      "record": "N15_M07_F10_KI16_1",
+      "split": "validation",
+      "file": "KI16.npz",
+      "sha256": "717f246c4258198bdad2949ec56d2e9a2273ef3c6462c88156e86dd2263a2e47",
+      "signal_sha256": "99261cff817190eb127d558bec78e0c54ac5e7ded760fbb1a86c9f83202bf769",
+      "block_sha256": "d0cc7d42d572b535907a383c94aadc364b52cdd78f23ff1a12dea0ec80a44d2b",
+      "v1": {
+        "ok": false,
+        "reasons": [
+          "Zeitliche Abhängigkeit in der Referenz bei einem Abstand von 1 Abtastschritt.",
+          "Die Ausschläge in der Referenz ändern sich systematisch."
+        ],
+        "lag1": 0.84111281335,
+        "counts": null
+      },
+      "ar": {
+        "ok": false,
+        "reasons": [
+          "Restkorrelation in der Referenz bei Abstand 1.",
+          "Änderung von Lage oder Betrag in der Referenz."
+        ],
+        "phi": 0.84484561292,
+        "stopAt": null,
+        "stopReason": null,
+        "counts": null
+      },
+      "unchecked": {
+        "total": 83,
+        "impulse": 4,
+        "level": 25,
+        "spread": 54
+      }
+    },
+    {
+      "id": "KI17",
+      "record": "N15_M07_F10_KI17_6",
+      "split": "validation",
+      "file": "KI17.npz",
+      "sha256": "162dad2e8c95cad702e88af1b022d42ff608c8a75688ee59800c4127640f6b33",
+      "signal_sha256": "9e4bdb79f837cc841aa1e1a624420a3f4602f1e45cc634c1d0c24f5544936193",
+      "block_sha256": "5ad64e39d54e107a113fb5388bb98aee5452684ea5656f7332279bf0cf0c15ea",
+      "v1": {
+        "ok": false,
+        "reasons": [
+          "Zeitliche Abhängigkeit in der Referenz bei einem Abstand von 1 Abtastschritt.",
+          "Die Ausschläge in der Referenz ändern sich systematisch."
+        ],
+        "lag1": 0.81851610273,
+        "counts": null
+      },
+      "ar": {
+        "ok": false,
+        "reasons": [
+          "Restkorrelation in der Referenz bei Abstand 1.",
+          "Änderung von Lage oder Betrag in der Referenz."
+        ],
+        "phi": 0.81689056985,
+        "stopAt": null,
+        "stopReason": null,
+        "counts": null
+      },
+      "unchecked": {
+        "total": 132,
+        "impulse": 1,
+        "level": 33,
+        "spread": 98
+      }
+    },
+    {
+      "id": "KI18",
+      "record": "N15_M07_F10_KI18_1",
+      "split": "evaluation",
+      "file": "KI18.npz",
+      "sha256": "b9be5917f52447e83c58d92a7d5e861c47bf65b734ad3927f71981e428d7edea",
+      "signal_sha256": "c1eac46ba55cd2815991c85a83e869e92758c7b8442a40e419ad4740eb4e4fd9",
+      "block_sha256": "24a260d62cde1783993b1a50547e307c1be1b41d8ccc0779a33b647cb3bd4d41",
+      "v1": {
+        "ok": false,
+        "reasons": [
+          "Zeitliche Abhängigkeit in der Referenz bei einem Abstand von 1 Abtastschritt.",
+          "Die Ausschläge in der Referenz ändern sich systematisch."
+        ],
+        "lag1": 0.77057058561,
+        "counts": null
+      },
+      "ar": {
+        "ok": false,
+        "reasons": [
+          "Restkorrelation in der Referenz bei Abstand 4.",
+          "Änderung von Lage oder Betrag in der Referenz."
+        ],
+        "phi": 0.78110985146,
+        "stopAt": null,
+        "stopReason": null,
+        "counts": null
+      },
+      "unchecked": {
+        "total": 137,
+        "impulse": 60,
+        "level": 22,
+        "spread": 55
+      }
+    },
+    {
+      "id": "KI21",
+      "record": "N15_M07_F10_KI21_3",
+      "split": "evaluation",
+      "file": "KI21.npz",
+      "sha256": "197e928b83cffa2e56efe0018c048f53e87e4999765938ae196d02620cb6ad76",
+      "signal_sha256": "4f4343e4b8115fc206666d6c9fb93478f36e036bf18a14880f29bf74fbf41aab",
+      "block_sha256": "b7bfaad0b4b9720cb647f2951b366815e26d41d8a9920d4bc3e4bb8cc3b389b4",
+      "v1": {
+        "ok": false,
+        "reasons": [
+          "Zeitliche Abhängigkeit in der Referenz bei einem Abstand von 1 Abtastschritt.",
+          "Die Ausschläge in der Referenz ändern sich systematisch."
+        ],
+        "lag1": 0.76009342614,
+        "counts": null
+      },
+      "ar": {
+        "ok": false,
+        "reasons": [
+          "Extremwert in den Referenzinnovationen.",
+          "Restkorrelation in der Referenz bei Abstand 4.",
+          "Änderung von Lage oder Betrag in der Referenz."
+        ],
+        "phi": 0.75884296878,
+        "stopAt": null,
+        "stopReason": null,
+        "counts": null
+      },
+      "unchecked": {
+        "total": 72,
+        "impulse": 0,
+        "level": 1,
+        "spread": 71
+      }
+    }
+  ],
+  "hanford": [
+    {
+      "id": "932197539.80",
+      "file": "H1-932197539.80.json",
+      "sha256": "ab920af6cca3915ce2140805c75a1e126d5191f7633732c31cd9c80059a7c541",
+      "signal_sha256": "4b04ef21259fa572791907307e33d558a6d6cc90fde4ed3948fb1752cecbb6c6",
+      "sample_rate_hz": 4096,
+      "target_s": 2.8,
+      "hw_burst_seconds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "spectrum": {
+        "target": {
+          "shift_s": 0,
+          "index": 11323,
+          "offset_s": -0.0044677734375,
+          "amplitude": 3.4809273169e-20
+        },
+        "controls": [
+          {
+            "shift_s": -2,
+            "index": 3347,
+            "offset_s": -1.9517333984,
+            "amplitude": 1.4863161469e-20
+          },
+          {
+            "shift_s": -1.5,
+            "index": 4744,
+            "offset_s": -1.6106689453,
+            "amplitude": 1.1941927161e-20
+          },
+          {
+            "shift_s": -1,
+            "index": 7718,
+            "offset_s": -0.88459472656,
+            "amplitude": 1.3847886269e-20
+          },
+          {
+            "shift_s": -0.5,
+            "index": 9694,
+            "offset_s": -0.40217285156,
+            "amplitude": 2.7483641674e-20
+          },
+          {
+            "shift_s": 0.5,
+            "index": 12961,
+            "offset_s": 0.39543457031,
+            "amplitude": 2.6111419225e-20
+          },
+          {
+            "shift_s": 1,
+            "index": 15739,
+            "offset_s": 1.0736572266,
+            "amplitude": 3.0335554736e-20
+          }
+        ],
+        "ratio": 1.1474744231
+      },
+      "block_sha256": "4b04ef21259fa572791907307e33d558a6d6cc90fde4ed3948fb1752cecbb6c6",
+      "v1": {
+        "ok": false,
+        "reasons": [
+          "Zeitliche Abhängigkeit in der Referenz bei einem Abstand von 1 Abtastschritt.",
+          "Die Ausschläge in der Referenz ändern sich systematisch."
+        ],
+        "lag1": 0.99948092729,
+        "counts": null
+      },
+      "ar": {
+        "ok": false,
+        "reasons": [
+          "Abhängigkeit zu stark für diese AR(1)-Prüfung."
+        ],
+        "phi": 0.99961194036,
+        "stopAt": null,
+        "stopReason": null,
+        "counts": null
+      },
+      "unchecked": {
+        "total": 272,
+        "impulse": 0,
+        "level": 106,
+        "spread": 166
+      }
+    },
+    {
+      "id": "932316845.40",
+      "file": "H1-932316845.40.json",
+      "sha256": "53c6a7df816789b25fcd2b42b239222d8a77803ff6c24f8da131844b9379a105",
+      "signal_sha256": "73a18608a837812695430d4715bec1866a2a43c8c7e2b90249911ae93b60cc24",
+      "sample_rate_hz": 4096,
+      "target_s": 2.4,
+      "hw_burst_seconds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "spectrum": {
+        "target": {
+          "shift_s": 0,
+          "index": 9693,
+          "offset_s": -0.0024169921875,
+          "amplitude": 2.9552975224e-20
+        },
+        "controls": [
+          {
+            "shift_s": -2,
+            "index": 1928,
+            "offset_s": -1.8981689453,
+            "amplitude": 1.3535948845e-20
+          },
+          {
+            "shift_s": -1.5,
+            "index": 3066,
+            "offset_s": -1.6203369141,
+            "amplitude": 2.179407141e-20
+          },
+          {
+            "shift_s": -1,
+            "index": 5743,
+            "offset_s": -0.96677246094,
+            "amplitude": 1.9094552189e-20
+          },
+          {
+            "shift_s": -0.5,
+            "index": 7479,
+            "offset_s": -0.54294433594,
+            "amplitude": 2.8156056384e-20
+          },
+          {
+            "shift_s": 0.5,
+            "index": 11543,
+            "offset_s": 0.44924316406,
+            "amplitude": 2.7736425684e-20
+          },
+          {
+            "shift_s": 1,
+            "index": 13654,
+            "offset_s": 0.96462402344,
+            "amplitude": 2.4696805429e-20
+          }
+        ],
+        "ratio": 1.0496134409
+      },
+      "block_sha256": "73a18608a837812695430d4715bec1866a2a43c8c7e2b90249911ae93b60cc24",
+      "v1": {
+        "ok": false,
+        "reasons": [
+          "Zeitliche Abhängigkeit in der Referenz bei einem Abstand von 1 Abtastschritt.",
+          "Der mittlere Pegel der Referenz wirkt instabil.",
+          "Die Ausschläge in der Referenz ändern sich systematisch."
+        ],
+        "lag1": 0.99925872966,
+        "counts": null
+      },
+      "ar": {
+        "ok": false,
+        "reasons": [
+          "Abhängigkeit zu stark für diese AR(1)-Prüfung."
+        ],
+        "phi": 0.99946823717,
+        "stopAt": null,
+        "stopReason": null,
+        "counts": null
+      },
+      "unchecked": {
+        "total": 259,
+        "impulse": 0,
+        "level": 107,
+        "spread": 152
+      }
+    }
+  ]
+}

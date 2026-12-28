@@ -615,6 +615,9 @@ def home(path, data, content, lang):
              + link(BASE + atlas_links[2][0], atlas['zip'], download='') + ' · 22 MB</p></div></section>')
     body += '<div class="actions hub-shortcuts">' + link(rel(path, PHOTONICS_NOTEBOOK), visual['launch'], **{'class': 'button photonics-launch'})
     body += link('#cst-dust-collapse', dust['jump'], **{'class': 'button secondary'})
+    body += link(rel(path, 'app/causal-lab/ns11-20/index.html'),
+                 'Causal Lab · Messreihe & Prüfplan' if lang == 'de' else 'Causal Lab · Data & test planner (DE)',
+                 **{'class': 'button ns20-launch'})
     body += link(rel(path, 'app/causal-lab/index.html'),
                  'X6 Causal Lab · Signale & Brücken' if lang == 'de' else 'X6 Causal Lab · Signals & bridges (DE)',
                  **{'class': 'button ns-lab-launch'})
@@ -938,6 +941,10 @@ def home(path, data, content, lang):
            + ' · '.join('[' + label + '](' + BASE + target + ')' for target, label in atlas_links) + '\n\n')
     md += '[' + visual['launch'] + '](' + canonical(PHOTONICS_NOTEBOOK) + ')\n\n'
     md += '[' + ('Wiki: X6 verständlich erklärt' if lang == 'de' else 'Wiki: X6 explained simply') + '](' + canonical('wiki/' + lang + '/index.html') + ')\n\n'
+    md += '## X6 Causal Lab · NS11–NS20\n\n'
+    md += ('Bei korreliertem Rauschen Impulse und Pegeländerungen suchen, einen Prüfplan erstellen und zwei Hanford-Testsignale nachrechnen. Alle 22 realen Referenzen liegen ausserhalb des allgemeinen Detektormodells. Nur explorativ.'
+           if lang == 'de' else 'Screen correlated series for impulses and shifts, plan the next comparison and replay two known Hanford injections. All 22 real reference blocks failed the general detector checks. Exploratory only.')
+    md += '\n\n[' + ('Messreihe und Prüfplan öffnen' if lang == 'de' else 'Open test planner (German)') + '](' + canonical('app/causal-lab/ns11-20/index.html') + ')\n\n'
     md += '## X6 Causal Lab · NS1–NS10\n\n'
     md += ('Starke Impulse und schwache Signaländerungen in lokalen Messreihen suchen. Im Brückenmodell lassen sich Rückfragen und Eingriffe prüfen. Nur zur explorativen Sichtung.'
            if lang == 'de' else 'Screen local series for impulses and subtle shifts. Explore questions and interventions on a four-stem network. Exploratory use only.')
