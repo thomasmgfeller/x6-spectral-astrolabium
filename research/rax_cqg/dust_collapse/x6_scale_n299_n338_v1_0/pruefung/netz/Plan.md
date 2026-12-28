@@ -1,0 +1,15 @@
+# N329–338 · Vorab festgelegte Kriterien
+
+Interne explorative Untersuchung. N263, N284 und N295 sind bekannt. Die Auswahlregel aus N309 wird in der X6-Ordnung als Bildung maximaler Brücken über bereits präparierten Stämmen getestet. Gleiche Koordinatenzeit, Angebot jedes Paars genau einmal und Vergleichszugriff sind offengelegte Hilfen. Der Test fordert eine getrennte Entscheidung über diese Hilfen und über die Zulässigkeit der entstandenen Ordnung. Ein Erfolg im zweiten Test genügt für Autonomie nicht.
+
+1. Verschiebe die drei r-Zeiten eines Stammes gemeinsam um (Marke − (K−1)/2)·0,0001. Vergleiche beim angebotenen Paar die Mittelwerte der drei r-Zeiten. Akzeptiere streng zwischen 0,5 und 1,5 Schritten absoluter Differenz. Direkte Brücke bei 4,80. Prüfe mit unabhängigen r-Fehlern bis 0,00002 und einer Gegenprobe bei 0,000025. Nur r wird gestört.
+2. Vollrechnung jeder sortierten Belegung für K=4 mit exakten Vielfachheiten, zusätzlich Pfade für K=2,4,8,16,32,64,128 mit allen Präfixen der Brückenbildung. Fordere 0<w<1, vollständige Rückwirkung, geschützte 18 Zielnullen und 59 Vergleichsorte je Stamm, max |R|<25 000 sowie Zusammenhang am Ende. Gegenproben mit vertauschter Reihenfolge, fehlender Brücke, gleichen Marken, Stern und allen Paaren als realen direkten Brücken. Mit der Zeitmessung verbundene weitere Geräte werden nicht voraussetzungslos unterstellt.
+3. Prüfe Zahl der Relationen, längste Kette, Histogramm der offenen Intervalle und Komponenten. Referenzen sind disjunkte Stämme sowie Pfad gegen Dreierpfad plus Dreieck bei K=6. Unabhängige Nachzählung kleiner Fälle durch Schnitt von Zukunft und Vergangenheit. Keine Dimensionsanpassung. Regel für Vergleich und Vorbereitung als Zusatzstruktur ausweisen, bei fehlender Herleitung Schluss auf autonome physikalische Dynamik abbrechen.
+
+## Explorative Gegenprüfung nach dem Vorschlag zu N318
+
+Berechne die Besetzungsgrenze separat über eine Rekursion für verbrauchte Plätze. Prüfe die Schnittmittelwerte für kleine Pfade und Ringe durch vollständige Zählung und vergleiche die Schranke mit allen angegebenen N318-Werten. Suche für K=32,64,128,256 zusätzlich unter allen Schnittgrössen und ganzzahligen Schwellen mit nichttrivialer Garantie. Das Minimum vergleicht bewiesene obere Grenzen, keine beobachteten Erfolge.
+
+## Explorative Verbindung nach den Einzelversuchen
+
+Zusatz zu N337. Nutze bei der Taktstaffel eine unzentrierte r-Markierung (0,0001 je Rang ab 1,8), damit die Decodierung kein K braucht. Nur vollständige benachbarte dyadische Blöcke derselben Zweierpotenz mit gleichem nächstem Block und disjunkten Rängen dürfen paaren. Alle Eingaben einmalig und vollständig angeboten. Ein gemeinsamer Abschluss statt vier Ausgaben braucht ein explizites Endsignal. Prüfe für K=2,4,…,128 die Vollordnung bei umgekehrter Bereitstellung und die Fehlerintervalle aus beiden Versuchen zusammen, Doppelnutzung und Lücken als Negativkontrollen bei K=4. Gegenprobe zum unbekannten Ende. Das ersetzt keine Kostenrechnung für den Vergleichsdienst.

@@ -1,0 +1,8 @@
+# Arbeitsplan N309–N318
+
+Vor der Rechnung intern festgelegt. Ausgangsannahmen nach N262–N265, N294–N295. Keine externe Präregistrierung.
+
+- Eingabe sind K≥2 vorbereitete, zeitlich kompatible Sechserstämme. Jeder Stamm erhält eine unabhängige, gleichverteilte ganzzahlige Marke aus 0 bis K−1. Jedes Paar wird genau einmal angeboten, beide Marken liegen vor. Genau bei absoluter Differenz eins entsteht die direkte Brücke. Es gibt keine Nachwahl, Sortierung oder Löschung.
+- Primärziel ist ein zusammenhängender ungerichteter Graph bei maximal zwei Anschlüssen je Stamm. Die Schranke folgt nur für die direkte Referenzbrücke aus N263. Alle vier Kombinationen der zwei Kriterien und das Maximum der Grade zählen. Exakte Rechnung für K=2 bis 16 mit Ganzzahlen, Klassen nach Besetzungen. Abgleich mit einer analytischen Zählung und kleinen vollständigen Kontrollen. Negative Fälle sind gleiche Marken, Stern, Lücke und Kollision. Vergleich mit dem Baumensemble und Test der Skalierung über K=16 hinaus.
+- Umbenennungen und Ankunftsreihenfolgen erhalten die Marken am jeweiligen Stamm. Vollständige Permutationstests für K=4. Als Gegenregel werden Kontakte beim dritten Anschluss abgewiesen. Prüfe, ob der Endzustand dann von der Angebotsreihenfolge abhängt.
+- Alternative mit korrelierten eindeutigen Marken. Prüfe die Symmetrie der Verteilung und die Kosten der Koordination. Keine versteckte Auswertung im Wachstumsprozess. Getrennte Bilanz für benötigte Zufallsinformation, Vergleichsangebote und Wirkung der akzeptierten Brücken. Herkunft und Kosten der Marken und der Kontaktangebote im physikalischen Modell offenlassen, soweit keine Konstruktion vorliegt.
