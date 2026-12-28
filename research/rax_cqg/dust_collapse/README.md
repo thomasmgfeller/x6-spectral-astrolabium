@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N179–N188 · Wo bleibt die Last?
+
+**28. Dezember 2026** · Zwei Geburtszeiten entlasten beide Spitzen. Auf der Fläche der beiden Spitzenzeiten ergibt sich einmal ein Minimum und einmal ein Maximum. Bei festen bisherigen Zeiten und weiterem Wachstum allein über den gemeinsamen Nachfolger bleibt selbst im Mittel mindestens eine der drei Uhren je Zweig belastet. **P3 HOLD**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n179_n188_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n179_n188_v1_0/X6_SCALE_N179_N188.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n179_n188_v1_0/X6_SCALE_N179_N188_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n179_n188_v1_0/)
+
 ## X6-SCALE N169–N178 · Bleibt die Spitze frei?
 
 **28. Dezember 2026** · Die einzelne Kette scheitert bei allen 54 belegten Spitzen am nächsten Gewicht. Ein gemeinsamer Nachfolger kann ein positives Gewicht haben. Bei festen bisherigen Zeiten belastet er jede beteiligte Spitze erneut. **P3 HOLD**
