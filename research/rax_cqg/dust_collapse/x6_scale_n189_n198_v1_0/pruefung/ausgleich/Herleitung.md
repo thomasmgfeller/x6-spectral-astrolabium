@@ -75,7 +75,7 @@ Für das Ziel i = 0,1,2 mit Zeit τᵢ = 0,x,y sei k der letzte alte Index unter
 
     nᵢ = k−i + 1{der erste neue Ort liegt strikt zwischen i und dem zweiten}.
 
-Setze c = (1,−9,16,−8,0). Pro positivem Gewicht ändert sich die Reaktion um c[nᵢ](s−τᵢ) bei neuer Zeit s. Für jedes Muster findet der Test ein lineares Funktional mit positivem Anfangswert und nichtnegativen Änderungen bei beiden Geburten. Die Nummern der Zeilen »cut« im Protokoll beziehen sich auf diese Liste in Reihenfolge
+Setze c = (1,−9,16,−8,0). Pro positivem Gewicht ändert sich die Reaktion um c[nᵢ] · (s−τᵢ) bei neuer Zeit s. Für jedes Muster findet der Test ein lineares Funktional mit positivem Anfangswert und nichtnegativen Änderungen bei beiden Geburten. Die Nummern der Zeilen »cut« im Protokoll beziehen sich auf diese Liste in Reihenfolge
 
     E, −F, −G, −3E−2F−G, −E−9F, E−10G, −E−G.
 

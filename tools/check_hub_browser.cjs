@@ -449,9 +449,9 @@ async function main() {
                    'https://thomasmgfeller.github.io/x6-spectral-astrolabium/' + qgcBase.slice(base.length) + atlasZip);
       await update.locator('a').click();
       await checkStudy(scaleN198, [
-        ['SHA256SUMS', '75bed8206450c6ed2649940df4d84ccf1521d49fc3c307ec725f293eed12f834'],
+        ['SHA256SUMS', 'a8f6447a604d14d2639a27f7de3c1a4a3023b49814d6c96d0194e1b882e95ee8'],
         ['X6_SCALE_N189_N198.pdf', '4bb8e42db4e938b908007b400eb3c7cdbbfe9fbe6b88337df099ac91f3c7ad60'],
-        ['X6_SCALE_N189_N198_Pruefpaket.zip', '2be48cb4162982d3302d6abca627b7bb0bd4196e7d16154a170f8dcc720f3053']
+        ['X6_SCALE_N189_N198_Pruefpaket.zip', 'e3e07ccc44a80aad44e36c15a932ee15cfc20d94bc5a5ae87a39fed481329706']
       ], dec28);
       assert.match(await page.locator('#state').innerText(), /Sechs Uhren frei/);
       await page.locator('#shift').press('ArrowRight');
