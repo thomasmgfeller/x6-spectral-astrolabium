@@ -18,6 +18,12 @@
 
 [Open lab (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/index.html) · [Tests and assumptions](app/causal-lab/README.md) · [Signal benchmark](app/causal-lab/BENCHMARK.md) · [Language comparison](app/causal-lab/LANGUAGE.md)
 
+## X6-SCALE N459–N498 · Why does the reader need an external force?
+
+The reader responds to a change in input for all 48 contacts. Its clock requires an external force. Across 360 layouts with X and up to four extra connections, no free reader solution survives. **P3 HOLD**
+
+[Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n459_n498_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n459_n498_v1_0/X6_SCALE_N459_N498.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n459_n498_v1_0/X6_SCALE_N459_N498_Pruefpaket.zip) · [GitHub](research/rax_cqg/dust_collapse/x6_scale_n459_n498_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N419–N458 · When can two stems meet?
 
 Of 255 parent sets, 62 allow a stationary clock later than its parents. Of these, 48 connect both stems. None qualify if the clock must be later than all existing events. **P3 HOLD**

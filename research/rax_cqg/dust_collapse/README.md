@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N459–N498 · Warum braucht der Leser eine Gegenkraft?
+
+Bei allen 48 Kontakten reagiert der Leser auf eine geänderte Eingabe. Seine Uhr braucht eine äussere Gegenkraft. Auch 360 Varianten mit X und bis zu vier weiteren Anschlüssen ergeben keine freie Lösung. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n459_n498_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n459_n498_v1_0/X6_SCALE_N459_N498.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n459_n498_v1_0/X6_SCALE_N459_N498_Pruefpaket.zip) · [GitHub](x6_scale_n459_n498_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N419–N458 · Wann entsteht der erste Kontakt?
 
 Von 255 Elternmengen lassen 62 eine stationäre Uhr nach den eigenen Eltern zu. 48 davon verbinden beide Stämme. Muss die Uhr später als alle bisherigen liegen, bleibt kein Fall übrig. **P3 HOLD**
