@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de-CH">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wer entscheidet am dritten Kontakt? · X6-SCALE N339–N378</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#132e37;background:#f8f7f1;font:17px/1.56 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:2rem clamp(16px,4vw,46px)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{border-top:2px solid;padding:16px 0}header,.k,footer,th{font-size:.8rem;font-weight:700;letter-spacing:.045em}.k{color:#05665c;text-transform:uppercase;margin:1.5em 0 .5em}h1,h2{font:normal clamp(36px,6vw,67px)/1.06 Georgia,serif;letter-spacing:-.03em;margin:.22em 0 .4em}h2{font-size:clamp(31px,5vw,49px)}h3{margin:1.35em 0 .3em;font-size:1.15em}p{margin:.55em 0 1em}.lead{font-size:1.16em;max-width:65ch}a{color:#065e60;text-underline-offset:3px}.panel{background:#123640;color:#fff;padding:clamp(15px,3vw,28px);margin:1.5em 0;border-radius:8px}button{cursor:pointer;padding:.8em 1.2em;border:1px solid #ace9cd;border-radius:6px;color:#e3fff2;background:none;font:inherit}button[aria-pressed=true]{background:#acf0cf;color:#123640}button:focus-visible{outline:3px solid #ffc677;outline-offset:3px}.panel .row{justify-content:flex-start}.diagram{display:flex;align-items:center;gap:5%;margin-top:1em}.diagram svg{width:55%;min-width:0}output{flex:1;font-size:1.1em}small{display:block;font-size:.84rem;margin-top:8px}.note{border-left:4px solid #b64625;padding:.5em 1em;background:#f4e9da}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:1em 0;font-size:.95em}td,th{text-align:left;vertical-align:top;padding:.65em .4em;border-bottom:1px solid #bcc9c6}th{color:#05665c;border-bottom:2px solid}section{margin-bottom:3rem}footer{margin-top:2.2em}.print{display:none}nav{display:flex;gap:1rem;flex-wrap:wrap}svg text{font-family:system-ui,sans-serif;font-weight:650}strong{font-weight:700}#werte{color:#acf0cf;font-size:1.5em;font-variant-numeric:tabular-nums}input{width:100%;accent-color:#acf0cf;height:30px}label{display:block}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stats b{display:block;font-size:1.5em;color:#05665c}.stats div{border-top:1px solid #96ada8;padding-top:8px}
+@media(max-width:650px){body{font-size:16px}.diagram{display:block}.diagram svg{width:100%}output{display:block}.stats{grid-template-columns:1fr}.stats b{display:inline;margin-right:.6em}td,th{font-size:.82rem;overflow-wrap:anywhere;padding:.55em .2em}button{font-size:.9rem;padding:.65em}main{padding-top:16px}}
+@page{size:A4;margin:16mm 17mm}
+@media print{body{background:white;font-size:10.5pt;line-height:1.45;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:0}section{break-after:page;margin:0}section:last-of-type{break-after:auto}header,footer,.k,th,small{font-size:9pt}h1{font-size:37pt}h2{font-size:29pt}.panel{padding:14px 22px}.diagram{margin:0}.diagram svg{width:46%}.screen,nav{display:none}.print{display:block}footer{margin-top:1em}.stats b{font-size:15pt}a{color:inherit}}
+</style>
+<main>
+<section>
+<header><span>X6-SCALE &nbsp; / &nbsp; N339–N378</span><time datetime="2026-12-28">28. Dezember 2026</time><a class="screen" href="../../../../de/index.html">Forschungshub ↗</a></header>
+<div class="k">01 &nbsp; / &nbsp; Speicher und Reihenfolge &nbsp; · &nbsp; N339–358</div>
+<h1>Wer entscheidet am dritten Kontakt?</h1>
+<p class="lead" id="ergebnis">Fünf Stämme wollen sich verbinden. Jeder darf höchstens zwei Nachbarn haben. Bei D kommen drei Angebote an. Schon ein Tausch der letzten beiden kann einen Stamm vom Netz trennen.</p>
+<div class="panel" id="rechner">
+<div class="row screen"><button id="first" aria-pressed="true">CD vor DE</button><button id="second" aria-pressed="false">DE vor CD</button></div>
+<div class="diagram">
+<svg viewBox="0 0 410 205" role="img" aria-label="A ist mit B und C verbunden. D nimmt BD und je nach Reihenfolge CD oder DE an.">
+<g stroke="#acf0cf" stroke-width="5" fill="none"><path d="M42 103L145 38L250 103M42 103L145 168"/><path id="cd" d="M145 168L250 103"/><path id="de" d="M250 103H370" stroke="#ffa987" stroke-dasharray="7 7"/></g>
+<g fill="#f8f7f1"><circle cx="42" cy="103" r="26"/><circle cx="145" cy="38" r="26"/><circle cx="145" cy="168" r="26"/><circle cx="250" cy="103" r="26"/><circle cx="370" cy="103" r="26"/></g>
+<g fill="#123640" font-size="17" text-anchor="middle"><text x="42" y="109">A·0</text><text x="145" y="44">B·1</text><text x="145" y="174">C·1</text><text x="250" y="109">D·2</text><text x="370" y="109">E·3</text></g></svg>
+<output id="fall" aria-live="polite">E bleibt allein.<small>Nach AB, AC und BD belegt CD den zweiten Platz bei D. Die gestrichelte Verbindung DE entfällt.</small></output></div></div>
+<p>Beide Reihenfolgen sind in derselben Kausalordnung zulässig. Kommt DE vor CD, entsteht der Pfad C–A–B–D–E. Eine Umbenennung kann einen isolierten Stamm nicht verschwinden lassen.</p>
+<table><thead><tr><th>Welche Folgen zählen?</th><th>Verbunden</th><th>Anteil</th></tr></thead><tbody>
+<tr><td>Ankunft der fünf Stämme nach N316</td><td>80 von 120</td><td>2/3</td></tr>
+<tr><td>Fünf Eingänge und fünf Angebote, alle vollständigen Folgen gleich gewichtet</td><td>26 880 von 42 560</td><td>12/19</td></tr>
+<tr><td>Gleiche zehn Ereignisse, Gleichwahl unter den jeweils verfügbaren</td><td>gewichtete Summe</td><td>2/3</td></tr></tbody></table>
+<p>Bei 7 936 von 170 240 zulässigen benachbarten Tauschen wechselt der Zusammenhang. Die beiden Gewichtungen der zehn Ereignisse behandeln Umbenennungen gleich. Welche davon physikalisch gelten soll, bleibt offen.</p>
+</section>
+<section>
+<header><span>X6-SCALE &nbsp; / &nbsp; N339–N378</span><span>Variante II &nbsp; · &nbsp; Λ = 0 gesetzt</span></header>
+<div class="k">02 &nbsp; / &nbsp; Fehlersuche und Korrelation &nbsp; · &nbsp; N347 und N359–368</div>
+<h2>Was die Summe übersieht</h2>
+<p class="lead">Ein gepufferter Speicher gibt AB, AC und DE aus. Wir ersetzen AC durch ein zweites AB. Das verändert die Zuordnung, während die Gesamtwirkung, alle Gewichte und die grösste Last exakt gleich bleiben.</p>
+<table><thead><tr><th>Ausgabe bei 528 Orten</th><th>Wirkung</th><th>Lastspitze</th><th>Differenz der Sammler B und C im Betrag</th></tr></thead>
+<tbody><tr><td>AB, AC, DE</td><td>−3 333,589</td><td>24 073,923</td><td>0</td></tr>
+<tr><td>AB, AB, DE</td><td>−3 333,589</td><td>24 073,923</td><td>0,545660</td></tr></tbody></table>
+<p>B und C sind vor der Ausgabe vertauschbar. Daher sind die Beiträge von AB und AC gleich. Die Sammler reagieren jedoch auf die tatsächlich angeschlossenen Ausgänge. Ihre Differenz zeigt den Fehler nachträglich an. Sie verhindert ihn nicht.</p>
+<h3>Gleiche Paarstatistik, anderes Netz</h3>
+<p>Sechs Stämme erhalten je eine Marke von 0 bis 5. Benachbarte Zahlen verbinden sich. Bei jeder der folgenden Quellen hat jedes bestimmte Paar dieselbe Verteilung über alle 36 Wertepaare. Ein Pfad entsteht genau dann, wenn jede Marke einmal vorkommt.</p>
+<table><thead><tr><th>Wie werden Marken vergeben?</th><th>Chance auf einen Pfad</th></tr></thead><tbody>
+<tr><td>Mindestens ein gleich markiertes Paar, Gruppen wie in N364</td><td>0</td></tr>
+<tr><td>Sechs unabhängige Ziehungen</td><td>5/324 ≈ 1,54 %</td></tr>
+<tr><td>Koordinierte Mischung aus Einzelnen, Zweier- und Dreiergruppen</td><td>4/9 ≈ 44,44 %</td></tr>
+<tr><td>Mit Chance 1/6 alle gleich, sonst zufällige Permutation</td><td>5/6 ≈ 83,33 %</td></tr></tbody></table>
+<p class="note">Selbst alle Dreierverteilungen stimmen in den beiden mittleren Fällen überein. Die koordinierte Zuteilung braucht eigene Adressen. Ein gemeinsamer Rundruf ohne unterscheidbare Empfänger erklärt sie nicht.</p>
+</section>
+<section>
+<header><span>X6-SCALE &nbsp; / &nbsp; N339–N378</span><span>Interne Prüfung &nbsp; · &nbsp; P3 HOLD</span></header>
+<div class="k">03 &nbsp; / &nbsp; Kosten und Grenzen &nbsp; · &nbsp; N369–378</div>
+<h2>Vor dem Pfad steht ein dichtes Netz</h2>
+<p>Jeder Stamm merkt sich die nächstkleinere und nächstgrössere Marke. Bei einem Gleichstand bricht der Versuch ab. Bei vollständiger Sicht und verschiedenen Marken entsteht derselbe Pfad in jeder Reihenfolge.</p>
+<div class="panel screen"><label for="zahl">Stämme mit je 16 unabhängigen Zufallsbits &nbsp; <b id="k">128</b></label><input type="range" id="zahl" min="2" max="512" value="128"><output id="werte">88,33 %</output> kollisionsfrei<small id="kosten">8 128 Paarangebote · 46 335 Orte bei Erfolg</small></div>
+<p>Bei K Stämmen beträgt die Chance auf verschiedene Marken das Produkt der Faktoren 1−i/65 536 für i von 0 bis K−1. Bei K = 128 sind das 88,33 %, bei 512 nur noch 13,52 %. Diese Rechnung setzt die Zufallsquelle und alle Vergleiche voraus.</p>
+<div class="stats"><div><b>8 128</b>Paarangebote</div><div><b>46 335</b>Orte bei Erfolg</div><div><b>523 256</b>zusätzliche Links</div></div>
+<h3>Die Rechnung für 128 Stämme</h3>
+<p>Die 127 gewählten Kanten benötigen in diesem Aufbau 260 096 zusätzliche Flusseinheiten. Die vorbereitete Staffel N337 erreichte einen gemeinsamen Schluss mit 13 689 Orten und 2 048 Einheiten. Dort wurden die 10 795 Vergleiche ausserhalb der Ordnung gezählt. Hier sind ihre Träger enthalten. Die Regel für ihre Entstehung bleibt vorgegeben.</p>
+<table><thead><tr><th>Stämme mit verschiedenen Marken</th><th>Gesetzte Lastgrenze 25 000</th></tr></thead><tbody>
+<tr><td>2 bis 7 310</td><td>Alle zulässigen Belegungen bestehen.</td></tr><tr><td>7 311</td><td>Die Wahl einer einzigen Marke kann den Test kippen.</td></tr><tr><td>7 312 bis 65 536</td><td>Der erste Puffer ist in jedem Fall überlastet.</td></tr></tbody></table>
+<p>Bis 16 Stämme wurden ausgewählte Ordnungen vollständig gerechnet. Die grösseren Fälle folgen aus den Spaltenformeln mit rationalen Schranken. Der Detektor des Causal Lab meldete in synthetischen Angebotszahlen einen gesetzten Impuls und einen kleinen dauerhaften Anstieg. Ein Austausch bei gleicher Anzahl bleibt unsichtbar.</p>
+<p class="note"><strong>Entscheidung N378.</strong> Die Vergleiche verbinden bereits alle Paare. Die autonome Entstehung der Kontakte, die Energie der Steuerung und die Erzeugung des Endsignals bleiben offen. Keine Messung oder externe Replikation. Alle acht Vertragsentscheidungen bleiben HOLD. P3 mit 0/8 Pilotradien und 0/60 Kontrollpunkten steht auf NOT_RUN.</p>
+<footer><nav><a href="X6_SCALE_N339_N378.pdf">Bericht als PDF</a><a href="X6_SCALE_N339_N378_Pruefpaket.zip">Prüfpaket</a><a href="SHA256SUMS">SHA-256</a></nav><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n339_n378_v1_0/pruefung">Herleitungen auf GitHub ↗</a></footer>
+</section></main>
+<script>
+const el=id=>document.getElementById(id)
+function show(second){
+ for(const [id,on] of [['cd',!second],['de',second]]){
+  el(id).setAttribute('stroke',on?'#acf0cf':'#ffa987')
+  el(id).setAttribute('stroke-dasharray',on?'none':'7 7')
+ }
+ el('first').setAttribute('aria-pressed',!second)
+ el('second').setAttribute('aria-pressed',second)
+ el('fall').innerHTML=second?'Alle fünf sind verbunden.<small>DE belegt den zweiten Platz bei D. CD entfällt. Der Pfad führt von C über A, B und D nach E.</small>':'E bleibt allein.<small>Nach AB, AC und BD belegt CD den zweiten Platz bei D. Die gestrichelte Verbindung DE entfällt.</small>'
+}
+el('first').onclick=()=>show(false)
+el('second').onclick=()=>show(true)
+function update(){
+ const n=Number(el('zahl').value),pairs=n*(n-1)/2
+ let q=1
+ for(let i=1;i<n;i++)q*=1-i/65536
+ const fmt=x=>x.toLocaleString('de-DE')
+ el('k').textContent=n
+ el('werte').textContent=(100*q).toFixed(2).replace('.',',')+' %'
+ el('kosten').textContent=fmt(pairs)+' Paarangebote · '+fmt(108*n+4*pairs-1)+' Orte bei Erfolg'
+}
+el('zahl').oninput=update
+update()
+</script>
+</html>
