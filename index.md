@@ -11,6 +11,12 @@ X6 Spectral Astrolabium is an open research hub for signals, graphs and causal o
 
 [Wiki: X6 explained simply](https://thomasmgfeller.github.io/x6-spectral-astrolabium/wiki/en/)
 
+## X6 Causal Lab · NS1–NS10
+
+Screen local series for impulses and subtle shifts. Explore questions and interventions on a four-stem network. Exploratory use only.
+
+[Open lab (German)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/)
+
 ## Causal Stability Lab
 
 What amplifies a perturbation? Compare four control models, follow causal paths and inspect cancellation alongside internal error amplification. Includes the CSPP v0.25 reference, adjustable parameters and JSON/CSV export. The lab interface is in German.

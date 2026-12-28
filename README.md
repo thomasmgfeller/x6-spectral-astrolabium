@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6 Causal Lab · NS1–NS10
+
+**28 December 2026** · Inspect strong impulses, gradual shifts and changes in signal spread on a tablet. Explore a four-stem X6 network, ask a targeted question or compare a bridge exchange across every compatible tree. Input remains local. The detector is exploratory. Time correlation can produce frequent false alarms. No real-world causal attribution or P3 release.
+
+[Open lab (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/index.html) · [Tests and assumptions](app/causal-lab/README.md) · [Signal benchmark](app/causal-lab/BENCHMARK.md) · [Language comparison](app/causal-lab/LANGUAGE.md)
+
 ## X6-SCALE N299–N338 · How do stems find their neighbours?
 
 **28 December 2026** · At four stems, 66 of 256 assignments pass. From five onwards, a single freely swappable pair prevents a deterministic, relabelling-equivariant choice of a path or cycle. A separate relay uses coordinated clock readings. **P3 HOLD**
