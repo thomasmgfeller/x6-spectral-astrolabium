@@ -610,6 +610,9 @@ def home(path, data, content, lang):
              + link(BASE + atlas_links[2][0], atlas['zip'], download='') + ' · 22 MB</p></div></section>')
     body += '<div class="actions hub-shortcuts">' + link(rel(path, PHOTONICS_NOTEBOOK), visual['launch'], **{'class': 'button photonics-launch'})
     body += link('#cst-dust-collapse', dust['jump'], **{'class': 'button secondary'})
+    body += link(rel(path, 'app/causal-lab/index.html'),
+                 'X6 Causal Lab · Signale & Brücken' if lang == 'de' else 'X6 Causal Lab · Signals & bridges (DE)',
+                 **{'class': 'button ns-lab-launch'})
     body += link(rel(path, 'app/causal-stability/index.html'), stability['launch'], **{'class': 'button stability-launch'}) + link(rel(path, dust_app), dust['launch'], **{'class': 'button dust-launch'}) + link(rel(path, gauge_app), gauge['launch'], **{'class': 'button gauge-launch'}) + link(rel(path, 'app/index.html'), t['launch_astrolabium'], **{'class': 'button'}) + link(rel(path, 'app/signal-lab.html'), t['launch'], **{'class': 'button secondary'}) + link(rel(path, 'app/proper-time.html'), t['launch_proper_time'], **{'class': 'button'}) + link(rel(path, 'modules/index.html'), t['browse'], **{'class': 'button secondary'}) + link(rel(path, 'wiki/' + lang + '/index.html'), 'X6 verständlich erklärt →' if lang == 'de' else 'X6 explained simply →', **{'class': 'button secondary'}) + link('#eigenzeit-results', eigenzeit['jump'], **{'class': 'button secondary'}) + '</div>'
     eigenzeit_links = [(rel(path, item['path']) if 'path' in item else item['url'], item['label'])
                        for item in eigenzeit['links']]
@@ -930,6 +933,10 @@ def home(path, data, content, lang):
            + ' · '.join('[' + label + '](' + BASE + target + ')' for target, label in atlas_links) + '\n\n')
     md += '[' + visual['launch'] + '](' + canonical(PHOTONICS_NOTEBOOK) + ')\n\n'
     md += '[' + ('Wiki: X6 verständlich erklärt' if lang == 'de' else 'Wiki: X6 explained simply') + '](' + canonical('wiki/' + lang + '/index.html') + ')\n\n'
+    md += '## X6 Causal Lab · NS1–NS10\n\n'
+    md += ('Starke Impulse und schwache Signaländerungen in lokalen Messreihen suchen. Im Brückenmodell lassen sich Rückfragen und Eingriffe prüfen. Nur zur explorativen Sichtung.'
+           if lang == 'de' else 'Screen local series for impulses and subtle shifts. Explore questions and interventions on a four-stem network. Exploratory use only.')
+    md += '\n\n[' + ('Labor öffnen' if lang == 'de' else 'Open lab (German)') + '](' + canonical('app/causal-lab/index.html') + ')\n\n'
     md += '## Causal Stability Lab\n\n' + stability['text'] + '\n\n' + stability['scope'] + '\n\n[' + stability['launch'] + '](' + canonical('app/causal-stability/index.html') + ') · [' + stability['docs'] + '](' + REPO + '/blob/main/docs/research/cspp/causal-stability-lab/README.md)\n\n'
     for target, label in [('app/index.html', t['launch_astrolabium']), ('app/signal-lab.html', t['launch']), ('app/proper-time.html', t['launch_proper_time']), ('modules/index.html', t['browse'])]:
         md += '- [' + label + '](' + canonical(target) + ')\n'

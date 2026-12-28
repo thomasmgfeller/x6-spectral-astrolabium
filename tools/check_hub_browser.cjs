@@ -2507,6 +2507,19 @@ async function main() {
     checks.push('Autonomy 6 links both homepages to the verified ZIP, thresholds and four examples');
     checks.push('Both homepages date the N25/N26 result and open the checked archive and interactive bounds');
     checks.push('Both homepages open the clock report, all six downloads and the archived 32-case C-rank report');
+    for (const lang of ['', 'de/']) {
+      await page.goto(base + lang);
+      await page.locator('.ns-lab-launch').click();
+      assert.equal(page.url(), base + 'app/causal-lab/index.html');
+      assert.equal(await page.locator('#events button').count(), 3);
+      await page.locator('#source').selectOption('noise');
+      assert.match(await page.locator('#message').innerText(), /Enthaltung/);
+      await page.locator('nav a[href="#modell"]').click();
+      await page.locator('#question button').first().click();
+      assert.equal(await page.locator('#verdict').innerText(), 'Grenze verletzt');
+      assert.match(await page.locator('#effect').innerText(), /Grenze eingehalten/);
+    }
+    checks.push('Both portals open Causal Lab, including the signal guard and bridge exchange');
     await page.goto(base + 'app/signal-lab.html');
     await page.locator('#sl-run').click();
     await page.waitForFunction(() => !document.getElementById('sl-export-json').disabled);
@@ -2700,10 +2713,16 @@ async function main() {
       if (overflow.scroll>overflow.width) await page.screenshot({path:path.join(output,'mobile-overflow.png'),fullPage:true});
       assert.equal(overflow.scroll<=overflow.width,true, 'mobile overflow: '+url+' '+JSON.stringify(overflow));
     }
-    await page.goto(base+'de/');
-    await page.screenshot({path:path.join(output,'overview-mobile-de.png'),fullPage:true});
-    await page.goto(base+'wiki/de/quick-start.html');
-    await page.screenshot({path:path.join(output,'wiki-mobile-de.png'),fullPage:true});
+    // A fresh renderer avoids retaining the long navigation history when capturing the entire hub.
+    await page.close();
+    const captures = await browser.newPage({viewport:{width:360,height:800}});
+    captures.on('pageerror', e=>errors.push(e.message));
+    captures.on('response', r=>{if(r.status()>=400)badResponses.push({url:r.url(),status:r.status()});});
+    await captures.goto(base+'de/');
+    await captures.screenshot({path:path.join(output,'overview-mobile-de.png'),fullPage:true});
+    await captures.goto(base+'wiki/de/quick-start.html');
+    await captures.screenshot({path:path.join(output,'wiki-mobile-de.png'),fullPage:true});
+    await captures.close();
     checks.push('All wiki articles and representative hub pages fit a 360px mobile viewport');
     const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:1280,height:900}});
     const crawler=await nojs.newPage();
