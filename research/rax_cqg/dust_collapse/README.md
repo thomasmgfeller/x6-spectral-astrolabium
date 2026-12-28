@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N199–N208 · Ein Seitenort für sechs Zweige
+
+**28. Dezember 2026** · Bei 87 Orten sind 18 Zieluhren im Gleichgewicht. Die übrigen 59 ursprünglichen Reaktionen bleiben unverändert. Alle zehn neuen Orte tragen Last. Der Seitenort erkennt aus seiner Vergangenheit nicht, ob alle drei Paare vollständig sind. **P3 HOLD**
+
+[Studie (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n199_n208_v1_0/) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n199_n208_v1_0/X6_SCALE_N199_N208.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n199_n208_v1_0/X6_SCALE_N199_N208_Pruefpaket.zip) · [GitHub](https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n199_n208_v1_0/)
+
 ## X6-SCALE N189–N198 · Sechs Uhren im Gleichgewicht
 
 **28. Dezember 2026** · Drei neue Ereignisse sind nötig und ausreichend, um sechs ausgewählte Uhren in Variante II zu entlasten. Zwei verlängern die Kette, eines verbindet die Zweige direkt. Die Lösung ist ein Sattelpunkt. An vier älteren Uhren ändern sich die Reaktionen stark. **P3 HOLD**
