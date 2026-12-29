@@ -208,8 +208,13 @@ def home(path, data, content, lang):
                  (qgc_base + 'X6_QGC_01_MTP_P0.zip', qgc['zip'])]
     inventory = dust.get('inventory')
     relay_cards, relay_notes = [], []
-    for step in ('N618', 'N578', 'N538', 'N498', 'N458', 'N418', 'N378', 'N338', 'N298', 'N258', 'N238', 'N228', 'N218', 'N208', 'N198', 'N188', 'N178', 'N168', 'N158', 'N148', 'N138', 'N128', 'N118', 'N108', 'N98', 'N88', 'N79', 'N72', 'N65', 'N60', 'N55', 'N50', 'N45', 'N40', 'N35', 'N30', 'N24', 'N18', 'N12', None, *range(40, 23, -1)):
-        if step == 'N618':
+    for step in ('N658', 'N618', 'N578', 'N538', 'N498', 'N458', 'N418', 'N378', 'N338', 'N298', 'N258', 'N238', 'N228', 'N218', 'N208', 'N198', 'N188', 'N178', 'N168', 'N158', 'N148', 'N138', 'N128', 'N118', 'N108', 'N98', 'N88', 'N79', 'N72', 'N65', 'N60', 'N55', 'N50', 'N45', 'N40', 'N35', 'N30', 'N24', 'N18', 'N12', None, *range(40, 23, -1)):
+        if step == 'N658':
+            item = dust['scaleN658']
+            folder = dust_path + 'x6_scale_n619_n658_v1_0/'
+            heading = 'dust-scale-n658-title'
+            report = 'index.html#rechner'
+        elif step == 'N618':
             item = dust['scaleN618']
             folder = dust_path + 'x6_scale_n579_n618_v1_0/'
             heading = 'dust-scale-n618-title'
@@ -414,7 +419,7 @@ def home(path, data, content, lang):
             folder = dust_path + f'x6_scale_i1_{step}_v1_0/'
             heading = f'dust-i1-{step}-title'
             report = f'X6_SCALE_I1_{step}.html#rechner'
-        stamp = '<time datetime="' + (DEC29_DATE if step in ('N618', 'N578', 'N538', 'N498') else DEC28_DATE if step in ('N458', 'N418', 'N378', 'N338', 'N298', 'N258', 'N238', 'N228', 'N218', 'N208', 'N198', 'N188', 'N178', 'N168') else DEC27_DATE if step in ("N65", "N72", "N79", "N88", "N98", "N108", "N118", "N128", "N138", "N148", "N158") else DEC26_DATE if step in ("N30", "N35", "N40", "N45", "N50", "N55", "N60") else I1_RELAY_SERIES_DATE) + '">' + E(item['date']) + '</time>'
+        stamp = '<time datetime="' + (DEC29_DATE if step in ('N658', 'N618', 'N578', 'N538', 'N498') else DEC28_DATE if step in ('N458', 'N418', 'N378', 'N338', 'N298', 'N258', 'N238', 'N228', 'N218', 'N208', 'N198', 'N188', 'N178', 'N168') else DEC27_DATE if step in ("N65", "N72", "N79", "N88", "N98", "N108", "N118", "N128", "N138", "N148", "N158") else DEC26_DATE if step in ("N30", "N35", "N40", "N45", "N50", "N55", "N60") else I1_RELAY_SERIES_DATE) + '">' + E(item['date']) + '</time>'
         targets = [(folder + 'index.html', item['study']),
                    (folder + report, item['report'])]
         if step == 'N148':
