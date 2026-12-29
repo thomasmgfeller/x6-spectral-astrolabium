@@ -84,6 +84,9 @@ RUNTIME_FILES = {
     'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/SHA256SUMS',
     'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/Stellungen.csv',
     'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/Messplan.json',
+    # N809–N818. HTML and PDF are included by suffix.
+    *(f'research/rax_cqg/dust_collapse/x6_scale_n809_n818_v1_0/{name}'
+      for name in ('README.md', 'SHA256SUMS', 'X6_SCALE_N809_N818_Pruefpaket.zip')),
     # N799–N808. HTML and PDF are included by suffix.
     *(f'research/rax_cqg/dust_collapse/x6_scale_n799_n808_v1_0/{name}'
       for name in ('README.md', 'SHA256SUMS', 'X6_SCALE_N799_N808_Pruefpaket.zip')),

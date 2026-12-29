@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N809–N818 · Erkennt ein Kontakt die Vernetzung?
+
+Auf die gemeinsame Uhränderung reagieren alle neun Kontakte in den fünf Klassen gleich. Kein Ort kann zwei Antworten vergleichen. N813 STOP. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n809_n818_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n809_n818_v1_0/X6_SCALE_N809_N818.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n809_n818_v1_0/X6_SCALE_N809_N818_Pruefpaket.zip) · [GitHub](x6_scale_n809_n818_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N799–N808 · Erzwingt die Energie die Rundenregel?
 
 Die Energie sinkt auch bei 335 516 Vorschlägen, die die Regel ablehnt. Ein zusätzlicher Gleichheitstest trifft jede Entscheidung. N803 STOP für die physikalische Herleitung. **P3 HOLD**

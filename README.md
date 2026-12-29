@@ -18,6 +18,12 @@
 
 [Open lab (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/index.html) · [Tests and assumptions](app/causal-lab/README.md) · [Signal benchmark](app/causal-lab/BENCHMARK.md) · [Language comparison](app/causal-lab/LANGUAGE.md)
 
+## X6-SCALE N809–N818 · Can one contact reveal the wiring?
+
+All nine contacts respond equally to the common clock shift across five classes. No site can compare two outputs. N813 STOP. **P3 HOLD**
+
+[Study and reproduction kit →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n809_n818_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n809_n818_v1_0/X6_SCALE_N809_N818.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n809_n818_v1_0/X6_SCALE_N809_N818_Pruefpaket.zip) · [GitHub](research/rax_cqg/dust_collapse/x6_scale_n809_n818_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N799–N808 · Does energy enforce the round rule?
 
 Energy falls in 335,516 additional cases rejected by the rule. A separate equality test reproduces every decision. N803 STOP for the physical derivation. **P3 HOLD**
