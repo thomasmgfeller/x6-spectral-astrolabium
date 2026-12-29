@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zwei Wege, dasselbe Vorzeichen? · X6-SCALE N739–N748</title>
+<meta name="description" content="X6-SCALE prüft die Parität der Rundenpaarungen und rekonstruiert die gemeinsame Vergangenheit zweier Kausalgeschichten.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#102f3e;font:17px/1.57 system-ui,sans-serif}
+nav,main,footer{width:min(92%,900px);margin:auto}a{color:#035d56;text-underline-offset:.22em}
+nav,.row,footer,.links,.meta{display:flex;gap:.8rem;justify-content:space-between;align-items:center;flex-wrap:wrap}nav,footer,.links{padding:1.25rem 0}
+header{background:#102f3e;color:white;border-radius:10px;padding:clamp(1.3rem,4.5vw,2.8rem)}
+h1,h2{font:normal clamp(2.1rem,5.9vw,3.9rem)/1.08 Georgia,serif;margin:.52em 0}
+h2{font-size:clamp(1.55rem,3.8vw,2.28rem);line-height:1.18}header p{max-width:63ch;font-size:1.13rem;margin-bottom:0}
+.meta,small{font:bold .82rem/1.5 system-ui;letter-spacing:.055em;color:#04655c}.meta{color:#9ce4d4}
+section{padding:1.65em 0;border-bottom:1px solid #bbcaca}p{max-width:75ch}
+article{background:white;border:1px solid #d6e0dd;border-radius:.55em;padding:clamp(.8em,3vw,1.4em)}
+button{font:inherit;min-height:46px;color:#034c49;border:1px solid #7faaa3;background:#fff;padding:.4em .85em;border-radius:2rem;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#05665a;border-color:#05665a}button:hover{box-shadow:0 0 0 2px #93cfc2}button:focus-visible,a:focus-visible{outline:3px solid #c85523;outline-offset:3px}
+.controls{display:flex;gap:.48rem;flex-wrap:wrap;margin:1.05rem 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #cad7d4;padding:.7em .42em}th:first-child,td:first-child{text-align:left}
+.meter{height:1rem;background:#e8efec;border-radius:3px;margin:.5rem 0 1.2rem;overflow:hidden}.meter div{height:100%;background:#087768}.meter .blue{background:#456086}
+strong.val{font-size:1.37em;line-height:1.2;font-variant-numeric:tabular-nums}.note{border-left:4px solid #cf693e;padding-left:1rem}
+.links{justify-content:start;gap:1.2rem;margin:0}footer{font-size:.92rem}svg{width:100%;height:auto;max-width:580px;display:block;margin:0 auto}
+@media(max-width:560px){body{font-size:16px}th,td{padding:.6em .22em;font-size:.9em}button{padding:.4em .68em}.meta{font-size:.76rem}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}.pair>div{background:#f4f6f5;padding:1rem;border-radius:.6rem}
+.panel{display:flex;gap:.28em;flex-wrap:wrap;align-items:center}.matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:1rem auto;max-width:205px}.matrix b{display:grid;place-items:center;background:#d7e5df;padding:.25em;border-radius:4px;font-size:1.13rem}.matrix b[data-n="3"]{background:#065752;color:white}.matrix b[data-n="0"]{background:#fff;color:#5d747a;border:1px dashed #708a8b}.panel strong{font-size:1.45rem}.sign{color:#943909;font-weight:650}#detail{min-height:3em}#choices button{min-width:3.25rem}
+@media(max-width:520px){.pair>div{padding:.52rem}.pair{gap:.38rem}.panel strong{font-size:1.18rem}.matrix b{font-size:1rem}.pair .sign{font-size:.94rem}}
+</style></head><body>
+<nav><a href="../../../../de/index.html#cst-dust-collapse">← X6 Spectral Astrolabium</a><a href="../x6_scale_n699_n738_v1_0/index.html">Vorstudie N738</a></nav>
+<main><header><div class="meta"><span>X6-SCALE　N739–N748</span><time datetime="2026-12-29">29. Dezember 2026</time><span>P3 HOLD</span></div>
+<h1>Zwei Wege, dasselbe Vorzeichen?</h1>
+<p>Die Paarungen geben allen Wegen zu X ein Minus und allen Wegen zu Y ein Plus, wenn wir beim gemeinsamen Stand W starten. Für die Auslöschung müssten zwei Wege zu Y verschiedene Zeichen haben.</p></header>
+<div class="links"><a href="#rechner">Wege vergleichen</a><a href="X6_SCALE_N739_N748.pdf">Bericht (PDF)</a><a href="X6_SCALE_N739_N748_Pruefpaket.zip">Prüfpaket (ZIP)</a></div>
+<section id="ergebnis"><small>01　/　DIE VIER WEGE AUS N716</small><h2>Wo das Minus fehlt</h2>
+<p>In jeder Runde verbinden wir drei linke Zweige mit drei rechten. Eine Paarung erhält das Zeichen +1, wenn die Zahl der Vertauschungen gerade ist, sonst −1. Nach zwei gemeinsamen Runden I und T ist W erreicht. Für jeden Weg ab W multiplizieren wir die Zeichen der letzten beiden Runden.</p>
+<table><thead><tr><th>Ausgang</th><th>Über A</th><th>Über B</th><th>Relativ</th></tr></thead><tbody>
+<tr><td>X</td><td>IS = −1</td><td>SI = −1</td><td>+1</td></tr>
+<tr><td>Y</td><td>IC = +1</td><td>ST = +1</td><td>+1</td></tr></tbody></table>
+<p>I steht für ABC, T für ACB, S für BAC und C für BCA. Die drei Buchstaben geben die rechten Partner der linken Zweige A, B und C an. Die Klasse A entsteht hier über I, die Klasse B über S oder eine gleichwertige Paarung.</p>
+<p class="note">Für die vier gewählten Übergänge liefert die Signatur das Produkt +1/4. Orthogonale Spalten der untersuchten Abbildung erfordern −1/4. Daraus lässt sich keine 100/0-Verteilung ableiten.</p></section>
+<section id="rechner"><small>02　/　VERGLEICH MIT FESTER VERGANGENHEIT</small><h2>Was ist beim selben Ausgang anders?</h2>
+<p>Die beiden Felder zeigen die Kontaktzahlen nach vier Runden. Jede Zeile gehört zu einem linken, jede Spalte zu einem rechten Zweig. Dunkelgrün markiert eine Drei. Blende W aus, um nur die sechs neuen Kontakte zu vergleichen.</p>
+<article><div class="controls" id="choices">
+<button id="x" aria-pressed="true">X · IS / SI</button><button id="y" aria-pressed="false">Y · IC / ST</button>
+<button id="ci" aria-pressed="false">Y · IC / CI</button><button id="ss" aria-pressed="false">Y · IC / SS</button></div>
+<div class="controls" id="view"><button id="all" aria-pressed="true">Alle Kontakte</button><button id="delta" aria-pressed="false">Nur neue Kontakte</button></div>
+<div aria-live="polite"><div class="pair">
+<div><small>ÜBER A</small><div class="panel"><strong id="a">IS</strong><span class="sign" id="sa">(+1) × (−1)</span></div><div class="matrix" id="ma"><b data-n="3">3</b><b>1</b><b data-n="0">0</b><b>1</b><b>2</b><b>1</b><b data-n="0">0</b><b>1</b><b data-n="3">3</b></div></div>
+<div><small>ÜBER B</small><div class="panel"><strong id="b">SI</strong><span class="sign" id="sb">(−1) × (+1)</span></div><div class="matrix" id="mb"><b data-n="3">3</b><b>1</b><b data-n="0">0</b><b>1</b><b>2</b><b>1</b><b data-n="0">0</b><b>1</b><b data-n="3">3</b></div></div></div>
+<p><strong>Verschiedene Zweigpaare im Bild</strong>　<span id="counts">7 / 7</span></p>
+<p id="detail">Beide Wege erzeugen dieselben Kontakte in vertauschter Reihenfolge. Jeder Ort von W kann fest bleiben.</p></div>
+<noscript>Der interaktive Vergleich benötigt JavaScript. Alle Fälle sind im PDF erklärt.</noscript></article>
+<p>Bei Y führen IC und SS zur selben Endordnung, sobald die Namen und die Grenze von W wegfallen. Mit bekannter Grenze umfasst IC sechs neue Zweigpaare und SS nur drei, jedes davon zweimal. Die Rechnung belegt keine physisch gespeicherte Grenze.</p></section>
+<section><small>03　/　VOLLSTÄNDIGE ZÄHLUNG</small><h2>Kann eine andere Wahl das Vorzeichen retten?</h2>
+<p>Von den 36 Fortsetzungen des festen W führen acht zu X, zwölf zu Y und 16 zu anderen Ausgängen. Alle acht Produkte zu X sind negativ, alle zwölf zu Y positiv. Vom leeren Start kehrt der gemeinsame Faktor −1 beide Zeichen um. Innerhalb jedes Ausgangs bleibt der Vergleich gleich.</p>
+<p>Alle 1 296 Folgen ab leer ergeben 120 Matrizen und neun Endklassen unter unabhängigen Umbenennungen. In X und Y erzwingt schon eine Nullzelle eindeutige Häufigkeiten der sechs Paarungen. Die Reihenfolge bleibt frei.</p>
+<details><summary>Gegenbeispiel ohne Nullzelle</summary><p>ABC, BCA und CAB belegen jede Zelle genau einmal. Dasselbe gilt für ACB, BAC und CBA. Das erste Produkt ist +1, das zweite −1. Eine weitere gemeinsame Runde ABC erhält den Unterschied. Die Häufigkeiten dieser Folgen sind keine physikalischen Wahrscheinlichkeiten.</p></details></section>
+<section><small>04　/　ENTSCHEIDUNG</small><h2>Welche Spur bleibt?</h2>
+<p>Vier Zuordnungen zwischen je 210 Orten erhalten die gesamte Kausalrelation sowie die Modellwerte der Uhren, Gewichte und Reaktionen. Eine beobachtbare Spur der Zwischenrunde wurde nicht nachgewiesen. Bei symmetrischen Daten haben ABC und CBA trotz entgegengesetzter Zeichen dieselbe Wirkung.</p>
+<p><strong>P3 HOLD</strong> · Variante II mit vorgegebenem Λ = 0. Physischer Lauf, Pilotradien (0/8) und Kontrollpunkte (0/60) NOT_RUN.</p>
+<div class="links"><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n739_n748_v1_0/pruefung/Herleitung.md">Herleitung</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n739_n748_v1_0/pruefung/Entscheidung.md">Entscheidung</a><a href="SHA256SUMS">SHA-256</a></div></section>
+</main><footer><span>X6 Spectral Astrolabium · Interne Modellprüfung</span><a href="../../../../index.html">English overview</a></footer>
+<script>
+const by=id=>document.getElementById(id);
+const paths={x:['IS','SI',by('detail').textContent],y:['IC','ST','Vertauscht man links B und C, entsprechen sich die beiden Endmatrizen. W bleibt als Menge erhalten. Einzelne alte Orte wechseln ihre Rolle.'],ci:['IC','CI','Selbst wenn jeder Ort von W fest bleibt, gibt es dieselbe Endmatrix. Die dritte Runde war verschieden.'],ss:['IC','SS','Nur wenn die Grenze von W vergessen wird, sind die Enden gleichwertig. Bei IC entstehen sechs verschiedene Paare, bei SS drei doppelte.']};
+const perm={I:[0,1,2],T:[0,2,1],S:[1,0,2],C:[1,2,0]};
+let current='x', view='all';
+function show(){
+ const [left,right,note]=paths[current];
+ const sizes=[left,right].map((word,i)=>{
+   const id=i?'b':'a', m=Array(9).fill(0);
+   for (const p of (view==='all'?'IT':'')+word) perm[p].forEach((v,k)=>m[3*k+v]++);
+   by(id).textContent=word;
+   by('s'+id).textContent=Array.from(word,p=>'IC'.includes(p)?'(+1)':'(−1)').join(' × ');
+   Array.from(by('m'+id).children).forEach((cell,j)=>{cell.textContent=m[j];cell.dataset.n=m[j]});
+   return m.filter(Boolean).length;
+ });
+ by('counts').textContent=sizes.join(' / ');
+ by('detail').textContent=note;
+}
+for(const group of ['choices','view']){
+ const buttons=by(group).querySelectorAll('button');
+ for(const b of buttons)b.onclick=()=>{
+  for(const t of buttons)t.setAttribute('aria-pressed',String(b===t));
+  if(group==='choices')current=b.id;else view=b.id;
+  show();
+ };
+}
+show();
+</script></body></html>
