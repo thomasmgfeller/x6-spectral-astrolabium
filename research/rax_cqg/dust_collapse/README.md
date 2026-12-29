@@ -1,8 +1,14 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N499–N538 · Wer trägt die Last der früheren Uhren?
+
+Mit sechs anders eingestellten Uhren und zusätzlichen Anschlüssen finden Kontakt und Leser in 45 von 360 Anordnungen ein gemeinsames Gleichgewicht. Dabei ändern sich 30 oder 36 frühere Reaktionen. Ein freier Endort p verhindert das Gleichgewicht aller Uhren. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n499_n538_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n499_n538_v1_0/X6_SCALE_N499_N538.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n499_n538_v1_0/X6_SCALE_N499_N538_Pruefpaket.zip) · [GitHub](x6_scale_n499_n538_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N459–N498 · Warum braucht der Leser eine Gegenkraft?
 
-Bei allen 48 Kontakten reagiert der Leser auf eine geänderte Eingabe. Seine Uhr braucht eine äussere Gegenkraft. Auch 360 Varianten mit X und bis zu vier weiteren Anschlüssen ergeben keine freie Lösung. **P3 HOLD**
+Bei allen 48 Kontakten reagiert der Leser auf eine geänderte Eingabe. Seine Uhr braucht eine äussere Gegenkraft. Auch 360 Varianten bei festen Referenzzeiten mit X und bis zu vier weiteren Anschlüssen ergeben keine freie Lösung. **P3 HOLD**
 
 [Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n459_n498_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n459_n498_v1_0/X6_SCALE_N459_N498.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n459_n498_v1_0/X6_SCALE_N459_N498_Pruefpaket.zip) · [GitHub](x6_scale_n459_n498_v1_0/pruefung/Herleitung.md)
 

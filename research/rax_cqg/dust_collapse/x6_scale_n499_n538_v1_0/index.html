@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de-CH">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wer trägt die Last der früheren Uhren? · X6-SCALE N499–N538</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:960px;background:#f7f5ee;color:#152f39;font:17px/1.55 system-ui;padding:clamp(14px,4vw,40px)}
+header,nav,.controls,.data{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}header,footer{border-top:2px solid #183746;padding:16px 0;font-size:.9rem}
+a{color:#026961;text-underline-offset:4px}h1,h2{font-family:Georgia,serif;line-height:1.08;font-weight:500;margin-bottom:16px}h1{font-size:clamp(2.25rem,6vw,4.4rem);max-width:19ch}h2{font-size:clamp(1.65rem,4vw,2.45rem)}.lead{font-size:1.18em;max-width:66ch}
+section{margin:34px 0}#rechner{background:#103645;color:#f4f6ee;padding:clamp(14px,3vw,32px);border-radius:14px}#rechner h2{margin:0 0 22px}.controls label,.data div{flex:1 1 175px}select{display:block;margin-top:5px;font:inherit;font-size:1rem;color:#103645;width:100%;padding:10px;background:white;border-radius:5px}output{display:block;color:#9ee4d2;font-size:1.32rem;font-variant-numeric:tabular-nums}.data{margin:25px 0 12px;border-top:1px solid #567785;padding-top:16px}
+#verdict{color:#ffdb98}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:left;border-bottom:1px solid #acbbb8;padding:9px 4px}td:last-child,th:last-child{text-align:right;white-space:nowrap}nav{justify-content:flex-start}nav a{border:1px solid #12675e;border-radius:25px;padding:8px 14px;text-decoration:none}nav a:first-child{background:#04675d;color:white}small{display:block;line-height:1.5}footer{margin-top:30px}@media(max-width:480px){table{font-size:.89rem}header{font-size:.82rem}}
+
+.metrics{display:flex;gap:1em;flex-wrap:wrap;margin-top:2em}.metrics div{flex:1 1 150px;border-top:3px solid #16746b;padding:8px 0}.metrics b{font:2.35rem Georgia,serif;display:block;color:#04675d}
+#rechner output{font-size:clamp(1rem,4vw,1.24rem)}.note{border-left:4px solid #a9642c;padding-left:1em}
+.print{display:none}body{overflow-wrap:anywhere}h2{max-width:32ch}#rechner small{color:#cee1e3}
+@page{size:A4;margin:17mm 18mm}
+@media print{
+body{background:white;max-width:none;padding:0;font-size:10.6pt;line-height:1.38}
+.print{display:block}nav,#rechner,footer{display:none}
+h1{font-size:29pt;margin:10pt 0 7pt;max-width:38ch}h2{font-size:19pt;margin:14pt 0 6pt}
+p{margin:6pt 0}.lead{font-size:12pt}section{margin:14pt 0}th,td{padding:4pt}
+.metrics{margin:10pt 0}.metrics b{font-size:24pt}article{break-before:page}
+header,.end{font-size:10pt}header{padding:8pt 0}.end{border-top:1pt solid #49827d;padding-top:8pt;margin-top:16pt}
+a{text-decoration:none}}
+</style>
+<body>
+<header><a href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/de/index.html">X6 · Forschungsportal</a><b>N499–N538</b><time datetime="2026-12-29">29. Dezember 2026</time></header>
+<main>
+<h1>Wer trägt die Last der früheren Uhren?</h1>
+<p class="lead" id="ergebnis">Ein Kontakt X verbindet zwei Stämme. Der Leser Y reagiert auf eine geänderte Eingabe. Erhält Y weitere Anschlüsse und stellen wir sechs frühere Uhren um, können X und Y gemeinsam im Gleichgewicht sein. An den früheren Orten ändern sich dabei die Lasten.</p>
+<nav><a href="X6_SCALE_N499_N538.pdf">Bericht · PDF</a><a href="X6_SCALE_N499_N538_Pruefpaket.zip">Prüfpaket · ZIP</a><a href="SHA256SUMS">SHA-256</a></nav>
+<div class="metrics"><div><b>45 / 360</b>lokale Lösungen¹</div><div><b>30 oder 36</b>veränderte alte Reaktionen</div><div><b>0</b>vollständig freie Lösungen bei unberührtem p</div></div>
+<section><h2>Welche Änderung hilft dem Leser?</h2>
+<p>Mit den ursprünglichen sechs r-Zeiten von 1,8 scheiterten alle 360 Anordnungen. Wir setzen diese Zeiten versuchsweise auf 2,5. Die übrigen alten Uhren bleiben unverändert. X braucht in den erfolgreichen Fällen einen r-Ort aus jedem Stamm. Drei oder vier andere r-Orte führen direkt zu Y.</p>
+<table><thead><tr><th>Eltern von Y</th><th>Anzahl¹</th><th>Zeit X</th><th>Zeit Y</th></tr></thead>
+<tbody><tr><td>X und drei r</td><td>36</td><td>2,781811</td><td>3,632718</td></tr><tr><td>X und vier r</td><td>9</td><td>2,762974</td><td>3,165055</td></tr></tbody></table>
+<p><small>¹ Gezählt werden beschriftete Anordnungen mit mindestens einer Lösung. Die Wahl 2,5 stammt aus der Suche. Sie ist eine äussere Vorgabe. Alle Werte sind unkalibrierte Modellgrössen.</small></p>
+<p>Für die übrigen 315 Anordnungen verhindert das Vorzeichen der Leserreaktion eine Lösung. Für die 45 Treffer belegt ein Vorzeichenwechsel nach Einsetzen der Leserzeit die Existenz. Die vollständige Rechnung mit 200 Orten bestätigt die zulässigen Gewichte und die 36 Zielgleichungen.</p></section>
+<section id="rechner">
+<h2>Wie reagiert der Leser?</h2>
+<div class="controls">
+<label>Eingang<select id="edge"><option value="1">Verbunden</option><option value="0">Kante entfernt</option></select></label>
+<label>Uhren X und Y<select id="mode"><option value="adjusted">Neu gelöst</option><option value="fixed">Gehalten</option></select></label>
+<label>Eingriff am Sender<select id="eps"><option value="1">+0,001</option><option value="0">Unverändert</option><option value="-1">−0,001</option></select></label>
+</div>
+<div aria-live="polite"><div class="data"><div>Änderung von mᵧ<output id="dm">0,01190686</output></div><div>Reaktion X<output id="rx">0,00000000</output></div><div>Reaktion Y<output id="ry">0,00000000</output></div></div>
+<p id="verdict">36 alte Reaktionen ändern sich durch den Anbau.</p></div>
+<small>Vier Zusatzeltern, beide Sender liefern dieselben Werte. Die Kontrolle entfernt nur die Kante vom veränderten Ort nach X. Die Vergleichsbasis ist jeweils die unveränderte Eingabe bei derselben Kopplung. Angezeigt werden gerundete Werte der Intervallrechnung.</small>
+<noscript>Die Auswahl benötigt JavaScript. Die Tabelle im PDF enthält die Signalwerte.</noscript></section>
+<section class="print"><h2>Reaktion auf einen einzelnen Eingriff</h2>
+<p>Vier zusätzliche r-Eltern. Beide Richtungen ergeben dieselbe Änderung der Lesermasse gegenüber der jeweiligen Nullpräparation. Die Kontrolle entfernt nur die Kante des veränderten Ortes nach X.</p>
+<table><tr><th>Eingabe</th><th>X und Y gehalten</th><th>Beide neu gelöst</th><th>Kante entfernt</th></tr>
+<tr><td>+0,001</td><td>+0,01196199</td><td>+0,01190686</td><td>0</td></tr>
+<tr><td>−0,001</td><td>−0,01197999</td><td>−0,01193547</td><td>0</td></tr></table>
+<div class="end">X6-SCALE · Variante II · Λ = 0 gesetzt · Interne Modellprüfung · 1 / 2</div></section>
+<article>
+<div class="print"><header>X6-SCALE · N499–N538 &nbsp; / &nbsp; Rückwirkung und Wachstum</header></div>
+<section><h2>Warum reichen zwei freie Uhren nicht?</h2>
+<p>Im Beispiel mit vier Zusatzeltern ändern sich 36 frühere Reaktionen, obwohl sich ihre Änderungen bei neu gelösten Uhren zu null summieren. Diese 36 Orte sind von den 36 geschützten Zielen verschieden. Die höchste absolute Reaktion bleibt mit rund 22 324 unter der gesetzten Grenze von 25 000.</p>
+<p class="note">Jeder Stamm besitzt einen weiteren Endort p mit sechs wirksamen Vorgängern. Solange p keinen Nachfolger hat, gilt bei positivem Gewicht und strenger Zeitordnung <strong>Rₚ = −mₚ Σᵢ (tₚ − tₑᵢ) &lt; 0</strong>. Keine Neueinstellung der Uhren kann seine freie Gleichung erfüllen.</p>
+<p>Die Last am Ort p besteht bereits vor dem Anbau. Wer p festhält, braucht dort eine Gegenreaktion. Eine neue Verbindung ab p würde die Gleichung ändern. Die Kosten einer solchen Randvorgabe sind offen.</p></section>
+<section><h2>Hilft eine längere Kette?</h2>
+<p>Beim direkten Leser ohne weitere Eltern erhöht ein einzelner Nachfolger Z die Reaktion um m<sub>Z</sub>(z−y). Auch mit zwei oder drei reinen Nachfolgern bleibt mindestens eine Einzelreaktion positiv. Bei längeren Ketten wäre eine stationäre Lösung der neuen Uhren ein Sattel. Ob es sie gibt und wie sich Störungen zeitlich entwickeln, bleibt offen.</p></section>
+<section><h2>Gleiche lokale Daten, andere Chancen</h2>
+<p>Für diesen Vergleich entfernen wir den Leser und kehren zu r = 1,8 zurück. Drei der neun möglichen Paare werden vorgeschlagen. Alle 84 Vorschläge kosten sechs Links und haben dieselbe Wirkung. Erfolg verlangt, dass jeder Anschluss genau einmal vorkommt.</p>
+<table><thead><tr><th>Gemeinsame Wahl der Belegung</th><th>Erfolg</th></tr></thead><tbody>
+<tr><td>Genau ein Stamm ist gleichmässig belegt.</td><td>0 %</td></tr>
+<tr><td>Beide sind es gemeinsam oder keiner, je zur Hälfte.</td><td>50 %</td></tr></tbody></table>
+<p>Beide Regeln liefern dieselben Einzel- und Paarwahrscheinlichkeiten und dieselbe Verteilung der Lasten je Stamm vor der Auswahl. Die Koordination zwischen den Stämmen entscheidet. Eine autonome Geburtsrate folgt daraus nicht.</p></section>
+<p><strong>P3 HOLD</strong> · Variante II · Λ = 0 gesetzt. Keine Messdaten oder externe Replikation. 0 von 8 Pilotradien und 0 von 60 Kontrollpunkten ausgeführt.</p>
+<div class="print end">X6-SCALE · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n499_n538_v1_0/pruefung">Herleitung und Reproduktion auf GitHub</a> · 2 / 2</div>
+</article></main>
+<footer><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n499_n538_v1_0/pruefung">Herleitung, Prüfplan und Rohdaten</a> · <a href="../x6_scale_n459_n498_v1_0/index.html">Vorversuch N498</a></footer>
+<script>
+const values={"0fixed0": ["0,00000000", "0,00000000", "0,00000000", "2,76162131", "2,88538838", 30], "0adjusted0": ["0,00000000", "0,00000000", "0,00000000", "2,76162131", "2,88538838", 30], "0fixed-1": ["0,00000000", "0,00000000", "0,00000000", "2,76162131", "2,88538838", 30], "0adjusted-1": ["0,00000000", "0,00000000", "0,00000000", "2,76162131", "2,88538838", 30], "0fixed1": ["0,00000000", "0,00000000", "0,00000000", "2,76162131", "2,88538838", 30], "0adjusted1": ["0,00000000", "0,00000000", "0,00000000", "2,76162131", "2,88538838", 30], "1fixed0": ["0,00000000", "0,00000000", "0,00000000", "2,76297374", "3,16505511", 36], "1adjusted0": ["0,00000000", "0,00000000", "0,00000000", "2,76297374", "3,16505511", 36], "1fixed-1": ["−0,01197999", "−0,04646519", "0,07095803", "2,76297374", "3,16505511", 36], "1adjusted-1": ["−0,01193547", "0,00000000", "0,00000000", "2,76291176", "3,16565098", 36], "1fixed1": ["0,01196199", "0,04645675", "−0,07117351", "2,76297374", "3,16505511", 36], "1adjusted1": ["0,01190686", "0,00000000", "0,00000000", "2,76303567", "3,16445924", 36]};
+const byId=id=>document.getElementById(id);
+function update(){
+ const [dm,rx,ry,x,y,count]=values[byId('edge').value+byId('mode').value+byId('eps').value];
+ for (const [id,num] of Object.entries({dm,rx,ry})) byId(id).value=num;
+ byId('verdict').textContent='X bei '+x+', Y bei '+y+'. Durch den Anbau ändern sich '+count+' frühere Reaktionen.';
+}
+document.querySelectorAll('select').forEach(node=>node.addEventListener('change',update));
+update();
+</script></body></html>

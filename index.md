@@ -3,7 +3,7 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
-**29 December 2026** · [X6-SCALE N459–N498 · Why does the reader need an external force?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n459_n498_v1_0/)
+**29 December 2026** · [X6-SCALE N499–N538 · What balances the earlier clocks?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n499_n538_v1_0/)
 
 **X6-QGC-01 · Visual atlas** · [View all 7 plates (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Visual atlas · PDF (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Bildatlas.pdf) · [Images and verification code · ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip)
 
@@ -147,11 +147,22 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 
 A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
 
+### X6-SCALE N499–N538 · What balances the earlier clocks?
+
+29 December 2026
+
+After resetting six earlier clocks and adding inputs, the contact and reader are jointly stationary in 45 of 360 layouts. Each solution changes 30 or 36 earlier reactions. A free terminal site p rules out equilibrium of all clocks.
+
+**P3 HOLD · Internal model test.**
+
+- [Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n499_n538_v1_0/index.html)
+- [Compare clocks (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n499_n538_v1_0/index.html#rechner)
+
 ### X6-SCALE N459–N498 · Why does the reader need an external force?
 
 29 December 2026
 
-The reader responds to a change in input for all 48 contacts. Its clock requires an external force. Across 360 layouts with X and up to four extra connections, no free reader solution survives.
+The reader responds to a change in input for all 48 contacts. Its clock requires an external force. With the earlier times fixed at their reference values, across 360 layouts with X and up to four extra connections, no free reader solution survives.
 
 **P3 HOLD · Internal model test.**
 
