@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wer wählt das nächste Paar? · X6-SCALE N659–N698</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#152f3e;font:17px/1.56 system-ui,sans-serif}
+main,nav,footer{width:min(91%,850px);margin:auto}a{color:#005f59;text-underline-offset:.22em}
+nav,footer,.meta,.links{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;padding:1.2rem 0}
+header{padding:clamp(20px,4vw,42px);background:#102f3e;color:white;border-radius:9px}
+.meta,small{font:bold .81rem/1.5 system-ui;letter-spacing:.055em;color:#07655d;padding:0}
+.meta{color:#a6e8d8}h1,h2{font:normal clamp(2rem,5vw,3.3rem)/1.12 Georgia,serif;margin:.5em 0}h2{font-size:clamp(1.55rem,4vw,2.1rem)}
+header p{font-size:1.15em;margin-bottom:0}section{padding:1.6em 0;border-bottom:1px solid #bccac8}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:.8em}article,.note{background:white;padding:1em;border-radius:6px;border-left:4px solid #087565}
+article:last-child{border-color:#b94b28}article strong{display:block;font-size:1.4em}article p{margin:.3em 0}
+.controls{display:flex;gap:.6em;flex-wrap:wrap;margin:1em 0}button{background:white;border:1px solid #427770;color:#164d47;padding:.7em 1.1em;border-radius:5px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#00695f;color:white}button:focus-visible{outline:3px solid #bb512d}
+table{border-collapse:collapse;font-size:.94em;width:100%}th,td{text-align:left;padding:.65em .35em;border-bottom:1px solid #c4d1d1}th{color:#165854}
+.links a{padding:.6em .8em;background:#e2eee8;border-radius:4px}
+@media(max-width:590px){.cards{grid-template-columns:1fr}table{font-size:.8em}th,td{overflow-wrap:anywhere}body{font-size:16px}}
+@media print{@page{size:A4;margin:17mm 17mm 15mm}body{background:white;font-size:11pt;line-height:1.43;-webkit-print-color-adjust:exact}main{width:100%}nav,footer,.controls,.links,.screen{display:none}h1{font-size:27pt}h2{font-size:19pt}header{padding:19pt}section{padding:13pt 0}section.next{break-before:page}p{margin:.7em 0}.meta,small{font-size:9pt}article,.note{background:#eff5f3}article strong{font-size:14pt}}
+.matrix{font-variant-numeric:tabular-nums;max-width:320px;margin:auto}
+.matrix td,.matrix th{text-align:center;border:2px solid white;padding:.5em}
+.matrix td{background:#e0edea;font-weight:650;font-size:1.25rem}
+.matrix td[data-v="2"]{background:#095e59;color:white}
+.matrix td[data-v="0"]{background:#f0f1f0;color:#556673}
+#count{font:normal 3.4em Georgia,serif;line-height:1.1;display:block;color:#9a3717}
+h1,h2,p,th,td{overflow-wrap:anywhere}
+.print{display:none}
+@media print{.print{display:block}.screen{display:none}body{font-size:10.5pt;line-height:1.35}p{margin:.54em 0}th,td{padding:.35em}section{padding:9pt 0}article,.note{padding:.8em}h2{margin:.32em 0}a{color:#125455}@page{@bottom-left{content:"X6-SCALE    /    N659–N698     •     29.12.2026";font:9pt sans-serif;color:#476362}@bottom-right{content:counter(page);font:9pt sans-serif}}}
+</style></head><body>
+<nav><a href="../../../../de/index.html">← Spectral Astrolabium</a><a href="../x6_scale_n619_n658_v1_0/index.html">Vorstudie N658</a></nav>
+<main><header><div class="meta"><span>X6-SCALE　N659–N698</span><time datetime="2026-12-29">29. Dezember 2026</time><span>P3 HOLD</span></div>
+<h1>Wer wählt das nächste Paar?</h1>
+<p id="ergebnis">Fünf Zweigreaktionen können verraten, welche Zweige noch frei sind. Für die Wahl der Partner reicht das nicht. Sogar eine eindeutige nächste Wahl kann dazu führen, dass die übernächste Runde blockiert ist.</p></header>
+<section id="rechner"><small>01　/　N689–N698　·　PARTNERWAHL</small>
+<h2>Drei Geschichten mit denselben Zählern</h2>
+<p>Links und rechts gibt es je drei Zweige. Jeder kommt einmal pro Runde zum Zug. Nach zwei Runden wurde jeder Zweig zweimal benutzt. Die Matrix zeigt, wie oft sich die einzelnen Paare trafen. Wir verlangen, dass eine Umbenennung der Zweige die gewählte Paarung entsprechend umbenennt.</p>
+<div class="screen">
+<div class="controls" role="group" aria-label="Bisherige Paarungen"><button id="repeat" aria-pressed="false">Wiederholung</button><button id="split" aria-pressed="false">Tausch</button><button id="cycle" aria-pressed="true">Zwei Zyklen</button><button id="next" aria-pressed="false">Nach der dritten Runde</button></div>
+<div class="cards"><article><small id="round">NACH RUNDE 2</small>
+<table class="matrix" aria-label="Kontakte je Paar, Zeilen links und Spalten rechts"><thead><tr><th>L / R</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody id="cells"></tbody></table></article>
+<article aria-live="polite"><small>INVARIANTE VOLLE PAARUNGEN</small><span id="count">1</span><p id="pairs"></p><p id="reason"></p></article></div>
+<p>Der Rechner prüft alle sechs vollständigen Paarungen gegen sämtliche 36 Umbenennungen. Die letzte Schaltfläche zeigt die Folge der einzigen invarianten Wahl im Fall «Zwei Zyklen».</p></div>
+<table><thead><tr><th>Runde 2 nach AA, BB, CC</th><th>Was folgt?</th></tr></thead>
+<tbody><tr><td>AA, BB, CC</td><td>Die Wiederholung bleibt bis Runde 37 möglich.</td></tr>
+<tr><td>AA, BC, CB</td><td>Die Zeilen B und C sind gleich. Runde 3 lässt sich nicht invariant abschliessen.</td></tr></tbody></table>
+<p>Eine dritte Geschichte beginnt mit AB, BC, CA und setzt mit AC, BA, CB fort. Jetzt fehlen nur die Diagonalpaare. Nur AA, BB, CC bleiben unter jeder Symmetrie der Matrix erhalten. Nach dieser Wahl steht in jedem Feld eine Eins. Damit fehlt für Runde 4 eine invariante vollständige Paarung.</p>
+</section>
+<section><small>02　/　VOLLSTÄNDIGE ZÄHLUNG</small><h2>Was bleibt bis Runde 37 möglich?</h2>
+<p>Die Rechnung fasst Matrizen zusammen, die durch Umbenennung ineinander übergehen. Sie berücksichtigt auch von aussen vorbereitete Zustände. Zwei unabhängige Rechenwege liefern über alle 38 Rundenstände dieselben Zahlen.</p>
+<table><thead><tr><th>Ausgangslage</th><th>Klassen</th></tr></thead><tbody>
+<tr><td>Nächste Runde blockiert</td><td>775</td></tr><tr><td>Nächste Runde möglich, später blockiert</td><td>203</td></tr><tr><td>Bis zum Stopp fortsetzbar</td><td>57 229</td></tr><tr><td>Stopp bereits erreicht</td><td>7 885</td></tr></tbody></table>
+<p>Am leeren Start sind alle neun Paare gleichwertig. Keine deterministische Regel allein aus der Matrix kann ein zulässiges erstes Angebot auswählen. Die 66 092 Klassen liefern keine Häufigkeiten in der Natur.</p></section>
+<section class="next"><small>03　/　N659–N668　·　ÜBERTRAGUNG</small>
+<h2>Wann ist B wieder frei?</h2>
+<p>Der Leser aus N657 sieht AA, BB, AA. Ein weiterer Einsatz von BB kann ihm verborgen bleiben. Unter der Zusage von genau zwei Geschichten genügt ein aktiv gemeldetes Bit nach Abschluss aller Schreibvorgänge. Bis zum Empfang muss der Leser warten. Ohne gesicherte Frist lässt sich Schweigen mit einer Verspätung verwechseln.</p>
+<div class="cards"><article><small>AA · BB · CC · AA</small><strong>BB zulassen</strong>Die beiden B-Zweige sind noch frei.</article><article><small>AA · BB · CC · AA · BB</small><strong>BB ablehnen</strong>Beide wurden erneut benutzt.</article></div>
+<p>Für beliebige Verläufe sind sogar beide B-Zähler zusammen unzureichend. Bei einmaliger Auswertung jedes der 704 Zustände führt jede feste Ja-Nein-Regel nur aus diesen Zählern zu mindestens 180 Fehlern.</p></section>
+<section><small>04　/　N669–N678　·　SCHALTARBEIT</small><h2>Eine Stütze macht den Unterschied sichtbar</h2>
+<p>Erhält der Leser einen direkten Anschluss an den zusätzlichen BB-Kontakt, wechselt das Vorzeichen seiner Reaktion im gesamten geprüften Abstandsbereich von 0,05 bis 0,15. Die vorbereitete Schaltung bei Abstand 0,1 liefert folgende Modellwerte.</p>
+<table><thead><tr><th>Weg</th><th>Reaktion am Leser</th><th>Bewegungsenergie am Ende</th></tr></thead><tbody><tr><td>Ohne zweites BB</td><td>+108,38</td><td>783,61</td></tr><tr><td>Mit zweitem BB</td><td>−2 001,02</td><td>594,14</td></tr></tbody></table>
+<p>Die Spitzenlast bleibt mit 22 324,01 unter 25 000. Das Gerät übernimmt die Schaltarbeit durch Änderungen der potentiellen Energie. Der Gesamtimpuls der gemeinsamen Verschiebung bleibt null. Dasselbe vorbereitete Bit steuert Kontakt und Leser. Es bestätigt daher keinen unbekannten Vollzug.</p></section>
+<section><small>05　/　N679–N688　·　SPEICHER</small><h2>Fünf Messorte genügen unter festen Bedingungen</h2>
+<p>Bei bekannten Grundlasten und festen Zeiten hinterlässt jeder Kontakt vor der Auslesung rund 37,60 zusätzliche Reaktionseinheiten an jedem beteiligten Zweigende. Fünf benannte Reaktionen unterscheiden alle 704 Zählerzustände, vier nur 482. Die Reaktionen enthalten Beiträge späterer Kontakte. Ihr rechtzeitiger Transport bleibt offen.</p>
+<div class="note"><b>Entscheidung</b><br>Der autonome Versuch endet vor der Simulation. Als Nächstes müsste der Leser einen ausgefallenen Kontakt trotz unverändertem Befehl erkennen. Die Rückwirkung des Sensors gehört in diese Prüfung.</div>
+<p>Interne Modellprüfung, Variante II, Λ = 0 gesetzt, r = 1,8. P3 HOLD. Pilotradien 0/8 und Kontrollpunkte 0/60, jeweils NOT_RUN.</p>
+<a class="print" href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n659_n698_v1_0/pruefung">Herleitung, Prüfplan und Code auf GitHub ↗</a></section>
+<div class="links"><a href="X6_SCALE_N659_N698.pdf">Bericht (PDF)</a><a href="X6_SCALE_N659_N698_Pruefpaket.zip">Prüfpaket (ZIP)</a><a href="SHA256SUMS">SHA-256</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n659_n698_v1_0/pruefung">Herleitung und Daten</a></div></main>
+<script>
+const modes={
+ repeat:[[2,0,0,0,2,0,0,0,2],'Nur die bisherige Zuordnung bleibt unter allen Symmetrien erhalten.'],
+ split:[[2,0,0,0,1,1,0,1,1],'Der Tausch der beiden unteren Zeilen ändert die Matrix nicht. Eine Wahl müsste aber verschiedene Spalten zuordnen.'],
+ cycle:[[0,1,1,1,0,1,1,1,0],'Die fehlenden Paare sind die einzige invariante Wahl. Sie führt zur vollständigen Gleichverteilung.'],
+ next:[[1,1,1,1,1,1,1,1,1],'Alle Paare wurden genau einmal benutzt. Die vierte Runde ist blockiert.']
+};
+const names='ABC', indices=[0,1,2], S=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+const el=id=>document.getElementById(id);
+function choose(id){
+ const [m,reason]=modes[id], valid=[];
+ for(const r of S)for(const c of S)if(indices.every(i=>indices.every(j=>m[3*i+j]===m[3*r[i]+c[j]])))valid.push([r,c]);
+ const choices=S.filter(p=>valid.every(([r,c])=>indices.every(i=>p[r[i]]===c[p[i]])));
+ el('cells').innerHTML=indices.map(i=>'<tr><th>'+names[i]+'</th>'+indices.map(j=>'<td data-v="'+m[3*i+j]+'">'+m[3*i+j]+'</td>').join('')+'</tr>').join('');
+ el('count').textContent=choices.length;
+ el('round').textContent=id==='next'?'NACH RUNDE 3':'NACH RUNDE 2';
+ el('pairs').textContent=choices.map(p=>p.map((j,i)=>names[i]+names[j]).join(' · ')).join(' / ');
+ el('reason').textContent=reason;
+ for(const key of Object.keys(modes))el(key).setAttribute('aria-pressed',String(key===id));
+}
+for(const key of Object.keys(modes))el(key).onclick=()=>choose(key);
+choose('cycle');
+</script></body></html>

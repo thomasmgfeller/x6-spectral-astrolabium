@@ -18,6 +18,12 @@
 
 [Open lab (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/index.html) · [Tests and assumptions](app/causal-lab/README.md) · [Signal benchmark](app/causal-lab/BENCHMARK.md) · [Language comparison](app/causal-lab/LANGUAGE.md)
 
+## X6-SCALE N659–N698 · Who chooses the next pair?
+
+With a known baseline and fixed times, five named branch reactions distinguish all 704 states. Even complete counts leave the choice of partners open. **P3 HOLD**
+
+[Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n659_n698_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n659_n698_v1_0/X6_SCALE_N659_N698.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n659_n698_v1_0/X6_SCALE_N659_N698_Pruefpaket.zip) · [GitHub](research/rax_cqg/dust_collapse/x6_scale_n659_n698_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N619–N658 · What can the next contact know?
 
 The selection rule requires 704 states. A reader can be in equilibrium with all new clocks and still see the same past for two histories that require opposite decisions. **P3 HOLD**
