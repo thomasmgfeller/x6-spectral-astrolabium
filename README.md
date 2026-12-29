@@ -18,6 +18,12 @@
 
 [Open lab (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/index.html) · [Tests and assumptions](app/causal-lab/README.md) · [Signal benchmark](app/causal-lab/BENCHMARK.md) · [Language comparison](app/causal-lab/LANGUAGE.md)
 
+## X6-SCALE N539–N578 · How often can a contact be repeated?
+
+With external support, the same branches carry 42 contact and reader pairs. Rotating the load across three branches allows 78, the exact limit for the 45 layouts tested. The terminal site p still needs support. **P3 HOLD**
+
+[Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n539_n578_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n539_n578_v1_0/X6_SCALE_N539_N578.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n539_n578_v1_0/X6_SCALE_N539_N578_Pruefpaket.zip) · [GitHub](research/rax_cqg/dust_collapse/x6_scale_n539_n578_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N499–N538 · What balances the earlier clocks?
 
 After resetting six earlier clocks and adding inputs, the contact and reader are jointly stationary in 45 of 360 layouts. Each solution changes 30 or 36 earlier reactions. A free terminal site p rules out equilibrium of all clocks. **P3 HOLD**

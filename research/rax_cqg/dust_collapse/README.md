@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N539–N578 · Wie oft lässt sich ein Kontakt wiederholen?
+
+Mit äusserer Stützung passen 42 Kontaktpaare auf dieselben Zweige. Wer die Last zyklisch verteilt, erreicht 78. Das ist die Obergrenze für die 45 geprüften Anordnungen. Der Endort p bleibt belastet. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n539_n578_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n539_n578_v1_0/X6_SCALE_N539_N578.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n539_n578_v1_0/X6_SCALE_N539_N578_Pruefpaket.zip) · [GitHub](x6_scale_n539_n578_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N499–N538 · Wer trägt die Last der früheren Uhren?
 
 Mit sechs anders eingestellten Uhren und zusätzlichen Anschlüssen finden Kontakt und Leser in 45 von 360 Anordnungen ein gemeinsames Gleichgewicht. Dabei ändern sich 30 oder 36 frühere Reaktionen. Ein freier Endort p verhindert das Gleichgewicht aller Uhren. **P3 HOLD**
