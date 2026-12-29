@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N749–N758 · Was macht drei Kontakte zur Runde?
+
+Neun Kontakte lassen zwei Einteilungen zu. Nach zwei bis sieben Ergänzungen unterscheidet ein Zwischenstand beide. Am Ende fehlt diese Information. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n749_n758_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n749_n758_v1_0/X6_SCALE_N749_N758.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n749_n758_v1_0/X6_SCALE_N749_N758_Pruefpaket.zip) · [GitHub](x6_scale_n749_n758_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N739–N748 · Zwei Wege, dasselbe Vorzeichen?
 
 Ab W tragen alle acht Wege zu X ein Minus und alle zwölf zu Y ein Plus. Bei Y bleibt die gemeinsame Vergangenheit auf zwei Arten einbettbar. **P3 HOLD**

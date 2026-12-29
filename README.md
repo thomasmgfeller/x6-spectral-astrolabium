@@ -18,6 +18,12 @@
 
 [Open lab (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/index.html) · [Tests and assumptions](app/causal-lab/README.md) · [Signal benchmark](app/causal-lab/BENCHMARK.md) · [Language comparison](app/causal-lab/LANGUAGE.md)
 
+## X6-SCALE N749–N758 · What makes three contacts a round?
+
+The same nine contacts admit two groupings. A snapshot after two to seven additions distinguishes them. The final order loses that information. **P3 HOLD**
+
+[Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n749_n758_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n749_n758_v1_0/X6_SCALE_N749_N758.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n749_n758_v1_0/X6_SCALE_N749_N758_Pruefpaket.zip) · [GitHub](research/rax_cqg/dust_collapse/x6_scale_n749_n758_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N739–N748 · Two paths, the same sign?
 
 All eight paths from W to X have negative sign and all twelve to Y have positive sign. Two ways of embedding the same past in Y survive if the past is identified. **P3 HOLD**
