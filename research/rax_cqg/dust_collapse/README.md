@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N779–N788 · Wie oft kommen alle neun Elternpaare vor?
+
+Bei gleicher Vorbereitung und gleichen Endrändern ergibt X6 die Wahrscheinlichkeit 1/18, das bedingte klassische Wachstum 4/45. Der Unterschied bleibt ohne Geburtsnummern sichtbar. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n779_n788_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n779_n788_v1_0/X6_SCALE_N779_N788.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n779_n788_v1_0/X6_SCALE_N779_N788_Pruefpaket.zip) · [GitHub](x6_scale_n779_n788_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N769–N778 · Was ändert der Tausch zweier Kontakte?
 
 Beide Wege führen zur selben Ordnung. Die Zählerregel verwirft einen Weg. Als strikter Filter verletzt sie bei positivem Endgewicht die klassische Pfadkovarianz. **P3 HOLD**
