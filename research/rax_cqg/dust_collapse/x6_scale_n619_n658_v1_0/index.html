@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Was weiss der nächste Kontakt? · X6-SCALE N619–N658</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#152f3e;font:17px/1.56 system-ui,sans-serif}
+main,nav,footer{width:min(91%,850px);margin:auto}a{color:#005f59;text-underline-offset:.22em}
+nav,footer,.meta,.links{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;padding:1.2rem 0}
+header{padding:clamp(20px,4vw,42px);background:#102f3e;color:white;border-radius:9px}
+.meta,small{font:bold .81rem/1.5 system-ui;letter-spacing:.055em;color:#07655d;padding:0}
+.meta{color:#a6e8d8}h1,h2{font:normal clamp(2rem,5vw,3.3rem)/1.12 Georgia,serif;margin:.5em 0}h2{font-size:clamp(1.55rem,4vw,2.1rem)}
+header p{font-size:1.15em;margin-bottom:0}section{padding:1.6em 0;border-bottom:1px solid #bccac8}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:.8em}article,.note{background:white;padding:1em;border-radius:6px;border-left:4px solid #087565}
+article:last-child{border-color:#b94b28}article strong{display:block;font-size:1.4em}article p{margin:.3em 0}
+.controls{display:flex;gap:.6em;flex-wrap:wrap;margin:1em 0}button{background:white;border:1px solid #427770;color:#164d47;padding:.7em 1.1em;border-radius:5px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#00695f;color:white}button:focus-visible{outline:3px solid #bb512d}
+table{border-collapse:collapse;font-size:.94em;width:100%}th,td{text-align:left;padding:.65em .35em;border-bottom:1px solid #c4d1d1}th{color:#165854}
+.links a{padding:.6em .8em;background:#e2eee8;border-radius:4px}
+@media(max-width:590px){.cards{grid-template-columns:1fr}table{font-size:.8em}th,td{overflow-wrap:anywhere}body{font-size:16px}}
+@media print{@page{size:A4;margin:17mm 17mm 15mm}body{background:white;font-size:11pt;line-height:1.43;-webkit-print-color-adjust:exact}main{width:100%}nav,footer,.controls,.links,.screen{display:none}h1{font-size:27pt}h2{font-size:19pt}header{padding:19pt}section{padding:13pt 0}section.next{break-before:page}p{margin:.7em 0}.meta,small{font-size:9pt}article,.note{background:#eff5f3}article strong{font-size:14pt}}
+</style></head><body>
+<nav><a href="../../../../de/index.html">← Spectral Astrolabium</a><a href="../x6_scale_n579_n618_v1_0/index.html">Vorstudie N618</a></nav>
+<main><header><div class="meta"><span>X6-SCALE　N619–N658</span><time datetime="2026-12-29">29. Dezember 2026</time><span>P3 HOLD</span></div>
+<h1>Was weiss der nächste Kontakt?</h1>
+<p id="ergebnis">Alle neuen Uhren können im Gleichgewicht sein und dem Leser fehlt trotzdem eine entscheidende Information. Zwei Belegungen sehen für ihn gleich aus. Nur eine erlaubt den nächsten Kontakt BB.</p></header>
+<section id="rechner"><small>01　/　N649–658　·　GEGENPROBE</small>
+<h2>Welches Paar darf als Nächstes folgen?</h2>
+<p>Zwei Seiten haben je drei Zweige A, B und C. AA verbindet die beiden A-Zweige. Jeder Zweig darf einmal pro Runde zum Zug kommen. Hier sind die Belegungen links und rechts identisch. Der Leser sieht in beiden Fällen nur AA, BB und AA sowie die Anschlüsse der C-Zweige.</p>
+<p class="screen">Wähle einen Vorschlag. Die Antworten verwenden die vollständige Belegung beider Seiten.</p>
+<div class="controls" role="group" aria-label="Nächstes Paar"><button aria-pressed="false">AA</button><button aria-pressed="true">BB</button><button aria-pressed="false">CC</button></div>
+<div class="cards" aria-live="polite">
+<article><small>VIER KONTAKTE</small><p>AA · BB · CC · AA</p><p>A 2　 B 1　 C 1</p><strong id="four">BB annehmen</strong></article>
+<article><small>FÜNF KONTAKTE</small><p>AA · BB · CC · AA · BB</p><p>A 2　 B 2　 C 1</p><strong id="five">BB ablehnen</strong></article>
+</div><p id="why">Der zusätzliche Einsatz von BB liegt ausserhalb der Vergangenheit des Lesers. Die beiden richtigen Antworten unterscheiden sich.</p>
+<p>Die Reihenfolge zeigt, wie die Kontakte hinzugefügt wurden. In der Ordnung sind sie untereinander unvergleichbar. Die Reaktionen der früheren Zweige enthalten Beiträge späterer Orte. Wer sie als Eingabe verwendet, muss zuerst den Weg der Rückmeldung erklären.</p>
+</section>
+<section><small>02　/　N619–628　·　INFORMATION</small>
+<h2>Warum 704 Zustände?</h2>
+<p>Bei jeder der 37 möglichen Rundennummern gibt es 19 Paare von Verfügbarkeitsmengen. Sind drei, zwei oder ein Zweig pro Seite frei, ergeben sich 1, 9 oder 9 Möglichkeiten. Mit dem Stopp sind es 37 × 19 + 1 = <b>704 Zustände</b>. Ein fester Code braucht zehn Bit. Das gilt ohne externe Zählhilfe und bei beliebigen Vorschlägen.</p>
+<p>Manche Zustände lassen sich erst nach 37 aufeinanderfolgenden Fragen unterscheiden. Die Prüfung aller 360 448 Kombinationen aus Zustand und Vorschlag bestätigt die Regel. Ein Zustimmungsbit für einen bekannten Vorschlag legt die Partnerwahl noch nicht fest.</p>
+</section>
+<section class="next"><small>03　/　N629–638 UND N649–658　·　ORDNUNG</small>
+<h2>Was kostet das Lesen?</h2>
+<p>Eine freie Uhr benötigt keine Gegenkraft. Schon ein einzelner späterer Leser verändert die Kräfte an den gelesenen Kontakten. Bei 81 Anschlussvarianten nach dem ersten Kontakt scheitert die gemeinsame freie Lösung an den Gleichungen oder der Lastgrenze von 25 000.</p>
+<table><thead><tr><th>Aufbau</th><th>Ergebnis in Modelleinheiten</th></tr></thead><tbody>
+<tr><td>Ein Kontakt und ein zusätzlicher q-Anschluss</td><td>Beide neuen Uhren frei, Spitzenlast 28 288,96</td></tr>
+<tr><td>Alle bisherigen Kontakte als direkte Eltern, Zeiten fest</td><td>0 von 117 Belegungstypen erlauben einen freien Leser</td></tr>
+<tr><td>Drei sichtbare Kontakte, Zeiten fest</td><td>Leser frei, je 9,7224 zusätzliche Last an den drei Kontakten</td></tr>
+<tr><td>Drei sichtbare Kontakte, Zeiten neu gelöst</td><td>Alle neuen Uhren frei, Spitzenlast 22 324,01</td></tr>
+</tbody></table>
+<p>In der letzten Zeile verschiebt sich jede gelesene Kontaktzeit um rund 0,013505. Vor dem Anschluss des Lesers wäre jede dieser Uhren belastet. Die Lösung beschreibt eine gemeinsame Endlage. Der Weg zu ihr bleibt offen.</p>
+</section>
+<section><small>04　/　N639–648　·　MECHANIK</small>
+<h2>Zwei Aktivierungen ohne Rücksetzen</h2>
+<p>Ein vorbereitetes Gerät aktiviert zwei Kontakte auf getrennten Zweigen. Es übernimmt die erste Last beim zweiten Schalten. Seine Bewegungsenergie steigt von 1 über 629,29 auf 1 257,58. Die potentielle Energie fällt um denselben Betrag. Der Gesamtimpuls der gemeinsamen Verschiebung bleibt null.</p>
+<p>Die Rechnung setzt zwei Reserven, eine vorgespannte Federanordnung, Startenergie und die Paarfolge voraus. Ohne Kontakt bleibt die Bewegungsenergie bei 1. Eine falsche zweite Einstellung lässt an 12 oder 24 Orten Restkräfte zurück. Die Herkunft des Geräts und die Bildung neuer Orte sind ungeklärt.</p>
+<div class="note"><b>Offene Frage</b><br>Kann ein zusätzlicher Signalweg den zweiten BB-Einsatz vor der Entscheidung melden und dabei seine eigenen Kräfte ausgleichen?</div>
+<p>Variante II mit vorgegebenem Λ = 0 und r = 1,8. Interne Modellprüfung ohne physikalische Kalibrierung. P3 HOLD. Pilotradien 0/8 und Kontrollpunkte 0/60, jeweils NOT_RUN.</p>
+<small>X6 SPECTRAL ASTROLABIUM　·　N619–N658　·　29.12.2026</small>
+</section>
+<div class="links"><a href="X6_SCALE_N619_N658.pdf">Bericht (PDF)</a><a href="X6_SCALE_N619_N658_Pruefpaket.zip">Prüfpaket (ZIP)</a><a href="SHA256SUMS">SHA-256</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/rax_cqg/dust_collapse/x6_scale_n619_n658_v1_0/pruefung">Herleitung und Daten</a></div></main>
+<script>
+const buttons = [...document.querySelectorAll('button')];
+buttons.forEach((btn,i)=>btn.addEventListener('click',()=>{
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(btn===b)));
+ const votes=[[2,1,1],[2,2,1]].map(row=>row[i]===Math.min(...row));
+ ['four','five'].forEach((id,k)=>document.getElementById(id).textContent=btn.textContent+(votes[k]?' annehmen':' ablehnen'));
+ document.getElementById('why').textContent=['A wurde in beiden Fällen bereits zweimal benutzt.','Der zusätzliche Einsatz von BB liegt ausserhalb der Vergangenheit des Lesers. Die beiden richtigen Antworten unterscheiden sich.','C liegt in beiden Fällen am Minimum.'][i];
+}));
+</script></body></html>
