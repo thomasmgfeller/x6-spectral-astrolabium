@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N789–N798 · Wie oft kommen alle neun Paare ohne feste erste Runde vor?
+
+Alle neun Paare treten bei vorbereitetem X6 mit 5,56 % auf. Beim klassischen Wachstum unter der Endbedingung sind es 12,16 %. Zufällige Paarungen reproduzieren die X6-Verteilung. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n789_n798_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n789_n798_v1_0/X6_SCALE_N789_N798.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n789_n798_v1_0/X6_SCALE_N789_N798_Pruefpaket.zip) · [GitHub](x6_scale_n789_n798_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N779–N788 · Wie oft kommen alle neun Elternpaare vor?
 
 Bei gleicher Vorbereitung und gleichen Endrändern ergibt X6 die Wahrscheinlichkeit 1/18, das bedingte klassische Wachstum 4/45. Der Unterschied bleibt ohne Geburtsnummern sichtbar. **P3 HOLD**

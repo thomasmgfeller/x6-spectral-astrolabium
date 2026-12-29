@@ -18,6 +18,12 @@
 
 [Open lab (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/index.html) · [Tests and assumptions](app/causal-lab/README.md) · [Signal benchmark](app/causal-lab/BENCHMARK.md) · [Language comparison](app/causal-lab/LANGUAGE.md)
 
+## X6-SCALE N789–N798 · Do all nine pairs occur without a fixed first round?
+
+All nine pairs occur once in 5.56% of prepared X6 runs and 12.16% of classical runs conditioned on the final structure. Independent random matchings reproduce the X6 distribution. **P3 HOLD**
+
+[Study and reproduction kit →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n789_n798_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n789_n798_v1_0/X6_SCALE_N789_N798.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n789_n798_v1_0/X6_SCALE_N789_N798_Pruefpaket.zip) · [GitHub](research/rax_cqg/dust_collapse/x6_scale_n789_n798_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N779–N788 · How often do all nine pairs occur?
 
 With the same preparation and final margins, X6 gives 1/18 and conditional classical growth gives 4/45. The difference survives removal of all birth labels. **P3 HOLD**
