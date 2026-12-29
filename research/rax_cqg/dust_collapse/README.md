@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N659–N698 · Wer wählt das nächste Paar?
+
+Bei bekannten Grundlasten und festen Zeiten unterscheiden fünf benannte Zweigreaktionen alle 704 Zustände. Selbst vollständige Zähler lassen die Partnerwahl offen. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n659_n698_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n659_n698_v1_0/X6_SCALE_N659_N698.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n659_n698_v1_0/X6_SCALE_N659_N698_Pruefpaket.zip) · [GitHub](x6_scale_n659_n698_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N619–N658 · Was weiss der nächste Kontakt?
 
 Die Auswahlregel benötigt 704 Zustände. Ein Leser kann mit den neuen Uhren im Gleichgewicht sein und zwei Belegungen verwechseln, die entgegengesetzte Entscheidungen verlangen. **P3 HOLD**
