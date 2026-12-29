@@ -2725,6 +2725,7 @@ async function main() {
       await page.goto(base + lang);
       await page.locator('.ns-lab-launch').click();
       assert.equal(page.url(), base + 'app/causal-lab/index.html');
+      await page.locator('#events button').first().waitFor({state:'attached'});
       assert.equal(await page.locator('#events button').count(), 3);
       await page.locator('#source').selectOption('noise');
       assert.match(await page.locator('#message').innerText(), /Enthaltung/);
@@ -2737,6 +2738,7 @@ async function main() {
       await page.goto(base + lang);
       await page.locator('.ns20-launch').click();
       assert.equal(page.url(), base + 'app/causal-lab/ns11-20/index.html');
+      await page.locator('#events button').first().waitFor({state:'attached'});
       assert.equal(await page.locator('#events button').count(), 3);
       await page.locator('#events button').nth(1).click();
       assert.match(await page.locator('#question').innerText(), /zweiten Sensors/);
@@ -2748,6 +2750,7 @@ async function main() {
       await page.goto(base + lang);
       await page.locator('.ns30-launch').click();
       assert.equal(page.url(), base + 'app/causal-lab/ns21-30/index.html');
+      await page.locator('#evidence .channel').first().waitFor({state:'attached'});
       assert.equal(await page.locator('#evidence .channel').count(), 5);
       assert.equal(await page.locator('#after').innerText(), 'Primärsensor');
       await page.locator('#case').selectOption('weakTap');
