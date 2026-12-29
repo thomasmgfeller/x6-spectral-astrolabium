@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N739–N748 · Zwei Wege, dasselbe Vorzeichen?
+
+Ab W tragen alle acht Wege zu X ein Minus und alle zwölf zu Y ein Plus. Bei Y bleibt die gemeinsame Vergangenheit auf zwei Arten einbettbar. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n739_n748_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n739_n748_v1_0/X6_SCALE_N739_N748.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n739_n748_v1_0/X6_SCALE_N739_N748_Pruefpaket.zip) · [GitHub](x6_scale_n739_n748_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N699–N738 · Was entscheidet die nächste Paarung?
 
 Ein gemeinsames Los kann die Partnerwahl koordinieren. Welche Paarung die kleinere Wirkung hat, hängt von der Zeitbedingung ab. Ein Interferenztest zeigt, welche Phase fehlt. **P3 HOLD**

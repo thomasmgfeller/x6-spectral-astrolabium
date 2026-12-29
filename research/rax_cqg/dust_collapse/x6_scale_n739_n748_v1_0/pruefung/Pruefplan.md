@@ -1,0 +1,8 @@
+# Vorab festgelegte Kriterien · N739–N748
+
+29.12.2026. Interne Festlegung vor der neuen Enumeration, keine externe Präregistrierung. Die vier Referenzwege und die Vermutung zum Vorzeichen sind bereits bekannt. Grundlage sind N738 (5681cdecfc0559a87a5055481d0a829b9cc38049), CST-DUST-MC-001, Variante II mit Λ = 0 als Vorgabe. P3 HOLD.
+
+1. Vergleiche W → A bzw. B → X und separat → Y. Unterscheide freie Endordnung, W als Teilmenge, W punktweise fixiert, Zwischenstufe und tatsächlich erhaltene Markierungen. Ein Unterschied auf einer feineren Ebene gilt nur mit begründeter Speicherung als Spur. Verlange konstruktive Identifikation oder trennende Invariante. Kontrolliere am vollständigen Kausalset.
+2. Erfasse alle 36 geordneten Fortsetzungen von W mit zwei ganzen Paarungen und alle 6⁴ beschrifteten Folgen vom leeren Start. Prüfe unabhängige Umbenennungen, vertauschte Einfügungen und echte Gegenfälle. Unterscheide beschriftete und unbeschriftete Zählung. Eine zweite Implementierung soll kritische Aussagen unabhängig überprüfen.
+3. Prüfe die vorgeschlagene Signatur mit allen 36 Umbenennungen, beiden konkreten Wegprodukten je Ausgang und der Eindeutigkeit auf den relevanten Klassen. Erforderlich sind gleiche Produkte bei X, entgegengesetzte bei Y sowie eine wohldefinierte Zuordnung. Ein einziger Gegenfall widerlegt die behauptete Zwangsläufigkeit. Trenne Interpretation als Phasenregel, Wirkungsunterschied und Dephasierung.
+4. Keine Phasenanpassung, keine nachträgliche Auswahl günstiger Repräsentanten. Kein Schluss von Matrixhäufigkeiten auf physische Wahrscheinlichkeiten. Fehlende Auslese, Modellannahmen, Abbrüche und nicht ausgeführte Tests ausweisen. Abschluss mit N748.
