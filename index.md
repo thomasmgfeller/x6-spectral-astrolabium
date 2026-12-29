@@ -3,7 +3,7 @@ Inspect the evidence.
 
 X6 Spectral Astrolabium is an open research hub for signals, graphs and causal orders. Start with a browser experiment, explore a research module, or reproduce a finite reference calculation.
 
-**29 December 2026** · [X6-SCALE N789–N798 · Do all nine pairs occur without a fixed first round?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n789_n798_v1_0/)
+**29 December 2026** · [X6-SCALE N799–N808 · Does energy enforce the round rule?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n799_n808_v1_0/)
 
 **X6-QGC-01 · Visual atlas** · [View all 7 plates (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/index.html#bildatlas) · [Visual atlas · PDF (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Bildatlas.pdf) · [Images and verification code · ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/X6_QGC_01_Visualisierungen.zip)
 
@@ -146,6 +146,17 @@ The four-event diamond recovers the gauge-invariant flux phase to roundoff in al
 ## CST-DUST · Dust ball · How does classical, dynamical spacetime with matter emerge from discrete events?
 
 A collapsing dust ball makes this question measurable. If two balls start at the same radius but have different masses, how large is each after the same dust proper time? In the 23-event model the investigation starts at event 21. It carries dust and has no successor.
+
+### X6-SCALE N799–N808 · Does energy enforce the round rule?
+
+29 December 2026
+
+Energy falls in 335,516 additional cases rejected by the rule. A separate equality test reproduces every decision. N803 STOP for the physical derivation.
+
+**P3 HOLD · Internal model test.**
+
+- [Study and reproduction kit →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n799_n808_v1_0/index.html)
+- [Test the same contact twice →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n799_n808_v1_0/index.html#rechner)
 
 ### X6-SCALE N789–N798 · Do all nine pairs occur without a fixed first round?
 

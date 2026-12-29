@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Was sperrt einen zweiten Kontakt? · X6-SCALE N799–N808</title>
+<meta name="description" content="N803 STOP. Die Zählerregel N616 lässt sich algebraisch nachbilden. Im vorbereiteten X6-Modell kann ein verbotener zweiter Kontakt dennoch entstehen.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#102f3e;font:17px/1.57 system-ui,sans-serif}
+nav,main,footer{width:min(92%,900px);margin:auto}a{color:#035d56;text-underline-offset:.22em}
+nav,.row,footer,.links,.meta{display:flex;gap:.8rem;justify-content:space-between;align-items:center;flex-wrap:wrap}nav,footer,.links{padding:1.25rem 0}
+header{background:#102f3e;color:white;border-radius:10px;padding:clamp(1.3rem,4.5vw,2.8rem)}
+h1,h2{font:normal clamp(2.1rem,5.9vw,3.9rem)/1.08 Georgia,serif;margin:.52em 0}
+h2{font-size:clamp(1.55rem,3.8vw,2.28rem);line-height:1.18}header p{max-width:63ch;font-size:1.13rem;margin-bottom:0}
+.meta,small{font:bold .82rem/1.5 system-ui;letter-spacing:.055em;color:#04655c}.meta{color:#9ce4d4}
+section{padding:1.65em 0;border-bottom:1px solid #bbcaca}p{max-width:75ch}
+article{background:white;border:1px solid #d6e0dd;border-radius:.55em;padding:clamp(.8em,3vw,1.4em)}
+button{font:inherit;min-height:46px;color:#034c49;border:1px solid #7faaa3;background:#fff;padding:.4em .85em;border-radius:2rem;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#05665a;border-color:#05665a}button:hover{box-shadow:0 0 0 2px #93cfc2}button:focus-visible,a:focus-visible{outline:3px solid #c85523;outline-offset:3px}
+.controls{display:flex;gap:.48rem;flex-wrap:wrap;margin:1.05rem 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #cad7d4;padding:.7em .42em}th:first-child,td:first-child{text-align:left}
+.links{justify-content:start;gap:1.15rem}footer{font-size:.92rem}
+.note{border-left:4px solid #cf693e;padding-left:1rem}
+
+html[lang=de] [lang=en],html[lang=en] [lang=de]{display:none}
+.controls{margin:0}nav button{font-size:.9rem;min-width:3.2rem}
+td,th{overflow-wrap:anywhere}td{white-space:nowrap}.links{row-gap:.55rem}
+article{display:grid;grid-template-columns:minmax(230px,.85fr) 1.3fr;gap:2rem;align-items:center}
+article p{margin:.5rem 0}.controls{margin:.35rem 0 1rem}
+#verdict{display:block;font:normal clamp(1.8rem,4.7vw,2.85rem)/1.12 Georgia,serif;color:#963f1d}
+#example[data-first=cc] #verdict{color:#045d52}
+.graph{max-width:360px;margin:auto;width:100%}
+.graph svg{width:100%;display:block}.graph text{text-anchor:middle;font:600 18px system-ui;fill:#102f3e}
+.graph circle{stroke:#437c76;fill:#f0f6f5;stroke-width:2}
+.graph .old{stroke:#102f3e;stroke-width:5}.graph .new{stroke:#ad4d22;stroke-dasharray:8 6;stroke-width:4}
+[data-first=cc] .graph .new{stroke:#04655c}
+[data-first=cc] .firstAA,[data-first=aa] .firstCC{display:none}
+[data-first=aa] #leftA,[data-first=aa] #rightA,[data-first=cc] #leftC,[data-first=cc] #rightC{fill:#ffdcaa;stroke:#7b4013}
+.key{font-size:.9rem;line-height:1.4;text-align:center}
+@media(max-width:640px){body{font-size:16px}th,td{padding:.7em .18em;font-size:.88em}button{padding:.4em .68em}.meta{font-size:.76rem}article{grid-template-columns:1fr;gap:.6rem}.graph{max-width:255px}}
+</style></head><body>
+<nav><a lang="de" href="../../../../de/index.html#cst-dust-collapse">← X6 Spectral Astrolabium</a><a lang="en" href="../../../../index.html#cst-dust-collapse">← X6 Spectral Astrolabium</a>
+<div role="group" aria-label="Sprache / Language" class="controls"><button id="de" aria-pressed="true" aria-label="Deutsch">DE</button><button id="en" aria-pressed="false" aria-label="English">EN</button></div></nav>
+<main><header><div class="meta"><span>X6-SCALE　N799–N808</span><time datetime="2026-12-29"><span lang="de">29. Dezember 2026</span><span lang="en">29 December 2026</span></time><span>P3 HOLD</span></div>
+<h1><span lang="de">Was sperrt einen zweiten Kontakt?</span><span lang="en">What blocks a second contact?</span></h1>
+<p><span lang="de">Wer einen Zweig erneut benutzt, setzt im vorbereiteten Schalter weniger Energie frei. Trotzdem läuft der Schalter durch. Die geprüften Gleichungen erklären die Sperre der Rundenregel bisher nicht.</span><span lang="en">Reusing a branch releases less energy in the prepared switch. Yet the switch still completes its motion. The equations tested here do not explain how the round rule blocks a contact.</span></p></header>
+<div class="links"><a href="#rechner"><span lang="de">AB testen</span><span lang="en">Test AB</span></a><a href="X6_SCALE_N799_N808.pdf"><span lang="de">Bericht (PDF)</span><span lang="en">Report (PDF, DE)</span></a><a href="X6_SCALE_N799_N808_Pruefpaket.zip"><span lang="de">Prüfpaket (ZIP)</span><span lang="en">Verification kit (ZIP)</span></a></div>
+<section id="ergebnis"><small>01　/　N799–N801</small>
+<h2><span lang="de">Wie viele Vorschläge bestehen den Test?</span><span lang="en">How many proposals pass the test?</span></h2>
+<p><span lang="de">Jeder Kontakt verbindet einen linken mit einem rechten Zweig. Auf jeder Seite gibt es drei Zweige. Nach N616 darf ein Vorschlag nur die bisher am seltensten genutzten Zweige einsetzen und jeden davon höchstens einmal. Wir prüfen alle 512 Teilmengen der neun Paare in 704 erreichbaren Zuständen, einschliesslich des Stopps.</span><span lang="en">Each contact joins a left branch to a right branch. Each side has three branches. N616 permits only the least used branches on each side, each at most once per proposal. We test all 512 subsets of the nine pairs in 704 reachable states, including the stop state.</span></p>
+<table><thead><tr><th scope="col"><span lang="de">Kriterium</span><span lang="en">Criterion</span></th><th scope="col"><span lang="de">Fälle</span><span lang="en">Cases</span></th></tr></thead><tbody>
+<tr><th scope="row"><span lang="de">Geprüfte Kombinationen</span><span lang="en">Combinations tested</span></th><td>360 448</td></tr>
+<tr><th scope="row"><span lang="de">Nichtleer, Last eingehalten, Endenergie tiefer</span><span lang="en">Nonempty, load within limit, lower final energy</span></th><td>339 068</td></tr>
+<tr><th scope="row"><span lang="de">Davon laut N616 abgelehnt</span><span lang="en">Of these, rejected by N616</span></th><td>335 516</td></tr>
+<tr><th scope="row"><span lang="de">Laut N616 erlaubt</span><span lang="en">Allowed by N616</span></th><td>3 552</td></tr></tbody></table>
+<p><span lang="de">Die Zahlen zählen Eingaben. Eine niedrigere Endenergie sagt allein weder eine Bewegung noch eine Wahrscheinlichkeit voraus.</span><span lang="en">These figures count inputs. Lower final energy alone predicts neither motion nor a probability.</span></p></section>
+<section id="rechner"><small>02　/　N802</small>
+<h2><span lang="de">Darf AB folgen?</span><span lang="en">May AB come next?</span></h2>
+<p><span lang="de">Der erste Buchstabe bezeichnet den linken Zweig, der zweite den rechten. Alle starten unbenutzt. Wähle den ersten Kontakt. Der nächste Vorschlag bleibt AB.</span><span lang="en">The first letter names the left branch and the second names the right one. All branches start unused. Choose the first contact. The next proposal stays AB.</span></p>
+<article id="example" data-first="aa">
+<div class="graph" aria-hidden="true">
+<svg viewBox="0 0 280 205">
+<path class="old firstAA" d="M37 37H243"/><path class="old firstCC" d="M37 167H243"/>
+<path class="new" d="M37 37L243 102"/>
+<circle id="leftA" cx="37" cy="37" r="23"/><circle cx="37" cy="102" r="23"/><circle id="leftC" cx="37" cy="167" r="23"/>
+<circle id="rightA" cx="243" cy="37" r="23"/><circle cx="243" cy="102" r="23"/><circle id="rightC" cx="243" cy="167" r="23"/>
+<text x="37" y="43">A</text><text x="37" y="108">B</text><text x="37" y="173">C</text>
+<text x="243" y="43">A</text><text x="243" y="108">B</text><text x="243" y="173">C</text></svg>
+<div class="key"><span lang="de">Durchgezogen ist der erste Kontakt, gestrichelt der Vorschlag AB.</span><span lang="en">The solid line is the first contact. The dashed line is the proposal AB.</span></div>
+</div>
+<div><small><span lang="de">ERSTER KONTAKT</span><span lang="en">FIRST CONTACT</span></small>
+<div class="controls" role="group" aria-label="Erster Kontakt / First contact"><button id="aa" aria-pressed="true">AA</button><button id="cc" aria-pressed="false">CC</button></div>
+<small><span lang="de">REFERENZREGEL N616</span><span lang="en">REFERENCE RULE N616</span></small>
+<div aria-live="polite" aria-atomic="true"><strong id="verdict">AB abgelehnt</strong><p id="hint">AA hat links A belegt. Der Vorschlag AB würde diesen Zweig ein zweites Mal verwenden.</p></div></div></article>
+<p><span lang="de">Die Anzeige folgt der Zählerregel. In der strikten Vergangenheit von AB liegen in beiden Fällen dieselben 64 Orte mit denselben Uhren und Gewichten. Der erste Kontakt gehört nie dazu. Die volle Reaktion am linken A ändert sich zwar durch AA. Wie diese Information AB rechtzeitig erreicht, bleibt offen.</span><span lang="en">The display follows the counter rule. In both cases AB has the same 64 ancestors, with identical clocks and weights. The first contact is absent from both pasts. AA does change the full reaction at A on the left. How that information could reach AB in time remains open.</span></p></section>
+<section><small>03　/　N800 · N802</small><h2><span lang="de">Was passiert im vorbereiteten Schalter?</span><span lang="en">What happens in the prepared switch?</span></h2>
+<p><span lang="de">Bei jedem gemeinsamen Zweig erhöht die Überlappung die Energiebilanz des mechanischen Trägers um rund 1,6961 Modelleinheiten. Die ursprüngliche X6-Wirkung ändert sich in allen drei Versuchen gleich. Mit der jeweils vorgegebenen Kopplung durchläuft der Schalter auch die beiden nach N616 verbotenen Folgen.</span><span lang="en">Each shared branch adds about 1.6961 model units to the energy balance of the mechanical support. The original X6 action changes equally in all three trials. With its coupling preset for each sequence, the switch completes even the two sequences forbidden by N616.</span></p>
+<table><thead><tr><th scope="col"><span lang="de">Folge</span><span lang="en">Sequence</span></th><th scope="col">N616</th><th scope="col"><span lang="de">Schaltenergie am Ende</span><span lang="en">Final kinetic energy of the switch</span></th></tr></thead><tbody>
+<tr><th scope="row">AA → BB</th><td><span lang="de">erlaubt</span><span lang="en">allowed</span></td><td><span lang="de">1 257,58</span><span lang="en">1,257.58</span></td></tr>
+<tr><th scope="row">AA → AB</th><td><span lang="de">gesperrt</span><span lang="en">blocked</span></td><td><span lang="de">1 255,89</span><span lang="en">1,255.89</span></td></tr>
+<tr><th scope="row">AA → AA</th><td><span lang="de">gesperrt</span><span lang="en">blocked</span></td><td><span lang="de">1 254,19</span><span lang="en">1,254.19</span></td></tr>
+</tbody></table>
+<p><span lang="de">Auch eine gemeinsame Prüfung der Kontakte liefert keine Sperre. Beim Start bestehen alle 84 Vorschläge mit drei Paaren die statischen Tests mit gestützten Uhren. N616 erlaubt davon sechs. Nach AA und BB lehnt die Regel das Bündel {CC, AB} ab. Einzeln ist zuerst CC und danach AB erlaubt. Beide Belegungen wären am Ende gleich.</span><span lang="en">Testing the contacts together also fails to enforce the rule. At the start, all 84 three-pair proposals satisfy the static checks with supported clocks. N616 allows six. After AA and BB the rule rejects the bundle {CC, AB}, yet allows CC followed by AB as separate steps. The resulting occupancies would be identical.</span></p></section>
+<section><small>04　/　N803 STOP · N808</small>
+<h2><span lang="de">Wo endet die Herleitung?</span><span lang="en">Where does the derivation stop?</span></h2>
+<p><span lang="de">Ein algebraischer Vergleich des Überlappungsterms mit dem Wert für kollisionsfreie Nutzung der am wenigsten belegten Zweige bildet N616 in allen Fällen exakt ab, wenn auch leere Angebote und der Stopp berücksichtigt werden. Eine physikalische Bedingung, die diesen Vergleich rechtzeitig durchführt und durchsetzt, fehlt.</span><span lang="en">Comparing the overlap term with its value for collision-free use of the least used branches reproduces N616 exactly, including checks for empty offers and the stop state. The model lacks a physical mechanism to perform and enforce that comparison in time.</span></p>
+<p class="note"><strong>N804–N807 NOT_RUN.</strong> <span lang="de">Die bedingten statistischen Ergebnisse aus N783 und N793 bleiben bestehen. Eine autonome Erzeugung der Rundenregel und ein experimenteller Nachweis bleiben offen.</span><span lang="en">The conditional statistical findings from N783 and N793 stand. Autonomous generation of the round rule and experimental validation remain open.</span></p>
+<p><strong>P3 HOLD</strong> · <span lang="de">Variante II mit vorgegebenem Λ = 0</span><span lang="en">Variant II with Λ = 0 imposed</span> · N773 STOP · N774–N777 NOT_RUN</p>
+<div class="links"><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n799_n808_v1_0/pruefung/Herleitung.md"><span lang="de">Herleitung</span><span lang="en">Derivation (DE)</span></a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n799_n808_v1_0/pruefung/N803.md"><span lang="de">Beschluss N803</span><span lang="en">N803 decision (DE)</span></a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n799_n808_v1_0/pruefung/Entscheidung.md"><span lang="de">Abschlussurteil</span><span lang="en">Assessment (DE)</span></a><a href="SHA256SUMS">SHA-256</a></div></section>
+<section id="intervalle"><small>05　/　N794 · BDG · MM</small>
+<h2><span lang="de">Was unterscheidet die fünf Endklassen?</span><span lang="en">What distinguishes the five final classes?</span></h2>
+<p><span lang="de">Alle fünf Ordnungen haben 207 Orte, 4 282 Relationen und dasselbe Intervallhistogramm. Die vier unteren Schichten zählen 272, 312, 364 und 338 Paare. Die 4D-BDG-Klammer beträgt −377. Der Ordnungsanteil 4 282 / 21 321 entspricht formal einer Dimension von 3,159. Eine Raumzeitdimension ist damit nicht nachgewiesen.</span><span lang="en">All five orders have 207 elements, 4,282 relations and identical interval histograms. The first four layers count 272, 312, 364 and 338 pairs. The 4D BDG bracket equals −377. The ordering fraction 4,282 / 21,321 formally gives 3.159 dimensions. This does not establish a spacetime dimension.</span></p>
+<p><span lang="de">Je nach Klasse haben 0, 2, 3, 5 oder 9 Kontaktpaare alle 64 Vorfahren gemeinsam. Diese Zahl misst die Konzentration der Paarungen. Eine Zuordnung zum Staubstrom ist offen.</span><span lang="en">Depending on the class, 0, 2, 3, 5 or 9 contact pairs share all 64 ancestors. This measures how concentrated the pairings are. A link to dust flux remains open.</span></p>
+<div class="links"><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n799_n808_v1_0/pruefung/Artefakte.md"><span lang="de">Formeln und Quellen</span><span lang="en">Formulae and sources (DE)</span></a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n799_n808_v1_0/pruefung/bdg_dimension.py">bdg_dimension.py</a></div></section>
+</main><footer><a href="../x6_scale_n789_n798_v1_0/index.html">← <span lang="de">Vorstudie N798</span><span lang="en">Previous study N798</span></a><a href="../../../../de/index.html#cst-dust-collapse">DE · Übersicht</a><a href="../../../../index.html">EN · Overview</a></footer>
+<script>
+const by=id=>document.getElementById(id);
+const root=document.documentElement;
+const titles={de:document.title,en:'What blocks a second contact? · X6-SCALE N799–N808'};
+const replies={
+ de:{aa:['AB abgelehnt','AA hat links A belegt. Der Vorschlag AB würde diesen Zweig ein zweites Mal verwenden.'],cc:['AB erlaubt','CC belegt die beiden C-Zweige. A links und B rechts sind noch unbenutzt.']},
+ en:{aa:['AB rejected','AA has used A on the left. AB would reuse that branch.'],cc:['AB allowed','CC uses both C branches. A on the left and B on the right are still unused.']}
+};
+let first='aa';
+function render(){
+ for(const id of ['de','en','aa','cc'])by(id).setAttribute('aria-pressed',String(id===first||id===root.lang));
+ document.title=titles[root.lang];
+ by('example').setAttribute('data-first',first);
+ const [label,explanation]=replies[root.lang][first];
+ by('verdict').textContent=label;
+ by('hint').textContent=explanation;
+}
+for(const id of ['aa','cc'])by(id).onclick=()=>{first=id;render()};
+for(const id of ['de','en'])by(id).onclick=()=>{root.lang=id;render()};
+if(location.hash==='#en')root.lang='en';
+render();
+</script></body></html>
