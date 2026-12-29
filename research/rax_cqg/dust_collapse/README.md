@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N769–N778 · Was ändert der Tausch zweier Kontakte?
+
+Beide Wege führen zur selben Ordnung. Die Zählerregel verwirft einen Weg. Als strikter Filter verletzt sie bei positivem Endgewicht die klassische Pfadkovarianz. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n769_n778_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n769_n778_v1_0/X6_SCALE_N769_N778.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n769_n778_v1_0/X6_SCALE_N769_N778_Pruefpaket.zip) · [GitHub](x6_scale_n769_n778_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N759–N768 · Welche Kontakte kamen zuerst?
 
 Vorgegebene Zwischenstände reagieren verschieden auf Änderungen der Zweigzeiten. Kein Ort empfängt zwei neue Kontakte. Ein interner Speicher ist nicht nachgewiesen. **P3 HOLD**

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ein Tausch als Test der Kovarianz · X6-SCALE N769–N778</title>
+<meta name="description" content="Vier Kontakte, zwei Reihenfolgen. Was geschieht beim Tausch von CC und AB unter der Zählerregel N616?">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#102f3e;font:17px/1.57 system-ui,sans-serif}
+nav,main,footer{width:min(92%,900px);margin:auto}a{color:#035d56;text-underline-offset:.22em}
+nav,.row,footer,.links,.meta{display:flex;gap:.8rem;justify-content:space-between;align-items:center;flex-wrap:wrap}nav,footer,.links{padding:1.25rem 0}
+header{background:#102f3e;color:white;border-radius:10px;padding:clamp(1.3rem,4.5vw,2.8rem)}
+h1,h2{font:normal clamp(2.1rem,5.9vw,3.9rem)/1.08 Georgia,serif;margin:.52em 0}
+h2{font-size:clamp(1.55rem,3.8vw,2.28rem);line-height:1.18}header p{max-width:63ch;font-size:1.13rem;margin-bottom:0}
+.meta,small{font:bold .82rem/1.5 system-ui;letter-spacing:.055em;color:#04655c}.meta{color:#9ce4d4}
+section{padding:1.65em 0;border-bottom:1px solid #bbcaca}p{max-width:75ch}
+article{background:white;border:1px solid #d6e0dd;border-radius:.55em;padding:clamp(.8em,3vw,1.4em)}
+button{font:inherit;min-height:46px;color:#034c49;border:1px solid #7faaa3;background:#fff;padding:.4em .85em;border-radius:2rem;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#05665a;border-color:#05665a}button:hover{box-shadow:0 0 0 2px #93cfc2}button:focus-visible,a:focus-visible{outline:3px solid #c85523;outline-offset:3px}
+.controls{display:flex;gap:.48rem;flex-wrap:wrap;margin:1.05rem 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #cad7d4;padding:.7em .42em}th:first-child,td:first-child{text-align:left}
+.links{justify-content:start;gap:1.15rem}footer{font-size:.92rem}
+.note{border-left:4px solid #cf693e;padding-left:1rem}
+#steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;list-style:none;padding:0;text-align:center}
+#steps li{padding:.68rem .15rem;border-radius:6px;line-height:1.4;color:#084e46;background:#dcf1e9;border:1px solid #9dcbbd}
+#steps b{display:block;font:700 1.6rem/1.5 system-ui}
+#steps span{font-size:.88rem}
+#steps .fail,.read.fail{color:#743213;background:#ffebd7;border-color:#ca7d4b}
+#steps .later{color:#53646c;background:#fafafa;border:1px dashed #97a4a8}
+.read{padding:1rem;background:#eef5f2;border-radius:.46rem;margin-top:1rem;color:#034c49}
+.read p{margin:.25rem 0}.read strong{font-size:1.3rem}
+article>p:first-child{margin-top:0}article>p:last-child{margin-bottom:0}
+@media(max-width:560px){body{font-size:16px}th,td{padding:.6em .2em;font-size:.9em}button{padding:.4em .68em}.meta{font-size:.76rem}#steps{gap:.3rem}#steps span{font-size:.78rem}#steps b{font-size:1.3rem}}
+</style></head><body>
+<nav><a href="../../../../de/index.html#cst-dust-collapse">← X6 Spectral Astrolabium</a><a href="../x6_scale_n759_n768_v1_0/index.html">Vorstudie N768</a></nav>
+<main><header><div class="meta"><span>X6-SCALE　N769–N778</span><time datetime="2026-12-29">29. Dezember 2026</time><span>P3 HOLD</span></div>
+<h1>Was ändert ein einziger Tausch?</h1>
+<p>Wir vergleichen zwei von 24 möglichen Reihenfolgen derselben vier Kontakte. Beide ergeben dieselbe Kausalordnung. Die Zählerregel N616 lässt nur eine der beiden Folgen zu. Das hat Folgen für die Deutung als klassisches Wachstum.</p></header>
+<div class="links"><a href="#rechner">CC und AB tauschen</a><a href="X6_SCALE_N769_N778.pdf">Bericht (PDF)</a><a href="X6_SCALE_N769_N778_Pruefpaket.zip">Prüfpaket (ZIP)</a></div>
+<section id="ergebnis"><small>01　/　DER BEFUND</small><h2>Eine Ordnung, verschiedene Wege</h2>
+<p>AB verbindet A links mit B rechts. Zu Beginn sind AA, BB und CC bereits vorhanden. Dann kommt jedes der neun möglichen Paare genau einmal neu hinzu. Keiner der neuen Kontakte ist kausaler Vorgänger eines anderen. Die Ordnung erlaubt deshalb jede Abfolge der neun Zusätze.</p>
+<table><thead><tr><th>Was zählt?</th><th>Alle Folgen</th><th>Mit N616</th></tr></thead>
+<tbody><tr><td>Einzelfolgen</td><td>362 880</td><td>2 592</td></tr>
+<tr><td>Dreier in fester Folge</td><td>1 680</td><td>12</td></tr>
+<tr><td>Dreier ohne Reihenfolge</td><td>280</td><td>2</td></tr></tbody></table>
+<p>Hier bleiben alle 201 Anfangsorte fest. In der zweiten Zeile vergessen wir die Reihenfolge innerhalb jedes Dreiers, in der dritten auch die Reihenfolge der Dreier. Die Tabelle zählt Möglichkeiten. Sie liefert keine Wahrscheinlichkeiten.</p></section>
+<section id="rechner"><small>02　/　INTERAKTIVE GEGENPROBE</small><h2>Welcher Kontakt darf als Dritter folgen?</h2>
+<article><p>Jeder Zweig startet mit einem Einsatz. N616 akzeptiert ein Paar nur, wenn beide Zweige auf ihrer jeweiligen Seite den kleinsten Zählerstand haben. Nach AA und BB stehen links und rechts A und B bei zwei, C erst bei eins.</p>
+<div class="controls" role="group" aria-label="Reihenfolge der Einzelkontakte"><button id="original" aria-pressed="true">CC vor AB</button><button id="tausch" aria-pressed="false">AB vor CC</button></div>
+<ol id="steps" aria-label="Prüfung der vier Einfügungen"></ol>
+<div class="read" id="reading" aria-live="polite" aria-atomic="true">
+<strong id="verdict">Vier Erfolge</strong><p id="hint">CC schliesst die Lücke auf beiden Seiten. Nun sind alle Zähler gleich und AB ist zulässig.</p></div>
+<p>Wir prüfen eine Folge lückenloser Erfolge bis zur ersten Ablehnung. Bei einem abgelehnten Vorschlag würde das vollständige Protokoll einen neuen Versuch erlauben.</p></article>
+<p>Als vorgegebene Ordnungen führen beide Folgen zu denselben 205 Orten. Der Tausch bewahrt alle Elternpaare. Die Folge mit AB an dritter Stelle scheitert jedoch am Filter.</p></section>
+<section><small>03　/　DIE BEDINGUNG</small><h2>Wann widerspricht das der Kovarianz?</h2>
+<p>Im klassischen sequentiellen Wachstum nach Rideout und Sorkin muss das Produkt der einzelnen Übergangswahrscheinlichkeiten für alle natürlichen Wege zur selben Ordnung gleich sein. Ist dieses Produkt positiv, darf keiner der Wege dorthin einen Schritt mit Gewicht null enthalten.</p>
+<p class="note"><strong>N773 STOP.</strong> Wer N616 als strikte Zulassungsregel für solche Einzelgeburten übernimmt, schliesst den Weg über AB aus. Bei erreichbarer Präparation und positivem Gewicht der gemeinsamen Endordnung entsteht ein Widerspruch. Sind alle Pfadprodukte null, entfällt dieser Schluss.</p>
+<p>Das ursprüngliche Versuchsmodell kennt auch Warteversuche und gleichzeitige Mehrfachvorschläge. Eine Übertragung auf ein normiertes Gesetz für Einzelgeburten bleibt offen. Zwei unabhängige Rechnungen bestätigen die 2 592 zugelassenen Einzelfolgen. In jeder scheitern genau die Tausche zwischen Platz 3 und 4 sowie zwischen Platz 6 und 7.</p></section>
+<section><small>04　/　N778 URTEIL</small><h2>Was bleibt offen?</h2>
+<p>Die Zählung allein erfordert keine zusätzlichen kausalen Verbindungen. Ob das Modell selbst eine Rundeneinteilung erzeugt und aufzeichnet, bleibt ungeklärt. Aus dem Test folgt keine Entscheidung für oder gegen Variante III.</p>
+<p>Die abhängigen Schritte N774–N777 bleiben NOT_RUN. N763 STOP gilt weiter.</p>
+<p><strong>P3 HOLD</strong> · Variante II mit vorgegebenem Λ = 0. Physischer Lauf, Pilotradien (0/8) und Kontrollpunkte (0/60) NOT_RUN.</p>
+<div class="links"><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n769_n778_v1_0/pruefung/Herleitung.md">Herleitung</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n769_n778_v1_0/pruefung/Entscheidung.md">Entscheidung</a><a href="SHA256SUMS">SHA-256</a></div></section>
+</main><footer><span>X6 Spectral Astrolabium · Interne Modellprüfung</span><a href="../../../../index.html">English overview</a></footer>
+<script>
+const by=id=>document.getElementById(id);
+const first=by('hint').textContent;
+function show(id){
+ const order=id==='original'?['AA','BB','CC','AB']:['AA','BB','AB','CC'];
+ for(const name of ['original','tausch'])by(name).setAttribute('aria-pressed',String(name===id));
+ const left=[1,1,1],right=[1,1,1];
+ let stopped=false;
+ by('steps').replaceChildren(...order.map((pair,i)=>{
+   const cell=document.createElement('li'), title=document.createElement('b'), text=document.createElement('span');
+   const a='ABC'.indexOf(pair[0]), b='ABC'.indexOf(pair[1]);
+   title.textContent=pair;
+   if(stopped){cell.className='later';text.textContent='offen'}
+   else if(left[a]===Math.min(...left) && right[b]===Math.min(...right)){
+     left[a]++;right[b]++;text.textContent='erlaubt';
+   }else{stopped=true;cell.className='fail';text.textContent='Stopp'}
+   cell.append(String(i+1),title,text);
+   return cell;
+ }));
+ by('reading').classList.toggle('fail',stopped);
+ by('verdict').textContent=stopped?'Stopp bei AB':'Vier Erfolge';
+ by('hint').textContent=stopped?'AB würde links A und rechts B zum dritten Mal nutzen. Beide Seiten verlangen zuerst C. Der Zählerstand bleibt auf beiden Seiten bei (2, 2, 1).':first;
+}
+for(const id of ['original','tausch'])by(id).onclick=()=>show(id);
+show('original');
+</script></body></html>
