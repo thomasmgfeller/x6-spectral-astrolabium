@@ -1,0 +1,10 @@
+# Prüfplan · X6-SCALE N699–N738
+
+Interne Festlegung vor den Rechnungen dieses Blocks am 29.12.2026. Keine externe Präregistrierung. Bezug ist PR 676, Commit 62caf7e677c0c6de0625d9dd94f18875406a1429. Das Prüfpaket N659–N698 bildet die Referenz. Variante II, Λ = 0 vorgegeben. Der Vertrag CST-DUST-MC-001 v0.1.0 bleibt massgebend. Geprüft werden endliche Modell- und Gegenrechnungen ohne physikalische Kalibrierung.
+
+1. Bei gleichem Auftrag BB müssen das entstandene und das ausgefallene Ereignis vor der nächsten Freigabe verschiedene, kausal zugängliche Spuren verursachen. Prüfe verspätete, fehlende und veraltete Signale und die Wirkung eines fehlenden Abschlusses. Weise neue Kopplungen aus. Fordere eine Bilanz für Sensor, Rückweg, Energie, Information und Wiederverwendung.
+2. Prüfe eine normierte Auswahl unter allen 36 unabhängigen Umbenennungen und die Zulässigkeit bis zur Stoppgrenze N616. Trenne zufällige Realisierung, gemeinsame Korrelation und physikalische Herstellung. Vergleiche mit unkoordinierten und deterministischen Kontrollen. Klassen sind keine Häufigkeiten.
+3. Prüfe die Wirkungsunterschiede bei vertauschten Zweigen, symmetrischen Daten und kontrollierten Störungen. Stationarität, Stabilität, Auswahl und Wachstum sind getrennte Kriterien. Keine neue Kopplung soll als Ableitung aus der Referenz gelten.
+4. Verlange für einen geschlossenen Lauf alle drei Nachweise zugleich einschliesslich erneuter Aktivierung ohne externe Entscheidung. Fehlen sie, bleibt dieser Versuch NOT_RUN. Prüfe dann streng begrenzte Teilmodelle. Ein Test mit Eingabefolge ersetzt keine Erzeugung. Kontrolliere den vorgeschlagenen Quantenübergang auf Norm und Skalarprodukte sowie die Messung gegen einen gleich informierten klassischen Vergleich. Eine Veränderung muss sich in einer zuvor bezeichneten zugänglichen Grösse zeigen.
+
+Gegenrechnungen prüfen kritische Resultate zusätzlich zur technischen Reproduktion. Änderungen und Abbrüche werden in der Entscheidung ausgewiesen. P3 bleibt getrennt zu bewerten.
