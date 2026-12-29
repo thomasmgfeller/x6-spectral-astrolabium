@@ -18,6 +18,12 @@
 
 [Open lab (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/index.html) · [Tests and assumptions](app/causal-lab/README.md) · [Signal benchmark](app/causal-lab/BENCHMARK.md) · [Language comparison](app/causal-lab/LANGUAGE.md)
 
+## X6-SCALE N799–N808 · Does energy enforce the round rule?
+
+Energy falls in 335,516 additional cases rejected by the rule. A separate equality test reproduces every decision. N803 STOP for the physical derivation. **P3 HOLD**
+
+[Study and reproduction kit →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n799_n808_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n799_n808_v1_0/X6_SCALE_N799_N808.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n799_n808_v1_0/X6_SCALE_N799_N808_Pruefpaket.zip) · [GitHub](research/rax_cqg/dust_collapse/x6_scale_n799_n808_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N789–N798 · Do all nine pairs occur without a fixed first round?
 
 All nine pairs occur once in 5.56% of prepared X6 runs and 12.16% of classical runs conditioned on the final structure. Independent random matchings reproduce the X6 distribution. **P3 HOLD**
