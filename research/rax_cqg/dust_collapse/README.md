@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N759–N768 · Welche Kontakte kamen zuerst?
+
+Vorgegebene Zwischenstände reagieren verschieden auf Änderungen der Zweigzeiten. Kein Ort empfängt zwei neue Kontakte. Ein interner Speicher ist nicht nachgewiesen. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n759_n768_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n759_n768_v1_0/X6_SCALE_N759_N768.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n759_n768_v1_0/X6_SCALE_N759_N768_Pruefpaket.zip) · [GitHub](x6_scale_n759_n768_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N749–N758 · Was macht drei Kontakte zur Runde?
 
 Neun Kontakte lassen zwei Einteilungen zu. Nach zwei bis sieben Ergänzungen unterscheidet ein Zwischenstand beide. Am Ende fehlt diese Information. **P3 HOLD**
