@@ -18,6 +18,12 @@
 
 [Open lab (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/index.html) · [Tests and assumptions](app/causal-lab/README.md) · [Signal benchmark](app/causal-lab/BENCHMARK.md) · [Language comparison](app/causal-lab/LANGUAGE.md)
 
+## X6-SCALE N579–N618 · Who carries the reaction forces?
+
+Two new clocks can balance while the load on the old endpoints more than doubles. None of the 280,935 layouts frees all three clocks under the stated conditions. N610 corrects a probability in N565. **P3 HOLD**
+
+[Study and reproduction kit (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n579_n618_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n579_n618_v1_0/X6_SCALE_N579_N618.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n579_n618_v1_0/X6_SCALE_N579_N618_Pruefpaket.zip) · [GitHub](research/rax_cqg/dust_collapse/x6_scale_n579_n618_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N539–N578 · How often can a contact be repeated?
 
 With external support, the same branches carry 42 contact and reader pairs. Rotating the load across three branches allows 78, the exact limit for the 45 layouts tested. The terminal site p still needs support. **P3 HOLD**

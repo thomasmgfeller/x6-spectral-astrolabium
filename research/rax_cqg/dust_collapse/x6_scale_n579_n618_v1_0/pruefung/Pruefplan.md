@@ -1,0 +1,10 @@
+# Prüfplan und Abbruchentscheidungen
+
+Interne Untersuchung am 29. Dezember 2026. Die vier Fragen waren vorgegeben. Die Auswahl der Beispiele, Fensterlänge, Stützkonstruktion und Zählerregel erfolgte explorativ. Keine externe Präregistrierung.
+
+1. N579–588. Für p vor z₁ vor z₂ ergänzen wir den N544-Elternraum um die Kante zwischen den Neuankömmlingen. N540 betraf p allein, N548 und N570–571 keine solchen geordneten Pakete. Erforderlich sind die eigene Nullgleichung jeder freien Uhr, positive innere Gewichte, Ordnung, Erhalt der 36 Ziele und der 118 geschützten frühen Reaktionen sowie die Lastschranke. Ein Vorzeichenwiderspruch beendet die weitere Suche nach vollständigen Lösungen. Als Kontrolle wird p gestützt.
+2. N589–598. Wegen des Ausschlusses wechseln wir zurück zur existierenden N514-Präparation. Wir vergleichen die Freigabe mit und ohne Kontakt. Ein Verlust der Zielbedingungen bei beliebig kurzer Bewegung beendet den strengen Lauf. Eine Langzeitintegration entfällt. Das Fenster wurde zur Trennung der Reaktionen bis auf 10⁻⁶ verkürzt.
+3. N599–608. Bei unveränderter Ausgangslage der Stämme prüfen wir ein zusätzliches mechanisches Modell mit zwei vorbereiteten Reserven. Sämtliche Kräfte, Speicherenergien und Schaltarbeit sowie der Translationsimpuls müssen bilanziert werden. Eine vorbereitete Umschaltung erfüllt die strengere Forderung nach Neubildung aus der Ordnung nicht.
+4. N609–618. Mit dem N559-Aufbau ohne Y zählen wir alle 512 Vorschläge und prüfen die lokalen Verteilungen sowie die vollständigen Dreierpaarungen neu. Die Korrektur N610 ergab sich bei dieser Prüfung. Wir vergleichen eine Entscheidung allein aus der Vergangenheit mit einem Verfahren mit zusätzlichem Speicher. Abbruch bei Ausschöpfung der Lastgrenze. Kein Rücksetzen früherer Reaktionen.
+
+Die analytische Zählung über verschachtelte Mengen prüft die Aufzählung der Eltern unabhängig. Die dynamische Rechnung baut die Reaktionen aus den Vorgängermengen neu auf. Die Energiedifferenz wird über die volle Wirkung und die neuen Spalten verglichen. Alle Modellrechnungen teilen Ausgangsdaten. Interne Gegenprüfungen ersetzen keine externe Replikation.

@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N579–N618 · Wer übernimmt die Rückwirkung?
+
+Zwei neue Uhren können im Gleichgewicht sein, während die Last an den alten Endorten auf mehr als das Doppelte steigt. In 280 935 Anordnungen scheitert die gemeinsame Freistellung unter den geprüften Bedingungen. N610 berichtigt eine Wahrscheinlichkeit in N565. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n579_n618_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n579_n618_v1_0/X6_SCALE_N579_N618.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n579_n618_v1_0/X6_SCALE_N579_N618_Pruefpaket.zip) · [GitHub](x6_scale_n579_n618_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N539–N578 · Wie oft lässt sich ein Kontakt wiederholen?
 
 Mit äusserer Stützung passen 42 Kontaktpaare auf dieselben Zweige. Wer die Last zyklisch verteilt, erreicht 78. Das ist die Obergrenze für die 45 geprüften Anordnungen. Der Endort p bleibt belastet. **P3 HOLD**
