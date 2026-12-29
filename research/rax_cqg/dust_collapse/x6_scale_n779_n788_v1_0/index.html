@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neun verschiedene Elternpaare · X6-SCALE N779–N788</title>
+<meta name="description" content="Die bedingte Wahrscheinlichkeit für neun verschiedene Elternpaare beträgt 1/18 unter N616 und 4/45 beim geprüften klassischen Wachstum.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#102f3e;font:17px/1.57 system-ui,sans-serif}
+nav,main,footer{width:min(92%,900px);margin:auto}a{color:#035d56;text-underline-offset:.22em}
+nav,.row,footer,.links,.meta{display:flex;gap:.8rem;justify-content:space-between;align-items:center;flex-wrap:wrap}nav,footer,.links{padding:1.25rem 0}
+header{background:#102f3e;color:white;border-radius:10px;padding:clamp(1.3rem,4.5vw,2.8rem)}
+h1,h2{font:normal clamp(2.1rem,5.9vw,3.9rem)/1.08 Georgia,serif;margin:.52em 0}
+h2{font-size:clamp(1.55rem,3.8vw,2.28rem);line-height:1.18}header p{max-width:63ch;font-size:1.13rem;margin-bottom:0}
+.meta,small{font:bold .82rem/1.5 system-ui;letter-spacing:.055em;color:#04655c}.meta{color:#9ce4d4}
+section{padding:1.65em 0;border-bottom:1px solid #bbcaca}p{max-width:75ch}
+article{background:white;border:1px solid #d6e0dd;border-radius:.55em;padding:clamp(.8em,3vw,1.4em)}
+button{font:inherit;min-height:46px;color:#034c49;border:1px solid #7faaa3;background:#fff;padding:.4em .85em;border-radius:2rem;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#05665a;border-color:#05665a}button:hover{box-shadow:0 0 0 2px #93cfc2}button:focus-visible,a:focus-visible{outline:3px solid #c85523;outline-offset:3px}
+.controls{display:flex;gap:.48rem;flex-wrap:wrap;margin:1.05rem 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #cad7d4;padding:.7em .42em}th:first-child,td:first-child{text-align:left}
+.links{justify-content:start;gap:1.15rem}footer{font-size:.92rem}
+.note{border-left:4px solid #cf693e;padding-left:1rem}
+
+html[lang=de] [lang=en],html[lang=en] [lang=de]{display:none}
+.controls{margin:0}nav button{font-size:.9rem;min-width:3.2rem}
+td,th{overflow-wrap:anywhere}article{display:grid;gap:1.1rem}
+article p{margin:0}#grid{display:grid;grid-template-columns:repeat(18,1fr);gap:clamp(3px,.75vw,8px)}
+#grid i{display:block;aspect-ratio:1;border-radius:50%;background:#e1e9e6}
+#grid .hit{background:#04655c}
+.read{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap}
+#verdict{font:normal clamp(2.6rem,7vw,4rem)/1 Georgia,serif;color:#04655c}
+.read p{flex:1 1 13em}.links{row-gap:.55rem}
+@media(max-width:560px){body{font-size:16px}th,td{padding:.6em .2em;font-size:.89em}button{padding:.4em .68em}.meta{font-size:.76rem}.read{gap:.6em}#grid{grid-template-columns:repeat(15,1fr)}}
+</style></head><body>
+<nav><a lang="de" href="../../../../de/index.html#cst-dust-collapse">← X6 Spectral Astrolabium</a><a lang="en" href="../../../../index.html#cst-dust-collapse">← X6 Spectral Astrolabium</a>
+<div role="group" aria-label="Sprache / Language" class="controls"><button id="de" aria-pressed="true" aria-label="Deutsch">DE</button><button id="en" aria-pressed="false" aria-label="English">EN</button></div></nav>
+<main><header><div class="meta"><span>X6-SCALE　N779–N788</span><time datetime="2026-12-29"><span lang="de">29. Dezember 2026</span><span lang="en">29 December 2026</span></time><span>P3 HOLD</span></div>
+<h1><span lang="de">Wie oft kommen alle neun Paare vor?</span><span lang="en">How often do all nine pairs occur?</span></h1>
+<p><span lang="de">Zwei Regeln beginnen mit denselben drei Kontakten. Sechs kommen hinzu. Am Ende ist jeder Zweig gleich oft beteiligt. Trotzdem unterscheiden sich die Chancen, dass jedes Elternpaar genau einmal vorkommt.</span><span lang="en">Two rules start with the same three contacts and add six more. Every branch ends up equally busy. Yet the chance of seeing each parent pair exactly once depends on the rule.</span></p></header>
+<div class="links"><a href="#rechner"><span lang="de">Regeln vergleichen</span><span lang="en">Compare rules</span></a><a href="X6_SCALE_N779_N788.pdf"><span lang="de">Bericht (PDF)</span><span lang="en">Report (PDF, DE)</span></a><a href="X6_SCALE_N779_N788_Pruefpaket.zip"><span lang="de">Prüfpaket (ZIP)</span><span lang="en">Verification kit (ZIP)</span></a></div>
+<section id="ergebnis"><small>01　/　<span lang="de">DER BEFUND</span><span lang="en">RESULT</span></small>
+<h2><span lang="de">Drei Treffer mehr pro 90</span><span lang="en">Three more hits per 90</span></h2>
+<p><span lang="de">Links und rechts gibt es je drei Zweige A, B und C. Die 201 Anfangsorte enthalten bereits AA, BB und CC. Ein neuer Kontakt wie AB verbindet A links mit B rechts. Alle neun Paarungen dürfen sich wiederholen. Wir betrachten nur Ergänzungen, in denen jeder Zweig am Ende genau zwei weitere Einsätze hat.</span><span lang="en">Each side has three branches A, B and C. The 201 initial elements already include AA, BB and CC. A new contact such as AB links left A to right B. All nine pairings may recur. We consider only extensions in which every branch has been used exactly twice more by the end.</span></p>
+<table><thead><tr><th scope="col"><span lang="de">Regel</span><span lang="en">Rule</span></th><th scope="col"><span lang="de">Günstige Fälle</span><span lang="en">Favourable cases</span></th><th scope="col"><span lang="de">Anteil</span><span lang="en">Probability</span></th></tr></thead><tbody>
+<tr><th scope="row">X6 · N616</th><td><span lang="de">2 von 36</span><span lang="en">2 of 36</span></td><td>1/18</td></tr>
+<tr><th scope="row">CSG</th><td><span lang="de">720 von 8 100</span><span lang="en">720 of 8,100</span></td><td>4/45</td></tr></tbody></table>
+<p><span lang="de">X6 zählt Paare vollständiger Runden. Beim klassischen sequentiellen Wachstum (CSG) zählen geordnete Folgen von sechs Geburten. In beiden Fällen genügt am Ende ein Blick auf die Elternmengen der neun Kontakte. Sind alle verschieden, ist das Ziel J erreicht. Geburtsnummern und Rundenmarken können entfallen.</span><span lang="en">X6 counts ordered pairs of completed rounds. Classical sequential growth (CSG) counts sequences of six births. Both use the same final test. If the nine contacts have nine distinct parent sets, event J occurs. Birth labels and round markers can be discarded.</span></p></section>
+<section id="rechner"><small>02　/　<span lang="de">VERGLEICH</span><span lang="en">COMPARISON</span></small>
+<h2><span lang="de">Wie gross ist der Unterschied?</span><span lang="en">How large is the difference?</span></h2>
+<article><div class="controls" role="group" aria-label="Regel / Rule"><button id="x6" aria-pressed="true">X6 · N616</button><button id="csg" aria-pressed="false">CSG</button></div>
+<div class="read" aria-live="polite" aria-atomic="true"><strong id="verdict">1/18</strong><p id="hint">5/90 · Zwei Rundensequenzen treffen das Ziel.</p></div>
+<div id="grid" aria-hidden="true"></div>
+<p><span lang="de">Ein Punkt steht für 1/90 der bedingten Wahrscheinlichkeit. Grün zeigt den Anteil für J. Die drei zusätzlichen grünen Punkte bei CSG entsprechen 1/30 oder rund 3,33 Prozentpunkten.</span><span lang="en">Each dot represents 1/90 of the conditional probability. Green marks the share for J. The three extra green dots for CSG amount to 1/30, about 3.33 percentage points.</span></p></article></section>
+<section><small>03　/　N783 PASS</small><h2><span lang="de">Warum darf man die Anteile vergleichen?</span><span lang="en">Why are the probabilities comparable?</span></h2>
+<p><span lang="de">Bei X6 endet eine Runde, sobald alle Zähler wieder gleich sind. Unabhängige Vorschläge ohne Versuchsfrist ergeben jede der sechs vollständigen Paarungen mit Wahrscheinlichkeit 1/6. Das gilt für die ganze geprüfte Vorschlagsfamilie. Abgelehnte Vorschläge kosten Versuche. Ein Erfolg kann mehrere Kontakte hinzufügen.</span><span lang="en">An X6 round ends when all counters are equal again. With fresh independent proposals and no deadline, each of the six complete matchings has probability 1/6 throughout the tested family. Rejections cost attempts. A successful proposal may add several contacts.</span></p>
+<p><span lang="de">Im klassischen Vergleich hat jeder neue Kontakt dieselben Anzahlen von Vorfahren und unmittelbaren Eltern, nämlich 64 und zwei. Nach Gleichung (12) von Rideout und Sorkin erhalten so alle zulässigen Folgen dasselbe Gewicht. Wir verlangen die Balance nur am Ende und setzen voraus, dass Anfang und Bedingung positive Wahrscheinlichkeit haben.</span><span lang="en">In the classical comparison each new contact has 64 ancestors and two immediate parents. Equation (12) of Rideout and Sorkin therefore assigns equal weight to the permitted sequences. We require balance only at the end. The initial order and the conditioning event must both have positive probability.</span></p>
+<p class="note"><span lang="de">N783 erlaubt den Vergleich fertiger Ordnungen unter diesen äusseren Bedingungen. Die Regel N616 als striktes klassisches Wachstum auf der blossen Ordnung bleibt gesperrt.</span><span lang="en">N783 permits comparison of completed orders under these external conditions. The earlier stop on interpreting N616 as strict classical growth on the bare order remains in force.</span></p></section>
+<section><small>04　/　N788</small><h2><span lang="de">Was unterscheidet die Modelle?</span><span lang="en">What distinguishes the models?</span></h2>
+<p lang="de">Es bleiben fünf Endklassen, wenn Zweignamen und die Markierung der Anfangskontakte entfallen. Hier genügt es, Kontaktpaare mit denselben Eltern zu zählen. Drei Kontakte mit denselben Eltern ergeben zum Beispiel drei solche Paare.</p>
+<p lang="en">Five classes remain when branch names and initial contact markers are removed. In this experiment, counting pairs of contacts that share both parents distinguishes the classes. Three contacts with the same parents contribute three such pairs.</p>
+<table><thead><tr><th scope="col"><span lang="de">Paare mit gleichen Eltern</span><span lang="en">Pairs sharing both parents</span></th><th scope="col">X6</th><th scope="col">CSG</th></tr></thead><tbody>
+<tr><th scope="row">0 (J)</th><td>1/18</td><td>4/45</td></tr>
+<tr><th scope="row">2</th><td>1/2</td><td>8/15</td></tr>
+<tr><th scope="row">3</th><td>1/6</td><td>1/5</td></tr>
+<tr><th scope="row">5</th><td>1/4</td><td>1/6</td></tr>
+<tr><th scope="row">9</th><td>1/36</td><td>1/90</td></tr>
+</tbody></table>
+<p lang="de">Bei mindestens fünf solchen Paaren liegt X6 um zehn Prozentpunkte über CSG. Das ist der grösste Unterschied, den eine Auswahl dieser Klassen erreichen kann. Er bleibt bei allen sechs möglichen Anfangspaarungen gleich. Für die feste Präparation AA, BB, CC stimmen die Verteilungen nach einer Zusatzrunde überein. Bei zwei bis acht Zusatzrunden unterscheiden sie sich jeweils.</p>
+<p lang="en">The probability of at least five such pairs is ten percentage points higher under X6. This is the largest gap for any selection of these classes. It holds for all six initial matchings. Starting from AA, BB, CC, the distributions agree after one extra round. They differ for each of two through eight extra rounds.</p>
+<p><span lang="de">Schon die Elternmengen der fertigen Ordnung unterscheiden die beiden Verteilungen. Die Studie legt den Anfang und das Beobachtungsfenster von aussen fest. Daraus folgt weder eine experimentelle Bestätigung noch ein Urteil über alle kovarianten Modelle.</span><span lang="en">The parent sets of the completed order already distinguish the two distributions. The study fixes the preparation and observation window externally. This offers no experimental confirmation or conclusion about all covariant models.</span></p>
+<p><strong>P3 HOLD</strong> · <span lang="de">Variante II mit vorgegebenem Λ = 0</span><span lang="en">Variant II with Λ = 0 imposed</span> · N773 STOP · N774–N777 NOT_RUN</p>
+<div class="links"><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n779_n788_v1_0/pruefung/Herleitung.md"><span lang="de">Herleitung</span><span lang="en">Derivation (DE)</span></a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n779_n788_v1_0/pruefung/N783.md"><span lang="de">Beschluss N783</span><span lang="en">N783 decision (DE)</span></a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n779_n788_v1_0/pruefung/Entscheidung.md"><span lang="de">Abschlussurteil</span><span lang="en">Assessment (DE)</span></a><a href="SHA256SUMS">SHA-256</a></div></section>
+</main><footer><a href="../x6_scale_n769_n778_v1_0/index.html">← <span lang="de">Vorstudie N778</span><span lang="en">Previous study N778</span></a><a href="../../../../de/index.html#cst-dust-collapse">DE · Übersicht</a><a href="../../../../index.html">EN · Overview</a></footer>
+<script>
+const by=id=>document.getElementById(id);
+const root=document.documentElement;
+const titles={de:document.title,en:'Nine distinct parent pairs · X6-SCALE N779–N788'};
+const details={
+ de:{x6:'5/90 · Zwei der 36 Rundenfolgen enthalten alle sechs fehlenden Paare.',csg:'8/90 · Die sechs fehlenden Paare dürfen in jeder der 720 Reihenfolgen auftreten.'},
+ en:{x6:'5/90 · Two of the 36 pairs of rounds cover all six missing pairs.',csg:'8/90 · The six missing pairs may occur in any of 720 orders.'}
+};
+let rule='x6';
+const dots=Array.from({length:90},()=>document.createElement('i'));
+by('grid').replaceChildren(...dots);
+function render(){
+ for(const id of ['de','en','x6','csg'])by(id).setAttribute('aria-pressed',String(id===rule||id===root.lang));
+ document.title=titles[root.lang];
+ by('verdict').textContent=rule==='x6'?'1/18':'4/45';
+ by('hint').textContent=details[root.lang][rule];
+ dots.forEach((dot,i)=>dot.classList.toggle('hit',i<(rule==='x6'?5:8)));
+}
+for(const id of ['x6','csg'])by(id).onclick=()=>{rule=id;render()};
+for(const id of ['de','en'])by(id).onclick=()=>{root.lang=id;render()};
+if(location.hash==='#en'||navigator.language.startsWith('en'))root.lang='en';
+render();
+</script></body></html>

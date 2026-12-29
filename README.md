@@ -18,6 +18,12 @@
 
 [Open lab (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/index.html) · [Tests and assumptions](app/causal-lab/README.md) · [Signal benchmark](app/causal-lab/BENCHMARK.md) · [Language comparison](app/causal-lab/LANGUAGE.md)
 
+## X6-SCALE N779–N788 · How often do all nine pairs occur?
+
+With the same preparation and final margins, X6 gives 1/18 and conditional classical growth gives 4/45. The difference survives removal of all birth labels. **P3 HOLD**
+
+[Study and reproduction kit →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n779_n788_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n779_n788_v1_0/X6_SCALE_N779_N788.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n779_n788_v1_0/X6_SCALE_N779_N788_Pruefpaket.zip) · [GitHub](research/rax_cqg/dust_collapse/x6_scale_n779_n788_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N769–N778 · What changes when two contacts swap places?
 
 Both paths reach the same order. The counter rule rejects one path. As a strict filter it conflicts with classical path covariance for a reachable endpoint. **P3 HOLD**
