@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N819–N828 · Kann ein Empfänger zwei Überlappungen unterscheiden?
+
+Nur ein Überlappungstyp erfüllt die Gleichgewichts- und Lastbedingungen. Keine der 361 anwendbaren Anschlussvorgaben liefert zwei zulässige Typen. N823 STOP. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n819_n828_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n819_n828_v1_0/X6_SCALE_N819_N828.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n819_n828_v1_0/X6_SCALE_N819_N828_Pruefpaket.zip) · [GitHub](x6_scale_n819_n828_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N809–N818 · Erkennt ein Kontakt die Vernetzung?
 
 Auf die gemeinsame Uhränderung reagieren alle neun Kontakte in den fünf Klassen gleich. Kein Ort kann zwei Antworten vergleichen. N813 STOP. **P3 HOLD**

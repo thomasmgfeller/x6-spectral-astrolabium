@@ -1,0 +1,21 @@
+# N819–828 · Interne Festlegung vor der neuen Rechnung
+
+30.12.2026, Zürich · Basis #685 5d84f3d4e78586d73f55d7e0b99ae9ec0eae989f. Variante II mit vorgegebenem Λ = 0. P3 HOLD. N773, N803, N813 STOP, N774–777, N804–807 und N814–817 NOT_RUN. Sämtliche bisherigen Sperren bleiben bestehen.
+
+## Ausgangswerte und Reichweite
+
+Zwei gehaltene 99er-Stämme mit r = 1,8 und q = 1,7 und neun X bei T ≈ 2,670704591. N794 und #684–685 ergeben 55 benannte Matrizen mit Randsummen drei, fünf freie Klassen D = 0,2,3,5,9, BDG-Klammer −377 und 4282 Relationen vor Erweiterung. Kein Ort sieht zwei X. 38,51,64 gemeinsame strikte Vorfahren entsprechen s = 0,1,2 geteilten Eltern. N631–638 prüfen ein X. N649–652 untersuchen vollständige Leser und ausgeglichene Profile. N653–656 liefern für drei ausgewählte X in einem anderen Aufbau eine gemeinsame stationäre Lösung mit Verschiebung ≈ 0,013505178 und tZ ≈ 2,954953454. N657 zeigt die Informationsgrenze eines partiellen Lesers. Keine Übertragung dieser Ergebnisse auf das neue Problem ohne Rechnung.
+
+## Versuch und Vergleich
+
+N819. Für jede Matrix alle 36 ungeordneten Paare verschiedener X, getrennte 208er-Ordnungen. Hauptfall Z direkt über beiden X ohne weitere Eltern. Kontrolle pro Zweig, den keines der beiden X erreicht, genau eine Wahl aus kein Zusatz, r oder q. Alle nichtleeren Zusatzmuster, ohne Anpassung an Klasse, Treffer oder Signal. Vergleiche ausschliesslich bei identischer Anschlussvorschrift. Dazu durchlaufe unabhängig von der Belegung alle vorab fixierten Sechsermasken über den Zweigen. Eine Maske ist nur dort anwendbar, wo sämtliche geforderten Anschlüsse direkt möglich sind. Kein Streichen redundanter Eltern, kein Auffüllen nach Ergebnis. Vergleiche für die Existenzfrage nur Paare mit derselben anwendbaren Maske, in derselben Stammpräparation, samt gemeinsamer Umbenennung. Auch die gröbere Kontrolle nach gleicher Anzahl r und q ausweisen. Ein Wechsel der Anschlusszahlen, die Anwendbarkeit allein oder das Fehlen einer Lösung sind keine zwei Ausgaben. Prüfung der lokalen Antwort (tZ, wZ), keine Vorgabe von D, s oder einer Paaridentität im Auswerter. Die externe Aufzählung setzt kein Eingabemass und keine autonome Wahl voraus.
+
+N820. Offene Intervalle und Schichten, gewichtete Wirkungs- und Reaktionsgleichungen mit der ursprünglichen X6-Konvention herleiten. Die Geometrie nach Erweiterung getrennt auswerten. N821. Alte Stammzeiten und sieben nicht gelesene X unverändert, ursprüngliche feste Gewichte erhalten, freie Gewichte neu lösen. X-Zeiten erst gehalten, dann gemeinsam mit Z frei. Keine Gleichheit der beiden Zeiten voraussetzen. Sämtliche zulässigen Wurzeln einschliessen oder ausschliessen. Strikte Zeitordnung, 0 < w < 1, Reaktionen aller Orte, 118 Schutzorte und 36 Ziele, beide p, Lastgrenze 25 000 und Rückwirkung prüfen. Bei festgehaltenen X Stützung kennzeichnen. Kein Schluss auf eine Bahn.
+
+N822. Exakte Enumeration der 1980 Grundfälle und aller Kontrollfälle mit geprüfter Reduktion, Multiplizitäten und unabhängiger Rechnung. Zweigpermutationen, Stammaustausch, Tausch der zwei X und identische Kopien mitsamt Eingaben transportieren. Nur vorhandene kostenfreie Werkzeuge. Pro Einzelrechnung maximal 600 s und 2 GiB, ganze Zahlen, rationale oder nach aussen einschliessende Intervallrechnung. Keine Stichproben als Beweis.
+
+## N823 · Harter Entscheid
+
+Schriftlich nach unabhängiger Gegenrechnung und fachlicher Prüfung, vor jeder abhängigen Arbeit aller Beteiligten. PASS nur bei mindestens zwei verschiedenen s mit zulässiger gemeinsamer freier Stationarität beider gelesenen X und Z, nachweisbar getrennten lokalen Werten bei identischer Anschlussvorschrift und erfüllten Zeit-, Gewichts-, Schutz-, Last- und Symmetriebedingungen. Haupt- und Kontrollfamilie getrennt urteilen. Keine Auswahl einer günstigen Wurzel, keine Kodierung der Antwort durch die Anschlüsse. STOP bei fehlender Trennung, Verletzung, ungesicherter Wurzelwahl, erforderlicher neuer Wechselwirkung, unentschiedenen Belegen oder Ressourcenmangel. Widerlegung und fehlende Daten trennen.
+
+Nur nach PASS N824 lokale Rekonstruktion, N825 Auswahl, N826 dynamische Erreichbarkeit, N827 Arbeitsbilanz. Bei STOP alle vier NOT_RUN. N828, Prüfung und Publikation folgen in jedem Fall. Kein Modellwechsel und keine Pilotfreigabe.

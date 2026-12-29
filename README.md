@@ -18,6 +18,12 @@
 
 [Open lab (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/index.html) · [Tests and assumptions](app/causal-lab/README.md) · [Signal benchmark](app/causal-lab/BENCHMARK.md) · [Language comparison](app/causal-lab/LANGUAGE.md)
 
+## X6-SCALE N819–N828 · Can a receiver tell two overlaps apart?
+
+Only one overlap type meets the stationary and load conditions. None of the 361 applicable connection patterns gives two valid types. N823 STOP. **P3 HOLD**
+
+[Study and reproduction kit →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n819_n828_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n819_n828_v1_0/X6_SCALE_N819_N828.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n819_n828_v1_0/X6_SCALE_N819_N828_Pruefpaket.zip) · [GitHub](research/rax_cqg/dust_collapse/x6_scale_n819_n828_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N809–N818 · Can one contact reveal the wiring?
 
 All nine contacts respond equally to the common clock shift across five classes. No site can compare two outputs. N813 STOP. **P3 HOLD**
