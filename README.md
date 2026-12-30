@@ -18,6 +18,12 @@
 
 [Open lab (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/index.html) · [Tests and assumptions](app/causal-lab/README.md) · [Signal benchmark](app/causal-lab/BENCHMARK.md) · [Language comparison](app/causal-lab/LANGUAGE.md)
 
+## X6-SCALE N899–N908 · What momentum reveals
+
+N903 PASS. Local momentum differences distinguish all 296 cases at W and Y. Both stay neutral for a constant input. A third stage reports a false signal under allowed preparation errors. **P3 HOLD**
+
+[Study and reproduction kit →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n899_n908_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n899_n908_v1_0/X6_SCALE_N899_N908.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n899_n908_v1_0/X6_SCALE_N899_N908_Pruefpaket.zip) · [GitHub](research/rax_cqg/dust_collapse/x6_scale_n899_n908_v1_0/pruefung/N903.md)
+
 ## X6-SCALE N889–N898 · When two clocks report a false signal
 
 N893 STOP. An internal comparison cancels shared disturbances. Independent preparation errors can trigger a signal at Y even with a constant input. All 296 free inputs remain readable. **P3 HOLD**

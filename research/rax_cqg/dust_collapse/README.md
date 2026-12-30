@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N899–N908 · Was der Impuls verrät
+
+N903 PASS. Die lokale Impulsdifferenz trennt alle 296 Fälle an W und Y. Bei konstantem Eingang bleibt die Anzeige neutral. Eine dritte Stufe meldet unter zulässigen Startfehlern ein falsches Signal. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n899_n908_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n899_n908_v1_0/X6_SCALE_N899_N908.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n899_n908_v1_0/X6_SCALE_N899_N908_Pruefpaket.zip) · [GitHub](x6_scale_n899_n908_v1_0/pruefung/N903.md)
+
 ## X6-SCALE N889–N898 · Wann zwei Uhren ein falsches Signal melden
 
 N893 STOP. Ein interner Vergleich unterdrückt gemeinsame Störungen. Bei unabhängigem Start kann Y trotz konstantem Eingang ein Signal melden. Alle 296 freien Eingaben bleiben richtig lesbar. **P3 HOLD**

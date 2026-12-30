@@ -1,0 +1,21 @@
+# N899–N908 · Prüfplan vom 30. Dezember 2026 vor systematischer Auswertung
+
+[Ausgangspunkt #693](https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/693) · dc34f617db8a864d9abd87ef29c45b16b04c6611. CST-DUST-MC-001, Variante II mit vorgegebenem Λ = 0. N893 STOP, P3 HOLD und frühere Sperren bleiben bestehen.
+
+## Vorwissen und Konstruktion
+
+N892 liefert bereits Intervalle. Die vorab geschätzten Paare Nullobergrenze und Nichtnulluntergrenze nach Fehler sind bei W 0,000116 und 0,000898 sowie bei Y 0,001236 und 0,001403. Sie sind keine neuen Befunde. Die alten Kandidaten 0,000500 und 0,001320 werden separat kontrolliert. Die Gegenrechnung ist insbesondere auf den Umfang ihres Nullnachweises zu prüfen.
+
+N899–N902 behalten die 216 Orte und die mechanische Vergleichseinheit aus N892 unverändert bei. Idealer direkter Zugang zu zwei lokalen mechanischen Impulsen bei Einheitsträgheit. D = p_S(t) − p_+(t+δ). Keine gespeicherte Startanzeige, keine laufende Zeitinformation, Klassen- oder Profilangabe. Im freien Test ist das Vorzeichen bei Y positiv für Ja und negativ für Nein, bei W invertiert. Das Vorzeichen kennzeichnet zunächst die lokale Richtung. Die feste Interpretation entspricht der Polarität des Anschlusses.
+
+Einziger Hauptkandidat ist die Normierung mit der lokalen Geschwindigkeitsabhängigkeit der Wandlerkraft F am nominellen Ruhepunkt. Bei H = 0,010 sei g² der Mittelwert über 0 bis H von ||e_i + τ ∂_v F_i||² im inversen Trägheitsmass diag(1,1,1/1000,1) für v = (w′, y′, c, Ω). Das ist eine konstruktive Skala für die direkte Impulsantwort auf gleich grosse kinetische Störungen mit eingefrorenen Anfangsableitungen. Keine Annahme linearer Bewegung im Nachweis. Bei W folgt g² = 1−H+1,001 H²/3, bei Y g² = 1+1,001(1600H)²/3. Für beide gilt dieselbe Regel. Bis einschliesslich |D|/g = 14η neutral, darüber Vorzeichen. η = 10⁻⁵. Der gemeinsame Faktor 14 ist eine Designwahl auf Basis der bekannten Grössenordnungen, kein Naturgesetz. Keine andere Normierung und kein Ersatzkandidat nach der Auswertung. Übertragbarkeit bedeutet Anwendung derselben lokalen Berechnung auf W und Y, kein Beweis für beliebige Ketten.
+
+## Kontrollen und Sicherheit
+
+Alle 55 Matrizen und 296 anwendbaren Tripel mit Kopien, 16 früheren Ausfällen und transportierten Umbenennungen. A bei vorgeschriebenem Z und gleichen lokalen Starts Gleichheit durch Eindeutigkeit. B Z=T+0,50+βt² mit β = 0, −50, +50, +100. Null neutral, Richtungen korrekt. Amplitudenabstand +50 gegen +100 zum gleichen Zeitpunkt gesondert prüfen. Der Leser entscheidet drei Zustände, keine Amplitudencodes. C 232 Nein und 64 Ja zur gemeinsamen direkten Elternschaft in freier Bewegung mit voller Rückwirkung. N893-Gegenbeispiele erneut testen.
+
+Gesamtes geschlossenes Fenster [0,005, 0,010] für beide Abgriffe, |δ|≤3·10⁻⁷. N892-Fehlerbox, nominal, gemeinsam und unabhängig je freie Lage bis 10⁻⁶, je Geschwindigkeit inklusive Rotor und Gegenkörper bis η, Wärmebeginn [0,10⁻⁶]. 198 Stammhalter und vorgeschriebene Z-Bahnen unverändert. Unabhängige Impulsfehler je η, mögliche Zwischenspeicherung je 10⁻⁸, gesamte Rechenabweichung im rohen Differenzvergleich 10⁻⁸. Zusätzlich ±0,5 % relativer Fehler der realisierten Schwelle einschliesslich Normierung, Speicherung und Einstellung auch bei den Einzelkandidaten. Alle Fehler simultan. Mindestreserve nach allen Fehlern strikt über 10⁻⁶ in rohen Impulseinheiten zur jeweils ungünstigsten Entscheidungsgrenze. Grenzfall der Leseregel selbst neutral. Zwei unabhängige nach aussen einschliessende Rechnungen. Ab Start Existenz und Eindeutigkeit, strikte Zeitordnung, innere Gewichte, Schutz 118/36/2, alle Kräfte einschliesslich Haltern, Gegenkörpern und Steuerung unter 25 000. N892-Speichergrenzen, |ΔZ| > 0,0005 bei Nichtnull im Fenster.
+
+## N903
+
+Gesonderter Entscheid nach kritischer Prüfung. PASS nur für vollständige robuste Neutralität und korrekte Richtungen beider Ausgänge, alle freien Antworten und Schutzbedingungen sowie physikalisch begründete einheitliche Normierung ohne externe Zeitangabe im idealen Abgriff. STOP bei Widerlegung, OFFEN bei fehlendem Nachweis. Beides sperrt N904–N907 einzeln als NOT_RUN. Nur nach dokumentiertem PASS folgen lokale Auslösung, belastete Impulsmessung, dritte Stufe und Zyklusbilanz im belegbaren Umfang. N908 immer mit Grenzen und Skalenentscheid. Kein Folgeblock.
