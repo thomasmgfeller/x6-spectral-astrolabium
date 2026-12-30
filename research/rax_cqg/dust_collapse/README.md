@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N859–N868 · Drei Zwischenorte trennen das Uhrsignal
+
+N863 PASS im gestützten Hilfsmodell. Wenn die drei Zwischenuhren festgehalten werden, reagiert W auf denselben Z-Verlauf bei jedem Unterbau gleich. Läuft Z frei, zeigt der Vergleich der W-Uhr mit einer gemeinsamen synchronisierten Referenz für alle 296 Eingaben, ob die drei Kontakte einen direkten Elternort teilen. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n859_n868_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n859_n868_v1_0/X6_SCALE_N859_N868.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n859_n868_v1_0/X6_SCALE_N859_N868_Pruefpaket.zip) · [GitHub](x6_scale_n859_n868_v1_0/pruefung/N863.md)
+
 ## X6-SCALE N849–N858 · Was die Uhrbewegung verrät
 
 N853 PASS im Hilfsmodell. Bei gleicher Anfangsanzeige zeigt die Änderung der Z-Uhr im gesamten Messfenster für alle 296 anwendbaren Dreiergruppen, ob die drei Kontakte einen gemeinsamen Elternort haben. Das gilt auch für die 16 Fälle ohne Gleichgewicht. Das Anfangsgewicht hängt bereits vom Elternmuster ab. **P3 HOLD**

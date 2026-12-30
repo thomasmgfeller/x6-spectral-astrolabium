@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drei Zwischenorte trennen das Uhrsignal · X6-SCALE N859–N868</title>
+<meta name="description" content="X6-SCALE N863. Gestützte Übertragung von Z nach W für 296 Eingaben. Was beim Freigeben der Zwischenorte verloren geht.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#132e3e;font:17px/1.55 system-ui,sans-serif}
+main,nav,footer{width:min(92%,920px);margin:auto}nav,footer,.line,.choice,.links{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}nav,footer,.links{padding:1.2rem 0}a{color:#00615d;text-underline-offset:.2em}
+header{background:#103342;color:white;padding:clamp(1.25rem,5vw,3.2rem);border-radius:.7rem}header p{max-width:65ch;font-size:1.13rem;margin-bottom:0}
+h1,h2{font:normal clamp(2.3rem,6vw,4.3rem)/1.06 Georgia,serif;letter-spacing:-.02em;margin:.5em 0}h2{font-size:clamp(1.65rem,4vw,2.45rem);margin-top:1.2em}
+small,.line{font-size:.83rem;letter-spacing:.04em;font-weight:650}header .line{color:#afe6dc}.tag{background:#ffdda8;color:#6a3109;border-radius:.28rem;padding:.25rem .65rem}
+button{font:inherit;background:transparent;color:inherit;border:1px solid #799693;border-radius:.4rem;padding:.42rem .86rem;cursor:pointer;min-height:44px}button[aria-pressed=true]{background:#00635f;color:white;border-color:#00635f}button:focus-visible,a:focus-visible{outline:3px solid #e68e22;outline-offset:3px}
+.panel{padding:clamp(1rem,3vw,2rem);border-radius:.6rem;background:white;border:1px solid #d7ded8}figure{margin:0}svg{width:100%;display:block;max-width:520px;margin:auto}svg text{font-size:19px;font-weight:600;text-anchor:middle;fill:#103342}circle{stroke:#216461;fill:#e8f4ee;stroke-width:2}circle.fail{fill:#ffdda8;stroke:#a24314;stroke-width:3}.answer{border-left:4px solid #bc571c;background:#fff4e2;padding:.85rem 1rem}#bound{font-size:1.32rem;font-family:Georgia,serif}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem;align-items:center;padding:1.2rem 0 .5rem}.choice{justify-content:flex-start}.pair{display:flex;gap:.35rem}p{max-width:76ch}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:.65rem;border-bottom:1px solid #c3cfca}th:first-child,td:first-child{text-align:left}th{background:#e6eeea}footer{border-top:1px solid #b7c9c5;margin-top:2rem}.links a{font-weight:600}
+html[lang=de] [lang=en],html[lang=en] [lang=de]{display:none}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:.3rem}body{font-size:16px}td,th{padding:.5rem .28rem}th{font-size:.85rem}nav small{font-size:.76rem}.pair button{padding:.4rem .7rem}}
+.axis{position:relative;height:26px;background:linear-gradient(to right,#eff3ef 54.8%,#ffdeb2 54.8% 55.2%,#eff3ef 55.2%);border-radius:5px;margin:.4rem 0 1.1rem}.axis:after{position:absolute;content:"";top:-3px;bottom:-3px;left:55%;border-left:1px dashed #103342}.bar{position:absolute;height:14px;top:6px;background:#00736a;border-radius:3px}.neg{background:#855028}.nums{font-variant-numeric:tabular-nums;letter-spacing:0}input{width:100%;height:42px;accent-color:#00635f}#verdict{font:2.2rem Georgia,serif}#reading{font-size:1.35rem} @media(max-width:500px){.line{font-size:.77rem}.panel{padding:1rem}td{font-size:.9rem}}</style></head><body>
+<nav><small>X6-SCALE &nbsp; / &nbsp; N859–N868</small><div class="pair"><button id="de" aria-pressed="true">DE</button><button id="en" aria-pressed="false">EN</button></div></nav>
+<main><header id="ergebnis"><div class="line"><time datetime="2026-12-30"><span lang="de">30. Dezember 2026</span><span lang="en">30 December 2026</span></time><span class="tag">N863 · PASS</span></div>
+<h1><span lang="de">Drei Zwischenorte trennen das Uhrsignal</span><span lang="en">Three intermediate sites isolate the clock signal</span></h1>
+<p lang="de">Teilen drei Kontakte einen direkten Elternort? Die Uhr W verrät die Antwort in allen 296 anwendbaren Fällen, solange drei Zwischenorte festgehalten werden. Gibt man sie frei, scheitert die Übertragung.</p>
+<p lang="en">Do three contacts share a direct parent? Clock W reveals the answer in all 296 applicable cases while three intermediate sites are held fixed. Releasing them breaks the channel.</p></header>
+<div class="grid"><figure><svg viewBox="0 0 400 210" role="img" aria-label="X → Z → U₁, U₂, U₃ → W">
+<g stroke="#216461" stroke-width="2" fill="none"><path d="M32 35L144 105L32 175M32 105H144L256 35L368 105L256 175L144 105H368"/></g>
+<circle cx="32" cy="35" r="22"/><circle cx="32" cy="105" r="22"/><circle cx="32" cy="175" r="22"/>
+<circle cx="144" cy="105" r="25"/><circle class="fail" cx="256" cy="35" r="22"/><circle class="fail" cx="256" cy="105" r="22"/><circle class="fail" cx="256" cy="175" r="22"/><circle cx="368" cy="105" r="25"/>
+<text x="32" y="41">X₁</text><text x="32" y="111">X₂</text><text x="32" y="181">X₃</text><text x="144" y="111">Z</text><text x="256" y="41">U₁</text><text x="256" y="111">U₂</text><text x="256" y="181">U₃</text><text x="368" y="111">W</text></svg>
+<figcaption><small lang="de">Direkte Kanten von links nach rechts. Die beiden festen r-Eingänge von Z sind ausgeblendet. Orange markiert die gehaltenen U.</small><small lang="en">Direct edges run left to right. The two fixed r inputs to Z are omitted. Orange marks the clamped U clocks.</small></figcaption></figure>
+<div lang="de"><h2>Warum genau drei?</h2><p>Die Schichtregel zählt alle Orte zwischen zwei Enden. Von Z bis W sind es drei, der Koeffizient ist −8. Von jedem früheren Vorgänger bis W sind es mindestens vier. Dort verschwindet der direkte Beitrag. Das gilt in dieser parallelen Familie.</p></div>
+<div lang="en"><h2>Why exactly three?</h2><p>The layer rule counts all sites between two endpoints. From Z to W there are three, giving coefficient −8. From any predecessor of Z there are at least four, so its direct term vanishes. This result is specific to this parallel family.</p></div></div>
+<h2><span lang="de">W steigt in beiden Klassen</span><span lang="en">W rises in both classes</span></h2>
+<p lang="de">Entscheidend ist der Vorsprung gegenüber einem einzigen Vergleichslauf mit konstantem Z. Die Balken zeigen die eingeschlossene Differenz e in Millionsteln für das gesamte Fenster von 0,005 bis 0,010 Hilfszeit. Die gestrichelte Linie markiert null.</p>
+<p lang="en">The key is the lead over one common reference run with Z held constant. Bars enclose the difference e in millionths throughout the auxiliary time window from 0.005 to 0.010. The dashed line marks zero.</p>
+<div class="panel nums">
+<div class="line"><span>0 · 232</span><span>+2.02367 … +37.68768</span></div><div class="axis"><span class="bar" style="left:57.02367%;width:35.66401%"></span></div>
+<div class="line"><span>1 · 48</span><span>−21.67681 … −1.16476</span></div><div class="axis"><span class="bar neg" style="left:33.32319%;width:20.51205%"></span></div>
+<div class="line"><span>2 · 16</span><span>−47.27069 … −2.53889</span></div><div class="axis"><span class="bar neg" style="left:7.72931%;width:44.7318%"></span></div>
+<small lang="de">Gemeinsame Eltern · Eingaben &nbsp; / &nbsp; e × 10⁶. Die beiden Ja-Bereiche überlappen.</small><small lang="en">Shared parents · inputs &nbsp; / &nbsp; e × 10⁶. The two yes ranges overlap.</small></div>
+<h2 id="rechner"><span lang="de">Was liest die W-Uhr?</span><span lang="en">What does W tell us?</span></h2>
+<div class="panel"><div class="line"><label for="delta">e = ΔW − ΔW₀ &nbsp; × 10⁶</label><output id="reading" for="delta"></output></div>
+<input type="range" id="delta" min="-50000" max="40000" value="3000" step="1">
+<div class="choice"><button id="minus">−3</button><button id="zero">0</button><button id="plus">+3</button></div>
+<p><span lang="de">Gemeinsamer Elternort?</span><span lang="en">Shared parent?</span> <strong id="verdict" aria-live="polite"></strong></p>
+<small lang="de">Beispielwerte zum Testen der Regel. Bis ±0,2 Millionstel bleibt die Antwort offen. Die Referenz erfordert eine Synchronisation auf 0,0000003 Hilfszeiteinheiten.</small>
+<small lang="en">Illustrative values for testing the rule. Readings within ±0.2 millionths are inconclusive. The reference needs synchronization to within 0.0000003 auxiliary time units.</small></div>
+<h2><span lang="de">Wie die Übertragung geprüft wurde</span><span lang="en">How transmission was tested</span></h2>
+<table><thead><tr><th>Test</th><th><span lang="de">Befund</span><span lang="en">Finding</span></th></tr></thead>
+<tbody><tr><td>A</td><td><span lang="de">Identisches Z ergibt für jeden Unterbau exakt dieselbe W-Bahn.</span><span lang="en">Identical Z gives exactly the same W path on every input.</span></td></tr>
+<tr><td>B</td><td><span lang="de">Auf gleichem Unterbau wechseln mit dem Z-Signal die Vorzeichen der Differenz.</span><span lang="en">With the input fixed, reversing the Z signal reverses the sign of the difference.</span></td></tr>
+<tr><td>C</td><td><span lang="de">Mit voller Rückwirkung bleibt Z getrennt. W erkennt 232 Nein und 64 Ja.</span><span lang="en">With full feedback, Z stays separated. W identifies 232 no and 64 yes cases.</span></td></tr></tbody></table>
+<p lang="de">Zwei unabhängige Einschliessungen prüfen die 212 Orte. Der Leser verwendet nur die W-Änderung und die gemeinsame Zeitreferenz. Die Grenze von 25 000 pro Reaktion wird eingehalten. Auch ein gesonderter Test mit kleinen Fehlern in Anfangsdaten und Gewichten erhält die Trennung.</p>
+<p lang="en">Two independent enclosures cover all 212 sites. The reader uses only the change in W and the common time reference. Each load stays below 25,000. A separate test with small errors in initial conditions and weights preserves separation.</p>
+<p class="answer" lang="de"><strong>N866 · Freie U scheitern.</strong> Schon bei konstantem Z verrät W dann etwas über den Unterbau. Noch vor Fensterende trifft die U-Uhr die W-Uhr. Die strikte Zeitordnung geht verloren. Das Hilfsgesetz t″ = R, 198 feste Stammuhren und drei Stützen begründen keine autonome Messung, Rekursion oder experimentelle Evidenz. Variante II, Λ = 0 vorgegeben. P3 HOLD.</p>
+<p class="answer" lang="en"><strong>N866 · Free U clocks fail.</strong> W now reveals input information even at constant Z. U reaches W before the window ends, violating strict time order. The auxiliary law t″ = R, 198 fixed stem clocks and three clamps establish no autonomous measurement, recursion or experimental evidence. Variant II, Λ = 0 imposed. P3 HOLD.</p>
+<div class="links"><a href="X6_SCALE_N859_N868.pdf">PDF (DE)</a><a href="X6_SCALE_N859_N868_Pruefpaket.zip"><span lang="de">Prüfpaket</span><span lang="en">Reproduction kit</span> · ZIP</a><a href="SHA256SUMS">SHA-256</a></div>
+<div class="links"><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n859_n868_v1_0/pruefung/Algebra.md"><span lang="de">Herleitung</span><span lang="en">Derivation (DE)</span></a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n859_n868_v1_0/pruefung/Kontrolle.md"><span lang="de">Gegenrechnung</span><span lang="en">Cross-check (DE)</span></a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n859_n868_v1_0/pruefung/N863.md"><span lang="de">Beschluss N863</span><span lang="en">N863 decision (DE)</span></a></div>
+</main><footer><a href="../x6_scale_n849_n858_v1_0/index.html">← N849–N858</a><a href="../../../../de/index.html#cst-dust-collapse">DE · Übersicht</a><a href="../../../../index.html">EN · Overview</a></footer>
+<script>
+const by=id=>document.getElementById(id);
+let lang=location.hash==='#en'?'en':'de';
+function draw(){
+ document.documentElement.lang=lang;
+ const n=by('delta').valueAsNumber, de=lang==='de';
+ document.title=document.querySelector('h1 [lang='+lang+']').textContent+' · X6-SCALE N859–N868';
+ for(const id of ['de','en'])by(id).setAttribute('aria-pressed',String(lang===id));
+ const d=(n>0?'+':'')+(n/1000).toFixed(3);
+ by('reading').textContent=d;
+ by('delta').setAttribute('aria-valuetext',d);
+ by('verdict').textContent=(de?['Ja','Offen','Nein']:['Yes','Open','No'])[Math.abs(n)<=200?1:Math.sign(n)+1];
+}
+for(const id of ['de','en'])by(id).onclick=()=>{lang=id;draw()};
+for(const [id,n] of [['minus',-3000],['zero',0],['plus',3000]])by(id).onclick=()=>{by('delta').value=n;draw()};
+by('delta').oninput=draw;draw();
+</script></body></html>

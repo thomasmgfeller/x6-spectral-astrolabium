@@ -18,6 +18,12 @@
 
 [Open lab (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/index.html) · [Tests and assumptions](app/causal-lab/README.md) · [Signal benchmark](app/causal-lab/BENCHMARK.md) · [Language comparison](app/causal-lab/LANGUAGE.md)
 
+## X6-SCALE N859–N868 · Three intermediate sites isolate the clock signal
+
+N863 PASS in the supported auxiliary model. With three intermediate clocks held fixed, the same motion at Z produces the same motion at W across all underlying profiles. When Z moves freely, comparing the clock at W with a common synchronised reference reveals whether the three contacts share a direct parent. This holds for all 296 inputs. **P3 HOLD**
+
+[Study and reproduction kit →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n859_n868_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n859_n868_v1_0/X6_SCALE_N859_N868.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n859_n868_v1_0/X6_SCALE_N859_N868_Pruefpaket.zip) · [GitHub](research/rax_cqg/dust_collapse/x6_scale_n859_n868_v1_0/pruefung/N863.md)
+
 ## X6-SCALE N849–N858 · What clock motion reveals
 
 N853 PASS in the auxiliary model. The clock at Z starts at the same value in every case. Throughout the observation window, its change reveals whether the three contacts share a parent. This holds for all 296 applicable triples, including 16 without equilibrium. The initial weight already depends on the parent pattern. **P3 HOLD**
