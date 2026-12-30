@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N829–N838 · Zwei gekoppelte Folgeorte
+
+Die Kontakte treffen in Schaltung A am ersten Ort zusammen, in B am zweiten. Ohne zusätzliche Eingänge gibt es in keinem der 1 980 Fälle von A und 3 960 Fälle von B eine freie stationäre Lösung. N833 STOP. N834–837 NOT_RUN. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n829_n838_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n829_n838_v1_0/X6_SCALE_N829_N838.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n829_n838_v1_0/X6_SCALE_N829_N838_Pruefpaket.zip) · [GitHub](x6_scale_n829_n838_v1_0/pruefung/Herleitung.md)
+
 ## X6-SCALE N819–N828 · Kann ein Empfänger zwei Überlappungen unterscheiden?
 
 Nur ein Überlappungstyp erfüllt die Gleichgewichts- und Lastbedingungen. Keine der 361 anwendbaren Anschlussvorgaben liefert zwei zulässige Typen. N823 STOP. **P3 HOLD**
