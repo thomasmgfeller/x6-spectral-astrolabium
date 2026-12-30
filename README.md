@@ -18,6 +18,12 @@
 
 [Open lab (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/index.html) · [Tests and assumptions](app/causal-lab/README.md) · [Signal benchmark](app/causal-lab/BENCHMARK.md) · [Language comparison](app/causal-lab/LANGUAGE.md)
 
+## X6-SCALE N879–N888 · How the second receiver amplifies the signal
+
+N883 PASS in the extended auxiliary model. A mechanical coupling makes all 296 inputs readable at Y. Preparation errors can produce a signal even when Z stands still. The third stage exceeds the reference error budget. **P3 HOLD**
+
+[Study and reproduction kit →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n879_n888_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n879_n888_v1_0/X6_SCALE_N879_N888.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n879_n888_v1_0/X6_SCALE_N879_N888_Pruefpaket.zip) · [GitHub](research/rax_cqg/dust_collapse/x6_scale_n879_n888_v1_0/pruefung/N883.md)
+
 ## X6-SCALE N869–N878 · How three clocks move without clamps
 
 N873 PASS in the extended auxiliary model. Three free sliders take up the input forces. For all 296 inputs, comparing W with a common reference reveals whether the three contacts share a direct parent. Separating the two force paths is an additional assumption. **P3 HOLD**
