@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X6-SCALE N919–N928 · Autonome mechanische Signalübergabe</title>
+<style>
+*{box-sizing:border-box}body{color:#14313f;background:#f6f5ef;margin:0 auto;padding:0 5%;max-width:1040px;font:17px/1.55 system-ui,sans-serif}nav,footer,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}nav,footer,.actions{padding:1.3rem 0}a{color:#075f62;text-underline-offset:.22em}button{background:white;font:inherit;color:#10474c;border:1px solid #588988;padding:.5rem 1rem;border-radius:.45rem;cursor:pointer;min-height:44px}button[aria-pressed=true],.primary{background:#07675f;color:white}.primary{padding:.65em 1em;border-radius:.5em;text-decoration:none}header{background:#102f40;color:white;padding:clamp(1.3rem,5vw,3.2rem);border-radius:.8rem}header .row{color:#acdcd3;font-weight:650;letter-spacing:.06em;font-size:.85em}header p{max-width:62ch;margin-bottom:0;font-size:1.12em}h1,h2{font:normal clamp(2.2rem,5.2vw,3.7rem)/1.1 Georgia,serif;letter-spacing:-.025em;margin:.52em 0}h2{font-size:clamp(1.55rem,4vw,2.15rem);margin-top:1.1em}h3{margin:1.25em 0 .35em}p{max-width:75ch;margin:.65em 0}.note{background:#ffebcf;color:#643211;padding:1em;border-left:4px solid #bc651e}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;background:white;font-size:.96em}td,th{padding:.72em .6em;border-bottom:1px solid #d6dfdc}th{background:#e1ede9}tr>:first-child{text-align:left}#rechner{margin:1.4em 0;background:white;border:1px solid #becdc9;border-radius:.7em;padding:1.3em}#rechner h2{margin-top:0}output{font-variant-numeric:tabular-nums;font-size:1.6em;font-weight:650}input{width:100%;accent-color:#036e61;height:40px}.track{position:relative;height:13px;border-radius:4px;background:#e7e6df;margin:1.4rem 0 .6rem}.track i{position:absolute;height:100%;background:#77c6ae}.track b{position:absolute;top:-5px;height:23px;width:3px;background:#102f40}.tag{padding:.4em .8em;color:#085444;background:#d5f5e3;border-radius:.3rem}.tag.warn{color:#753c10;background:#ffebcf}small{font-size:.85em}footer{border-top:1px solid #9db6b4;margin-top:2em}html[lang=de] [lang=en],html[lang=en] [lang=de]{display:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c16116;outline-offset:3px}
+@media(max-width:590px){body{font-size:16px}table{font-size:clamp(11px,3.25vw,15px)}th,td{padding:.6em .25em}#rechner{padding:.8em}.actions{justify-content:start}}
+@page{size:A4;margin:19mm}
+@media print{body{background:white;padding:0;font-size:11.5pt}header{padding:1.5em;print-color-adjust:exact}h1{font-size:29pt}h2{font-size:19pt}nav,.actions,footer,#rechner{display:none}#details{break-before:page}h3{break-after:avoid}p,table,.note{break-inside:avoid}th,.note{print-color-adjust:exact}}
+.controls{display:flex;flex-wrap:wrap;gap:.35rem}.controls button{flex:1;padding:.42em}.wire{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1em;margin:1.2em 0}.wire svg{width:100%;height:68px;color:#096960}#band{font-variant-numeric:tabular-nums;font-weight:600}.wire b{font-size:1.4em}
+</style></head><body>
+<nav><a id="back" href="../../../../de/index.html">← X6 Spectral Astrolabium</a><div><button id="de" aria-pressed="true">DE</button> <button id="en" aria-pressed="false">EN</button></div></nav>
+<main>
+<header><div class="row"><span>X6-SCALE &nbsp; / &nbsp; N919–N928</span><time datetime="2026-12-30"><span lang="de">30. Dezember 2026</span><span lang="en">30 December 2026</span></time></div>
+<h1 lang="de">Wie die Bewegung den Empfänger erreicht</h1><h1 lang="en">How motion reaches the receiver</h1>
+<p lang="de">Ein neues Paar übernimmt die Bewegung zweier Messkörper. Die Übertragung gelingt unter Last. Zur zweiten Regeneration reicht die verbleibende Zeit nicht.</p>
+<p lang="en">A fresh pair of bodies takes up the motion of two probes. The transfer works under load. Too little time remains for a second regeneration.</p></header>
+<section id="ergebnis">
+<h2 lang="de">N923 · 296 von 296 mit idealen Schaltern</h2><h2 lang="en">N923 · 296 out of 296 with ideal switches</h2>
+<p lang="de">In 55 Matrizen stimmen alle 232 Nein und 64 Ja. Alle Nullfälle bleiben neutral. Zwei unabhängige Rechnungen schliessen gleichzeitige Start-, Schalt- und Kontaktfehler ein. Bei der Übergabe stimmen Richtung, Tempo und Lage zur selben Zeit.</p>
+<p lang="en">All 232 no and 64 yes cases across 55 matrices pass. Every zero case stays neutral. Two independent calculations cover simultaneous preparation, switching and contact errors. Direction, speed and position meet their bounds at the same instant.</p>
+<table><thead><tr><th><span lang="de">Bei Übergabe</span><span lang="en">At transfer</span></th><th><span lang="de">Nachgewiesen</span><span lang="en">Certified</span></th><th><span lang="de">Zulässig</span><span lang="en">Allowed</span></th></tr></thead>
+<tbody>
+<tr><td>|q₂| × 10⁶</td><td>≤ 2.866113</td><td>≤ 3.40925</td></tr>
+<tr><td>|u₂| · 0</td><td>≤ 0.000210001</td><td>≤ 0.00096</td></tr>
+<tr><td>|u₂| · ±</td><td>0.009889999 – 0.010110001</td><td>0.0093 – 0.025</td></tr>
+<tr><td>T</td><td>0.0098000194 – 0.0098606841</td><td>≤ 0.010</td></tr>
+</tbody></table>
+<p lang="de">q₂ ist der Abstand in Relativkoordinaten, u₂ seine Änderungsrate. T bezeichnet die spätere Ablösung samt zulässigem Nachlauf. Alle Zahlen sind Modellgrössen mit Dezimalpunkt.</p>
+<p lang="en">q₂ is relative position and u₂ its rate of change. T denotes the later release including the allowed delay. All values use model units.</p>
+<p class="note" lang="de">N923 PASS gilt für eine Übergabe. Die Federfolger belasten den Rotor, die Schalter selbst arbeiten ideal und impulsfrei. Das Modell setzt gleiche Massen und vorbereitete Energiespeicher voraus.</p>
+<p class="note" lang="en">N923 PASS covers one transfer. The followers load the rotor. Switches are ideal and impart no impulse. The model assumes equal masses and precharged energy stores.</p>
+</section>
+<section id="rechner">
+<h2 lang="de">Was passiert beim Umstecken?</h2><h2 lang="en">What changes when the leads are swapped?</h2>
+<p lang="de">Wähle die Bewegung an A und ändere nur die Anschlüsse. Gezeigt sind die bewiesenen Bereiche am Empfänger B bei gleicher Steuerung.</p>
+<p lang="en">Choose the motion at A and change only the connections. The display shows the proven bounds at receiver B with the same controls.</p>
+<div class="controls"><button id="no"><span lang="de">Nein</span><span lang="en">No</span> −</button><button id="zero">0</button><button id="yes"><span lang="de">Ja</span><span lang="en">Yes</span> +</button></div>
+<div class="wire"><b id="src">A +</b><svg viewBox="0 0 300 68" preserveAspectRatio="none" aria-hidden="true"><path id="leads" d="M0 12H300M0 56H300" stroke="currentColor" stroke-width="4" fill="none"/></svg><b id="out">B +</b></div>
+<div class="controls"><button id="direct"><span lang="de">Direkt</span><span lang="en">Direct</span></button><button id="open"><span lang="de">Getrennt</span><span lang="en">Open</span></button><button id="cross"><span lang="de">Gekreuzt</span><span lang="en">Crossed</span></button></div>
+<p class="row" aria-live="polite"><output id="verdict" class="tag"></output><span id="band"></span></p>
+</section>
+<section id="details">
+<h2 lang="de">Warum die Kette hier endet</h2><h2 lang="en">Why the chain stops here</h2>
+<div lang="de">
+<h3>N919–N921 · Ein frisches Paar</h3>
+<p>Beim aktiven Rampenaustritt liegt das erste Paar mindestens 11 Millionstel vom Zentrum entfernt. Die geprüfte Eingangsbox erlaubt nur 3,40925 Millionstel. Deshalb startet B getrennt. Fünf zusätzliche Federfolger am Rotor steuern Trennung und zwei viskose Kontakte. Jeder Kontakt bremst A genauso stark, wie er B beschleunigt.</p>
+<h3>N922–N923 · Zwei Eingriffe</h3>
+<p>Bei Unterbruch bleibt |u₂| höchstens 0,00002. Vertauschte Anschlüsse kehren jedes aktive Vorzeichen um und lassen Null neutral. Der Empfänger braucht weder Profil noch Sollwert, frühere L-Anzeige oder externe Zeitangabe.</p>
+<h3>N924 · Die mechanische Verriegelung bleibt offen</h3>
+<p>Ein Schieber kann beide Kontaktenden verknüpfen, falls seine Nocken genau an die wirklichen Enden gebunden sind. Eine separat kopierte Marke kann zu spät kommen. Die belastete Klinke und eine prellfreie Freigabe sind unbewiesen.</p>
+<h3>N925–N926 · Der Weg ist zu kurz</h3>
+<p>Bis H = 0,010 kann B höchstens 2,022 Millionstel zurücklegen. Zur Rampe braucht es mindestens 3,133887. Beim freien Ja der Matrix 003120210 ist bei H der Abstand grösser als 3,96950 Millionstel und das Tempo kleiner als 0,009237. Beide Eingangsgrenzen sind dann verletzt.</p>
+<h3>N927–N928 · Keine Rekursionsfreigabe</h3>
+<p>Die belasteten Vergleichsarme erzeugen mindestens 62,7729 Millionstel Wärme. Ohne Abfuhr kehren die Speicher nicht zum Start zurück. Als Nächstes wäre ein belastbarer lokaler Speicher samt Rückstellung zu untersuchen.</p>
+<p>Interne Modellprüfung ohne experimentelle Evidenz. N893 STOP, N905 offen, N906 Gegenbeispiel, N913 PASS ideal, N915 offen, N916 bedingt, N917 Teilbilanz.</p></div>
+<div lang="en">
+<h3>N919–N921 · A fresh pair</h3>
+<p>At the active ramp exit the sender is at least 11 millionths from the centre. The certified input box allows only 3.40925 millionths. B therefore starts separately. Five additional followers on the rotor control separation and two viscous contacts. Each contact slows A as strongly as it accelerates B.</p>
+<h3>N922–N923 · Two interventions</h3>
+<p>With both leads open, |u₂| stays at or below 0.00002. Crossing them reverses every active sign and leaves zero neutral. The receiver has no access to the profile, target, previous L reading or external clock.</p>
+<h3>N924 · Mechanical interlock still open</h3>
+<p>A slider can combine two contact endings if its cams track the actual edges accurately. An independently copied mark can arrive late. Loaded actuation and release without bounce remain unproven.</p>
+<h3>N925–N926 · A shortfall in travel</h3>
+<p>By H = 0.010, B can travel at most 2.022 millionths. It needs at least 3.133887 to reach the ramp. In the free yes case for matrix 003120210, distance exceeds 3.96950 millionths and speed is below 0.009237 at H. Both input limits fail together.</p>
+<h3>N927–N928 · No clearance for recursion</h3>
+<p>The loaded reference arms generate at least 62.7729 millionths of heat. Without heat removal the stores cannot return to their starting state. A local buffer under load and its reset would be the next research question.</p>
+<p>Internal model test without experimental evidence. N893 STOP, N905 open, N906 counterexample, N913 ideal PASS, N915 open, N916 conditional, N917 partial accounting.</p></div>
+<small>CST-DUST-MC-001 · II · Λ = 0 <span lang="de">vorgegeben</span><span lang="en">imposed</span> · P3 HOLD<br>X6 Spectral Astrolabium · Thomas Gfeller · N923 / 74acd2d5ea8d</small></section>
+<div class="actions"><a class="primary" href="X6_SCALE_N919_N928_Pruefpaket.zip"><span lang="de">Prüfpaket</span><span lang="en">Reproduction kit</span> · ZIP</a><a href="X6_SCALE_N919_N928.pdf">PDF · DE / EN</a><a href="SHA256SUMS">SHA-256</a></div></main>
+<footer><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/74acd2d5ea8d09ad181e7cfa3f29011814003d0f/research/rax_cqg/dust_collapse/x6_scale_n919_n928_v1_0/pruefung/N923.md">N923 · GitHub</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n919_n928_v1_0/pruefung/Entscheidung.md">N919–N928 · GitHub</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+let a=1,w=1;
+const signs=['−','0','+'],rows=[['no','zero','yes'],['cross','open','direct']];
+function show(){
+ const s=a*w,de=document.documentElement.lang==='de';
+ for(const [i,ids] of rows.entries())ids.forEach((id,j)=>el(id).setAttribute('aria-pressed',String((i?w:a)===j-1)));
+ el('src').textContent='A '+signs[a+1];el('out').textContent='B '+signs[s+1];
+ el('leads').setAttribute('d',['M0 12L300 56M0 56L300 12','M0 12H110M190 12H300M0 56H110M190 56H300','M0 12H300M0 56H300'][w+1]);
+ el('verdict').textContent=(de?['Negativ','Neutral','Positiv']:['Negative','Neutral','Positive'])[s+1];
+ const text=!w?'|u₂| ≤ 0.00002':!s?'|u₂| ≤ 0.000210001':'0.009889999 ≤ |u₂| ≤ 0.010110001';
+ el('band').textContent=de?text.replaceAll('.',','):text;
+}
+rows.forEach((ids,i)=>ids.forEach((id,j)=>el(id).onclick=()=>{if(i)w=j-1;else a=j-1;show()}));
+function language(code){document.documentElement.lang=code;for(const id of ['de','en'])el(id).setAttribute('aria-pressed',String(code===id));el('back').href='../../../../'+(code==='de'?'de/':'')+'index.html';show()}
+for(const id of ['de','en'])el(id).onclick=()=>language(id);
+language(/\/de\//.test(document.referrer)||!document.referrer?'de':'en');</script></body></html>

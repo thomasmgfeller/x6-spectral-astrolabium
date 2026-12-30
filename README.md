@@ -18,6 +18,12 @@
 
 [Open lab (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/index.html) · [Tests and assumptions](app/causal-lab/README.md) · [Signal benchmark](app/causal-lab/BENCHMARK.md) · [Language comparison](app/causal-lab/LANGUAGE.md)
 
+## X6-SCALE N919–N928 · How motion reaches the receiver
+
+N923 PASS with ideal switches. A separate pair takes up all 296 responses under load. Disconnecting it leaves it neutral. It cannot reach the second ramp within the verified time. **P3 HOLD**
+
+[Study and reproduction kit →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n919_n928_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n919_n928_v1_0/X6_SCALE_N919_N928.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n919_n928_v1_0/X6_SCALE_N919_N928_Pruefpaket.zip) · [GitHub](research/rax_cqg/dust_collapse/x6_scale_n919_n928_v1_0/pruefung/N923.md)
+
 ## X6-SCALE N909–N918 · When the rotor separates the signal
 
 N913 PASS in the ideal model. Local rotor phase and a revised threshold separate all 296 inputs at W, Y and L while keeping zero inputs neutral. Physical symbol transfer remains open. **P3 HOLD**
