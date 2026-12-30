@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zwei gekoppelte Folgeorte · X6-SCALE N829–N838</title>
+<meta name="description" content="N833 STOP. Zwei minimale Schaltungen im 209-Orte-Modell. Exakte Vorzeichenprüfung mit 5 940 Eingaben.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#132e3e;font:17px/1.55 system-ui,sans-serif}
+main,nav,footer{width:min(92%,920px);margin:auto}nav,footer,.line,.choice,.links{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}nav,footer,.links{padding:1.2rem 0}a{color:#00615d;text-underline-offset:.2em}
+header{background:#103342;color:white;padding:clamp(1.25rem,5vw,3.2rem);border-radius:.7rem}header p{max-width:65ch;font-size:1.13rem;margin-bottom:0}
+h1,h2{font:normal clamp(2.3rem,6vw,4.3rem)/1.06 Georgia,serif;letter-spacing:-.02em;margin:.5em 0}h2{font-size:clamp(1.65rem,4vw,2.45rem);margin-top:1.2em}
+small,.line{font-size:.83rem;letter-spacing:.04em;font-weight:650}header .line{color:#afe6dc}.tag{background:#ffdda8;color:#6a3109;border-radius:.28rem;padding:.25rem .65rem}
+button{font:inherit;background:transparent;color:inherit;border:1px solid #799693;border-radius:.4rem;padding:.42rem .86rem;cursor:pointer;min-height:44px}button[aria-pressed=true]{background:#00635f;color:white;border-color:#00635f}button:focus-visible,a:focus-visible{outline:3px solid #e68e22;outline-offset:3px}
+.panel{padding:clamp(1rem,3vw,2rem);border-radius:.6rem;background:white;border:1px solid #d7ded8}figure{margin:0}svg{width:100%;display:block;max-width:520px;margin:auto}svg text{font-size:19px;font-weight:600;text-anchor:middle;fill:#103342}circle{stroke:#216461;fill:#e8f4ee;stroke-width:2}circle.fail{fill:#ffdda8;stroke:#a24314;stroke-width:3}.answer{border-left:4px solid #bc571c;background:#fff4e2;padding:.85rem 1rem}#bound{font-size:1.32rem;font-family:Georgia,serif}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem;align-items:center;padding:1.2rem 0 .5rem}.choice{justify-content:flex-start}.pair{display:flex;gap:.35rem}p{max-width:76ch}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:.65rem;border-bottom:1px solid #c3cfca}th:first-child,td:first-child{text-align:left}th{background:#e6eeea}footer{border-top:1px solid #b7c9c5;margin-top:2rem}.links a{font-weight:600}
+html[lang=de] [lang=en],html[lang=en] [lang=de]{display:none}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:.3rem}body{font-size:16px}td,th{padding:.5rem .28rem}th{font-size:.85rem}nav small{font-size:.76rem}.pair button{padding:.4rem .7rem}}
+</style></head><body>
+<nav><small>X6-SCALE &nbsp; / &nbsp; N829–N838</small><div class="pair"><button id="de" aria-pressed="true">DE</button><button id="en" aria-pressed="false">EN</button></div></nav>
+<main><header id="ergebnis"><div class="line"><time datetime="2026-12-30"><span lang="de">30. Dezember 2026</span><span lang="en">30 December 2026</span></time><span class="tag">N833 STOP</span></div>
+<h1><span lang="de">Zwei gekoppelte Folgeorte</span><span lang="en">Two coupled successor sites</span></h1>
+<p lang="de">Können zwei neue Orte erkennen, wie viele Eltern zwei Kontakte teilen? In allen 5 940 untersuchten Fällen bleibt mindestens eine Reaktion strikt positiv. Für ein Gleichgewicht müssten beide verschwinden.</p>
+<p lang="en">Can two new sites reveal how many parents two contacts share? In all 5,940 cases at least one reaction stays strictly positive. Equilibrium requires both reactions to vanish.</p></header>
+<section id="rechner"><h2><span lang="de">Wo scheitert das Gleichgewicht?</span><span lang="en">Where does equilibrium fail?</span></h2>
+<p lang="de">Die Pfeile zeigen direkte Verbindungen. Bei A treffen sich X₁ und X₂ schon an U, bei B erst an V. Wähle eine Schaltung und die Zahl s gemeinsamer Eltern. Orange markiert einen Ort, an dem die Gleichung scheitert.</p>
+<p lang="en">Arrows show direct connections. X₁ and X₂ meet at U in A and at V in B. Select a circuit and the number s of shared parents. Orange marks one site where the equation fails.</p>
+<div class="panel"><div class="line">
+<div class="choice"><span lang="de">Schaltung</span><span lang="en">Circuit</span><button id="A" aria-pressed="true">A</button><button id="B" aria-pressed="false">B</button></div>
+<div class="choice">s <button id="s0" aria-pressed="true">0</button><button id="s1" aria-pressed="false">1</button><button id="s2" aria-pressed="false">2</button></div></div>
+<div class="grid"><figure><svg viewBox="0 0 354 172" role="img" aria-label="X₁, X₂ → U → V" id="graph">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#216461"/></marker></defs>
+<g fill="none" stroke="#216461" stroke-width="2.3" marker-end="url(#arrow)"><path d="M61 45L144 77"/><path id="path2" d="M61 127L144 95"/><path d="M198 86H287"/></g>
+<circle cx="36" cy="36" r="23"/><circle cx="36" cy="136" r="23"/><circle id="U" class="fail" cx="171" cy="86" r="24"/><circle id="V" cx="315" cy="86" r="24"/>
+<text x="36" y="42">X₁</text><text x="36" y="142">X₂</text><text x="171" y="92">U</text><text x="315" y="92">V</text></svg></figure>
+<div class="answer" aria-live="polite"><small id="count"></small><div id="bound"></div><strong id="verdict"></strong></div></div>
+<p lang="de">F bezeichnet die Summe der eingehenden Uhrdifferenzen mit den Schichtkoeffizienten (1, −9, 16, −8). Alle späteren Schichten tragen null bei. Für ein Gleichgewicht verlangt die Rückwirkung von V auf U zwingend Fᵤ &gt; 0. Am letzten Ort muss Fᵥ = 0 gelten. Beide Uhren liegen über r, der Uhr der Zweigenden.</p>
+<p lang="en">F sums incoming clock differences with layer coefficients (1, −9, 16, −8). Higher layers contribute zero. Backreaction from V requires Fᵤ &gt; 0 at equilibrium. The final site requires Fᵥ = 0. Both clocks exceed the branch tip time r.</p>
+</div></section>
+<h2><span lang="de">Zwei Wege zum selben Entscheid</span><span lang="en">Two routes to the same decision</span></h2>
+<p lang="de">Aus 55 Kontaktmatrizen ergeben sich je 36 Paare. B unterscheidet beide Rollen. Die direkte Rechnung am vollständigen Graphen bestätigt die analytischen Schranken. Bei B scheitert zusätzlich die Gleichung an V für alle drei Werte von s.</p>
+<p lang="en">Each of the 55 contact matrices yields 36 pairs. B distinguishes both assignments of roles. A separate full-graph calculation confirms the analytic bounds. In B the equation at V also fails for all three values of s.</p>
+<table><thead><tr><th>s</th><th>A</th><th>B</th><th><span lang="de">Stationär zulässig</span><span lang="en">Admissible equilibria</span></th></tr></thead>
+<tbody><tr><td>0</td><td>1 206</td><td>2 412</td><td>0</td></tr><tr><td>1</td><td>558</td><td>1 116</td><td>0</td></tr><tr><td>2</td><td>216</td><td>432</td><td>0</td></tr></tbody>
+<tfoot><tr><th>Σ</th><th>1 980</th><th>3 960</th><th>0</th></tr></tfoot></table>
+<h2><span lang="de">Was bleibt offen?</span><span lang="en">What remains open?</span></h2>
+<p lang="de">Am Ort V fehlt ein zulässiger stationärer Wert für Uhr und Gewicht. Die Aussage gilt für die beiden Schaltungen ohne weitere Eingänge. Eine höhere Lastgrenze würde den Vorzeichenwiderspruch nicht beheben. Andere Anschlüsse und die zeitliche Auslese bleiben offen.</p>
+<p lang="en">V has no admissible stationary clock and weight pair. This result covers the two circuits without extra inputs. Raising the load limit cannot resolve the sign contradiction. Other inputs and time-dependent readout remain open.</p>
+<p><strong>N834–837 NOT_RUN · P3 HOLD</strong><br><span lang="de">Variante II, Λ = 0 vorgegeben. N838 abgeschlossen.</span><span lang="en">Variant II, Λ = 0 imposed. N838 complete.</span></p>
+<div class="links"><a href="X6_SCALE_N829_N838.pdf">PDF (DE)</a><a href="X6_SCALE_N829_N838_Pruefpaket.zip"><span lang="de">Prüfpaket</span><span lang="en">Reproduction kit</span> · ZIP</a><a href="SHA256SUMS">SHA-256</a></div>
+<div class="links"><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n829_n838_v1_0/pruefung/Herleitung.md"><span lang="de">Herleitung</span><span lang="en">Derivation (DE)</span></a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n829_n838_v1_0/pruefung/Kontrolle.md"><span lang="de">Gegenrechnung</span><span lang="en">Cross-check (DE)</span></a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n829_n838_v1_0/pruefung/N833.md"><span lang="de">Beschluss N833</span><span lang="en">N833 decision (DE)</span></a></div>
+</main><footer><a href="../x6_scale_n819_n828_v1_0/index.html">← N819–N828</a><a href="../../../../de/index.html#cst-dust-collapse">DE · Übersicht</a><a href="../../../../index.html">EN · Overview</a></footer>
+<script>
+const by=id=>document.getElementById(id);
+let circuit='A',s=0,lang=location.hash==='#en'?'en':'de';
+function draw(){
+ document.documentElement.lang=lang;
+ const a=circuit==='A', last=a&&s===2, de=lang==='de';
+ const choice=[lang,circuit,'s'+s];
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(choice.includes(b.id)));
+ by('path2').setAttribute('d',a?'M61 127L144 95':'M61 136H252Q282 136 296 106');
+ by('graph').setAttribute('aria-label',a?'X₁, X₂ → U → V':'X₁ → U → V, X₂ → V');
+ by('U').classList.toggle('fail',!last);
+ by('V').classList.toggle('fail',last);
+ const n=[1206,558,216][s]*(a?1:2);
+ by('count').textContent=circuit+' · s = '+s+' · '+n+(de?' Fälle':' cases');
+ by('bound').textContent=last?'Fᵥ < −15(tᵥ − r) < 0':'Fᵤ < −'+(a?34-26*s:17)+'(tᵤ − r) < 0';
+ by('verdict').textContent=(de?'Widerspruch an ':'Contradiction at ')+(last?'V':'U');
+}
+for(const id of ['de','en'])by(id).onclick=()=>{lang=id;draw()};
+for(const id of ['A','B'])by(id).onclick=()=>{circuit=id;draw()};
+for(let i=0;i<3;i++)by('s'+i).onclick=()=>{s=i;draw()};
+draw();
+</script></body></html>
