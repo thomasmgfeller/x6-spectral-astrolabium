@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X6-SCALE N909–N918 · Lokale Phase und Signalregeneration</title>
+<style>
+*{box-sizing:border-box}body{color:#14313f;background:#f6f5ef;margin:0 auto;padding:0 5%;max-width:1040px;font:17px/1.55 system-ui,sans-serif}nav,footer,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}nav,footer,.actions{padding:1.3rem 0}a{color:#075f62;text-underline-offset:.22em}button{background:white;font:inherit;color:#10474c;border:1px solid #588988;padding:.5rem 1rem;border-radius:.45rem;cursor:pointer;min-height:44px}button[aria-pressed=true],.primary{background:#07675f;color:white}.primary{padding:.65em 1em;border-radius:.5em;text-decoration:none}header{background:#102f40;color:white;padding:clamp(1.3rem,5vw,3.2rem);border-radius:.8rem}header .row{color:#acdcd3;font-weight:650;letter-spacing:.06em;font-size:.85em}header p{max-width:62ch;margin-bottom:0;font-size:1.12em}h1,h2{font:normal clamp(2.2rem,5.2vw,3.7rem)/1.1 Georgia,serif;letter-spacing:-.025em;margin:.52em 0}h2{font-size:clamp(1.55rem,4vw,2.15rem);margin-top:1.1em}h3{margin:1.25em 0 .35em}p{max-width:75ch;margin:.65em 0}.note{background:#ffebcf;color:#643211;padding:1em;border-left:4px solid #bc651e}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;background:white;font-size:.96em}td,th{padding:.72em .6em;border-bottom:1px solid #d6dfdc}th{background:#e1ede9}tr>:first-child{text-align:left}#rechner{margin:1.4em 0;background:white;border:1px solid #becdc9;border-radius:.7em;padding:1.3em}#rechner h2{margin-top:0}output{font-variant-numeric:tabular-nums;font-size:1.6em;font-weight:650}input{width:100%;accent-color:#036e61;height:40px}.track{position:relative;height:13px;border-radius:4px;background:#e7e6df;margin:1.4rem 0 .6rem}.track i{position:absolute;height:100%;background:#77c6ae}.track b{position:absolute;top:-5px;height:23px;width:3px;background:#102f40}.tag{padding:.4em .8em;color:#085444;background:#d5f5e3;border-radius:.3rem}.tag.warn{color:#753c10;background:#ffebcf}small{font-size:.85em}footer{border-top:1px solid #9db6b4;margin-top:2em}html[lang=de] [lang=en],html[lang=en] [lang=de]{display:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c16116;outline-offset:3px}
+@media(max-width:590px){body{font-size:16px}table{font-size:clamp(11px,3.25vw,15px)}th,td{padding:.6em .25em}#rechner{padding:.8em}.actions{justify-content:start}}
+@page{size:A4;margin:19mm}
+@media print{body{background:white;padding:0;font-size:11.5pt}header{padding:1.5em;print-color-adjust:exact}h1{font-size:29pt}h2{font-size:19pt}nav,.actions,footer,#rechner{display:none}#details{break-before:page}h3{break-after:avoid}p,table,.note{break-inside:avoid}th,.note{print-color-adjust:exact}}
+</style></head><body>
+<nav><a id="back" href="../../../../de/index.html">← X6 Spectral Astrolabium</a><div><button id="de" aria-pressed="true">DE</button> <button id="en" aria-pressed="false">EN</button></div></nav>
+<main>
+<header><div class="row"><span>X6-SCALE &nbsp; / &nbsp; N909–N918</span><time datetime="2026-12-30"><span lang="de">30. Dezember 2026</span><span lang="en">30 December 2026</span></time></div>
+<h1 lang="de">Wann der Rotor das Signal trennt</h1><h1 lang="en">When the rotor separates the signal</h1>
+<p lang="de">Ein gestörter Nulleingang und ein echtes Ja können denselben Impulsunterschied erzeugen. Zwei lokale Rotoren legen fest, wann drei Empfänger ablesen. Mit einer neuen Schwelle unterscheiden alle drei die Eingaben sicher.</p>
+<p lang="en">A disturbed zero input and a genuine yes can produce the same momentum difference. Two local rotors determine when three receivers sample it. With a revised threshold, all three distinguish the inputs.</p></header>
+<section id="ergebnis">
+<h2 lang="de">N913 · 296 von 296 im idealen Modell</h2><h2 lang="en">N913 · 296 out of 296 in the ideal model</h2>
+<p lang="de">Die 55 Matrizen liefern 232 Nein und 64 Ja. W, Y und L zeigen bei konstantem Eingang für alle erlaubten Startfehler neutral an. Zwei unabhängige Intervallrechnungen prüfen die vollständige Fehlerbox. Die Zahlen sind Schranken in Millionsteln des Modellimpulses.</p>
+<p lang="en">The 55 matrices yield 232 no and 64 yes cases. W, Y and L stay neutral for constant input across all permitted initial errors. Two independent interval calculations cover the full error box. Values are bounds in millionths of model momentum.</p>
+<table><thead><tr lang="de"><th>Ort</th><th>Null ≤</th><th>Schwelle</th><th>Signal ≥</th><th>Reserve ≥</th></tr><tr lang="en"><th>Site</th><th>Zero ≤</th><th>Threshold</th><th>Signal ≥</th><th>Margin ≥</th></tr></thead>
+<tbody><tr><th>W</th><td>89.159</td><td>198.014–200.005</td><td>3391.659</td><td>108.855</td></tr><tr><th>Y</th><td>890.328</td><td>1825.150–1843.494</td><td>9523.046</td><td>934.822</td></tr><tr><th>L</th><td>5029.728</td><td>11543.437–11659.452</td><td>19857.619</td><td>6513.709</td></tr></tbody></table>
+<p lang="de">Bei k = 20 berücksichtigt die Reserve ±0,5 % Schwellenfehler. Gefordert war mehr als ein Millionstel. Die kleinste Reserve liegt an W. Die Tabelle verwendet den Dezimalpunkt.</p>
+<p lang="en">At k = 20 the margins include ±0.5% threshold uncertainty. The required margin was greater than one millionth. W has the smallest margin.</p>
+<div class="note"><strong>P3 HOLD</strong> · <span lang="de">Die richtige Anzeige allein belegt keine Weitergabe eines erneuerten Signals. Die Rekursion bleibt gesperrt.</span><span lang="en">Correct readings alone do not demonstrate transmission of a restored signal. Recursion remains on hold.</span></div>
+</section>
+<section id="rechner"><h2 lang="de">Wie viel Spielraum hat die Schwelle?</h2><h2 lang="en">How far can the threshold move?</h2>
+<div class="row"><label for="factor"><span lang="de">Gemeinsamer Faktor</span><span lang="en">Common factor</span> k = <output id="value">20</output></label><button id="reset"><span lang="de">Prüfwert 20</span><span lang="en">Test value 20</span></button></div>
+<input type="range" id="factor" min="0" max="45" step=".1" value="20">
+<div class="track" aria-hidden="true"><i style="left:21.707%;width:53.982%"></i><b id="pointer"></b></div>
+<div class="row"><span>9.768 &lt; k &lt; 34.060</span><strong class="tag" id="verdict" aria-live="polite"></strong></div>
+<p lang="de">Grün markiert einen hinreichenden Bereich für alle drei Orte. Unterhalb begrenzt Y die Nullsicherheit, oberhalb L den Signalabstand. Ausserhalb fehlt diese Garantie. Der Regler vergleicht vorhandene Schranken. Die veröffentlichte Rechnung verwendet ausschliesslich k = 20.</p>
+<p lang="en">Green marks a sufficient range for all sites. Y limits zero rejection at the low end and L limits signal separation at the high end. Outside this interval the guarantee no longer follows. The slider compares existing bounds. The published test uses only k = 20.</p></section>
+<section id="details">
+<h2 lang="de">Warum der Zeitpunkt zählt</h2><h2 lang="en">Why timing matters</h2>
+<div lang="de">
+<p><b>N909.</b> Beim gestörten Nullversuch beträgt der Impulsunterschied an L um t = 0,010 etwa −0,005230156. Die stetige Ja-Bahn durchläuft genau diesen Wert zwischen 0,00548 und 0,00549. Wer im ganzen alten Fenster nur diese Zahl sieht, kann beide Fälle verwechseln.</p>
+<p><b>N910–N912.</b> Eine Marke bei 0,075 rad löst am ersten Rotor W und Y aus, am zweiten L. Die idealen Abgriffe fallen zwischen 0,007499818 und 0,007501372. Die neue kinetische Norm erfasst den Weg über beide Wandler. Der Faktor 20 wurde vor der vollständigen Prüfung festgelegt. Die Änderungen wirken gemeinsam.</p>
+<h2>Was die Mechanik leistet</h2>
+<p><b>N914–N915.</b> Sechs Federkontakte belasten die Rotoren. Sechs leichte Messkörper übernehmen die Geschwindigkeiten im Modell. Ihre Impulse bleiben unter 4 · 10⁻¹⁰. Bei einem absoluten Messfehler von 10⁻⁵ dürfen daher alle sechs Anzeigen zugleich null sein.</p>
+<p><b>N916.</b> Die bisherige Kette überträgt Bewegung. L trägt die Richtung bereits bei der Ablesung an Y. Ein zusätzlicher Wandler an den Y-Messkörpern erzeugt unter idealer Freigabe drei Bereiche. Neutral bleibt unter 0,0004 im Betrag, aktive Geschwindigkeiten liegen im Betrag zwischen 0,0198 und 0,0202. Die Übergabe an eine weitere belastete Stufe bleibt offen.</p>
+<p><b>N917–N918.</b> Allein die beiden Vergleichsarme erzeugen im idealen Modell bis zum Ende mehr als 62,774 Millionstel Wärme. Die Speicher können sich unter den bestehenden Gleichungen nicht leeren. Der nächste Test muss Weitergabe, Last und Rückstellung gemeinsam erfassen.</p>
+</div>
+<div lang="en">
+<p><b>N909.</b> A disturbed zero input produces approximately −0.005230156 at L at t = 0.010. The continuous yes trajectory reaches exactly this value between 0.00548 and 0.00549. The single number cannot distinguish these cases throughout the original window.</p>
+<p><b>N910–N912.</b> A mark at 0.075 rad triggers W and Y on the first rotor and L on the second. Ideal readings occur between 0.007499818 and 0.007501372. The revised kinetic norm includes propagation through both converters. The factor 20 was fixed before the full test. The changes act together.</p>
+<h2>From readings to mechanics</h2>
+<p><b>N914–N915.</b> Six spring contacts load the rotors. Six light probes acquire velocities in the model. Each momentum stays below 4 × 10⁻¹⁰. With absolute uncertainty of 10⁻⁵, all six may therefore read zero simultaneously.</p>
+<p><b>N916.</b> The existing chain transmits motion. L already carries the direction when Y is read. With an ideal release, a separate converter on the Y probes yields three bands. Neutral speed stays below 0.0004 in magnitude and active magnitudes lie between 0.0198 and 0.0202. Transfer to another loaded stage remains open.</p>
+<p><b>N917–N918.</b> The reference arms alone generate more than 62.774 millionths of heat in the ideal model. The stores cannot empty under these equations. The next test needs to combine transfer, load and reset.</p>
+</div>
+<h3>CST-DUST-MC-001 · II · Λ = 0</h3>
+<p lang="de">Interne Modellprüfung mit vorgegebenem Λ. Keine experimentelle Bestätigung. N893 STOP und die frühere Fehlanzeige N906 bleiben gültig. Die vollständigen Gleichungen und Einzelprüfungen stehen im Prüfpaket.</p>
+<p lang="en">Internal model test with imposed Λ. No experimental confirmation. N893 STOP and the earlier false reading at N906 stand. Equations and individual tests are in the reproduction kit.</p>
+<small>X6 Spectral Astrolabium · Thomas Gfeller · N913 / e0bce54e489b · N918 / P3 HOLD</small></section>
+<div class="actions"><a class="primary" href="X6_SCALE_N909_N918_Pruefpaket.zip"><span lang="de">Prüfpaket</span><span lang="en">Reproduction kit</span> · ZIP</a><a href="X6_SCALE_N909_N918.pdf">PDF · DE / EN</a><a href="SHA256SUMS">SHA-256</a></div></main>
+<footer><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/e0bce54e489b5a213314c6524eb1eec400de7ca5/research/rax_cqg/dust_collapse/x6_scale_n909_n918_v1_0/pruefung/N913.md">N913 · GitHub</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n909_n918_v1_0/pruefung/Entscheidung.md">N909–N918 · GitHub</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+function show(){const k=Number(el('factor').value),ok=k>9.768&&k<34.060,de=document.documentElement.lang==='de';
+el('value').value=k;el('pointer').style.left=(100*k/45)+'%';el('verdict').textContent=de?(ok?'Im sicheren Bereich':'Ausserhalb der Garantie'):(ok?'Within bounds':'Outside guarantee');el('verdict').classList.toggle('warn',!ok)}
+function language(code){document.documentElement.lang=code;for(const id of ['de','en'])el(id).setAttribute('aria-pressed',String(code===id));el('back').href='../../../../'+(code==='de'?'de/':'')+'index.html';show()}
+for(const id of ['de','en'])el(id).onclick=()=>language(id);
+el('reset').onclick=()=>{el('factor').value='20';show()};el('factor').oninput=show;language(/\/de\//.test(document.referrer)||!document.referrer?'de':'en');
+</script></body></html>

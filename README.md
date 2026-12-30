@@ -18,6 +18,12 @@
 
 [Open lab (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/index.html) · [Tests and assumptions](app/causal-lab/README.md) · [Signal benchmark](app/causal-lab/BENCHMARK.md) · [Language comparison](app/causal-lab/LANGUAGE.md)
 
+## X6-SCALE N909–N918 · When the rotor separates the signal
+
+N913 PASS in the ideal model. Local rotor phase and a revised threshold separate all 296 inputs at W, Y and L while keeping zero inputs neutral. Physical symbol transfer remains open. **P3 HOLD**
+
+[Study and reproduction kit →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n909_n918_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n909_n918_v1_0/X6_SCALE_N909_N918.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n909_n918_v1_0/X6_SCALE_N909_N918_Pruefpaket.zip) · [GitHub](research/rax_cqg/dust_collapse/x6_scale_n909_n918_v1_0/pruefung/N913.md)
+
 ## X6-SCALE N899–N908 · What momentum reveals
 
 N903 PASS. Local momentum differences distinguish all 296 cases at W and Y. Both stay neutral for a constant input. A third stage reports a false signal under allowed preparation errors. **P3 HOLD**
