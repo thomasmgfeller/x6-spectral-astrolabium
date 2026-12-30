@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N889–N898 · Wann zwei Uhren ein falsches Signal melden
+
+N893 STOP. Ein interner Vergleich unterdrückt gemeinsame Störungen. Bei unabhängigem Start kann Y trotz konstantem Eingang ein Signal melden. Alle 296 freien Eingaben bleiben richtig lesbar. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n889_n898_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n889_n898_v1_0/X6_SCALE_N889_N898.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n889_n898_v1_0/X6_SCALE_N889_N898_Pruefpaket.zip) · [GitHub](x6_scale_n889_n898_v1_0/pruefung/N893.md)
+
 ## X6-SCALE N879–N888 · Wie der zweite Empfänger das Signal verstärkt
 
 N883 PASS im erweiterten Hilfsmodell. Ein mechanischer Wandler macht alle 296 Eingaben auch an Y unterscheidbar. Bei ungenauem Start kann Y ein Signal melden, obwohl Z stillsteht. Die dritte Stufe überschreitet das Fehlerbudget der Referenz. **P3 HOLD**

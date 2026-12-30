@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wenn zwei Uhren ein falsches Signal melden · X6-SCALE N889–N898</title>
+<meta name="description" content="N893 STOP. Der interne Vergleich unterdrückt gemeinsame Störungen. Einseitige Startfehler bleiben sichtbar.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#132e3e;font:17px/1.55 system-ui,sans-serif}
+main,nav,footer{width:min(92%,920px);margin:auto}nav,footer,.line,.choice,.links{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}nav,footer,.links{padding:1.2rem 0}a{color:#00615d;text-underline-offset:.2em}
+header{background:#103342;color:white;padding:clamp(1.25rem,5vw,3.2rem);border-radius:.7rem}header p{max-width:65ch;font-size:1.13rem;margin-bottom:0}
+h1,h2{font:normal clamp(2.3rem,6vw,4.3rem)/1.06 Georgia,serif;letter-spacing:-.02em;margin:.5em 0}h2{font-size:clamp(1.65rem,4vw,2.45rem);margin-top:1.2em}
+small,.line{font-size:.83rem;letter-spacing:.04em;font-weight:650}header .line{color:#afe6dc}.tag{background:#ffdda8;color:#6a3109;border-radius:.28rem;padding:.25rem .65rem}
+button{font:inherit;background:transparent;color:inherit;border:1px solid #799693;border-radius:.4rem;padding:.42rem .86rem;cursor:pointer;min-height:44px}button[aria-pressed=true]{background:#00635f;color:white;border-color:#00635f}button:focus-visible,a:focus-visible{outline:3px solid #e68e22;outline-offset:3px}
+.panel{padding:clamp(1rem,3vw,2rem);border-radius:.6rem;background:white;border:1px solid #d7ded8}figure{margin:0}svg{width:100%;display:block;max-width:520px;margin:auto}svg text{font-size:19px;font-weight:600;text-anchor:middle;fill:#103342}circle{stroke:#216461;fill:#e8f4ee;stroke-width:2}circle.fail{fill:#ffdda8;stroke:#a24314;stroke-width:3}.answer{border-left:4px solid #bc571c;background:#fff4e2;padding:.85rem 1rem}#bound{font-size:1.32rem;font-family:Georgia,serif}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem;align-items:center;padding:1.2rem 0 .5rem}.choice{justify-content:flex-start}.pair{display:flex;gap:.35rem}p{max-width:76ch}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:.65rem;border-bottom:1px solid #c3cfca}th:first-child,td:first-child{text-align:left}th{background:#e6eeea}footer{border-top:1px solid #b7c9c5;margin-top:2rem}.links a{font-weight:600}
+html[lang=de] [lang=en],html[lang=en] [lang=de]{display:none}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:.3rem}body{font-size:16px}td,th{padding:.5rem .28rem}th{font-size:.85rem}nav small{font-size:.76rem}.pair button{padding:.4rem .7rem}}
+.axis{position:relative;height:26px;background:linear-gradient(to right,#eff3ef 54.8%,#ffdeb2 54.8% 55.2%,#eff3ef 55.2%);border-radius:5px;margin:.4rem 0 1.1rem}.axis:after{position:absolute;content:"";top:-3px;bottom:-3px;left:55%;border-left:1px dashed #103342}.bar{position:absolute;height:14px;top:6px;background:#00736a;border-radius:3px}.neg{background:#855028}.nums{font-variant-numeric:tabular-nums;letter-spacing:0}input{width:100%;height:42px;accent-color:#00635f}#verdict{font:2.2rem Georgia,serif}#reading{font-size:1.35rem} @media(max-width:500px){.line{font-size:.77rem}.panel{padding:1rem}td{font-size:.9rem}}#verdict{font-size:1.65rem}#reading{font-variant-numeric:tabular-nums}.rail{margin:1.5rem 0 .4rem;background:linear-gradient(to right,#f3e7db 30%,#d7ece7 30% 70%,#f3e7db 70%);position:relative;height:28px;border-radius:6px}.rail:after{content:"";position:absolute;left:50%;height:100%;border-left:1px dashed #486260}#needle{position:absolute;background:#a03f10;width:5px;height:38px;top:-5px;left:10.03%;transform:translateX(-50%);z-index:1}.panel h2{margin-top:0}body{overflow-wrap:anywhere}#rechner{margin-top:1rem}</style></head><body>
+<nav><small>X6-SCALE &nbsp; / &nbsp; N889–N898</small><div class="pair"><button id="de" aria-pressed="true">DE</button><button id="en" aria-pressed="false">EN</button></div></nav>
+<main><header id="ergebnis"><div class="line"><time datetime="2026-12-30"><span lang="de">30. Dezember 2026</span><span lang="en">30 December 2026</span></time><span class="tag">N893 · STOP</span></div><h1><span lang="de">Wenn zwei Uhren ein falsches Signal melden</span><span lang="en">When two clocks report a false signal</span>
+</h1>
+<p lang="de">Ein interner Vergleich erkennt alle 296 freien Eingaben richtig. Doch wenn die beiden Wege mit verschiedenen Geschwindigkeiten starten, meldet die zweite Uhr Y auch bei stillstehendem Eingang ein Signal.</p><p lang="en">An internal comparison identifies all 296 free inputs correctly. Yet if the two paths start at different speeds, the second clock Y can report a signal even when the input stays still.</p>
+</header><section class="panel" id="rechner"><h2><span lang="de">Der Nullversuch bei 0,005</span><span lang="en">The null test at 0.005</span>
+</h2>
+<p lang="de">Z steht still. Vergleiche drei berechnete Startbedingungen. Der grüne Bereich umfasst die zulässige Abweichung von ±0,2 Millionsteln.</p><p lang="en">Z is constant. Compare three calculated starting conditions. The green band covers the allowed deviation of ±0.2 millionths.</p>
+<div class="choice"><button id="nom" aria-pressed="false"><span lang="de">Nennstart</span><span lang="en">Nominal</span>
+</button><button id="both" aria-pressed="false"><span lang="de">Gemeinsamer Fehler</span><span lang="en">Shared error</span>
+</button><button id="one" aria-pressed="true"><span lang="de">Einseitiger Fehler</span><span lang="en">One-sided error</span>
+</button></div><div class="rail" aria-hidden="true"><div id="needle"></div></div><div class="line"><span>−0.5</span><span>−0.2</span><span>0</span><span>+0.2</span><span>+0.5</span></div><p class="line"><output id="reading">−0,399685</output><strong aria-live="polite" id="verdict">Fehlsignal</strong></p><small lang="de">Gezeigt wird die Differenz der Uhränderungen an Y in Millionsteln, synchron und ohne Messfehler. Im gestörten Weg starten W und die Gegenmasse mit +0,00001 und −0,00001. Beim gemeinsamen Fehler gilt das für alle drei Gruppen.</small><small lang="en">The display shows the difference in Y clock changes in millionths, sampled simultaneously without measurement error. W and the counterweight start at +0.00001 and −0.00001 on a disturbed path. A shared error affects all three groups.</small>
+</section><h2><span lang="de">Wie die Referenz entsteht</span><span lang="en">How the reference is generated</span>
+</h2>
+<p lang="de">Die frühere Referenz brauchte eine Zeitangabe. Jetzt ziehen zwei spiegelbildlich angeordnete Gruppen an einer frei beweglichen Masse. Bei gleichen Startbedingungen heben sich ihre Kräfte exakt auf. Eine der Gruppen liefert die Vergleichsuhr direkt neben dem Signalweg.</p><p lang="en">The previous reference required a timestamp. Two mirrored groups now pull on a free mass. With matching initial conditions their forces cancel exactly. One group provides a comparison clock beside the signal path.</p>
+<p lang="de">Beide Verfahren schliessen die falsche Nullanzeige in enge Grenzen ein. Die Werte stehen in Millionsteln.</p><p lang="en">Two methods independently bound the false null reading. Values are in millionths.</p>
+<table><tr><th><span lang="de">Verfahren</span><span lang="en">Method</span>
+</th><th>Min.</th><th>Max.</th></tr><tr><td>Taylor</td><td>−0.399685</td><td>−0.399684</td></tr><tr><td>Integral</td><td>−0.400842</td><td>−0.398537</td></tr></table><h2><span lang="de">Warum 296 richtige Antworten nicht genügen</span><span lang="en">Why 296 correct answers are insufficient</span>
+</h2>
+<p lang="de">Im freien Versuch lautet die Frage, ob drei Kontakte einen gemeinsamen direkten Elternort haben. Die beiden Uhren W und Y trennen 232 Nein und 64 Ja auf allen 55 Matrizen im ganzen Fenster von 0,005 bis 0,010. Darin enthalten sind 16 frühere Ausfälle.</p><p lang="en">The free test asks whether three contacts share a direct parent. Both W and Y separate 232 no and 64 yes cases across 55 matrices throughout the window from 0.005 to 0.010. This includes 16 earlier failures.</p>
+<p lang="de">Bei konstantem Z muss jede Antwort ausbleiben. Schon die einseitige Startstörung verletzt diese Bedingung. Zwei zusätzliche Prüfungen zeigen, dass der Kontrast an Y kleiner als an W werden kann und zwei verschiedene positive Eingaben dieselbe Anzeige an Y erlauben.</p><p lang="en">With Z held constant the reader must remain neutral. A one-sided initial disturbance alone violates this requirement. Two additional checks show that contrast at Y can fall below that at W and that two different positive inputs can produce the same Y reading.</p>
+<div class="answer"><p lang="de"><b>N893 STOP · N894–N897 nicht ausgeführt.</b> N898 gibt Rekursion und Skalentest nicht frei. Der Befund gilt für diese Mechanik und die zugelassenen Fehler. Hilfszeit, freie Schieber, drei Wandler und ideale Abgriffe sind Annahmen. 198 Stammorte bleiben fest. Variante II, Λ = 0 vorgegeben. P3 HOLD.</p><p lang="en"><b>N893 STOP · N894–N897 not run.</b> N898 keeps recursion and scaling on hold. The result concerns this mechanism and the specified errors. Auxiliary time, free sliders, three converters and ideal readout are assumptions. 198 stem sites remain fixed. Variant II with imposed Λ = 0. P3 HOLD.</p>
+</div><div class="links"><a href="X6_SCALE_N889_N898.pdf">PDF (DE)</a><a href="X6_SCALE_N889_N898_Pruefpaket.zip"><span lang="de">Prüfpaket</span><span lang="en">Reproduction kit</span> · ZIP</a><a href="SHA256SUMS">SHA-256</a></div><div class="links"><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n889_n898_v1_0/pruefung/Pruefplan.md"><span lang="de">Prüfplan</span><span lang="en">Protocol (DE)</span>
+</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n889_n898_v1_0/pruefung/Algebra.md"><span lang="de">Mechanik</span><span lang="en">Mechanics (DE)</span>
+</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n889_n898_v1_0/pruefung/Einschluss.md"><span lang="de">Rechnung</span><span lang="en">Calculation (DE)</span>
+</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n889_n898_v1_0/pruefung/Probe.md"><span lang="de">Gegenprüfung</span><span lang="en">Cross-check (DE)</span>
+</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n889_n898_v1_0/pruefung/N893.md"><span lang="de">Beschluss</span><span lang="en">Decision (DE)</span>
+</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n889_n898_v1_0/pruefung/Entscheidung.md"><span lang="de">Abschluss</span><span lang="en">Summary (DE)</span>
+</a></div></main><footer><a href="../x6_scale_n879_n888_v1_0/index.html">← N879–N888</a><a href="../../../../de/index.html#cst-dust-collapse">DE · Übersicht</a><a href="../../../../index.html">EN · Overview</a></footer>
+<script>
+const by=id=>document.getElementById(id);
+let lang=location.hash==='#en'?'en':'de', mode='one';
+function draw(){
+ document.documentElement.lang=lang;
+ const de=lang==='de', off=mode==='one';
+ document.title=document.querySelector('h1 [lang='+lang+']').textContent+' · X6-SCALE N889–N898';
+ for(const id of ['de','en'])by(id).setAttribute('aria-pressed',String(lang===id));
+ for(const id of ['nom','both','one'])by(id).setAttribute('aria-pressed',String(mode===id));
+ by('needle').style.left=off?'10.03155%':'50%';
+ by('reading').textContent=off?(de?'−0,399685':'−0.399685'):'0';
+ by('verdict').textContent=off?(de?'Fehlsignal':'False signal'):'Neutral';
+}
+for(const id of ['de','en'])by(id).onclick=()=>{lang=id;draw()};
+for(const id of ['nom','both','one'])by(id).onclick=()=>{mode=id;draw()};
+draw();
+</script></body></html>
