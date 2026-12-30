@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N839–N848 · Drei Kontakte und ein gemeinsamer Elternort
+
+N843 PASS für die stationäre Trennung. Bei 280 von 296 anwendbaren Dreiergruppen zeigen Uhr und Gewicht von Z, ob es keinen oder einen gemeinsamen Elternort gibt. Für die 16 Gruppen mit zwei gemeinsamen Eltern gibt es kein zulässiges Gleichgewicht. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n839_n848_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n839_n848_v1_0/X6_SCALE_N839_N848.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n839_n848_v1_0/X6_SCALE_N839_N848_Pruefpaket.zip) · [GitHub](x6_scale_n839_n848_v1_0/pruefung/N843.md)
+
 ## X6-SCALE N829–N838 · Zwei gekoppelte Folgeorte
 
 Die Kontakte treffen in Schaltung A am ersten Ort zusammen, in B am zweiten. Ohne zusätzliche Eingänge gibt es in keinem der 1 980 Fälle von A und 3 960 Fälle von B eine freie stationäre Lösung. N833 STOP. N834–837 NOT_RUN. **P3 HOLD**
