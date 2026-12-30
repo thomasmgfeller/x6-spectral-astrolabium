@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N849–N858 · Was die Uhrbewegung verrät
+
+N853 PASS im Hilfsmodell. Bei gleicher Anfangsanzeige zeigt die Änderung der Z-Uhr im gesamten Messfenster für alle 296 anwendbaren Dreiergruppen, ob die drei Kontakte einen gemeinsamen Elternort haben. Das gilt auch für die 16 Fälle ohne Gleichgewicht. Das Anfangsgewicht hängt bereits vom Elternmuster ab. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n849_n858_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n849_n858_v1_0/X6_SCALE_N849_N858.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n849_n858_v1_0/X6_SCALE_N849_N858_Pruefpaket.zip) · [GitHub](x6_scale_n849_n858_v1_0/pruefung/N853.md)
+
 ## X6-SCALE N839–N848 · Drei Kontakte und ein gemeinsamer Elternort
 
 N843 PASS für die stationäre Trennung. Bei 280 von 296 anwendbaren Dreiergruppen zeigen Uhr und Gewicht von Z, ob es keinen oder einen gemeinsamen Elternort gibt. Für die 16 Gruppen mit zwei gemeinsamen Eltern gibt es kein zulässiges Gleichgewicht. **P3 HOLD**

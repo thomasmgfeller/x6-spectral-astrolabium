@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Was die Uhrbewegung verrät · X6-SCALE N849–N858</title>
+<meta name="description" content="X6-SCALE N853. Zwei unabhängige Einschliessungen der Uhrbewegung trennen 296 Eingaben im Hilfsmodell.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#132e3e;font:17px/1.55 system-ui,sans-serif}
+main,nav,footer{width:min(92%,920px);margin:auto}nav,footer,.line,.choice,.links{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}nav,footer,.links{padding:1.2rem 0}a{color:#00615d;text-underline-offset:.2em}
+header{background:#103342;color:white;padding:clamp(1.25rem,5vw,3.2rem);border-radius:.7rem}header p{max-width:65ch;font-size:1.13rem;margin-bottom:0}
+h1,h2{font:normal clamp(2.3rem,6vw,4.3rem)/1.06 Georgia,serif;letter-spacing:-.02em;margin:.5em 0}h2{font-size:clamp(1.65rem,4vw,2.45rem);margin-top:1.2em}
+small,.line{font-size:.83rem;letter-spacing:.04em;font-weight:650}header .line{color:#afe6dc}.tag{background:#ffdda8;color:#6a3109;border-radius:.28rem;padding:.25rem .65rem}
+button{font:inherit;background:transparent;color:inherit;border:1px solid #799693;border-radius:.4rem;padding:.42rem .86rem;cursor:pointer;min-height:44px}button[aria-pressed=true]{background:#00635f;color:white;border-color:#00635f}button:focus-visible,a:focus-visible{outline:3px solid #e68e22;outline-offset:3px}
+.panel{padding:clamp(1rem,3vw,2rem);border-radius:.6rem;background:white;border:1px solid #d7ded8}figure{margin:0}svg{width:100%;display:block;max-width:520px;margin:auto}svg text{font-size:19px;font-weight:600;text-anchor:middle;fill:#103342}circle{stroke:#216461;fill:#e8f4ee;stroke-width:2}circle.fail{fill:#ffdda8;stroke:#a24314;stroke-width:3}.answer{border-left:4px solid #bc571c;background:#fff4e2;padding:.85rem 1rem}#bound{font-size:1.32rem;font-family:Georgia,serif}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem;align-items:center;padding:1.2rem 0 .5rem}.choice{justify-content:flex-start}.pair{display:flex;gap:.35rem}p{max-width:76ch}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:.65rem;border-bottom:1px solid #c3cfca}th:first-child,td:first-child{text-align:left}th{background:#e6eeea}footer{border-top:1px solid #b7c9c5;margin-top:2rem}.links a{font-weight:600}
+html[lang=de] [lang=en],html[lang=en] [lang=de]{display:none}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:.3rem}body{font-size:16px}td,th{padding:.5rem .28rem}th{font-size:.85rem}nav small{font-size:.76rem}.pair button{padding:.4rem .7rem}}
+.axis{position:relative;height:26px;background:linear-gradient(to right,#eff3ef 37.5%,#ffdeb2 37.5% 42.5%,#eff3ef 42.5%);border-radius:5px;margin:.4rem 0 1.1rem}.axis:after{position:absolute;content:"";top:-3px;bottom:-3px;left:40%;border-left:1px dashed #103342}.bar{position:absolute;height:14px;top:6px;background:#00736a;border-radius:3px}.neg{background:#855028}.nums{font-variant-numeric:tabular-nums;letter-spacing:0}input{width:100%;height:42px;accent-color:#00635f}#verdict{font:2.2rem Georgia,serif}#reading{font-size:1.35rem} @media(max-width:500px){.line{font-size:.77rem}.panel{padding:1rem}td{font-size:.9rem}}</style></head><body>
+<nav><small>X6-SCALE &nbsp; / &nbsp; N849–N858</small><div class="pair"><button id="de" aria-pressed="true">DE</button><button id="en" aria-pressed="false">EN</button></div></nav>
+<main><header id="ergebnis"><div class="line"><time datetime="2026-12-30"><span lang="de">30. Dezember 2026</span><span lang="en">30 December 2026</span></time><span class="tag">N853 · PASS</span></div>
+<h1><span lang="de">Was die Uhrbewegung verrät</span><span lang="en">What clock motion reveals</span></h1>
+<p lang="de">Teilen drei Kontakte einen direkten Elternort? Im Hilfsmodell fällt die Anzeige von Z bei Nein und steigt bei Ja. Die Richtung trennt alle 296 anwendbaren Eingaben im gesamten vorab festgelegten Zeitfenster.</p>
+<p lang="en">Do three contacts share a direct parent? In the auxiliary model, the clock at Z moves down for no and up for yes. This direction separates all 296 applicable inputs throughout the predefined time window.</p></header>
+<h2><span lang="de">Gleiche Anfangsuhr, drei Bewegungen</span><span lang="en">One starting reading, three motions</span></h2>
+<p lang="de">Z beginnt in Ruhe bei T + ½. Wir ziehen die Anfangsanzeige vom späteren Wert ab. Die Balken zeigen sichere Grenzen für diese Differenz d von λ = 0,005 bis 0,010. Das orange Band reicht von −0,0005 bis +0,0005. Kein Balken berührt es.</p>
+<p lang="en">Z starts at rest at T + ½. We subtract the initial reading from the later one. Bars enclose this change d for all auxiliary times λ from 0.005 to 0.010. They stay clear of the orange band from −0.0005 to +0.0005.</p>
+<div class="panel nums">
+<div class="line"><span lang="de">0 gemeinsame Eltern</span><span lang="en">0 shared parents</span><span>−0.006661 … −0.001599</span></div>
+<div class="axis"><div class="bar neg" style="left:6.695%;width:25.31%"></div></div>
+<div class="line"><span lang="de">1 gemeinsamer Elternort</span><span lang="en">1 shared parent</span><span>+0.001428 … +0.005868</span></div>
+<div class="axis"><div class="bar" style="left:47.14%;width:22.2%"></div></div>
+<div class="line"><span lang="de">2 gemeinsame Eltern</span><span lang="en">2 shared parents</span><span>+0.002753 … +0.011174</span></div>
+<div class="axis"><div class="bar" style="left:53.765%;width:42.105%"></div></div>
+<div class="line" style="position:relative"><span>−0.008</span><span style="position:absolute;left:39.6%">0</span><span>+0.012</span></div></div>
+<p lang="de">Zwei Rechnungen schliessen die Bewegung ein. Die Grafik zeigt die engere Schranke aus zehn Zeitschritten, nach aussen gerundet. Die zweite Rechnung prüft alle zehn freien Uhren in einem gemeinsamen Bereich.</p>
+<p lang="en">Two calculations bound the motion. The figure shows the tighter ten-step enclosures rounded outwards. A separate calculation bounds all ten free clocks in a single box.</p>
+<table><thead><tr><th><span lang="de">Eltern geteilt</span><span lang="en">Shared parents</span></th><th><span lang="de">Stationär</span><span lang="en">Stationary</span></th><th><span lang="de">Im Fenster</span><span lang="en">In window</span></th></tr></thead>
+<tbody><tr><td>0</td><td>232 / 232</td><td>232 / 232</td></tr><tr><td>1</td><td>48 / 48</td><td>48 / 48</td></tr><tr><td>2</td><td>0 / 16</td><td>16 / 16</td></tr></tbody></table>
+<p lang="de">Von 4 620 Dreiergruppen aus 55 Matrizen sind 4 324 mit den zwei zusätzlichen direkten C-Anschlüssen unvereinbar. Die 16 früheren Ausfälle besitzen weiterhin kein zulässiges Gleichgewicht. Ihre frühe Bewegung lässt sich trotzdem auswerten.</p>
+<p lang="en">Among 4,620 triples in 55 matrices, 4,324 conflict with the two required direct C inputs. The 16 previous failures still lack an admissible equilibrium. Their early motion nevertheless provides a reading.</p>
+<section id="rechner"><h2><span lang="de">Ein Leser, der nur d kennt</span><span lang="en">A reader that sees only d</span></h2>
+<div class="panel"><label for="delta"><span lang="de">Gemessene Uhränderung</span><span lang="en">Measured clock change</span> &nbsp; <strong id="reading" class="nums"></strong></label>
+<input type="range" id="delta" min="-8000" max="12000" value="-3000" step="1">
+<div class="choice"><button id="minus">−0.003</button><button id="zero">0</button><button id="plus">+0.004</button></div>
+<div class="answer" role="status" style="margin-top:1rem"><small><span lang="de">Gemeinsamer Elternort?</span><span lang="en">Common parent?</span></small><div id="verdict"></div><span id="note"></span></div></div>
+<p lang="de">Der Regler demonstriert die Vorzeichenregel. Er erzeugt keine Bahn. Bei null bleibt die Antwort offen. Die Rechnung garantiert das richtige Vorzeichen bei einem Gesamtfehler der Differenz bis ±0,0005. Die Startanzeige muss gespeichert sein.</p>
+<p lang="en">The slider illustrates the sign rule without simulating a trajectory. At zero the answer is open. The sign is guaranteed for a total error in the difference up to ±0.0005. The initial reading must be stored.</p></section>
+<h2><span lang="de">Was die Uhr schon mitbringt</span><span lang="en">What the clock starts with</span></h2>
+<p lang="de">Uhr und Geschwindigkeit werden gleich vorgegeben. Das Gewicht entsteht nach derselben Formel aus der Ordnung und unterscheidet die drei Profile bereits beim Start. Die Bewegung macht diese Strukturinformation an der Uhr sichtbar. Ein weiterer Ort W reagiert auch ohne diese Bewegung auf tiefere Schichten. Die isolierte Weitergabe bleibt offen.</p>
+<p lang="en">The initial clock and velocity settings are identical. The weight derived from the order by the same formula already distinguishes the three profiles at the start. Motion makes structural information visible on the clock. An additional site W responds to deeper layers even without that motion. Isolated transmission remains open.</p>
+<p class="answer" lang="de">Die Zusatzgleichung t″ = R setzt 198 gehaltene Stammuhren voraus. Zeitgeber, Aufbau, Messung und Rückstellung sind physikalisch ungeklärt. Es gibt keinen Nachweis von Rekursion oder Selbstähnlichkeit. Variante II, Λ = 0 vorgegeben. P3 HOLD.</p>
+<p class="answer" lang="en">The auxiliary law t″ = R is used here with 198 fixed stem clocks. Physical timing, preparation, measurement and reset remain unresolved. Recursion and self-similarity are unproven. Variant II, Λ = 0 imposed. P3 HOLD.</p>
+<div class="links"><a href="X6_SCALE_N849_N858.pdf">PDF (DE)</a><a href="X6_SCALE_N849_N858_Pruefpaket.zip"><span lang="de">Prüfpaket</span><span lang="en">Reproduction kit</span> · ZIP</a><a href="SHA256SUMS">SHA-256</a></div>
+<div class="links"><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n849_n858_v1_0/pruefung/Herleitung.md"><span lang="de">Herleitung</span><span lang="en">Derivation (DE)</span></a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n849_n858_v1_0/pruefung/Kontrolle.md"><span lang="de">Gegenrechnung</span><span lang="en">Cross-check (DE)</span></a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n849_n858_v1_0/pruefung/N853.md"><span lang="de">Beschluss N853</span><span lang="en">N853 decision (DE)</span></a></div>
+</main><footer><a href="../x6_scale_n839_n848_v1_0/index.html">← N839–N848</a><a href="../../../../de/index.html#cst-dust-collapse">DE · Übersicht</a><a href="../../../../index.html">EN · Overview</a></footer>
+<script>
+const by=id=>document.getElementById(id);
+let lang=location.hash==='#en'?'en':'de';
+function draw(){
+ document.documentElement.lang=lang;
+ const n=by('delta').valueAsNumber, de=lang==='de';
+ for(const id of ['de','en'])by(id).setAttribute('aria-pressed',String(lang===id));
+ const d=(n>0?'+':'')+(n/1000000).toFixed(6);
+ by('reading').textContent=d;
+ by('delta').setAttribute('aria-valuetext',d);
+ by('verdict').textContent=(de?['Nein','Offen','Ja']:['No','Open','Yes'])[Math.sign(n)+1];
+ by('note').textContent=Math.abs(n)<=500?(de?'Im Fehlerband. Kein zertifizierter Modellwert.':'Inside the error band. No certified model reading.'):'';
+}
+for(const id of ['de','en'])by(id).onclick=()=>{lang=id;draw()};
+for(const [id,n] of [['minus',-3000],['zero',0],['plus',4000]])by(id).onclick=()=>{by('delta').value=n;draw()};
+by('delta').oninput=draw;draw();
+</script></body></html>
