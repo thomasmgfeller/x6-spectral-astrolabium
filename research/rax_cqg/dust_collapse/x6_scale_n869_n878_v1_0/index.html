@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drei freie Uhren und ein Signal · X6-SCALE N869–N878</title>
+<meta name="description" content="X6-SCALE N873. Freie Schieber trennen die Kraftwege. Die zweite Stufe bleibt unter der Leseschwelle.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#132e3e;font:17px/1.55 system-ui,sans-serif}
+main,nav,footer{width:min(92%,920px);margin:auto}nav,footer,.line,.choice,.links{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}nav,footer,.links{padding:1.2rem 0}a{color:#00615d;text-underline-offset:.2em}
+header{background:#103342;color:white;padding:clamp(1.25rem,5vw,3.2rem);border-radius:.7rem}header p{max-width:65ch;font-size:1.13rem;margin-bottom:0}
+h1,h2{font:normal clamp(2.3rem,6vw,4.3rem)/1.06 Georgia,serif;letter-spacing:-.02em;margin:.5em 0}h2{font-size:clamp(1.65rem,4vw,2.45rem);margin-top:1.2em}
+small,.line{font-size:.83rem;letter-spacing:.04em;font-weight:650}header .line{color:#afe6dc}.tag{background:#ffdda8;color:#6a3109;border-radius:.28rem;padding:.25rem .65rem}
+button{font:inherit;background:transparent;color:inherit;border:1px solid #799693;border-radius:.4rem;padding:.42rem .86rem;cursor:pointer;min-height:44px}button[aria-pressed=true]{background:#00635f;color:white;border-color:#00635f}button:focus-visible,a:focus-visible{outline:3px solid #e68e22;outline-offset:3px}
+.panel{padding:clamp(1rem,3vw,2rem);border-radius:.6rem;background:white;border:1px solid #d7ded8}figure{margin:0}svg{width:100%;display:block;max-width:520px;margin:auto}svg text{font-size:19px;font-weight:600;text-anchor:middle;fill:#103342}circle{stroke:#216461;fill:#e8f4ee;stroke-width:2}circle.fail{fill:#ffdda8;stroke:#a24314;stroke-width:3}.answer{border-left:4px solid #bc571c;background:#fff4e2;padding:.85rem 1rem}#bound{font-size:1.32rem;font-family:Georgia,serif}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem;align-items:center;padding:1.2rem 0 .5rem}.choice{justify-content:flex-start}.pair{display:flex;gap:.35rem}p{max-width:76ch}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:.65rem;border-bottom:1px solid #c3cfca}th:first-child,td:first-child{text-align:left}th{background:#e6eeea}footer{border-top:1px solid #b7c9c5;margin-top:2rem}.links a{font-weight:600}
+html[lang=de] [lang=en],html[lang=en] [lang=de]{display:none}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:.3rem}body{font-size:16px}td,th{padding:.5rem .28rem}th{font-size:.85rem}nav small{font-size:.76rem}.pair button{padding:.4rem .7rem}}
+.axis{position:relative;height:26px;background:linear-gradient(to right,#eff3ef 54.8%,#ffdeb2 54.8% 55.2%,#eff3ef 55.2%);border-radius:5px;margin:.4rem 0 1.1rem}.axis:after{position:absolute;content:"";top:-3px;bottom:-3px;left:55%;border-left:1px dashed #103342}.bar{position:absolute;height:14px;top:6px;background:#00736a;border-radius:3px}.neg{background:#855028}.nums{font-variant-numeric:tabular-nums;letter-spacing:0}input{width:100%;height:42px;accent-color:#00635f}#verdict{font:2.2rem Georgia,serif}#reading{font-size:1.35rem} @media(max-width:500px){.line{font-size:.77rem}.panel{padding:1rem}td{font-size:.9rem}}</style></head><body>
+<nav><small>X6-SCALE &nbsp; / &nbsp; N869–N878</small><div class="pair"><button id="de" aria-pressed="true">DE</button><button id="en" aria-pressed="false">EN</button></div></nav>
+<main><header id="ergebnis"><div class="line"><time datetime="2026-12-30"><span lang="de">30. Dezember 2026</span><span lang="en">30 December 2026</span></time><span class="tag">N873 · PASS</span></div>
+<h1><span lang="de">Drei freie Uhren und ein Signal</span><span lang="en">Three free clocks and one signal</span></h1>
+<p lang="de">Teilen drei Kontakte mindestens einen direkten Elternort? Im erweiterten Hilfsmodell erkennt W die Antwort bei allen 296 Eingaben. Die drei Zwischenuhren kommen ohne Haltekräfte aus. An der nächsten Stufe ist das Signal für dieselbe Auslese zu klein.</p>
+<p lang="en">Do three contacts share a direct parent? In the extended auxiliary model, W gives the right answer on all 296 inputs. The three intermediate clocks no longer need clamps. At the next stage the signal is too small for the same readout.</p></header>
+<div class="grid"><figure><svg viewBox="0 0 420 252" role="img" aria-label="Z → W (−8) · v₁ v₂ v₃ / u₁ u₂ u₃">
+<g fill="none" stroke="#216461" stroke-width="2"><path d="M50 145L153 76M50 145H153M50 145L153 214M370 145L267 76M370 145H267M370 145L267 214"/><path d="M50 120V48Q50 28 70 28H350Q370 28 370 48V120" stroke-width="4"/></g>
+<rect x="180" y="10" width="60" height="36" rx="10" fill="#103342"/><text x="210" y="35" style="fill:white">−8</text>
+<circle cx="50" cy="145" r="25"/><circle cx="370" cy="145" r="25"/><text x="50" y="152">Z</text><text x="370" y="152">W</text>
+<circle class="fail" cx="153" cy="76" r="24"/><circle cx="267" cy="76" r="24"/><text x="153" y="82">v1</text><text x="267" y="82">u1</text><circle class="fail" cx="153" cy="145" r="24"/><circle cx="267" cy="145" r="24"/><text x="153" y="151">v2</text><text x="267" y="151">u2</text><circle class="fail" cx="153" cy="214" r="24"/><circle cx="267" cy="214" r="24"/><text x="153" y="220">v3</text><text x="267" y="220">u3</text>
+</svg><figcaption><small lang="de">Kraftwege ab Z. Jeder Schieber v (orange) ist von seiner Ausgangsuhr u getrennt. Die Stämme und X sind ausgeblendet.</small><small lang="en">Force paths from Z. Each slider v (orange) is separate from its output clock u. Stems and X are omitted.</small></figcaption></figure>
+<div lang="de"><h2>Wer nimmt den Impuls auf?</h2><p>Eine Feder mit gleicher Startkraft lässt die Abhängigkeit vom Unterbau bestehen. Hier nimmt stattdessen je eine frei bewegliche Masse mit Trägheit 1000 die Eingangskräfte auf. Z wirkt über den Schichtterm −8 direkt auf W.</p><p>Diese Teilung ändert die Mechanik. Die drei Schieber sind zusätzliche Freiheitsgrade. Die 198 Stammuhren bleiben fest.</p></div>
+<div lang="en"><h2>Where does the momentum go?</h2><p>A spring with the same initial force leaves the dependence on the underlying structure intact. Each free slider now takes the incoming forces with inertia 1000. Z acts directly on W through the layer term −8.</p><p>Splitting the coupling changes the mechanics. The three sliders are additional degrees of freedom. All 198 stem clocks remain fixed.</p></div></div>
+<h2><span lang="de">W steigt in beiden Klassen</span><span lang="en">W rises in both classes</span></h2>
+<p lang="de">Entscheidend ist der Vorsprung gegenüber einem einzigen Vergleichslauf mit konstantem Z. Die Balken zeigen die eingeschlossene Differenz e in Millionsteln für das gesamte Fenster von 0,005 bis 0,010 Hilfszeit. Die gestrichelte Linie markiert null.</p>
+<p lang="en">The key is the lead over one common reference run with Z held constant. Bars enclose the difference e in millionths throughout the auxiliary time window from 0.005 to 0.010. The dashed line marks zero.</p>
+<div class="panel nums"><div class="line"><span>0 · 232</span><span>+2.02344 … +37.68952</span></div><div class="axis"><span class="bar " style="left:57.02344%;width:35.66608%"></span></div><div class="line"><span>1 · 48</span><span>-21.67788 … -1.16463</span></div><div class="axis"><span class="bar neg" style="left:33.32212%;width:20.51325%"></span></div><div class="line"><span>2 · 16</span><span>-47.27295 … -2.53861</span></div><div class="axis"><span class="bar neg" style="left:7.72705%;width:44.73434%"></span></div><small lang="de">Gemeinsame Eltern · Eingaben &nbsp; / &nbsp; e × 10⁶. Die beiden Ja-Bereiche überlappen.</small><small lang="en">Shared parents · inputs &nbsp; / &nbsp; e × 10⁶. The two yes ranges overlap.</small></div>
+<h2 id="rechner"><span lang="de">Was liest die W-Uhr?</span><span lang="en">What does W tell us?</span></h2>
+<div class="panel"><div class="line"><label for="delta">e = ΔW − ΔW₀ &nbsp; × 10⁶</label><output id="reading" for="delta"></output></div>
+<input type="range" id="delta" min="-50000" max="40000" value="3000" step="1">
+<div class="choice"><button id="minus">−3</button><button id="zero">0</button><button id="plus">+3</button></div>
+<p><span lang="de">Gemeinsamer Elternort?</span><span lang="en">Shared parent?</span> <strong id="verdict" aria-live="polite"></strong></p>
+<small lang="de">Beispielwerte zum Testen der Regel. Bis ±0,2 Millionstel bleibt die Antwort offen. Die Referenz erfordert eine Synchronisation auf 0,0000003 Hilfszeiteinheiten.</small>
+<small lang="en">Illustrative values for testing the rule. Readings within ±0.2 millionths are inconclusive. The reference needs synchronization to within 0.0000003 auxiliary time units.</small></div>
+<h2><span lang="de">Wie die Übertragung geprüft wurde</span><span lang="en">How transmission was tested</span></h2>
+<table><thead><tr><th>Test</th><th><span lang="de">Befund</span><span lang="en">Finding</span></th></tr></thead>
+<tbody><tr><td>A</td><td><span lang="de">Identisches Z ergibt für jeden Unterbau exakt dieselbe W-Bahn.</span><span lang="en">Identical Z gives exactly the same W path on every input.</span></td></tr>
+<tr><td>B</td><td><span lang="de">Auf gleichem Unterbau wechseln mit dem Z-Signal die Vorzeichen der Differenz.</span><span lang="en">With the input fixed, reversing the Z signal reverses the sign of the difference.</span></td></tr>
+<tr><td>C</td><td><span lang="de">Mit voller Rückwirkung bleibt Z getrennt. W erkennt 232 Nein und 64 Ja.</span><span lang="en">With full feedback, Z stays separated. W identifies 232 no and 64 yes cases.</span></td></tr></tbody></table>
+<p lang="de">Zwei getrennte Rechnungen sichern das ganze Fenster. Die Differenz an W hat in C mindestens 1,0403 Millionstel Betrag. Der gesamte Lesefehler darf hier bis zu 0,18501 Millionstel betragen. Die maximale Last bleibt unter 22 325 bei einer Grenze von 25 000.</p>
+<p lang="en">Two separate calculations cover the full window. In C, the absolute difference at W is at least 1.0403 millionths. The specified readout error budget is 0.18501 millionths. Each load stays below 22,325 against a limit of 25,000.</p>
+<section lang="de"><h2>Kann W auf die Zeitreferenz verzichten?</h2>
+<p>Die Uhränderung 0,0005 kommt bei allen drei Profilen zu unterschiedlichen Zeitpunkten vor. Wer zusätzlich den lokalen Impuls p direkt messen kann, hat in C eine zweite Möglichkeit. Bei Einheitsträgheit gilt für die Messgrösse</p></section>
+<section lang="en"><h2>Can W do without a time reference?</h2><p>All three profiles reach the same clock increment of 0.0005 at different times. Measuring local momentum p directly gives an alternative in C. With unit inertia the observable is</p></section>
+<div class="panel" id="bound">J = p²/2 − 23.283608 ΔW</div>
+<p lang="de">Ein positives J bedeutet Nein, ein negatives Ja. Unter den geprüften Start- und Messfehlern ist |J| grösser als 0,000015. Das setzt eine gleichzeitige Impulsmessung im Fenster voraus. Der Schieberegler oben zeigt nur die ursprüngliche Auslese mit Zeitreferenz.</p>
+<p lang="en">Positive J means no, negative J means yes. Under the tested preparation and measurement errors, |J| exceeds 0.000015. This requires a simultaneous momentum reading within the window. The slider above uses the original time reference only.</p>
+<div class="answer" lang="de"><strong>N876 · Die zweite Stufe bleibt unentschieden.</strong> Im Aufbau mit 216 Orten bleibt die Differenz bei Y im Betrag höchstens 0,1567 Millionstel. Die neutrale Zone reicht bis 0,2 Millionstel. Die Impuls- und Energiebilanz der ersten Stufe erfasst die Modellbewegung. Aufbau, Messlast und Rücksetzen bleiben offen. Keine Freigabe für Rekursion. Variante II, Λ = 0 vorgegeben, P3 HOLD.</div>
+<div class="answer" lang="en"><strong>N876 · The second stage remains inconclusive.</strong> With 216 sites the absolute difference at Y is at most 0.1567 millionths. The neutral band extends to 0.2 millionths. The first-stage momentum and energy balance covers model motion. Assembly, measurement backreaction and reset remain open. Recursion is on hold. Variant II, Λ = 0 imposed, P3 HOLD.</div>
+<div class="links"><a href="X6_SCALE_N869_N878.pdf">PDF (DE)</a><a href="X6_SCALE_N869_N878_Pruefpaket.zip"><span lang="de">Prüfpaket</span><span lang="en">Reproduction kit</span> · ZIP</a><a href="SHA256SUMS">SHA-256</a></div>
+<div class="links"><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n869_n878_v1_0/pruefung/Algebra.md"><span lang="de">Herleitung</span><span lang="en">Derivation (DE)</span></a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n869_n878_v1_0/pruefung/Kontrolle.md"><span lang="de">Gegenrechnung</span><span lang="en">Cross-check (DE)</span></a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n869_n878_v1_0/pruefung/N873.md"><span lang="de">Beschluss N873</span><span lang="en">N873 decision (DE)</span></a></div><div class="links"><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n869_n878_v1_0/pruefung/Auslese.md">N874–875</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n869_n878_v1_0/pruefung/Stufe.md">N876</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n869_n878_v1_0/pruefung/Bilanz.md">N877</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n869_n878_v1_0/pruefung/Entscheidung.md">N878</a></div></main><footer><a href="../x6_scale_n859_n868_v1_0/index.html">← N859–N868</a><a href="../../../../de/index.html#cst-dust-collapse">DE · Übersicht</a><a href="../../../../index.html">EN · Overview</a></footer>
+<script>
+const by=id=>document.getElementById(id);
+let lang=location.hash==='#en'?'en':'de';
+function draw(){
+ document.documentElement.lang=lang;
+ const n=by('delta').valueAsNumber, de=lang==='de';
+ document.title=document.querySelector('h1 [lang='+lang+']').textContent+' · X6-SCALE N869–N878';
+ for(const id of ['de','en'])by(id).setAttribute('aria-pressed',String(lang===id));
+ const d=(n>0?'+':'')+(n/1000).toFixed(3);
+ by('reading').textContent=d;
+ by('delta').setAttribute('aria-valuetext',d);
+ by('verdict').textContent=(de?['Ja','Offen','Nein']:['Yes','Open','No'])[Math.abs(n)<=200?1:Math.sign(n)+1];
+}
+for(const id of ['de','en'])by(id).onclick=()=>{lang=id;draw()};
+for(const [id,n] of [['minus',-3000],['zero',0],['plus',3000]])by(id).onclick=()=>{by('delta').value=n;draw()};
+by('delta').oninput=draw;draw();
+</script></body></html>

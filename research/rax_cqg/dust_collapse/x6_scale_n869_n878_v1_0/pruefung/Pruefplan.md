@@ -1,0 +1,22 @@
+# N869–N878 · Prüfplan vom 30. Dezember 2026
+
+Festlegung vor der systematischen Rechnung, ausgehend von [#690](https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/690), 19b1e1b200cceef20650647357866e2fc1251440. Variante II mit vorgegebenem Λ = 0, P3 HOLD. N863 und N866 sind Vorwissen. Die Teilung eines mechanischen Anschlusses, die Wahl einer grossen endlichen Trägheit und die Erwartung einer kleinen Drift sind explorative Überlegungen. Kein Ergebnis für den neuen Aufbau wurde vorausgesetzt.
+
+## Modell und Kandidaten
+
+N869 untersucht die vierte Ableitung bei gleichem konstantem Z in N866. N870 prüft Regler mit gleichem Startbeitrag ohne geänderte W-Gleichung im ursprünglichen Modell. Konkrete Kontrolle je U ist eine Feder der Steifigkeit 1000 zwischen U und einer freien Masse 1000, ungedehnt aus Ruhe. Ein exakter Gegenbeweis zu A genügt zur Verwerfung dieser Kontrolle.
+
+N871 prüft als einzigen Hauptkandidaten die passive Trennung des Eingangs und Ausgangs jedes U. In der reduzierten Energie wird allein die eingehende U-Spalte V_U(u) durch V_U(v) ersetzt, einschliesslich aller Ableitungen nach Vorgängern. v ist ein interner freier Schieber der Masse 1000 mit v(0)=u(0), v′(0)=0. Die Ausgangsuhr u behält Einheitsträgheit und ihren Beitrag zu W. Keine Feder zwischen u und v, keine äussere U- oder v-Kraft, keine Regelung durch Messwerte. Nur die bisherigen lokalen Schichtargumente, identische Vorschrift an allen drei U. Kein Zugriff auf Klasse, Nummerierung oder globale Daten. Dies ist eine Änderung des Kopplungsgesetzes im Hilfsmodell, kein weiterer Graphort und keine Behauptung über die unveränderte Wirkung. Die Verlagerung der Kräfte, Impulse und Rückwirkungen ist nachzuweisen. Beide Koordinaten müssen zwischen Z und W bleiben. Prüfe das operative Gewicht bei v und auch den ursprünglichen Ausdruck bei u.
+
+## N872 · verbindliche Kontrollen
+
+Übernommen wird der [N863-Plan](https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/19b1e1b200cceef20650647357866e2fc1251440/research/rax_cqg/dust_collapse/x6_scale_n859_n868_v1_0/pruefung/Pruefplan.md) (im Repo unter dem Nachbarpaket) mit folgenden expliziten Festlegungen. 212 Orte, identische 198 gehaltene Stammorte, acht feste Gewichte, alle anderen Gewichte algebraisch. Neun X bei T, Z bei T+0,50, drei U bei T+0,53, W bei T+0,55. Alle aus Ruhe. Feste Ordnung, Zusatzmechanik mit positiver Kinetik. Alle 55 Matrizen, alle 84 Tripel je Matrix und alle 296 anwendbaren Fälle einschliesslich der 16 stationären Ausfälle, Kopien und transportierten Umbenennungen. Keine Auswahl nach der Rechnung.
+
+* A und B. Bei freien X und z=T+1/2+bλ² für b=0,−50,50,100 muss dieselbe Vorgabe auf allen Unterbauten exakt dieselbe W-Bahn liefern. Beweis durch Eindeutigkeit. Je Unterbau muss die W-Differenz für −50 positiv, für 50 und 100 negativ sein. Der Nullversuch bleibt neutral.
+* C. Auch Z frei, volle Rückwirkung. Bei keinem gemeinsamen direkten Elternort der drei X (232) muss ΔZ < −0,0005 sein, bei mindestens einem (64) ΔZ > 0,0005. Erwartete Zeichen an W jeweils umgekehrt.
+* Im ganzen Fenster [0,005, 0,010] gilt für alle Signalversuche |e| > 4·10⁻⁷. e ist allein die W-Änderung seit Start abzüglich derjenigen des gemeinsamen Nullversuchs mit beweglichen U zur selben Hilfszeit. Extern bereitgestellte Referenz, kein Steuereingriff. Gesamtfehler ≤ 2·10⁻⁷ einschliesslich Zeitabgleich. Gemessen über 2·10⁻⁷ Nein, unter −2·10⁻⁷ Ja, sonst unentschieden.
+* Ab Start bis einschliesslich 0,010 sind Existenz und Eindeutigkeit, strikte Ordnung, innere Gewichte, Schutz 118/36/2 und Beträge aller Reaktionen, Halte-, Steuer- und Zusatzkräfte jeweils ≤ 25 000 erforderlich. Exakte oder nach aussen einschliessende Rechnung, unabhängige Gegenrechnung und kritische Prüfung. Keine nachträgliche Änderung der Kandidaten, Parameter oder Fenster.
+
+## N873 · verbindlicher Entscheid
+
+PASS nur für die explizite Erweiterung bei vollständigem Nachweis aller Bedingungen ohne externe oder verdeckte U-Stützen. Die Teilung ersetzt eine Wechselwirkung und muss als solche ausgewiesen werden. Bei Widerlegung STOP, bei fehlendem Nachweis OFFEN mit Stopp. Gesonderter Beschluss nach Gegenprüfung vor jeder Folgearbeit. Ohne PASS N874–877 je NOT_RUN. Nur nach PASS in dieser Reihenfolge externe Synchronisation, Präparationsfehler, zweite Übertragungsstufe und Gesamtbilanz untersuchen, soweit tragfähig. N878 immer mit Grenzen und Rekursionsentscheid. Alle früheren Sperren bleiben bestehen.

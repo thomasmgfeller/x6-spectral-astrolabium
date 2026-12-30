@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N869–N878 · Wie sich die drei Uhren ohne Haltekräfte bewegen
+
+N873 PASS im erweiterten Hilfsmodell. Drei frei bewegliche Schieber nehmen die Eingangskräfte auf. Bei allen 296 Eingaben zeigt der Vergleich von W mit einer gemeinsamen Referenz, ob die drei Kontakte einen direkten Elternort teilen. Die Trennung der Kraftwege ist eine zusätzliche Annahme. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n869_n878_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n869_n878_v1_0/X6_SCALE_N869_N878.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n869_n878_v1_0/X6_SCALE_N869_N878_Pruefpaket.zip) · [GitHub](x6_scale_n869_n878_v1_0/pruefung/N873.md)
+
 ## X6-SCALE N859–N868 · Drei Zwischenorte trennen das Uhrsignal
 
 N863 PASS im gestützten Hilfsmodell. Wenn die drei Zwischenuhren festgehalten werden, reagiert W auf denselben Z-Verlauf bei jedem Unterbau gleich. Läuft Z frei, zeigt der Vergleich der W-Uhr mit einer gemeinsamen synchronisierten Referenz für alle 296 Eingaben, ob die drei Kontakte einen direkten Elternort teilen. **P3 HOLD**
