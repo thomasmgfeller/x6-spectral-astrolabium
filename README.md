@@ -18,6 +18,12 @@
 
 [Open lab (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/index.html) · [Tests and assumptions](app/causal-lab/README.md) · [Signal benchmark](app/causal-lab/BENCHMARK.md) · [Language comparison](app/causal-lab/LANGUAGE.md)
 
+## X6-SCALE N839–N848 · Three contacts and a common parent
+
+N843 PASS for stationary separation. In 280 of 296 applicable triples, the clock and weight at Z distinguish zero common parents from one. The 16 triples with two common parents have no admissible equilibrium. **P3 HOLD**
+
+[Study and reproduction kit →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n839_n848_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n839_n848_v1_0/X6_SCALE_N839_N848.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n839_n848_v1_0/X6_SCALE_N839_N848_Pruefpaket.zip) · [GitHub](research/rax_cqg/dust_collapse/x6_scale_n839_n848_v1_0/pruefung/N843.md)
+
 ## X6-SCALE N829–N838 · Two coupled successor sites
 
 The two contacts meet at the first site in circuit A and at the second in B. With no extra inputs, none of the 1,980 cases in A or 3,960 in B admits a free stationary solution. N833 STOP. N834–837 NOT_RUN. **P3 HOLD**
