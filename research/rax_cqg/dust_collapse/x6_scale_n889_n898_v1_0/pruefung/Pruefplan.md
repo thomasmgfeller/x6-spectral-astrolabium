@@ -1,0 +1,21 @@
+# N889–N898 · Festlegung vom 30. Dezember 2026 vor Auswertung
+
+Basis [#692](https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/692), ede11a0331ef4ed4cf12a2391cbaf8dbcd655aae. CST-DUST-MC-001, Variante II mit vorgegebenem Λ = 0, P3 HOLD. Alle bisherigen Sperren bleiben bestehen. Vorwissen sind insbesondere N883, N885 und N886. Eine identische Kopie kann gemeinsame Drift unterdrücken. Die Nullstörung aus N885 auf nur einer Seite ist ein vorab erkennbares Risiko. Das ist die Motivation für die Gegenprobe. Keine Datenanpassung.
+
+## Einziger mechanischer Kandidat
+
+N889 reproduziert die alten Zeugen w′=10⁻⁵, c=−10⁻⁵ am Signalweg bei 0,005 und die beiden L-Zeiten 0,0099994 und 0,010 mit Meldung 0,0099997. N890 untersucht Symmetrie, Gleichtakt und Fehlanpassung. N891 behält den gesamten aktiven N883-Aufbau mit 216 Orten und 198 Stammhaltern bei. Die mechanische Vergleichseinheit ist zusätzlich, ausserhalb des Graphen. Sie trägt zwei spiegelsymmetrische Kopien der geschlossenen Gruppe u,w,s,r,y mit Wandler c,Ω,Q. Jede hat dieselben Kräfte, lokalen Startwerte und Trägheiten wie hinter vorgegebenem Z in N883. Die Achsen zeigen in entgegengesetzte Richtungen. Ihr gemeinsamer Eingang ist eine frei bewegliche Masse 1000 mit Auslenkung d und Anfangsruhe bei d=0. In den positiven lokalen Koordinaten ist z± = 0,50 ± d relativ zu T und
+
+    1000 d″ = −8 m_W+ (w+−z+) + 8 m_W− (w−−z−).
+
+Kein Festlager am Eingang. Ausgelesen wird nur der Plusarm neben dem Signalarm, der Minusarm ist ein realer Reaktionspartner. Je Wandler Ω=10, Energie 50, alle Translationsgeschwindigkeiten und Wärme null. Keine Steuerung durch Klasse, Referenzzeit, globale Daten oder Auslese. Hilfszeit auf fester Ordnung, Schieber, Wandler, Kopien und idealer Abgriff sind Zusatzannahmen.
+
+## N892 und harte Bedingungen
+
+Zwei nach aussen einschliessende Rechnungen. Alle 55 Matrizen und 296 anwendbaren Tripel einschliesslich 16 alter Ausfälle, Kopien und Umbenennungen. Übernommene Rechnungen erneut ausführen. A bei gleichem vorgegebenem Z und gleichen Starts identische Ausgänge beweisen, konstant muss neutral bleiben. B bei gleichem Unterbau alle Vorgaben Z=T+0,50+βt² mit β=0,−50,50,100 trennen. C freie Bewegung mit Rückwirkung für 232 Nein und 64 Ja zur gemeinsamen direkten Elternschaft. Im gesamten geschlossenen Fenster [0,005, 0,010] je W und Y Differenz D der Änderungen ab tatsächlichem Start, Signal minus Plusarm. D_Y hat das Zeichen von ΔZ, D_W das Gegenzeichen. Bei Nichtnull |ΔZ|>0,0005, |D|>4·10⁻⁷ und |D′|>2·10⁻⁵ mit gleichem Zeichen wie D. Zeitgleich |D_Y|≥|D_W| und |D′_Y|≥|D′_W|. Auflösung der beiden positiven Vorgaben bei gleicher Zeit separat prüfen. Ab Start bis 0,010 eindeutige Existenz, strikte Ordnung, innere Gewichte, Schutz 118/36/2, alle Kräfte und Reaktionen unter 25 000, je Rotor 0<Ω<12, Wärme unter 1. Alle Lasten einschliesslich Z-Vorgaben und Gegenkörper.
+
+Nennstart, Gleichtakt und unabhängige Anfangsfehler wie N885 bis 10⁻⁶ je Lage, 10⁻⁵ je Geschwindigkeit auch d′, c und Ω je Einheit, Startwärme [0,10⁻⁶]. Feste Stammorte und verordnete Z-Bahnen unverändert. Insbesondere alter N885-Zeuge nur im Signalweg sowie gleich in allen drei lokalen Gruppen bei d=d′=0. Einzelne Fehler pro freier Koordinate zulässig. Lokaler Abgriff ohne Uhrzeitwert, Hauptversuch je Arm Anzeigefehler 10⁻⁷ und Startspeicherfehler 10⁻⁸ unabhängig, einmal 10⁻⁸ Rechenfehler. Zusätzlich Gegenprobe mit einem direkten Differenzsensor mit nur einmal 10⁻⁷ Anzeigefehler. Impulsfehler je Arm 10⁻⁵ bei Zusatzmessung. Signalzeit t und Vergleichszeit t+δ jeweils im Fenster, |δ|≤3·10⁻⁷. Gemeinsame Zeitverschiebung beliebig innerhalb des Fensters. Auch exakte Lesung einschliessen. Bis einschliesslich ±2·10⁻⁷ neutral, sonst Vorzeichen. Gesamtfehlerbudget der Anzeige 2·10⁻⁷. Auch bei Verletzung einzelne Tests und Schranken berichten. Eine weite Hülle allein widerlegt nichts.
+
+## N893
+
+Beschluss erst nach unabhängiger Prüfung. PASS nur für volle robuste Neutralität und Trennung, Wiederverwendbarkeit und alle Schutzbedingungen des Hauptversuchs. STOP bei Gegenbeweis, OFFEN bei Beweislücke. Jeweils keine Ersatzversuche, N894–N897 einzeln NOT_RUN. Erst nach gesondertem PASS folgen Auslösung, asymmetrische Last, dritte Stufe und Zyklus. N898 Abschluss und Skalenentscheid in jedem Fall. Kein Folgeblock.
