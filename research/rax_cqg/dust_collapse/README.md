@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N909–N918 · Wann der Rotor das Signal trennt
+
+N913 PASS im idealen Modell. Mit lokaler Rotorphase und neuer Schwelle trennen W, Y und L alle 296 Eingaben und bleiben beim Nulltest neutral. Die physische Weitergabe des Symbols bleibt offen. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n909_n918_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n909_n918_v1_0/X6_SCALE_N909_N918.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n909_n918_v1_0/X6_SCALE_N909_N918_Pruefpaket.zip) · [GitHub](x6_scale_n909_n918_v1_0/pruefung/N913.md)
+
 ## X6-SCALE N899–N908 · Was der Impuls verrät
 
 N903 PASS. Die lokale Impulsdifferenz trennt alle 296 Fälle an W und Y. Bei konstantem Eingang bleibt die Anzeige neutral. Eine dritte Stufe meldet unter zulässigen Startfehlern ein falsches Signal. **P3 HOLD**
