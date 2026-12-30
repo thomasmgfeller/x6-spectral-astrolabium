@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N879–N888 · Wie der zweite Empfänger das Signal verstärkt
+
+N883 PASS im erweiterten Hilfsmodell. Ein mechanischer Wandler macht alle 296 Eingaben auch an Y unterscheidbar. Bei ungenauem Start kann Y ein Signal melden, obwohl Z stillsteht. Die dritte Stufe überschreitet das Fehlerbudget der Referenz. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n879_n888_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n879_n888_v1_0/X6_SCALE_N879_N888.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n879_n888_v1_0/X6_SCALE_N879_N888_Pruefpaket.zip) · [GitHub](x6_scale_n879_n888_v1_0/pruefung/N883.md)
+
 ## X6-SCALE N869–N878 · Wie sich die drei Uhren ohne Haltekräfte bewegen
 
 N873 PASS im erweiterten Hilfsmodell. Drei frei bewegliche Schieber nehmen die Eingangskräfte auf. Bei allen 296 Eingaben zeigt der Vergleich von W mit einer gemeinsamen Referenz, ob die drei Kontakte einen direkten Elternort teilen. Die Trennung der Kraftwege ist eine zusätzliche Annahme. **P3 HOLD**
