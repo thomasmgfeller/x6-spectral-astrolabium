@@ -18,6 +18,12 @@
 
 [Open lab (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/index.html) · [Tests and assumptions](app/causal-lab/README.md) · [Signal benchmark](app/causal-lab/BENCHMARK.md) · [Language comparison](app/causal-lab/LANGUAGE.md)
 
+## X6-SCALE N929–N938 · How long can a signal be stored?
+
+N933 PASS with an ideal clutch. A coasting pair maintains the direction until elastic readout. All 296 responses reach the receiver. Resetting the buffer remains open. **P3 HOLD**
+
+[Study and reproduction kit →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n929_n938_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n929_n938_v1_0/X6_SCALE_N929_N938.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n929_n938_v1_0/X6_SCALE_N929_N938_Pruefpaket.zip) · [GitHub](research/rax_cqg/dust_collapse/x6_scale_n929_n938_v1_0/pruefung/N933.md)
+
 ## X6-SCALE N919–N928 · How motion reaches the receiver
 
 N923 PASS with ideal switches. A separate pair takes up all 296 responses under load. Disconnecting it leaves it neutral. It cannot reach the second ramp within the verified time. **P3 HOLD**

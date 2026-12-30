@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X6-SCALE N929–N938 · Mechanische Signalspeicherung mit zeitversetzter Übergabe</title>
+<style>
+*{box-sizing:border-box}body{color:#14313f;background:#f6f5ef;margin:0 auto;padding:0 5%;max-width:1040px;font:17px/1.55 system-ui,sans-serif}nav,footer,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}nav,footer,.actions{padding:1.3rem 0}a{color:#075f62;text-underline-offset:.22em}button{background:white;font:inherit;color:#10474c;border:1px solid #588988;padding:.5rem 1rem;border-radius:.45rem;cursor:pointer;min-height:44px}button[aria-pressed=true],.primary{background:#07675f;color:white}.primary{padding:.65em 1em;border-radius:.5em;text-decoration:none}header{background:#102f40;color:white;padding:clamp(1.3rem,5vw,3.2rem);border-radius:.8rem}header .row{color:#acdcd3;font-weight:650;letter-spacing:.06em;font-size:.85em}header p{max-width:62ch;margin-bottom:0;font-size:1.12em}h1,h2{font:normal clamp(2.2rem,5.2vw,3.7rem)/1.1 Georgia,serif;letter-spacing:-.025em;margin:.52em 0}h2{font-size:clamp(1.55rem,4vw,2.15rem);margin-top:1.1em}h3{margin:1.25em 0 .35em}p{max-width:75ch;margin:.65em 0}.note{background:#ffebcf;color:#643211;padding:1em;border-left:4px solid #bc651e}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;background:white;font-size:.96em}td,th{padding:.72em .6em;border-bottom:1px solid #d6dfdc}th{background:#e1ede9}tr>:first-child{text-align:left}#rechner{margin:1.4em 0;background:white;border:1px solid #becdc9;border-radius:.7em;padding:1.3em}#rechner h2{margin-top:0}output{font-variant-numeric:tabular-nums;font-size:1.6em;font-weight:650}input{width:100%;accent-color:#036e61;height:40px}.track{position:relative;height:13px;border-radius:4px;background:#e7e6df;margin:1.4rem 0 .6rem}.track i{position:absolute;height:100%;background:#77c6ae}.track b{position:absolute;top:-5px;height:23px;width:3px;background:#102f40}.tag{padding:.4em .8em;color:#085444;background:#d5f5e3;border-radius:.3rem}.tag.warn{color:#753c10;background:#ffebcf}small{font-size:.85em}footer{border-top:1px solid #9db6b4;margin-top:2em}html[lang=de] [lang=en],html[lang=en] [lang=de]{display:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c16116;outline-offset:3px}
+@media(max-width:590px){body{font-size:16px}table{font-size:clamp(11px,3.25vw,15px)}th,td{padding:.6em .25em}#rechner{padding:.8em}.actions{justify-content:start}}
+@page{size:A4;margin:19mm}
+@media print{body{background:white;padding:0;font-size:11.5pt}header{padding:1.5em;print-color-adjust:exact}h1{font-size:29pt}h2{font-size:19pt}nav,.actions,footer,#rechner{display:none}#details{break-before:page}h3{break-after:avoid}p,table,.note{break-inside:avoid}th,.note{print-color-adjust:exact}}
+.controls{display:flex;gap:.45rem;flex-wrap:wrap}.controls button{flex:auto}.readout{border-left:3px solid #087575;padding-left:1em;font-variant-numeric:tabular-nums}.track i{left:1.142%;right:4.463%}#shift{margin:0}#verdict{font-size:1em}.note{margin-top:1.5em}#details p{margin-top:.3em}
+</style></head><body>
+<nav><a id="back" href="../../../../de/index.html">← X6 Spectral Astrolabium</a><div><button id="de" aria-pressed="true">DE</button> <button id="en" aria-pressed="false">EN</button></div></nav>
+<main>
+<header><div class="row"><span>X6-SCALE &nbsp; / &nbsp; N929–N938</span><time datetime="2026-12-30"><span lang="de">30. Dezember 2026</span><span lang="en">30 December 2026</span></time></div>
+<h1 lang="de">Wie lange bleibt ein Signal abrufbar?</h1><h1 lang="en">How long can a signal be stored?</h1>
+<p lang="de">Zwei Körper laufen frei und behalten ihre relative Geschwindigkeit. Erst nach einer Wartezeit überträgt eine Feder die Bewegung auf ein frisches, gleich schweres Paar.</p>
+<p lang="en">Two bodies coast and retain their relative velocity. After a delay, a spring transfers their motion to a fresh pair of equal mass.</p></header>
+<section id="ergebnis">
+<h2 lang="de">N933 · 296 von 296 mit idealer Kupplung</h2><h2 lang="en">N933 · 296 out of 296 with an ideal clutch</h2>
+<p lang="de">Alle 232 Nein und 64 Ja erreichen den Empfänger C. Wird eine der beiden Verbindungen getrennt, bleibt C neutral. Eine Kreuzung kehrt jedes aktive Vorzeichen um. Null bleibt neutral. Zwei unabhängige Rechnungen bestätigen alle 13 320 Kombinationen aus Eingaben, Betriebsarten und Anschlüssen.</p>
+<p lang="en">Receiver C gets all 232 no and 64 yes cases right. Disconnect either link and C stays neutral. Crossing one link reverses every active sign. Zero stays neutral. Two independent calculations agree on all 13,320 combinations of inputs, operating modes and connections.</p>
+<table><thead><tr><th><span lang="de">Grösse</span><span lang="en">Quantity</span></th><th><span lang="de">Nachgewiesen</span><span lang="en">Certified</span></th><th><span lang="de">Anforderung</span><span lang="en">Required</span></th></tr></thead>
+<tbody>
+<tr><td><span lang="de">Wartezeit</span><span lang="en">Delay</span></td><td>≥ 0.0001324657</td><td>≥ 0.000132</td></tr>
+<tr><td>|q₃| × 10⁶</td><td>≤ 2.249088</td><td>≤ 3.40925</td></tr>
+<tr><td>|u₃| · 0</td><td>≤ 0.000332441</td><td>≤ 0.00096</td></tr>
+<tr><td>|u₃| · ±</td><td>0.009467919 – 0.010216734</td><td>0.0093 – 0.025</td></tr>
+<tr><td><span lang="de">Abschluss</span><span lang="en">Completion</span></td><td>≤ 0.0099988128</td><td>≤ 0.010</td></tr>
+</tbody></table>
+<p lang="de">Die Lage q₃ und ihre Änderungsrate u₃ gelten zur selben Zeit. Die Tabelle verwendet Modellgrössen mit Dezimalpunkt. Die Grenzen berücksichtigen unabhängige Fehler und die Last am Rotor.</p>
+<p lang="en">Relative position q₃ and its rate u₃ meet their bounds simultaneously. All quantities are in model units. The bounds include independent errors and rotor loading.</p>
+<p class="note" lang="de">Der Nachweis gilt für einen Abruf mit masselosen Differenzabgriffen und einer idealen gemeinsamen Kupplung. Die Feder bleibt anschliessend eingespannt. Der Speicher ist noch nicht zurückgestellt.</p>
+<p class="note" lang="en">The proof covers one readout with massless differential linkages and a single ideal clutch. The spring stays clamped afterwards. The buffer has yet to be reset.</p></section>
+<section id="rechner">
+<h2 lang="de">N935 · Den Abruf vorwählen</h2><h2 lang="en">N935 · Preset the readout</h2>
+<p lang="de">Verschiebe beide Rotormarken gemeinsam vor dem Start. Der Abstand bleibt bei 45 Mikroradiant. Früher Abruf verkürzt die Speicherung, später Abruf lässt weniger Zeit bis H.</p>
+<p lang="en">Shift both rotor marks together before starting. Their separation stays at 45 microradians. Earlier readout shortens storage. Later readout leaves less time before H.</p>
+<div class="row"><label for="shift"><span lang="de">Verschiebung</span><span lang="en">Shift</span> Δ</label><output id="value" for="shift"></output></div>
+<div class="track" aria-hidden="true"><i></i><b id="pointer"></b></div>
+<input type="range" min="-12" max="620" step="0.001" value="0" id="shift">
+<div class="controls"><button id="early">−12</button><button id="reset">0</button><button id="end">+591.795</button><button id="late">+620</button></div>
+<div class="readout" aria-live="polite"><p><output class="tag" id="verdict"></output></p><p id="band"></p></div>
+<small lang="de">Grün markiert den gesicherten Bereich von −4,788 bis +591,795 µrad. Die Zwischenbereiche ausserhalb sind offen. Die Anzeige verwendet die linearen Zeitgrenzen aus N935, gerundet zur Orientierung.</small>
+<small lang="en">Green marks the certified range from −4.788 to +591.795 µrad. Gaps outside it are unresolved. The display rounds the linear timing bounds from N935 for illustration.</small></section>
+<section id="details"><h2 lang="de">Warum kein zweiter Zyklus folgt</h2><h2 lang="en">Why a second cycle cannot follow</h2>
+<div lang="de">
+<h3>N929–N930 · Was B speichert</h3>
+<p>Beim positiven Beispiel 003120210 kann B die alte Ortsgrenze und die Mindestgeschwindigkeit höchstens 0,000130457 lang zusammen halten. Die verlangte Speicherzeit ist länger. Im freien Lauf bleibt die Geschwindigkeit erhalten, während sich die Lage innerhalb der Führung ändern darf.</p>
+<h3>N931–N933 · Wie C das Signal erhält</h3>
+<p>Der Rotor steuert eine kurze elastische Kopplung nahe einer halben Schwingung. Sie überträgt die relative Bewegung. Die gemeinsame Drift beider Körper eines Paars bleibt unberührt. Weder Sollwert noch externe Uhr erreichen C. Die Rechnung verwendet eine analytische Lösung und ein unabhängig begrenztes Matrixpolynom.</p>
+<h3>N934–N935 · Wann der Abruf gelingt</h3>
+<p>Eine Nocke kann den Schaltbefehl unter idealen Rollbedingungen ersetzen. Sie muss in Ruhe genau zentriert sein. In einem getrennten Versuch dürfen beide ursprünglichen Marken vor dem Start um −4,788 bis +591,795 µrad verschoben werden. Ein spontaner Abruf ist offen.</p>
+<h3>N936 · C hält, B bleibt versetzt</h3>
+<p>Bei den ursprünglichen Marken bleibt C bis H in der Eingangsbox. Zur Rampe fehlen beim Abruf mindestens 3,750912 Millionstel Weg. Möglich sind höchstens 0,640531 Millionstel. Bei B bleibt im Gegenbeispiel die Lage selbst nach dem Abruf ausserhalb der Eingangsbox.</p>
+<h3>N937–N938 · Energie und Rückstellung</h3>
+<p>Bei aktiver Übergabe liegen mindestens 94,48 % der inneren Energie beider Paare und der Feder in der Relativbewegung von C. Der Wert gilt allein für den elastischen Austausch. Die Feder behält eine vom Start abhängige Spannung. Die Vergleichsarme erzeugen Wärme. Ein geschlossener Zyklus bleibt offen.</p>
+<p>Interne Modellrechnung ohne experimentelle Bestätigung. N893 STOP, N905 und N915 offen, N906 Gegenbeispiel, N923 bedingt. Keine Skalierungsfreigabe.</p></div>
+<div lang="en">
+<h3>N929–N930 · What B stores</h3>
+<p>In positive case 003120210, B can keep both the original position bound and the minimum speed for at most 0.000130457. The required delay is longer. Coasting preserves velocity while position can vary within the guide.</p>
+<h3>N931–N933 · How C receives the signal</h3>
+<p>The rotor engages the elastic link for close to half an oscillation. It transfers relative motion while leaving each pair’s shared drift unchanged. C receives neither the target nor an external clock. An analytical solution and an independently bounded matrix polynomial agree.</p>
+<h3>N934–N935 · When readout works</h3>
+<p>A cam can replace the switch command under ideal rolling conditions. It requires precise centring at rest. In a separate test both original marks can be shifted together by −4.788 to +591.795 µrad before starting. On-demand readout remains open.</p>
+<h3>N936 · C holds while B stays offset</h3>
+<p>With the original marks C remains in its input box until H. At readout the ramp is at least 3.750912 millionths away. C can travel at most 0.640531 millionths. In the counterexample B remains outside its input position range after readout.</p>
+<h3>N937–N938 · Energy and reset</h3>
+<p>For active transfer at least 94.48% of the internal energy of both pairs and the spring ends up in the relative motion of C. This fraction covers only the elastic exchange. The spring retains a load that depends on its start. The reference arms heat up. A closed cycle remains open.</p>
+<p>Internal model calculation without experimental confirmation. N893 STOP, N905 and N915 open, N906 counterexample, N923 conditional. No scaling clearance.</p></div>
+<small>CST-DUST-MC-001 · II · Λ = 0 <span lang="de">vorgegeben</span><span lang="en">imposed</span> · P3 HOLD<br>X6 Spectral Astrolabium · Thomas Gfeller · N933 / 31aa511dc779</small></section>
+<div class="actions"><a class="primary" href="X6_SCALE_N929_N938_Pruefpaket.zip"><span lang="de">Prüfpaket</span><span lang="en">Reproduction kit</span> · ZIP</a><a href="X6_SCALE_N929_N938.pdf">PDF · DE / EN</a><a href="SHA256SUMS">SHA-256</a></div></main>
+<footer><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/31aa511dc779c50105a4fbbb5326ed21fa96ce3d/research/rax_cqg/dust_collapse/x6_scale_n929_n938_v1_0/pruefung/N933.md">N933 · GitHub</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/rax_cqg/dust_collapse/x6_scale_n929_n938_v1_0/pruefung/Entscheidung.md">N929–N938 · GitHub</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+function show(){
+ const de=document.documentElement.lang==='de',d=Number(el('shift').value),i=d<=-12?0:d>=620?3:d>=-4.788&&d<=591.795?1:2;
+ const df=(n,p)=>n.toFixed(p).replace('.',de?',':'.');
+ el('value').value=df(d,3)+' µrad';
+ el('pointer').style.left=((d+12)/632*100)+'%';
+ el('verdict').textContent=(de?['Zu früh','Nachgewiesen','Offen','Zu spät']:['Too early','Certified','Unresolved','Too late'])[i];
+ el('verdict').classList.toggle('warn',i!==1);
+ const a=(1328+d-2.21001)/10.000011-.1,b=(99385+d+.1+2.105005)/9.998+.1;
+ el('band').textContent=(de?'Untere Zeitschranke für die Speicherung ':'Lower bound on storage time ')+df(a,6)+(de?' Millionstel. Obere Schranke für das Ende ':' millionths. Upper bound on completion ')+(b>10000?(de?'ausserhalb von H':'outside H'):df(b,6)+(de?' Millionstel':' millionths'))+'.';
+}
+for(const [id,x] of [['early',-12],['reset',0],['end',591.795],['late',620]])el(id).onclick=()=>{el('shift').value=x;show()};
+el('shift').oninput=show;
+function language(code){document.documentElement.lang=code;for(const id of ['de','en'])el(id).setAttribute('aria-pressed',String(code===id));el('back').href='../../../../'+(code==='de'?'de/':'')+'index.html';show()}
+for(const id of ['de','en'])el(id).onclick=()=>language(id);
+language(/\/de\//.test(document.referrer)||!document.referrer?'de':'en');</script></body></html>
