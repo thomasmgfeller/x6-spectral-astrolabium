@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N919–N928 · Wie die Bewegung den Empfänger erreicht
+
+N923 PASS mit idealen Schaltern. Ein getrenntes Paar übernimmt alle 296 Antworten unter Last. Bei Unterbruch bleibt es neutral. Bis zum Ende der geprüften Zeit erreicht es die zweite Rampe nicht. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n919_n928_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n919_n928_v1_0/X6_SCALE_N919_N928.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n919_n928_v1_0/X6_SCALE_N919_N928_Pruefpaket.zip) · [GitHub](x6_scale_n919_n928_v1_0/pruefung/N923.md)
+
 ## X6-SCALE N909–N918 · Wann der Rotor das Signal trennt
 
 N913 PASS im idealen Modell. Mit lokaler Rotorphase und neuer Schwelle trennen W, Y und L alle 296 Eingaben und bleiben beim Nulltest neutral. Die physische Weitergabe des Symbols bleibt offen. **P3 HOLD**
