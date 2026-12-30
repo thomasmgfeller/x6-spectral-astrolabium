@@ -1,0 +1,37 @@
+# N892 · Unabhängiger Einschluss mit Integralungleichungen
+
+[Plan](Pruefplan.md) · [Mechanik](Algebra.md) · [Programm](probe.py) · [Ergebnisse](probe.json)
+
+Die Gegenprobe verwendet rationale Intervalle, die Stammkonstruktion und die normierten Differenzgleichungen aus [kontrolle.py](kontrolle.py). Sie importiert weder den Taylorrechner noch dessen Ergebnisse. Zusätzliche Berechnungen betreffen den freien Eingang der Vergleichseinheit, unabhängige Startfehler aller Wege und den Nullzeugen. Das Programm ist mit `python -IBS probe.py` ausführbar. In probe.json gelten für die numerischen Grenzen Einheiten von 10⁻¹³. N ist die Schrittzahl. Die Rohintervalle werden nach aussen gerundet.
+
+## Hüllen ab dem Start
+
+H = 0,010. Die Lagefehler einschliesslich linearer Drift betragen höchstens E = 1,1·10⁻⁶. Die beiden Vergleichskopien sowie der Signalarm verwenden je dieselben Lagehüllen um die Nennstarts. Die Radien für w,u,s,y,r sind 0,002 / 0,007 / 0,0001 / 0,012 / 0,00025. Bei allen Dreiergruppen werden die Mitglieder einzeln von denselben Intervallen eingeschlossen. Ein Faktor drei bezeichnet die Summe dreier Hüllen, auch bei unterschiedlichen Zuständen.
+
+Für |d| ≤ 1,22·10⁻⁶ ergibt das Abziehen der beiden Kraftintervalle |1000d″| < 2,195. Obwohl beide Reaktionen einzeln grösser als 26 im Betrag sind, bleibt E + 2,195 H²/2000 unter dem Radius von d. Die Prüfung sichert gleichzeitig positive Abstände an den Anschlüssen und innere Gewichte. Die zweite Kopie darf unabhängig von der ersten gestört sein.
+
+Für die Geschwindigkeiten nehmen wir zunächst |w′| ≤ η + 29t, |y′| ≤ η + 340t, |c| ≤ 0,003 und |Ω−10| ≤ 1 mit η = 10⁻⁵ an. Setze A = 0,003 + η. Dann sind die Relativgeschwindigkeiten durch A + 29t und A + 340t im Betrag begrenzt. Die natürlichen W- und Y-Reaktionen sind kleiner als 28,6 bzw. 50. In den Geschwindigkeitsabschätzungen ergibt sich für die Zusatzkräfte nach Integration und Division durch t höchstens A + 29t/2 bzw. das 1760-Fache davon. Für die Lagen ist nach zweifacher Integration der Faktor t²(A/2 + 29t/6) zu verwenden. Für den Rotor gilt
+
+    |Ω−10| ≤ η + 160 t [A² + A(29+340)t/2 + 29·340 t²/3].
+
+Alle Bilder liegen strikt innerhalb der angenommenen Grenzen. Für die Geschwindigkeiten gilt am Start bereits die strengere Schranke für die Beschleunigung, sodass auch bei ausgeschöpftem η kein unmittelbarer Austritt möglich ist. Das polynomiale Feld hat eindeutige Lösungen bis H. Wärme bleibt unter eins. Die Lastgrenze der Zusatzmechanik beträgt 565,6976 einschliesslich Gegenmasse und Rotor.
+
+Die Spaltenprüfung des Signalgraphen in whole erweitert die übernommene Integralmethode um E, die neuen Geschwindigkeitsgrenzen und die resultierenden Kräfte. Die 55 Matrizen werden als Summen dreier Permutationsmatrizen vollständig erzeugt. Alle anwendbaren 232, 48 und 16 Tripel gehen über 16 Häufigkeitslisten der Zweigenden ein. Für den Nennaufbau und den Transport der Kopien und Umbenennungen wird zusätzlich der unveränderte vollständige Test in kontrolle.py benutzt. Die Reduktion gilt für beliebige Startfehler innerhalb gleicher Boxen. Die Zahl der Zwischenorte bestimmt die Stammbeiträge, die einzelnen Beiträge der beweglichen Mitglieder sind durch Intervallsummen abgedeckt. Ordnung, Gewichte, Schutz 118/36/2 und Stammreaktionen folgen direkt auf diesen Lagehüllen. Die graphischen Einzelreaktionen bleiben unter 22 325, die Z-Steuerung unter 25 000.
+
+## Vergleich mit einer Hilfslösung
+
+In C wird die tatsächliche Z-Beschleunigung durch erneute Einsetzung der integrierten X-, Z-, W- und Schieberhüllen fünfmal verengt. Dabei bleiben die unabhängigen Fehlerintervalle der einzelnen Mitglieder zulässig. Der nominell gestartete Hilfsweg bekommt im Beweis genau diese zeitabhängige Beschleunigung am Eingang. Der Unterschied der Eingangsorte zum gestörten Signal beträgt somit höchstens E. Bei den Vorgaben gilt dies erst recht. Die Hilfslösung dient nur dem Beweis und wird von keinem Leser benötigt.
+
+Alle verwendeten Z-Beschleunigungen sind im Betrag kleiner als 210. Damit bewegt sich der nominale Hilfseingang um höchstens 210 H²/2. Für diesen Radius prüft nominal_check separat die Lagehüllen und die Grenzen 29, 310, 27 und 550 000 für die Beträge von w′/t, y′/t, c/t² und (Ω−10)/t³ der Hilfslösung. Dazu wird |w′−c| durch t(29+27H) ersetzt, analog für Y. Die Nullgrenzwerte folgen nacheinander aus den Beschleunigungen, dem Gegenimpuls und dem Rotorterm. Das sichert die Voraussetzungen für propagate aus kontrolle.py. Die normierten Volterra-Integrale dort verwenden allein das Beschleunigungsintervall B, weil die Verschiebung des Hilfseingangs in t²B/2 liegt. Die Ausgangskontraste der Hilfslösung zur nominellen Nullbahn werden mit den Potenzen t⁴, t⁵, t³, t⁴ für W, Y, W′, Y′ eingeschlossen.
+
+## Störrechnung und Gegenbeispiel
+
+deviations integriert die Abweichung der Änderungen ab tatsächlichem Start in 64 gleichen Schritten. Für die Kräfte werden die Anfangslagefehler wieder addiert. Beim Vergleichsarm kommt statt E die freie Eingangsabweichung d zum Einsatz. Die Ableitungen der natürlichen Kräfte werden auf der gesamten gemeinsamen Lagebox ausgewertet. Zum Beispiel ist die Massendifferenz der W-Spalte durch die Ableitungsform 6W δW − 16Z δZ auf der Verbindungsstrecke eingeschlossen. Hier sind W und Z die Abstände w−u und w−z. Für die Rotorleistungskopplung wird die Produktdifferenz als Summe zweier Terme ausgewertet. Die Intervalle enthalten beide Zustände.
+
+Je Schritt liefert zweimalige Integration die Lagen über τ als Startlage plus τ mal Startgeschwindigkeit plus τ²/2 mal Beschleunigungshülle. Die Geschwindigkeiten und Speicher mit Rückwirkung werden einmal integriert. Für alle τ von null bis zur Schrittweite bildet sich die erste vergrösserte Box streng nach innen ab. Drei weitere Einsetzungen verengen sie, anschliessend wird der Endpunkt für die Fortsetzung eingeschlossen. Das Gitter von 10⁻²⁵ dient nur zur Rundung nach aussen. Für den Fensterbeweis werden sämtliche letzten 32 **ganzen** Schrittintervalle mit den normierten Kontrasten kombiniert.
+
+* Konstanter Eingang, w′(0) = 10⁻⁵ und c(0) = −10⁻⁵ nur auf der Signalseite, alle anderen Starts nominell. Die beiden Vergleichskopien bleiben symmetrisch, d = 0 ist exakt. Bei 0,005 folgt D_Y in [−0,4008419 / −0,3985370] Millionsteln. Bereits ohne Abtast-, Anzeige-, Speicher- oder Rechenfehler wird die Nullanforderung verletzt.
+* Werden dieselben Startfehler allen drei Gruppen gemeinsam gegeben und d = d′ = 0 gesetzt, bleiben die Gruppen bei konstantem Z durch Eindeutigkeit identisch. Bei synchronem idealem Abgriff verschwindet die Differenz exakt.
+* Trotz unabhängiger Startfehler bleiben die Nichtnullzeichen erhalten. Die gesicherten Mindestbeträge für W und Y sind 1,0359131 bzw. 0,6970276 Millionstel. Für die Geschwindigkeiten sind es 0,0009257841453 und 0,0014311547240. Die vier Einträge in abs_min und witness folgen jeweils dieser Reihenfolge.
+
+Zur Zeitversatzschranke addieren wir zu den nominellen Nullgeschwindigkeitsgrenzen 0,022 bzw. 0,241 den grössten Störbetrag aus allen Vergleichsintervallen. Der so begrenzte Betrag mal 3·10⁻⁷ zuzüglich 2,3·10⁻⁷ ergibt höchstens 0,2366146 und 0,3025035 Millionstel Gesamtfehler. Die Nichtnullzeichen überschreiten damit sicher die neutrale Zone. Diese Obergrenzen erweitern die geforderten Toleranzen nicht. Das Gegenbeispiel betrifft die Neutralität selbst. Ein universeller Ausschluss anderer mechanischer Vergleiche folgt daraus nicht.
