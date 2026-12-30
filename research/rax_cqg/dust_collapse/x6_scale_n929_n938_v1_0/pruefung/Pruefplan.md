@@ -1,0 +1,27 @@
+# N929–N938 · Prüfplan vor der Auswertung
+
+30. Dezember 2026 · [Basis #696](https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/696) · d7e09d44b35f721ba1a1eeaa179205afba84990f · CST-DUST-MC-001 Variante II mit vorgegebenem Λ=0. N893 STOP, N905 offen, N906 Gegenbeispiel, N913 ideal, N915 offen, N916 bedingt, N917 Teilbilanz, N923 PASS mit idealen Schaltern, N924 teilweise, N925/N926 negativ bis H, N927 Teilbilanz. P3 HOLD.
+
+## Vorwissen und N929
+
+Prüfe den positiven N926-Zeugen (003120210, Kanten 3,4,5 ab null, C1 frei) mit q₂(T) ≥ 2·10⁻⁶ + 2·10⁻⁵ T und T ≥ 0,0098000194. Erwartete Haltegrenze etwa 0,00013046 für dieselbe Lage bei u₂ durchgehend mindestens 0,0093. Die Hypothese betrifft allein diese Art des Haltens. N923 liefert für T bis 0,0098606841 gemeinsam |q₂| ≤ 2,866113·10⁻⁶, aktiv gerichtet 0,009889999 bis 0,010110001, neutral höchstens 0,000210001. Eine halbe elastische Schwingung motiviert den Entwurf. Kein ideales Tauschen von Geschwindigkeiten als Beweis.
+
+## N930 und N931 · Einziger festgelegter Kandidat
+
+* Vollständige belastete N923-Mechanik von #696 einschliesslich aller Fehler, 220 Orte, Halter, beider Vergleichsarme, Mitte, sechs Messpulse, Wandler A und beider Kontakte an B. Alte Schwellen, ideale impulsfreie Schalter und Freigaben bleiben. T ist das spätere Ende an B mit beliebigem Nachlauf 0 bis ℓ = 5·10⁻⁸. Wie in N923 läuft B nach den Pulsen frei, ohne die versuchsweise Zusatzdämpfung von N925. Vom tatsächlichen T bis zum ersten Kontakt mit C mindestens 0,000132. Durchgehend gleiche Richtung und aktiver Geschwindigkeitsbereich bzw. neutral. Eigene innere Driftgrenze |q₂| < 10⁻⁵ ab T bis H, keine dauernde Forderung der Lagebox des Eingangs. H bleibt 0,010.
+* Neues isoliertes C, je m = 10⁻¹⁰ wie B. Ab Gesamtstart je Ort 0 ± ε, Geschwindigkeit 0 ± η unabhängig mit ε = 10⁻⁶ und η = 10⁻⁵. Vier getrennte parallele Führungen, nutzbarer Einzelbereich |x| < 0,041, durchgehender mechanischer Zugriff auf beide Relativwege über teleskopische Differenzabgriffe. Gleiche Konstruktion für beide Vorzeichen und Null. Keine externe Referenzzeit, keine Kenntnis von Z, L, Profil oder Sollantwort.
+* Zwei weitere N914-Folger am ersten Signalrotor wie N923, Trägheit 1, r=0,05, κ=10⁻⁴, eigene Starts ±ε und ±η, unabhängige Markenfehler ±ε rad, Schaltweg 10⁻⁷ ± 5·10⁻⁸, Nachlauf je [0,ℓ]. Einschalten bei Marke 0,099340 rad und Ausschalten bei 0,099385 rad. Die Differenz zielt bei Winkeltempo 10 auf Kontaktzeit 4,5·10⁻⁶. Die absolute Lage folgt aus dem nötigen Abstand zur Marke 0,098012 und dem Horizont. Beide Lasten bis H mitzählen. Übergabe beim Ausschalten bis einschliesslich ℓ danach.
+* Ein einziger elastischer Zweig zwischen den beiden Relativwegen. Pro Paar ein Differenzabgriff, keine zwei separat geschalteten Einzelkontakte. a und b sind voneinander unabhängige konstante Übersetzungen je in [995,1005]. Eine vorgespannte, vor und nach dem Puls festgehaltene Feder mit k = 0,00001225 · [0,995 bis 1,005], unabhängigem Anfangshub h₀ = 0 ± ε und nutzbarem Hub |h| < 0,0001. Beim Einrücken werden die augenblicklichen Positionen durch eine stufenlose ideale Kupplung aufgenommen. Kein Nullsetzen von h oder von Körperlagen. Während des Pulses gilt mit Orientierung s = ±1 und u = q′
+
+      h′ = s a u₂ − b u₃,   U = k h²/2
+      m u₂′ = −2 s a k h,   m u₃′ = 2 b k h.
+
+  Je Paar gleiche Gegenkräfte, freier Schwerpunkt. Vor und nach dem Puls h′ = 0. Der zusammengesetzte Abgriff ist als masseloses, verlustloses Getriebe modelliert, ein gemeinsamer idealer lokaler Schalter wirkt auf den Zweig. Keine kinetische Energie eines zusätzlichen Getriebekörpers, kein Impulssprung und kein kostenfreies Löschen von Federenergie. Diese Annahmen abgrenzen. Kein mechanischer Nachweis des Schalters vor N934. Die Nennfrequenz zielt auf 700000. Sämtliche Kennwert-, Lage-, Zeit- und Geschwindigkeitsfehler gleichzeitig.
+
+## N932 und harte Entscheidung N933
+
+Zwei nach aussen einschliessende Wege. Vorstufe Integral und Taylor/Jacobi aus #696 samt Lastabschluss, Übergang per analytischer Lösung und unabhängiger direkter Reihen- oder Vergleichsrechnung. Alle 55 Matrizen, 296 anwendbare Tripel (232 Nein, 48+16 Ja), freie und β=0,−50,+50,+100 sowie Identität hinter Z. Beide Übergänge unabhängig direkt, unterbrochen oder gekreuzt bei identischen übrigen Daten und gleicher Steuerung. Unterbruch des neuen Zweigs lässt beide Paare frei und h fest. Jeder Unterbruch muss C neutral lassen, jede Kreuzung eine aktive Richtung umkehren, Null bleibt neutral. Keine Nachkalibrierung.
+
+N933 PASS ausschliesslich bei 296/296, allen Kontrollen und Nullfällen, lokaler Auslösung, voller Speicherzeit, vollständiger Rückwirkung, Schutz 118/36/2, Ordnung, Gewichten, Einzelkräften unter 25000, Speichern unter 1 und allen bisherigen Last-, Fehler- und Reservegrenzen. Gleichzeitig im gesamten Übergabefenster bis H ist |q₃| ≤ 3,40925·10⁻⁶, neutral |u₃| ≤ 0,00096 oder aktiv 0,0093 ≤ |u₃| ≤ 0,025 mit richtiger Orientierung erforderlich. Reserve zum Geschwindigkeitsrand über 10⁻⁶. Zwei übereinstimmende unabhängige Nachweise und kritische Prüfung. STOP bei belegtem zulässigem Gegenbeispiel, OFFEN bei unzureichendem Beleg. Eigener Beschluss-Commit vor jeder Folgeprüfung.
+
+Nur nach PASS folgen N934 mechanische Freigabe, N935 variable Abrufe, N936 Wiederverwendung und Regeneration, N937 Bilanzen. Sonst alle vier einzeln NOT_RUN. N938 immer mit Grenzen und nächster Frage. Keine Skalierung oder Fortsetzung.
