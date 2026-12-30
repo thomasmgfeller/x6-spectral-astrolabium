@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N929–N938 · Wie lange bleibt ein Signal abrufbar?
+
+N933 PASS mit idealer Kupplung. Ein frei laufendes Paar hält die Richtung bis zum elastischen Abruf. Alle 296 Antworten erreichen den Empfänger. Die Rückstellung des Speichers bleibt offen. **P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n929_n938_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n929_n938_v1_0/X6_SCALE_N929_N938.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n929_n938_v1_0/X6_SCALE_N929_N938_Pruefpaket.zip) · [GitHub](x6_scale_n929_n938_v1_0/pruefung/N933.md)
+
 ## X6-SCALE N919–N928 · Wie die Bewegung den Empfänger erreicht
 
 N923 PASS mit idealen Schaltern. Ein getrenntes Paar übernimmt alle 296 Antworten unter Last. Bei Unterbruch bleibt es neutral. Bis zum Ende der geprüften Zeit erreicht es die zweite Rampe nicht. **P3 HOLD**
