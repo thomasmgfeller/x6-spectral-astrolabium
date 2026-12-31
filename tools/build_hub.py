@@ -790,6 +790,10 @@ def home(path, data, content, lang):
     body += link(rel(path, capture_path) + ('#de' if lang == 'de' else '#en'),
                  'X6-QED · Versuchserfassung vor Aggregation' if lang == 'de' else 'X6-QED · Recording trials before aggregation',
                  **{'class': 'button secondary qed-capture-launch'})
+    witness_path = 'research/x6_qed/sw21_sw30_v1_0/index.html'
+    body += link(rel(path, witness_path) + ('#de' if lang == 'de' else '#en'),
+                 'X6-QED · Gemeinsame Totzeit' if lang == 'de' else 'X6-QED · Shared dead time',
+                 **{'class': 'button secondary qed-witness-launch'})
     body += link('#cst-dust-collapse', dust['jump'], **{'class': 'button secondary'})
     body += link(rel(path, 'app/causal-lab/ns21-30/index.html'),
                  'Causal Lab · Mehrkanalprüfung' if lang == 'de' else 'Causal Lab · Compare sensors (DE)',
@@ -1122,6 +1126,8 @@ def home(path, data, content, lang):
     md += '[' + switch_label + '](' + canonical('research/x6_qed/sw01_sw10_v1_0/index.html') + '#' + lang + ')\n\n'
     capture_label = 'X6-QED · SW15 Erfassung im Modell, Hardware HOLD' if lang == 'de' else 'X6-QED · SW15 digital capture, hardware on hold'
     md += '[' + capture_label + '](' + canonical('research/x6_qed/sw11_sw20_v1_0/index.html') + '#' + lang + ')\n\n'
+    witness_label = 'X6-QED · SW25 STOP am Doppelabgriff' if lang == 'de' else 'X6-QED · SW25 STOP for dual readout'
+    md += '[' + witness_label + '](' + canonical('research/x6_qed/sw21_sw30_v1_0/index.html') + '#' + lang + ')\n\n'
     md += '[' + visual['launch'] + '](' + canonical(PHOTONICS_NOTEBOOK) + ')\n\n'
     md += '[' + ('Wiki: X6 verständlich erklärt' if lang == 'de' else 'Wiki: X6 explained simply') + '](' + canonical('wiki/' + lang + '/index.html') + ')\n\n'
     md += '## X6 Causal Lab · NS21–NS30\n\n'

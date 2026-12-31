@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X6-QED · Elektrische Ereignisbestätigung · SW21–SW30</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:54rem;padding:1.2rem;color:#17304a;background:#f7f8f5;font:1.05rem/1.55 system-ui,sans-serif}
+a{color:#00665d;text-underline-offset:3px}nav,footer{display:flex;flex-wrap:wrap;gap:.8em 1.3em;padding:1rem 0}nav{border-bottom:1px solid #afc5c4}
+h1{font:normal clamp(2rem,6vw,3.2rem)/1.08 Georgia,serif;max-width:23em;margin:.45em 0}h2{font-size:1.25em;margin:1.25em 0 .25em}
+small{color:#00665d;font-weight:700;letter-spacing:.08em}section{padding:1.6em 0 1em}p{margin:.65em 0}
+aside{margin:1.2em 0;background:#dcefe9;border-left:4px solid #007065;padding:.9em 1.2em}
+.warn{background:#f7eadd;border-color:#a84d1a}table{font-size:.94em;border-collapse:collapse;width:100%;margin:.8em 0}th,td{text-align:left;border-bottom:1px solid #bdd0d1;padding:.55em .45em}th{background:#19364c;color:white}code{overflow-wrap:anywhere}footer{border-top:1px solid #afc5c4}#en{display:none}#en:target{display:block}#en:target~#de{display:none}
+@media(max-width:490px){body{font-size:.97rem;padding:.85rem}table{font-size:.85em}th,td{padding:.5em .28em;overflow-wrap:anywhere}aside{padding:.8rem}}
+@page{size:A4;margin:17mm 18mm}
+@media print{nav,footer,#en{display:none!important}body{padding:0;background:white;font-size:11pt;line-height:1.42;print-color-adjust:exact;-webkit-print-color-adjust:exact}section{padding:0}section+section{break-before:page}h1{font-size:27pt}h2{font-size:14pt}aside{margin:.9em 0}}
+</style></head>
+<body>
+<nav aria-label="Navigation"><a href="../../../de/index.html">X6 · DE</a><a href="../../../index.html">X6 · EN</a><a href="#de">Deutsch</a><a href="#en" lang="en">English</a><a href="X6_QED_SW21_SW30.pdf">PDF (DE)</a><a href="X6_QED_SW21_SW30_Pruefpaket.zip">Prüfpaket · ZIP</a><a href="SHA256SUMS">SHA-256</a></nav>
+<main>
+<article id="en" lang="en"><section>
+<small>X6-QED &nbsp; / &nbsp; SW21–SW30 &nbsp; / &nbsp; 31 DEC 2026</small>
+<h1>Two pulses leave a single record</h1>
+<aside class="warn"><strong>SW25 · STOP for this design.</strong> Two functioning readers can agree on an incorrect result. The second pulse arrives while both readers are still recovering.</aside>
+<h2>What an additional witness can detect</h2>
+<p>A separate electrical witness taps the detector output upstream of the existing digital readers. It catches the pulse deletion from SW19 downstream of its tap. A pulse missing at the tap remains indistinguishable from an empty input.</p>
+<h2>How one trial changes the decision</h2>
+<p>Two electrical edges cross the threshold at 37.104 and 43.104 ns, in separate valid bins on the same port. The readers ignore new edges for 8 and 9 ns. Both record only the first. A duplicate START can be missed for the same reason.</p>
+<table><tr><th>Evidence</th><th>XY hits</th><th>Lower × 6,000</th><th>Best upper × 6,000</th></tr>
+<tr><td>Loaded input</td><td>4,288</td><td>4,144</td><td>4,144</td></tr>
+<tr><td>Records</td><td>4,289</td><td>4,145</td><td>4,144</td></tr></table>
+<p>The strict SW16 rule rejects a tie. One missed double event changes a negative decision into a positive one in a constructed series of 36,000 trials. This is a counterexample, with no estimate of occurrence in hardware.</p>
+<aside><strong>SW30 · HOLD.</strong> SW26 through SW29 were not run. The open question is whether a separate circuit could flag a second edge during recovery without creating its own blind interval. All results are synthetic.</aside>
+<p>Extract the ZIP and run <code>python3 -IBS verify.py</code> offline. The detailed report is in German.</p>
+</section></article>
+<article id="de"><section>
+<small>X6-QED &nbsp; / &nbsp; SW21–SW25 &nbsp; / &nbsp; 31. DEZEMBER 2026</small>
+<h1>Zwei Impulse, nur eine Zeitmarke</h1>
+<aside class="warn"><strong>SW25 · STOP für diesen Entwurf.</strong> Beide Leser arbeiten wie vorgesehen. Trotzdem verschwindet der zweite Impuls. Im konstruierten Grenzfall genügt dieser eine Fehler, damit die Auswertung einen Vorteil meldet.</aside>
+<h2>SW21 · Was der zusätzliche Zeuge prüft</h2>
+<p>Im vorigen Versuch blieb ein unterdrückter Puls vor beiden digitalen Lesern unbemerkt. Der neue Zeuge W greift die Spannung direkt am Detektorausgang ab. Entfernt der Hauptpfad H danach den Puls, widersprechen sich die Spuren. Fehlt er schon am Anschluss, sehen beide einen leeren Eingang.</p>
+<h2>SW22 · Die gemeinsame Totzeit</h2>
+<p>Zwei Flanken überschreiten am selben Port die Schwelle bei 37,104 und 43,104 ns. Sie liegen in verschiedenen gültigen Takten. Nach der ersten Flanke ist H für 8 ns gesperrt und W für 9 ns. Der Abstand von 6 ns reicht für keinen der beiden Leser.</p>
+<svg viewBox="0 0 610 164" role="img" aria-label="Die zweite Flanke bei 43,1 Nanosekunden fällt in die Totzeit beider Pfade" style="width:100%;display:block;background:#ecf1f1">
+<g font-family="system-ui,sans-serif" font-size="17" fill="#17304a">
+<text x="16" y="33">Eingang</text><text x="16" y="80">H</text><text x="16" y="116">W</text>
+<path d="M114 42H194V15H314V42H434V15H554V42H592" fill="none" stroke="#00665d" stroke-width="4"/>
+<path d="M114 74H592M114 110H592" stroke="#819699"/>
+<path d="M194 74H514M194 110H554" stroke="#bcd8d4" stroke-width="26"/>
+<text x="213" y="80">8 ns gesperrt</text><text x="213" y="116">9 ns gesperrt</text>
+<path d="M194 10V133" stroke="#00665d" stroke-width="3"/><path d="M434 10V133" stroke="#b74f13" stroke-width="3" stroke-dasharray="6 3"/>
+<text x="194" y="154" text-anchor="middle">37,1 ns</text><text x="434" y="154" fill="#953c0e" text-anchor="middle">43,1 ns</text>
+</g></svg>
+<p><small>Schematische Impulsfolge · Modellzeiten</small></p>
+<h2>SW23 · Der Abgriff verändert das Signal</h2>
+<p>Im elektrischen Ersatzmodell erhöht der Zeuge die Quellenenergie eines Einzelpulses von 31,00 auf 31,57 pJ. Bei sehr kurzen Pausen kann seine zusätzliche Last sogar zwei Schwellenquerungen zu einer verschmelzen. Im gezeigten Beispiel sind beide Querungen auch unter Last eindeutig vorhanden.</p>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/82aade295fae95fe699c67844dcf7f53762fa592">Vorabplan</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/737da9c571f94d14cc0bd6cd8988a797b4372f19">Bindender Entscheid SW25</a></p>
+</section><section>
+<small>X6-QED &nbsp; / &nbsp; SW24–SW30 &nbsp; / &nbsp; SYNTHETISCHE GEGENPROBE</small>
+<h1>Ein Versuch kippt den Entscheid</h1>
+<h2>SW24 · Was bei Versuch 25 824 passiert</h2>
+<p>Jeder der sechs Arme enthält 6 000 Starts, gleichmässig verteilt auf sechs Eingabezustände. Im XY-Arm hat Versuch 25 824 zwei Impulse. Das zählt als unklar und damit als Fehler. Die Leser melden nur den ersten Impuls und damit einen Treffer. Alle übrigen 35 999 Status bleiben gleich.</p>
+<table><tr><th>Grösse</th><th>Am Anschluss</th><th>Aufgezeichnet</th></tr>
+<tr><td>XY richtig</td><td>4 288</td><td>4 289</td></tr>
+<tr><td>XY falsch</td><td>1 711</td><td>1 711</td></tr>
+<tr><td>XY mehrfach</td><td>1</td><td>0</td></tr>
+<tr><td>Untergrenze XY × 6 000</td><td>4 144</td><td>4 145</td></tr>
+<tr><td>Höchste Vergleichsgrenze × 6 000</td><td>4 144</td><td>4 144</td></tr>
+<tr><td>SW16-Entscheid</td><td>Negativ</td><td>Falsch positiv</td></tr></table>
+<p>Beide Untergrenzen liegen über zwei Dritteln. Zusätzlich verlangt SW16 einen strikten Vorsprung vor allen Vergleichsarmen. Gleichstand genügt nicht. Eine unabhängige Rechnung mit anderer Zuordnung bestätigt den Wechsel.</p>
+<h2>SW25 · Was die Kontrollen zeigen</h2>
+<p>Die ehrliche Positivkontrolle besteht. Die entphaste Serie bleibt negativ. Der Abgleich sperrt die Umdeklaration von 2 013 Fehlern aus SW09. Dennoch kann ein zweiter elektrischer START ebenso wie der zweite Detektorimpuls verborgen bleiben. Nachträgliche Prüfsummen helfen bei identischen Aufzeichnungen nicht.</p>
+<aside class="warn"><strong>SW26, SW27, SW28 und SW29 · NOT_RUN.</strong> Nach dem STOP entfallen die Abschätzung der Fehlerrate, neue statistische Grenzen, der Schnittstellenentwurf und der Systemblindtest.</aside>
+<h2>SW30 · Experimentelle Vorbereitung bleibt auf HOLD</h2>
+<p>Könnte eine unabhängige Schaltung vor der Sperre einen zweiten Impuls während der Erholung zuverlässig markieren? Ihre eigene Totzeit und Rückwirkung sind offen. Der Gegenfall gilt für den geprüften Entwurf. Es gibt keine Messdaten oder Laborfreigabe.</p>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/x6_qed/sw21_sw30_v1_0">Quellen und Prüfpaket</a> · Im entpackten Ordner <code>python3 -IBS verify.py</code> mit Python 3.11 oder neuer ausführen. Keine Internetverbindung nötig.</p>
+</section></article></main>
+<footer><a href="status.json">Status · JSON</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/x6_qed/sw21_sw30_v1_0">GitHub · Code</a><a href="../sw11_sw20_v1_0/index.html">SW11–SW20</a></footer></body></html>

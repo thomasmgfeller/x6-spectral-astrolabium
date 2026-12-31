@@ -4,6 +4,12 @@
 
 **Geprüfte GitHub-Basis** `thomasmgfeller/x6-spectral-astrolabium` auf `main`, Commit `8f55867de35233b760594fdf6468b729f5706833`. Der [photonische Zwei-Qubit-Versuchsaufbau](../../../experiments/photonic-two-qubit/README.md) verlinkt diesen Nachtrag unter „Einstieg und Unterlagen“.
 
+## Elektrische Ereignisbestätigung SW21–SW30 · 31. Dezember 2026
+
+SW25 STOP für den geprüften Doppelabgriff. Ein zweiter Impuls kann in beiden Erholungszeiten verschwinden und den Entscheid ändern. SW26 bis SW29 bleiben NOT_RUN. Hardware HOLD.
+
+[Studie](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw21_sw30_v1_0/index.html#de) · [Nachweise und Prüfpaket](../../../research/x6_qed/sw21_sw30_v1_0/README.md)
+
 ## Versuchserfassung SW11–SW20 · 31. Dezember 2026
 
 SW15 besteht im Modell M mit festem START-Register und zwei getrennten Rohpfaden. Eine gemeinsame Störung vor der Aufteilung bleibt unerkannt. Experimentelle Vorbereitung HOLD. Der Decoder und SGNCv007 bleiben unverändert.
