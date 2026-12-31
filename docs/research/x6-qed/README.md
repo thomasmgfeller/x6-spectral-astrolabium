@@ -4,6 +4,12 @@
 
 **Geprüfte GitHub-Basis** `thomasmgfeller/x6-spectral-astrolabium` auf `main`, Commit `8f55867de35233b760594fdf6468b729f5706833`. Der [photonische Zwei-Qubit-Versuchsaufbau](../../../experiments/photonic-two-qubit/README.md) verlinkt diesen Nachtrag unter „Einstieg und Unterlagen“.
 
+## Dritter Messweg SW61–SW70 · 31. Dezember 2026
+
+**SW65 PASS im Modell E.** C erkennt eine zu lange Hochphase beim Doppel-START um 4,25 und 7,45 ns auch nach gemeinsamem Austausch der A/B-Daten. Gemeinsamer Ersatz von A, B und C bleibt offen. Zwei Bit genügen für die lokale Entscheidung in A. Für die Verwahrung bleiben die Originale erforderlich. SW70 belässt Hardware und Labor auf HOLD.
+
+[Studie](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw61_sw70_v1_0/index.html#de) · [Nachweise und Prüfpaket](../../../research/x6_qed/sw61_sw70_v1_0/README.md)
+
 ## Pulsverlauf und unabhängige Breitenmessung SW51–SW60 · 31. Dezember 2026
 
 **SW55 PASS für Entwurf D im Modell SW51.** Auch bei einem fehlerhaften Zweig lassen sich die elektrischen Querungen jeder freigegebenen Serie eindeutig START, Port, ID und Takt zuordnen. Bei START-Impulsen um 4,25 und 7,45 ns erfasst Pfad A zwei Folgen hoher Proben. Pfad B misst 6,2 ns. Jeder Befund für sich sperrt die Serie. Ein gemeinsamer Austausch beider Aufzeichnungen kann die zweite Querung verdecken. SW60 belässt Hardware und Labor auf HOLD.
