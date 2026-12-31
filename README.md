@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QED · SW61–SW70
+
+**SW65 PASS in model E.** A separate sampler C records six consecutive highs for the 4.25 and 7.45 ns double START. Even when both A and B report a single pulse, the series is blocked. Replacing all three records can still hide the event. Two bits preserve the local A checks. Original six-bit data remain necessary for custody. SW70 holds hardware and experimental work.
+
+[Third measurement path](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw61_sw70_v1_0/index.html#en) · [Evidence and offline replay](research/x6_qed/sw61_sw70_v1_0/README.md)
+
 ## X6-QED · SW51–SW60
 
 **SW55 PASS for design D in the SW51 model.** Even with one faulty branch, every series that passes the checks has a unique assignment of electrical crossings to START, port, ID and clock cycle. For START pulses at 4.25 and 7.45 ns, path A records two high runs and path B measures 6.2 ns. Either finding blocks the series. Replacing both records together can hide the second crossing. SW60 keeps hardware and laboratory work on HOLD.

@@ -1,0 +1,9 @@
+# SW69 · Vorabplan für die unabhängige synthetische Endprüfung
+
+Nach SW65, vor jeder SW69-Auswertung. Getrennte Bearbeitung vom Entwurf der Erfassung. Mit unveränderten SW17-Funktionen key_for, pack und fixture werden drei neue, vorab fixierte Serien erzeugt. Je 36 000 IDs ohne Nachziehen, Selektion oder Wiederholungen. 6901 ideal muss positiv, 6902 null negativ und 6903 light positiv sein. In 6903 müssen alle vier Sonderklassen Verlust, Doppel, ungültig und Abbruch vorkommen und erhalten bleiben.
+
+Die Zuordnung wird vor der Erfassung fixiert. Nominelle Parameter von E, START bei 5 ns, ausser ID 25 824 bei 4,25 ns. Jedes gesetzte Portbit erzeugt einen 3-ns-Impuls in der Taktmitte. Der Leser bekommt nur die Speicher und den Aufseher, zwei Abzüge, Laufnummer, Länge, Protokoll und Abbruchregister. Erst nach Bindung und geprüfter Rücklesung die Zuordnung öffnen. Für jede ID die rekonstruierte Wertung gegen die Diagnose vergleichen. Zusätzlich alle C-Bits unabhängig direkt aus dem Pulsplan prognostizieren und nach der Bindung vergleichen. Unabhängig aus der Diagnose für jeden Arm die SW16-Grenze und das strikte Urteil bestimmen und gegen den regulären Auswerter prüfen. Tabellen- und Schlüsselprüfsummen dokumentieren.
+
+In 6901 vier getrennte Negativkontrollen vor Wertung. Erstens zwei verschiedene Schlüsselpositionen tauschen. Zweitens ein C-Bit nach Bindung verändern. Drittens ein Bit der gepackten A-Übertragung vor Bindung ändern. Viertens in ID 25 824 einen zweiten START bei 7,45 ns ergänzen und A inklusive Verdichtung und B gemeinsam still durch die ursprünglichen Einzelpulsbänke ersetzen. Bei diesem letzten Versuch müssen die vier alten Wege H, W, Z1 und Z2 mit dem Original übereinstimmen und der Leser wegen C sperren. Alle vier Kontrollen müssen scheitern. Bei abweichendem Befund sofort anhalten und berichten.
+
+Funktionale Verblindung im öffentlichen Rechenmodell. Der Test misst weder Geheimhaltung noch physische Unabhängigkeit.

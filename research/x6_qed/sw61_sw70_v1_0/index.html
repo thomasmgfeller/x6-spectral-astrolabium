@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X6-QED · Ein dritter Messweg für gemeinsame Fehler · SW61–SW70</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:54rem;padding:1.2rem;color:#17304a;background:#f7f8f5;font:1.05rem/1.55 system-ui,sans-serif}
+a{color:#00665d;text-underline-offset:3px}nav,footer{display:flex;flex-wrap:wrap;gap:.8em 1.3em;padding:1rem 0}nav{border-bottom:1px solid #afc5c4}
+h1{font:normal clamp(2rem,6vw,3.2rem)/1.08 Georgia,serif;max-width:23em;margin:.45em 0}h2{font-size:1.25em;margin:1.25em 0 .25em}
+small{color:#00665d;font-weight:700;letter-spacing:.08em}section{padding:1.6em 0 1em}p{margin:.65em 0}
+aside{margin:1.2em 0;background:#dcefe9;border-left:4px solid #007065;padding:.9em 1.2em}
+.warn{background:#f7eadd;border-color:#a84d1a}table{font-size:.94em;border-collapse:collapse;width:100%;margin:.8em 0}th,td{text-align:left;border-bottom:1px solid #bdd0d1;padding:.55em .45em}th{background:#19364c;color:white}code{overflow-wrap:anywhere}footer{border-top:1px solid #afc5c4}#en{display:none}#en:target{display:block}#en:target~#de{display:none}
+@media(max-width:490px){body{font-size:.97rem;padding:.85rem}table{font-size:.85em}th,td{padding:.5em .28em;overflow-wrap:anywhere}aside{padding:.8rem}}
+@page{size:A4;margin:17mm 18mm}
+@media print{nav,footer,#en{display:none!important}body{padding:0;background:white;font-size:11pt;line-height:1.4;print-color-adjust:exact;-webkit-print-color-adjust:exact}section{padding:0}section+section{break-before:page}h1{font-size:27pt}h2{font-size:14pt}aside{margin:.9em 0}}
+</style></head>
+<body>
+<nav aria-label="Navigation"><a href="../../../de/index.html">X6 · DE</a><a href="../../../index.html">X6 · EN</a><a href="#de">Deutsch</a><a href="#en" lang="en">English</a><a href="X6_QED_SW61_SW70.pdf">PDF (DE)</a><a href="X6_QED_SW61_SW70_Pruefpaket.zip">Prüfpaket · ZIP</a><a href="SHA256SUMS">SHA-256</a></nav>
+<main>
+<article id="en" lang="en"><section>
+<small>X6-QED · SW61–SW70 · 31 DEC 2026</small>
+<h1>When two records agree and both are wrong</h1>
+<aside><strong>SW65 passes in electrical model E.</strong> If A and B are both replaced by valid single-pulse records, an independent third sampler C still blocks the double event. Hardware and experiments remain on hold.</aside>
+<h2>Three samples or six?</h2>
+<p>With excitations at 4.25 and 7.45 ns the loaded node crosses 250 mV twice. C can miss the short dip between them. It records six consecutive highs, twice the maximum allowed for a single run. This is sufficient to reject the entire series before scoring. The length alone cannot tell us how many crossings occurred.</p>
+<table><tr><th>Input</th><th>Replaced</th><th>C highs</th><th>Decision</th></tr>
+<tr><td>Single</td><td>None</td><td>3</td><td>Accept</td></tr>
+<tr><td>Double</td><td>A and B</td><td>6</td><td>Block</td></tr>
+<tr><td>Double</td><td>A, B and C</td><td>3</td><td>False release</td></tr></table>
+<p>The last row exceeds the fault model. The proof assumes a fixed source and load, a trusted epoch, stable readback and independent custody. It covers one faulty branch or joint replacement of A and B. It makes no claim about light emission or detector efficiency.</p></section>
+<section><h2>Data volume and implementation</h2>
+<p>Four classes preserve the local A gate. This cuts its representation from 60 to 20 Gbit/s. The raw six-bit originals must still be kept. With C and both A formats, the model reserves 77.50 MB per copy before metadata. Two local combinational blocks map to 176 ECP5 LUT4s. The full board, clocks, memory and physical fault separation remain unverified.</p>
+<p>All 108,000 synthetic outcomes matched the independent check across three complete series. The new test also compared every bit of the C stream. No laboratory data were used.</p>
+<aside class="warn"><strong>SW70 · HOLD.</strong> Can independently monitored clock domains meet the 50 ps error budget over 2.88 ms while retaining the originals without gaps?</aside>
+<p>Extract the ZIP and run <code>python3 -IBS verify.py --history</code> with Python 3.11 or later. This includes offline netlist checks. Re-synthesis instructions are in SW68.md.</p></section></article>
+<article id="de"><section>
+<small>X6-QED · SW61–SW70 · 31. DEZEMBER 2026</small>
+<h1>Warum der dritte Messweg sperrt</h1>
+<aside><strong>SW65 PASS im elektrischen Modell E.</strong> Ersetzt man A und B gemeinsam durch gültige Einzelaufzeichnungen, sperrt der dritte Messweg C die Serie mit Doppelimpuls vor der Wertung. Hardware und Labor bleiben auf HOLD.</aside>
+<h2>Ein kurzer Einbruch zwischen zwei Proben</h2>
+<p>Bei 4,25 und 7,45 ns beginnt je ein 3 ns langer Impuls. Am neuen Anschluss mit 11 pF steigt die Spannung bei rund 4,441 und 7,462 ns über 250 mV. Beide Zeitpfade sind beim zweiten Anstieg blind. C nimmt jede Nanosekunde eine binäre Probe. Den Einbruch verpasst C, doch der hohe Pegel dauert zu lange.</p>
+<table><tr><th>Anregung</th><th>Ersetzte Daten</th><th>C hoch</th><th>Entscheid</th></tr>
+<tr><td>Einzelimpuls</td><td>keine</td><td>3 Proben</td><td>Freigabe</td></tr>
+<tr><td>Doppelimpuls</td><td>A und B</td><td>6 Proben</td><td>Sperre</td></tr>
+<tr><td>Doppelimpuls</td><td>A, B und C</td><td>3 Proben</td><td>Fehlfreigabe</td></tr></table>
+<p>Der letzte Fall liegt ausserhalb des Modells. Sechs hohe Proben begründen ein Veto. Die Zahl der Querungen lässt sich daraus allein nicht bestimmen.</p>
+<h2>Warum die Freigabe eindeutig bleibt</h2>
+<p>Jede zusammenhängende Ansteuerung erzwingt bei intaktem C mindestens zwei hohe Proben. Ein zulässiger Lauf enthält höchstens drei. Wenn C ausfällt, begrenzt B die Dauer. Zusammen mit einem intakten Zeitpfad folgt aus der Freigabe eine Pause über 3,4 ns und ein Zeitfehler unter 1,25 ns. Am Eingang ist keine Mindestpause vorgeschrieben.</p>
+<p>Die Aussage gilt für einzelne Zweigfehler oder den gemeinsamen A/B-Ersatz unter SW61. Sie setzt eine feste Quellenform und Last, eine vertrauenswürdige Zeitreferenz und getrennte Verwahrung voraus. Gemessen wird im Modell am elektrischen Anschluss. Lichtemission und Detektion bleiben offen.</p>
+</section><section>
+<h1>Was sich mit zwei Bit erhalten lässt</h1>
+<p>Vier Klassen der A-Codes genügen für Ruhe, Erholung und Hochläufe. Der lokale Datenstrom sinkt von 60 auf 20 Gbit/s. Verschiedene Spannungswerte können in derselben Klasse liegen. Deshalb bleiben die Originale für Rücklesung und Diagnose erforderlich.</p>
+<table><tr><th>Speicher je Kopie</th><th>Byte</th><th>Format</th><th>Umfang</th></tr>
+<tr><td>A original</td><td>21 600 450</td><td>6 Bit</td><td>5 Leitungen</td></tr>
+<tr><td>A lokal</td><td>7 200 150</td><td>2 Bit</td><td>5 Leitungen</td></tr>
+<tr><td>C</td><td>1 800 040</td><td>1 Bit</td><td>5 Leitungen</td></tr>
+<tr><td>B, H und W</td><td>46 900 310</td><td>Paare, Marken</td><td>5 Leitungen</td></tr>
+<tr><td>Summe</td><td>77 500 950</td><td>ohne Zusätze</td><td>36 000 IDs</td></tr></table>
+<h2>Was die Tests abdecken</h2>
+<p>In 8 192 Eckfällen blieben die Einzelimpulse nutzbar. Alle zugehörigen Paare mit ausgetauschten A/B-Aufzeichnungen sperrten. Die ECP5-Synthese ergab 126 LUT4 für die A-Kodierung und 50 für die C-Lauflängenprüfung. Die Netzliste bestand 3 200 lokale Vergleiche. Register, Speicher und Zeitabschluss des Gesamtsystems sind offen.</p>
+<p>Der unabhängige synthetische Blindtest verglich alle 108 000 Einzelwerte und sämtliche C-Bits. Die drei Serien ergaben wie vorab vorgesehen positiv, negativ und positiv. Die vier Gegenproben sperrten. Bei ID 25 824 blieb auch der gemeinsame A/B-Ersatz am Doppel-START erkennbar.</p>
+<aside class="warn"><strong>SW70 · HOLD für Hardware und Labor.</strong> Wie lassen sich über 2,88 ms die Uhren getrennt überwachen, die 50 ps Fehlerbudget von C einhalten und alle Originaldaten lückenlos schreiben? Schon 1 ppm Abweichung ergibt rund 2 880 ps Drift.</aside>
+<p>ZIP entpacken und mit Python ab 3.11 <code>python3 -IBS verify.py --history</code> ausführen. Der Offline-Test prüft die Netzliste. Die Anleitung zur erneuten Synthese steht in SW68.md.</p>
+</section></article></main>
+<footer><a href="status.json">Status · JSON</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/x6_qed/sw61_sw70_v1_0">GitHub · Code</a><a href="../sw51_sw60_v1_0/index.html">SW51–SW60</a></footer></body></html>
