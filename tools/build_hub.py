@@ -782,6 +782,10 @@ def home(path, data, content, lang):
              + '</div><p class="atlas-package">'
              + link(BASE + atlas_links[2][0], atlas['zip'], download='') + ' · 22 MB</p></div></section>')
     body += '<div class="actions hub-shortcuts">' + link(rel(path, PHOTONICS_NOTEBOOK), visual['launch'], **{'class': 'button photonics-launch'})
+    switch_path = 'research/x6_qed/sw01_sw10_v1_0/index.html'
+    body += link(rel(path, switch_path) + ('#de' if lang == 'de' else '#en'),
+                 'X6-QED · Pauli-Kanäle im Switch' if lang == 'de' else 'X6-QED · Pauli channels in a switch',
+                 **{'class': 'button secondary qed-switch-launch'})
     body += link('#cst-dust-collapse', dust['jump'], **{'class': 'button secondary'})
     body += link(rel(path, 'app/causal-lab/ns21-30/index.html'),
                  'Causal Lab · Mehrkanalprüfung' if lang == 'de' else 'Causal Lab · Compare sensors (DE)',
@@ -1110,6 +1114,8 @@ def home(path, data, content, lang):
     md += '**' + latest_relay['date'] + '** · [' + latest_relay['brief'] + '](' + canonical(latest_href) + ')\n\n'
     md += ('**' + atlas['label'] + '** · '
            + ' · '.join('[' + label + '](' + BASE + target + ')' for target, label in atlas_links) + '\n\n')
+    switch_label = 'X6-QED · SW05 Modell-PASS, Hardware offen' if lang == 'de' else 'X6-QED · SW05 model pass, hardware open'
+    md += '[' + switch_label + '](' + canonical('research/x6_qed/sw01_sw10_v1_0/index.html') + '#' + lang + ')\n\n'
     md += '[' + visual['launch'] + '](' + canonical(PHOTONICS_NOTEBOOK) + ')\n\n'
     md += '[' + ('Wiki: X6 verständlich erklärt' if lang == 'de' else 'Wiki: X6 explained simply') + '](' + canonical('wiki/' + lang + '/index.html') + ')\n\n'
     md += '## X6 Causal Lab · NS21–NS30\n\n'

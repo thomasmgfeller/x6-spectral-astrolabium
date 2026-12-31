@@ -4,6 +4,12 @@
 
 **Geprüfte GitHub-Basis** `thomasmgfeller/x6-spectral-astrolabium` auf `main`, Commit `8f55867de35233b760594fdf6468b729f5706833`. Der [photonische Zwei-Qubit-Versuchsaufbau](../../../experiments/photonic-two-qubit/README.md) verlinkt diesen Nachtrag unter „Einstieg und Unterlagen“.
 
+## Eigenständige Studie SW01–SW10 · 31. Dezember 2026
+
+SW05 besteht im Idealmodell gegen serielle Verfahren der Klasse K. Der synthetische Blindtest ist bei nachträglicher Auswahl angreifbar. Die Hardware bleibt offen. Die Studie verändert weder den Decoder noch dessen Freigabestand.
+
+[Studie](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw01_sw10_v1_0/index.html#de) · [Rechnungen und Prüfpaket](../../../research/x6_qed/sw01_sw10_v1_0/README.md)
+
 ## 1. Daten und Zuständigkeiten
 
 | Datenpfad | Eingang und vorhandene Auswertung | Aussage und Verwendung in C0 |
