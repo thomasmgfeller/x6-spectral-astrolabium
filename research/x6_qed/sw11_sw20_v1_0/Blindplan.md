@@ -1,0 +1,13 @@
+# Ergänzung nach SW15 · Festlegung vor den SW17- und SW19-Läufen
+
+Die Regeln in SW11 bleiben unverändert. Pro Serie 36 000 STARTs nach dem vorab verschlossenen zufälligen Plan, exakt 1000 je Paar aus Arm und Eingabe. Sechs Pauli-Eigenzustände, Messung nach Korrektur auf Präparationsachse. Keine Zwischenentscheidung oder Nachziehung. Die Treuhand ordnet zuerst jeder ID Zustand und Arm zu, nur die Quelle kennt die Vorbereitung, der Router erhält den Arm, die Auslese die Achse. Beide digitalen Leser und die Prüfung der Zuordnung erhalten keine Labels. Nach abgeschlossenem Abgleich prüft die Auswertung die Identität mit dem verwahrten Schlüssel. Dies ist eine logische Rollentrennung. Die publizierten Testwerte sind reproduzierbar, keine geheimen Laborschlüssel.
+
+Primärregel je Serie gemäss SW11 und SW16. Für XY die Treffer pro START minus 0,024, gegen 2/3 und die fünf Vergleichsobergrenzen aus Treffer plus unklar pro START plus 0,024. Grenzen auf [0,1] schneiden. Unklare umfassen leer, doppelt, ungültig, abgebrochen. Strikte Ungleichung, ≥99 % gemeinsam pro Serie unter den Planannahmen. Bei Inkonsistenz Abbruch der gesamten Bewertung auch bei guten Zahlen. Kein Zusammenlegen der Serien. SW09-Ersatzscore, Ausbeute und bedingter Wert sind rein deskriptiv.
+
+## SW17
+
+Neue synthetische Zuordnung unabhängig von den SW09-Fixtures mit reproduzierbarer Permutation. Fünf vorab festgelegte Serien. Ideal mit perfekten XY-Zielen und Z-Entphasung aller anderen Arme, Null mit Entphasung in allen Armen, Gleichstand mit zusätzlichem perfektem AB, leichte bzw. starke unabhängige Ausfälle mit 5 % bzw. 35 % pro START beim sonst idealen Aufbau. Bei Z-Entphasung bleiben Z-Zustände richtig, X/Y erhalten faire Zeichen. Alle vier Ausfalltypen vertreten. Erwartet positiv nur ideal und leicht. Ein nachträglicher Zuordnungsangriff und ein einseitiger Fehler müssen gesperrt werden. Separater Abgleich der numerischen Entscheidung ohne Rückgriff auf denselben Statistikcode.
+
+## SW19
+
+Unabhängige synthetische Systemläufe mit Quelle, je zwei Pauli-Fehlern, Kontrollzeichen, Korrektur, Detektor, vollständigen Rohspuren, separatem Transport und Abgleich. Drei Profile. Ideal, moderat (e=0,03, s=0,97, η=0,95, d=0,005, m=0,01, b=0,005) und stark (gleiche Parameter mit η=0,55). e für symmetrische Kontrollfehlablesung, s für isotrope Schrumpfung, η für Signal, d für Hintergrund, m für zufällige Fehlzuordnung des Zielwerts, b für Zielfehler. Identisches Detektormodell je Arm. Erwartet positiv ideal und moderat, negativ stark. Einseitige und nachträgliche gemeinsame Manipulation müssen sperren. Test einer gemeinsamen Störung vor Aufteilung zur Abgrenzung. Keine Änderung der Regeln bei abweichenden Ergebnissen.
