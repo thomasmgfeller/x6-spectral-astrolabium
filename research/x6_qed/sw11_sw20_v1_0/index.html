@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X6-QED · Unabhängige Versuchserfassung · SW11–SW20</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:54rem;padding:1.2rem;color:#17304a;background:#f7f8f5;font:1.05rem/1.55 system-ui,sans-serif}
+a{color:#00665d;text-underline-offset:3px}nav,footer{display:flex;flex-wrap:wrap;gap:.8em 1.3em;padding:1rem 0}nav{border-bottom:1px solid #afc5c4}
+h1{font:normal clamp(2rem,6vw,3.2rem)/1.08 Georgia,serif;max-width:23em;margin:.45em 0}h2{font-size:1.25em;margin:1.25em 0 .25em}
+small{color:#00665d;font-weight:700;letter-spacing:.08em}section{padding:1.6em 0 1em}p{margin:.65em 0}
+aside{margin:1.2em 0;background:#dcefe9;border-left:4px solid #007065;padding:.9em 1.2em}
+.warn{background:#f7eadd;border-color:#a84d1a}table{font-size:.94em;border-collapse:collapse;width:100%;margin:.8em 0}th,td{text-align:left;border-bottom:1px solid #bdd0d1;padding:.55em .45em}th{background:#19364c;color:white}code{overflow-wrap:anywhere}footer{border-top:1px solid #afc5c4}#en{display:none}#en:target{display:block}#en:target~#de{display:none}
+@media(max-width:490px){body{font-size:.97rem;padding:.85rem}table{font-size:.85em}th,td{padding:.5em .28em;overflow-wrap:anywhere}aside{padding:.8rem}}
+@page{size:A4;margin:17mm 18mm}
+@media print{nav,footer,#en{display:none!important}body{padding:0;background:white;font-size:11pt;line-height:1.42;print-color-adjust:exact;-webkit-print-color-adjust:exact}section{padding:0}section+section{break-before:page}h1{font-size:27pt}h2{font-size:14pt}aside{margin:.9em 0}}
+</style></head>
+<body>
+<nav aria-label="Navigation"><a href="../../../de/index.html">X6 · DE</a><a href="../../../index.html">X6 · EN</a><a href="#de">Deutsch</a><a href="#en" lang="en">English</a><a href="X6_QED_SW11_SW20.pdf">PDF (DE)</a><a href="X6_QED_SW11_SW20_Pruefpaket.zip">Prüfpaket · ZIP</a><a href="SHA256SUMS">SHA-256</a></nav>
+<main>
+<article id="en" lang="en"><section>
+<small>X6-QED &nbsp; / &nbsp; SW11–SW20 &nbsp; / &nbsp; 31 DEC 2026</small>
+<h1>Count every trial before filtering</h1>
+<aside><strong>SW15 passed in digital model M.</strong> An independent START register fixes the denominator. Two readers reconstruct the same unfiltered input, one by tick and one by port. Both must agree on every bit before labels are revealed.</aside>
+<h2>Why the denominator matters</h2>
+<p>Recoding 2,013 errors as inconclusive raised the previous score from 66.45% to 83.225% with exactly the same 3,987 correct answers. The replay blocks this change. The new rule also assigns every unclear switch result to failure and every unclear reference result to success.</p>
+<h2>System simulation · 6,000 trials per arm</h2>
+<table><tr><th>Profile</th><th>XY hits</th><th>XY lower</th><th>Max upper</th></tr>
+<tr><td>Ideal</td><td>6,000</td><td>97.60%</td><td>69.47%</td></tr>
+<tr><td>Moderate</td><td>5,438</td><td>88.23%</td><td>70.83%</td></tr>
+<tr><td>High loss</td><td>3,137</td><td>49.88%</td><td>84.12%</td></tr></table>
+<p>Only the first two profiles clear both two thirds and every reference upper bound. Joint coverage is at least 99% per series under independent trials. Five separate blind series also matched their preregistered expectations. The QEDR0001 byte interface leaves SGNCv007 unchanged.</p>
+<aside class="warn"><strong>Hardware on hold.</strong> The model trusts the digital input, START source, clock, port mapping, evaluation and external custody. At least one reader must be honest before sealing. Both readers can miss a pulse suppressed before the split. All results are synthetic.</aside>
+<p>Extract the ZIP and run <code>python3 -IBS verify.py</code> offline. The PDF and detailed protocol are in German.</p>
+</section></article>
+<article id="de"><section>
+<small>X6-QED &nbsp; / &nbsp; SW11–SW15 &nbsp; / &nbsp; 31. DEZEMBER 2026</small>
+<h1>Jeder Versuch zählt vor dem Filtern</h1>
+<aside><strong>SW15 bestanden im digitalen Modell M.</strong> Zwei unabhängige Auswertungen sichern jeden registrierten Versuch. Die gemeinsame Quelle bleibt eine Vertrauensannahme.</aside>
+<h2>Wie 2 013 Fehler verschwanden</h2>
+<p>Bei 6 000 Starts des XY-Switches gab es 3 987 richtige Antworten. Werden alle 2 013 falschen Antworten als Ausfälle gemeldet, vergibt die frühere Regel je einen halben Punkt. Der Score steigt von 66,45 auf 83,225 Prozent. Kein einziger zusätzlicher Versuch war erfolgreich.</p>
+<h2>Welche Aufzeichnung der Prüfung standhält</h2>
+<table><tr><th>Schritt</th><th>Prüfung vor Entblindung</th></tr>
+<tr><td>SW11</td><td>Vertrauensgrenze, zulässige Angriffe und Abbruchregeln vorab festgeschrieben.</td></tr>
+<tr><td>SW12</td><td>36 000 fortlaufende START-IDs je Serie. Leere, doppelte, ungültige und abgebrochene Versuche bleiben erhalten.</td></tr>
+<tr><td>SW13</td><td>Leser A erfasst acht Takte, Leser B vier Ports. Alle 32 Bits, Abbruch, ID, Zeit und Status müssen übereinstimmen.</td></tr>
+<tr><td>SW14</td><td>Der ursprüngliche Angriff wird gesperrt. Alle 7 096 Einzelbitänderungen der Testdateien und 28 Strukturtests je Phase werden abgewiesen.</td></tr></table>
+<h2>Warum der Entscheid für das ganze Modell gilt</h2>
+<p>Beide Darstellungen sind umkehrbar. Bleibt bis zur Verwahrung mindestens eine Spur unverändert, erzwingt der vollständige Vergleich dieselbe Belegung auch in der anderen. Danach werden beide Exporte gegen extern verwahrte Originalbytes geprüft. Eine neue Prüfsumme genügt nicht. Jede Abweichung sperrt die Serie. Der ehrliche Positivfall bleibt auswertbar.</p>
+<aside class="warn"><strong>Gemeinsamer Fehler.</strong> Fehlt ein Puls schon vor der Aufteilung, sehen beide Leser denselben Verlust. Auch gemeinsam verfälschte Originale vor der Verwahrung können die alte Regel täuschen. Das Modell vertraut dem Eingang, START, Takt, Portplan, Programm und der Treuhand.</aside>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/d7b42341593608b35764e0eaf86be9fceb861a51">Vorabprotokoll</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/454b0dc70fb858945b0ed4183037f39c69dd2727">Bindender Entscheid SW15</a> · X6 Spectral Astrolabium</p>
+</section><section>
+<small>X6-QED &nbsp; / &nbsp; SW16–SW20 &nbsp; / &nbsp; SYNTHETISCHE PRÜFUNG</small>
+<h1>Was nach Verlusten übrig bleibt</h1>
+<h2>SW16 · Ein strenger Vergleich</h2>
+<p>Unklare Fälle zählen beim Switch als Fehler, in den fünf Vergleichsarmen als Treffer. Je 6 000 Starts ergeben einen Sicherheitsabstand von 144 je Arm. Die XY-Untergrenze muss strikt über zwei Dritteln und über allen oberen Vergleichsgrenzen liegen. Unter unabhängigen Versuchen gilt die gemeinsame Absicherung von mindestens 99 Prozent für jeweils eine Serie.</p>
+<h2>SW17 · Fünf Blindserien</h2>
+<p>Jeder Arm enthält je 1 000 Eingaben für die sechs Pauli-Eigenzustände. Ideal und bei fünf Prozent Ausfallwahrscheinlichkeit gelingt der Nachweis. Bei Entphasung aller Arme, bei Gleichstand und bei 35 Prozent Ausfallwahrscheinlichkeit scheitert er. Alle 180 000 Zuordnungen und fünf Entscheide stimmen mit der Gegenrechnung überein.</p>
+<h2>SW18 · Zwei getrennte Datenströme</h2>
+<p>QEDR0001 erfasst die Einzelversuche vor der Summenbildung. Die Byte-Referenz prüft Rahmen von 612 040 und 468 043 Byte. Alle 904 Einzelbitänderungen der Kurzrahmen und 28 weitere Negativtests werden gesperrt. SGNCv007 bleibt unverändert.</p>
+<h2>SW19 · Von der Quelle bis zur Auswertung</h2>
+<table><tr><th>Profil</th><th>XY richtig</th><th>Untergrenze XY</th><th>Höchste Vergleichsgrenze</th></tr>
+<tr><td>Ideal</td><td>6 000</td><td>97,60 %</td><td>69,47 %</td></tr>
+<tr><td>Moderat</td><td>5 438</td><td>88,23 %</td><td>70,83 %</td></tr>
+<tr><td>Starker Verlust</td><td>3 137</td><td>49,88 %</td><td>84,12 %</td></tr></table>
+<p>Die ersten zwei Profile bestehen. Im dritten sind 95,55 Prozent der gültigen Antworten richtig. Auf alle Starts bezogen bleiben 52,28 Prozent.</p>
+<aside class="warn"><strong>SW20 · Experimentelle Vorbereitung HOLD.</strong> Der nächste offene Punkt ist ein unabhängiger Nachweis zwischen Detektor und Aufteilung. Es gibt keine Messdaten, Hardwarefreigabe oder Aussage über kausale Nichtseparierbarkeit.</aside>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/x6_qed/sw11_sw20_v1_0">Quellen und Prüfpaket</a> · ZIP entpacken und <code>python3 -IBS verify.py</code> im Studienordner ausführen. Python 3.11 oder neuer, offline.</p>
+</section></article></main>
+<footer><a href="status.json">Status · JSON</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/x6_qed/sw11_sw20_v1_0">GitHub · Code</a><a href="../sw01_sw10_v1_0/index.html">SW01–SW10</a></footer></body></html>

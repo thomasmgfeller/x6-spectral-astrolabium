@@ -1,0 +1,114 @@
+{
+  "cases": {
+    "empty_all": {
+      "L": 0,
+      "U_max": 6000,
+      "inputs_xy_hits_unknown_ref_hits_unknown": [
+        0,
+        6000,
+        0,
+        6000
+      ],
+      "pass": false
+    },
+    "empty_reference": {
+      "L": 5856,
+      "U_max": 6000,
+      "inputs_xy_hits_unknown_ref_hits_unknown": [
+        6000,
+        0,
+        0,
+        6000
+      ],
+      "pass": false
+    },
+    "gap_equal": {
+      "L": 4856,
+      "U_max": 4856,
+      "inputs_xy_hits_unknown_ref_hits_unknown": [
+        5000,
+        0,
+        4600,
+        112
+      ],
+      "pass": false
+    },
+    "gap_plus_one": {
+      "L": 4856,
+      "U_max": 4855,
+      "inputs_xy_hits_unknown_ref_hits_unknown": [
+        5000,
+        0,
+        4600,
+        111
+      ],
+      "pass": true
+    },
+    "ideal": {
+      "L": 5856,
+      "U_max": 4144,
+      "inputs_xy_hits_unknown_ref_hits_unknown": [
+        6000,
+        0,
+        4000,
+        0
+      ],
+      "pass": true
+    },
+    "sw09_counts": {
+      "L": 3843,
+      "U_max": 4144,
+      "inputs_xy_hits_unknown_ref_hits_unknown": [
+        3987,
+        2013,
+        4000,
+        0
+      ],
+      "pass": false
+    },
+    "threshold_equal": {
+      "L": 4000,
+      "U_max": 3144,
+      "inputs_xy_hits_unknown_ref_hits_unknown": [
+        4144,
+        0,
+        3000,
+        0
+      ],
+      "pass": false
+    },
+    "threshold_plus_one": {
+      "L": 4001,
+      "U_max": 3144,
+      "inputs_xy_hits_unknown_ref_hits_unknown": [
+        4145,
+        0,
+        3000,
+        0
+      ],
+      "pass": true
+    },
+    "tie": {
+      "L": 5856,
+      "U_max": 6000,
+      "inputs_xy_hits_unknown_ref_hits_unknown": [
+        6000,
+        0,
+        6000,
+        0
+      ],
+      "pass": false
+    }
+  },
+  "denominator": 6000,
+  "rejected": [
+    "arm",
+    "bad_code",
+    "boolean",
+    "imbalance",
+    "missing",
+    "non_tuple",
+    "state",
+    "surplus"
+  ]
+}
