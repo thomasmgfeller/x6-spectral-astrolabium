@@ -18,6 +18,12 @@
 
 [Open lab (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/index.html) · [Tests and assumptions](app/causal-lab/README.md) · [Signal benchmark](app/causal-lab/BENCHMARK.md) · [Language comparison](app/causal-lab/LANGUAGE.md)
 
+## X6-SCALE N959–N968 · Both pairs centered, a trace remains
+
+Buffer B and reference R return to their bands. C keeps the signal. Even after discharge the work reserve depends on the previous answer. **N963 STOP · P3 HOLD**
+
+[Study and reproduction kit →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n959_n968_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n959_n968_v1_0/X6_SCALE_N959_N968.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n959_n968_v1_0/X6_SCALE_N959_N968_Pruefpaket.zip) · [GitHub](research/rax_cqg/dust_collapse/x6_scale_n959_n968_v1_0/pruefung/N963.md)
+
 ## X6-SCALE N949–N958 · The reference moves too
 
 B returns to its input band and C keeps the signal. The moving reference leaves its own band. The remaining work reserve depends on the previous answer. **N953 STOP · P3 HOLD**
