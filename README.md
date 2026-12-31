@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QED · SW01–SW10
+
+The ideal quantum switch transmits a qubit with fidelity 1 against a tight 2/3 bound for the specified serial class. A synthetic selection attack fools the numerical test. Hardware remains open.
+
+[Study](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw01_sw10_v1_0/index.html#en) · [Protocol, proofs and offline replay](research/x6_qed/sw01_sw10_v1_0/README.md)
+
 ## X6 Causal Lab · NS21–NS30
 
 **28 December 2026** · Compare aligned measurement channels and test whether an independent tap separates a sensor fault from a cable fault. The adaptive noise detector met two of six criteria on 11,264 internally concealed synthetic traces. All 22 real reference blocks remain outside the detector model. Exploratory use only. **P3 HOLD**
