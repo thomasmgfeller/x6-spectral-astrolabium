@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QED · SW11–SW20
+
+Two independent digital readers and a fixed register block the previous selection attack in model M. A shared input failure remains invisible. Experimental readiness is on hold.
+
+[Study](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw11_sw20_v1_0/index.html#en) · [Protocol, results and offline replay](research/x6_qed/sw11_sw20_v1_0/README.md)
+
 ## X6-QED · SW01–SW10
 
 The ideal quantum switch transmits a qubit with fidelity 1 against a tight 2/3 bound for the specified serial class. A synthetic selection attack fools the numerical test. Hardware remains open.
