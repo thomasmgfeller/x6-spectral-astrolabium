@@ -1,0 +1,1097 @@
+{
+  "series": {
+    "ideal": {
+      "counts": {
+        "+": 18078,
+        "-": 17922
+      },
+      "denominator": 6000,
+      "direct_pass": true,
+      "expected_pass": true,
+      "fewest_reference_errors": 1976,
+      "highest_upper_numerator": 4168,
+      "hits_XY": 6000,
+      "key_sha256": "a1c033823ad2ce639e74440ac364d2db9e3ceded4cb804d443b29fb023fa2753",
+      "lower_numerator": 5856,
+      "rejected": {
+        "key_swap": true,
+        "one_reader": true
+      },
+      "run": 1701,
+      "score": {
+        "arms": {
+          "AB": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4146,
+            "bound_side": "upper",
+            "conditional": [
+              4002,
+              6000
+            ],
+            "hits": 4002,
+            "reasons": {
+              "abort": 0,
+              "double": 0,
+              "invalid": 0,
+              "loss": 0
+            },
+            "replacement_score": [
+              8004,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 0,
+            "worst_case": [
+              4002,
+              6000
+            ],
+            "wrong": 1998,
+            "yield": [
+              6000,
+              6000
+            ]
+          },
+          "BA": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4168,
+            "bound_side": "upper",
+            "conditional": [
+              4024,
+              6000
+            ],
+            "hits": 4024,
+            "reasons": {
+              "abort": 0,
+              "double": 0,
+              "invalid": 0,
+              "loss": 0
+            },
+            "replacement_score": [
+              8048,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 0,
+            "worst_case": [
+              4024,
+              6000
+            ],
+            "wrong": 1976,
+            "yield": [
+              6000,
+              6000
+            ]
+          },
+          "IZ": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4129,
+            "bound_side": "upper",
+            "conditional": [
+              3985,
+              6000
+            ],
+            "hits": 3985,
+            "reasons": {
+              "abort": 0,
+              "double": 0,
+              "invalid": 0,
+              "loss": 0
+            },
+            "replacement_score": [
+              7970,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 0,
+            "worst_case": [
+              3985,
+              6000
+            ],
+            "wrong": 2015,
+            "yield": [
+              6000,
+              6000
+            ]
+          },
+          "XY": {
+            "bound_denominator": 6000,
+            "bound_numerator": 5856,
+            "bound_side": "lower",
+            "conditional": [
+              6000,
+              6000
+            ],
+            "hits": 6000,
+            "reasons": {
+              "abort": 0,
+              "double": 0,
+              "invalid": 0,
+              "loss": 0
+            },
+            "replacement_score": [
+              12000,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 0,
+            "worst_case": [
+              6000,
+              6000
+            ],
+            "wrong": 0,
+            "yield": [
+              6000,
+              6000
+            ]
+          },
+          "dephase": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4160,
+            "bound_side": "upper",
+            "conditional": [
+              4016,
+              6000
+            ],
+            "hits": 4016,
+            "reasons": {
+              "abort": 0,
+              "double": 0,
+              "invalid": 0,
+              "loss": 0
+            },
+            "replacement_score": [
+              8032,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 0,
+            "worst_case": [
+              4016,
+              6000
+            ],
+            "wrong": 1984,
+            "yield": [
+              6000,
+              6000
+            ]
+          },
+          "mix": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4107,
+            "bound_side": "upper",
+            "conditional": [
+              3963,
+              6000
+            ],
+            "hits": 3963,
+            "reasons": {
+              "abort": 0,
+              "double": 0,
+              "invalid": 0,
+              "loss": 0
+            },
+            "replacement_score": [
+              7926,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 0,
+            "worst_case": [
+              3963,
+              6000
+            ],
+            "wrong": 2037,
+            "yield": [
+              6000,
+              6000
+            ]
+          }
+        },
+        "joint_coverage_min_per_series": [
+          99,
+          100
+        ],
+        "margin": [
+          144,
+          6000
+        ],
+        "max_upper_numerator": 4168,
+        "pass": true
+      },
+      "table_sha256": "2a516de56d1f2900c1e728adb612fe1c44fe7c4c2f4b869c43b0320d3fa5b378"
+    },
+    "light": {
+      "counts": {
+        "+": 17097,
+        "-": 17145,
+        "abort": 445,
+        "double": 427,
+        "invalid": 436,
+        "loss": 450
+      },
+      "denominator": 6000,
+      "direct_pass": true,
+      "expected_pass": true,
+      "fewest_reference_errors": 1883,
+      "highest_upper_numerator": 4261,
+      "hits_XY": 5683,
+      "key_sha256": "4d12bd9db542356606a3e34ad28294a16b9838b4a3bae98104a95d688f6dbfb5",
+      "lower_numerator": 5539,
+      "run": 1704,
+      "score": {
+        "arms": {
+          "AB": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4205,
+            "bound_side": "upper",
+            "conditional": [
+              3798,
+              5737
+            ],
+            "hits": 3798,
+            "reasons": {
+              "abort": 64,
+              "double": 61,
+              "invalid": 64,
+              "loss": 74
+            },
+            "replacement_score": [
+              7859,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 263,
+            "worst_case": [
+              4061,
+              6000
+            ],
+            "wrong": 1939,
+            "yield": [
+              5737,
+              6000
+            ]
+          },
+          "BA": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4261,
+            "bound_side": "upper",
+            "conditional": [
+              3797,
+              5680
+            ],
+            "hits": 3797,
+            "reasons": {
+              "abort": 82,
+              "double": 72,
+              "invalid": 82,
+              "loss": 84
+            },
+            "replacement_score": [
+              7914,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 320,
+            "worst_case": [
+              4117,
+              6000
+            ],
+            "wrong": 1883,
+            "yield": [
+              5680,
+              6000
+            ]
+          },
+          "IZ": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4247,
+            "bound_side": "upper",
+            "conditional": [
+              3811,
+              5708
+            ],
+            "hits": 3811,
+            "reasons": {
+              "abort": 84,
+              "double": 73,
+              "invalid": 59,
+              "loss": 76
+            },
+            "replacement_score": [
+              7914,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 292,
+            "worst_case": [
+              4103,
+              6000
+            ],
+            "wrong": 1897,
+            "yield": [
+              5708,
+              6000
+            ]
+          },
+          "XY": {
+            "bound_denominator": 6000,
+            "bound_numerator": 5539,
+            "bound_side": "lower",
+            "conditional": [
+              5683,
+              5683
+            ],
+            "hits": 5683,
+            "reasons": {
+              "abort": 80,
+              "double": 81,
+              "invalid": 77,
+              "loss": 79
+            },
+            "replacement_score": [
+              11683,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 317,
+            "worst_case": [
+              5683,
+              6000
+            ],
+            "wrong": 0,
+            "yield": [
+              5683,
+              6000
+            ]
+          },
+          "dephase": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4231,
+            "bound_side": "upper",
+            "conditional": [
+              3795,
+              5708
+            ],
+            "hits": 3795,
+            "reasons": {
+              "abort": 67,
+              "double": 80,
+              "invalid": 77,
+              "loss": 68
+            },
+            "replacement_score": [
+              7882,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 292,
+            "worst_case": [
+              4087,
+              6000
+            ],
+            "wrong": 1913,
+            "yield": [
+              5708,
+              6000
+            ]
+          },
+          "mix": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4249,
+            "bound_side": "upper",
+            "conditional": [
+              3831,
+              5726
+            ],
+            "hits": 3831,
+            "reasons": {
+              "abort": 68,
+              "double": 60,
+              "invalid": 77,
+              "loss": 69
+            },
+            "replacement_score": [
+              7936,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 274,
+            "worst_case": [
+              4105,
+              6000
+            ],
+            "wrong": 1895,
+            "yield": [
+              5726,
+              6000
+            ]
+          }
+        },
+        "joint_coverage_min_per_series": [
+          99,
+          100
+        ],
+        "margin": [
+          144,
+          6000
+        ],
+        "max_upper_numerator": 4261,
+        "pass": true
+      },
+      "table_sha256": "bdad9fb92d16b3b296e5f499fc93f117b04bc0ac3e56901c533bcfeae5b676d7"
+    },
+    "null": {
+      "counts": {
+        "+": 17933,
+        "-": 18067
+      },
+      "denominator": 6000,
+      "direct_pass": false,
+      "expected_pass": false,
+      "fewest_reference_errors": 1946,
+      "highest_upper_numerator": 4198,
+      "hits_XY": 3960,
+      "key_sha256": "5244427ccef8afb507687439deb822d95e9e485157ec3bf78275492595782665",
+      "lower_numerator": 3816,
+      "run": 1702,
+      "score": {
+        "arms": {
+          "AB": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4198,
+            "bound_side": "upper",
+            "conditional": [
+              4054,
+              6000
+            ],
+            "hits": 4054,
+            "reasons": {
+              "abort": 0,
+              "double": 0,
+              "invalid": 0,
+              "loss": 0
+            },
+            "replacement_score": [
+              8108,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 0,
+            "worst_case": [
+              4054,
+              6000
+            ],
+            "wrong": 1946,
+            "yield": [
+              6000,
+              6000
+            ]
+          },
+          "BA": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4177,
+            "bound_side": "upper",
+            "conditional": [
+              4033,
+              6000
+            ],
+            "hits": 4033,
+            "reasons": {
+              "abort": 0,
+              "double": 0,
+              "invalid": 0,
+              "loss": 0
+            },
+            "replacement_score": [
+              8066,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 0,
+            "worst_case": [
+              4033,
+              6000
+            ],
+            "wrong": 1967,
+            "yield": [
+              6000,
+              6000
+            ]
+          },
+          "IZ": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4123,
+            "bound_side": "upper",
+            "conditional": [
+              3979,
+              6000
+            ],
+            "hits": 3979,
+            "reasons": {
+              "abort": 0,
+              "double": 0,
+              "invalid": 0,
+              "loss": 0
+            },
+            "replacement_score": [
+              7958,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 0,
+            "worst_case": [
+              3979,
+              6000
+            ],
+            "wrong": 2021,
+            "yield": [
+              6000,
+              6000
+            ]
+          },
+          "XY": {
+            "bound_denominator": 6000,
+            "bound_numerator": 3816,
+            "bound_side": "lower",
+            "conditional": [
+              3960,
+              6000
+            ],
+            "hits": 3960,
+            "reasons": {
+              "abort": 0,
+              "double": 0,
+              "invalid": 0,
+              "loss": 0
+            },
+            "replacement_score": [
+              7920,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 0,
+            "worst_case": [
+              3960,
+              6000
+            ],
+            "wrong": 2040,
+            "yield": [
+              6000,
+              6000
+            ]
+          },
+          "dephase": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4159,
+            "bound_side": "upper",
+            "conditional": [
+              4015,
+              6000
+            ],
+            "hits": 4015,
+            "reasons": {
+              "abort": 0,
+              "double": 0,
+              "invalid": 0,
+              "loss": 0
+            },
+            "replacement_score": [
+              8030,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 0,
+            "worst_case": [
+              4015,
+              6000
+            ],
+            "wrong": 1985,
+            "yield": [
+              6000,
+              6000
+            ]
+          },
+          "mix": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4144,
+            "bound_side": "upper",
+            "conditional": [
+              4000,
+              6000
+            ],
+            "hits": 4000,
+            "reasons": {
+              "abort": 0,
+              "double": 0,
+              "invalid": 0,
+              "loss": 0
+            },
+            "replacement_score": [
+              8000,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 0,
+            "worst_case": [
+              4000,
+              6000
+            ],
+            "wrong": 2000,
+            "yield": [
+              6000,
+              6000
+            ]
+          }
+        },
+        "joint_coverage_min_per_series": [
+          99,
+          100
+        ],
+        "margin": [
+          144,
+          6000
+        ],
+        "max_upper_numerator": 4198,
+        "pass": false
+      },
+      "table_sha256": "1389801a35e5d25c6543d3a0e4da96370bda9fac853d810db9c8237672db4527"
+    },
+    "strong": {
+      "counts": {
+        "+": 11563,
+        "-": 11829,
+        "abort": 3170,
+        "double": 3090,
+        "invalid": 3191,
+        "loss": 3157
+      },
+      "denominator": 6000,
+      "direct_pass": false,
+      "expected_pass": false,
+      "fewest_reference_errors": 1262,
+      "highest_upper_numerator": 4882,
+      "hits_XY": 3907,
+      "key_sha256": "e09fa3ebea4a050bd676992b2369af6b6694a19e3e1bcce62e5ff4bfdd25b675",
+      "lower_numerator": 3763,
+      "run": 1705,
+      "score": {
+        "arms": {
+          "AB": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4854,
+            "bound_side": "upper",
+            "conditional": [
+              2626,
+              3916
+            ],
+            "hits": 2626,
+            "reasons": {
+              "abort": 486,
+              "double": 562,
+              "invalid": 522,
+              "loss": 514
+            },
+            "replacement_score": [
+              7336,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 2084,
+            "worst_case": [
+              4710,
+              6000
+            ],
+            "wrong": 1290,
+            "yield": [
+              3916,
+              6000
+            ]
+          },
+          "BA": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4882,
+            "bound_side": "upper",
+            "conditional": [
+              2588,
+              3850
+            ],
+            "hits": 2588,
+            "reasons": {
+              "abort": 518,
+              "double": 507,
+              "invalid": 561,
+              "loss": 564
+            },
+            "replacement_score": [
+              7326,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 2150,
+            "worst_case": [
+              4738,
+              6000
+            ],
+            "wrong": 1262,
+            "yield": [
+              3850,
+              6000
+            ]
+          },
+          "IZ": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4838,
+            "bound_side": "upper",
+            "conditional": [
+              2575,
+              3881
+            ],
+            "hits": 2575,
+            "reasons": {
+              "abort": 523,
+              "double": 517,
+              "invalid": 544,
+              "loss": 535
+            },
+            "replacement_score": [
+              7269,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 2119,
+            "worst_case": [
+              4694,
+              6000
+            ],
+            "wrong": 1306,
+            "yield": [
+              3881,
+              6000
+            ]
+          },
+          "XY": {
+            "bound_denominator": 6000,
+            "bound_numerator": 3763,
+            "bound_side": "lower",
+            "conditional": [
+              3907,
+              3907
+            ],
+            "hits": 3907,
+            "reasons": {
+              "abort": 549,
+              "double": 509,
+              "invalid": 524,
+              "loss": 511
+            },
+            "replacement_score": [
+              9907,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 2093,
+            "worst_case": [
+              3907,
+              6000
+            ],
+            "wrong": 0,
+            "yield": [
+              3907,
+              6000
+            ]
+          },
+          "dephase": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4821,
+            "bound_side": "upper",
+            "conditional": [
+              2613,
+              3936
+            ],
+            "hits": 2613,
+            "reasons": {
+              "abort": 530,
+              "double": 504,
+              "invalid": 513,
+              "loss": 517
+            },
+            "replacement_score": [
+              7290,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 2064,
+            "worst_case": [
+              4677,
+              6000
+            ],
+            "wrong": 1323,
+            "yield": [
+              3936,
+              6000
+            ]
+          },
+          "mix": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4851,
+            "bound_side": "upper",
+            "conditional": [
+              2609,
+              3902
+            ],
+            "hits": 2609,
+            "reasons": {
+              "abort": 564,
+              "double": 491,
+              "invalid": 527,
+              "loss": 516
+            },
+            "replacement_score": [
+              7316,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 2098,
+            "worst_case": [
+              4707,
+              6000
+            ],
+            "wrong": 1293,
+            "yield": [
+              3902,
+              6000
+            ]
+          }
+        },
+        "joint_coverage_min_per_series": [
+          99,
+          100
+        ],
+        "margin": [
+          144,
+          6000
+        ],
+        "max_upper_numerator": 4882,
+        "pass": false
+      },
+      "table_sha256": "2fdfd1d5495a0d22c58b963f71bbb4cad29a7a76344e24146ad43ddd44e6f09e"
+    },
+    "tie": {
+      "counts": {
+        "+": 18075,
+        "-": 17925
+      },
+      "denominator": 6000,
+      "direct_pass": false,
+      "expected_pass": false,
+      "fewest_reference_errors": 0,
+      "highest_upper_numerator": 6000,
+      "hits_XY": 6000,
+      "key_sha256": "cf60dae3d40a2c8b8595d25366e4c3cb2e668cf5cd6d0075d81fe61a3966dacb",
+      "lower_numerator": 5856,
+      "run": 1703,
+      "score": {
+        "arms": {
+          "AB": {
+            "bound_denominator": 6000,
+            "bound_numerator": 6000,
+            "bound_side": "upper",
+            "conditional": [
+              6000,
+              6000
+            ],
+            "hits": 6000,
+            "reasons": {
+              "abort": 0,
+              "double": 0,
+              "invalid": 0,
+              "loss": 0
+            },
+            "replacement_score": [
+              12000,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 0,
+            "worst_case": [
+              6000,
+              6000
+            ],
+            "wrong": 0,
+            "yield": [
+              6000,
+              6000
+            ]
+          },
+          "BA": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4097,
+            "bound_side": "upper",
+            "conditional": [
+              3953,
+              6000
+            ],
+            "hits": 3953,
+            "reasons": {
+              "abort": 0,
+              "double": 0,
+              "invalid": 0,
+              "loss": 0
+            },
+            "replacement_score": [
+              7906,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 0,
+            "worst_case": [
+              3953,
+              6000
+            ],
+            "wrong": 2047,
+            "yield": [
+              6000,
+              6000
+            ]
+          },
+          "IZ": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4129,
+            "bound_side": "upper",
+            "conditional": [
+              3985,
+              6000
+            ],
+            "hits": 3985,
+            "reasons": {
+              "abort": 0,
+              "double": 0,
+              "invalid": 0,
+              "loss": 0
+            },
+            "replacement_score": [
+              7970,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 0,
+            "worst_case": [
+              3985,
+              6000
+            ],
+            "wrong": 2015,
+            "yield": [
+              6000,
+              6000
+            ]
+          },
+          "XY": {
+            "bound_denominator": 6000,
+            "bound_numerator": 5856,
+            "bound_side": "lower",
+            "conditional": [
+              6000,
+              6000
+            ],
+            "hits": 6000,
+            "reasons": {
+              "abort": 0,
+              "double": 0,
+              "invalid": 0,
+              "loss": 0
+            },
+            "replacement_score": [
+              12000,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 0,
+            "worst_case": [
+              6000,
+              6000
+            ],
+            "wrong": 0,
+            "yield": [
+              6000,
+              6000
+            ]
+          },
+          "dephase": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4131,
+            "bound_side": "upper",
+            "conditional": [
+              3987,
+              6000
+            ],
+            "hits": 3987,
+            "reasons": {
+              "abort": 0,
+              "double": 0,
+              "invalid": 0,
+              "loss": 0
+            },
+            "replacement_score": [
+              7974,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 0,
+            "worst_case": [
+              3987,
+              6000
+            ],
+            "wrong": 2013,
+            "yield": [
+              6000,
+              6000
+            ]
+          },
+          "mix": {
+            "bound_denominator": 6000,
+            "bound_numerator": 4152,
+            "bound_side": "upper",
+            "conditional": [
+              4008,
+              6000
+            ],
+            "hits": 4008,
+            "reasons": {
+              "abort": 0,
+              "double": 0,
+              "invalid": 0,
+              "loss": 0
+            },
+            "replacement_score": [
+              8016,
+              12000
+            ],
+            "trials": 6000,
+            "unknown": 0,
+            "worst_case": [
+              4008,
+              6000
+            ],
+            "wrong": 1992,
+            "yield": [
+              6000,
+              6000
+            ]
+          }
+        },
+        "joint_coverage_min_per_series": [
+          99,
+          100
+        ],
+        "margin": [
+          144,
+          6000
+        ],
+        "max_upper_numerator": 6000,
+        "pass": false
+      },
+      "table_sha256": "68b253ff69471a3307faf24ab895b4948e50b35f37c1ed94264db3cf7b023b75"
+    }
+  },
+  "synthetic": true
+}
