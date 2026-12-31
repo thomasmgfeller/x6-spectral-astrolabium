@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QED · SW21–SW30
+
+SW25 stops this dual readout design. A second electrical pulse during both readers’ recovery can turn a negative decision into a positive one. Synthetic counterexample only.
+
+[Study](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw21_sw30_v1_0/index.html#en) · [Evidence and offline replay](research/x6_qed/sw21_sw30_v1_0/README.md)
+
 ## X6-QED · SW11–SW20
 
 Two independent digital readers and a fixed register block the previous selection attack in model M. A shared input failure remains invisible. Experimental readiness is on hold.
