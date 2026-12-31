@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N949–N958 · Die Referenz weicht aus
+
+B erreicht sein Eingangsband und C behält die Antwort. Die bewegliche Referenz verlässt ihr eigenes Lageband. Der Arbeitsvorrat trägt eine Spur der früheren Antwort. **N953 STOP · P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n949_n958_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n949_n958_v1_0/X6_SCALE_N949_N958.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n949_n958_v1_0/X6_SCALE_N949_N958_Pruefpaket.zip) · [GitHub](x6_scale_n949_n958_v1_0/pruefung/N953.md)
+
 ## X6-SCALE N939–N948 · Warum der Speicher versetzt bleibt
 
 Die Feder entspannt sich und C behält das Signal. Der feste Hebel erhält einen Lageversatz in B. Ein zulässiger Fall schliesst diesen Rücksteller aus. **N943 STOP · P3 HOLD**

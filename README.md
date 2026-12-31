@@ -18,6 +18,12 @@
 
 [Open lab (DE)](https://thomasmgfeller.github.io/x6-spectral-astrolabium/app/causal-lab/index.html) · [Tests and assumptions](app/causal-lab/README.md) · [Signal benchmark](app/causal-lab/BENCHMARK.md) · [Language comparison](app/causal-lab/LANGUAGE.md)
 
+## X6-SCALE N949–N958 · The reference moves too
+
+B returns to its input band and C keeps the signal. The moving reference leaves its own band. The remaining work reserve depends on the previous answer. **N953 STOP · P3 HOLD**
+
+[Study and reproduction kit →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n949_n958_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n949_n958_v1_0/X6_SCALE_N949_N958.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n949_n958_v1_0/X6_SCALE_N949_N958_Pruefpaket.zip) · [GitHub](research/rax_cqg/dust_collapse/x6_scale_n949_n958_v1_0/pruefung/N953.md)
+
 ## X6-SCALE N939–N948 · Why the buffer stays displaced
 
 The spring relaxes and C keeps its signal. A fixed lever preserves a position offset in B. One allowed input rules out this reset mechanism. **N943 STOP · P3 HOLD**
