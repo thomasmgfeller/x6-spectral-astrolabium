@@ -4,6 +4,12 @@
 
 **Geprüfte GitHub-Basis** `thomasmgfeller/x6-spectral-astrolabium` auf `main`, Commit `8f55867de35233b760594fdf6468b729f5706833`. Der [photonische Zwei-Qubit-Versuchsaufbau](../../../experiments/photonic-two-qubit/README.md) verlinkt diesen Nachtrag unter „Einstieg und Unterlagen“.
 
+## Analoger Minimumspeicher SW41–SW50 · 31. Dezember 2026
+
+**SW45 STOP für den Minimumspeicher A.** Bei Nennwerten sperrt der neue Entwurf alle drei früheren Impulspaare. Beginnen die START-Impulse bei 4,25 und 7,45 ns, steigt die Spannung zweimal über die Schwelle. Der Konfliktspeicher bleibt leer. Im Modell liefern 36 001 und 36 000 START-Flanken identische Aufzeichnungen. SW46 bis SW49 bleiben NOT_RUN. SW50 hält die experimentelle Vorbereitung auf HOLD.
+
+[Der zweite Impuls zwischen zwei Proben](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw41_sw50_v1_0/index.html#de) · [Nachweise und Prüfpaket](../../../research/x6_qed/sw41_sw50_v1_0/README.md)
+
 ## Getrennte Flankenzähler SW31–SW40 · 31. Dezember 2026
 
 **SW35 STOP für diesen Entwurf im Modell Z.** Die beiden Zähler melden das Impulspaar mit 6 ns Abstand. Beim Doppel-START bleibt die Spannung nur 185,307 ps unter der Schwelle. Beide Zähler benötigen 250 ps, um wieder zählen zu können. So liefern 36 001 START-Flanken dieselben Aufzeichnungen wie 36 000. SW36 bis SW39 bleiben NOT_RUN. SW40 schliesst die Studie ab. Experimentelle Vorbereitung HOLD.
