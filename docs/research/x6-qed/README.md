@@ -4,6 +4,12 @@
 
 **Geprüfte GitHub-Basis** `thomasmgfeller/x6-spectral-astrolabium` auf `main`, Commit `8f55867de35233b760594fdf6468b729f5706833`. Der [photonische Zwei-Qubit-Versuchsaufbau](../../../experiments/photonic-two-qubit/README.md) verlinkt diesen Nachtrag unter „Einstieg und Unterlagen“.
 
+## Pulsverlauf und unabhängige Breitenmessung SW51–SW60 · 31. Dezember 2026
+
+**SW55 PASS für Entwurf D im Modell SW51.** Auch bei einem fehlerhaften Zweig lassen sich die elektrischen Querungen jeder freigegebenen Serie eindeutig START, Port, ID und Takt zuordnen. Bei START-Impulsen um 4,25 und 7,45 ns erfasst Pfad A zwei Folgen hoher Proben. Pfad B misst 6,2 ns. Jeder Befund für sich sperrt die Serie. Ein gemeinsamer Austausch beider Aufzeichnungen kann die zweite Querung verdecken. SW60 belässt Hardware und Labor auf HOLD.
+
+[Pulsverlauf und unabhängige Breitenmessung](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw51_sw60_v1_0/index.html#de) · [Nachweise und Prüfpaket](../../../research/x6_qed/sw51_sw60_v1_0/README.md)
+
 ## Analoger Minimumspeicher SW41–SW50 · 31. Dezember 2026
 
 **SW45 STOP für den Minimumspeicher A.** Bei Nennwerten sperrt der neue Entwurf alle drei früheren Impulspaare. Beginnen die START-Impulse bei 4,25 und 7,45 ns, steigt die Spannung zweimal über die Schwelle. Der Konfliktspeicher bleibt leer. Im Modell liefern 36 001 und 36 000 START-Flanken identische Aufzeichnungen. SW46 bis SW49 bleiben NOT_RUN. SW50 hält die experimentelle Vorbereitung auf HOLD.
