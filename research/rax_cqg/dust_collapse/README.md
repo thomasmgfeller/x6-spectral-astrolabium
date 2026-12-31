@@ -1,5 +1,11 @@
 # Staubkollaps auf Kausalsets · Dust collapse on causal sets
 
+## X6-SCALE N939–N948 · Warum der Speicher versetzt bleibt
+
+Die Feder entspannt sich und C behält das Signal. Der feste Hebel erhält einen Lageversatz in B. Ein zulässiger Fall schliesst diesen Rücksteller aus. **N943 STOP · P3 HOLD**
+
+[Studie und Prüfpaket →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n939_n948_v1_0/index.html) · [PDF](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n939_n948_v1_0/X6_SCALE_N939_N948.pdf) · [ZIP](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/rax_cqg/dust_collapse/x6_scale_n939_n948_v1_0/X6_SCALE_N939_N948_Pruefpaket.zip) · [GitHub](x6_scale_n939_n948_v1_0/pruefung/N943.md)
+
 ## X6-SCALE N929–N938 · Wie lange bleibt ein Signal abrufbar?
 
 N933 PASS mit idealer Kupplung. Ein frei laufendes Paar hält die Richtung bis zum elastischen Abruf. Alle 296 Antworten erreichen den Empfänger. Die Rückstellung des Speichers bleibt offen. **P3 HOLD**

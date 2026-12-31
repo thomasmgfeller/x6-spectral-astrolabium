@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6-SCALE N939–N948 · Warum der Speicher versetzt bleibt</title>
+<meta name="description" content="N943 STOP. Die Feder entspannt sich, doch die Lage von B verfehlt das Ziel. Interaktive Grenze und reproduzierbare Modellrechnung zu X6-SCALE.">
+<style>
+:root{--ink:#122f40;--paper:#f7f6f0;--teal:#006861;--warm:#a3341d;--rule:#c6d4ce;--muted:#45606b}
+*{box-sizing:border-box}
+html[lang=de] [lang=en],html[lang=en] [lang=de]{display:none!important}
+body{margin:auto;max-width:1080px;padding:0 clamp(14px,5vw,52px);background:var(--paper);color:var(--ink);font:clamp(16px,1.85vw,18px)/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-underline-offset:.2em}
+nav,.bar,.actions,footer,.switch{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+nav,footer,.actions{padding:1.15rem 0}
+nav a{font-size:.95em;font-weight:650;text-decoration:none}
+.switch{gap:.2rem}
+button{color:var(--teal);font:inherit;min-height:46px;min-width:48px;border:1px solid #99b6b4;background:white;cursor:pointer;border-radius:.45rem}
+button[aria-pressed=true],.primary{background:var(--teal);color:white;border-color:var(--teal)}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #c05012;outline-offset:4px}
+header{background:var(--ink);color:white;border-radius:1rem;padding:clamp(1.25rem,5.5vw,3.5rem)}
+header .bar{color:#b4e2dc;font-size:.82em;font-weight:600;letter-spacing:.045em}
+header p{font-size:1.1em;max-width:62ch;margin-bottom:0;color:#e0eeec}
+header a{color:#b4e2dc}
+h1,h2{font:normal clamp(2rem,5.8vw,3.8rem)/1.07 Georgia,serif;letter-spacing:-.025em;margin:.46em 0;text-wrap:balance}
+h1{max-width:22ch}
+h2{font-size:clamp(1.65rem,4vw,2.26rem);margin:.38em 0}
+h3{font-size:1.04em;margin:0 0 .4rem}
+p{margin:.55em 0;max-width:76ch}
+section{margin:clamp(1.65rem,4vw,2.45rem) 0;scroll-margin-top:1rem}
+.label,.tag{font-size:.8em;font-weight:750;letter-spacing:.07em;text-transform:uppercase}
+.label{color:var(--teal)}
+.tag{color:var(--warm);background:#ffe3d6;display:inline-block;padding:.2rem .55rem;border-radius:.24rem}
+table{width:100%;border-collapse:collapse;text-align:right;background:#fff;font-size:.94em;margin:1.05rem 0 .55rem}
+th,td{padding:.72em;border-bottom:1px solid var(--rule)}
+th{background:#e3eeeb;font-weight:650}
+tr>:first-child{text-align:left}
+tr.fail{color:#862813;background:#ffede3;font-weight:700}
+td:not(:first-child){white-space:nowrap}
+.small,small{color:var(--muted);font-size:.86em}
+#rechner{border-radius:1rem;border:1px solid var(--rule);background:#fff;padding:clamp(1rem,4vw,2.2rem)}
+.rule{font:500 clamp(1.25rem,3.4vw,1.68rem)/1.4 Georgia,serif;color:var(--teal);letter-spacing:.01em}
+.panel{padding:1.05rem 0;border-block:1px solid var(--rule);margin:1.2rem 0}
+.panel label{font-weight:650}
+#value{font-size:1.25em;color:var(--teal);font-weight:650}
+input{margin:0;width:100%;height:46px;cursor:pointer;accent-color:var(--teal)}
+.gauge{--start:23.125%;--finish:67.7725%;position:relative;height:1.45rem;margin:1rem 0 .5rem;background:linear-gradient(to right,#acdcd0 var(--start),#f5e9de var(--start) var(--finish),#e6ae96 var(--finish));border-radius:.32rem}
+.gauge::before,.gauge::after{content:"";position:absolute;top:-.3rem;bottom:-.3rem;width:3px;background:var(--teal);left:var(--start)}
+.gauge::after{background:var(--warm);left:var(--finish)}
+.scale{display:flex;justify-content:space-between;font-size:.82em;color:var(--muted)}
+.measures{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.8rem 0}
+.measures strong{display:block;font-size:clamp(1.18rem,3.6vw,2rem);letter-spacing:-.025em}
+.measures div:first-child{color:var(--teal)}
+.measures div:last-child{color:var(--warm);text-align:right}
+.summary{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem}
+.summary strong{color:var(--warm)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.55rem}
+article{border-top:2px solid var(--rule);padding-top:.85rem}
+article p{font-size:.95em}
+ol{list-style:none;padding:0;margin:1rem 0;line-height:1.4}
+li{display:flex;align-items:baseline;gap:1rem;padding:.55rem 0;border-top:1px solid var(--rule)}
+li b{color:var(--muted);font-size:.82em;letter-spacing:.04em;margin-left:auto}
+.actions{justify-content:flex-start;gap:1.25rem}
+.primary{padding:.72em 1.05em;border-radius:.5rem;text-decoration:none;font-weight:650}
+footer{border-top:1px solid var(--rule);margin-top:1.3em;font-size:.85em}
+footer a,.actions a{display:inline-flex;align-items:center;min-height:44px;gap:.25rem}
+@media(max-width:650px){.grid{grid-template-columns:1fr;gap:1rem}table{font-size:clamp(12px,3.4vw,16px)}th,td{padding:.7em .34em}.measures{font-size:.88em;gap:.35rem}li{gap:.5rem}.actions{gap:.8rem}header h1{overflow-wrap:anywhere}}
+@media(max-width:380px){nav{font-size:.87em}.switch button{min-width:42px}table{font-size:11.5px}td:first-child{overflow-wrap:anywhere}.small{font-size:.8em}}
+@media print{body{padding:0;background:white;font-size:11pt}h1{font-size:27pt}h2{font-size:18pt}nav,.actions,footer,input,.scale,.gauge{display:none}header{padding:1.3rem}header,th,.tag,.fail{print-color-adjust:exact}table,#rechner,li,article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav><a id="back" href="../../../../de/index.html">← X6 Spectral Astrolabium</a>
+<div class="switch"><button type="button" id="de" aria-label="Deutsch" aria-pressed="true">DE</button><button type="button" id="en" aria-label="English" aria-pressed="false">EN</button></div></nav>
+<main>
+<header>
+<div class="bar"><span>X6-SCALE &nbsp; / &nbsp; N939–N948</span><time datetime="2026-12-31"><span lang="de">31. Dezember 2026</span><span lang="en">31 December 2026</span></time></div>
+<h1 lang="de">Warum der Speicher versetzt bleibt</h1><h1 lang="en">Why the memory stays off centre</h1>
+<p lang="de">Das Körperpaar B hat sein Signal an C weitergegeben. Beim Rücklauf bremst der Dämpfer die Bewegung und die Feder entspannt sich. Doch der Hebel greift dort an, wo B gerade steht. Der Versatz bleibt.</p>
+<p lang="en">Pair B has passed its signal to C. A damper slows the relative motion and the spring relaxes. But the lever engages at B’s current position, preserving the offset.</p>
+</header>
+<section id="ergebnis">
+<span class="tag">N943 · STOP</span>
+<h2 lang="de">Ein zulässiger Fall verfehlt das Ziel</h2><h2 lang="en">One admissible case misses the target</h2>
+<p lang="de">Für eine Wiederverwendung müsste B bei jedem zulässigen Start in den neutralen Bereich zurückkehren. Im vorab gewählten Fall <strong>003120210/64</strong> mit zwei direkten Verbindungen bleibt der relative Abstand zu gross. Der einmalige Abruf aus N933 gilt weiterhin.</p>
+<p lang="en">To reuse B, every admissible start would have to return to the neutral range. In the preselected case <strong>003120210/64</strong> with both links direct, B’s relative displacement stays too large. The single readout established in N933 remains valid.</p>
+<table>
+<thead><tr><th scope="col"><span lang="de">Am Ende</span><span lang="en">At the end</span></th><th scope="col"><span lang="de">Nachgewiesen</span><span lang="en">Proved bound</span></th><th scope="col"><span lang="de">Ziel</span><span lang="en">Target</span></th></tr></thead>
+<tbody>
+<tr class="fail"><td><span lang="de">Lage B · |q|</span><span lang="en">B position · |q|</span></td><td>≥ 3.428069</td><td>≤ 3.40925</td></tr>
+<tr><td><span lang="de">Feder · |h|</span><span lang="en">Spring · |h|</span></td><td>&lt; 0.04528</td><td>≤ 1</td></tr>
+<tr><td><span lang="de">Lage C · |q₃|</span><span lang="en">C position · |q₃|</span></td><td>&lt; 3.197657</td><td>≤ 3.40925</td></tr>
+</tbody></table>
+<p class="small" lang="de">Alle Wege in Millionsteln der Modelleinheit, mit Dezimalpunkt. Die Tabelle zeigt die dynamischen Schranken beim verbundenen Zweig. Die Untergrenze für B gilt für das Gegenbeispiel.</p>
+<p class="small" lang="en">All displacements are in millionths of a model unit. The table uses the dynamical bounds for a connected spring. The lower bound on B applies to the counterexample.</p>
+</section>
+<section id="rechner">
+<div class="label"><span lang="de">N942 · Geometrische Grenze</span><span lang="en">N942 · Geometric bound</span></div>
+<h2 lang="de">Wie weit kann die Feder B zurückholen?</h2><h2 lang="en">How far can the spring bring B back?</h2>
+<p lang="de">Bei fester Übersetzung A bleibt die folgende Differenz während des Eingriffs gleich. q₀ und h₀ sind die Werte beim erneuten Ankuppeln.</p>
+<p lang="en">For a fixed lever ratio A, the following difference stays constant during the return. The values q₀ and h₀ are taken when the lever re-engages.</p>
+<div class="rule">q − h/A = q₀ − h₀/A</div>
+<p lang="de">Wähle eine Obergrenze für den verbleibenden Federhub. Der Rechner lässt den günstigsten Rückweg zu und verwendet allein die Geometrie. Deshalb ist seine Untergrenze schwächer als die dynamische Schranke oben.</p>
+<p lang="en">Choose a cap on the final spring extension. The calculator allows the most favourable return and uses geometry alone. This gives a weaker lower bound than the dynamical calculation above.</p>
+<div class="panel">
+<div class="bar"><label for="stroke"><span lang="de">Maximaler Endhub |h|</span><span lang="en">Maximum final |h|</span></label><output for="stroke" id="value">1,000</output></div>
+<input type="range" min="0" max="1" step="0.001" value="1" id="stroke" aria-describedby="explain">
+<div class="scale"><span>0</span><span lang="de">Millionstel</span><span lang="en">Millionths</span><span>1</span></div>
+</div>
+<div class="measures"><div><span lang="de">Zielgrenze</span><span lang="en">Target limit</span><strong><span lang="de">3,409250</span><span lang="en">3.409250</span></strong></div>
+<div><span lang="de">Untergrenze für B</span><span lang="en">Lower bound on B</span><strong id="bound">3,427109</strong></div></div>
+<div id="gauge" class="gauge" aria-hidden="true"></div>
+<div class="scale" aria-hidden="true"><span>3.40</span><span>3.41</span><span>3.42</span><span>3.43</span><span>3.44</span></div>
+<p class="summary" aria-live="polite"><output class="tag" id="verdict">STOP</output><strong id="gap">Mindestens 0,017859 Millionstel über dem Ziel.</strong></p>
+<div id="explain" class="small">
+<p lang="de">Alle Wege in Millionsteln. Für einen gewählten Höchstwert Hₑ des Endhubs gilt q ≥ 3,432706 − (4,568332 + Hₑ)/995. Die Anzeige rundet nach unten. Der Regler ändert die geforderte Toleranz. Er simuliert keine neue Bahn.</p>
+<p lang="en">All displacements are in millionths. For a chosen final extension cap Hₑ, q ≥ 3.432706 − (4.568332 + Hₑ)/995. The display rounds down. The slider changes the requested tolerance without simulating a new trajectory.</p>
+</div>
+</section>
+<section id="details">
+<h2 lang="de">Was nach dem Abruf bleibt</h2><h2 lang="en">What remains after readout</h2>
+<div class="grid">
+<article>
+<h3 lang="de">N939–N940 · Ein lokaler Rücklauf</h3><h3 lang="en">N939–N940 · A local return</h3>
+<p lang="de">Erst nach der bisherigen Zeitgrenze H = 0,010 löst ein frei laufender Schieber den Dämpfer aus. Das Federende auf der Seite von C bleibt festgeklemmt. Auch in der Kontrolle ohne Rücklauf verfehlt B seine Ziellage.</p>
+<p lang="en">A freely moving slider engages the damper only after the previous time limit H = 0.010. The spring stays clamped on C’s side. In the control with no return, B also misses its target position.</p>
+</article>
+<article>
+<h3 lang="de">N941 · Wohin die Energie geht</h3><h3 lang="en">N941 · Where the energy goes</h3>
+<p lang="de">Der lokale Speicher nimmt höchstens 2,562 · 10⁻¹⁵ an Wärme in Modellgrössen auf. Seine Kapazität genügt für diesen Eingriff. Die Wärme bleibt gespeichert und der Schieber läuft weiter. Die ideale Klemmung und die lastfreie Auslösung sind Annahmen.</p>
+<p lang="en">The local reservoir absorbs at most 2.562 × 10⁻¹⁵ of heat in model units. Its capacity suffices for this operation. The heat remains stored and the slider keeps moving. Ideal clamps and unloaded triggering are assumptions.</p>
+</article>
+<article>
+<h3 lang="de">N942 · Eine Spur in der Lage</h3><h3 lang="en">N942 · A trace in the position</h3>
+<p lang="de">In einem separaten Test starten beide Körper von B in Ruhe am Ursprung. Die beiden viskosen Kontakte schalten synchron. Bei direkten Verbindungen verrät das Vorzeichen der Endlage alle 232 Nein und 64 Ja. Die Geschwindigkeit ist bereits neutral. Ob ein reales Messgerät die kleine Verschiebung auflösen könnte, bleibt offen.</p>
+<p lang="en">In a separate test, both bodies of B start at rest at the origin. The two viscous contacts switch in synchrony. With direct links, the sign of the final position distinguishes all 232 no and 64 yes cases. The velocity is already neutral. Whether a physical instrument could resolve the small displacement remains open.</p>
+</article>
+<article>
+<h3 lang="de">N943 · Reichweite des Entscheids</h3><h3 lang="en">N943 · Scope of the decision</h3>
+<p lang="de">C behält das Signal. Zwei Rechnungen bestätigen die Richtungen in 13 320 Zuordnungen aus 55 Matrizen, 296 Tripeln, fünf Betriebsarten und neun Anschlussvarianten. Der Ausschluss betrifft den geprüften Hebel mit übernommenem Kontaktpunkt. Andere Zentrierungen bleiben offen.</p>
+<p lang="en">C retains the signal. Two calculations agree on the signs for 13,320 assignments across 55 matrices, 296 triplets, five modes and nine wiring options. The exclusion applies to the tested lever engaging at the current position. Other centring mechanisms remain open.</p>
+</article>
+</div>
+</section>
+<section>
+<h2 lang="de">N948 · Abschluss nach dem STOP</h2><h2 lang="en">N948 · Closure after STOP</h2>
+<ol>
+<li><strong>N944</strong><span lang="de">Wiederverwendung</span><span lang="en">Reuse</span><b>NOT_RUN</b></li>
+<li><strong>N945</strong><span lang="de">Zweiter Durchlauf</span><span lang="en">Second pass</span><b>NOT_RUN</b></li>
+<li><strong>N946</strong><span lang="de">Kumulierte Restzustände</span><span lang="en">Accumulated residuals</span><b>NOT_RUN</b></li>
+<li><strong>N947</strong><span lang="de">Wiederholungsgrenze</span><span lang="en">Repetition limit</span><b>NOT_RUN</b></li>
+</ol>
+<p lang="de">Die Ergebnisse stammen aus einer internen Modellrechnung. Eine experimentelle Bestätigung und eine Freigabe für Rekursion oder Skalierung stehen aus.</p>
+<p lang="en">These results come from internal model calculations. Experimental confirmation and clearance for recursion or scaling remain outstanding.</p>
+<small>CST-DUST-MC-001 · II · Λ = 0 <span lang="de">vorgegeben</span><span lang="en">imposed</span> · <strong>P3 HOLD</strong></small>
+</section>
+<div class="actions"><a class="primary" href="X6_SCALE_N939_N948_Pruefpaket.zip"><span lang="de">Prüfpaket</span><span lang="en">Reproduction kit</span> · ZIP</a><a href="X6_SCALE_N939_N948.pdf">PDF · DE</a><a href="SHA256SUMS">SHA-256</a></div>
+</main>
+<footer>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/pull/697">N929–N938 · #697</a>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/6b4a3c5e2548d2ad95f65970354c09f1d9c34f66/research/rax_cqg/dust_collapse/x6_scale_n939_n948_v1_0/pruefung/Pruefplan.md"><span lang="de">Prüfplan</span><span lang="en">Test plan</span> · 6b4a3c5</a>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/4c85f2ef37863b1365b3518beb1ba5fb3e663e9c/research/rax_cqg/dust_collapse/x6_scale_n939_n948_v1_0/pruefung"><span lang="de">Nachweise</span><span lang="en">Evidence</span> · 4c85f2e</a>
+<a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/1e790dd94859554e983c014905c79d47ee7c792b/research/rax_cqg/dust_collapse/x6_scale_n939_n948_v1_0/pruefung/N943.md">N943 · 1e790dd</a>
+</footer>
+<script>
+const el=id=>document.getElementById(id);
+function update(){
+  const de=document.documentElement.lang==='de';
+  const decimal=(integer,places)=>Math.floor(integer/10**places)+(de?',':'.')+String(integer%10**places).padStart(places,'0');
+  const selected=Math.round(el('stroke').valueAsNumber*1000);
+  // All lengths below are in trillionths. The displayed lower bound always rounds down.
+  const lower=Math.floor((3432706*995-4568332-selected*1000)/995);
+  const gap=decimal(lower-3409250,6);
+  el('value').value=decimal(selected,3);
+  el('stroke').setAttribute('aria-valuetext',decimal(selected,3)+(de?' Millionstel':' millionths'));
+  el('bound').textContent=decimal(lower,6);
+  el('gauge').style.setProperty('--finish',((lower-3400000)/400)+'%');
+  el('gap').textContent=de?'Mindestens '+gap+' Millionstel über dem Ziel.':'At least '+gap+' millionths above the limit.';
+}
+function language(code){
+  document.documentElement.lang=code;
+  const de=code==='de';
+  document.title='X6-SCALE N939–N948 · '+(de?'Warum der Speicher versetzt bleibt':'Why the memory stays off centre');
+  for(const id of ['de','en'])el(id).setAttribute('aria-pressed',String(id===code));
+  el('back').href='../../../../'+(de?'de/':'')+'index.html';
+  update();
+}
+el('stroke').addEventListener('input',update);
+for(const code of ['de','en'])el(code).addEventListener('click',()=>language(code));
+language(!document.referrer||/\/de\//.test(document.referrer)?'de':'en');
+</script>
+</body>
+</html>
