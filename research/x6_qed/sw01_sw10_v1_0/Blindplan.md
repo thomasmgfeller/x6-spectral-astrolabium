@@ -1,0 +1,19 @@
+# SW09 · Festlegung vor synthetischer Auswertung, 31. Dezember 2026
+
+Ziel ist der mittlere Überlapp des vollständigen korrigierten Ausgangs mit einer geheimen, gleichgewichteten Pauli-Eingabe. Der Versuch endet nach genau 36 000 STARTs, je 1 000 pro Kombination aus sechs Zuständen X±, Y±, Z± und sechs Armen XY, AB, BA, mix, dephase, IZ wie in SW03. Keine Nachziehung, keine Zwischenentscheidung. Dieselbe Quelle, Auslese, Kopplung, Erfassungsfenster, Software und dieselben Ressourcen aus K. Die Mischungen sind fair randomisiert. Messung nach Korrektur auf der Präparationsachse, aufgezeichnet wird das physische Vorzeichen. Der Decoder erhält weder Achse noch Sollwert. Eine vertrauenswürdige Auslese stellt erst nach der Kanalverarbeitung die Messbasis ein. Sie gibt an den Kanal nichts zurück.
+
+## Rollentrennung
+
+1. Unabhängige Treuhand erzeugt offline mit `python3 blind.py plan NEU` einen zufällig permutierten, balancierten Schlüssel key.csv und commit.txt. Nur die Schlüsselbindung vorab öffentlich zeitstempeln. Die Treuhand trennt ID → Präparation, ID → Arm und ID → Messachse. Keine Rolle ausser ihr erhält die Gesamttabelle vor Entblindung. Der Operator des Routers kann das Gerät kennen, nicht die Eingabe. Das Verfahren ist auswerterblind. Seitenkanäle, Mehrphotonenanteile, Slot-Unabhängigkeit, identische Wegeignung und Erfassung aller STARTs extern auditieren. Keine Freigabe durch dieses Skript.
+2. Erfassung pro START als CSV (id,outcome) in fortlaufender Reihenfolge 1 bis 36000. Erlaubt sind +, -, loss, double, invalid. Fehlende Kontrollinformation, ungültige Zeitzuordnung oder kein auswertbares Ergebnis zählen als Ausfall. Ereignisprotokoll mit Kontrollzeichen, Detektoren, Zeiten, Einstellungsbelegen und Ausfallgrund separat unveränderlich sichern. Messfenster, Zuordnung, Gerätekonfiguration und Kalibration vor START sperren. Die CSV ist der minimale abgeleitete Prüfdatensatz. Keine Übernahme aggregierter Zähler.
+3. Vor Schlüsselfreigabe die Auswertesoftware und **beide** Dateien mit `python3 blind.py lock result.csv` (Messdatei) bzw. externen SHA-256-Prüfsummen fixieren. Messhash und Schlüsselhash getrennt unabhängig zeitstempeln. Danach `python3 blind.py score key.csv result.csv KEYHASH MESSHASH`. Fehlende, doppelte oder umsortierte IDs, unzulässige Werte, geänderte Dateien oder falsche Balance brechen die Prüfung ab. Hashes allein authentisieren weder Zeitpunkt noch Trennung. Bei fehlender unabhängiger Prüfung, Informationsleck, Drift oder verletzter Unabhängigkeit bleibt die reale Aussage OFFEN.
+
+## Statistik
+
+Korrekt 1, falsch 0, jeder Ausfall 1/2 (erwarteter Überlapp bei festem Ersatz durch I/2). Ergänzend Treffer pro START, Ausbeute und bedingte Güte, keine Auswahl günstiger Versuche. Für unabhängige, beschränkte Einzelergebnisse bei festem Plan liefert Hoeffding je Arm mit n=6000 und Abstand 0,024 eine einseitige Fehlergrenze exp(−2n·0,024²). Sechs Grenzen gemeinsam verfehlen mit Wahrscheinlichkeit höchstens 6 exp(−6,912) < 0,01. Kein IID-Zwang innerhalb eines Arms, keine Gültigkeit bei abhängigen Zeitserien. Keine Korrektur der Daten durch nachträgliches Abziehen von Dunkelzählungen.
+
+Positiver Test nur wenn die untere XY-Grenze strikt über 2/3 sowie allen fünf oberen Vergleichsgrenzen liegt. Andernfalls kein Nachweis. Das ist ein Test der Endleistung mit definierter Ersatzregel. Er setzt vertrauenswürdige Eingabe und Messung sowie eine einzige Qubit-Kopie voraus. Er zertifiziert weder die Ordnung noch einen verlustfreien Quantenkanal.
+
+## Synthetische Funktionskontrollen
+
+Erwartet werden eine positive, eine entphaste, eine selektiv verlustbehaftete und eine mit identisch starkem Vergleichsarm simulierte Serie. Nur die erste soll den Test bestehen. Integritätsangriffe separat zurückweisen. Öffentliche reproduzierbare Testschlüssel dienen ausschliesslich dem Softwaretest. Keine Gerätemessung.
