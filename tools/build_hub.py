@@ -806,6 +806,10 @@ def home(path, data, content, lang):
     body += link(rel(path, width_path) + '#' + lang,
                  'X6-QED · Pulsverlauf und unabhängige Breitenmessung' if lang == 'de' else 'X6-QED · Pulse waveform and independent width measurement',
                  **{'class': 'button secondary qed-width-launch'})
+    timing_path = 'research/x6_qed/sw71_sw80_v1_0/index.html'
+    body += link(rel(path, timing_path) + '#' + lang,
+                 'X6-QED · Zeitfehler und verlorene Proben' if lang == 'de' else 'X6-QED · Timing errors and lost samples',
+                 **{'class': 'button secondary qed-timing-launch'})
     third_path = 'research/x6_qed/sw61_sw70_v1_0/index.html'
     body += link(rel(path, third_path) + '#' + lang,
                  'X6-QED · Der dritte Messweg bei gemeinsamem Ausfall' if lang == 'de' else 'X6-QED · A third measurement path for joint failures',
@@ -1150,6 +1154,8 @@ def home(path, data, content, lang):
     md += '[' + minimum_label + '](' + canonical('research/x6_qed/sw41_sw50_v1_0/index.html') + '#' + lang + ')\n\n'
     width_label = 'X6-QED · SW55 PASS im Modell, Hardware HOLD' if lang == 'de' else 'X6-QED · SW55 PASS in the model, hardware on hold'
     md += '[' + width_label + '](' + canonical('research/x6_qed/sw51_sw60_v1_0/index.html') + '#' + lang + ')\n\n'
+    timing_label = 'X6-QED · SW75 STOP für Takt und Erfassung' if lang == 'de' else 'X6-QED · SW75 STOP for timing and capture'
+    md += '[' + timing_label + '](' + canonical('research/x6_qed/sw71_sw80_v1_0/index.html') + '#' + lang + ')\n\n'
     third_label = 'X6-QED · SW65 PASS im Modell, Hardware HOLD' if lang == 'de' else 'X6-QED · SW65 PASS in the model, hardware on hold'
     md += '[' + third_label + '](' + canonical('research/x6_qed/sw61_sw70_v1_0/index.html') + '#' + lang + ')\n\n'
     md += '[' + visual['launch'] + '](' + canonical(PHOTONICS_NOTEBOOK) + ')\n\n'

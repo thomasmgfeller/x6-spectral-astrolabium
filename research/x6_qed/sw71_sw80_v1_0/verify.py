@@ -31,7 +31,9 @@ def main():
     quick = parser.parse_args().quick
     for file, digest in json.loads((P/'reference.json').read_bytes()).items():
         assert sha(ROOT/file) == digest, file
-    if (P/'SHA256SUMS').exists():
+    if not (P/'SHA256SUMS').is_file():
+        raise ValueError('Missing manifest')
+    else:
         files = sorted(sha(f)+'  '+f.name for f in P.iterdir()
                        if f.is_file() and f.name != 'SHA256SUMS')
         assert files == sorted((P/'SHA256SUMS').read_text().splitlines())
@@ -56,7 +58,9 @@ def main():
         assert v['accepted'] and v['same_as_nominal'] and v['markers'] == 74
         assert v['C_bits'] == 14400300 and v['SW16'] == r['verdict']
     assert test[0]['controls']['held_before_index']['equal_decoded_ids'] == 36000
-    if (P/'status.json').exists():
+    if not (P/'status.json').is_file():
+        raise ValueError('Missing status')
+    else:
         status = json.loads((P/'status.json').read_bytes())
         assert status['SW75'] == 'STOP' and status['SW80'] == 'HOLD'
         assert all(status['SW'+str(i)] == 'NOT_RUN' for i in range(76,80))

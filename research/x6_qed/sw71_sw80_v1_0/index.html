@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X6-QED · SW71–SW80 · Zeitfehler und verlorene Proben</title>
+<style>
+*{box-sizing:border-box}body{max-width:49rem;margin:auto;padding:1.2rem;background:#faf9f5;color:#15334b;font:1.04rem/1.52 system-ui,sans-serif}
+nav,footer{display:flex;gap:.8em 1.3em;flex-wrap:wrap;align-items:center}a{color:#006756;text-underline-offset:.2em}
+nav{padding:.7em 0;border-bottom:1px solid #acbcbb}section{padding-top:1.5em}small{color:#006756;letter-spacing:.12em;font-weight:700}h1{font:normal clamp(2rem,5vw,3.4rem)/1.06 Georgia,serif;margin:.35em 0}h2{font-size:1.25em;margin:1.1em 0 .25em}p{margin:.4em 0 .85em}strong{color:#953424}figure{margin:1em 0;background:#edf2ef;padding:1em;border-radius:.3em}svg{width:100%;display:block}figcaption,footer{font-size:.9em}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:.45em .15em;border-bottom:1px solid #b3c5c1;text-align:right}td:first-child,th:first-child{text-align:left}footer{border-top:2px solid #15334b;padding:1em 0 2em}
+@media(max-width:470px){table{font-size:.86rem}figure{padding:.4em}}
+@page{size:A4;margin:16mm 17mm}
+@media print{body{padding:0;background:white;font-size:10.4pt;line-height:1.37}section{break-after:page;padding:0}section:last-child{break-after:auto}h1{font-size:27pt}h2{font-size:13pt}nav,footer{display:none}figure{padding:.55em}svg{height:40mm}td,th{padding:.24em}a{text-decoration:none}}
+</style></head><body><nav><a href="../../../de/index.html">X6</a><a href="#de">Deutsch</a><a href="#en">English</a><a href="X6_QED_SW71_SW80.pdf">PDF</a><a href="X6_QED_SW71_SW80_Pruefpaket.zip">Offline ZIP</a><a href="SHA256SUMS">SHA-256</a></nav><main><section id="de" lang="de">
+<small>X6-QED &nbsp; / &nbsp; SW71–SW80 &nbsp; / &nbsp; 2027-01-01</small>
+<h1>Was zwei Speicher nicht erkennen</h1>
+<p><strong>SW75 · STOP</strong> &nbsp; Entwurf F lässt zwei Fehler durch. Ein Zeitfehler entgeht den Referenzprüfungen. In einem getrennten Versuch gelangt ein falsches Bit in beide Kopien.</p>
+<h2>01 &nbsp; Zwischen zwei Taktprüfungen</h2>
+<p>Alle 74 Anzeigen bleiben innerhalb von ±16 ps. Mit 4 ps Referenzfehler und 2 ps Messfehler kann die Phase an einer Marke dennoch 22 ps betragen. Hinter dem Abgriff kommen 9 ps hinzu. Eine Drift von 1 ppm mit Richtungswechsel in der Mitte erhöht den Fehler um weitere 20 ps.</p>
+<figure><svg viewBox="0 0 640 180" role="img" aria-label="Zeitfehler steigt von 31 auf 51 ps und fällt zurück. Grenze 50 ps.">
+<g font-size="16" fill="#15334b"><path d="M74 140H598M74 20V140" stroke="#78918b" fill="none"/>
+<path d="M74 35H598" stroke="#ac3b28" stroke-width="2" stroke-dasharray="7 4"/>
+<path d="M74 130L336 30L598 130" stroke="#006756" stroke-width="4" fill="none"/>
+<path d="M322.9 35L336 30L349.1 35" stroke="#ac3b28" stroke-width="5" fill="none"/>
+<text x="4" y="40">50 ps</text><text x="4" y="135">31 ps</text>
+<g text-anchor="middle"><text x="336" y="18">51 ps</text><text x="74" y="164">40 µs</text><text x="336" y="164">60 µs</text><text x="598" y="164">80 µs</text>
+<text x="336" y="112" font-weight="bold">2 µs über der Grenze</text></g></g></svg>
+<figcaption>Gesamtfehler ab Vorlaufbeginn. Die kontinuierliche Spitze liegt zwischen den Proben. Der höchste Rasterwert beträgt 50,999750 ps. In 71 solchen Intervallen überschreiten je 2 000 Proben die Grenze.</figcaption></figure>
+<h2>02 &nbsp; Ein Bit fehlt vor der ersten Wortnummer</h2>
+<p>START bei 4,56 ns. Eine um 4 ps spätere Probe überschreitet die Schwelle von 250 mV. Der Komparator liefert 1110. Hält das Eingangsregister einmal die alte Null, erhalten beide Speicher 0110. Genau diese Folge liefert auch eine intakte Aufnahme ohne Verzögerung.</p>
+<p>Im Modell belegt eine anfängliche Pause von 200 ns je 51 der 64 Pufferplätze. Alle 49 getesteten Störungen nach der Aufteilung lösen eine Sperre aus. Der Fehler vor der Aufteilung bleibt unsichtbar.</p><h2>03 &nbsp; Drei freigegebene Serien mit Zeitfehler</h2>
+<table><thead><tr><th>Lauf</th><th>IDs</th><th>XY min</th><th>Referenz max</th><th>SW16</th></tr></thead><tbody><tr><td>6901</td><td>36 000</td><td>5856</td><td>4174</td><td>positiv</td></tr><tr><td>6902</td><td>36 000</td><td>3885</td><td>4153</td><td>negativ</td></tr><tr><td>6903</td><td>36 000</td><td>5540</td><td>4266</td><td>positiv</td></tr></tbody></table><p>Nenner 6 000. XY muss 4 000 und alle fünf Referenzen strikt übertreffen. Trotz 142 000 Zeitüberschreitungen je Serie bleiben alle 43 200 900 C-Bits nominal.</p>
+<p><b>SW80 · HOLD</b> &nbsp; SW76–79 entfielen. Die Simulation zeigt keine falsche elektrische Zuordnung. Ein Abstand von 38 µs würde die Zeitschranke ohne Reserve einhalten. Die erste Übernahme braucht eine eigene Kontrolle. Keine Hardware-, Labor- oder QKD-Freigabe.</p>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/x6_qed/sw71_sw80_v1_0/">Modell F · Prüfplan, Programme und Gegenproben auf GitHub</a></p>
+<footer><a href="status.json">Status</a><a href="X6_QED_SW71_SW80.pdf">PDF</a><a href="X6_QED_SW71_SW80_Pruefpaket.zip">Offline ZIP</a><a href="SHA256SUMS">SHA-256</a><a href="#en">English</a></footer></section><section id="en" lang="en">
+<small>X6-QED &nbsp; / &nbsp; SW71–SW80 &nbsp; / &nbsp; 2027-01-01</small>
+<h1>What two memories can miss</h1>
+<p><strong>SW75 · STOP</strong> &nbsp; Design F admits two faults. A timing error escapes the reference checks. In a separate test, both copies receive the same incorrect bit.</p>
+<h2>01 &nbsp; Between clock checks</h2>
+<p>All 74 readings stay within ±16 ps. With 4 ps of reference error and 2 ps of measurement error, the phase at a check can still reach 22 ps. The sampling path adds 9 ps. Drift of 1 ppm that reverses halfway through adds another 20 ps.</p>
+<figure><svg viewBox="0 0 640 180" role="img" aria-label="Error rises from 31 to 51 ps and falls back. Limit 50 ps.">
+<g font-size="16" fill="#15334b"><path d="M74 140H598M74 20V140" stroke="#78918b" fill="none"/>
+<path d="M74 35H598" stroke="#ac3b28" stroke-width="2" stroke-dasharray="7 4"/>
+<path d="M74 130L336 30L598 130" stroke="#006756" stroke-width="4" fill="none"/>
+<path d="M322.9 35L336 30L349.1 35" stroke="#ac3b28" stroke-width="5" fill="none"/>
+<text x="4" y="40">50 ps</text><text x="4" y="135">31 ps</text>
+<g text-anchor="middle"><text x="336" y="18">51 ps</text><text x="74" y="164">40 µs</text><text x="336" y="164">60 µs</text><text x="598" y="164">80 µs</text>
+<text x="336" y="112" font-weight="bold">2 µs above the limit</text></g></g></svg>
+<figcaption>Total error, time from the start of the guard interval. The continuous peak falls between samples. The grid maximum is 50.999750 ps. Each of 71 such intervals contains 2,000 samples above the limit.</figcaption></figure>
+<h2>02 &nbsp; Losing a bit before numbering</h2>
+<p>START at 4.56 ns. A sample taken 4 ps later crosses the 250 mV threshold. The comparator produces 1110. If the input latch holds the previous zero once, both copies receive 0110. An intact capture with no delay produces exactly that sequence.</p>
+<p>With a 200 ns initial stall, each model buffer uses 51 of its 64 slots. All 49 tested faults after the split block release. The missed capture before the split goes unnoticed.</p><h2>03 &nbsp; Three accepted series with timing errors</h2>
+<table><thead><tr><th>Run</th><th>IDs</th><th>XY min</th><th>Ref. max</th><th>SW16</th></tr></thead><tbody><tr><td>6901</td><td>36 000</td><td>5856</td><td>4174</td><td>positive</td></tr><tr><td>6902</td><td>36 000</td><td>3885</td><td>4153</td><td>negative</td></tr><tr><td>6903</td><td>36 000</td><td>5540</td><td>4266</td><td>positive</td></tr></tbody></table><p>Denominator 6,000. XY must strictly exceed 4,000 and all five references. Despite 142,000 timing violations per series, all 43,200,900 C bits match nominal values.</p>
+<p><b>SW80 · HOLD</b> &nbsp; SW76–79 were skipped. The simulation shows no incorrect electrical assignment. A 38 µs interval would meet the timing bound with no margin. The first latch needs independent observation. No hardware, lab or QKD clearance.</p>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/x6_qed/sw71_sw80_v1_0/">Model F · Plan, programs and counterexamples on GitHub</a></p>
+<footer><a href="status.json">Status</a><a href="X6_QED_SW71_SW80.pdf">PDF</a><a href="X6_QED_SW71_SW80_Pruefpaket.zip">Offline ZIP</a><a href="SHA256SUMS">SHA-256</a><a href="#de">Deutsch</a></footer></section></main></body></html>

@@ -4,6 +4,12 @@
 
 **Geprüfte GitHub-Basis** `thomasmgfeller/x6-spectral-astrolabium` auf `main`, Commit `8f55867de35233b760594fdf6468b729f5706833`. Der [photonische Zwei-Qubit-Versuchsaufbau](../../../experiments/photonic-two-qubit/README.md) verlinkt diesen Nachtrag unter „Einstieg und Unterlagen“.
 
+## Zeitbasis und erste Übernahme SW71–SW80 · 1. Januar 2027
+
+**SW75 STOP für F.** Zwischen zwei zulässigen Meldungen erreicht C im Modell 50,999750 ps. Ein zweiter Versuch zeigt, wie ein verlorenes Bit vor der Wortnummer beide Kopien passiert. SW76 bis SW79 entfielen. SW80 hält die Umsetzung zurück.
+
+[Studie](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw71_sw80_v1_0/index.html#de) · [Nachweise und Prüfpaket](../../../research/x6_qed/sw71_sw80_v1_0/README.md)
+
 ## Dritter Messweg SW61–SW70 · 31. Dezember 2026
 
 **SW65 PASS im Modell E.** C erkennt eine zu lange Hochphase beim Doppel-START um 4,25 und 7,45 ns auch nach gemeinsamem Austausch der A/B-Daten. Gemeinsamer Ersatz von A, B und C bleibt offen. Zwei Bit genügen für die lokale Entscheidung in A. Für die Verwahrung bleiben die Originale erforderlich. SW70 belässt Hardware und Labor auf HOLD.

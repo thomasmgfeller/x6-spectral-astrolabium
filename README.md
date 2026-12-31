@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QED · SW71–SW80
+
+**SW75 STOP for design F.** All 74 clock checks pass despite 142,000 sampling instants beyond the 50 ps limit in each simulated series. A separate missed latch before numbering escapes both copies. Hardware remains on hold.
+
+[Timing and capture study](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw71_sw80_v1_0/index.html#en) · [Evidence and offline replay](research/x6_qed/sw71_sw80_v1_0/README.md)
+
 ## X6-QED · SW61–SW70
 
 **SW65 PASS in model E.** A separate sampler C records six consecutive highs for the 4.25 and 7.45 ns double START. Even when both A and B report a single pulse, the series is blocked. Replacing all three records can still hide the event. Two bits preserve the local A checks. Original six-bit data remain necessary for custody. SW70 holds hardware and experimental work.
