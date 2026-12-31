@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QED · SW41–SW50
+
+**SW45 STOP for the minimum detector in model A.** The new detector flags all three earlier pulse pairs at nominal settings. When the START pulses begin at 4.25 and 7.45 ns, the voltage crosses the threshold twice but the detector records no conflict. The stored records are identical for 36,001 and 36,000 START edges. This result comes from a model. SW50 keeps experimental work on hold.
+
+[The second pulse between samples](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw41_sw50_v1_0/index.html#en) · [Evidence and offline replay](research/x6_qed/sw41_sw50_v1_0/README.md)
+
 ## X6-QED · SW31–SW40
 
 **SW35 STOP for the two edge counters in model Z.** The counters flag the 6 ns pair. In the double START test, the signal stays below threshold for only 185.307 ps. Both counters need 250 ps to rearm. The records for 36,001 and 36,000 START edges are identical. Synthetic evidence only.

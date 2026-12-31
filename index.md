@@ -15,6 +15,8 @@ X6 Spectral Astrolabium is an open research hub for signals, graphs and causal o
 
 [X6-QED · SW35 STOP for the two edge counters](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw31_sw40_v1_0/#en)
 
+[X6-QED · SW45 STOP for the minimum detector](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw41_sw50_v1_0/#en)
+
 [Open photonics lab notebook (DE) →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
 [Wiki: X6 explained simply](https://thomasmgfeller.github.io/x6-spectral-astrolabium/wiki/en/)
