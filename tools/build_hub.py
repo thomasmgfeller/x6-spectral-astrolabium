@@ -802,6 +802,10 @@ def home(path, data, content, lang):
     body += link(rel(path, minimum_path) + '#' + lang,
                  'X6-QED · Der zweite Impuls zwischen zwei Proben' if lang == 'de' else 'X6-QED · The second pulse between samples',
                  **{'class': 'button secondary qed-minimum-launch'})
+    width_path = 'research/x6_qed/sw51_sw60_v1_0/index.html'
+    body += link(rel(path, width_path) + '#' + lang,
+                 'X6-QED · Pulsverlauf und unabhängige Breitenmessung' if lang == 'de' else 'X6-QED · Pulse waveform and independent width measurement',
+                 **{'class': 'button secondary qed-width-launch'})
     body += link('#cst-dust-collapse', dust['jump'], **{'class': 'button secondary'})
     body += link(rel(path, 'app/causal-lab/ns21-30/index.html'),
                  'Causal Lab · Mehrkanalprüfung' if lang == 'de' else 'Causal Lab · Compare sensors (DE)',
@@ -1140,6 +1144,8 @@ def home(path, data, content, lang):
     md += '[' + counters_label + '](' + canonical('research/x6_qed/sw31_sw40_v1_0/index.html') + '#' + lang + ')\n\n'
     minimum_label = 'X6-QED · SW45 STOP für den Minimumspeicher' if lang == 'de' else 'X6-QED · SW45 STOP for the minimum detector'
     md += '[' + minimum_label + '](' + canonical('research/x6_qed/sw41_sw50_v1_0/index.html') + '#' + lang + ')\n\n'
+    width_label = 'X6-QED · SW55 PASS im Modell, Hardware HOLD' if lang == 'de' else 'X6-QED · SW55 PASS in the model, hardware on hold'
+    md += '[' + width_label + '](' + canonical('research/x6_qed/sw51_sw60_v1_0/index.html') + '#' + lang + ')\n\n'
     md += '[' + visual['launch'] + '](' + canonical(PHOTONICS_NOTEBOOK) + ')\n\n'
     md += '[' + ('Wiki: X6 verständlich erklärt' if lang == 'de' else 'Wiki: X6 explained simply') + '](' + canonical('wiki/' + lang + '/index.html') + ')\n\n'
     md += '## X6 Causal Lab · NS21–NS30\n\n'

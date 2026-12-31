@@ -17,6 +17,8 @@ X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und 
 
 [X6-QED · SW45 STOP für den Minimumspeicher](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw41_sw50_v1_0/#de)
 
+[X6-QED · SW55 PASS im Modell, Hardware HOLD](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw51_sw60_v1_0/#de)
+
 [Photonik-Laborbuch öffnen →](https://thomasmgfeller.github.io/x6-spectral-astrolabium/experiments/photonic-two-qubit/laborbetrieb-v0.1/X6_Photonik_Laborbuch.html)
 
 [Wiki: X6 verständlich erklärt](https://thomasmgfeller.github.io/x6-spectral-astrolabium/wiki/de/)

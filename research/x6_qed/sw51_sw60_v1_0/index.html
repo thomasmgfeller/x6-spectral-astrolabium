@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X6-QED · Pulsverlauf und unabhängige Breitenmessung · SW51–SW60</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:54rem;padding:1.2rem;color:#17304a;background:#f7f8f5;font:1.05rem/1.55 system-ui,sans-serif}
+a{color:#00665d;text-underline-offset:3px}nav,footer{display:flex;flex-wrap:wrap;gap:.8em 1.3em;padding:1rem 0}nav{border-bottom:1px solid #afc5c4}
+h1{font:normal clamp(2rem,6vw,3.2rem)/1.08 Georgia,serif;max-width:23em;margin:.45em 0}h2{font-size:1.25em;margin:1.25em 0 .25em}
+small{color:#00665d;font-weight:700;letter-spacing:.08em}section{padding:1.6em 0 1em}p{margin:.65em 0}
+aside{margin:1.2em 0;background:#dcefe9;border-left:4px solid #007065;padding:.9em 1.2em}
+.warn{background:#f7eadd;border-color:#a84d1a}table{font-size:.94em;border-collapse:collapse;width:100%;margin:.8em 0}th,td{text-align:left;border-bottom:1px solid #bdd0d1;padding:.55em .45em}th{background:#19364c;color:white}code{overflow-wrap:anywhere}footer{border-top:1px solid #afc5c4}#en{display:none}#en:target{display:block}#en:target~#de{display:none}
+@media(max-width:490px){body{font-size:.97rem;padding:.85rem}table{font-size:.85em}th,td{padding:.5em .28em;overflow-wrap:anywhere}aside{padding:.8rem}}
+@page{size:A4;margin:17mm 18mm}
+@media print{nav,footer,#en{display:none!important}body{padding:0;background:white;font-size:11pt;line-height:1.4;print-color-adjust:exact;-webkit-print-color-adjust:exact}section{padding:0}section+section{break-before:page}h1{font-size:27pt}h2{font-size:14pt}aside{margin:.9em 0}}
+</style></head>
+<body>
+<nav aria-label="Navigation"><a href="../../../de/index.html">X6 · DE</a><a href="../../../index.html">X6 · EN</a><a href="#de">Deutsch</a><a href="#en" lang="en">English</a><a href="X6_QED_SW51_SW60.pdf">PDF (DE)</a><a href="X6_QED_SW51_SW60_Pruefpaket.zip">Prüfpaket · ZIP</a><a href="SHA256SUMS">SHA-256</a></nav>
+<main>
+<article id="en" lang="en"><section>
+<small>X6-QED &nbsp; / &nbsp; SW51–SW60 &nbsp; / &nbsp; 31 DEC 2026</small>
+<h1>Can one faulty channel hide a second pulse?</h1>
+<aside><strong>SW55 · PASS in model D.</strong> Even if one acquisition branch silently returns a valid single-pulse record, every accepted series has a unique electrical event assignment on START and all four data ports.</aside>
+<h2>Two ways of checking the same loaded node</h2>
+<p>Path A keeps every voltage sample, 500 ps apart. B has its own comparator, clock and memory for rising and falling edges. Two drives at 4.25 and 7.45 ns cross 250 mV twice. The dip lasts just 55 ps. A records two runs of six and five high samples. B reports a single 6.2 ns interval, outside its permitted range. Either path can still veto the series if the other silently reports a single pulse.</p>
+<p>A width of 6.1 ns can come from either one or two rising crossings. Both cases are rejected. The proof uses the permitted duration together with the number of records and the dead time of the timestamp paths. It applies to unions of 3 ns rectangular drives with the specified load and errors. It requires no minimum input spacing.</p>
+<h2>Whole series, fixed decisions</h2>
+<p>The shifted pair at ID 25,824 is blocked before scoring. The single-pulse control passes by one count, 4,145 versus 4,144. In the precommitted synthetic blind test, all 108,000 outcomes agreed with the independent diagnosis. The three expected decisions were positive, negative and positive.</p>
+<aside class="warn"><strong>SW60 · HOLD for hardware.</strong> Replacing both A and B can defeat the check. Electrical separation, real noise, FPGA throughput, emission and detection remain unverified. The sampled path alone produces 60 Gbit/s.</aside>
+<p>Can independent monitoring of power, timing and memory detect common faults before the record is sealed?</p>
+<p>Extract the ZIP and run <code>python3 -IBS verify.py --history</code> with Python 3.11 or later. <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/x6_qed/sw51_sw60_v1_0">Source code and evidence</a></p>
+</section></article>
+<article id="de"><section>
+<small>X6-QED &nbsp; / &nbsp; SW51–SW60 &nbsp; / &nbsp; 31. DEZEMBER 2026</small>
+<h1>Kann ein Zweig den zweiten Impuls verbergen?</h1>
+<aside><strong>SW55 · PASS im Modell D.</strong> Selbst wenn ein Messzweig unbemerkt einen gültigen Einzelpuls meldet, lässt jede freigegebene Serie nur eine elektrische Belegung von START und den vier Datenleitungen zu.</aside>
+<h2>Was in den 55 Pikosekunden geschieht</h2>
+<p>Zwei Anregungen beginnen bei 4,25 und 7,45 ns. Am neu belasteten Anschluss fällt die Spannung nur rund 55 ps unter 250 mV. Beide Zeitpfade sind noch gesperrt. Die bisherige Alarmanzeige bleibt leer.</p>
+<p>A speichert jetzt alle Spannungsproben im Abstand von 500 ps. Es entstehen zwei Gruppen hoher Werte. B misst mit eigenem Abgriff, eigener Uhr und eigenem Speicher. Das kurze Tief genügt B nicht zum Rückstellen. Die gemessene Breite von 6,2 ns überschreitet aber die erlaubten 3,5 ns.</p>
+<table><tr><th>Aufzeichnung</th><th>Hohe Proben in A</th><th>B</th><th>Freigabe</th></tr>
+<tr><td>Einzelimpuls</td><td>6</td><td>3,0 ns</td><td>Ja</td></tr>
+<tr><td>Doppelanregung</td><td>6 und 5</td><td>6,2 ns</td><td>Nein</td></tr>
+<tr><td>Nur A ersetzt</td><td>6</td><td>6,2 ns</td><td>Nein</td></tr>
+<tr><td>Nur B ersetzt</td><td>6 und 5</td><td>3,0 ns</td><td>Nein</td></tr>
+<tr><td>A und B ersetzt</td><td>6</td><td>3,0 ns</td><td>Ja, falsch</td></tr></table>
+<h2>Warum die Garantie weiter reicht als der Test</h2>
+<p>Bei Freigabe erzwingt jede zusammenhängende Hochphase mindestens einen Eintrag im intakten A- oder B-Zweig. Ein intakter Zeitpfad liefert höchstens einen. Da die Anzahlen übereinstimmen müssen, bleibt genau ein Eintrag je Phase. Die Dauergrenze und die Sperrzeit erzwingen dann über 3,14 ns Ruhe zwischen diesen Phasen. Dieser Abstand folgt aus der Freigabe. Die Eingabe darf beliebig enge oder überlappende Impulse enthalten.</p>
+</section><section>
+<h1>Die ganze Serie entscheidet</h1>
+<p>Bei ID 25 824 liegen die beiden Anregungen um 250 ps später als im früheren Datenfall. Die alte Fehlfreigabe hätte den strikten Vergleich um einen Zähler gedreht. Jetzt sperrt der Prüfer alle 36 000 IDs vor der Wertung. Die gültige Einzelkontrolle bleibt mit 4 145 gegen 4 144 positiv. Die getrennte Diagnose des Doppelfalls ergibt Gleichstand bei 4 144.</p>
+<h2>SW56 bis SW59</h2>
+<p>Im Test der Fehlergrenzen bleiben alle 6 144 Einzelpulse nutzbar. Alle 6 144 Paare sperren. Eine Breite von 6,1 ns kam bei einer und bei zwei echten Querungen vor. Die Breite allein kann die Anzahl nicht bestimmen.</p>
+<p>Im vorab festgelegten synthetischen Blindtest stimmten alle 108 000 Einzelwerte mit der Diagnose überein. Die Tabelle zeigt die untere Grenze für XY und die höchste obere Grenze der Kontrollen, jeweils mit Nenner 6 000.</p>
+<table><tr><th>Serie</th><th>XY unten</th><th>Kontrolle oben</th><th>SW16</th></tr>
+<tr><td>5901 · Ideal</td><td>5 856</td><td>4 181</td><td>Positiv</td></tr>
+<tr><td>5902 · Null</td><td>3 879</td><td>4 220</td><td>Negativ</td></tr>
+<tr><td>5903 · Mit Ausfällen</td><td>5 564</td><td>4 290</td><td>Positiv</td></tr></table>
+<p>Die statistische Grenze gilt für eine feste Serie unter Unabhängigkeitsannahmen. Sie liefert keine reale Gerätefehlerrate. A allein erzeugt 60 Gbit/s. Für vier Speicherbänke sind zusammen rund 68,5 MB je Kopie vorgesehen. Die FPGA-Umsetzung bleibt offen.</p>
+<aside class="warn"><strong>SW60 · HOLD für Hardware und Labor.</strong> Der Beweis setzt 3-ns-Rechteckquellen, definierte Last und höchstens einen defekten Zweig voraus. Gemeinsamer Ersatz von A und B kann täuschen. Aus elektrischen Daten folgen weder Lichtemission noch Detektionswirkungsgrad.</aside>
+<h2>Nächste Forschungsfrage</h2>
+<p>Wie lassen sich gemeinsame Fehler von Versorgung, Zeitbasis und Speicher vor der Bindung unabhängig erkennen?</p>
+<p>ZIP entpacken und mit Python ab 3.11 <code>python3 -IBS verify.py --history</code> ausführen. <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/x6_qed/sw51_sw60_v1_0">Prüfplan, Code und Nachweise</a></p>
+</section></article></main>
+<footer><a href="status.json">Status · JSON</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/x6_qed/sw51_sw60_v1_0">GitHub · Code</a><a href="../sw41_sw50_v1_0/index.html">SW41–SW50</a></footer></body></html>

@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QED · SW51–SW60
+
+**SW55 PASS for design D in the SW51 model.** Even with one faulty branch, every series that passes the checks has a unique assignment of electrical crossings to START, port, ID and clock cycle. For START pulses at 4.25 and 7.45 ns, path A records two high runs and path B measures 6.2 ns. Either finding blocks the series. Replacing both records together can hide the second crossing. SW60 keeps hardware and laboratory work on HOLD.
+
+[Pulse waveform and independent width measurement](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw51_sw60_v1_0/index.html#en) · [Evidence and offline replay](research/x6_qed/sw51_sw60_v1_0/README.md)
+
 ## X6-QED · SW41–SW50
 
 **SW45 STOP for the minimum detector in model A.** The new detector flags all three earlier pulse pairs at nominal settings. When the START pulses begin at 4.25 and 7.45 ns, the voltage crosses the threshold twice but the detector records no conflict. The stored records are identical for 36,001 and 36,000 START edges. This result comes from a model. SW50 keeps experimental work on hold.
