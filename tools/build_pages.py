@@ -84,6 +84,9 @@ RUNTIME_FILES = {
     'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/SHA256SUMS',
     'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/Stellungen.csv',
     'research/rax_cqg/dust_collapse/x6_qgc_01_v0_1/mtp-p0/Messplan.json',
+    # QED-SW31–SW40. Keep the offline verifier in the archive.
+    *(f'research/x6_qed/sw31_sw40_v1_0/{name}'
+      for name in ('status.json', 'SHA256SUMS', 'X6_QED_SW31_SW40_Pruefpaket.zip')),
     # QED-SW21–SW30. Keep the offline verifier in the archive.
     *(f'research/x6_qed/sw21_sw30_v1_0/{name}'
       for name in ('status.json', 'SHA256SUMS', 'X6_QED_SW21_SW30_Pruefpaket.zip')),
