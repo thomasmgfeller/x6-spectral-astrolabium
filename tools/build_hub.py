@@ -794,6 +794,10 @@ def home(path, data, content, lang):
     body += link(rel(path, witness_path) + ('#de' if lang == 'de' else '#en'),
                  'X6-QED · Gemeinsame Totzeit' if lang == 'de' else 'X6-QED · Shared dead time',
                  **{'class': 'button secondary qed-witness-launch'})
+    counters_path = 'research/x6_qed/sw31_sw40_v1_0/index.html'
+    body += link(rel(path, counters_path) + '#' + lang,
+                 'X6-QED · Warum zwei Zähler einen zweiten Impuls übersehen' if lang == 'de' else 'X6-QED · Why two counters miss a second pulse',
+                 **{'class': 'button secondary qed-counters-launch'})
     body += link('#cst-dust-collapse', dust['jump'], **{'class': 'button secondary'})
     body += link(rel(path, 'app/causal-lab/ns21-30/index.html'),
                  'Causal Lab · Mehrkanalprüfung' if lang == 'de' else 'Causal Lab · Compare sensors (DE)',
@@ -1128,6 +1132,8 @@ def home(path, data, content, lang):
     md += '[' + capture_label + '](' + canonical('research/x6_qed/sw11_sw20_v1_0/index.html') + '#' + lang + ')\n\n'
     witness_label = 'X6-QED · SW25 STOP am Doppelabgriff' if lang == 'de' else 'X6-QED · SW25 STOP for dual readout'
     md += '[' + witness_label + '](' + canonical('research/x6_qed/sw21_sw30_v1_0/index.html') + '#' + lang + ')\n\n'
+    counters_label = 'X6-QED · SW35 STOP für die beiden Flankenzähler' if lang == 'de' else 'X6-QED · SW35 STOP for the two edge counters'
+    md += '[' + counters_label + '](' + canonical('research/x6_qed/sw31_sw40_v1_0/index.html') + '#' + lang + ')\n\n'
     md += '[' + visual['launch'] + '](' + canonical(PHOTONICS_NOTEBOOK) + ')\n\n'
     md += '[' + ('Wiki: X6 verständlich erklärt' if lang == 'de' else 'Wiki: X6 explained simply') + '](' + canonical('wiki/' + lang + '/index.html') + ')\n\n'
     md += '## X6 Causal Lab · NS21–NS30\n\n'

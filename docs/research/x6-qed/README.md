@@ -4,6 +4,12 @@
 
 **Geprüfte GitHub-Basis** `thomasmgfeller/x6-spectral-astrolabium` auf `main`, Commit `8f55867de35233b760594fdf6468b729f5706833`. Der [photonische Zwei-Qubit-Versuchsaufbau](../../../experiments/photonic-two-qubit/README.md) verlinkt diesen Nachtrag unter „Einstieg und Unterlagen“.
 
+## Getrennte Flankenzähler SW31–SW40 · 31. Dezember 2026
+
+**SW35 STOP für diesen Entwurf im Modell Z.** Die beiden Zähler melden das Impulspaar mit 6 ns Abstand. Beim Doppel-START bleibt die Spannung nur 185,307 ps unter der Schwelle. Beide Zähler benötigen 250 ps, um wieder zählen zu können. So liefern 36 001 START-Flanken dieselben Aufzeichnungen wie 36 000. SW36 bis SW39 bleiben NOT_RUN. SW40 schliesst die Studie ab. Experimentelle Vorbereitung HOLD.
+
+[Warum zwei Zähler einen zweiten Impuls übersehen](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw31_sw40_v1_0/index.html#de) · [Nachweise und Prüfpaket](../../../research/x6_qed/sw31_sw40_v1_0/README.md)
+
 ## Elektrische Ereignisbestätigung SW21–SW30 · 31. Dezember 2026
 
 SW25 STOP für den geprüften Doppelabgriff. Ein zweiter Impuls kann in beiden Erholungszeiten verschwinden und den Entscheid ändern. SW26 bis SW29 bleiben NOT_RUN. Hardware HOLD.

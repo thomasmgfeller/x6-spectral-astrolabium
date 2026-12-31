@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X6-QED · Getrennte Flankenzähler · SW31–SW40</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:54rem;padding:1.2rem;color:#17304a;background:#f7f8f5;font:1.05rem/1.55 system-ui,sans-serif}
+a{color:#00665d;text-underline-offset:3px}nav,footer{display:flex;flex-wrap:wrap;gap:.8em 1.3em;padding:1rem 0}nav{border-bottom:1px solid #afc5c4}
+h1{font:normal clamp(2rem,6vw,3.2rem)/1.08 Georgia,serif;max-width:23em;margin:.45em 0}h2{font-size:1.25em;margin:1.25em 0 .25em}
+small{color:#00665d;font-weight:700;letter-spacing:.08em}section{padding:1.6em 0 1em}p{margin:.65em 0}
+aside{margin:1.2em 0;background:#dcefe9;border-left:4px solid #007065;padding:.9em 1.2em}
+.warn{background:#f7eadd;border-color:#a84d1a}table{font-size:.94em;border-collapse:collapse;width:100%;margin:.8em 0}th,td{text-align:left;border-bottom:1px solid #bdd0d1;padding:.55em .45em}th{background:#19364c;color:white}code{overflow-wrap:anywhere}footer{border-top:1px solid #afc5c4}#en{display:none}#en:target{display:block}#en:target~#de{display:none}
+@media(max-width:490px){body{font-size:.97rem;padding:.85rem}table{font-size:.85em}th,td{padding:.5em .28em;overflow-wrap:anywhere}aside{padding:.8rem}}
+@page{size:A4;margin:17mm 18mm}
+@media print{nav,footer,#en{display:none!important}body{padding:0;background:white;font-size:11pt;line-height:1.4;print-color-adjust:exact;-webkit-print-color-adjust:exact}section{padding:0}section+section{break-before:page}h1{font-size:27pt}h2{font-size:14pt}aside{margin:.9em 0}}
+</style></head>
+<body>
+<nav aria-label="Navigation"><a href="../../../de/index.html">X6 · DE</a><a href="../../../index.html">X6 · EN</a><a href="#de">Deutsch</a><a href="#en" lang="en">English</a><a href="X6_QED_SW31_SW40.pdf">PDF (DE)</a><a href="X6_QED_SW31_SW40_Pruefpaket.zip">Prüfpaket · ZIP</a><a href="SHA256SUMS">SHA-256</a></nav>
+<main>
+<article id="en" lang="en"><section>
+<small>X6-QED &nbsp; / &nbsp; SW31–SW40 &nbsp; / &nbsp; 31 DEC 2026</small>
+<h1>Why two counters miss the same pulse</h1>
+<aside class="warn"><strong>SW35 · STOP for design Z.</strong> In the electrical model, a series with 36,001 START edges produces the very same records as one with 36,000. All four readout paths work as specified.</aside>
+<h2>What the counters fix</h2>
+<p>Each START and data line drives two separate counters ahead of the timestamp paths. They stay active across all trial boundaries. For pulses driven 6 ns apart, each counter reports two edges. The timestamp paths each report one. The new check blocks that series before scoring.</p>
+<h2>Where the counters fail</h2>
+<p>With drive pulses starting at 4.50 and 7.75 ns, the loaded node crosses 250 mV twice on the way up. It stays below threshold for just 185 ps in between. Each counter needs 250 ps to rearm. Both timestamp paths are still recovering. The two marks both read 5 ns and each counter reads one.</p>
+<p>Independent rational bounds show that drive separations from 3.18 through 3.24 ns cause missed edges for all fixed thresholds in the specified 225–275 mV range. For a data pair in trial 25,824 the system should reject the series. It instead accepts a positive result by a single count. The positive and negative control series retain their expected outcomes.</p>
+<aside><strong>SW40 · HOLD.</strong> SW36–SW39 were not run. The examples establish a failure in this model. No laboratory data or estimate of occurrence is available. Could a separate measurement of the voltage minimum safely flag ambiguous dips?</aside>
+<p>Extract the ZIP and run <code>python3 -IBS verify.py</code> offline. The PDF and detailed evidence are in German.</p>
+</section></article>
+<article id="de"><section>
+<small>X6-QED &nbsp; / &nbsp; SW31–SW35 &nbsp; / &nbsp; 31. DEZEMBER 2026 &nbsp; / &nbsp; 1 VON 2</small>
+<h1>Warum zwei Zähler einen zweiten Impuls übersehen</h1>
+<aside class="warn"><strong>SW35 · STOP für Entwurf Z.</strong> Eine Serie mit 36 001 elektrischen START-Flanken liefert dieselben Aufzeichnungen wie eine mit 36 000. Alle vier Messpfade funktionieren dabei wie im Modell vorgesehen.</aside>
+<h2>Was die Zähler verbessern</h2>
+<p>Die beiden Zeitmessungen sind nach einem Impuls für 8 und 9 ns gesperrt. Deshalb zählen zwei zusätzliche Schaltungen die Flanken vor diesen Sperren. Jede der fünf Leitungen hat ein eigenes Zählerpaar. Die Zähler laufen über alle Versuchsgrenzen hinweg. Weicht eine Summe von der Zahl der Zeitmarken ab, sperrt die Auswertung die ganze Serie.</p>
+<table><thead><tr><th>Ansteuerung</th><th>Flanken am Anschluss</th><th>Je Zeitpfad</th><th>Je Zähler</th><th>Ergebnis</th></tr></thead>
+<tbody><tr><td>Ein START</td><td>1</td><td>1</td><td>1</td><td>Freigabe</td></tr>
+<tr><td>Daten, 6 ns Abstand</td><td>2</td><td>1</td><td>2</td><td>Sperre</td></tr>
+<tr><td>START, 3,25 ns Abstand</td><td>2</td><td>1</td><td>1</td><td>Fehlfreigabe</td></tr></tbody></table>
+<h2>Wann ein Zähler wieder bereit ist</h2>
+<p>Beim Doppel-START aus SW25 beginnen die beiden 3 ns langen Ansteuerungen bei 4,50 und 7,75 ns. Am belasteten Anschluss steigt die Spannung bei 4,639 und 7,822 ns über 250 mV. Beide Flanken liegen im START-Fenster. Die 2-ns-Sperre der Zähler ist bereits abgelaufen. Doch der Pegel bleibt zwischen den Flanken zu kurz unter der Schwelle.</p>
+<div style="padding:.75em 1em;background:#edf3f3;font-size:.94em" role="img" aria-label="185 von 250 Pikosekunden erreicht. Es fehlen rund 65 Pikosekunden.">
+<b>Erforderliche Tiefzeit &nbsp; 250 ps</b>
+<div style="margin:.4em 0;background:#e0bca1"><div style="height:1em;width:74.123%;background:#00665d"></div></div>
+Tiefzeit im Modell &nbsp; <b>185 ps</b> &nbsp; · &nbsp; Es fehlen rund 65 ps.
+</div>
+<p>Beide Zähler bleiben auf eins. Beide Zeitpfade melden je eine Marke bei 5 ns. Auch eine zweite Auslesung nach stabiler Ruhe kann die fehlende Flanke nicht wiederherstellen.</p>
+</section><section>
+<small>X6-QED &nbsp; / &nbsp; SW34–SW40 &nbsp; / &nbsp; MODELLPRÜFUNG &nbsp; / &nbsp; 2 VON 2</small>
+<h1>Ein einziger Versuch ändert die Wertung</h1>
+<p>In einer synthetischen Serie aus 36 000 Versuchen erhält ID 25 824 auf demselben Datenport zwei Impulse im gleichen Takt. Ihre Ansteuerungen beginnen bei 34 und 37,2 ns relativ zum Versuchsbeginn. Die Rohdaten und alle zehn Zählerstände stimmen mit der Serie überein, die dort nur einen Impuls enthält.</p>
+<table><tr><th>SW16-Vergleich</th><th>XY-Treffer</th><th>Untergrenze × 6 000</th><th>Beste Obergrenze × 6 000</th></tr>
+<tr><td>Aufzeichnung</td><td>4 289</td><td>4 145</td><td>4 144</td></tr>
+<tr><td>Als Doppelereignis</td><td>4 288</td><td>4 144</td><td>4 144</td></tr></table>
+<p>Die Aufzeichnung ergibt einen positiven Entscheid. Wäre der Versuch als Doppelereignis bekannt, entstünde ein Gleichstand. Das ist eine diagnostische Rechnung. Nach Prüfplan müsste die nicht darstellbare Wiederholung die Serie schon vor der Wertung sperren.</p>
+<h2>Wie weit der Befund reicht</h2>
+<p>Die unabhängige Rechnung mit rationalen Schranken zeigt für Ansteuerabstände von 3,18 bis 3,24 ns eine Tiefzeit unter 230 ps für jede feste Schwelle von 225 bis 275 mV. In diesem Bereich genügen intakte Zweige für den Fehler. Ein zweiter Test bestätigt ihn auch bei entgegengesetzten Schwellen. Die ehrliche Positivkontrolle bleibt positiv und die entphaste Kontrolle negativ.</p>
+<aside><strong>SW40 · HOLD.</strong> SW36 bis SW39 wurden nach dem STOP nicht ausgeführt. Die Beispiele zeigen, dass die Schaltung im Modell scheitern kann. Wie oft solche Signale auftreten, ist offen. Es gibt keine Labordaten oder Hardwarefreigabe.</aside>
+<h2>Nächste Forschungsfrage</h2>
+<p>Kann eine unabhängige Messung des Spannungsminimums mit bekannter Unsicherheit zweifelhafte Einbrüche kennzeichnen und eindeutige Einzelimpulse weiterhin zulassen? Auch ihre eigene Belastung des Anschlusses müsste geprüft werden.</p>
+<p>Im entpackten Prüfpaket mit Python ab 3.11 <code>python3 -IBS verify.py</code> ausführen. <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/x6_qed/sw31_sw40_v1_0">Prüfplan, Code und Nachweise auf GitHub</a></p>
+</section></article></main>
+<footer><a href="status.json">Status · JSON</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/x6_qed/sw31_sw40_v1_0">GitHub · Code</a><a href="../sw21_sw30_v1_0/index.html">SW21–SW30</a></footer></body></html>

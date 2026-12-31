@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QED · SW31–SW40
+
+**SW35 STOP for the two edge counters in model Z.** The counters flag the 6 ns pair. In the double START test, the signal stays below threshold for only 185.307 ps. Both counters need 250 ps to rearm. The records for 36,001 and 36,000 START edges are identical. Synthetic evidence only.
+
+[Why two counters miss a second pulse](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw31_sw40_v1_0/index.html#en) · [Evidence and offline replay](research/x6_qed/sw31_sw40_v1_0/README.md)
+
 ## X6-QED · SW21–SW30
 
 SW25 stops this dual readout design. A second electrical pulse during both readers’ recovery can turn a negative decision into a positive one. Synthetic counterexample only.
