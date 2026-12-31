@@ -1,0 +1,125 @@
+{
+  "boundary": {
+    "Z1": [
+      [
+        36000,
+        false
+      ],
+      [
+        18083,
+        false
+      ],
+      [
+        17917,
+        false
+      ],
+      [
+        0,
+        false
+      ],
+      [
+        0,
+        false
+      ]
+    ],
+    "Z2": [
+      [
+        36000,
+        false
+      ],
+      [
+        18083,
+        false
+      ],
+      [
+        17917,
+        false
+      ],
+      [
+        0,
+        false
+      ],
+      [
+        0,
+        false
+      ]
+    ],
+    "accepted": {
+      "H": 4289,
+      "L": 4145,
+      "U": 0,
+      "max_upper": 4144,
+      "positive": true
+    },
+    "data_pair_same_record": true,
+    "id": 25824,
+    "if_double": {
+      "H": 4288,
+      "L": 4144,
+      "U": 1,
+      "max_upper": 4144,
+      "positive": false
+    },
+    "physical_STARTs": 36001,
+    "required": "block",
+    "source6ns": "count conflict",
+    "start_pair_same_record": true,
+    "starts": 36000,
+    "table_sha256": "66b372f15654707dab301e9f69eb6321e67dc245acb1495521bb68f322d1cabe"
+  },
+  "controls": {
+    "SW09_block": "multiplicity",
+    "SW09_edits": 2013,
+    "SW19_after": "multiplicity",
+    "SW19_before": "loss",
+    "negative": {
+      "H": 3987,
+      "L": 3843,
+      "U": 0,
+      "max_upper": 4243,
+      "positive": false
+    },
+    "positive": {
+      "H": 6000,
+      "L": 5856,
+      "U": 0,
+      "max_upper": 4168,
+      "positive": true
+    }
+  },
+  "local": {
+    "blocked": {
+      "6ns": "count conflict",
+      "cross_ID": "count conflict",
+      "missing_START": "START mismatch",
+      "missing_Z1": "missing Z",
+      "omit_0_zero": "interlock",
+      "omit_10_zero": "interlock",
+      "omit_1_quiet20": "interlock",
+      "omit_2_arm": "interlock",
+      "omit_3_disable_ack": "interlock",
+      "omit_4_quiet20": "interlock",
+      "omit_5_freeze": "interlock",
+      "omit_6_read1": "interlock",
+      "omit_7_read2": "interlock",
+      "omit_8_external_ack": "interlock",
+      "omit_9_reset": "interlock",
+      "one_Z_error": "count conflict",
+      "one_shift": "time conflict",
+      "outside": "START mismatch",
+      "overflow": "invalid Z",
+      "race_1": "interlock",
+      "race_4": "interlock",
+      "race_5": "interlock",
+      "race_9": "interlock",
+      "unstable": "unstable",
+      "wrong_port": "multiplicity"
+    },
+    "common_shift": "undetectable if coherent",
+    "duplicate_START_4_5_7_75": "accepted as single",
+    "opposite_skew": "accepted",
+    "overlap": "single",
+    "ports_with_collision": 4,
+    "unseen_race": "outside interlock guarantee"
+  }
+}
