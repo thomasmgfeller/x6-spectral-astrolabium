@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QED · SW81–SW90
+
+**SW85 STOP for design G.** In the model, a signal can cross the threshold during the 4 ps between two samples. If the later register keeps its previous bit, both records agree and the reader accepts an incorrect bit. The timing bound of 49 ps depends on the assumed output load budget. SW90 keeps hardware and laboratory work on hold.
+
+[Two registers at the comparator](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw81_sw90_v1_0/index.html#en) · [Evidence and offline replay](research/x6_qed/sw81_sw90_v1_0/README.md)
+
 ## X6-QED · SW71–SW80
 
 **SW75 STOP for design F.** All 74 clock checks pass despite 142,000 sampling instants beyond the 50 ps limit in each simulated series. A separate missed latch before numbering escapes both copies. Hardware remains on hold.
