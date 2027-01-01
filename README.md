@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QED · SW161–SW170
+
+**SW165 STOP for all three designs.** In the model, one fault in branch C can flip the input bit while the cell stores the original value. The reader accepts all 36,000 IDs in each design, whether it uses current limiting, galvanic isolation or a charge budget. All visible records match the healthy control. SW166–169 were not run. Experimental preparation remains on hold at SW170.
+
+[Can every current at the storage input be limited?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw161_sw170_v1_0/index.html#en) · [Evidence and offline replay](research/x6_qed/sw161_sw170_v1_0/README.md)
+
 ## X6-QED · SW151–SW160
 
 **SW155 STOP for all four designs.** In the model, a single fault in branch C can reverse the input bit for 0.0625 ps. Even with the series resistor, extra capacitance and threshold monitor together, the reader accepts the wrong bit. All 36,000 outcomes match the healthy control. SW156–159 were not run. Experimental preparation remains on hold at SW160.

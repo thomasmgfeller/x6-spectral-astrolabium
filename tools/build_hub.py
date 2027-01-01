@@ -806,6 +806,11 @@ def home(path, data, content, lang):
     body += link(rel(path, width_path) + '#' + lang,
                  'X6-QED · Pulsverlauf und unabhängige Breitenmessung' if lang == 'de' else 'X6-QED · Pulse waveform and independent width measurement',
                  **{'class': 'button secondary qed-width-launch'})
+    bounds_path = 'research/x6_qed/sw161_sw170_v1_0/index.html'
+    bounds_label = ('X6-QED · Lassen sich alle Ströme am Speichereingang begrenzen?' if lang == 'de'
+                    else 'X6-QED · Can every current at the storage input be limited?')
+    body += link(rel(path, bounds_path) + '#' + lang, bounds_label,
+                 **{'class': 'button secondary qed-bounds-launch'})
     protection_path = 'research/x6_qed/sw151_sw160_v1_0/index.html'
     protection_label = ('X6-QED · Lässt sich der Eingang vor Bitfehlern schützen?' if lang == 'de'
                         else 'X6-QED · Can the input be protected against a bit error?')
@@ -1193,6 +1198,7 @@ def home(path, data, content, lang):
     md += '[' + minimum_label + '](' + canonical('research/x6_qed/sw41_sw50_v1_0/index.html') + '#' + lang + ')\n\n'
     width_label = 'X6-QED · SW55 PASS im Modell, Hardware HOLD' if lang == 'de' else 'X6-QED · SW55 PASS in the model, hardware on hold'
     md += '[' + width_label + '](' + canonical('research/x6_qed/sw51_sw60_v1_0/index.html') + '#' + lang + ')\n\n'
+    md += '[' + bounds_label + '](' + canonical(bounds_path) + '#' + lang + ')\n\n'
     md += '[' + protection_label + '](' + canonical(protection_path) + '#' + lang + ')\n\n'
     md += '[' + area_label + '](' + canonical(area_path) + '#' + lang + ')\n\n'
     md += '[' + veto_label + '](' + canonical(veto_path) + '#' + lang + ')\n\n'
