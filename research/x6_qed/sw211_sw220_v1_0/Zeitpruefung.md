@@ -1,0 +1,30 @@
+# SW212 und SW214 · Was der Schalterbeleg aussagt
+
+Unabhängige Zeitprüfung zum [Vorabplan](Pruefplan.md) mit [Intervallrechnung](zeit214.py) und [Ergebnissen](zeit214.json). Alle Angaben sind Modellwerte. Zeitnull ist die tatsächlich ankommende P-Anforderung vor Setzen, selbst bei ausgefallenem Schreibvorgang.
+
+## Lokale Zeit und Zustand
+
+Bei fehlerfreiem Leitwertabgriff mit durchgehender Erkennung aller Zwischenzustände und Unterbrechungen sei je Flanke x die Abweichung vom Soll, y der gemeldete Wert in fs. Dann folgt aus |x| ≤ 50 und |y−x| ≤ 10 die Annahme |y| ≤ 60. Umgekehrt folgt aus der Annahme bei dieser Messgenauigkeit |x| ≤ 70. Gegen die erlaubten 120 fs bleiben 50 fs. Der garantierte offene Bereich von −430 bis +430 fs umfasst alle Spannungsmittel von frühestens −180 bis spätestens +20 fs. Auch ein geschlossen klebender Kanal oder ein fehlender Wiederanschluss würde im idealen Zustandsprotokoll auffallen.
+
+Diese Schlusskette braucht den Zustand am Kanal, beide tatsächlichen Flanken, eine durchgehende Beobachtung und den Bezug auf dasselbe P. Eine Kontrolle des Steuersignals reicht hierfür nicht. Werden etwa beide Flanken und nur das Bild von P im lokalen Zeitvergleich gemeinsam um 130 fs verschoben, liest der Vergleich zweimal null Abweichung, während das echte P unverändert bleibt. Die Verschiebung liegt ausserhalb der zugesicherten Messgenauigkeit. Das ist eine bedingte Anforderung an die Trennung der Referenzen, kein Nachweis, dass diese gemeinsame Ursache in der konkreten Verschaltung möglich ist. Eine Verschiebung von P selbst zusammen mit den Flanken hätte eine andere Wirkung. Die absoluten Zeitgrenzen aus [SW111](../sw111_sw120_v1_0/Pruefplan.md) und [SW204](../sw201_sw210_v1_0/Veto.md) bleiben separat nachzuweisen. Besonders ein zusätzlicher Lastbeitrag an P ist im knappen Budget nicht automatisch enthalten.
+
+## Knappe Treiberflanken
+
+Für den abgeglichenen Vergleichspunkt ist RC = 1/ln(2) ps. Bei konstantem Treiber zählt im Idealmodell nur die leitende Zeit. Der Abstand zum Ziel halbiert sich je 1 ps leitender Zeit. Der Vorgang pausiert beim Trennen. Zwei lokale Tests beginnen am oberen Rail und sind durch Spiegelung auch am unteren möglich.
+
+* Ein Abfall bei −1,25 ps unterschreitet die halbe Schwelle ohne Schalter unmittelbar nach −0,25 ps. Mit offenem Kanal von −0,5 bis +0,5 ps erfolgt die Querung erst bei +0,75 ps. Bei P beträgt D nun 2^(−0,75) des Hubs. Das korrekte Bit an D ist eins. Der gehaltene Wert liegt im Mittelband und löst im nominalen Modell das Verweilveto aus.
+* Bei einer Treiberlücke von −0,75 bis +0,75 ps sinkt D ohne Schalter bis 2^(−1,5). Mit Schalter sind nur 0,5 ps wirksam, das Minimum ist 2^(−0,5). Die Querung entfällt. Eine vollständige Änderung innerhalb der Trennung kann am gehaltenen D sogar ganz fehlen.
+
+Die Beispiele betreffen den Treiber. Eine zulässige analoge Anregung am Anschluss, deren steigende 250-mV-Querung, die anderen Zweige und die Freigabe sind damit noch nicht gemeinsam konstruiert. Für enge Folgen braucht es eine separate Zuordnungsprüfung oder die rechtzeitige Sperre. Aus diesen Beispielen folgt keine falsche Gesamtfreigabe.
+
+## Vollständige Serien und Rahmen
+
+Für die [nominalen Serien](../sw181_sw190_v1_0/SW184.md) mit mindestens 100 ps Abstand von der Probe zur regulären Flanke erhält man eine konservative Reserve. Auf der Treiberseite bei mindestens 100 ps Konstanz, höchstens 4,24 ps Vorgeschichte und höchstens einer Öffnung von 1,24 ps in diesem Abschnitt bleiben mindestens 94,52 leitende Halbwertszeiten. Selbst 1 ps Abzug für die Unterscheidung von Sprung und abgeglichener Querung lässt über 93. Der Rest bleibt unter 2⁻⁹³. Bei START 23 und 26 sind die Vergleichsplateaus noch länger. Alte kontinuierliche RC-Verläufe müssen deshalb nicht exakt dem ungeschalteten Fall gleichen. Entscheidend ist die Paarung von zwei H211-Läufen. Kehrt eine lokale Störung während der Trennung exakt zum gemeinsamen Haltewert zurück, folgen danach bei gleicher Ansteuerung exakt gleiche reguläre Übergänge in diesem Paar. Die Gleichheit der Meldungen innerhalb der Störung muss eigens geprüft werden.
+
+Bei der Zusatzfolge bleiben ab +4,02 ps nach 64 ps Transport bis +190 ps mindestens 121,98 ps. Von spätester Ausgabe bis frühester Quittung und von spätester Quittung bis frühestem Reset bleiben nach je einer Übertragung noch 66 und 166 ps. Nach Reset bei +610 ps und 150 ps Erholung bleiben bei 900 ps Abstand bis zur nächsten Leerprüfung frühestens bei +790 ps noch 30 ps Reserve. Diese Rechnung nutzt die bestätigte lokale Resetzeit. Würde der Reset selbst erst nach weiteren 64 ps wirksam, genügte diese Reserve nicht. Ein späterer Fehler der durchgehenden Zustandsüberwachung muss auch nach der Ausgabe noch in die klebende externe Sperre gelangen. Der letzte Auslauf, beide Abzüge, alle Adressen und die Schlussbarriere von mindestens 2 µs sind erforderlich. Ein formal gültiger früher Rahmen allein genügt nicht.
+
+## Fehlertrennung
+
+Ein einzelner C-Zweigfehler darf während **korrekter** Trennung den gehaltenen D-Knoten und die Schienenwahl gemeinsam beeinflussen. Der unabhängig beobachtete Schalter meldet dann wahrheitsgemäss den Sollzustand. Ein defekter Schalterwächter ist dafür entbehrlich. Ein fehlendes Schreiben mit leerer Schiene sperrt, eine formal gültige falsche Schiene muss über die übrigen Melder auffallen. Bei gemeinsamem A/B-Ersatz bleibt die vollständige elektrische Zuordnung zu prüfen. Für gemeinsame Versorgungs-, Masse-, Substrat- und Bestätigungspfade ist eine echte unabhängige Abschaltung ohne Schaltungsdaten offen.
+
+Die Intervallrechnung simuliert keine Vollserien. Für jede der vier Kontrollen sind je fünf Folgen zu 2 880 060 Adressen einzuschliessen. Die strikten Vergleiche der unveränderten [SW204-Zähler](../sw201_sw210_v1_0/SW204.md) lauten 5856 > 4174 zweimal, 3885 < 4153 und 5540 > 4266. Die negative Kontrolle bleibt technisch auswertbar. Die Übertragung dieser Statistik setzt identische dekodierte Folgen und die erfolgreiche Prüfung sämtlicher Rahmen voraus.
