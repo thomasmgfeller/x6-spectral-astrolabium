@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QED · SW211–SW220
+
+The switch correctly disconnects the driver. A source on the storage side can still change the input level just as the request P arrives. The model of cell H211 misses this error. SW215 STOP · SW220 HOLD.
+
+[What does an open switch guarantee?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw211_sw220_v1_0/index.html#en) · [Study, sources and cross-checks](research/x6_qed/sw211_sw220_v1_0/README.md)
+
 ## X6-QED · SW201–SW210
 
 A local delay can move the sampling window beyond its allowed end time while every reported bit stays correct. SW205 stops cell Z201. In a separate model test, four of 16 selected disturbances also pass with a wrong bit. Experimental preparation remains on hold.

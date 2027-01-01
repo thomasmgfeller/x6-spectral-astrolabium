@@ -4,6 +4,12 @@
 
 **Geprüfte GitHub-Basis** `thomasmgfeller/x6-spectral-astrolabium` auf `main`, Commit `8f55867de35233b760594fdf6468b729f5706833`. Der [photonische Zwei-Qubit-Versuchsaufbau](../../../experiments/photonic-two-qubit/README.md) verlinkt diesen Nachtrag unter „Einstieg und Unterlagen“.
 
+## Aktive Haltezelle H211 · SW211–SW220 · 1. Januar 2027
+
+Der Schalter trennt den Treiber korrekt ab. Trotzdem kann eine lokale Quelle auf der Speicherseite den Pegel genau beim Eintreffen der Anforderung P verändern. In der Zelle H211 bleibt dieser Fehler im Modell unbemerkt. SW215 STOP · SW220 HOLD.
+
+[Was garantiert ein offener Schalter?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw211_sw220_v1_0/index.html#de) · [Studie, Quellen und Gegenrechnungen](../../../research/x6_qed/sw211_sw220_v1_0/README.md)
+
 ## Speicherzelle Z201 · SW201–SW210 · 1. Januar 2027
 
 Die lokale Messung schliesst im Modell rund 24,95 fs zu spät. Erlaubt sind 20 fs. Die Zeitreplik übersieht die Verletzung bei korrekten Bits. SW205 stoppt Z201. In einem getrennten Versuch passieren vier von 16 gezielten Modellstörungen mit falschem Bit. SW210 hält die experimentelle Vorbereitung zurück.
