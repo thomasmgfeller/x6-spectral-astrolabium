@@ -4,6 +4,12 @@
 
 **Geprüfte GitHub-Basis** `thomasmgfeller/x6-spectral-astrolabium` auf `main`, Commit `8f55867de35233b760594fdf6468b729f5706833`. Der [photonische Zwei-Qubit-Versuchsaufbau](../../../experiments/photonic-two-qubit/README.md) verlinkt diesen Nachtrag unter „Einstieg und Unterlagen“.
 
+## Speicherzelle Z201 · SW201–SW210 · 1. Januar 2027
+
+Die lokale Messung schliesst im Modell rund 24,95 fs zu spät. Erlaubt sind 20 fs. Die Zeitreplik übersieht die Verletzung bei korrekten Bits. SW205 stoppt Z201. In einem getrennten Versuch passieren vier von 16 gezielten Modellstörungen mit falschem Bit. SW210 hält die experimentelle Vorbereitung zurück.
+
+[Kann die Zelle ihre Messzeit garantieren?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw201_sw210_v1_0/index.html#de) · [Nachweise und Prüfpaket](../../../research/x6_qed/sw201_sw210_v1_0/README.md)
+
 ## Momentanpegel am Speichereingang SW191–SW200 · 1. Januar 2027
 
 Ein kurzer Puls kann das Eingangsbit im Abtastmoment umkehren. Kann der Leser mit zusätzlichen gefilterten Messwerten jeden solchen Puls fristgerecht erkennen und zugleich alle vorgeschriebenen intakten Serien auswerten? SW195 beweist für die Klasse F, dass eine falsche Übernahme unentdeckt bleiben kann. Der separate Entwurf G200 liefert eine bedingte Pegelgrenze. Die experimentelle Vorbereitung bleibt gesperrt.
