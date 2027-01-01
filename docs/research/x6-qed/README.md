@@ -4,6 +4,12 @@
 
 **Geprüfte GitHub-Basis** `thomasmgfeller/x6-spectral-astrolabium` auf `main`, Commit `8f55867de35233b760594fdf6468b729f5706833`. Der [photonische Zwei-Qubit-Versuchsaufbau](../../../experiments/photonic-two-qubit/README.md) verlinkt diesen Nachtrag unter „Einstieg und Unterlagen“.
 
+## Zweischienenspeicher SW111–SW120 · 1. Januar 2027
+
+**SW115 STOP.** Der Beobachter erkennt eine stehen gebliebene Schiene und ein fehlendes Schreiben. Nach korrekter Rückstellung kann er jedoch eine neu gesetzte falsche Schiene gültig quittieren. Bei beiden Polaritäten bleiben alle 36 000 Ergebnisse gleich. SW116–119 entfallen. SW120 belässt die experimentelle Vorbereitung auf HOLD.
+
+[Studie](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw111_sw120_v1_0/index.html#de) · [Nachweise und Prüfpaket](../../../research/x6_qed/sw111_sw120_v1_0/README.md)
+
 ## Überwachung am Speichereingang SW101–SW110 · 1. Januar 2027
 
 **SW105 STOP für I.** Eine 20 ps kurze Störung direkt am Speichereingang kann dem intakten Wächter entgehen. Bei verpasster Übernahme bleiben alle Beobachtungen einer vollständigen Kontrolle mit 36 000 IDs unverändert. SW106–109 entfallen. SW110 belässt die experimentelle Vorbereitung auf HOLD.

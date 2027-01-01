@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QED · SW111–SW120
+
+**SW115 STOP for dual-rail capture.** The monitor detects a stale rail and a missing write. A fresh transition on the wrong rail can still produce a genuine acknowledgement. Both polarities passed the reader with the same 36,000 outcomes as the healthy control. SW116–119 were skipped. SW120 keeps experimental preparation on hold.
+
+[Dual-rail capture and acknowledgement](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw111_sw120_v1_0/index.html#en) · [Evidence and offline replay](research/x6_qed/sw111_sw120_v1_0/README.md)
+
 ## X6-QED · SW101–SW110
 
 **SW105 STOP for design I.** A 20 ps change at the register input can fall between observations. When P holds the preceding bit, the independent monitor and all stored records can match a healthy 36,000-ID series. SW106–109 were skipped. SW110 keeps experimental preparation on hold.
