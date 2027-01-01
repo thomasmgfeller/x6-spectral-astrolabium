@@ -806,6 +806,11 @@ def home(path, data, content, lang):
     body += link(rel(path, width_path) + '#' + lang,
                  'X6-QED · Pulsverlauf und unabhängige Breitenmessung' if lang == 'de' else 'X6-QED · Pulse waveform and independent width measurement',
                  **{'class': 'button secondary qed-width-launch'})
+    observation_path = 'research/x6_qed/sw121_sw130_v1_0/index.html'
+    observation_label = ('X6-QED · Beobachtbarkeit der ersten Bitübernahme' if lang == 'de'
+                         else 'X6-QED · Observability of the first bit capture')
+    body += link(rel(path, observation_path) + '#' + lang, observation_label,
+                 **{'class': 'button secondary qed-observation-launch'})
     rails_path = 'research/x6_qed/sw111_sw120_v1_0/index.html'
     rails_label = ('X6-QED · Zweischienenspeicher und Übernahmebeleg' if lang == 'de'
                    else 'X6-QED · Dual-rail capture and acknowledgement')
@@ -1173,6 +1178,7 @@ def home(path, data, content, lang):
     md += '[' + minimum_label + '](' + canonical('research/x6_qed/sw41_sw50_v1_0/index.html') + '#' + lang + ')\n\n'
     width_label = 'X6-QED · SW55 PASS im Modell, Hardware HOLD' if lang == 'de' else 'X6-QED · SW55 PASS in the model, hardware on hold'
     md += '[' + width_label + '](' + canonical('research/x6_qed/sw51_sw60_v1_0/index.html') + '#' + lang + ')\n\n'
+    md += '[' + observation_label + '](' + canonical(observation_path) + '#' + lang + ')\n\n'
     md += '[' + rails_label + '](' + canonical(rails_path) + '#' + lang + ')\n\n'
     md += '[' + input_label + '](' + canonical(input_path) + '#' + lang + ')\n\n'
     md += '[' + window_label + '](' + canonical(window_path) + '#' + lang + ')\n\n'
