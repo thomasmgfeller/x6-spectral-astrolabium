@@ -1,0 +1,37 @@
+# SW111 · Zwei Schienen bei der ersten Übernahme
+
+1. Januar 2027 · [Basis #711](https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/76bb7ee25c2cd5ef81055edaf049642e33a81972). Vorabplan für SW112–120. Die STOP-Entscheide [SW85](../sw81_sw90_v1_0/SW85.md), [SW95](../sw91_sw100_v1_0/SW95.md) und [SW105](../sw101_sw110_v1_0/SW105.md) sowie ihre jeweils vier ausgelassenen Folgeschritte bleiben unverändert.
+
+## Pflicht und Fehlergrenze
+
+[SW101](../sw101_sw110_v1_0/Pruefplan.md) mit SW91, SW81, SW71, SW61 und allen früheren Pflichten bleibt bindend. Eine bis 36 000 vollständige IDs, START und vier Datenleitungen, endliche Vereinigungen von 3-ns-Rechtecken ohne Mindestpause. Elektrische Belegung durch steigende 250-mV-Querungen, intakte isolierte 5-ns-Kontrollen mit mindestens 20 ns Ruhe pro Leitung im Toleranzband und nominelle ehrliche Kontrollen bleiben erforderlich. Alle bisherigen Sperren, externe Bindung, Rücklesung vor Öffnung der Zuordnung und striktes SW16 bleiben bestehen. Keine ID-Auswahl.
+
+Massgebend ist die an der Zellgrenze ankommende P-Abtastanforderung t_i für Index i. Sie wird vor der lokalen Schreibfreigabe abgezweigt. Bei unterbliebenem Schreiben gilt derselbe Zeitpunkt, bei fehlender Anforderung sperrt die Aufsicht. Bei jeder Freigabe muss das gespeicherte Bit dem am belasteten Eingang D zu t_i anliegenden Pegel entsprechen. An einer Querung sind beide Entscheidungen möglich. Keine Mindestdauer interner Fehler.
+
+Ein beliebig gestörter Zweig einschliesslich C oder gemeinsamer A/B-Ersatz wie SW101. C enthält seinen Komparator, Ausgänge, D, P mit Setzlogik und beiden Schienen, Übergaberegister und Q. Ein C-Fehler darf mehrere interne Wirkungen haben, auch einen kurzen D-Wechsel und eine falsche Setzrichtung bei korrektem Reset. Kein unzulässiger Einfluss auf andere Zweige oder deren Last. J und R bleiben unverändert. Der neue Beobachter E ist ein eigener Zweig mit eigener Versorgung, Uhr, Ereignisspeicher und Abzügen. E kann selbst der defekte Zweig sein. Gleichzeitiger Ersatz C und E oder C und J, A/B/C sowie eine beliebig falsche externe Epoche sind externe Kontrollen. Vertraut bleiben Plan, externe Aufsicht, Verwahrung und Leser. Keine Annahme über die Wahrheit einer formell gültigen Quittung.
+
+## Elektrisches und zeitliches Modell
+
+Alle neuen Zahlen sind hypothetische Entwurfswerte. D treibt am P-Abgriff jetzt einen komplementären Eingang zur Auswahl genau einer Setzleitung. Zusätzliche effektive Kapazität gegenüber SW101 5–10 fF, bestehende Last 0–100 fF plus J 10–20 fF, 20–30 Ω, kein Gleichstrom, halbe Logikschwelle, 1 ps feste Kompensation. Keine Rückwirkung hinter den isolierten Treibern auf den analogen Anschluss. Die Ausgangsschienen treiben getrennte isolierte Beobachtereingänge von je 10–20 fF über 20–30 Ω. Ihre Einschwingzeiten sind in den unten angegebenen Zeiten an den Beobachtungspunkten enthalten. Überprüfe Sprung, kurze Pulse und Belastungsgrenzen getrennt.
+
+Soll s_i = 750 + 1000 i ps ab Beginn des 20-ns-Vorlaufs. Nachlauf 40 ns. Alle Zeitwerte im Folgenden in ps. Unveränderte Uhren mit Abstand 32 µs, Endmarke, umkehrbarer Drift 1 ppm, Anfang ±16, Referenz ±4, Messung ±2, Fenster ±16. Gemeinsame Phase für P und Q. Lokale Fehler je ±11, für P zusätzlich ±0,5 für J und neu ±0,25 für den Eingang der Zweischienenzelle. Effektive Entwurfsforderungen, auch für Folgen. Kompensierte D-Zeit wie SW101, Lastanteil jeweils nur einmal berücksichtigen. ±50 und mindestens 900 Erholungsabstand zwischen zwei Anforderungen bleiben bindend. J behält Pegel- und Flankenpfad mit 40 Bestätigung und ±120 Veto.
+
+## Ablauf und Beobachtung
+
+Erste Zelle je Leitung vor Armierung leer. Bei erneut gleichem Wert muss ein neuer Übergang erfolgen. Keine direkte Wiederverwendung eines Restwerts. Folgende fünf Ereignisse sind je Probe vorgeschrieben, Zeiten bezogen auf t_i. Werte in Klammern sind die nominalen Testzeiten.
+
+1. Leerprüfung 00 bei −180 bis −160 (−170).
+2. Aus D zu t_i wird eine Schiene gesetzt. Genau ein Wechsel aus 00 nach 01 für Null oder 10 für Eins bei +110 bis +140 (125). 00 nach Frist, 11 oder weitere bestätigte Wechsel sperren.
+3. Übernahme in ein getrenntes, indiziertes Übergaberegister und Rücklesung beider Schienen bei +260 bis +290 (275). Die Kopie speist den bisherigen P-Transport nach SW73.
+4. E quittiert nach übereinstimmendem Rücklesen bei +410 bis +440 (425). Quittung bindet Serie, Leitung, Adresse und Code. Dies ist die lokale Übergabe. Die vollständige externe Verwahrung wird zusätzlich am Serienende geprüft.
+5. Erst nach Quittung löschen und 00 bestätigen bei +570 bis +600 (585). Vor der nächsten Leerprüfung mindestens 150 Erholung nach bestätigter Löschung. Nach letzter Probe separat auslaufen lassen. Kein vorzeitiger Reset des Protokolls.
+
+E beobachtet die isolierten Schienen und den Übergabecode. Seine Ereignisstufe bestätigt Schienenwechsel nach 20 durchgehenden ps am neuen Pegel und ist dann wieder bereit. Kürzere Glitches können unbeobachtet bleiben. Setz- und Löschzeiten oben bezeichnen bestätigte Ereignisse. Pegelprüfungen an Leer- und Übergabepunkt sind zusätzlich erforderlich. E liest keine wahren D-Bits. E-Zeitmarken an den fünf Ereignissen haben eigene Phase wie oben, lokal ±4, gerundet auf 1 ps mit halber Stufe aufwärts. Als Leserfenster gelten die fünf angegebenen Intervalle, jetzt relativ zu s_i und beidseitig erweitert um 93. Reihenfolge strikt auch zwischen aufeinanderfolgenden Adressen. Für den letzten Auslauf wird die Phase von der Endmarke mit demselben Driftlimit fortgesetzt.
+
+Ein vollständiger E-Beleg pro Serie, Leitung und Index mit den fünf Zeiten, Zuständen, Übergangszahl und Quittung. Vor Freigabe sind Zähler, Adressen, Zeitfenster, Frische, Rückstellung, Code, Quittung, beide Abzüge gegen das eingefrorene Original und die dekodierten P-Daten zu prüfen. Kein Mehrheitsentscheid. Fehlende, ungültige, mehrfache, veraltete, verspätete Meldungen, Referenz-, Versorgungs-, Speicher- oder Vergleichsfehler sperren die ganze Serie. Schlussbarriere wie SW101 frühestens Ende plus 2 µs und erst nach allen Quittungen und Prüfungen. Keine Quittung innerhalb der jeweiligen Frist sperrt. Nach externer Bestätigung Gesamtreset.
+
+## Arbeitsfolge und Entscheid
+
+SW112 unabhängige Mathematik und Raster zu Last, Zeit, Erholung und Grenzen. SW113 ausführbare Zelle mit Terminal und Fehlertests. SW114 unabhängige Gegenrechnung bis zur tatsächlichen Entscheidung. Vergleiche A korrektes Wiederholen, B stehen gebliebener Wert oder ausgefallenes Schreiben, C falsche gültige Schiene nach sauberem Reset, jeweils beide Richtungen. Prüfe identische sichtbare Vollserien, SW105 bei 23 und 26 sowie kürzere Störungen, SW85, SW95, Halten, Doppelimpulse, gemeinsame Störungen und alle drei öffentlichen SW69-Läufe. Programme, Nachweise und Agentengegenproben vor Entscheid separat publizieren.
+
+SW115 eigener bindender Commit. PASS nur bei allgemeinem Nachweis sämtlicher Pflichten, einschliesslich Zeit, Belegung, Bitübernahme, Beleg, rechtzeitiger Sperre und Nutzbarkeit. Endliche Suche oder pauschales Veto reichen nicht. Ein zulässiges Gegenbeispiel ergibt STOP, offene Beweispflicht ohne Gegenbeispiel HOLD. Keine nachträgliche Lockerung. Nur nach PASS SW116 Toleranzen, SW117 Durchsatz und Rückstau, SW118 freie FPGA-Teilsynthese, SW119 neuer vorab festgelegter Blindtest. Nach Scheitern Folgeschritte bis SW119 einzeln NOT_RUN. SW120 immer mit Bilanz, Grenzen und nächster Frage. Keine experimentelle oder QKD-Freigabe.
