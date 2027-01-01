@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QED · SW121–SW130
+
+**SW125 PASS for the impossibility theorem.** Under the SW111 fault and measurement model, no downstream reader can both preserve all mandatory controls and guarantee faithful capture. The physical source of the missing information remains open. SW115 stays stopped and SW130 keeps experimental preparation on hold.
+
+[Observability of the first bit capture](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw121_sw130_v1_0/index.html#en) · [Proof and offline replay](research/x6_qed/sw121_sw130_v1_0/README.md)
+
 ## X6-QED · SW111–SW120
 
 **SW115 STOP for dual-rail capture.** The monitor detects a stale rail and a missing write. A fresh transition on the wrong rail can still produce a genuine acknowledgement. Both polarities passed the reader with the same 36,000 outcomes as the healthy control. SW116–119 were skipped. SW120 keeps experimental preparation on hold.

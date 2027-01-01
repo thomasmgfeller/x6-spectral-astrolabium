@@ -1,0 +1,67 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X6-QED · SW121–SW130 · Beobachtbarkeit / Observability</title><style>
+*{box-sizing:border-box}body{margin:auto;background:#f6f6f0;color:#142e37;font:17px/1.55 system-ui,sans-serif}main,nav{max-width:820px;margin:auto;padding:0 22px}nav,footer{display:flex;align-items:center;gap:1em;flex-wrap:wrap;padding-block:20px;border-bottom:1px solid #a5bcb9}a{color:#006568;text-underline-offset:4px}nav a:first-child{margin-right:auto;font-weight:bold}article{padding:40px 0}article+article{border-top:2px solid #14323b}h1,h2{letter-spacing:-.03em;line-height:1.15;text-wrap:balance}h1{font-size:clamp(32px,6vw,50px);margin:18px 0}h2{font-size:1.35em;margin:1.6em 0 .4em}small{font:bold 14px monospace;color:#006568}strong{color:#a0321e}p{margin:10px 0 16px}figure{margin:22px 0;background:#10323e;color:white;padding:18px;border-radius:10px}svg{width:100%;display:block}figcaption,footer,nav{font-size:.9em}figcaption{color:#def3eb}table{border-collapse:collapse;width:100%;font-size:.94em;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid #aac1bd;padding:7px 4px}th:first-child,td:first-child{text-align:left}th{background:#dbeae6}td:last-child{font-weight:bold}footer{border-top:1px solid #a5bcb9;border-bottom:none}code{font-family:monospace} @media(max-width:550px){body{font-size:16px}table{font-size:.8em}figure{padding:9px}nav{gap:.75em}article{padding:26px 0}}@page{size:A4;margin:15mm 17mm} @media print{body{font-size:10.4pt;background:white;line-height:1.36;print-color-adjust:exact}nav,footer{display:none}main{padding:0}article{padding:0}article+article{break-before:page;border:0}h1{font-size:25pt}h2{margin-top:1em}figure{margin:10px 0;padding:10px}p{margin:6px 0}svg{height:133px}td,th{padding:4px}small{font-size:10pt}}
+.ledger td,.ledger th{text-align:left}.ledger td:first-child{white-space:nowrap}section{margin-top:3em}figure strong{color:#ffce8a}figure p{font-size:1.25em;font-variant-numeric:tabular-nums} @media print{section{break-before:page;margin:0}.ledger td{padding:7px 5px}}</style><nav><a href="../../../de/index.html">X6 DE</a><a href="../../../index.html">X6 EN</a><a href="#de">Deutsch</a><a href="#en">English</a><a href="X6_QED_SW121_SW130.pdf">PDF</a><a href="X6_QED_SW121_SW130_Pruefpaket.zip">Offline ZIP</a><a href="SHA256SUMS">SHA-256</a><a href="status.json">Status</a></nav><main><article id="de" lang="de"><small>X6-QED &nbsp; / &nbsp; SW121–SW130 &nbsp; / &nbsp; 2027-01-01 &nbsp; / &nbsp; DE</small>
+<h1>Was kann der Leser über das erste Bit wissen?</h1>
+<p><strong>SW125 · PASS für Satz T</strong> · Bei unveränderter Messung nach SW111 kann kein nachgelagerter Leser alle intakten Pflichtkontrollen zulassen und zugleich jedes falsch übernommene Bit erkennen. Die Zweischienenzelle bleibt gestoppt.</p>
+<h2>Dieselbe Quittung bei zwei verschiedenen Eingängen</h2>
+<p>START, Adresse 26. Zur P-Anforderung bei 6750 ps liegt der gestörte Eingang tief. Der C-Zweig setzt nach echtem Reset die Schiene für Eins. Der Wächter J tastet erst bei 6766 ps ab. Für eine Flankenmeldung müsste der Gegenpegel 40 ps anhalten.</p>
+<figure><svg role="img" aria-label="P trifft den Einbruch und J verpasst ihn" viewBox="0 0 620 188">
+<g font-family="sans-serif" font-size="18" fill="white">
+<rect x="255" y="36" width="160" height="117" fill="#344e56"/>
+<text x="8" y="62">D intakt</text><text x="8" y="120">D gestört</text>
+<path d="M135 56H580" stroke="#8fe2c5" stroke-width="5"/>
+<path d="M135 109H255V143H415V109H580" fill="none" stroke="#ffc381" stroke-width="5"/>
+<path d="M335 30V158 M463 30V158" stroke="white" stroke-dasharray="4 5" stroke-width="2"/>
+<g text-anchor="middle"><text x="335" y="22">P · 6750</text><text x="463" y="22">J · 6766</text>
+<text x="255" y="177">6740</text><text x="415" y="177">6760</text><text x="560" y="177">ps</text></g></g></svg>
+<figcaption>Der 20-ps-Einbruch liegt zwischen den J-Proben. Beide Verläufe liefern Code 10 und eine gültige Quittung bei 7175 ps. Zeiten ab ID-Beginn.</figcaption></figure>
+<h2>Warum weitere Abfragen nicht helfen</h2>
+<p>Die beiden Modellverläufe liefern alle zugänglichen Ausgaben zu denselben Zeiten. Bei gleicher Vorgeschichte und gleichen privaten Zufallszahlen stellt der Leser dieselben Fragen und erhält dieselben Antworten. Er müsste auch die vorgeschriebene intakte Serie sperren, um diesen Fehler sicher zu stoppen.</p>
+<p>Der Beweis setzt die Messstellen und Fehlergrenzen von SW111 voraus. Ein neuer Zugang vor der Schienenwahl oder ein Eingriff in die Messung wäre gesondert zu prüfen.</p>
+<section><small>X6-QED &nbsp; / &nbsp; SW126–SW130 &nbsp; / &nbsp; DE</small>
+<h1>Sperren oder rekonstruieren?</h1>
+<p>Sechs Varianten der intakten 5-ns-Kontrolle änderten je ein Eingangsbit. Alle sichtbaren Aufzeichnungen, 36 000 Ergebnisse je Variante und die SW16-Wertung blieben gleich. Die Rechnung umfasst keine Labormessungen.</p>
+<table><tr><th>Index</th><th>Breite in ps</th><th>D gestört</th><th>Gespeichert</th></tr>
+<tr><td>23</td><td>20 / 2 / 0,000001</td><td>1</td><td>0</td></tr>
+<tr><td>26</td><td>20 / 2 / 0,000001</td><td>0</td><td>1</td></tr></table>
+<h2>Zwei Zustände für das reine Veto</h2>
+<p>Ein rechtzeitiger, zuverlässiger Gleichheitsentscheid über Eingang und gespeichertes Wort würde als Bitveto genügen. Wie ein unabhängiger Sensor diesen Entscheid erzeugen könnte, bleibt offen. Ein um 4 ps versetzter Zusatzabgriff und ein Melder mit 3 ps Ansprechdauer verfehlen gemeinsam einen 0,5-ps-Puls.</p>
+<h2>14 400 300 Bit für das ganze Wort</h2>
+<p>Das Modell erlaubt innerhalb eines defekten C-Zweigs eine beliebige Auswahl kurzer Störungen. Jede Teilmenge der 14 400 300 Bitpositionen kann abweichen, ohne die Ausgaben zu ändern. Um auch auf gesperrten Serien alle Eingangsbits zu rekonstruieren, braucht man im schlimmsten Fall ebenso viele Bit zusätzliche Information. Das ist keine Vorgabe für die Zahl der Leitungen.</p>
+<h2>SW130 · Experimentelle Vorbereitung HOLD</h2>
+<p>SW85, SW95, SW105 und SW115 bleiben STOP. Keine Hardware-, Labor-, Photonen- oder QKD-Freigabe. Die nächste Frage ist, welche physikalische Grösse einen Fehler vor der Schienenwahl rechtzeitig und unabhängig melden könnte.</p>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/x6_qed/sw121_sw130_v1_0/">Studie, Beweis und Programme · GitHub</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/x6_qed/sw121_sw130_v1_0/SW125.md">SW125</a></p>
+<p>Im entpackten Studienordner &nbsp; <code>python3 -IBS verify.py</code></p></section>
+<footer><a href="X6_QED_SW121_SW130.pdf">PDF</a><a href="X6_QED_SW121_SW130_Pruefpaket.zip">Offline ZIP</a><a href="SHA256SUMS">SHA-256</a><a href="status.json">Status</a><a href="#en">English</a></footer></article><article id="en" lang="en"><small>X6-QED &nbsp; / &nbsp; SW121–SW130 &nbsp; / &nbsp; 2027-01-01 &nbsp; / &nbsp; EN</small>
+<h1>What can the reader know about the first bit?</h1>
+<p><strong>SW125 · PASS for theorem T</strong> · With the SW111 measurement interface unchanged, no downstream reader can accept all required healthy controls while detecting every incorrectly captured bit. The dual-rail design remains stopped.</p>
+<h2>Two different inputs, one acknowledgement</h2>
+<p>START, index 26. The disturbed input is low at the P request at 6750 ps. After a genuine reset the faulty C branch sets the rail for one. Monitor J samples at 6766 ps. Its edge detector requires 40 ps at the opposite level.</p>
+<figure><svg role="img" aria-label="P sees the dip and J misses it" viewBox="0 0 620 188">
+<g font-family="sans-serif" font-size="18" fill="white">
+<rect x="255" y="36" width="160" height="117" fill="#344e56"/>
+<text x="8" y="62">Healthy D</text><text x="8" y="120">Faulty D</text>
+<path d="M135 56H580" stroke="#8fe2c5" stroke-width="5"/>
+<path d="M135 109H255V143H415V109H580" fill="none" stroke="#ffc381" stroke-width="5"/>
+<path d="M335 30V158 M463 30V158" stroke="white" stroke-dasharray="4 5" stroke-width="2"/>
+<g text-anchor="middle"><text x="335" y="22">P · 6750</text><text x="463" y="22">J · 6766</text>
+<text x="255" y="177">6740</text><text x="415" y="177">6760</text><text x="560" y="177">ps</text></g></g></svg>
+<figcaption>The 20 ps dip falls between J samples. Both traces produce code 10 and a valid acknowledgement at 7175 ps. Times relative to the start of the ID.</figcaption></figure>
+<h2>Why more queries cannot help</h2>
+<p>Both model histories deliver all accessible outputs at the same times. Given the same history and private random choices the reader asks the same questions and receives the same replies. Reliably blocking this error would also block the mandatory healthy run.</p>
+<p>The proof relies on the SW111 measurement points and fault model. A new signal from before rail selection or an intervention in sensing would require separate analysis.</p>
+<section><small>X6-QED &nbsp; / &nbsp; SW126–SW130 &nbsp; / &nbsp; EN</small>
+<h1>Reject or reconstruct?</h1>
+<p>Each of six variants of the healthy 5 ns control changed one input bit. All visible records, 36,000 outcomes per variant and the SW16 score stayed identical. The work uses no laboratory measurements.</p>
+<table><tr><th>Index</th><th>Width in ps</th><th>Faulty D</th><th>Stored</th></tr>
+<tr><td>23</td><td>20 / 2 / 0.000001</td><td>1</td><td>0</td></tr>
+<tr><td>26</td><td>20 / 2 / 0.000001</td><td>0</td><td>1</td></tr></table>
+<h2>Two states for a veto alone</h2>
+<p>A timely, reliable decision on equality of the input and stored words would suffice to veto bit errors. How an independent device could produce it remains open. An additional sample displaced by 4 ps and a detector requiring 3 ps both miss a 0.5 ps pulse.</p>
+<h2>14,400,300 bits for the whole word</h2>
+<p>The model allows an arbitrary pattern of brief disturbances within one faulty C branch. Any subset of 14,400,300 input bits can differ without changing outputs. Reconstructing all inputs even on rejected runs requires that many additional bits of information in the worst case. This does not specify a wire count.</p>
+<h2>SW130 · Experimental preparation HOLD</h2>
+<p>SW85, SW95, SW105 and SW115 remain stopped. No hardware, laboratory, photon or QKD clearance. Which physical observable could independently signal an error before rail selection in time?</p>
+<p><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/x6_qed/sw121_sw130_v1_0/">Study, proof and code · GitHub</a> · <a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/blob/main/research/x6_qed/sw121_sw130_v1_0/SW125.md">SW125</a></p>
+<p>In the extracted study directory &nbsp; <code>python3 -IBS verify.py</code></p></section>
+<footer><a href="X6_QED_SW121_SW130.pdf">PDF</a><a href="X6_QED_SW121_SW130_Pruefpaket.zip">Offline ZIP</a><a href="SHA256SUMS">SHA-256</a><a href="status.json">Status</a><a href="#de">Deutsch</a></footer></article></main></html>
