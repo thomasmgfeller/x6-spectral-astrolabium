@@ -19,6 +19,8 @@ X6 Spectral Astrolabium is an open research hub for signals, graphs and causal o
 
 [X6-QED · SW55 PASS in the model, hardware on hold](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw51_sw60_v1_0/#en)
 
+[X6-QED · Can current direction verify bit capture?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw171_sw180_v1_0/#en)
+
 [X6-QED · Can every current at the storage input be limited?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw161_sw170_v1_0/#en)
 
 [X6-QED · Can the input be protected against a bit error?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw151_sw160_v1_0/#en)

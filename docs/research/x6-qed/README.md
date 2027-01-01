@@ -4,6 +4,12 @@
 
 **Geprüfte GitHub-Basis** `thomasmgfeller/x6-spectral-astrolabium` auf `main`, Commit `8f55867de35233b760594fdf6468b729f5706833`. Der [photonische Zwei-Qubit-Versuchsaufbau](../../../experiments/photonic-two-qubit/README.md) verlinkt diesen Nachtrag unter „Einstieg und Unterlagen“.
 
+## Stromrichtung bei der ersten Bitübernahme SW171–SW180 · 1. Januar 2027
+
+**SW175 STOP für R.** Zwei Richtungswerte erkennen sechs von 16 gezielten Störungen. Zehn Fehlfreigaben zeigen identische vollständige Aufzeichnungen. SW176–179 entfallen. Die experimentelle Vorbereitung bleibt bei SW180 auf HOLD.
+
+[Studie](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw171_sw180_v1_0/index.html#de) · [Nachweise und Prüfpaket](../../../research/x6_qed/sw171_sw180_v1_0/README.md)
+
 ## Stromgrenzen am Speichereingang SW161–SW170 · 1. Januar 2027
 
 **SW165 STOP für alle drei Varianten.** Im Modell kann ein einzelner Fehler im C-Zweig das Eingangsbit ändern, während die Zelle den bisherigen Wert speichert. Trotz Strombegrenzung, galvanischer Trennung oder Ladungsbegrenzung gibt der jeweilige Leser alle 36 000 IDs frei. Die sichtbaren Daten stimmen mit der intakten Kontrolle überein. SW166–169 entfallen. Die experimentelle Vorbereitung bleibt bei SW170 auf HOLD.
