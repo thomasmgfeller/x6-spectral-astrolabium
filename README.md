@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QED · SW131–SW140
+
+**SW135 STOP for all four candidates.** Voltage, charge and pending-edge monitors reject the earlier 20 ps excursion. At an admissible load a 0.5 ps excursion escapes even the combined veto in both polarities. SW140 keeps experimental preparation on hold.
+
+[Three sensing paths for an independent veto](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw131_sw140_v1_0/index.html#en) · [Evidence and offline replay](research/x6_qed/sw131_sw140_v1_0/README.md)
+
 ## X6-QED · SW121–SW130
 
 **SW125 PASS for the impossibility theorem.** Under the SW111 fault and measurement model, no downstream reader can both preserve all mandatory controls and guarantee faithful capture. The physical source of the missing information remains open. SW115 stays stopped and SW130 keeps experimental preparation on hold.
