@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QED · SW181–SW190
+
+Can separate counts of charge entering and leaving the storage input verify a captured bit? The study compares a single window, two windows split at the request, and voltage bounds across the sampling interval. SW185 stopped all three devices. Each accepted four faulty series that looked identical to the required intact control. Experimental preparation remains on hold.
+
+[How much charge flows when a bit is stored?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw181_sw190_v1_0/index.html#en) · [Evidence and offline replay](research/x6_qed/sw181_sw190_v1_0/README.md)
+
 ## X6-QED · SW171–SW180
 
 **SW175 STOP for R.** Two current measurements detected six of 16 targeted faults. Ten faulty series matched the healthy record in full. SW176–179 were skipped. SW180 keeps experimental preparation on hold.
