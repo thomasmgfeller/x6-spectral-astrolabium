@@ -4,6 +4,12 @@
 
 **Geprüfte GitHub-Basis** `thomasmgfeller/x6-spectral-astrolabium` auf `main`, Commit `8f55867de35233b760594fdf6468b729f5706833`. Der [photonische Zwei-Qubit-Versuchsaufbau](../../../experiments/photonic-two-qubit/README.md) verlinkt diesen Nachtrag unter „Einstieg und Unterlagen“.
 
+## Mindestfläche eines Bitwechsels SW141–SW150 · 1. Januar 2027
+
+**SW145 STOP für beide Thesen.** Im Fehlermodell von SW141 kann eine Spannungsabweichung mit beliebig kleiner Zeitfläche das Eingangsbit ändern. Für jede vorab festgelegte endliche Gruppe der untersuchten Flächenmessungen können alle Anzeigen mit denen einer intakten Pflichtkontrolle übereinstimmen. SW146–149 entfallen. SW150 belässt die experimentelle Vorbereitung auf HOLD.
+
+[Studie](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw141_sw150_v1_0/index.html#de) · [Nachweise und Prüfpaket](../../../research/x6_qed/sw141_sw150_v1_0/README.md)
+
 ## Drei Messwege für ein unabhängiges Veto SW131–SW140 · 1. Januar 2027
 
 **SW135 STOP für alle vier Kandidaten.** Bei 0,5 ps Gegenpuls kann die Zelle trotz unauffälligem Spannungsfenster, Ladungscode und Flankenwächter das falsche Bit speichern. SW136–139 entfallen. SW140 belässt die experimentelle Vorbereitung auf HOLD.
