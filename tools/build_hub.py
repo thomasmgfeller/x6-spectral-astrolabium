@@ -806,6 +806,11 @@ def home(path, data, content, lang):
     body += link(rel(path, width_path) + '#' + lang,
                  'X6-QED · Pulsverlauf und unabhängige Breitenmessung' if lang == 'de' else 'X6-QED · Pulse waveform and independent width measurement',
                  **{'class': 'button secondary qed-width-launch'})
+    input_path = 'research/x6_qed/sw101_sw110_v1_0/index.html'
+    input_label = ('X6-QED · Überwachung am Speichereingang' if lang == 'de'
+                   else 'X6-QED · Monitoring the register input')
+    body += link(rel(path, input_path) + '#' + lang, input_label,
+                 **{'class': 'button secondary qed-input-launch'})
     window_path = 'research/x6_qed/sw91_sw100_v1_0/index.html'
     window_label = ('X6-QED · Flankenfenster und Bilanz SW01–SW100' if lang == 'de'
                     else 'X6-QED · Edge window and review SW01–SW100')
@@ -1163,6 +1168,7 @@ def home(path, data, content, lang):
     md += '[' + minimum_label + '](' + canonical('research/x6_qed/sw41_sw50_v1_0/index.html') + '#' + lang + ')\n\n'
     width_label = 'X6-QED · SW55 PASS im Modell, Hardware HOLD' if lang == 'de' else 'X6-QED · SW55 PASS in the model, hardware on hold'
     md += '[' + width_label + '](' + canonical('research/x6_qed/sw51_sw60_v1_0/index.html') + '#' + lang + ')\n\n'
+    md += '[' + input_label + '](' + canonical(input_path) + '#' + lang + ')\n\n'
     md += '[' + window_label + '](' + canonical(window_path) + '#' + lang + ')\n\n'
     registers_label = 'X6-QED · SW81–SW90 · Zwei Register am Komparator' if lang == 'de' else 'X6-QED · SW81–SW90 · Two registers at the comparator'
     md += '[' + registers_label + '](' + canonical('research/x6_qed/sw81_sw90_v1_0/index.html') + '#' + lang + ')\n\n'

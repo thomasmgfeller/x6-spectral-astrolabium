@@ -4,6 +4,12 @@
 
 **Geprüfte GitHub-Basis** `thomasmgfeller/x6-spectral-astrolabium` auf `main`, Commit `8f55867de35233b760594fdf6468b729f5706833`. Der [photonische Zwei-Qubit-Versuchsaufbau](../../../experiments/photonic-two-qubit/README.md) verlinkt diesen Nachtrag unter „Einstieg und Unterlagen“.
 
+## Überwachung am Speichereingang SW101–SW110 · 1. Januar 2027
+
+**SW105 STOP für I.** Eine 20 ps kurze Störung direkt am Speichereingang kann dem intakten Wächter entgehen. Bei verpasster Übernahme bleiben alle Beobachtungen einer vollständigen Kontrolle mit 36 000 IDs unverändert. SW106–109 entfallen. SW110 belässt die experimentelle Vorbereitung auf HOLD.
+
+[Studie](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw101_sw110_v1_0/index.html#de) · [Nachweise und Prüfpaket](../../../research/x6_qed/sw101_sw110_v1_0/README.md)
+
 ## Flankenfenster SW91–SW100 · 1. Januar 2027
 
 **SW95 STOP für H.** Der unabhängige Messweg R sperrt alle 20 Fälle aus SW85. Im vollen Modell kann eine Störung im Zweig C die Komparatorschwelle verschieben und eine Übernahme verhindern. R sieht am Anschluss reguläre Flanken. Der Leser akzeptiert eine gespeicherte Eins, obwohl am Registereingang eine Null anlag. Im separaten Versuch mit 36 000 IDs blieb die Wertung unverändert. SW85 bleibt STOP für G. SW96 bis SW99 entfielen. SW100 belässt die experimentelle Vorbereitung auf HOLD.

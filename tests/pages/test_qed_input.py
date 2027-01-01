@@ -1,0 +1,47 @@
+"""Check SW101–110 links and replay the public download in isolation."""
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[2]
+STUDY = Path("research/x6_qed/sw101_sw110_v1_0")
+NAME = "X6_QED_SW101_SW110"
+
+
+class RegisterInputStudy(unittest.TestCase):
+    def test_download(self):
+        folder = ROOT / STUDY
+        manifest = folder / "SHA256SUMS"
+        expected = sorted(
+            hashlib.sha256(f.read_bytes()).hexdigest() + "  " + f.name
+            for f in folder.iterdir() if f.is_file() and f != manifest
+        )
+        self.assertEqual(sorted(manifest.read_text().splitlines()), expected)
+        sources = {f.relative_to(ROOT) for f in folder.iterdir() if f.is_file() and f.suffix != ".zip"}
+        sources.update(Path(p) for p in json.loads((folder / "reference.json").read_bytes()))
+        with tempfile.TemporaryDirectory() as temp:
+            with zipfile.ZipFile(folder / (NAME + "_Pruefpaket.zip")) as archive:
+                self.assertEqual(sorted(archive.namelist()), sorted(
+                    NAME + "/" + p.as_posix() for p in [*sources, Path("START.txt")]
+                ))
+                archive.extractall(temp)
+            package = Path(temp) / NAME
+            for path in sources:
+                # The external manifest additionally covers the ZIP itself.
+                if ROOT / path != manifest:
+                    self.assertEqual((package / path).read_bytes(), (ROOT / path).read_bytes(), path)
+            subprocess.run([sys.executable, "-IBS", "verify.py", "--quick"], cwd=package / STUDY, check=True)
+
+    def test_navigation(self):
+        target = STUDY.as_posix() + "/"
+        for lang, folder, prefix in (("en", ROOT, ""), ("de", ROOT / "de", "../")):
+            html = (folder / "index.html").read_text()
+            markdown = (folder / "index.md").read_text()
+            self.assertEqual(html.count("qed-input-launch"), 1)
+            self.assertEqual(html.count(f'href="{prefix}{target}index.html#{lang}"'), 1)
+            self.assertEqual(markdown.count(f"/{target}#{lang})"), 1)
