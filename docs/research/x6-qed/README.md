@@ -4,6 +4,12 @@
 
 **Geprüfte GitHub-Basis** `thomasmgfeller/x6-spectral-astrolabium` auf `main`, Commit `8f55867de35233b760594fdf6468b729f5706833`. Der [photonische Zwei-Qubit-Versuchsaufbau](../../../experiments/photonic-two-qubit/README.md) verlinkt diesen Nachtrag unter „Einstieg und Unterlagen“.
 
+## Flankenfenster SW91–SW100 · 1. Januar 2027
+
+**SW95 STOP für H.** Der unabhängige Messweg R sperrt alle 20 Fälle aus SW85. Im vollen Modell kann eine Störung im Zweig C die Komparatorschwelle verschieben und eine Übernahme verhindern. R sieht am Anschluss reguläre Flanken. Der Leser akzeptiert eine gespeicherte Eins, obwohl am Registereingang eine Null anlag. Im separaten Versuch mit 36 000 IDs blieb die Wertung unverändert. SW85 bleibt STOP für G. SW96 bis SW99 entfielen. SW100 belässt die experimentelle Vorbereitung auf HOLD.
+
+[Flankenfenster und Bilanz SW01–SW100](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw91_sw100_v1_0/index.html#de) · [Nachweise und Prüfpaket](../../../research/x6_qed/sw91_sw100_v1_0/README.md)
+
 ## Zwei Register am Komparator SW81–SW90 · 1. Januar 2027
 
 **SW85 STOP für G.** Im Modell kann das Signal in den 4 ps zwischen den beiden Abtastungen die Schwelle überschreiten. Hält das spätere Register den alten Wert, stimmen beide Aufzeichnungen überein und der Leser gibt ein falsches Bit frei. Die Zeitschranke von 49 ps setzt voraus, dass die zusätzliche Ausgangslast das angenommene Fehlerbudget einhält. SW86 bis SW89 entfielen. SW90 belässt Hardware und Labor auf HOLD.

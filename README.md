@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QED · SW91–SW100
+
+**SW95 STOP for design H.** The independent edge monitor blocks all 20 cases from SW85. In the full model, a fault in branch C can shift its comparator threshold and cause a missed capture. The monitor sees the normal input waveform while the reader accepts a stored one where the register input was zero. The score stayed unchanged in the separate 36,000-ID test. SW96–99 were skipped. SW100 keeps experimental work on hold.
+
+[Edge window and review SW01–SW100](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw91_sw100_v1_0/index.html#en) · [Evidence and offline replay](research/x6_qed/sw91_sw100_v1_0/README.md)
+
 ## X6-QED · SW81–SW90
 
 **SW85 STOP for design G.** In the model, a signal can cross the threshold during the 4 ps between two samples. If the later register keeps its previous bit, both records agree and the reader accepts an incorrect bit. The timing bound of 49 ps depends on the assumed output load budget. SW90 keeps hardware and laboratory work on hold.
