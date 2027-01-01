@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QED · SW101–SW110
+
+**SW105 STOP for design I.** A 20 ps change at the register input can fall between observations. When P holds the preceding bit, the independent monitor and all stored records can match a healthy 36,000-ID series. SW106–109 were skipped. SW110 keeps experimental preparation on hold.
+
+[Monitoring the register input](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw101_sw110_v1_0/index.html#en) · [Evidence and offline replay](research/x6_qed/sw101_sw110_v1_0/README.md)
+
 ## X6-QED · SW91–SW100
 
 **SW95 STOP for design H.** The independent edge monitor blocks all 20 cases from SW85. In the full model, a fault in branch C can shift its comparator threshold and cause a missed capture. The monitor sees the normal input waveform while the reader accepts a stored one where the register input was zero. The score stayed unchanged in the separate 36,000-ID test. SW96–99 were skipped. SW100 keeps experimental work on hold.

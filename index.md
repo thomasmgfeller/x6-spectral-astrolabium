@@ -19,6 +19,8 @@ X6 Spectral Astrolabium is an open research hub for signals, graphs and causal o
 
 [X6-QED · SW55 PASS in the model, hardware on hold](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw51_sw60_v1_0/#en)
 
+[X6-QED · Monitoring the register input](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw101_sw110_v1_0/#en)
+
 [X6-QED · Edge window and review SW01–SW100](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw91_sw100_v1_0/#en)
 
 [X6-QED · SW81–SW90 · Two registers at the comparator](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw81_sw90_v1_0/#en)
