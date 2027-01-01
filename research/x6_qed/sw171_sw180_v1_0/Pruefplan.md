@@ -1,0 +1,29 @@
+# SW171 · Kann die Reihenfolge der Ströme die erste Übernahme belegen?
+
+1. Januar 2027 · Vor der Auswertung · [Basis #717](https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/b697e7424c75b2aa534ea540d259f149c3681dea)
+
+## Vertrag und Ziel
+
+[SW161](../sw161_sw170_v1_0/Pruefplan.md) und alle dort fortgeführten Pflichten ab SW61 bleiben bindend. Keine Revision alter Entscheide. Für jede erlaubte Anregung, Last, Zeitlage, Toleranz und jeden zugelassenen Fehler muss jede Freigabe die elektrische Zuordnung am Anschluss (steigende 250-mV-Querungen), sämtliche Bits D am belasteten Eingang gegen lokale Masse zur tatsächlich ankommenden P-Anforderung und die gesamte Belegkette erhalten. Zeitpunkt vor der Schienenwahl auch bei verpasstem Schreiben. Schwelle halber fester Hub U, Gleichheit beidseitig. Fehlende Anforderung sperrt. Vollständige 1 bis 36 000 IDs, fünf Leitungen mit Vor- und Nachlauf, alle Sperren, 32 µs Referenzen, Drift mit Umkehr, ±50 ps, Erholung ≥900 ps, Bindung, zwei Abzüge, Rücklesung und strikt SW16. Intakte Kontrollen einschliesslich isolierter 3-ns-Impulse ab 5 ns mit ≥20 ns Ruhe im ganzen Toleranzband sowie bisherige nominelle Pflichtserien müssen nutzbar sein. Eine statistisch negative Serie ist auswertbar.
+
+Ein beliebig defekter Zweig, insbesondere C mit lokaler Einspeisung, P-Schienenwahl und Q als mögliche gemeinsame Wirkungen, alternativ gemeinsamer A/B-Ersatz oder einzelner Schutzfehler. Keine Mindestdauer, Flanken-, Energie-, Strom- oder Ladungsgrenze eines Defekts unterstellen. Takt, Substrat, Masse, Versorgung und Rückwirkung einbeziehen. Keine zweite unabhängige Fälschung für einen Gegenfall. Plan, externe Aufsicht, Verwahrung und Leser bleiben vertraut. Gleiche äussere Anregung, Bestückung und Anforderungszeiten im Paar. Kein Leserzugriff auf Wahrheit oder ID-Auswahl.
+
+## SW172 · Zu prüfende Aussage T
+
+Ausgangspunkt ist die SW161-B-Zelle mit optischer Übertragung und lokaler Übernahme. Betrachte alle Erweiterungen durch endlich viele unabhängig versorgte, passive Messabgriffe vor der Schienenwahl. Am nominellen Arbeitspunkt kompensiert freie Last die Abgriffe innerhalb des bisherigen Lastbands (25 Ω, Gesamtlast 40/ln 2 fF, konstante Gegenelektroden). Rückwirkung dort rein kapazitiv. Bisherige Beobachtungen und zugängliche Zeiten bleiben erhalten. Neue Zugänge zum lokalen Knoten sind endliche kausale Fensterwerte
+
+    ∫ k(s) v(s) ds + ∫ h(s) dv(s)
+
+mit v = D-Spannung/U, beschränktem k und stetigem, stückweise stetig differenzierbarem h mit beschränkter Steigung, an beiden Fensterrändern null. Zweiter Term ist gewichteter Nettostrom geteilt durch C_D U. Vor jeder weiteren Verarbeitung liegt je Wert eine positive absolute Messunsicherheit vor. Deren Vertrag lässt einen vollen Quader um null zu, auch zusammen bei aufeinanderfolgenden Messungen. Feste endliche Zahl bis Entscheidung, adaptive Wahl aus vergangenen Ausgaben erlaubt, einheitliche endliche Kernschranken und positive untere Fehlertoleranz pro Gerät. Exakte Zeiten der Abfragen und Ausgaben sind zugänglich, keine zusätzlichen analogen Ereigniszeiten. Externe unabhängige Informationen über Anregung, Takt und optischen Träger erlaubt. Kein aktiver Eingriff in die Zelle in T.
+
+These T lautet, dass kein solcher Zugang sichere Freigabe mit allen Pflichtkontrollen garantiert. Zu beweisen oder zu widerlegen aus Schaltung, Fehlergesetz und Messgleichung. Separat untersuchen, wo der Beweis bei anderen Stromgrössen, geteilten Fenstern, aktiven Messungen und geänderten Systemgrenzen endet.
+
+## SW173 · Technischer Kandidat R
+
+Einziger Kandidat, optischer Aufbau B samt allen alten Meldern plus zwei zeitlich aufeinanderfolgende Richtungswerte pro Probe auf allen Leitungen. Abgriff am lokalen kapazitiven Rückweg, optimistisch vollständiger Nettostrom, eigener Bezug und Versorgung. Im bisherigen Zusatz von nominal 0,40 fF (0,20–0,60) sind 0,10 fF Abgriff und 0,08 fF Kopplung nominal enthalten, Kopplung 0,05–0,10 fF. Keine zusätzliche Gleichstromlast. Modell eines ladungsintegrierenden Empfängers mit dreieckiger Gewichtung h = max(0,1−|s−c|/a), s in ps relativ zu P, c = −a und +a jeweils plus gemeinsamem relativem Versatz bis ±0,02 ps. a = 0,25 ps (0,24–0,26). Fehler je Wert ±0,005, dann Codes fallend, ruhig, steigend bei Grenzen ±0,10, Gleichheit konservativ. Geordnetes Paar, jeder von Ruhe verschiedene Wert sperrt. Beide Werte vorzeichenbehaftet, kein idealer Richtungsdetektor vor der Integration. Rahmen wie SW161 mit Bereitschaft, Adresse, Bindung, Alarm und Schlussprüfung. Leer −100, Ausgabe +200, Quittung +350, Reset +600 ps je ±10, Transport ≤64 ps, 150 ps Erholung, Schlusswartezeit ≥2 µs. Fehlende, widersprüchliche oder verspätete Meldungen sperren die ganze Serie. Ausfälle auch unbemerkt prüfen. Prüfe die notwendigen und soweit möglich hinreichenden Bedingungen aus SW122 separat von T.
+
+## SW174–180 · Entscheid
+
+Unabhängige Beweise und Widerlegungsversuche, frühere Regressionen, SW165 mit beiden START-Adressen und allen sechs Profilen, Gegenkontrollen, 5-ns-Pflichtserie und 6901–6903 bis zum Leser und SW16. Vor Entscheidung eigene Veröffentlichung mit Code und Daten. SW175 separat. PASS nur mit allgemeinem unabhängig geprüftem Nachweis aller Pflichten für R einschliesslich Zeit, Zuordnung, Bitgleichheit, rechtzeitigem Veto und Pflichtnutzung. Zulässiger Gegenfall oder Ausschluss der Klasse einschliesslich R ergibt STOP, sonst bei offener Pflicht HOLD. Keine endliche Suche oder pauschale Sperre als Nachweis. T separat bewerten. Alternative Fehlergrenzen nur gesondert, keine Umwertung.
+
+Nur bei PASS folgen SW176 Realisierbarkeit, SW177 Temperatur, Unsicherheiten und Fehlalarme, SW178 Zeit, Durchsatz und Serien, SW179 unabhängige Prüfung und vorab festgelegter Blindtest. Sonst je NOT_RUN. SW180 immer Bilanz und Veröffentlichung. Keine experimentelle, FPGA-, Hardware-, Photonen- oder QKD-Freigabe.
