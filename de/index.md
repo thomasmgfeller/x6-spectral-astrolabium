@@ -19,6 +19,8 @@ X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und 
 
 [X6-QED · SW55 PASS im Modell, Hardware HOLD](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw51_sw60_v1_0/#de)
 
+[X6-QED · Wann lässt sich ein Momentanpegel sicher prüfen?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw191_sw200_v1_0/#de)
+
 [X6-QED · Welche Ladung fliesst beim Speichern eines Bits?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw181_sw190_v1_0/#de)
 
 [X6-QED · Kann die Stromrichtung die Bitübernahme belegen?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw171_sw180_v1_0/#de)

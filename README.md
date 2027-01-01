@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QED · SW191–SW200
+
+A brief pulse can flip the input bit at the sampling instant. Can additional filtered measurements help the reader detect every such pulse by the deadline while still evaluating all required fault-free sequences? SW195 proves that every observer in the specified class F can miss an incorrect capture. The separate G200 proposal gives a conditional voltage bound. Experimental preparation remains on hold.
+
+[When can an instantaneous voltage be verified?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw191_sw200_v1_0/index.html#en) · [Evidence and offline replay](research/x6_qed/sw191_sw200_v1_0/README.md)
+
 ## X6-QED · SW181–SW190
 
 Can separate counts of charge entering and leaving the storage input verify a captured bit? The study compares a single window, two windows split at the request, and voltage bounds across the sampling interval. SW185 stopped all three devices. Each accepted four faulty series that looked identical to the required intact control. Experimental preparation remains on hold.

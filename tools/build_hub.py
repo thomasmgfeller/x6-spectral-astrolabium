@@ -806,6 +806,11 @@ def home(path, data, content, lang):
     body += link(rel(path, width_path) + '#' + lang,
                  'X6-QED · Pulsverlauf und unabhängige Breitenmessung' if lang == 'de' else 'X6-QED · Pulse waveform and independent width measurement',
                  **{'class': 'button secondary qed-width-launch'})
+    filters_path = 'research/x6_qed/sw191_sw200_v1_0/index.html'
+    filters_label = ('X6-QED · Wann lässt sich ein Momentanpegel sicher prüfen?' if lang == 'de'
+                     else 'X6-QED · When can an instantaneous voltage be verified?')
+    body += link(rel(path, filters_path) + '#' + lang, filters_label,
+                 **{'class': 'button secondary qed-filters-launch'})
     charge_path = 'research/x6_qed/sw181_sw190_v1_0/index.html'
     charge_label = ('X6-QED · Welche Ladung fliesst beim Speichern eines Bits?' if lang == 'de'
                     else 'X6-QED · How much charge flows when a bit is stored?')
@@ -1208,6 +1213,7 @@ def home(path, data, content, lang):
     md += '[' + minimum_label + '](' + canonical('research/x6_qed/sw41_sw50_v1_0/index.html') + '#' + lang + ')\n\n'
     width_label = 'X6-QED · SW55 PASS im Modell, Hardware HOLD' if lang == 'de' else 'X6-QED · SW55 PASS in the model, hardware on hold'
     md += '[' + width_label + '](' + canonical('research/x6_qed/sw51_sw60_v1_0/index.html') + '#' + lang + ')\n\n'
+    md += '[' + filters_label + '](' + canonical(filters_path) + '#' + lang + ')\n\n'
     md += '[' + charge_label + '](' + canonical(charge_path) + '#' + lang + ')\n\n'
     md += '[' + direction_label + '](' + canonical(direction_path) + '#' + lang + ')\n\n'
     md += '[' + bounds_label + '](' + canonical(bounds_path) + '#' + lang + ')\n\n'
