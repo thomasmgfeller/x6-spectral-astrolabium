@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QED · SW141–SW150
+
+**SW145 STOP for both claims.** Under the SW141 fault model, an input bit can flip with an arbitrarily small voltage–time area. Any fixed finite set of the specified area measurements can yield the same readings as a required healthy control. SW150 keeps experimental preparation on hold.
+
+[Is there a minimum signal area for a bit error?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw141_sw150_v1_0/index.html#en) · [Evidence and offline replay](research/x6_qed/sw141_sw150_v1_0/README.md)
+
 ## X6-QED · SW131–SW140
 
 **SW135 STOP for all four candidates.** Voltage, charge and pending-edge monitors reject the earlier 20 ps excursion. At an admissible load a 0.5 ps excursion escapes even the combined veto in both polarities. SW140 keeps experimental preparation on hold.

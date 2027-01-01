@@ -19,6 +19,8 @@ X6 Spectral Astrolabium is an open research hub for signals, graphs and causal o
 
 [X6-QED · SW55 PASS in the model, hardware on hold](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw51_sw60_v1_0/#en)
 
+[X6-QED · Is there a minimum signal area for a bit error?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw141_sw150_v1_0/#en)
+
 [X6-QED · Three sensing paths for an independent veto](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw131_sw140_v1_0/#en)
 
 [X6-QED · Observability of the first bit capture](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw121_sw130_v1_0/#en)
