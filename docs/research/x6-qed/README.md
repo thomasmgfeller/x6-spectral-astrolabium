@@ -4,6 +4,12 @@
 
 **Geprüfte GitHub-Basis** `thomasmgfeller/x6-spectral-astrolabium` auf `main`, Commit `8f55867de35233b760594fdf6468b729f5706833`. Der [photonische Zwei-Qubit-Versuchsaufbau](../../../experiments/photonic-two-qubit/README.md) verlinkt diesen Nachtrag unter „Einstieg und Unterlagen“.
 
+## Schutz bei der ersten Bitübernahme SW151–SW160 · 1. Januar 2027
+
+**SW155 STOP für alle vier Varianten.** Im Modell kann ein einziger Fehler im C-Zweig das Eingangsbit für 0,0625 ps umkehren. Auch mit Serienwiderstand, zusätzlicher Kapazität und Schwellenwächter zusammen gibt der Leser das falsche Bit frei. Alle 36 000 Ergebnisse stimmen mit der intakten Kontrolle überein. SW156–159 entfallen. Die experimentelle Vorbereitung bleibt bei SW160 auf HOLD.
+
+[Studie](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw151_sw160_v1_0/index.html#de) · [Nachweise und Prüfpaket](../../../research/x6_qed/sw151_sw160_v1_0/README.md)
+
 ## Mindestfläche eines Bitwechsels SW141–SW150 · 1. Januar 2027
 
 **SW145 STOP für beide Thesen.** Im Fehlermodell von SW141 kann eine Spannungsabweichung mit beliebig kleiner Zeitfläche das Eingangsbit ändern. Für jede vorab festgelegte endliche Gruppe der untersuchten Flächenmessungen können alle Anzeigen mit denen einer intakten Pflichtkontrolle übereinstimmen. SW146–149 entfallen. SW150 belässt die experimentelle Vorbereitung auf HOLD.

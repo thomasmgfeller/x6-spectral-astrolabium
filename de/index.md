@@ -19,6 +19,8 @@ X6 Spectral Astrolabium ist ein offener Forschungshub für Signale, Graphen und 
 
 [X6-QED · SW55 PASS im Modell, Hardware HOLD](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw51_sw60_v1_0/#de)
 
+[X6-QED · Lässt sich der Eingang vor Bitfehlern schützen?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw151_sw160_v1_0/#de)
+
 [X6-QED · Hinterlässt ein Bitfehler eine Mindestfläche?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw141_sw150_v1_0/#de)
 
 [X6-QED · Drei Messwege für ein unabhängiges Veto](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw131_sw140_v1_0/#de)
