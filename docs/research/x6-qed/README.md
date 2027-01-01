@@ -4,6 +4,12 @@
 
 **Geprüfte GitHub-Basis** `thomasmgfeller/x6-spectral-astrolabium` auf `main`, Commit `8f55867de35233b760594fdf6468b729f5706833`. Der [photonische Zwei-Qubit-Versuchsaufbau](../../../experiments/photonic-two-qubit/README.md) verlinkt diesen Nachtrag unter „Einstieg und Unterlagen“.
 
+## Zwei Register am Komparator SW81–SW90 · 1. Januar 2027
+
+**SW85 STOP für G.** Im Modell kann das Signal in den 4 ps zwischen den beiden Abtastungen die Schwelle überschreiten. Hält das spätere Register den alten Wert, stimmen beide Aufzeichnungen überein und der Leser gibt ein falsches Bit frei. Die Zeitschranke von 49 ps setzt voraus, dass die zusätzliche Ausgangslast das angenommene Fehlerbudget einhält. SW86 bis SW89 entfielen. SW90 belässt Hardware und Labor auf HOLD.
+
+[Studie](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw81_sw90_v1_0/index.html#de) · [Nachweise und Prüfpaket](../../../research/x6_qed/sw81_sw90_v1_0/README.md)
+
 ## Zeitbasis und erste Übernahme SW71–SW80 · 1. Januar 2027
 
 **SW75 STOP für F.** Zwischen zwei zulässigen Meldungen erreicht C im Modell 50,999750 ps. Ein zweiter Versuch zeigt, wie ein verlorenes Bit vor der Wortnummer beide Kopien passiert. SW76 bis SW79 entfielen. SW80 hält die Umsetzung zurück.
