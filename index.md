@@ -19,6 +19,8 @@ X6 Spectral Astrolabium is an open research hub for signals, graphs and causal o
 
 [X6-QED · SW55 PASS in the model, hardware on hold](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw51_sw60_v1_0/#en)
 
+[X6-QED · Can the cell guarantee its sampling time?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw201_sw210_v1_0/#en)
+
 [X6-QED · When can an instantaneous voltage be verified?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw191_sw200_v1_0/#en)
 
 [X6-QED · How much charge flows when a bit is stored?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw181_sw190_v1_0/#en)

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X6-QED · Z201 · SW201–SW210</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 5vw;max-width:56rem;font:17px/1.52 system-ui,sans-serif;color:#163148;background:#f7f9fa}
+header,footer,nav{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center}header{padding:1rem 0;justify-content:space-between}
+a{color:#006b66;text-underline-offset:3px}section{padding:2rem 0;border-top:2px solid #163148}
+h1{font-size:clamp(2rem,5vw,2.8rem);letter-spacing:-.035em;line-height:1.1;margin:.6em 0}h2{font-size:1.2em;margin:1.4em 0 .3em}p{margin:.4em 0 1em}
+small{font-weight:700;letter-spacing:.08em;color:#8e341a}.plot{background:#fff;padding:1rem;border-left:4px solid #087a71;font-size:.9em}
+.track{position:relative;padding:.3em 0;background:linear-gradient(90deg,#e3eeed 81.25%,#b5d9cf 81.25% 93.75%,#fae5dc 93.75%)}
+.bar{background:#16596a;color:white;margin:.4em 0;padding:.25em .5em}.late{background:#963e24}
+footer{font-size:.9em;padding:1em 0}
+@page{size:A4;margin:16mm 18mm}
+@media print{body{font-size:11pt;background:white;padding:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}header,nav{display:none}section{break-after:page;padding-top:1em}section:last-child{break-after:auto}h1{font-size:23pt}footer{border-top:1px solid #788}}
+</style>
+<header><strong>X6 Spectral Astrolabium</strong><nav><a href="../../../de/index.html">X6 DE</a><a href="../../../index.html">X6 EN</a><a href="#de">Deutsch</a><a href="#en">English</a></nav></header>
+<section id="de" lang="de">
+<small>X6-QED · SW201–SW210 · 2027-01-01</small>
+<h1>Kann die Zelle ihre Messzeit garantieren?</h1><p><strong>SW205 STOP · SW210 HOLD</strong></p><p>Z201 kann eine Messung zu spät beenden, obwohl die getrennte Zeitreplik den Sollwert meldet. Ein einzelner Fehler hinter der Abzweigung genügt. SW205 stoppt diesen Zellentwurf.</p>
+<div class="plot"><div class="track"><div class="bar" style="width:81.25%">Replik · 130 fs</div><div class="bar late" style="width:96.8458%">Lokal · 154,95 fs</div></div>
+<p>Beide Fenster öffnen 130 fs vor der Anforderung P. Der erste Balken endet bei P. Das grüne Feld reicht von P bis zur zulässigen Verspätung von 20 fs. Der lokale Schluss liegt knapp 5 fs darüber. Die Breite von 154,95 fs bleibt im erlaubten Bereich.</p></div>
+<h2>Was merkt der Leser?</h2><p>Bei START 23 bleibt der Pegel im ganzen Fenster niedrig. Trotz der Verspätung bleibt der Messcode null. Alle 36 000 IDs können passieren. In diesem Fall stimmen die Bits. Die geforderte Sperre bei einer Zeitverletzung fehlt.</p><h2>Getrennte Probe mit falschem Bit</h2><p>Vier von 16 gezielt gestörten Modellserien passieren mit einem falschen Bit. Die lokale Quelle wirkt hinter dem Stromwächter. Die extrem kurzen Pulse sind hypothetisch. Alle vier intakten Kontrollen bleiben lesbar. SW210 hält die experimentelle Vorbereitung zurück. Als Nächstes wäre die aktive Trennung vor P zu prüfen. Keine Hardware-, Photonen- oder QKD-Freigabe.</p>
+<footer><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/x6_qed/sw201_sw210_v1_0">GitHub · SW201–210</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/767a85025ee4fc6f5c703151f0515bf10ffb0b89">SW205</a><a href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw201_sw210_v1_0/index.html#de">X6 · Web</a></footer>
+<nav><a href="X6_QED_SW201_SW210.pdf">PDF</a><a href="X6_QED_SW201_SW210_Pruefpaket.zip">ZIP · Python 3.12</a><a href="SHA256SUMS">SHA-256</a><a href="status.json">Status</a></nav></section>
+<section id="en" lang="en">
+<small>X6-QED · SW201–SW210 · 2027-01-01</small>
+<h1>Can the cell guarantee its sampling time?</h1><p><strong>SW205 STOP · SW210 HOLD</strong></p><p>Z201 can end a measurement late while a separate timing replica reports the expected value. One fault downstream of the split is enough. SW205 stops this cell design.</p>
+<div class="plot"><div class="track"><div class="bar" style="width:81.25%">Replica · 130 fs</div><div class="bar late" style="width:96.8458%">Local · 154.95 fs</div></div>
+<p>Both windows open 130 fs before request P. The first bar ends at P. The green region extends from P to the maximum allowed delay of 20 fs. The local gate closes almost 5 fs beyond that limit. Its width of 154.95 fs is still allowed.</p></div>
+<h2>What does the reader see?</h2><p>At START 23 the input stays low throughout the window. Its code remains zero despite the delay. All 36,000 IDs can pass with the correct bits. The required veto for this timing violation is missing.</p><h2>Separate test with a wrong bit</h2><p>Four of 16 deliberately perturbed model sequences pass with a wrong bit. A local source acts downstream of the current monitor. The extremely short pulses are hypothetical. All four intact controls remain readable. SW210 keeps experimental preparation on hold. Active isolation before P is a candidate for further study. No hardware, photon or QKD release.</p>
+<footer><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/tree/main/research/x6_qed/sw201_sw210_v1_0">GitHub · SW201–210</a><a href="https://github.com/thomasmgfeller/x6-spectral-astrolabium/commit/767a85025ee4fc6f5c703151f0515bf10ffb0b89">SW205</a><a href="https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw201_sw210_v1_0/index.html#en">X6 · Web</a></footer>
+<nav><a href="X6_QED_SW201_SW210.pdf">PDF</a><a href="X6_QED_SW201_SW210_Pruefpaket.zip">ZIP · Python 3.12</a><a href="SHA256SUMS">SHA-256</a><a href="status.json">Status</a></nav></section>
+</html>
