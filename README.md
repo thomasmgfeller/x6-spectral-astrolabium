@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QED · SW151–SW160
+
+**SW155 STOP for all four designs.** In the model, a single fault in branch C can reverse the input bit for 0.0625 ps. Even with the series resistor, extra capacitance and threshold monitor together, the reader accepts the wrong bit. All 36,000 outcomes match the healthy control. SW156–159 were not run. Experimental preparation remains on hold at SW160.
+
+[Can the input be protected against a bit error?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw151_sw160_v1_0/index.html#en) · [Evidence and offline replay](research/x6_qed/sw151_sw160_v1_0/README.md)
+
 ## X6-QED · SW141–SW150
 
 **SW145 STOP for both claims.** Under the SW141 fault model, an input bit can flip with an arbitrarily small voltage–time area. Any fixed finite set of the specified area measurements can yield the same readings as a required healthy control. SW150 keeps experimental preparation on hold.
