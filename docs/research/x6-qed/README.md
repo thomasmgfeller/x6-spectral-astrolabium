@@ -4,6 +4,12 @@
 
 **Geprüfte GitHub-Basis** `thomasmgfeller/x6-spectral-astrolabium` auf `main`, Commit `8f55867de35233b760594fdf6468b729f5706833`. Der [photonische Zwei-Qubit-Versuchsaufbau](../../../experiments/photonic-two-qubit/README.md) verlinkt diesen Nachtrag unter „Einstieg und Unterlagen“.
 
+## Momentanpegel am Speichereingang SW191–SW200 · 1. Januar 2027
+
+Ein kurzer Puls kann das Eingangsbit im Abtastmoment umkehren. Kann der Leser mit zusätzlichen gefilterten Messwerten jeden solchen Puls fristgerecht erkennen und zugleich alle vorgeschriebenen intakten Serien auswerten? SW195 beweist für die Klasse F, dass eine falsche Übernahme unentdeckt bleiben kann. Der separate Entwurf G200 liefert eine bedingte Pegelgrenze. Die experimentelle Vorbereitung bleibt gesperrt.
+
+[Wann lässt sich ein Momentanpegel sicher prüfen?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw191_sw200_v1_0/index.html#de) · [Nachweise und Prüfpaket](../../../research/x6_qed/sw191_sw200_v1_0/README.md)
+
 ## Ladung und Spannung bei der ersten Bitübernahme SW181–SW190 · 1. Januar 2027
 
 Lässt sich die Bitübernahme prüfen, wenn man zu- und abfliessende Ladung getrennt erfasst? Die Studie vergleicht ein gemeinsames Messfenster, zwei an der Speicheranforderung geteilte Fenster und Spannungsgrenzen für den gesamten Abtastbereich. SW185 stoppt alle drei Geräte. Jedes gab vier gestörte Serien mit vollständig identischen sichtbaren Daten wie bei der intakten Pflichtserie frei. Die experimentelle Vorbereitung bleibt gesperrt.

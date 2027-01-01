@@ -1,0 +1,116 @@
+{
+  "allowed_ranges": [
+    [
+      0,
+      23
+    ],
+    [
+      77,
+      100
+    ]
+  ],
+  "charge_018_fC_per_V": "477/50",
+  "coupling_time_for_one_hub": "1/3",
+  "envelope": {
+    "cases": 9801,
+    "first_code_if_high": 24,
+    "last_code_if_low": 76,
+    "maximum_mean_if_low": "3/4",
+    "minimum_mean_if_high": "1/4",
+    "worst_w_delta": [
+      [
+        "4/25",
+        "-1/50"
+      ]
+    ]
+  },
+  "error_from_current": "22481/85400",
+  "half_swing_charge_min": "427/40",
+  "max_slope": "1060/427",
+  "ramps": [
+    {
+      "codes": [
+        24,
+        76
+      ],
+      "current_at_21_45": "105963/2000",
+      "delta": "-1/50",
+      "false_local_acceptance": false,
+      "inward_bias": "1/100",
+      "mean_at_low_storage": "127/500",
+      "name": "total_current_only",
+      "slope": "247/100",
+      "width": "4/25"
+    },
+    {
+      "codes": [
+        39,
+        61
+      ],
+      "current_at_21_45": "429/20",
+      "delta": "-1/50",
+      "false_local_acceptance": false,
+      "inward_bias": "1/100",
+      "mean_at_low_storage": "401/1000",
+      "name": "port_only",
+      "slope": "1",
+      "width": "4/25"
+    },
+    {
+      "codes": [
+        21,
+        79
+      ],
+      "current_at_21_45": "429/20",
+      "delta": "-1/5",
+      "false_local_acceptance": true,
+      "inward_bias": "1/100",
+      "mean_at_low_storage": "221/1000",
+      "name": "early_end",
+      "slope": "1",
+      "width": "4/25"
+    },
+    {
+      "codes": [
+        23,
+        77
+      ],
+      "current_at_21_45": "429/20",
+      "delta": "-1/50",
+      "false_local_acceptance": true,
+      "inward_bias": "1/100",
+      "mean_at_low_storage": "241/1000",
+      "name": "long_window",
+      "slope": "1",
+      "width": "12/25"
+    },
+    {
+      "codes": [
+        23,
+        77
+      ],
+      "current_at_21_45": "429/20",
+      "delta": "-1/50",
+      "false_local_acceptance": true,
+      "inward_bias": "17/100",
+      "mean_at_low_storage": "401/1000",
+      "name": "common_reference_error",
+      "slope": "1",
+      "width": "4/25"
+    },
+    {
+      "codes": [
+        23,
+        77
+      ],
+      "current_at_21_45": "5577/100",
+      "delta": "-1/50",
+      "false_local_acceptance": true,
+      "inward_bias": "1/100",
+      "mean_at_low_storage": "241/1000",
+      "name": "unbounded_path",
+      "slope": "13/5",
+      "width": "4/25"
+    }
+  ]
+}
