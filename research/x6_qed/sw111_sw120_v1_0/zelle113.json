@@ -1,0 +1,91 @@
+{
+  "errors": {
+    "absent": "E count",
+    "alarm": "E protocol",
+    "barrier": "E terminal",
+    "both": "E transition",
+    "copy_error": "E transition",
+    "duplicate": "E ACK",
+    "early": "E deadline",
+    "extra": "E count",
+    "first": "E custody",
+    "held": "E not empty",
+    "late": "E deadline",
+    "line": "E epoch/lane",
+    "local_late": "E alarm",
+    "log": "E protocol",
+    "max_ack": "E terminal",
+    "missing": "E ACK",
+    "multiple": "E transition",
+    "no_request": "E alarm",
+    "order": "E order",
+    "refs": "E reference",
+    "replay": "E index",
+    "reset": "E transition",
+    "second": "E custody",
+    "skip": "E transition",
+    "stale": "E epoch/lane",
+    "unknown": "E symbol",
+    "wrong": "E ACK"
+  },
+  "matrix": {
+    "00->00": "E transition",
+    "00->01": 0,
+    "00->10": 1,
+    "00->11": "E transition",
+    "01->00": "E not empty",
+    "01->01": "E not empty",
+    "01->10": "E not empty",
+    "01->11": "E not empty",
+    "10->00": "E not empty",
+    "10->01": "E not empty",
+    "10->10": "E not empty",
+    "10->11": "E not empty",
+    "11->00": "E not empty",
+    "11->01": "E not empty",
+    "11->10": "E not empty",
+    "11->11": "E not empty"
+  },
+  "templates": [
+    [
+      [
+        -170,
+        125,
+        275,
+        425,
+        585
+      ],
+      0,
+      [
+        1,
+        0
+      ],
+      1,
+      [
+        1
+      ],
+      0,
+      false
+    ],
+    [
+      [
+        -170,
+        125,
+        275,
+        425,
+        585
+      ],
+      0,
+      [
+        2,
+        0
+      ],
+      2,
+      [
+        2
+      ],
+      0,
+      false
+    ]
+  ]
+}
