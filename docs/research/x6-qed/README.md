@@ -4,6 +4,12 @@
 
 **Geprüfte GitHub-Basis** `thomasmgfeller/x6-spectral-astrolabium` auf `main`, Commit `8f55867de35233b760594fdf6468b729f5706833`. Der [photonische Zwei-Qubit-Versuchsaufbau](../../../experiments/photonic-two-qubit/README.md) verlinkt diesen Nachtrag unter „Einstieg und Unterlagen“.
 
+## Drei Messwege für ein unabhängiges Veto SW131–SW140 · 1. Januar 2027
+
+**SW135 STOP für alle vier Kandidaten.** Bei 0,5 ps Gegenpuls kann die Zelle trotz unauffälligem Spannungsfenster, Ladungscode und Flankenwächter das falsche Bit speichern. SW136–139 entfallen. SW140 belässt die experimentelle Vorbereitung auf HOLD.
+
+[Studie](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw131_sw140_v1_0/index.html#de) · [Nachweise und Prüfpaket](../../../research/x6_qed/sw131_sw140_v1_0/README.md)
+
 ## Beobachtbarkeit SW121–SW130 · 1. Januar 2027
 
 **SW125 PASS für Satz T.** Kein rein nachgelagerter Leser kann unter SW111 alle Pflichtkontrollen nutzen und gleichzeitig jede falsche Bitübernahme verhindern. Die zusätzliche Information für ein Veto unterscheidet sich von der für eine vollständige Rekonstruktion. SW115 bleibt STOP. SW130 belässt die experimentelle Vorbereitung auf HOLD.
