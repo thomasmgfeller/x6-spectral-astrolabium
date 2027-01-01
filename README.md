@@ -1,5 +1,11 @@
 # X6 Spectral Astrolabium
 
+## X6-QED · SW171–SW180
+
+**SW175 STOP for R.** Two current measurements detected six of 16 targeted faults. Ten faulty series matched the healthy record in full. SW176–179 were skipped. SW180 keeps experimental preparation on hold.
+
+[Can current direction verify bit capture?](https://thomasmgfeller.github.io/x6-spectral-astrolabium/research/x6_qed/sw171_sw180_v1_0/index.html#en) · [Evidence and offline replay](research/x6_qed/sw171_sw180_v1_0/README.md)
+
 ## X6-QED · SW161–SW170
 
 **SW165 STOP for all three designs.** In the model, one fault in branch C can flip the input bit while the cell stores the original value. The reader accepts all 36,000 IDs in each design, whether it uses current limiting, galvanic isolation or a charge budget. All visible records match the healthy control. SW166–169 were not run. Experimental preparation remains on hold at SW170.
